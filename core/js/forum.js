@@ -46,6 +46,9 @@ function parseLatexTextCommands(text) {
 
 function renderLatexText(text) {
     if (!text) return '';
+    if (window.SMPRichRenderer) {
+        return window.SMPRichRenderer.render(text);
+    }
     let parsed = parseLatexTextCommands(escapeHTML(text));
     parsed = parsed.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     parsed = parsed.replace(/(^|[^\\])\*([^*]+)\*/g, '$1<i>$2</i>');
@@ -833,12 +836,11 @@ function showEditThreadForm(id, title, content) {
     const formEl = document.getElementById('edit-thread-form-container');
     formEl.style.display = 'block';
     document.getElementById('edit-thread-title').value = title;
-    const box = document.getElementById('edit-thread-content');
-    if (box) {
-        box.value = content;
-        if (box.nextElementSibling && box.nextElementSibling.CodeMirror) {
-            box.nextElementSibling.CodeMirror.setValue(content);
-        }
+    if (window.SMPRichEditor) {
+        window.SMPRichEditor.setValue('edit-thread-content', content);
+    } else {
+        const box = document.getElementById('edit-thread-content');
+        if (box) box.value = content;
     }
     formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -846,12 +848,11 @@ function showEditThreadForm(id, title, content) {
 // ─── Edit Reply ───────────────────────────────────────────────────────────
 function showEditReplyModal(replyId, currentContent) {
     editingReplyId = replyId;
-    const box = document.getElementById('edit-reply-content');
-    if (box) {
-        box.value = currentContent;
-        if (box.nextElementSibling && box.nextElementSibling.CodeMirror) {
-            box.nextElementSibling.CodeMirror.setValue(currentContent);
-        }
+    if (window.SMPRichEditor) {
+        window.SMPRichEditor.setValue('edit-reply-content', currentContent);
+    } else {
+        const box = document.getElementById('edit-reply-content');
+        if (box) box.value = currentContent;
     }
     document.getElementById('edit-reply-modal').classList.add('show');
 }
@@ -859,20 +860,18 @@ function showEditReplyModal(replyId, currentContent) {
 window.replyToUser = function(username) {
     const box = document.getElementById('reply-content');
     if (!box) return;
-    
-    // Check if CodeMirror is wrapping this textarea
-    if (box.nextElementSibling && box.nextElementSibling.CodeMirror) {
-        const cm = box.nextElementSibling.CodeMirror;
-        const currentVal = cm.getValue();
-        const appendText = (currentVal ? ' ' : '') + '@' + username + ' ';
-        cm.setValue(currentVal + appendText);
-        cm.focus();
-        cm.setCursor(cm.lineCount(), 0);
+
+    const currentVal = window.SMPRichEditor ? window.SMPRichEditor.getValue('reply-content') : box.value;
+    const appendText = (currentVal ? ' ' : '') + '@' + username + ' ';
+    if (window.SMPRichEditor) {
+        window.SMPRichEditor.setValue('reply-content', currentVal + appendText);
+        const ctrl = window.SMPRichEditor.get('reply-content');
+        if (ctrl && ctrl.focus) ctrl.focus();
     } else {
-        box.value += (box.value ? ' ' : '') + '@' + username + ' ';
+        box.value = currentVal + appendText;
         box.focus();
     }
-    
+
     document.getElementById('reply-form-container').scrollIntoView({ behavior: 'smooth', block: 'end' });
 };
 
@@ -998,7 +997,8 @@ function setupFormHandlers() {
         const token = getToken();
         if (!token) return;
         const title = document.getElementById('thread-title').value.trim();
-        let content = document.getElementById('create-content').value.trim();
+        let content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('create-content') : document.getElementById('create-content').value).trim();
+        if (!content) { alert('Vui lòng nhập nội dung bài viết.'); return; }
         
         // Combine tags
         let selectedTags = [];
@@ -1031,6 +1031,7 @@ function setupFormHandlers() {
             });
             if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi đăng bài'); }
             e.target.reset();
+            if (window.SMPRichEditor) window.SMPRichEditor.setValue('create-content', '');
             allPostsCache = []; // clear cache
             document.getElementById('create-thread-form-container').style.display = 'none';
             loadThreadList();
@@ -1044,7 +1045,8 @@ function setupFormHandlers() {
         const token = getToken();
         if (!token || !currentThreadId) return;
         const title = document.getElementById('edit-thread-title').value.trim();
-        const content = document.getElementById('edit-thread-content').value.trim();
+        const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('edit-thread-content') : document.getElementById('edit-thread-content').value).trim();
+        if (!content) { alert('Vui lòng nhập nội dung bài viết.'); return; }
         try {
             const res = await fetch(`${API_BASE}/api/forum/threads/${currentThreadId}`, {
                 method: 'PUT',
@@ -1062,7 +1064,8 @@ function setupFormHandlers() {
         e.preventDefault();
         const token = getToken();
         if (!token || !currentThreadId) return;
-        const content = document.getElementById('reply-content').value.trim();
+        const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('reply-content') : document.getElementById('reply-content').value).trim();
+        if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
         const btn = document.getElementById('btn-submit-reply');
         btn.disabled = true; btn.innerText = 'Đang gửi...';
         try {
@@ -1089,6 +1092,7 @@ function setupFormHandlers() {
                 if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi gửi'); }
             }
             e.target.reset();
+            if (window.SMPRichEditor) window.SMPRichEditor.setValue('reply-content', '');
             const prev = document.getElementById('reply-preview');
             if (prev) prev.classList.remove('active');
             openThread(currentThreadId);
@@ -1099,7 +1103,8 @@ function setupFormHandlers() {
     // Save reply edit
     document.getElementById('btn-save-reply-edit').addEventListener('click', async () => {
         if (!editingReplyId || !currentThreadId) return;
-        const content = document.getElementById('edit-reply-content').value.trim();
+        const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('edit-reply-content') : document.getElementById('edit-reply-content').value).trim();
+        if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
         const token = getToken();
         if (!token) return;
         try {
@@ -1136,7 +1141,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     setupFormHandlers();
-    if (typeof SMPLatexCore !== 'undefined') {
+    if (typeof SMPRichEditor !== 'undefined') {
+        SMPRichEditor.attach('create-content', { minHeight: 180, placeholder: 'Nhập nội dung bài viết. Gõ / để chèn công thức, bôi đen để định dạng...' });
+        SMPRichEditor.attach('edit-thread-content', { minHeight: 180 });
+        SMPRichEditor.attach('reply-content', { minHeight: 110, placeholder: 'Viết bình luận... (gõ / để mở menu, bôi đen để định dạng)' });
+        SMPRichEditor.attach('edit-reply-content', { minHeight: 130 });
+    } else if (typeof SMPLatexCore !== 'undefined') {
         setTimeout(() => {
             SMPLatexCore.init('create-content');
             SMPLatexCore.init('edit-thread-content');

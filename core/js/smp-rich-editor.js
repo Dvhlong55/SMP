@@ -1,0 +1,715 @@
+/* ==========================================================================
+   SMP RICH VISUAL EDITOR & UNIFIED RENDERER
+   - SMPRichRenderer: Parser an toàn dùng chung cho Comment & Forum (Whitelist màu, Markdown, LaTeX)
+   - SMPRichEditor: CodeMirror 6 Live Visual Engine (Overleaf/Obsidian style) + Fallback Textarea
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    // --------------------------------------------------------------------------
+    // 1. UNIFIED SAFE RENDERER (Dùng chung cho cả Comment & Forum)
+    // --------------------------------------------------------------------------
+    const ALLOWED_COLORS = new Set(['red', 'gold', 'cyan', 'purple']);
+
+    function escapeHTML(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>'"]/g, t => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t
+        ));
+    }
+
+    function parseLatexTextCommands(text) {
+        let result = '';
+        let i = 0;
+        while (i < text.length) {
+            if (text.startsWith('\\textbf{', i) || text.startsWith('\\textit{', i) || text.startsWith('\\underline{', i)) {
+                let cmdType = 'b';
+                let cmdLength = 8;
+                if (text.startsWith('\\textit{', i)) { cmdType = 'i'; cmdLength = 8; }
+                else if (text.startsWith('\\underline{', i)) { cmdType = 'u'; cmdLength = 11; }
+
+                let braceCount = 1;
+                let j = i + cmdLength;
+                while (j < text.length && braceCount > 0) {
+                    if (text[j] === '{') braceCount++;
+                    else if (text[j] === '}') braceCount--;
+                    if (braceCount > 0) j++;
+                }
+                if (j < text.length && text[j] === '}') {
+                    const innerText = text.substring(i + cmdLength, j);
+                    result += `<${cmdType}>${parseLatexTextCommands(innerText)}</${cmdType}>`;
+                    i = j + 1;
+                    continue;
+                }
+            }
+            result += text[i];
+            i++;
+        }
+        return result;
+    }
+
+    function renderRichText(rawText) {
+        if (!rawText) return '';
+
+        // 1. Tách & bảo toàn các khối LaTeX trước khi chạy parser Markdown
+        const mathPlaceholders = [];
+        const mathRegex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\\\n])+?(?<!\\)\$)/g;
+        let protectedText = String(rawText).replace(mathRegex, (match) => {
+            const idx = mathPlaceholders.length;
+            mathPlaceholders.push(escapeHTML(match));
+            return `@@SMP_MATH_${idx}@@`;
+        });
+
+        // 2. Escape HTML phần văn bản thường & xử lý \textbf, \textit, \underline
+        let parsed = parseLatexTextCommands(escapeHTML(protectedText));
+
+        // 3. Inline code `...`
+        parsed = parsed.replace(/`([^`\n]+)`/g, '<code class="smp-rich-code">$1</code>');
+
+        // 4. Bold, Italic, Underline Markdown
+        parsed = parsed.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+        parsed = parsed.replace(/(^|[^\\])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+
+        // 5. Whitelist màu chữ [color=red|gold|cyan|purple]...[/color]
+        parsed = parsed.replace(/\[color=([a-z]+)\]([\s\S]*?)\[\/color\]/gi, (m, color, inner) => {
+            const key = String(color).toLowerCase();
+            if (!ALLOWED_COLORS.has(key)) return inner;
+            return `<span class="smp-color-${key}">${inner}</span>`;
+        });
+
+        // 6. Blockquote (> ...) theo từng dòng
+        parsed = parsed.replace(/(^|\n)&gt;\s?([^\n]+)/g, '$1<div class="smp-rich-quote">$2</div>');
+
+        // 7. Mentions @user
+        parsed = parsed.replace(/(^|[^A-Za-z0-9_.-])@([A-Za-z0-9_.-]+)/g, '$1<span class="forum-mention">@$2</span>');
+
+        // 8. Custom buttons [button:Text|Url] & Markdown links [Text](Url) (chỉ cho http/https/relative)
+        parsed = parsed.replace(/\[button:([^\]|]+)\|([^\]]+)\]/g, (m, textVal, urlVal) => {
+            const safeUrl = urlVal.trim();
+            if (!/^(https?:\/\/|\/)/i.test(safeUrl)) return escapeHTML(textVal);
+            return `<div style="text-align:center;margin:12px 0;"><a href="${safeUrl}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;text-decoration:none;padding:8px 18px;border-radius:6px;font-weight:bold;font-size:0.82rem;font-family:'JetBrains Mono',monospace;">${textVal.trim()}</a></div>`;
+        });
+        parsed = parsed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, textVal, urlVal) => {
+            const safeUrl = urlVal.trim();
+            if (!/^(https?:\/\/|\/)/i.test(safeUrl)) return escapeHTML(textVal);
+            return `<a href="${safeUrl}" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:underline;font-weight:500;">${textVal.trim()}</a>`;
+        });
+
+        // 9. [smp-box]...[/smp-box]
+        parsed = parsed.replace(/\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, '<div class="smp-callout-box" style="background:rgba(128,128,128,0.07);border-radius:8px;padding:12px 16px;margin:10px 0;">$1</div>');
+
+        // 10. Chuyển \n thành <br> (trừ sau thẻ block)
+        parsed = parsed.replace(/\n/g, '<br>');
+
+        // 11. Khôi phục công thức LaTeX
+        parsed = parsed.replace(/@@SMP_MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
+
+        return parsed;
+    }
+
+    window.SMPRichRenderer = {
+        escapeHTML,
+        render: renderRichText
+    };
+
+    // --------------------------------------------------------------------------
+    // 2. SNIPPETS & SLASH COMMANDS DATA
+    // --------------------------------------------------------------------------
+    const LATEX_SNIPPETS = (window.SMPLatexCore && Array.isArray(window.SMPLatexCore.snippets))
+        ? window.SMPLatexCore.snippets
+        : [
+            { text: "\\frac{}{}", displayText: "\\frac{}{} - Phân số", offset: 3 },
+            { text: "\\sqrt{}", displayText: "\\sqrt{} - Căn bậc hai", offset: 1 },
+            { text: "\\sqrt[]{}", displayText: "\\sqrt[]{} - Căn bậc n", offset: 3 },
+            { text: "\\sum_{i=1}^{n}", displayText: "\\sum - Tổng", offset: 0 },
+            { text: "\\prod_{i=1}^{n}", displayText: "\\prod - Tích", offset: 0 },
+            { text: "\\int_{a}^{b}", displayText: "\\int - Tích phân", offset: 0 },
+            { text: "\\mathbb{}", displayText: "\\mathbb{} - Tập số (R, N, Z)", offset: 1 },
+            { text: "\\begin{cases}\n  & \\\\\n  &\n\\end{cases}", displayText: "\\begin{cases} - Hệ phương trình", offset: 22 },
+            { text: "\\begin{align*}\n  \n\\end{align*}", displayText: "\\begin{align*} - Căn lề nhiều dòng", offset: 13 },
+            { text: "\\Rightarrow", displayText: "\\Rightarrow - Suy ra", offset: 0 },
+            { text: "\\Leftrightarrow", displayText: "\\Leftrightarrow - Tương đương", offset: 0 },
+            { text: "\\infty", displayText: "\\infty - Vô cực", offset: 0 },
+            { text: "\\le", displayText: "\\le - Nhỏ hơn hoặc bằng", offset: 0 },
+            { text: "\\ge", displayText: "\\ge - Lớn hơn hoặc bằng", offset: 0 },
+            { text: "\\neq", displayText: "\\neq - Khác", offset: 0 },
+            { text: "\\equiv", displayText: "\\equiv - Đồng dư", offset: 0 },
+            { text: "\\pmod{}", displayText: "\\pmod{} - Modulo", offset: 1 },
+            { text: "\\forall", displayText: "\\forall - Với mọi", offset: 0 },
+            { text: "\\exists", displayText: "\\exists - Tồn tại", offset: 0 },
+            { text: "\\in", displayText: "\\in - Thuộc", offset: 0 },
+            { text: "\\subset", displayText: "\\subset - Tập con", offset: 0 },
+            { text: "\\cup", displayText: "\\cup - Hợp", offset: 0 },
+            { text: "\\cap", displayText: "\\cap - Giao", offset: 0 },
+            { text: "\\emptyset", displayText: "\\emptyset - Tập rỗng", offset: 0 }
+        ];
+
+    const SLASH_ITEMS = [
+        { icon: '$x$', label: 'Công thức cùng dòng ($...$)', keywords: 'math inline cong thuc latex', insert: '$$', cursorBack: 1 },
+        { icon: '∑', label: 'Công thức khối (\\[...\\])', keywords: 'math block display cong thuc', insert: '\\[\n\n\\]', cursorBack: 3 },
+        { icon: 'a/b', label: 'Phân số (\\frac)', keywords: 'frac phan so', insert: '$\\frac{}{}$', cursorBack: 4 },
+        { icon: '{', label: 'Hệ phương trình (cases)', keywords: 'cases he phuong trinh', insert: '\\[\n\\begin{cases}\n  \n\\end{cases}\n\\]', cursorBack: 15 },
+        { icon: 'B', label: 'Chữ in đậm (**...**)', keywords: 'bold dam', insert: '****', cursorBack: 2 },
+        { icon: 'I', label: 'Chữ in nghiêng (*...*)', keywords: 'italic nghieng', insert: '**', cursorBack: 1 },
+        { icon: '>', label: 'Trích dẫn (> )', keywords: 'quote trich dan', insert: '> ', cursorBack: 0 },
+        { icon: '•', label: 'Danh sách (- )', keywords: 'list danh sach', insert: '- ', cursorBack: 0 }
+    ];
+
+    // --------------------------------------------------------------------------
+    // 3. MATH PARSING & LIVE CACHE (Chống giật khi gõ & di chuyển con trỏ)
+    // --------------------------------------------------------------------------
+    const mathDomCache = new Map();
+
+    function findMathRanges(text) {
+        const ranges = [];
+        const regex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\\\n])+?(?<!\\)\$)/g;
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+            const raw = m[0];
+            let delimLen = 1;
+            let isBlock = false;
+            if (raw.startsWith('$$') || raw.startsWith('\\[')) {
+                delimLen = 2;
+                isBlock = true;
+            } else if (raw.startsWith('\\(')) {
+                delimLen = 2;
+                isBlock = false;
+            }
+            const inner = raw.slice(delimLen, raw.length - delimLen);
+            if (!inner.trim()) continue;
+            ranges.push({
+                from: m.index,
+                to: m.index + raw.length,
+                raw,
+                inner,
+                delimLen,
+                isBlock
+            });
+        }
+        return ranges;
+    }
+
+    // --------------------------------------------------------------------------
+    // 4. FLOATING TOOLBAR & SLASH MENU SINGLETONS
+    // --------------------------------------------------------------------------
+    let activeController = null;
+    let floatToolbarEl = null;
+    let slashMenuEl = null;
+    let slashSelectedIdx = 0;
+    let currentSlashState = null;
+
+    function ensurePopups() {
+        if (!floatToolbarEl) {
+            floatToolbarEl = document.createElement('div');
+            floatToolbarEl.className = 'smp-float-toolbar';
+            floatToolbarEl.innerHTML = `
+                <button type="button" class="smp-ft-btn" data-act="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
+                <button type="button" class="smp-ft-btn" data-act="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+                <button type="button" class="smp-ft-btn" data-act="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+                <button type="button" class="smp-ft-btn" data-act="code" title="Mã / Monospace"><span style="font-family:monospace;font-size:0.78rem;">&lt;/&gt;</span></button>
+                <button type="button" class="smp-ft-btn" data-act="math" title="Biến thành công thức LaTeX"><i>$x$</i></button>
+                <span class="smp-ft-sep"></span>
+                <button type="button" class="smp-ft-btn" data-act="color-red" title="Màu đỏ nhấn"><span class="smp-ft-color-dot" style="background:#b93838;"></span></button>
+                <button type="button" class="smp-ft-btn" data-act="color-gold" title="Màu vàng đồng"><span class="smp-ft-color-dot" style="background:#c9933e;"></span></button>
+                <button type="button" class="smp-ft-btn" data-act="color-cyan" title="Màu xanh ngọc"><span class="smp-ft-color-dot" style="background:#009eb3;"></span></button>
+                <button type="button" class="smp-ft-btn" data-act="color-purple" title="Màu tím"><span class="smp-ft-color-dot" style="background:#8e44ad;"></span></button>
+            `;
+            floatToolbarEl.addEventListener('mousedown', (e) => {
+                e.preventDefault(); // Không làm mất selection khi bấm nút
+                const btn = e.target.closest('.smp-ft-btn');
+                if (!btn || !activeController) return;
+                applyFormatAction(activeController, btn.dataset.act);
+                hideFloatToolbar();
+            });
+            document.body.appendChild(floatToolbarEl);
+        }
+
+        if (!slashMenuEl) {
+            slashMenuEl = document.createElement('div');
+            slashMenuEl.className = 'smp-slash-menu';
+            slashMenuEl.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                const itemBtn = e.target.closest('.smp-slash-item');
+                if (!itemBtn || !currentSlashState) return;
+                const idx = Number(itemBtn.dataset.idx);
+                executeSlashItem(idx);
+            });
+            document.body.appendChild(slashMenuEl);
+        }
+    }
+
+    function hideFloatToolbar() {
+        if (floatToolbarEl) floatToolbarEl.classList.remove('show');
+    }
+
+    function showFloatToolbarAt(rect) {
+        ensurePopups();
+        if (!rect) return;
+        floatToolbarEl.classList.add('show');
+        const tw = floatToolbarEl.offsetWidth || 260;
+        const th = floatToolbarEl.offsetHeight || 36;
+        let left = rect.left + (rect.width / 2) - (tw / 2);
+        left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
+        let top = rect.top - th - 8;
+        if (top < 8) top = rect.bottom + 8;
+        floatToolbarEl.style.left = `${left}px`;
+        floatToolbarEl.style.top = `${top}px`;
+    }
+
+    function hideSlashMenu() {
+        if (slashMenuEl) slashMenuEl.classList.remove('show');
+        currentSlashState = null;
+    }
+
+    function renderSlashMenu(controller, fromPos, toPos, query, coords) {
+        ensurePopups();
+        const q = (query || '').toLowerCase();
+        const filtered = SLASH_ITEMS.filter(it =>
+            !q || it.label.toLowerCase().includes(q) || it.keywords.includes(q)
+        );
+        if (filtered.length === 0) {
+            hideSlashMenu();
+            return;
+        }
+        slashSelectedIdx = 0;
+        currentSlashState = { controller, fromPos, toPos, items: filtered };
+        slashMenuEl.innerHTML = filtered.map((it, idx) => `
+            <button type="button" class="smp-slash-item ${idx === 0 ? 'is-active' : ''}" data-idx="${idx}">
+                <span class="smp-slash-icon">${escapeHTML(it.icon)}</span>
+                <span>${escapeHTML(it.label)}</span>
+            </button>
+        `).join('');
+        slashMenuEl.classList.add('show');
+
+        const mw = slashMenuEl.offsetWidth || 240;
+        const mh = slashMenuEl.offsetHeight || 220;
+        let left = Math.max(8, Math.min(window.innerWidth - mw - 8, coords.left));
+        let top = coords.bottom + 6;
+        if (top + mh > window.innerHeight - 10) {
+            top = Math.max(8, coords.top - mh - 6);
+        }
+        slashMenuEl.style.left = `${left}px`;
+        slashMenuEl.style.top = `${top}px`;
+    }
+
+    function executeSlashItem(idx) {
+        if (!currentSlashState) return;
+        const { controller, fromPos, toPos, items } = currentSlashState;
+        const item = items[idx];
+        if (!item) return;
+        controller.replaceRange(fromPos, toPos, item.insert, item.cursorBack);
+        hideSlashMenu();
+    }
+
+    function applyFormatAction(controller, act) {
+        if (!act) return;
+        const wrapMap = {
+            bold: ['**', '**'],
+            italic: ['*', '*'],
+            underline: ['\\underline{', '}'],
+            code: ['`', '`'],
+            math: ['$', '$'],
+            'color-red': ['[color=red]', '[/color]'],
+            'color-gold': ['[color=gold]', '[/color]'],
+            'color-cyan': ['[color=cyan]', '[/color]'],
+            'color-purple': ['[color=purple]', '[/color]']
+        };
+        const pair = wrapMap[act];
+        if (pair) controller.wrapSelection(pair[0], pair[1]);
+    }
+
+    // --------------------------------------------------------------------------
+    // 5. CODEMIRROR 6 LAZY ESM LOADER
+    // --------------------------------------------------------------------------
+    let cm6Promise = null;
+    function loadCodeMirror6() {
+        if (cm6Promise) return cm6Promise;
+        const deps = '?deps=@codemirror/state@6.4.1,@codemirror/view@6.26.3,@codemirror/language@6.10.1';
+        cm6Promise = Promise.all([
+            import(`https://esm.sh/@codemirror/state@6.4.1`),
+            import(`https://esm.sh/@codemirror/view@6.26.3${deps}`),
+            import(`https://esm.sh/@codemirror/commands@6.5.0${deps}`),
+            import(`https://esm.sh/@codemirror/autocomplete@6.15.0${deps}`)
+        ]).then(([stateMod, viewMod, cmdMod, autoMod]) => ({
+            ...stateMod,
+            ...viewMod,
+            ...cmdMod,
+            ...autoMod
+        }));
+        return cm6Promise;
+    }
+
+    // --------------------------------------------------------------------------
+    // 6. ATTACH EDITOR INSTANCE
+    // --------------------------------------------------------------------------
+    const editorRegistry = new Map();
+
+    function attach(textareaId, options = {}) {
+        const textarea = document.getElementById(textareaId);
+        if (!textarea) return null;
+
+        // Tránh gắn trùng
+        if (textarea.dataset.smpVeAttached === '1') {
+            return editorRegistry.get(textareaId) || null;
+        }
+        textarea.dataset.smpVeAttached = '1';
+
+        const placeholder = options.placeholder || textarea.getAttribute('placeholder') || '';
+        const minHeight = options.minHeight || 92;
+
+        // Bọc giao diện tối giản ngay lập tức
+        const wrap = document.createElement('div');
+        wrap.className = 'smp-ve-wrap';
+        textarea.parentNode.insertBefore(wrap, textarea);
+        textarea.className = 'smp-ve-native';
+        textarea.style.minHeight = `${minHeight}px`;
+        wrap.appendChild(textarea);
+
+        const host = document.createElement('div');
+        host.className = 'smp-ve-host';
+        host.style.display = 'none';
+        wrap.appendChild(host);
+
+        let cmView = null;
+
+        const controller = {
+            textarea,
+            wrap,
+            getValue() {
+                return cmView ? cmView.state.doc.toString() : textarea.value;
+            },
+            setValue(val) {
+                const str = val == null ? '' : String(val);
+                textarea.value = str;
+                if (cmView) {
+                    const curLen = cmView.state.doc.length;
+                    cmView.dispatch({ changes: { from: 0, to: curLen, insert: str } });
+                }
+            },
+            focus() {
+                if (cmView) cmView.focus();
+                else textarea.focus();
+            },
+            wrapSelection(before, after) {
+                if (cmView) {
+                    const sel = cmView.state.selection.main;
+                    const selected = cmView.state.doc.sliceString(sel.from, sel.to);
+                    const insert = before + selected + after;
+                    const cursorPos = sel.empty
+                        ? sel.from + before.length
+                        : sel.from + insert.length;
+                    cmView.dispatch({
+                        changes: { from: sel.from, to: sel.to, insert },
+                        selection: { anchor: cursorPos }
+                    });
+                    cmView.focus();
+                } else {
+                    const start = textarea.selectionStart || 0;
+                    const end = textarea.selectionEnd || 0;
+                    const sel = textarea.value.slice(start, end);
+                    const insert = before + sel + after;
+                    textarea.value = textarea.value.slice(0, start) + insert + textarea.value.slice(end);
+                    const pos = start === end ? start + before.length : start + insert.length;
+                    textarea.focus();
+                    textarea.setSelectionRange(pos, pos);
+                }
+            },
+            replaceRange(from, to, insert, cursorBack = 0) {
+                if (cmView) {
+                    const anchor = from + insert.length - cursorBack;
+                    cmView.dispatch({
+                        changes: { from, to, insert },
+                        selection: { anchor }
+                    });
+                    cmView.focus();
+                }
+            }
+        };
+
+        editorRegistry.set(textareaId, controller);
+
+        // Nạp CodeMirror 6 và kích hoạt Live Visual Mode
+        loadCodeMirror6().then((CM) => {
+            if (!document.body.contains(textarea)) return;
+
+            class MathLiveWidget extends CM.WidgetType {
+                constructor(raw, inner, isBlock, fromPos, toPos) {
+                    super();
+                    this.raw = raw;
+                    this.inner = inner;
+                    this.isBlock = isBlock;
+                    this.fromPos = fromPos;
+                    this.toPos = toPos;
+                }
+                eq(other) {
+                    return other.raw === this.raw && other.isBlock === this.isBlock;
+                }
+                toDOM(view) {
+                    const el = document.createElement(this.isBlock ? 'div' : 'span');
+                    el.className = `smp-math-widget ${this.isBlock ? 'is-block' : ''}`;
+                    el.title = 'Bấm để sửa mã LaTeX';
+
+                    const cacheKey = `${this.isBlock ? 'B' : 'I'}::${this.inner}`;
+                    if (mathDomCache.has(cacheKey)) {
+                        el.appendChild(mathDomCache.get(cacheKey).cloneNode(true));
+                    } else if (window.MathJax && typeof window.MathJax.tex2chtmlPromise === 'function') {
+                        el.textContent = this.raw;
+                        window.MathJax.tex2chtmlPromise(this.inner, { display: this.isBlock })
+                            .then((node) => {
+                                mathDomCache.set(cacheKey, node.cloneNode(true));
+                                if (el.isConnected) {
+                                    el.textContent = '';
+                                    el.appendChild(node);
+                                }
+                            })
+                            .catch(() => { el.textContent = this.raw; });
+                    } else {
+                        el.textContent = this.raw;
+                    }
+
+                    // Bấm vào công thức để bung mã LaTeX sửa tiếp
+                    el.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        const targetPos = Math.min(view.state.doc.length, this.fromPos + (this.raw.startsWith('$$') || this.raw.startsWith('\\[') || this.raw.startsWith('\\(') ? 2 : 1));
+                        view.dispatch({ selection: { anchor: targetPos } });
+                        view.focus();
+                    });
+                    return el;
+                }
+                ignoreEvent() {
+                    return false;
+                }
+            }
+
+            function buildMathDecorations(view) {
+                const builder = new CM.RangeSetBuilder();
+                const docText = view.state.doc.toString();
+                const ranges = findMathRanges(docText);
+                const sel = view.state.selection.main;
+                const focused = view.hasFocus;
+
+                const decos = [];
+                for (const r of ranges) {
+                    const cursorInside = focused && (sel.from <= r.to && sel.to >= r.from);
+                    if (cursorInside) {
+                        // Đang sửa: tô màu cú pháp LaTeX
+                        decos.push({ from: r.from, to: r.from + r.delimLen, deco: CM.Decoration.mark({ class: 'cm-smp-math-delim' }) });
+                        const innerStart = r.from + r.delimLen;
+                        const innerEnd = r.to - r.delimLen;
+                        if (innerEnd > innerStart) {
+                            decos.push({ from: innerStart, to: innerEnd, deco: CM.Decoration.mark({ class: 'cm-smp-math-body' }) });
+                            const cmdRegex = /\\[a-zA-Z]+|[{}]/g;
+                            let cmMatch;
+                            while ((cmMatch = cmdRegex.exec(r.inner)) !== null) {
+                                const cFrom = innerStart + cmMatch.index;
+                                const cTo = cFrom + cmMatch[0].length;
+                                const cls = cmMatch[0].startsWith('\\') ? 'cm-smp-math-cmd' : 'cm-smp-math-brace';
+                                decos.push({ from: cFrom, to: cTo, deco: CM.Decoration.mark({ class: cls }) });
+                            }
+                        }
+                        decos.push({ from: r.to - r.delimLen, to: r.to, deco: CM.Decoration.mark({ class: 'cm-smp-math-delim' }) });
+                    } else {
+                        // Rời con trỏ: biên dịch Live Visual tại chỗ
+                        decos.push({
+                            from: r.from,
+                            to: r.to,
+                            deco: CM.Decoration.replace({
+                                widget: new MathLiveWidget(r.raw, r.inner, r.isBlock, r.from, r.to)
+                            })
+                        });
+                    }
+                }
+
+                decos.sort((a, b) => a.from - b.from || a.to - b.to);
+                for (const d of decos) {
+                    builder.add(d.from, d.to, d.deco);
+                }
+                return builder.finish();
+            }
+
+            const liveMathPlugin = CM.ViewPlugin.fromClass(class {
+                constructor(view) {
+                    this.decorations = buildMathDecorations(view);
+                }
+                update(update) {
+                    if (update.docChanged || update.selectionSet || update.focusChanged) {
+                        this.decorations = buildMathDecorations(update.view);
+                    }
+                }
+            }, {
+                decorations: v => v.decorations
+            });
+
+            // LaTeX Autocomplete (gõ \fr -> \frac{}{})
+            function smpLatexCompletionSource(context) {
+                const word = context.matchBefore(/\\[a-zA-Z]*/);
+                if (!word || (word.from === word.to && !context.explicit)) return null;
+                const q = word.text;
+                const options = LATEX_SNIPPETS
+                    .filter(s => s.text.startsWith(q))
+                    .map(s => ({
+                        label: s.text,
+                        detail: s.displayText.replace(s.text, '').replace(/^\s*-\s*/, ''),
+                        apply: (view, completion, from, to) => {
+                            const cursor = from + s.text.length - (s.offset || 0);
+                            view.dispatch({
+                                changes: { from, to, insert: s.text },
+                                selection: { anchor: cursor }
+                            });
+                        }
+                    }));
+                if (options.length === 0) return null;
+                return { from: word.from, options };
+            }
+
+            const syncAndUiListener = CM.EditorView.updateListener.of((update) => {
+                if (update.docChanged) {
+                    textarea.value = update.state.doc.toString();
+                    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                if (update.focusChanged) {
+                    wrap.classList.toggle('is-focused', update.view.hasFocus);
+                    if (!update.view.hasFocus) {
+                        setTimeout(() => { hideFloatToolbar(); hideSlashMenu(); }, 150);
+                    } else {
+                        activeController = controller;
+                    }
+                }
+                if (update.selectionSet || update.docChanged) {
+                    const sel = update.state.selection.main;
+                    if (!sel.empty && update.view.hasFocus) {
+                        activeController = controller;
+                        const c1 = update.view.coordsAtPos(sel.from);
+                        const c2 = update.view.coordsAtPos(sel.to);
+                        if (c1 && c2) {
+                            showFloatToolbarAt({
+                                left: Math.min(c1.left, c2.left),
+                                top: Math.min(c1.top, c2.top),
+                                bottom: Math.max(c1.bottom, c2.bottom),
+                                width: Math.abs(c2.left - c1.left) || 20
+                            });
+                        }
+                    } else {
+                        hideFloatToolbar();
+                    }
+
+                    // Kiểm tra Slash Command "/"
+                    if (sel.empty && update.view.hasFocus) {
+                        const line = update.state.doc.lineAt(sel.from);
+                        const before = line.text.slice(0, sel.from - line.from);
+                        const slashMatch = before.match(/(?:^|\s)\/([a-zA-Z0-9]*)$/);
+                        if (slashMatch) {
+                            const slashStart = sel.from - slashMatch[1].length - 1;
+                            const coords = update.view.coordsAtPos(sel.from);
+                            if (coords) {
+                                renderSlashMenu(controller, slashStart, sel.from, slashMatch[1], coords);
+                                return;
+                            }
+                        }
+                    }
+                    hideSlashMenu();
+                }
+            });
+
+            const keymapExt = CM.keymap.of([
+                { key: 'Mod-b', run: () => { applyFormatAction(controller, 'bold'); return true; } },
+                { key: 'Mod-i', run: () => { applyFormatAction(controller, 'italic'); return true; } },
+                { key: 'Mod-u', run: () => { applyFormatAction(controller, 'underline'); return true; } },
+                {
+                    key: 'ArrowDown',
+                    run: () => {
+                        if (!currentSlashState || !slashMenuEl.classList.contains('show')) return false;
+                        const items = slashMenuEl.querySelectorAll('.smp-slash-item');
+                        if (items.length === 0) return false;
+                        items[slashSelectedIdx]?.classList.remove('is-active');
+                        slashSelectedIdx = (slashSelectedIdx + 1) % items.length;
+                        items[slashSelectedIdx]?.classList.add('is-active');
+                        items[slashSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+                        return true;
+                    }
+                },
+                {
+                    key: 'ArrowUp',
+                    run: () => {
+                        if (!currentSlashState || !slashMenuEl.classList.contains('show')) return false;
+                        const items = slashMenuEl.querySelectorAll('.smp-slash-item');
+                        if (items.length === 0) return false;
+                        items[slashSelectedIdx]?.classList.remove('is-active');
+                        slashSelectedIdx = (slashSelectedIdx - 1 + items.length) % items.length;
+                        items[slashSelectedIdx]?.classList.add('is-active');
+                        items[slashSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+                        return true;
+                    }
+                },
+                {
+                    key: 'Enter',
+                    run: () => {
+                        if (currentSlashState && slashMenuEl.classList.contains('show')) {
+                            executeSlashItem(slashSelectedIdx);
+                            return true;
+                        }
+                        return false;
+                    }
+                },
+                {
+                    key: 'Escape',
+                    run: () => {
+                        if (currentSlashState && slashMenuEl.classList.contains('show')) {
+                            hideSlashMenu();
+                            return true;
+                        }
+                        return false;
+                    }
+                },
+                ...CM.defaultKeymap,
+                ...CM.historyKeymap,
+                ...CM.completionKeymap
+            ]);
+
+            const initialDoc = textarea.value || '';
+            const state = CM.EditorState.create({
+                doc: initialDoc,
+                extensions: [
+                    CM.history(),
+                    CM.EditorView.lineWrapping,
+                    CM.placeholder(placeholder),
+                    CM.autocompletion({
+                        override: [smpLatexCompletionSource],
+                        activateOnTyping: true
+                    }),
+                    liveMathPlugin,
+                    keymapExt,
+                    syncAndUiListener
+                ]
+            });
+
+            cmView = new CM.EditorView({ state, parent: host });
+            textarea.style.display = 'none';
+            textarea.removeAttribute('required'); // Tránh lỗi browser validation trên textarea bị ẩn
+            host.style.display = 'block';
+        }).catch((err) => {
+            console.warn('SMPRichEditor fallback to native textarea:', err);
+        });
+
+        return controller;
+    }
+
+    window.SMPRichEditor = {
+        attach,
+        get(id) { return editorRegistry.get(id) || null; },
+        getValue(id) {
+            const ed = editorRegistry.get(id);
+            if (ed) return ed.getValue();
+            const el = document.getElementById(id);
+            return el ? el.value : '';
+        },
+        setValue(id, val) {
+            const ed = editorRegistry.get(id);
+            if (ed) ed.setValue(val);
+            else {
+                const el = document.getElementById(id);
+                if (el) el.value = val == null ? '' : String(val);
+            }
+        }
+    };
+})();

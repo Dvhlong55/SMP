@@ -32,20 +32,9 @@
     <!-- CSS dùng chung -->
     <link rel="stylesheet" href="/core/css/shared.css?v=104">
     <link rel="stylesheet" href="/core/css/smp-template.css?v=5">
-    
-    <!-- CodeMirror 5 Core & Theme -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/stex/stex.min.js"></script>
-    <!-- CodeMirror Hint -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
-    
-    <!-- SMP LaTeX Core -->
-    <link rel="stylesheet" href="/tools/latex-v2/latex.css">
+    <link rel="stylesheet" href="/core/css/smp-rich-editor.css?v=1">
+
+    <!-- SMP LaTeX Core (snippets) -->
     <script src="/core/js/smp-latex-core.js"></script>
 
     <style>
@@ -398,14 +387,10 @@
                                 <input type="text" id="thread-custom-tags" class="form-control" placeholder="Thêm thẻ (nhấn Enter hoặc phẩy để thêm, vd: Định lý Miquel)">
                             </div>
                             <div class="form-group">
-                                <label>Nội dung — hỗ trợ LaTeX <code style="background:rgba(92,225,230,0.1);padding:1px 6px;border-radius:3px;color:var(--accent-cyan)">$...$</code> và <code style="background:rgba(92,225,230,0.1);padding:1px 6px;border-radius:3px;color:var(--accent-cyan)">$$...$$</code></label>
+                                <label>Nội dung — hỗ trợ LaTeX <code style="background:rgba(92,225,230,0.1);padding:1px 6px;border-radius:3px;color:var(--accent-cyan)">$...$</code> và <code style="background:rgba(92,225,230,0.1);padding:1px 6px;border-radius:3px;color:var(--accent-cyan)">$$...$$</code> (gõ <code style="background:rgba(92,225,230,0.1);padding:1px 6px;border-radius:3px;color:var(--accent-cyan)">/</code> để mở menu lệnh)</label>
                                 <div class="latex-editor-wrap">
                                     <textarea id="create-content" class="latex-textarea"
-                                        placeholder="Nhập nội dung bài viết. Gõ công thức bằng LaTeX: $x^2 + y^2 = z^2$ hoặc $$\int_0^1 x\,dx = \frac{1}{2}$$" required></textarea>
-                                </div>
-                                <button type="button" class="latex-preview-toggle" onclick="toggleForumPreview('create-content','create-preview')">▶ Xem preview LaTeX</button>
-                                <div class="latex-preview-box" id="create-preview">
-                                    <span style="opacity:0.4; font-style:italic; font-size:0.85rem;">Bắt đầu gõ rồi bấm preview...</span>
+                                        placeholder="Nhập nội dung bài viết. Gõ / để chèn công thức, bôi đen để định dạng..."></textarea>
                                 </div>
                             </div>
                             <div class="form-row-actions">
@@ -436,10 +421,8 @@
                             <div class="form-group">
                                 <label>Nội dung</label>
                                 <div class="latex-editor-wrap">
-                                    <textarea id="edit-thread-content" class="latex-textarea" required></textarea>
+                                    <textarea id="edit-thread-content" class="latex-textarea"></textarea>
                                 </div>
-                                <button type="button" class="latex-preview-toggle" onclick="toggleForumPreview('edit-thread-content','edit-thread-preview')">▶ Xem preview LaTeX</button>
-                                <div class="latex-preview-box" id="edit-thread-preview"></div>
                             </div>
                             <div class="form-row-actions">
                                 <button type="button" class="btn-secondary" onclick="document.getElementById('edit-thread-form-container').style.display='none'">Hủy</button>
@@ -460,10 +443,8 @@
                         <form id="create-reply-form" style="display:none;">
                             <div class="form-group">
                                 <div class="latex-editor-wrap">
-                                    <textarea id="reply-content" class="latex-textarea" placeholder="Viết bình luận... Hỗ trợ LaTeX: $x^2$, $$\frac{a}{b}$$" required></textarea>
+                                    <textarea id="reply-content" class="latex-textarea" placeholder="Viết bình luận... (gõ / để mở menu, bôi đen để định dạng)"></textarea>
                                 </div>
-                                <button type="button" class="latex-preview-toggle" onclick="toggleForumPreview('reply-content','reply-preview')">▶ Xem preview LaTeX</button>
-                                <div class="latex-preview-box" id="reply-preview"></div>
                             </div>
                             <div class="form-row-actions">
                                 <button type="submit" class="btn-primary" id="btn-submit-reply"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 6px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Gửi bình luận</button>
@@ -507,7 +488,8 @@
     <script src="/core/js/shared.js?v=58"></script>
     <script src="/core/js/saved.js?v=36"></script>
     <script src="/core/js/vector-search.js?v=3"></script>
-    <script src="/core/js/forum.js?v=17"></script>
+    <script src="/core/js/smp-rich-editor.js?v=1"></script>
+    <script src="/core/js/forum.js?v=18"></script>
 </body>
 </html>
 

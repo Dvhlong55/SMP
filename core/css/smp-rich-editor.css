@@ -1,0 +1,312 @@
+/* ==========================================================================
+   SMP RICH VISUAL EDITOR & RENDERER STYLES
+   Đồng bộ 3 chế độ: Hàn Lâm (Parchment), Tối (Dark), Sáng (Light)
+   ========================================================================== */
+
+.smp-ve-wrap {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--border-light, #e5dac4);
+    border-radius: 8px;
+    background: var(--card-bg, #fffdf7);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+body.dark-mode .smp-ve-wrap {
+    background: rgba(255, 255, 255, 0.025);
+    border-color: var(--border-light, #2e2e2e);
+}
+
+.smp-ve-wrap.is-focused {
+    border-color: var(--accent-cyan, #ab3334);
+}
+
+/* Fallback textarea trước khi CodeMirror 6 sẵn sàng */
+.smp-ve-wrap > textarea.smp-ve-native {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-dark, #201610);
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* CodeMirror 6 Host Container */
+.smp-ve-host {
+    width: 100%;
+    min-height: 92px;
+}
+
+.smp-ve-host .cm-editor {
+    background: transparent !important;
+    color: var(--text-dark, #201610);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    outline: none !important;
+}
+
+.smp-ve-host .cm-editor.cm-focused {
+    outline: none !important;
+}
+
+.smp-ve-host .cm-scroller {
+    padding: 10px 14px;
+    min-height: 92px;
+    max-height: 420px;
+    overflow-y: auto;
+    font-family: inherit;
+}
+
+.smp-ve-host .cm-content {
+    padding: 0;
+    caret-color: var(--accent-cyan, #ab3334);
+}
+
+.smp-ve-host .cm-line {
+    padding: 0;
+}
+
+.smp-ve-host .cm-placeholder {
+    color: var(--text-muted, #745f4d);
+    opacity: 0.65;
+    font-style: italic;
+}
+
+/* Tô màu cú pháp LaTeX khi con trỏ đang nằm trong công thức */
+.cm-smp-math-delim {
+    color: var(--accent-cyan, #ab3334);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+}
+
+.cm-smp-math-cmd {
+    color: #9b4dca;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92em;
+}
+body.dark-mode .cm-smp-math-cmd {
+    color: #c792ea;
+}
+body.parchment-mode .cm-smp-math-cmd {
+    color: #8b2635;
+}
+
+.cm-smp-math-brace {
+    color: var(--accent-gold, #c9933e);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.cm-smp-math-body {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92em;
+    background: rgba(128, 128, 128, 0.08);
+    border-radius: 3px;
+    padding: 1px 2px;
+}
+
+/* Live Visual Math Widget (khi con trỏ rời khỏi công thức) */
+.smp-math-widget {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 1px 5px;
+    margin: 0 2px;
+    border-radius: 4px;
+    cursor: text;
+    transition: background-color 0.15s ease;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.smp-math-widget:hover {
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.smp-math-widget.is-block {
+    display: block;
+    text-align: center;
+    padding: 8px 10px;
+    margin: 6px 0;
+}
+
+/* Floating Selection Toolbar (khi bôi đen chữ) */
+.smp-float-toolbar {
+    position: fixed;
+    z-index: 100050;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: var(--card-bg, #fffdf7);
+    border: 1px solid var(--border-light, #e5dac4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    user-select: none;
+}
+
+body.dark-mode .smp-float-toolbar {
+    background: #1f2228;
+    border-color: #323842;
+}
+
+.smp-float-toolbar.show {
+    display: inline-flex;
+}
+
+.smp-ft-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dark, #201610);
+    font-family: inherit;
+    font-size: 0.82rem;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.smp-ft-btn:hover {
+    background: var(--accent-cyan-dim, rgba(171, 51, 52, 0.12));
+    color: var(--accent-cyan, #ab3334);
+}
+
+.smp-ft-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border-light, #e5dac4);
+    margin: 0 3px;
+}
+
+.smp-ft-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(128, 128, 128, 0.35);
+    display: inline-block;
+}
+
+/* Slash Command Menu (gõ /) */
+.smp-slash-menu {
+    position: fixed;
+    z-index: 100060;
+    display: none;
+    flex-direction: column;
+    width: 240px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--card-bg, #fffdf7);
+    border: 1px solid var(--border-light, #e5dac4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .smp-slash-menu {
+    background: #1f2228;
+    border-color: #323842;
+}
+
+.smp-slash-menu.show {
+    display: flex;
+}
+
+.smp-slash-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-dark, #201610);
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.82rem;
+    transition: background-color 0.12s;
+}
+
+.smp-slash-item:hover,
+.smp-slash-item.is-active {
+    background: var(--accent-cyan-dim, rgba(171, 51, 52, 0.12));
+    color: var(--accent-cyan, #ab3334);
+}
+
+.smp-slash-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: rgba(128, 128, 128, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* CodeMirror 6 Autocomplete Tooltip Styling */
+.smp-ve-host .cm-tooltip-autocomplete {
+    background: var(--card-bg, #fffdf7) !important;
+    border: 1px solid var(--border-light, #e5dac4) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.78rem !important;
+    z-index: 100060 !important;
+}
+
+body.dark-mode .smp-ve-host .cm-tooltip-autocomplete {
+    background: #1f2228 !important;
+    border-color: #323842 !important;
+    color: #e8e8e8 !important;
+}
+
+.smp-ve-host .cm-tooltip-autocomplete ul li[aria-selected] {
+    background: var(--accent-cyan, #ab3334) !important;
+    color: #ffffff !important;
+}
+
+/* Rich Renderer Output Styles */
+.smp-rich-quote {
+    border-left: 3px solid var(--accent-cyan, #ab3334);
+    padding: 4px 12px;
+    margin: 8px 0;
+    color: var(--text-muted, #666);
+    background: rgba(128, 128, 128, 0.05);
+    border-radius: 0 4px 4px 0;
+}
+
+.smp-rich-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: rgba(128, 128, 128, 0.12);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.smp-color-red { color: #b93838; }
+.smp-color-gold { color: #b7791f; }
+.smp-color-cyan { color: #008b9e; }
+.smp-color-purple { color: #8e44ad; }
+
+body.dark-mode .smp-color-red { color: #ff6b6b; }
+body.dark-mode .smp-color-gold { color: #f1c40f; }
+body.dark-mode .smp-color-cyan { color: #5ce1e6; }
+body.dark-mode .smp-color-purple { color: #c792ea; }

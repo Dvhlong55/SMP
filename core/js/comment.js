@@ -381,10 +381,8 @@ function renderCommentsSection(postId, comments, container) {
             <h4 class="comment-form-title">Để lại bình luận</h4>
             <div class="comment-error-msg" id="comment-form-error"></div>
             <form class="comment-form" onsubmit="handleSubmitComment(event, '${postId}')">
-                <textarea id="comment-textarea" placeholder="Nhập bình luận của bạn..." required></textarea>
-                <button type="button" class="latex-preview-toggle" onclick="toggleCommentPreview('comment-textarea', 'comment-preview')">Xem preview LaTeX</button>
-                <div class="latex-preview-box" id="comment-preview" style="margin-bottom: 12px;"></div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
+                <textarea id="comment-textarea" placeholder="Nhập bình luận của bạn... (gõ / để mở menu, bôi đen để định dạng)"></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
                     <span style="font-size: 0.8rem; color: var(--text-muted);">Bình luận với tên: <strong style="color: var(--accent-cyan);">${escapeHTML(currentUsername)}</strong></span>
                     <button type="submit" class="comment-submit-btn">Gửi Bình Luận</button>
                 </div>
@@ -411,6 +409,12 @@ function renderCommentsSection(postId, comments, container) {
             </div>
         </div>
     `;
+    if (window.SMPRichEditor && document.getElementById('comment-textarea')) {
+        window.SMPRichEditor.attach('comment-textarea', {
+            minHeight: 96,
+            placeholder: 'Nhập bình luận của bạn... (gõ / để mở menu, bôi đen để định dạng)'
+        });
+    }
     if (window.MathJax && window.MathJax.typesetClear && window.MathJax.typesetPromise) {
         try {
             window.MathJax.typesetClear([container]);
@@ -428,8 +432,14 @@ async function handleSubmitComment(event, postId) {
     const errorMsg = document.getElementById('comment-form-error');
     const submitBtn = event.target.querySelector('.comment-submit-btn');
     
-    const content = textarea.value.trim();
-    if (!content) return;
+    const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('comment-textarea') : (textarea ? textarea.value : '')).trim();
+    if (!content) {
+        if (errorMsg) {
+            errorMsg.innerText = 'Vui lòng nhập nội dung bình luận.';
+            errorMsg.style.display = 'block';
+        }
+        return;
+    }
     
     const token = localStorage.getItem('smp_access_token');
     if (!token) return;
@@ -546,6 +556,9 @@ function parseLatexTextCommands(text) {
 
 function renderLatexText(text) {
     if (!text) return '';
+    if (window.SMPRichRenderer) {
+        return window.SMPRichRenderer.render(text);
+    }
     return parseLatexTextCommands(escapeHTML(text));
 }
 
@@ -593,9 +606,17 @@ window.handleLikeComment = handleLikeComment;
 function replyToCommentAuthor(username) {
     const textarea = document.getElementById('comment-textarea');
     if (!textarea) return;
-    
-    textarea.value += (textarea.value ? ' ' : '') + '@' + username + ' ';
-    textarea.focus();
+
+    const currentVal = window.SMPRichEditor ? window.SMPRichEditor.getValue('comment-textarea') : textarea.value;
+    const nextVal = currentVal + (currentVal ? ' ' : '') + '@' + username + ' ';
+    if (window.SMPRichEditor) {
+        window.SMPRichEditor.setValue('comment-textarea', nextVal);
+        const ctrl = window.SMPRichEditor.get('comment-textarea');
+        if (ctrl && ctrl.focus) ctrl.focus();
+    } else {
+        textarea.value = nextVal;
+        textarea.focus();
+    }
 }
 
 window.replyToCommentAuthor = replyToCommentAuthor;
