@@ -310,3 +310,16 @@ body.dark-mode .smp-color-red { color: #ff6b6b; }
 body.dark-mode .smp-color-gold { color: #f1c40f; }
 body.dark-mode .smp-color-cyan { color: #5ce1e6; }
 body.dark-mode .smp-color-purple { color: #c792ea; }
+
+/* ===== Live Markdown (?n k? hi?u ð?nh d?ng) ===== */
+.cm-smp-md-bold { font-weight: 700; }
+.cm-smp-md-italic { font-style: italic; }
+.cm-smp-md-underline { text-decoration: underline; text-underline-offset: 2px; }
+.cm-smp-md-code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: rgba(128,128,128,0.12); border-radius: 4px; padding: 1px 4px; }
+.cm-smp-md-marker { opacity: 0.4; font-weight: 400; font-style: normal; }
+.cm-line.cm-smp-md-quote { border-left: 3px solid var(--accent-gold, #c9a227); padding-left: 10px !important; opacity: 0.9; }
+
+
+.cm-smp-md-box { background: rgba(128,128,128,0.08); border-radius: 4px; }
+.smp-graybox { background: rgba(128,128,128,0.08); border-radius: 8px; padding: 12px 16px; }
+

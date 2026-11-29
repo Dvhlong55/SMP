@@ -57,7 +57,7 @@
         let protectedText = String(rawText).replace(mathRegex, (match) => {
             const idx = mathPlaceholders.length;
             mathPlaceholders.push(escapeHTML(match));
-            return `@@SMP_MATH_${idx}@@`;
+            return `\uE000${idx}\uE001`; // ký tự Private Use, không đụng regex @mention / markdown
         });
 
         // 2. Escape HTML phần văn bản thường & xử lý \textbf, \textit, \underline
@@ -96,13 +96,13 @@
         });
 
         // 9. [smp-box]...[/smp-box]
-        parsed = parsed.replace(/\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, '<div class="smp-callout-box" style="background:rgba(128,128,128,0.07);border-radius:8px;padding:12px 16px;margin:10px 0;">$1</div>');
+        parsed = parsed.replace(/\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, '<div class="smp-graybox" style="margin: 12px 0 18px;">$1</div>');
 
         // 10. Chuyển \n thành <br> (trừ sau thẻ block)
         parsed = parsed.replace(/\n/g, '<br>');
 
         // 11. Khôi phục công thức LaTeX
-        parsed = parsed.replace(/@@SMP_MATH_(\d+)@@/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
+        parsed = parsed.replace(/\uE000(\d+)\uE001/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
 
         return parsed;
     }
@@ -197,6 +197,57 @@
     let slashMenuEl = null;
     let slashSelectedIdx = 0;
     let currentSlashState = null;
+
+    // Tìm các vùng định dạng (Markdown / lệnh LaTeX văn bản / màu) để ẩn ký hiệu khi soạn
+    const MARKUP_PATTERNS = [
+        { re: /\*\*(?=\S)([^*\n]+?)\*\*/g, open: () => 2, close: 2, cls: () => 'cm-smp-md-bold' },
+        { re: /(?<![*\\])\*(?=[^\s*])([^*\n]+?)(?<=\S)\*(?!\*)/g, open: () => 1, close: 1, cls: () => 'cm-smp-md-italic' },
+        { re: /`([^`\n]+)`/g, open: () => 1, close: 1, cls: () => 'cm-smp-md-code' },
+        { re: /\\textbf\{([^{}\n]*)\}/g, open: () => 8, close: 1, cls: () => 'cm-smp-md-bold' },
+        { re: /\\textit\{([^{}\n]*)\}/g, open: () => 8, close: 1, cls: () => 'cm-smp-md-italic' },
+        { re: /\\emph\{([^{}\n]*)\}/g, open: () => 6, close: 1, cls: () => 'cm-smp-md-italic' },
+        { re: /\\underline\{([^{}\n]*)\}/g, open: () => 11, close: 1, cls: () => 'cm-smp-md-underline' },
+        { re: /\[color=(red|gold|cyan|purple)\]([\s\S]*?)\[\/color\]/gi, open: (m) => 8 + m[1].length, close: 8, cls: (m) => `smp-color-${m[1].toLowerCase()}` },
+        { re: /\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, open: () => 9, close: 10, cls: () => 'cm-smp-md-box' }
+    ];
+
+    // tex2chtmlPromise tạo node nhưng không tự cập nhật CSS font của CHTML -> công thức bị vô hình
+    let mjStyleTimer = null;
+    function refreshMathJaxStyles() {
+        clearTimeout(mjStyleTimer);
+        mjStyleTimer = setTimeout(() => {
+            try {
+                if (!window.MathJax || typeof window.MathJax.chtmlStylesheet !== 'function') return;
+                const sheet = window.MathJax.chtmlStylesheet();
+                const old = document.getElementById(sheet.id || 'MJX-CHTML-styles');
+                if (old && old !== sheet) old.replaceWith(sheet);
+                else if (!old) document.head.appendChild(sheet);
+            } catch (e) { /* bỏ qua */ }
+        }, 30);
+    }
+
+    function findMarkupRanges(text, mathRanges) {
+        const overlapsMath = (from, to) => mathRanges.some(r => from < r.to && to > r.from);
+        const found = [];
+        for (const p of MARKUP_PATTERNS) {
+            p.re.lastIndex = 0;
+            let m;
+            while ((m = p.re.exec(text)) !== null) {
+                const from = m.index;
+                const to = from + m[0].length;
+                const openLen = p.open(m);
+                if (to - from <= openLen + p.close) continue; // nội dung rỗng
+                // Cho phép công thức nằm bên trong, nhưng ký hiệu đóng/mở không được nằm trong công thức
+                if (overlapsMath(from, from + openLen) || overlapsMath(to - p.close, to)) continue;
+                // Bỏ các vùng giao nhau một phần với vùng đã nhận (chỉ cho phép lồng nhau hoặc tách rời)
+                const conflict = found.some(f => (from < f.to && to > f.from) &&
+                    !((from >= f.from && to <= f.to) || (f.from >= from && f.to <= to)));
+                if (conflict) continue;
+                found.push({ from, to, openLen, closeLen: p.close, cls: p.cls(m) });
+            }
+        }
+        return found;
+    }
 
     function ensurePopups() {
         if (!floatToolbarEl) {
@@ -461,6 +512,7 @@
                                     el.textContent = '';
                                     el.appendChild(node);
                                 }
+                                refreshMathJaxStyles();
                             })
                             .catch(() => { el.textContent = this.raw; });
                     } else {
@@ -520,11 +572,38 @@
                     }
                 }
 
-                decos.sort((a, b) => a.from - b.from || a.to - b.to);
-                for (const d of decos) {
-                    builder.add(d.from, d.to, d.deco);
+                // Định dạng chữ: ẩn ký hiệu **, *, `, \textbf{...}, [color=...] khi con trỏ ở ngoài
+                const hideMarker = CM.Decoration.replace({});
+                const dimMarker = CM.Decoration.mark({ class: 'cm-smp-md-marker' });
+                for (const mk of findMarkupRanges(docText, ranges)) {
+                    const cursorInside = focused && (sel.from <= mk.to && sel.to >= mk.from);
+                    const marker = cursorInside ? dimMarker : hideMarker;
+                    const innerFrom = mk.from + mk.openLen;
+                    const innerTo = mk.to - mk.closeLen;
+                    decos.push({ from: mk.from, to: innerFrom, deco: marker });
+                    // Không tô đè lên widget công thức (tránh giao nhau với replace)
+                    let segStart = innerFrom;
+                    for (const r of ranges) {
+                        if (r.to <= segStart || r.from >= innerTo) continue;
+                        if (r.from > segStart) decos.push({ from: segStart, to: r.from, deco: CM.Decoration.mark({ class: mk.cls }) });
+                        segStart = Math.max(segStart, r.to);
+                    }
+                    if (innerTo > segStart) decos.push({ from: segStart, to: innerTo, deco: CM.Decoration.mark({ class: mk.cls }) });
+                    decos.push({ from: innerTo, to: mk.to, deco: marker });
                 }
-                return builder.finish();
+
+                // Trích dẫn "> " đầu dòng
+                for (let i = 1; i <= view.state.doc.lines; i++) {
+                    const line = view.state.doc.line(i);
+                    const qm = /^>\s?/.exec(line.text);
+                    if (!qm || line.text.length <= qm[0].length) continue;
+                    if (ranges.some(r => line.from < r.to && line.from + qm[0].length > r.from)) continue;
+                    const onLine = focused && sel.from <= line.to && sel.to >= line.from;
+                    decos.push({ from: line.from, to: line.from, deco: CM.Decoration.line({ class: 'cm-smp-md-quote' }) });
+                    decos.push({ from: line.from, to: line.from + qm[0].length, deco: onLine ? dimMarker : hideMarker });
+                }
+
+                return CM.Decoration.set(decos.map(d => d.deco.range(d.from, d.to)), true);
             }
 
             const liveMathPlugin = CM.ViewPlugin.fromClass(class {
