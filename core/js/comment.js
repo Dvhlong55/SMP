@@ -160,21 +160,29 @@ function initSmpComments() {
         }
         .comment-submit-btn {
             background: var(--accent-cyan);
-            color: #111;
-            padding: 9px 24px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            border-radius: 6px;
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
             border: none;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.8rem;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.25s ease;
+        }
+        body.dark-mode .comment-submit-btn {
+            color: #111;
         }
         .comment-submit-btn:hover {
             background: var(--accent-gold);
             transform: translateY(-1px);
+        }
+        .comment-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: default;
+            transform: none;
         }
         .comment-login-promo {
             text-align: center;
@@ -383,9 +391,8 @@ function renderCommentsSection(postId, comments, container) {
             <div class="comment-error-msg" id="comment-form-error"></div>
             <form class="comment-form" onsubmit="handleSubmitComment(event, '${postId}')">
                 <textarea id="comment-textarea" placeholder="Nhập bình luận của bạn... (gõ / để mở menu, bôi đen để định dạng)"></textarea>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">Bình luận với tên: <strong style="color: var(--accent-cyan);">${escapeHTML(currentUsername)}</strong></span>
-                    <button type="submit" class="comment-submit-btn">Gửi Bình Luận</button>
+                <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 10px;">
+                    <button type="submit" class="comment-submit-btn" title="Gửi bình luận" aria-label="Gửi bình luận"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
                 </div>
             </form>
         `;
@@ -447,7 +454,7 @@ async function handleSubmitComment(event, postId) {
     
     // Disable form submission state
     submitBtn.disabled = true;
-    submitBtn.innerText = 'Đang gửi...';
+    submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin360 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
     if (errorMsg) errorMsg.style.display = 'none';
     
     try {
@@ -477,7 +484,7 @@ async function handleSubmitComment(event, postId) {
         }
     } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Gửi Bình Luận';
+        submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>';
     }
 }
 

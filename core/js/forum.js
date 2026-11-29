@@ -1067,7 +1067,7 @@ function setupFormHandlers() {
         const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('reply-content') : document.getElementById('reply-content').value).trim();
         if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
         const btn = document.getElementById('btn-submit-reply');
-        btn.disabled = true; btn.innerText = 'Đang gửi...';
+        btn.disabled = true; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin360 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
         try {
             const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === currentThreadId);
             if (isCurated) {
@@ -1097,7 +1097,7 @@ function setupFormHandlers() {
             if (prev) prev.classList.remove('active');
             openThread(currentThreadId);
         } catch (err) { alert(err.message); }
-        finally { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 6px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Gửi bình luận'; }
+        finally { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'; }
     });
 
     // Save reply edit
