@@ -31,9 +31,9 @@ body.dark-mode .smp-ve-wrap {
     outline: none;
     background: transparent;
     color: var(--text-dark, #201610);
-    font-family: inherit;
-    font-size: 0.94rem;
-    line-height: 1.7;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.02rem;
+    line-height: 1.75;
     resize: vertical;
     box-sizing: border-box;
 }
@@ -47,8 +47,8 @@ body.dark-mode .smp-ve-wrap {
 .smp-ve-host .cm-editor {
     background: transparent !important;
     color: var(--text-dark, #201610);
-    font-family: inherit;
-    font-size: 0.95rem;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.02rem;
     line-height: 1.75;
     outline: none !important;
 }
@@ -62,7 +62,7 @@ body.dark-mode .smp-ve-wrap {
     min-height: 92px;
     max-height: 420px;
     overflow-y: auto;
-    font-family: inherit;
+    font-family: "Times New Roman", Times, serif;
 }
 
 .smp-ve-host .cm-content {
@@ -311,7 +311,7 @@ body.dark-mode .smp-color-gold { color: #f1c40f; }
 body.dark-mode .smp-color-cyan { color: #5ce1e6; }
 body.dark-mode .smp-color-purple { color: #c792ea; }
 
-/* ===== Live Markdown (?n k? hi?u ð?nh d?ng) ===== */
+/* ===== Live Markdown (?n k? hi?u ï¿½?nh d?ng) ===== */
 .cm-smp-md-bold { font-weight: 700; }
 .cm-smp-md-italic { font-style: italic; }
 .cm-smp-md-underline { text-decoration: underline; text-underline-offset: 2px; }
@@ -324,7 +324,7 @@ body.dark-mode .smp-color-purple { color: #c792ea; }
 .smp-graybox { background: rgba(128,128,128,0.08); border-radius: 8px; padding: 12px 16px; }
 
 
-/* ===== Mobile: thanh công c? dính trên bàn phím ===== */
+/* ===== Mobile: thanh cï¿½ng c? dï¿½nh trï¿½n bï¿½n phï¿½m ===== */
 .smp-float-toolbar.is-docked { position: fixed; right: 8px; width: auto; max-width: calc(100vw - 16px); overflow-x: auto; justify-content: space-between; -webkit-overflow-scrolling: touch; }
 .smp-float-toolbar.is-docked .smp-ft-btn { min-width: 40px; min-height: 40px; flex: 0 0 auto; }
 @media (pointer: coarse) { .smp-slash-menu { overflow-y: auto; -webkit-overflow-scrolling: touch; } .smp-slash-item { min-height: 44px; } .smp-ve-host .cm-content, .smp-ve-native { font-size: 16px; } }

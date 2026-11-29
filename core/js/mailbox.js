@@ -24,10 +24,17 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
         
-        // LaTeX preview listeners
+        // Gắn trình soạn thảo Live Visual cho ô lời giải
         const textarea = document.getElementById('sol-content');
         if (textarea) {
-            textarea.addEventListener('input', debounce(updatePreview, 600));
+            if (window.SMPRichEditor) {
+                window.SMPRichEditor.attach('sol-content', {
+                    minHeight: 130,
+                    placeholder: 'Nhập lời giải của bạn... (gõ / để chèn công thức, bôi đen để định dạng)'
+                });
+            } else {
+                textarea.addEventListener('input', debounce(updatePreview, 600));
+            }
         }
     }, 100);
 });
@@ -106,7 +113,7 @@ async function sendSolution() {
     const fb      = fbEl ? fbEl.value.trim() : '';
     
     const problem = document.getElementById('sol-problem').value;
-    const content = document.getElementById('sol-content').value.trim();
+    const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('sol-content') : document.getElementById('sol-content').value).trim();
     const fileInput = document.getElementById('sol-images');
 
     if (!name || !contact || !problem || !content || (fbEl && !fb)) {
@@ -165,7 +172,8 @@ async function sendSolution() {
             document.getElementById('sol-name').value    = '';
             document.getElementById('sol-contact').value = '';
             document.getElementById('sol-problem').value = '';
-            document.getElementById('sol-content').value = '';
+            if (window.SMPRichEditor) window.SMPRichEditor.setValue('sol-content', '');
+            else document.getElementById('sol-content').value = '';
             if (fileInput) fileInput.value = '';
             document.getElementById('file-names').innerHTML = '';
         } else {

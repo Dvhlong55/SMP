@@ -91,8 +91,9 @@ function initSmpComments() {
             color: var(--text-muted);
         }
         .comment-content {
-            font-size: 0.92rem;
-            line-height: 1.6;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.04rem;
+            line-height: 1.8;
             color: var(--text-dark);
             white-space: pre-line;
             word-break: break-word;

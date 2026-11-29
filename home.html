@@ -23,6 +23,7 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="stylesheet" href="/core/css/shared.css?v=104">
     <link rel="stylesheet" href="/core/css/mailbox.css">
+    <link rel="stylesheet" href="/core/css/smp-rich-editor.css?v=4">
     <style>
         /* Featured post hero (sized to match post cards below) */
         .featured-hero {
@@ -1014,13 +1015,7 @@
 
                                             <div class="mailbox-field">
                                                 <label class="mailbox-label" for="sol-content">Lời giải <span class="req">*</span></label>
-                                                <textarea id="sol-content" class="mailbox-textarea"></textarea>
-                                                <div class="latex-preview-wrap">
-                                                    <button type="button" class="latex-preview-toggle" id="preview-toggle" onclick="togglePreview()">▶ Xem trước LaTeX</button>
-                                                    <div class="latex-preview-box" id="latex-preview">
-                                                        <span class="latex-preview-empty">Bắt đầu gõ để xem preview...</span>
-                                                    </div>
-                                                </div>
+                                                <textarea id="sol-content" class="mailbox-textarea" placeholder="Nhập lời giải của bạn... (gõ / để chèn công thức, bôi đen để định dạng)"></textarea>
                                             </div>
 
                                             <div class="mailbox-bottom-bar">
@@ -1056,7 +1051,9 @@
     <script src="/core/js/sidebar-data.js?v=99"></script>
     <script src="/core/js/layout.js?v=111"></script>
     <script src="/core/js/shared.js?v=57"></script>
-    <script src="/core/js/mailbox.js"></script>
+    <script src="/core/js/smp-latex-core.js"></script>
+    <script src="/core/js/smp-rich-editor.js?v=3"></script>
+    <script src="/core/js/mailbox.js?v=2"></script>
     <script>
         // === DAILY CHALLENGE INTERACTION ===
         let answerVisible = false;
