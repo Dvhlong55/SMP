@@ -200,7 +200,8 @@
 
     // Tìm các vùng định dạng (Markdown / lệnh LaTeX văn bản / màu) để ẩn ký hiệu khi soạn
     const MARKUP_PATTERNS = [
-        { re: /\*\*(?=\S)([^*\n]+?)\*\*/g, open: () => 2, close: 2, cls: () => 'cm-smp-md-bold' },
+        { re: /(?<!\*)\*\*\*(?=[^\s*])([^*\n]+?)\*\*\*(?!\*)/g, open: () => 3, close: 3, cls: () => 'cm-smp-md-bold cm-smp-md-italic' },
+        { re: /(?<!\*)\*\*(?=[^\s*])([^*\n]+?)\*\*(?!\*)/g, open: () => 2, close: 2, cls: () => 'cm-smp-md-bold' },
         { re: /(?<![*\\])\*(?=[^\s*])([^*\n]+?)(?<=\S)\*(?!\*)/g, open: () => 1, close: 1, cls: () => 'cm-smp-md-italic' },
         { re: /`([^`\n]+)`/g, open: () => 1, close: 1, cls: () => 'cm-smp-md-code' },
         { re: /\\textbf\{([^{}\n]*)\}/g, open: () => 8, close: 1, cls: () => 'cm-smp-md-bold' },
@@ -265,20 +266,22 @@
                 <button type="button" class="smp-ft-btn" data-act="color-cyan" title="Màu xanh ngọc"><span class="smp-ft-color-dot" style="background:#009eb3;"></span></button>
                 <button type="button" class="smp-ft-btn" data-act="color-purple" title="Màu tím"><span class="smp-ft-color-dot" style="background:#8e44ad;"></span></button>
             `;
-            floatToolbarEl.addEventListener('mousedown', (e) => {
-                e.preventDefault(); // Không làm mất selection khi bấm nút
+            floatToolbarEl.addEventListener('pointerdown', (e) => {
+                e.preventDefault(); // Không làm mất selection / không đóng bàn phím khi bấm nút
                 const btn = e.target.closest('.smp-ft-btn');
                 if (!btn || !activeController) return;
                 applyFormatAction(activeController, btn.dataset.act);
-                hideFloatToolbar();
+                // Giữ thanh công cụ nếu vẫn còn vùng chọn (bộ lắng nghe selection sẽ tự ẩn khi hết chọn)
             });
+            floatToolbarEl.addEventListener('mousedown', (e) => e.preventDefault());
             document.body.appendChild(floatToolbarEl);
         }
 
         if (!slashMenuEl) {
             slashMenuEl = document.createElement('div');
             slashMenuEl.className = 'smp-slash-menu';
-            slashMenuEl.addEventListener('mousedown', (e) => {
+            slashMenuEl.addEventListener('mousedown', (e) => e.preventDefault());
+            slashMenuEl.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 const itemBtn = e.target.closest('.smp-slash-item');
                 if (!itemBtn || !currentSlashState) return;
@@ -289,6 +292,31 @@
         }
     }
 
+    // --- Mobile: vùng nhìn thấy thật (trừ bàn phím ảo) ---
+    const IS_TOUCH = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    function getViewport() {
+        const vv = window.visualViewport;
+        if (vv) return { top: vv.offsetTop, left: vv.offsetLeft, width: vv.width, height: vv.height };
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+    }
+    // Trên điện thoại: thanh công cụ dính ngay trên bàn phím ảo, không đè menu chọn chữ của hệ điều hành
+    function placeDockedToolbar() {
+        if (!floatToolbarEl) return;
+        const vp = getViewport();
+        floatToolbarEl.style.left = `${vp.left + 8}px`;
+        floatToolbarEl.style.top = `${vp.top + vp.height - (floatToolbarEl.offsetHeight || 44) - 8}px`;
+    }
+    if (window.visualViewport) {
+        const onVV = () => {
+            if (IS_TOUCH && floatToolbarEl && floatToolbarEl.classList.contains('show')) placeDockedToolbar();
+            if (slashMenuEl && slashMenuEl.classList.contains('show')) hideSlashMenu();
+        };
+        window.visualViewport.addEventListener('resize', onVV);
+        window.visualViewport.addEventListener('scroll', () => {
+            if (IS_TOUCH && floatToolbarEl && floatToolbarEl.classList.contains('show')) placeDockedToolbar();
+        });
+    }
+
     function hideFloatToolbar() {
         if (floatToolbarEl) floatToolbarEl.classList.remove('show');
     }
@@ -297,12 +325,18 @@
         ensurePopups();
         if (!rect) return;
         floatToolbarEl.classList.add('show');
+        if (IS_TOUCH) {
+            floatToolbarEl.classList.add('is-docked');
+            placeDockedToolbar();
+            return;
+        }
+        const vp = getViewport();
         const tw = floatToolbarEl.offsetWidth || 260;
         const th = floatToolbarEl.offsetHeight || 36;
         let left = rect.left + (rect.width / 2) - (tw / 2);
-        left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
+        left = Math.max(vp.left + 8, Math.min(vp.left + vp.width - tw - 8, left));
         let top = rect.top - th - 8;
-        if (top < 8) top = rect.bottom + 8;
+        if (top < vp.top + 8) top = rect.bottom + 8;
         floatToolbarEl.style.left = `${left}px`;
         floatToolbarEl.style.top = `${top}px`;
     }
@@ -332,13 +366,16 @@
         `).join('');
         slashMenuEl.classList.add('show');
 
+        const vp = getViewport();
+        // Trên màn nhỏ: giới hạn chiều cao theo vùng còn lại phía trên/dưới con trỏ
+        const spaceBelow = vp.top + vp.height - coords.bottom - 12;
+        const spaceAbove = coords.top - vp.top - 12;
+        const placeBelow = spaceBelow >= 160 || spaceBelow >= spaceAbove;
+        slashMenuEl.style.maxHeight = `${Math.max(120, Math.min(300, placeBelow ? spaceBelow : spaceAbove))}px`;
         const mw = slashMenuEl.offsetWidth || 240;
         const mh = slashMenuEl.offsetHeight || 220;
-        let left = Math.max(8, Math.min(window.innerWidth - mw - 8, coords.left));
-        let top = coords.bottom + 6;
-        if (top + mh > window.innerHeight - 10) {
-            top = Math.max(8, coords.top - mh - 6);
-        }
+        const left = Math.max(vp.left + 8, Math.min(vp.left + vp.width - mw - 8, coords.left));
+        const top = placeBelow ? coords.bottom + 6 : Math.max(vp.top + 8, coords.top - mh - 6);
         slashMenuEl.style.left = `${left}px`;
         slashMenuEl.style.top = `${top}px`;
     }
@@ -375,18 +412,25 @@
     let cm6Promise = null;
     function loadCodeMirror6() {
         if (cm6Promise) return cm6Promise;
+        const merge = ([stateMod, viewMod, cmdMod, autoMod]) => ({ ...stateMod, ...viewMod, ...cmdMod, ...autoMod });
+        // 1) Bản tự host (cache được bởi service worker, chạy offline)
+        const local = () => Promise.all([
+            import('/core/vendor/cm6/state.mjs'),
+            import('/core/vendor/cm6/view.mjs'),
+            import('/core/vendor/cm6/commands.mjs'),
+            import('/core/vendor/cm6/autocomplete.mjs')
+        ]);
+        // 2) Dự phòng: CDN esm.sh
         const deps = '?deps=@codemirror/state@6.4.1,@codemirror/view@6.26.3,@codemirror/language@6.10.1';
-        cm6Promise = Promise.all([
+        const cdn = () => Promise.all([
             import(`https://esm.sh/@codemirror/state@6.4.1`),
             import(`https://esm.sh/@codemirror/view@6.26.3${deps}`),
             import(`https://esm.sh/@codemirror/commands@6.5.0${deps}`),
             import(`https://esm.sh/@codemirror/autocomplete@6.15.0${deps}`)
-        ]).then(([stateMod, viewMod, cmdMod, autoMod]) => ({
-            ...stateMod,
-            ...viewMod,
-            ...cmdMod,
-            ...autoMod
-        }));
+        ]);
+        cm6Promise = local()
+            .catch((err) => { console.warn('SMPRichEditor: local CM6 failed, using CDN', err); return cdn(); })
+            .then(merge);
         return cm6Promise;
     }
 
@@ -444,14 +488,50 @@
             wrapSelection(before, after) {
                 if (cmView) {
                     const sel = cmView.state.selection.main;
-                    const selected = cmView.state.doc.sliceString(sel.from, sel.to);
+                    const doc = cmView.state.doc;
+                    const selected = doc.sliceString(sel.from, sel.to);
+                    // Bật/tắt: nếu đã được bọc sẵn (ký hiệu ở ngay ngoài hoặc ngay trong vùng chọn) thì gỡ ra
+                    const outerBefore = doc.sliceString(Math.max(0, sel.from - before.length), sel.from);
+                    const outerAfter = doc.sliceString(sel.to, Math.min(doc.length, sel.to + after.length));
+                    // Với "*" (nghiêng): đếm số sao liền kề, tránh nhầm "**đậm**" là đang nghiêng
+                    const countRun = (pos, dir) => {
+                        let n = 0;
+                        while (pos >= 0 && pos < doc.length && doc.sliceString(pos, pos + 1) === '*') { n++; pos += dir; }
+                        return n;
+                    };
+                    let isWrapped = outerBefore === before && outerAfter === after;
+                    if (isWrapped && before === '*') {
+                        const l = countRun(sel.from - 1, -1), r = countRun(sel.to, 1);
+                        isWrapped = (l === 1 || l === 3) && (r === 1 || r === 3);
+                    }
+                    if (!sel.empty && isWrapped) {
+                        cmView.dispatch({
+                            changes: [
+                                { from: sel.from - before.length, to: sel.from, insert: '' },
+                                { from: sel.to, to: sel.to + after.length, insert: '' }
+                            ],
+                            selection: { anchor: sel.from - before.length, head: sel.to - before.length }
+                        });
+                        cmView.focus();
+                        return;
+                    }
+                    if (selected.length > before.length + after.length && selected.startsWith(before) && selected.endsWith(after)) {
+                        const inner = selected.slice(before.length, selected.length - after.length);
+                        cmView.dispatch({
+                            changes: { from: sel.from, to: sel.to, insert: inner },
+                            selection: { anchor: sel.from, head: sel.from + inner.length }
+                        });
+                        cmView.focus();
+                        return;
+                    }
                     const insert = before + selected + after;
-                    const cursorPos = sel.empty
-                        ? sel.from + before.length
-                        : sel.from + insert.length;
+                    // Giữ vùng chọn trên phần chữ để có thể bấm tiếp định dạng khác (vd: đậm rồi nghiêng)
+                    const selection = sel.empty
+                        ? { anchor: sel.from + before.length }
+                        : { anchor: sel.from + before.length, head: sel.from + before.length + selected.length };
                     cmView.dispatch({
                         changes: { from: sel.from, to: sel.to, insert },
-                        selection: { anchor: cursorPos }
+                        selection
                     });
                     cmView.focus();
                 } else {
@@ -768,6 +848,24 @@
             host.style.display = 'block';
         }).catch((err) => {
             console.warn('SMPRichEditor fallback to native textarea:', err);
+            // Dự phòng cuối: textarea thường + bản xem trước tự cập nhật bên dưới (không lộ ký hiệu)
+            const preview = document.createElement('div');
+            preview.className = 'smp-ve-fallback-preview';
+            wrap.appendChild(preview);
+            let t = null;
+            const update = () => {
+                clearTimeout(t);
+                t = setTimeout(() => {
+                    const v = textarea.value.trim();
+                    preview.style.display = v ? 'block' : 'none';
+                    preview.innerHTML = v ? renderRichText(v) : '';
+                    if (v && window.MathJax && window.MathJax.typesetPromise) {
+                        window.MathJax.typesetPromise([preview]).catch(() => {});
+                    }
+                }, 300);
+            };
+            textarea.addEventListener('input', update);
+            update();
         });
 
         return controller;

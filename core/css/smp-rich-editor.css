@@ -323,3 +323,10 @@ body.dark-mode .smp-color-purple { color: #c792ea; }
 .cm-smp-md-box { background: rgba(128,128,128,0.08); border-radius: 4px; }
 .smp-graybox { background: rgba(128,128,128,0.08); border-radius: 8px; padding: 12px 16px; }
 
+
+/* ===== Mobile: thanh công c? dính trên bàn phím ===== */
+.smp-float-toolbar.is-docked { position: fixed; right: 8px; width: auto; max-width: calc(100vw - 16px); overflow-x: auto; justify-content: space-between; -webkit-overflow-scrolling: touch; }
+.smp-float-toolbar.is-docked .smp-ft-btn { min-width: 40px; min-height: 40px; flex: 0 0 auto; }
+@media (pointer: coarse) { .smp-slash-menu { overflow-y: auto; -webkit-overflow-scrolling: touch; } .smp-slash-item { min-height: 44px; } .smp-ve-host .cm-content, .smp-ve-native { font-size: 16px; } }
+.smp-ve-fallback-preview { display: none; margin-top: 8px; padding: 10px 12px; border-top: 1px dashed var(--border-light, #ddd); font-size: 0.95rem; }
+
