@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: '§ Đồng Dạng Tương Ứng Và Ứng Dụng',
+        date: 'November 29, 2026',
+        url: '/posts/math/vmo/dong-dang-tuong-ung-va-ung-dung.html',
+        tags: ['Hình Học', 'VMO'],
+        page: '/pages/toanhoc.html'
+    },
+    {
         title: '§ Đề Thi CMO 2026 (Olympic Toán Trung Quốc Lần Thứ 42)',
         date: 'November 28, 2026',
         url: '/posts/math/vmo/cmo-2026.html',
