@@ -119,6 +119,23 @@ const FORUM_VIEW_OFFSET = 1000;
 
 const SMP_CURATED_FORUM_THREADS = [
     {
+        id: 'smp-daily-trapezoid-ratio-2026',
+        title: 'Hình học phẳng: Tỉ số đáy hình thang',
+        author_name: 'SMP',
+        createdAt: '2026-11-29T09:30:00Z',
+        baseViewCount: 1 + FORUM_VIEW_OFFSET,
+        viewCount: 1 + FORUM_VIEW_OFFSET,
+        replyCount: 0,
+        likeCount: 0,
+        likedByMe: false,
+        content: `[TAGS: VMO, Hinh-Hoc]
+[smp-box]\\textbf{Đề bài.} Cho tứ giác lồi $ABCD$ có $AD \\parallel BC$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $E$. Điểm $F$ nằm trong tam giác $BCE$ sao cho các bộ bốn điểm $A, B, E, F$ và $C, D, E, F$ đều đồng viên. Đường thẳng qua $A$, song song với $BD$, cắt đường thẳng $EF$ tại $G$. Biết rằng
+$$AE^2 = EF \\cdot EG.$$
+Tìm tất cả các giá trị có thể có của $\\dfrac{AD}{BC}$.[/smp-box]
+
+Mời các bạn thảo luận và chia sẻ lời giải ở phần bình luận bên dưới.`
+    },
+    {
         id: 'smp-daily-floor-poly-2026',
         title: 'Đẳng thức phần nguyên của hai đa thức',
         author_name: 'SMP',
