@@ -246,6 +246,39 @@ mjx-container[display="true"].mjx-no-overflow {
     padding: 0.2em 0 !important;
 }
 
+/* === TRƯỢT TRÁI/PHẢI CHO CÔNG THỨC TRÀN === */
+/* Cho phép khối cha co lại để công thức tự cuộn thay vì đẩy tràn cả trang */
+.exam-paper p, .exam-paper li, .exam-paper td, .exam-paper th,
+.exam-paper div, .smp-graybox, .smp-longnote, .post-content, .comment-content {
+    min-width: 0;
+}
+mjx-container[display="true"] > mjx-math {
+    max-width: none !important;
+}
+mjx-container.mjx-scrollable {
+    cursor: grab;
+    scrollbar-width: thin;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+mjx-container.mjx-scrollable.mjx-scrolled {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+mjx-container.mjx-scrollable.mjx-scrolled.mjx-at-end {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+}
+mjx-container.mjx-scrollable.mjx-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+mjx-container.mjx-scrollable::-webkit-scrollbar { height: 4px; }
+mjx-container.mjx-scrollable::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.35);
+    border-radius: 4px;
+}
+
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; border: none; outline: none; background: none; }
 

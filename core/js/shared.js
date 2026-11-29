@@ -1593,7 +1593,58 @@ window.fixMathJaxOverflow = function() {
             }
         });
     }
+
+    // Đánh dấu mọi công thức (block + inline) đang tràn để bật trượt trái/phải + gợi ý mép mờ
+    const allNodes = document.querySelectorAll('mjx-container[display="true"], mjx-container[data-overflow-active="1"]');
+    const marks = [];
+    allNodes.forEach(mjx => {
+        marks.push({ mjx, scrollable: mjx.scrollWidth > mjx.clientWidth + 2 });
+    });
+    marks.forEach(({ mjx, scrollable }) => {
+        mjx.classList.toggle('mjx-scrollable', scrollable);
+        if (scrollable) {
+            attachMathSwipe(mjx);
+            updateMathScrollEdges(mjx);
+        } else {
+            mjx.classList.remove('mjx-scrolled', 'mjx-at-end');
+        }
+    });
 };
+
+function updateMathScrollEdges(el) {
+    const max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('mjx-scrolled', el.scrollLeft > 2);
+    el.classList.toggle('mjx-at-end', el.scrollLeft >= max - 2);
+}
+
+// Trượt bằng chuột (kéo) cho desktop; cảm ứng dùng cuộn ngang gốc của trình duyệt
+function attachMathSwipe(el) {
+    if (el.dataset.swipeBound === '1') return;
+    el.dataset.swipeBound = '1';
+    el.addEventListener('scroll', () => updateMathScrollEdges(el), { passive: true });
+
+    let startX = 0, startLeft = 0, dragging = false, moved = false;
+    el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || !el.classList.contains('mjx-scrollable')) return;
+        dragging = true; moved = false;
+        startX = e.clientX; startLeft = el.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 4) {
+            moved = true;
+            el.classList.add('mjx-dragging');
+        }
+        if (moved) el.scrollLeft = startLeft - dx;
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('mjx-dragging');
+    });
+    // Lăn chuột dọc khi giữ Shift đã được trình duyệt hỗ trợ; thêm lăn ngang bằng trackpad mặc định
+}
 
 (function() {
     let resizeTimer = null;
