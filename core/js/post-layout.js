@@ -291,8 +291,8 @@ document.addEventListener('DOMContentLoaded', function () {
         depthPrefix + "core/js/layout.js?v=111",
         depthPrefix + "core/js/shared.js?v=57",
         depthPrefix + "core/js/saved.js?v=35",
-        depthPrefix + "core/js/smp-rich-editor.js?v=3",
-        depthPrefix + "core/js/comment.js?v=39"
+        depthPrefix + "core/js/smp-rich-editor.js?v=4",
+        depthPrefix + "core/js/comment.js?v=40"
     ];
 
     window.toggleFocusMode = function() {

@@ -729,6 +729,8 @@
                 if (update.focusChanged) {
                     wrap.classList.toggle('is-focused', update.view.hasFocus);
                     if (!update.view.hasFocus) {
+                        // Đồng bộ lại cả khi đang gõ dở bộ gõ IME (Telex/VNI) trên mobile
+                        textarea.value = update.state.doc.toString();
                         setTimeout(() => { hideFloatToolbar(); hideSlashMenu(); }, 150);
                     } else {
                         activeController = controller;

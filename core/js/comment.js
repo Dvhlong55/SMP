@@ -184,6 +184,17 @@ function initSmpComments() {
             cursor: default;
             transform: none;
         }
+        @media (max-width: 768px) {
+            .comments-container {
+                padding: 18px 14px;
+                margin-bottom: 76px;
+            }
+            .comment-submit-btn {
+                width: 44px;
+                height: 44px;
+                touch-action: manipulation;
+            }
+        }
         .comment-login-promo {
             text-align: center;
             padding: 24px;
