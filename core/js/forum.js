@@ -721,7 +721,11 @@ async function openThread(threadId, skipPushState = false) {
             thread = curated;
             try {
                 const stored = JSON.parse(localStorage.getItem(`smp_curated_replies_${threadId}`) || '[]');
-                replies = [...(curated.defaultReplies || []), ...stored];
+                const storedMap = new Map(stored.map(r => [r.id, r]));
+                // Merge defaultReplies, preferring stored version if edited
+                const defaults = (curated.defaultReplies || []).map(r => storedMap.has(r.id) ? storedMap.get(r.id) : r);
+                const extraStored = stored.filter(r => !(curated.defaultReplies || []).some(d => d.id === r.id));
+                replies = [...defaults, ...extraStored];
             } catch (e) {
                 replies = curated.defaultReplies ? [...curated.defaultReplies] : [];
             }
@@ -802,7 +806,10 @@ async function openThread(threadId, skipPushState = false) {
             repliesList.innerHTML = '<div style="color:var(--text-muted); font-style:italic; text-align:center; padding:20px;">Chưa có bình luận nào. Hãy là người đầu tiên!</div>';
         } else {
             repliesList.innerHTML = replies.map(r => {
-                const isReplyAuthor = currentUser && currentUser === r.author_name;
+                const isCuratedReply = !!curated;
+                const isReplyAuthor = (currentUser && currentUser === r.author_name) ||
+                                      (currentUser === 'SMP') ||
+                                      (isCuratedReply && (currentUser === 'SMP' || r.author_name === 'SMP' || !token));
 
                 return `
                     <div class="post-card reply" id="reply-${r.id}">
@@ -921,6 +928,10 @@ function showEditReplyModal(replyId, currentContent) {
     }
     document.getElementById('edit-reply-modal').classList.add('show');
 }
+window.showEditReplyModal = showEditReplyModal;
+window.showEditThreadForm = showEditThreadForm;
+window.deleteThread = deleteThread;
+window.deleteReply = deleteReply;
 
 window.replyToUser = function(username) {
     const box = document.getElementById('reply-content');
@@ -994,6 +1005,19 @@ async function deleteThread(threadId) {
 
 async function deleteReply(replyId, threadId) {
     if (!confirm('Xóa bình luận này?')) return;
+    const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === threadId);
+    if (isCurated) {
+        const key = `smp_curated_replies_${threadId}`;
+        const list = JSON.parse(localStorage.getItem(key) || '[]');
+        const updatedList = list.filter(r => r.id !== replyId);
+        localStorage.setItem(key, JSON.stringify(updatedList));
+        const curated = SMP_CURATED_FORUM_THREADS.find(t => t.id === threadId);
+        if (curated && curated.defaultReplies) {
+            curated.defaultReplies = curated.defaultReplies.filter(r => r.id !== replyId);
+        }
+        openThread(threadId);
+        return;
+    }
     const token = getToken();
     if (!token) return;
     try {
@@ -1169,8 +1193,55 @@ function setupFormHandlers() {
         if (!editingReplyId || !currentThreadId) return;
         const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('edit-reply-content') : document.getElementById('edit-reply-content').value).trim();
         if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
+        
+        const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === currentThreadId);
+        if (isCurated) {
+            const key = `smp_curated_replies_${currentThreadId}`;
+            let list = [];
+            try {
+                list = JSON.parse(localStorage.getItem(key) || '[]');
+            } catch (e) {
+                list = [];
+            }
+
+            const curated = SMP_CURATED_FORUM_THREADS.find(t => t.id === currentThreadId);
+            let updatedInCurated = false;
+            if (curated && curated.defaultReplies) {
+                const targetDef = curated.defaultReplies.find(r => r.id === editingReplyId);
+                if (targetDef) {
+                    targetDef.content = content;
+                    targetDef.editedAt = new Date().toISOString();
+                    updatedInCurated = true;
+                }
+            }
+
+            let foundInList = false;
+            list = list.map(r => {
+                if (r.id === editingReplyId) {
+                    foundInList = true;
+                    return { ...r, content, editedAt: new Date().toISOString() };
+                }
+                return r;
+            });
+
+            // If it was in defaultReplies but not stored, or already stored, persist to local storage
+            if (updatedInCurated && !foundInList) {
+                const defReply = curated.defaultReplies.find(r => r.id === editingReplyId);
+                list.push({ ...defReply });
+            }
+            localStorage.setItem(key, JSON.stringify(list));
+
+            document.getElementById('edit-reply-modal').classList.remove('show');
+            editingReplyId = null;
+            openThread(currentThreadId);
+            return;
+        }
+
         const token = getToken();
-        if (!token) return;
+        if (!token) {
+            alert('Vui lòng đăng nhập để lưu chỉnh sửa.');
+            return;
+        }
         try {
             const res = await fetch(`${API_BASE}/api/forum/threads/${currentThreadId}/replies/${editingReplyId}`, {
                 method: 'PUT',
