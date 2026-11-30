@@ -98,8 +98,30 @@
         // 9. [smp-box]...[/smp-box]
         parsed = parsed.replace(/\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, '<div class="smp-graybox" style="margin: 12px 0 18px;">$1</div>');
 
-        // 10. Chuyển \n thành <br> (trừ sau thẻ block)
+        // 9.1 Hỗ trợ các lệnh phân đoạn LaTeX văn bản phổ biến: \medskip, \bigskip, \smallskip
+        parsed = parsed.replace(/\\medskip/g, '<div style="margin: 12px 0;"></div>');
+        parsed = parsed.replace(/\\bigskip/g, '<div style="margin: 18px 0;"></div>');
+        parsed = parsed.replace(/\\smallskip/g, '<div style="margin: 6px 0;"></div>');
+
+        // 9.2 Hỗ trợ môi trường danh sách LaTeX: \begin{itemize} ... \end{itemize} & \begin{enumerate}
+        parsed = parsed.replace(/\\begin\{itemize\}([\s\S]*?)\\end\{itemize\}/g, (m, inner) => {
+            const items = inner.split(/\\item\s*/).filter(it => it.trim());
+            const lis = items.map(it => `<li style="margin-bottom: 4px;">${it.trim()}</li>`).join('');
+            return `<ul style="margin: 10px 0 10px 20px; padding-left: 15px; list-style-type: disc;">${lis}</ul>`;
+        });
+        parsed = parsed.replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g, (m, inner) => {
+            const items = inner.split(/\\item\s*/).filter(it => it.trim());
+            const lis = items.map(it => `<li style="margin-bottom: 4px;">${it.trim()}</li>`).join('');
+            return `<ol style="margin: 10px 0 10px 20px; padding-left: 15px;">${lis}</ol>`;
+        });
+
+        // 10. Chuyển \n thành <br> (dọn bớt xung quanh thẻ khối)
         parsed = parsed.replace(/\n/g, '<br>');
+        parsed = parsed.replace(/(?:<br>)*(<ul[^>]*>)/g, '$1');
+        parsed = parsed.replace(/(<\/ul>)(?:<br>)*/g, '$1');
+        parsed = parsed.replace(/(?:<br>)*(<ol[^>]*>)/g, '$1');
+        parsed = parsed.replace(/(<\/ol>)(?:<br>)*/g, '$1');
+        parsed = parsed.replace(/(?:<br>)*(<div style="margin: [^"]*"><\/div>)(?:<br>)*/g, '$1');
 
         // 11. Khôi phục công thức LaTeX
         parsed = parsed.replace(/\uE000(\d+)\uE001/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
@@ -591,6 +613,20 @@
                                 if (el.isConnected) {
                                     el.textContent = '';
                                     el.appendChild(node);
+                                }
+                                refreshMathJaxStyles();
+                            })
+                            .catch(() => { el.textContent = this.raw; });
+                    } else if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                        el.textContent = this.raw;
+                        const container = document.createElement('span');
+                        container.textContent = this.raw;
+                        window.MathJax.typesetPromise([container])
+                            .then(() => {
+                                mathDomCache.set(cacheKey, container.cloneNode(true));
+                                if (el.isConnected) {
+                                    el.textContent = '';
+                                    el.appendChild(container);
                                 }
                                 refreshMathJaxStyles();
                             })

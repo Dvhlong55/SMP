@@ -119,6 +119,82 @@ const FORUM_VIEW_OFFSET = 1000;
 
 const SMP_CURATED_FORUM_THREADS = [
     {
+        id: '6b0cda9f38cd297a5499c9c6',
+        title: 'Một bài dãy số lượng giác',
+        author_name: 'SMP',
+        createdAt: '2026-11-30T02:08:31.342Z',
+        baseViewCount: 14 + FORUM_VIEW_OFFSET,
+        viewCount: 14 + FORUM_VIEW_OFFSET,
+        replyCount: 1,
+        likeCount: 0,
+        likedByMe: false,
+        content: `[TAGS: VMO, Giai-Tich, Day-So, stolz]
+
+\\textbf{Câu 1.} Cho dãy $(a_n)$ xác định bởi: $$a_1 = 1, a_{n+1} = \\dfrac{a_n^2}{n} + \\sin \\dfrac{a_n}{2}, \\forall n \\in \\mathbb{N}^*.$$
+a) Chứng minh rằng $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.
+b) Tìm $\\lim \\sqrt[n]{a_n}$.`,
+        defaultReplies: [
+            {
+                id: 'sol-6b0cda9f-1',
+                author_name: 'SMP',
+                createdAt: '2026-11-30T02:15:00.000Z',
+                likeCount: 1,
+                likedByMe: false,
+                isApproved: true,
+                approvedPoints: 4,
+                content: `\\textbf{a) Chứng minh $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.}
+
+Bằng quy nạp đơn giản kết hợp với $a_1 = 1 > 0$ và $0 < \\sin x < x$ ($\\forall x \\in (0, \\pi)$), ta thấy $a_n > 0$ với mọi $n \\in \\mathbb{N}^*$.
+
+Trước hết, ta chứng minh $a_n < 3$ với mọi $n \\in \\mathbb{N}^*$. Ta kiểm tra trực tiếp $5$ số hạng đầu (sử dụng $\\sin x < x$ với $x > 0$ và $\\sin x \\le 1$ với mọi $x \\in \\mathbb{R}$):
+\\begin{itemize}
+    \\item $a_1 = 1 < 3$.
+    \\item $a_2 = 1 + \\sin \\dfrac{1}{2} < 1 + \\dfrac{1}{2} = \\dfrac{3}{2} < 3$.
+    \\item $a_3 = \\dfrac{a_2^2}{2} + \\sin \\dfrac{a_2}{2} < \\dfrac{(3/2)^2}{2} + \\dfrac{3}{4} = \\dfrac{15}{8} < 2 < 3$.
+    \\item $a_4 = \\dfrac{a_3^2}{3} + \\sin \\dfrac{a_3}{2} < \\dfrac{2^2}{3} + 1 = \\dfrac{7}{3} < 3$.
+    \\item $a_5 = \\dfrac{a_4^2}{4} + \\sin \\dfrac{a_4}{2} < \\dfrac{(7/3)^2}{4} + 1 = \\dfrac{85}{36} < 3$.
+\\end{itemize}
+
+Giả sử $a_k < 3$ đúng với $k \\ge 5$. Khi đó:
+\\[
+    a_{k+1} = \\frac{a_k^2}{k} + \\sin \\frac{a_k}{2} < \\frac{3^2}{5} + 1 = \\frac{14}{5} < 3.
+\\]
+Theo nguyên lý quy nạp toán học, $0 < a_n < 3$ với mọi $n \\in \\mathbb{N}^*$.
+
+Tiếp theo, xét với mọi $n \\ge 12$, ta có $\\dfrac{a_n}{n} < \\dfrac{3}{12} = \\dfrac{1}{4}$. Kết hợp với $\\sin \\dfrac{a_n}{2} < \\dfrac{a_n}{2}$, suy ra:
+\\[
+    a_{n+1} = a_n \\left(\\frac{a_n}{n} + \\frac{\\sin(a_n/2)}{a_n}\\right) < a_n \\left(\\frac{1}{4} + \\frac{1}{2}\\right) = \\frac{3}{4} a_n, \\quad \\forall n \\ge 12.
+\\]
+Áp dụng liên tiếp bất đẳng thức trên, với mọi $n \\ge 12$ ta được:
+\\[
+    0 < a_n < \\left(\\frac{3}{4}\\right)^{n-12} a_{12} < 3 \\left(\\frac{3}{4}\\right)^{n-12}.
+\\]
+Vì $\\lim_{n \\to \\infty} 3 \\left(\\dfrac{3}{4}\\right)^{n-12} = 0$, theo nguyên lý kẹp ta suy ra $\\lim_{n \\to \\infty} a_n = 0$.
+
+\\medskip
+
+\\textbf{b) Tìm $\\lim \\sqrt[n]{a_n}$.}
+
+Vì $\\lim_{n \\to \\infty} a_n = 0$ và $a_n > 0$ với mọi $n \\in \\mathbb{N}^*$, ta có:
+\\[
+    \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n} = \\lim_{n \\to \\infty} \\left( \\frac{a_n}{n} + \\frac{1}{2} \\cdot \\frac{\\sin(a_n/2)}{a_n/2} \\right) = 0 + \\frac{1}{2} \\cdot 1 = \\frac{1}{2}.
+\\]
+Suy ra:
+\\[
+    \\lim_{n \\to \\infty} (\\ln a_{n+1} - \\ln a_n) = \\lim_{n \\to \\infty} \\ln\\left(\\frac{a_{n+1}}{a_n}\right) = \\ln \\frac{1}{2}.
+\\]
+Áp dụng định lý trung bình Cesàro (hoặc định lý Stolz--Cesàro cho dãy $\\dfrac{\\ln a_n}{n}$), ta có:
+\\[
+    \\lim_{n \\to \\infty} \\frac{\\ln a_n}{n} = \\lim_{n \\to \\infty} (\\ln a_{n+1} - \\ln a_n) = \\ln \\frac{1}{2}.
+\\]
+Do đó:
+\\[
+    \\lim_{n \\to \\infty} \\sqrt[n]{a_n} = \\lim_{n \\to \\infty} e^{\\frac{\\ln a_n}{n}} = e^{\\ln \\frac{1}{2}} = \\frac{1}{2}.
+\\]`
+            }
+        ]
+    },
+    {
         id: 'smp-daily-trapezoid-ratio-2026',
         title: 'Hình học phẳng: Tỉ số đáy hình thang',
         author_name: 'SMP',
@@ -646,8 +722,11 @@ async function openThread(threadId, skipPushState = false) {
         if (curated) {
             thread = curated;
             try {
-                replies = JSON.parse(localStorage.getItem(`smp_curated_replies_${threadId}`) || '[]');
-            } catch (e) { replies = []; }
+                const stored = JSON.parse(localStorage.getItem(`smp_curated_replies_${threadId}`) || '[]');
+                replies = [...(curated.defaultReplies || []), ...stored];
+            } catch (e) {
+                replies = curated.defaultReplies ? [...curated.defaultReplies] : [];
+            }
             // Tăng lượt xem thật trên backend và cộng dồn vào mốc baseViewCount
             fetch(`${API_BASE}/api/views/${threadId}`, { method: 'POST' })
                 .then(r => r.ok ? r.json() : null)
@@ -764,8 +843,15 @@ async function openThread(threadId, skipPushState = false) {
             }).join('');
         }
 
+        const doTypeset = () => {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise([mainContent, repliesList]).catch(() => {});
+            }
+        };
         if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
-            MathJax.startup.promise.then(() => MathJax.typesetPromise([mainContent, repliesList]));
+            window.MathJax.startup.promise.then(doTypeset).catch(doTypeset);
+        } else {
+            doTypeset();
         }
     } catch (err) {
         mainContent.innerHTML = `<div style="color:#e74c3c;">${err.message}</div>`;
