@@ -137,7 +137,27 @@
     // --------------------------------------------------------------------------
     // 2. SNIPPETS & SLASH COMMANDS DATA
     // --------------------------------------------------------------------------
-    const LATEX_SNIPPETS = (window.SMPLatexCore && Array.isArray(window.SMPLatexCore.snippets))
+    const EXTRA_LATEX_SNIPPETS = [
+        { text: "\\dfrac{}{}", displayText: "\\dfrac{}{} - Phân số lớn (display)", offset: 3 },
+        { text: "\\tfrac{}{}", displayText: "\\tfrac{}{} - Phân số nhỏ", offset: 3 },
+        { text: "\\floor{}", displayText: "\\floor{} - Phần nguyên", offset: 1 },
+        { text: "\\lfloor  \\rfloor", displayText: "\\lfloor \\rfloor - Phần nguyên", offset: 9 },
+        { text: "\\lceil  \\rceil", displayText: "\\lceil \\rceil - Trần", offset: 8 },
+        { text: "\\fbox{}", displayText: "\\fbox{} - Đóng khung", offset: 1 },
+        { text: "\\iff", displayText: "\\iff - Khi và chỉ khi (⇔)", offset: 0 },
+        { text: "\\left(  \\right)", displayText: "\\left( \\right) - Ngoặc tròn tự co giãn", offset: 8 },
+        { text: "\\left[  \\right]", displayText: "\\left[ \\right] - Ngoặc vuông tự co giãn", offset: 8 },
+        { text: "\\left\\{  \\right\\}", displayText: "\\left\\{ \\right\\} - Ngoặc nhọn tự co giãn", offset: 9 },
+        { text: "\\varphi", displayText: "\\varphi - Phi (φ)", offset: 0 },
+        { text: "\\phi", displayText: "\\phi - Phi (ϕ)", offset: 0 },
+        { text: "\\Phi", displayText: "\\Phi - Phi hoa (Φ)", offset: 0 },
+        { text: "\\lim_{n \\to \\infty}", displayText: "\\lim - Giới hạn", offset: 0 },
+        { text: "\\binom{}{}", displayText: "\\binom{}{} - Tổ hợp", offset: 3 },
+        { text: "\\overline{}", displayText: "\\overline{} - Gạch ngang trên", offset: 1 },
+        { text: "\\overrightarrow{}", displayText: "\\overrightarrow{} - Vectơ", offset: 1 },
+        { text: "\\widehat{}", displayText: "\\widehat{} - Góc / Mũ", offset: 1 }
+    ];
+    const BASE_SNIPPETS = (window.SMPLatexCore && Array.isArray(window.SMPLatexCore.snippets))
         ? window.SMPLatexCore.snippets
         : [
             { text: "\\frac{}{}", displayText: "\\frac{}{} - Phân số", offset: 3 },
@@ -146,7 +166,13 @@
             { text: "\\sum_{i=1}^{n}", displayText: "\\sum - Tổng", offset: 0 },
             { text: "\\prod_{i=1}^{n}", displayText: "\\prod - Tích", offset: 0 },
             { text: "\\int_{a}^{b}", displayText: "\\int - Tích phân", offset: 0 },
+            { text: "\\textbf{}", displayText: "\\textbf{} - In đậm", offset: 1 },
+            { text: "\\textit{}", displayText: "\\textit{} - In nghiêng", offset: 1 },
             { text: "\\mathbb{}", displayText: "\\mathbb{} - Tập số (R, N, Z)", offset: 1 },
+            { text: "\\mathbf{}", displayText: "\\mathbf{} - Chữ đậm toán học", offset: 1 },
+            { text: "\\mathcal{}", displayText: "\\mathcal{} - Chữ thư pháp", offset: 1 },
+            { text: "\\mathrm{}", displayText: "\\mathrm{} - Chữ La Mã", offset: 1 },
+            { text: "\\mathsf{}", displayText: "\\mathsf{} - Chữ Sans Serif", offset: 1 },
             { text: "\\begin{cases}\n  & \\\\\n  &\n\\end{cases}", displayText: "\\begin{cases} - Hệ phương trình", offset: 22 },
             { text: "\\begin{align*}\n  \n\\end{align*}", displayText: "\\begin{align*} - Căn lề nhiều dòng", offset: 13 },
             { text: "\\Rightarrow", displayText: "\\Rightarrow - Suy ra", offset: 0 },
@@ -165,6 +191,11 @@
             { text: "\\cap", displayText: "\\cap - Giao", offset: 0 },
             { text: "\\emptyset", displayText: "\\emptyset - Tập rỗng", offset: 0 }
         ];
+    const seenSnippetTexts = new Set(BASE_SNIPPETS.map(s => s.text));
+    const LATEX_SNIPPETS = [
+        ...BASE_SNIPPETS,
+        ...EXTRA_LATEX_SNIPPETS.filter(s => !seenSnippetTexts.has(s.text))
+    ];
 
     const SLASH_ITEMS = [
         { icon: '$x$', label: 'Công thức cùng dòng ($...$)', keywords: 'math inline cong thuc latex', insert: '$$', cursorBack: 1 },
@@ -437,10 +468,10 @@
         const merge = ([stateMod, viewMod, cmdMod, autoMod]) => ({ ...stateMod, ...viewMod, ...cmdMod, ...autoMod });
         // 1) Bản tự host (cache được bởi service worker, chạy offline)
         const local = () => Promise.all([
-            import('/core/vendor/cm6/state.mjs'),
-            import('/core/vendor/cm6/view.mjs'),
-            import('/core/vendor/cm6/commands.mjs'),
-            import('/core/vendor/cm6/autocomplete.mjs')
+            import('/core/vendor/cm6/state.mjs?v=2'),
+            import('/core/vendor/cm6/view.mjs?v=2'),
+            import('/core/vendor/cm6/commands.mjs?v=2'),
+            import('/core/vendor/cm6/autocomplete.mjs?v=2')
         ]);
         // 2) Dự phòng: CDN esm.sh
         const deps = '?deps=@codemirror/state@6.4.1,@codemirror/view@6.26.3,@codemirror/language@6.10.1';
@@ -735,26 +766,33 @@
                 decorations: v => v.decorations
             });
 
-            // LaTeX Autocomplete (gõ \fr -> \frac{}{})
+            // LaTeX Autocomplete (gõ \f -> gợi ý \frac, \forall, \dfrac, \iff, \infty...)
             function smpLatexCompletionSource(context) {
                 const word = context.matchBefore(/\\[a-zA-Z]*/);
                 if (!word || (word.from === word.to && !context.explicit)) return null;
-                const q = word.text;
-                const options = LATEX_SNIPPETS
-                    .filter(s => s.text.startsWith(q))
-                    .map(s => ({
-                        label: s.text,
-                        detail: s.displayText.replace(s.text, '').replace(/^\s*-\s*/, ''),
-                        apply: (view, completion, from, to) => {
-                            const cursor = from + s.text.length - (s.offset || 0);
-                            view.dispatch({
-                                changes: { from, to, insert: s.text },
-                                selection: { anchor: cursor }
-                            });
-                        }
-                    }));
-                if (options.length === 0) return null;
-                return { from: word.from, options };
+                const qLower = word.text.toLowerCase();
+                const qCmd = qLower.slice(1); // phần chữ sau "\"
+                const prefixMatches = [];
+                const containsMatches = [];
+                for (const s of LATEX_SNIPPETS) {
+                    const lower = s.text.toLowerCase();
+                    if (lower.startsWith(qLower)) prefixMatches.push(s);
+                    else if (qCmd && lower.includes(qCmd)) containsMatches.push(s);
+                }
+                const matched = [...prefixMatches, ...containsMatches];
+                if (matched.length === 0) return null;
+                const options = matched.map(s => ({
+                    label: s.text,
+                    detail: s.displayText.replace(s.text, '').replace(/^\s*-\s*/, ''),
+                    apply: (view, completion, from, to) => {
+                        const cursor = from + s.text.length - (s.offset || 0);
+                        view.dispatch({
+                            changes: { from, to, insert: s.text },
+                            selection: { anchor: cursor }
+                        });
+                    }
+                }));
+                return { from: word.from, options, filter: false };
             }
 
             const syncAndUiListener = CM.EditorView.updateListener.of((update) => {
@@ -840,9 +878,21 @@
                 },
                 {
                     key: 'Enter',
-                    run: () => {
+                    run: (view) => {
                         if (currentSlashState && slashMenuEl.classList.contains('show')) {
                             executeSlashItem(slashSelectedIdx);
+                            return true;
+                        }
+                        if (CM.acceptCompletion && CM.acceptCompletion(view)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                },
+                {
+                    key: 'Tab',
+                    run: (view) => {
+                        if (CM.acceptCompletion && CM.acceptCompletion(view)) {
                             return true;
                         }
                         return false;
@@ -858,9 +908,9 @@
                         return false;
                     }
                 },
+                ...CM.completionKeymap,
                 ...CM.defaultKeymap,
-                ...CM.historyKeymap,
-                ...CM.completionKeymap
+                ...CM.historyKeymap
             ]);
 
             const initialDoc = textarea.value || '';
@@ -881,6 +931,22 @@
             });
 
             cmView = new CM.EditorView({ state, parent: host });
+            // Chặn Enter ở capture phase khi menu gợi ý LaTeX đang mở để tránh xuống dòng thừa
+            let lastAcceptCompletionAt = 0;
+            host.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && host.querySelector('.cm-tooltip-autocomplete') && CM.acceptCompletion) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    lastAcceptCompletionAt = Date.now();
+                    CM.acceptCompletion(cmView);
+                }
+            }, true);
+            host.addEventListener('beforeinput', (e) => {
+                if (Date.now() - lastAcceptCompletionAt < 100 && (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak')) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                }
+            }, true);
             textarea.style.display = 'none';
             textarea.removeAttribute('required'); // Tránh lỗi browser validation trên textarea bị ẩn
             host.style.display = 'block';

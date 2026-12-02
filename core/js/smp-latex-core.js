@@ -6,7 +6,7 @@
 
 window.SMPLatexCore = {
     snippets: [
-        { text: "\\frac{}{}", displayText: "\\frac{}{} - Phân số", offset: 2 },
+        { text: "\\frac{}{}", displayText: "\\frac{}{} - Phân số", offset: 3 },
         { text: "\\sqrt{}", displayText: "\\sqrt{} - Căn", offset: 1 },
         { text: "\\sqrt[]{}", displayText: "\\sqrt[]{} - Căn bậc n", offset: 3 },
         { text: "\\sum_{i=1}^{n}", displayText: "\\sum - Tổng", offset: 0 },

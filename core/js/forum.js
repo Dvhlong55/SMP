@@ -721,10 +721,16 @@ async function openThread(threadId, skipPushState = false) {
             thread = curated;
             try {
                 const stored = JSON.parse(localStorage.getItem(`smp_curated_replies_${threadId}`) || '[]');
-                const storedMap = new Map(stored.map(r => [r.id, r]));
-                // Merge defaultReplies, preferring stored version if edited
-                const defaults = (curated.defaultReplies || []).map(r => storedMap.has(r.id) ? storedMap.get(r.id) : r);
-                const extraStored = stored.filter(r => !(curated.defaultReplies || []).some(d => d.id === r.id));
+                const deletedIds = new Set(JSON.parse(localStorage.getItem(`smp_curated_deleted_replies_${threadId}`) || '[]').map(String));
+                const storedMap = new Map(stored.map(r => [String(r.id), r]));
+                // Merge defaultReplies, preferring stored version if edited, excluding deleted
+                const defaults = (curated.defaultReplies || [])
+                    .filter(r => !deletedIds.has(String(r.id)))
+                    .map(r => storedMap.has(String(r.id)) ? storedMap.get(String(r.id)) : r);
+                const extraStored = stored.filter(r =>
+                    !deletedIds.has(String(r.id)) &&
+                    !(curated.defaultReplies || []).some(d => String(d.id) === String(r.id))
+                );
                 replies = [...defaults, ...extraStored];
             } catch (e) {
                 replies = curated.defaultReplies ? [...curated.defaultReplies] : [];
@@ -1005,27 +1011,40 @@ async function deleteThread(threadId) {
 
 async function deleteReply(replyId, threadId) {
     if (!confirm('Xóa bình luận này?')) return;
+    const targetId = String(replyId);
     const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === threadId);
     if (isCurated) {
         const key = `smp_curated_replies_${threadId}`;
         const list = JSON.parse(localStorage.getItem(key) || '[]');
-        const updatedList = list.filter(r => r.id !== replyId);
+        const updatedList = list.filter(r => String(r.id) !== targetId);
         localStorage.setItem(key, JSON.stringify(updatedList));
+        const delKey = `smp_curated_deleted_replies_${threadId}`;
+        const delList = JSON.parse(localStorage.getItem(delKey) || '[]').map(String);
+        if (!delList.includes(targetId)) {
+            delList.push(targetId);
+            localStorage.setItem(delKey, JSON.stringify(delList));
+        }
         const curated = SMP_CURATED_FORUM_THREADS.find(t => t.id === threadId);
         if (curated && curated.defaultReplies) {
-            curated.defaultReplies = curated.defaultReplies.filter(r => r.id !== replyId);
+            curated.defaultReplies = curated.defaultReplies.filter(r => String(r.id) !== targetId);
         }
         openThread(threadId);
         return;
     }
     const token = getToken();
-    if (!token) return;
+    if (!token) {
+        alert('Bạn cần đăng nhập để xóa bình luận.');
+        return;
+    }
     try {
-        const res = await fetch(`${API_BASE}/api/forum/threads/${threadId}/replies/${replyId}`, {
+        const res = await fetch(`${API_BASE}/api/forum/threads/${threadId}/replies/${encodeURIComponent(targetId)}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });
-        if (!res.ok) throw new Error('Lỗi xóa bình luận');
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.detail || `Lỗi xóa bình luận (${res.status})`);
+        }
         openThread(threadId);
     } catch (err) {
         alert(err.message);
