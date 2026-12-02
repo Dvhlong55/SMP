@@ -908,10 +908,83 @@
                         return false;
                     }
                 },
+                {
+                    key: 'Backspace',
+                    run: (view) => {
+                        const sel = view.state.selection.main;
+                        if (!sel.empty || sel.from === 0) return false;
+                        const doc = view.state.doc;
+                        const pos = sel.from;
+                        if (pos >= 2 && pos + 2 <= doc.length) {
+                            const around4 = doc.sliceString(pos - 2, pos + 2);
+                            if (around4 === '\\(\\)' || around4 === '\\[\\]' || around4 === '\\{\\}') {
+                                view.dispatch({ changes: { from: pos - 2, to: pos + 2, insert: '' }, selection: { anchor: pos - 2 } });
+                                return true;
+                            }
+                        }
+                        if (pos >= 1 && pos + 1 <= doc.length) {
+                            const around2 = doc.sliceString(pos - 1, pos + 1);
+                            if (around2 === '()' || around2 === '[]' || around2 === '{}' || around2 === '$$') {
+                                view.dispatch({ changes: { from: pos - 1, to: pos + 1, insert: '' }, selection: { anchor: pos - 1 } });
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                },
                 ...CM.completionKeymap,
                 ...CM.defaultKeymap,
                 ...CM.historyKeymap
             ]);
+
+            // Tự động đóng ngoặc & cặp LaTeX kiểu Overleaf: \( \), \[ \], $ $, $$ $$, (), [], {}
+            const autoPairHandler = CM.EditorView.inputHandler.of((view, from, to, text) => {
+                if (text.length !== 1) return false;
+                const wrapMap = { '(': ['(', ')'], '[': ['[', ']'], '{': ['{', '}'], '$': ['$', '$'] };
+                if (from !== to) {
+                    const pair = wrapMap[text];
+                    if (!pair) return false;
+                    const inner = view.state.doc.sliceString(from, to);
+                    view.dispatch({
+                        changes: { from, to, insert: pair[0] + inner + pair[1] },
+                        selection: { anchor: from + 1, head: to + 1 }
+                    });
+                    return true;
+                }
+                const doc = view.state.doc;
+                const prev1 = from > 0 ? doc.sliceString(from - 1, from) : '';
+                const next1 = from < doc.length ? doc.sliceString(from, from + 1) : '';
+                if (prev1 === '\\') {
+                    const escPairs = { '(': '(\\)', '[': '[\\]', '{': '{\\}' };
+                    if (escPairs[text]) {
+                        view.dispatch({ changes: { from, to, insert: escPairs[text] }, selection: { anchor: from + 1 } });
+                        return true;
+                    }
+                    return false;
+                }
+                if (text === '$') {
+                    if (prev1 === '$' && next1 === '$') {
+                        view.dispatch({ changes: { from, to, insert: '$$' }, selection: { anchor: from + 1 } });
+                        return true;
+                    }
+                    if (next1 === '$') {
+                        view.dispatch({ selection: { anchor: from + 1 } });
+                        return true;
+                    }
+                    view.dispatch({ changes: { from, to, insert: '$$' }, selection: { anchor: from + 1 } });
+                    return true;
+                }
+                const simplePairs = { '(': '()', '[': '[]', '{': '{}' };
+                if (simplePairs[text]) {
+                    view.dispatch({ changes: { from, to, insert: simplePairs[text] }, selection: { anchor: from + 1 } });
+                    return true;
+                }
+                if ((text === ')' || text === ']' || text === '}') && next1 === text) {
+                    view.dispatch({ selection: { anchor: from + 1 } });
+                    return true;
+                }
+                return false;
+            });
 
             const initialDoc = textarea.value || '';
             const state = CM.EditorState.create({
@@ -925,6 +998,7 @@
                         activateOnTyping: true
                     }),
                     liveMathPlugin,
+                    autoPairHandler,
                     keymapExt,
                     syncAndUiListener
                 ]
