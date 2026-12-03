@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const scriptsToLoad = [
         depthPrefix + "core/js/sidebar-data.js?v=101",
         depthPrefix + "core/js/layout.js?v=111",
-        depthPrefix + "core/js/shared.js?v=57",
+        depthPrefix + "core/js/shared.js?v=59",
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=6",
         depthPrefix + "core/js/comment.js?v=40"

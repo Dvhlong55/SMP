@@ -225,26 +225,22 @@ function getMergedVisitDict(activities) {
     return actDict;
 }
 
-function renderHeatmap(activities) {
-    const heatmap = document.getElementById('activity-heatmap');
+function renderHeatmapGrid(heatmap, actDict) {
     if (!heatmap) return;
     heatmap.innerHTML = '';
-    
-    // Map dates to web visit counts
-    const actDict = getMergedVisitDict(activities);
-    
+
     // 52 weeks * 7 days = 364 cells aligned to Monday..Sunday
     const now = new Date();
     const currentDayOfWeek = (now.getDay() + 6) % 7; // Mon=0, Sun=6
-    
+
     const endDate = new Date(now);
     endDate.setDate(now.getDate() + (6 - currentDayOfWeek)); // Sunday of current week
-    
+
     const startDate = new Date(endDate);
     startDate.setDate(endDate.getDate() - (52 * 7 - 1)); // Monday 51 weeks before
-    
+
     const tooltip = document.getElementById('prof-heatmap-tooltip');
-    
+
     function positionTooltip(e) {
         if (!tooltip) return;
         tooltip.style.left = `${e.clientX}px`;
@@ -257,13 +253,13 @@ function renderHeatmap(activities) {
         const dateStr = formatDateYMD(d);
         const count = actDict[dateStr] || 0;
         const level = getVisitHeatmapLevel(count);
-        
+
         const cell = document.createElement('div');
         cell.className = 'heatmap-cell';
         cell.setAttribute('data-level', level);
         cell.setAttribute('data-date', dateStr);
         cell.setAttribute('data-count', count);
-        
+
         if (tooltip) {
             cell.addEventListener('mouseenter', (e) => {
                 const countText = `${count} lượt truy cập`;
@@ -278,9 +274,15 @@ function renderHeatmap(activities) {
                 tooltip.style.display = 'none';
             });
         }
-        
+
         heatmap.appendChild(cell);
     }
+}
+
+function renderHeatmap(activities) {
+    const heatmap = document.getElementById('activity-heatmap');
+    if (!heatmap) return;
+    renderHeatmapGrid(heatmap, getMergedVisitDict(activities));
 }
 
 function calculateAndRenderStreaks(activities) {
@@ -676,12 +678,15 @@ window.openUserInspector = async function(userId) {
         document.getElementById('insp-points').textContent = user.points ?? 0;
         
         const activitiesList = Array.isArray(data.activities) ? data.activities : [];
+        const actDict = {};
+        activitiesList.forEach(a => {
+            const val = a.solve_count ?? a.visit_count ?? a.count ?? 0;
+            actDict[a.date] = Math.max(actDict[a.date] || 0, val);
+        });
 
         // Streak calculation
         let currentStreak = 0;
         if (activitiesList.length > 0) {
-            const actDict = {};
-            activitiesList.forEach(a => { actDict[a.date] = a.solve_count; });
             const today = new Date();
             for (let i = 0; i < 365; i++) {
                 const d = new Date(today);
@@ -713,26 +718,8 @@ window.openUserInspector = async function(userId) {
         document.getElementById('insp-suspend-chk').checked = !!user.is_suspended;
         document.getElementById('insp-adjust-points').value = '';
         
-        // Render Heatmap in Inspector
-        const heatmap = document.getElementById('insp-heatmap');
-        if (heatmap) {
-            heatmap.innerHTML = '';
-            const now = new Date();
-            const actDict = {};
-            activitiesList.forEach(a => { actDict[a.date] = a.solve_count; });
-            for (let i = 364; i >= 0; i--) {
-                const d = new Date(now);
-                d.setDate(now.getDate() - i);
-                const dateStr = formatDateYMD(d);
-                const cell = document.createElement('div');
-                cell.className = 'heatmap-cell';
-                const count = actDict[dateStr] || 0;
-                const level = getVisitHeatmapLevel(count);
-                cell.setAttribute('data-level', level);
-                cell.setAttribute('title', `${dateStr}: ${count} lượt truy cập`);
-                heatmap.appendChild(cell);
-            }
-        }
+        // Render Heatmap in Inspector (dùng chung lưới 364 ô căn Thứ 2..CN & tooltip)
+        renderHeatmapGrid(document.getElementById('insp-heatmap'), actDict);
         
         // Render comments
         const commentsList = document.getElementById('insp-comments-list');

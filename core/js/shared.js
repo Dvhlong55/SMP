@@ -2138,6 +2138,27 @@ function initLearningProgressTracker() {
         return `${y}-${m}-${d}`;
     }
 
+    function syncVisitToBackend(dateStr, delta) {
+        try {
+            const token = localStorage.getItem('smp_access_token');
+            if (!token) return;
+            if (sessionStorage.getItem('smp_visit_api_missing') === '1') return;
+            const apiBase = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
+            fetch(`${apiBase}/api/activity/visit`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ date: dateStr, delta })
+            }).then(res => {
+                if (res && (res.status === 404 || res.status === 405)) {
+                    sessionStorage.setItem('smp_visit_api_missing', '1');
+                }
+            }).catch(() => {});
+        } catch (e) {}
+    }
+
     function bumpTodayCount(delta) {
         try {
             const today = getTodayYMD();
@@ -2146,6 +2167,7 @@ function initLearningProgressTracker() {
             const visits = JSON.parse(localStorage.getItem(storageKey) || '{}');
             visits[today] = (visits[today] || 0) + delta;
             localStorage.setItem(storageKey, JSON.stringify(visits));
+            syncVisitToBackend(today, delta);
         } catch (e) {}
     }
 
