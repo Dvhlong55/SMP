@@ -1195,7 +1195,66 @@
                 ...CM.historyKeymap
             ]);
 
-            // Tự động đóng ngoặc & cặp LaTeX kiểu Overleaf: \( \), \[ \], $ $, $$ $$, (), [], {}
+            // Gõ tắt LaTeX trong vùng công thức (tham khảo bộ obsidian-latex-suite)
+            const MATH_AUTO_SNIPPETS = [
+                // Ưu tiên chuỗi dài trước
+                { t: '<=>', r: '\\iff ', w: false },
+                { t: '<->', r: '\\leftrightarrow ', w: false },
+                { t: '===', r: '\\equiv ', w: false },
+                { t: '...', r: '\\dots ', w: false },
+                { t: 'notin', r: '\\not\\in ', w: true },
+                { t: 'floor', r: '\\lfloor  \\rfloor', back: 8, w: true },
+                { t: 'ceil', r: '\\lceil  \\rceil', back: 7, w: true },
+                { t: 'eset', r: '\\emptyset ', w: true },
+                { t: 'invs', r: '^{-1}', w: true },
+                { t: 'sub=', r: '\\subseteq ', w: true },
+                { t: 'sup=', r: '\\supseteq ', w: true },
+                { t: '@eta', r: '\\eta', w: false },
+                { t: 'ooo', r: '\\infty ', w: true },
+                { t: 'inn', r: '\\in ', w: true },
+                { t: '=>', r: '\\implies ', w: false },
+                { t: '=<', r: '\\impliedby ', w: false },
+                { t: '->', r: '\\to ', w: false },
+                { t: '!>', r: '\\mapsto ', w: false },
+                { t: '!=', r: '\\neq ', w: false },
+                { t: '<=', r: '\\leq ', w: false },
+                { t: '>=', r: '\\geq ', w: false },
+                { t: '+-', r: '\\pm ', w: false },
+                { t: '-+', r: '\\mp ', w: false },
+                { t: '>>', r: '\\gg ', w: false },
+                { t: '<<', r: '\\ll ', w: false },
+                { t: '//', r: '\\frac{}{}', back: 3, w: false },
+                { t: '**', r: '\\cdot ', w: false },
+                { t: 'xx', r: '\\times ', w: true },
+                { t: 'sq', r: '\\sqrt{}', back: 1, w: true },
+                { t: 'sr', r: '^{2}', w: true },
+                { t: 'cb', r: '^{3}', w: true },
+                { t: 'lr', r: '\\left(  \\right)', back: 8, w: true },
+                { t: 'RR', r: '\\mathbb{R}', w: true },
+                { t: 'NN', r: '\\mathbb{N}', w: true },
+                { t: 'ZZ', r: '\\mathbb{Z}', w: true },
+                { t: 'CC', r: '\\mathbb{C}', w: true },
+                { t: '@a', r: '\\alpha', w: false },
+                { t: '@b', r: '\\beta', w: false },
+                { t: '@g', r: '\\gamma', w: false },
+                { t: '@G', r: '\\Gamma', w: false },
+                { t: '@d', r: '\\delta', w: false },
+                { t: '@D', r: '\\Delta', w: false },
+                { t: '@e', r: '\\epsilon', w: false },
+                { t: ':e', r: '\\varepsilon', w: false },
+                { t: '@z', r: '\\zeta', w: false },
+                { t: '@t', r: '\\theta', w: false },
+                { t: '@T', r: '\\Theta', w: false },
+                { t: '@k', r: '\\kappa', w: false },
+                { t: '@l', r: '\\lambda', w: false },
+                { t: '@L', r: '\\Lambda', w: false },
+                { t: '@s', r: '\\sigma', w: false },
+                { t: '@S', r: '\\Sigma', w: false },
+                { t: '@o', r: '\\omega', w: false },
+                { t: '@O', r: '\\Omega', w: false }
+            ];
+
+            // Tự động đóng ngoặc & cặp LaTeX kiểu Overleaf + gõ tắt trong vùng toán
             const autoPairHandler = CM.EditorView.inputHandler.of((view, from, to, text) => {
                 if (text.length !== 1) return false;
                 const wrapMap = { '(': ['(', ')'], '[': ['[', ']'], '{': ['{', '}'], '$': ['$', '$'] };
@@ -1210,6 +1269,28 @@
                     return true;
                 }
                 const doc = view.state.doc;
+                const fullText = doc.toString();
+                const mathRange = findMathRanges(fullText).find(r => (r.from + r.delimLen) <= from && from <= (r.to - r.delimLen));
+                if (mathRange) {
+                    const innerStart = mathRange.from + mathRange.delimLen;
+                    const lookStart = Math.max(innerStart, from - 8);
+                    const candidate = doc.sliceString(lookStart, from) + text;
+                    for (const sn of MATH_AUTO_SNIPPETS) {
+                        if (candidate.endsWith(sn.t)) {
+                            const replaceFrom = from - (sn.t.length - 1);
+                            if (sn.w && replaceFrom > innerStart) {
+                                const chBefore = doc.sliceString(replaceFrom - 1, replaceFrom);
+                                if (/[a-zA-Z\\]/.test(chBefore)) continue;
+                            }
+                            const anchor = replaceFrom + sn.r.length - (sn.back || 0);
+                            view.dispatch({
+                                changes: { from: replaceFrom, to: from, insert: sn.r },
+                                selection: { anchor }
+                            });
+                            return true;
+                        }
+                    }
+                }
                 const prev1 = from > 0 ? doc.sliceString(from - 1, from) : '';
                 const next1 = from < doc.length ? doc.sliceString(from, from + 1) : '';
                 if (prev1 === '\\') {

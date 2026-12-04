@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
         depthPrefix + "core/js/layout.js?v=111",
         depthPrefix + "core/js/shared.js?v=60",
         depthPrefix + "core/js/saved.js?v=35",
-        depthPrefix + "core/js/smp-rich-editor.js?v=7",
+        depthPrefix + "core/js/smp-rich-editor.js?v=8",
         depthPrefix + "core/js/comment.js?v=40"
     ];
 
