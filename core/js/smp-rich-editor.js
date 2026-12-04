@@ -56,7 +56,8 @@
         const mathRegex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\\\n])+?(?<!\\)\$)/g;
         let protectedText = String(rawText).replace(mathRegex, (match) => {
             const idx = mathPlaceholders.length;
-            mathPlaceholders.push(escapeHTML(match));
+            const isBlock = match.startsWith('$$') || match.startsWith('\\[');
+            mathPlaceholders.push({ html: escapeHTML(match), isBlock });
             return `\uE000${idx}\uE001`; // ký tự Private Use, không đụng regex @mention / markdown
         });
 
@@ -130,8 +131,17 @@
         parsed = parsed.replace(/(?:<br>)*(<div style="margin: [^"]*"><\/div>)(?:<br>)*/g, '$1');
         parsed = parsed.replace(/(?:<br>)*(<figure class="smp-rich-img-wrap">[\s\S]*?<\/figure>)(?:<br>)*/g, '$1');
 
+        // 10.5 Xóa <br> thừa ngay sát công thức khối ($$...$$, \[...\]) để không bị hở khoảng trắng lớn
+        parsed = parsed.replace(/(?:<br>)*(\uE000(\d+)\uE001)(?:<br>)*/g, (full, token, idx) => {
+            const item = mathPlaceholders[Number(idx)];
+            return (item && item.isBlock) ? token : full;
+        });
+
         // 11. Khôi phục công thức LaTeX
-        parsed = parsed.replace(/\uE000(\d+)\uE001/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
+        parsed = parsed.replace(/\uE000(\d+)\uE001/g, (_, idx) => {
+            const item = mathPlaceholders[Number(idx)];
+            return item ? item.html : '';
+        });
 
         return parsed;
     }
