@@ -83,11 +83,17 @@
         // 7. Mentions @user
         parsed = parsed.replace(/(^|[^A-Za-z0-9_.-])@([A-Za-z0-9_.-]+)/g, '$1<span class="forum-mention">@$2</span>');
 
-        // 8. Custom buttons [button:Text|Url] & Markdown links [Text](Url) (chỉ cho http/https/relative)
+        // 8. Custom buttons [button:Text|Url], Markdown images ![Alt](Url), & Markdown links [Text](Url)
         parsed = parsed.replace(/\[button:([^\]|]+)\|([^\]]+)\]/g, (m, textVal, urlVal) => {
             const safeUrl = urlVal.trim();
             if (!/^(https?:\/\/|\/)/i.test(safeUrl)) return escapeHTML(textVal);
             return `<div style="text-align:center;margin:12px 0;"><a href="${safeUrl}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;text-decoration:none;padding:8px 18px;border-radius:6px;font-weight:bold;font-size:0.82rem;font-family:'JetBrains Mono',monospace;">${textVal.trim()}</a></div>`;
+        });
+        parsed = parsed.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (m, altVal, urlVal) => {
+            const safeUrl = urlVal.trim();
+            if (!/^(https?:\/\/|\/)/i.test(safeUrl)) return '';
+            const safeAlt = (altVal || 'Hình minh họa').trim();
+            return `<figure class="smp-rich-img-wrap"><img src="${safeUrl}" alt="${safeAlt}" loading="lazy" onclick="window.SMPImageLightbox && window.SMPImageLightbox.open(this.src, this.alt)" title="Bấm để phóng to"></figure>`;
         });
         parsed = parsed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, textVal, urlVal) => {
             const safeUrl = urlVal.trim();
@@ -122,6 +128,7 @@
         parsed = parsed.replace(/(?:<br>)*(<ol[^>]*>)/g, '$1');
         parsed = parsed.replace(/(<\/ol>)(?:<br>)*/g, '$1');
         parsed = parsed.replace(/(?:<br>)*(<div style="margin: [^"]*"><\/div>)(?:<br>)*/g, '$1');
+        parsed = parsed.replace(/(?:<br>)*(<figure class="smp-rich-img-wrap">[\s\S]*?<\/figure>)(?:<br>)*/g, '$1');
 
         // 11. Khôi phục công thức LaTeX
         parsed = parsed.replace(/\uE000(\d+)\uE001/g, (_, idx) => mathPlaceholders[Number(idx)] || '');
@@ -205,8 +212,95 @@
         { icon: 'B', label: 'Chữ in đậm (**...**)', keywords: 'bold dam', insert: '****', cursorBack: 2 },
         { icon: 'I', label: 'Chữ in nghiêng (*...*)', keywords: 'italic nghieng', insert: '**', cursorBack: 1 },
         { icon: '>', label: 'Trích dẫn (> )', keywords: 'quote trich dan', insert: '> ', cursorBack: 0 },
-        { icon: '•', label: 'Danh sách (- )', keywords: 'list danh sach', insert: '- ', cursorBack: 0 }
+        { icon: '•', label: 'Danh sách (- )', keywords: 'list danh sach', insert: '- ', cursorBack: 0 },
+        { icon: '🖼', label: 'Chèn ảnh (tải lên / dán)', keywords: 'anh image hinh photo pic upload', action: 'upload-image' }
     ];
+
+    // --------------------------------------------------------------------------
+    // 2.5 CLOUDINARY IMAGE UPLOAD & LIGHTBOX
+    // --------------------------------------------------------------------------
+    const CLOUDINARY_CLOUD = 'mtogaxia';
+    const CLOUDINARY_PRESET = 'smp-forum';
+
+    function compressImageForUpload(file) {
+        return new Promise((resolve) => {
+            if (!file || file.type === 'image/gif' || file.size <= 180 * 1024) {
+                resolve(file);
+                return;
+            }
+            const img = new Image();
+            const objUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                URL.revokeObjectURL(objUrl);
+                const maxW = 1400;
+                let w = img.width, h = img.height;
+                if (w > maxW) {
+                    h = Math.round(h * (maxW / w));
+                    w = maxW;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) { resolve(file); return; }
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob((blob) => {
+                    if (blob && blob.size < file.size) resolve(blob);
+                    else resolve(file);
+                }, 'image/webp', 0.85);
+            };
+            img.onerror = () => { URL.revokeObjectURL(objUrl); resolve(file); };
+            img.src = objUrl;
+        });
+    }
+
+    async function uploadImageToCloudinary(file) {
+        if (!file || !String(file.type || '').startsWith('image/')) {
+            throw new Error('Chỉ hỗ trợ tệp hình ảnh.');
+        }
+        if (file.size > 15 * 1024 * 1024) {
+            throw new Error('Ảnh vượt quá 15 MB.');
+        }
+        const prepared = await compressImageForUpload(file);
+        const fd = new FormData();
+        fd.append('file', prepared, file.name || 'diagram.webp');
+        fd.append('upload_preset', CLOUDINARY_PRESET);
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+            method: 'POST',
+            body: fd
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.secure_url) {
+            throw new Error(data.error?.message || 'Tải ảnh lên thất bại.');
+        }
+        return data.secure_url;
+    }
+
+    let lightboxEl = null;
+    window.SMPImageLightbox = {
+        open(src, alt) {
+            if (!lightboxEl) {
+                lightboxEl = document.createElement('div');
+                lightboxEl.className = 'smp-img-lightbox';
+                lightboxEl.innerHTML = `<button type="button" class="smp-img-lb-close" aria-label="Đóng">&times;</button><img class="smp-img-lb-img" alt="">`;
+                lightboxEl.addEventListener('click', (e) => {
+                    if (e.target === lightboxEl || e.target.closest('.smp-img-lb-close')) {
+                        lightboxEl.classList.remove('show');
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightboxEl && lightboxEl.classList.contains('show')) {
+                        lightboxEl.classList.remove('show');
+                    }
+                });
+                document.body.appendChild(lightboxEl);
+            }
+            const img = lightboxEl.querySelector('.smp-img-lb-img');
+            img.src = src;
+            img.alt = alt || '';
+            lightboxEl.classList.add('show');
+        }
+    };
 
     // --------------------------------------------------------------------------
     // 3. MATH PARSING & LIVE CACHE (Chống giật khi gõ & di chuyển con trỏ)
@@ -438,6 +532,12 @@
         const { controller, fromPos, toPos, items } = currentSlashState;
         const item = items[idx];
         if (!item) return;
+        if (item.action === 'upload-image') {
+            controller.replaceRange(fromPos, toPos, '', 0);
+            hideSlashMenu();
+            if (controller.pickImage) controller.pickImage();
+            return;
+        }
         controller.replaceRange(fromPos, toPos, item.insert, item.cursorBack);
         hideSlashMenu();
     }
@@ -518,7 +618,25 @@
         host.style.display = 'none';
         wrap.appendChild(host);
 
+        // Nút chọn ảnh nhỏ gọn ở góc phải dưới + input ẩn (hỗ trợ cả mobile lẫn desktop)
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.style.display = 'none';
+        wrap.appendChild(fileInput);
+
+        const imgBtn = document.createElement('button');
+        imgBtn.type = 'button';
+        imgBtn.className = 'smp-ve-img-btn';
+        imgBtn.title = 'Chèn ảnh (hoặc Ctrl+V dán ảnh / kéo thả)';
+        imgBtn.setAttribute('aria-label', 'Chèn ảnh');
+        imgBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+        imgBtn.addEventListener('mousedown', (e) => e.preventDefault());
+        imgBtn.addEventListener('click', () => fileInput.click());
+        wrap.appendChild(imgBtn);
+
         let cmView = null;
+        let uploadSeq = 0;
 
         const controller = {
             textarea,
@@ -607,8 +725,98 @@
                     });
                     cmView.focus();
                 }
+            },
+            pickImage() {
+                fileInput.click();
+            },
+            async uploadAndInsertImage(file) {
+                if (!file) return;
+                const tokenId = ++uploadSeq;
+                const placeholder = `![Đang tải ảnh #${tokenId}...]()`;
+                if (cmView) {
+                    const sel = cmView.state.selection.main;
+                    const doc = cmView.state.doc;
+                    const needLeadNl = sel.from > 0 && doc.sliceString(sel.from - 1, sel.from) !== '\n';
+                    const ins = (needLeadNl ? '\n' : '') + placeholder + '\n';
+                    cmView.dispatch({
+                        changes: { from: sel.from, to: sel.to, insert: ins },
+                        selection: { anchor: sel.from + ins.length }
+                    });
+                } else {
+                    const pos = textarea.selectionStart || textarea.value.length;
+                    textarea.value = textarea.value.slice(0, pos) + '\n' + placeholder + '\n' + textarea.value.slice(pos);
+                }
+                imgBtn.classList.add('is-uploading');
+                try {
+                    const url = await uploadImageToCloudinary(file);
+                    const mdImg = `![ảnh](${url})`;
+                    if (cmView) {
+                        const curText = cmView.state.doc.toString();
+                        const idx = curText.indexOf(placeholder);
+                        if (idx >= 0) {
+                            cmView.dispatch({
+                                changes: { from: idx, to: idx + placeholder.length, insert: mdImg }
+                            });
+                        }
+                    } else {
+                        textarea.value = textarea.value.replace(placeholder, mdImg);
+                    }
+                } catch (err) {
+                    if (cmView) {
+                        const curText = cmView.state.doc.toString();
+                        const idx = curText.indexOf(placeholder);
+                        if (idx >= 0) {
+                            cmView.dispatch({ changes: { from: idx, to: idx + placeholder.length, insert: '' } });
+                        }
+                    } else {
+                        textarea.value = textarea.value.replace(placeholder, '');
+                    }
+                    alert(err.message || 'Không thể tải ảnh lên.');
+                } finally {
+                    imgBtn.classList.remove('is-uploading');
+                }
             }
         };
+
+        fileInput.addEventListener('change', () => {
+            const f = fileInput.files && fileInput.files[0];
+            fileInput.value = '';
+            if (f) controller.uploadAndInsertImage(f);
+        });
+
+        // Dán ảnh trực tiếp (Ctrl+V / Cmd+V) & Kéo-thả ảnh vào khung soạn thảo
+        wrap.addEventListener('paste', (e) => {
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    const f = item.getAsFile();
+                    if (f) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        controller.uploadAndInsertImage(f);
+                        return;
+                    }
+                }
+            }
+        }, true);
+
+        wrap.addEventListener('dragover', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                e.preventDefault();
+                wrap.classList.add('is-dragover');
+            }
+        });
+        wrap.addEventListener('dragleave', () => wrap.classList.remove('is-dragover'));
+        wrap.addEventListener('drop', (e) => {
+            wrap.classList.remove('is-dragover');
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length > 0 && String(files[0].type || '').startsWith('image/')) {
+                e.preventDefault();
+                e.stopPropagation();
+                controller.uploadAndInsertImage(files[0]);
+            }
+        });
 
         editorRegistry.set(textareaId, controller);
 
@@ -674,6 +882,37 @@
                         view.focus();
                     });
                     return el;
+                }
+                ignoreEvent() {
+                    return false;
+                }
+            }
+
+            class ImageLiveWidget extends CM.WidgetType {
+                constructor(url, alt, fromPos, toPos) {
+                    super();
+                    this.url = url;
+                    this.alt = alt;
+                    this.fromPos = fromPos;
+                    this.toPos = toPos;
+                }
+                eq(other) {
+                    return other.url === this.url && other.alt === this.alt;
+                }
+                toDOM(view) {
+                    const wrap = document.createElement('span');
+                    wrap.className = 'smp-editor-img-widget';
+                    const img = document.createElement('img');
+                    img.src = this.url;
+                    img.alt = this.alt || 'Hình minh họa';
+                    img.title = 'Bấm để chỉnh sửa hoặc xóa ảnh';
+                    wrap.appendChild(img);
+                    wrap.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        view.dispatch({ selection: { anchor: this.fromPos } });
+                        view.focus();
+                    });
+                    return wrap;
                 }
                 ignoreEvent() {
                     return false;
@@ -748,6 +987,25 @@
                     const onLine = focused && sel.from <= line.to && sel.to >= line.from;
                     decos.push({ from: line.from, to: line.from, deco: CM.Decoration.line({ class: 'cm-smp-md-quote' }) });
                     decos.push({ from: line.from, to: line.from + qm[0].length, deco: onLine ? dimMarker : hideMarker });
+                }
+
+                // Hình ảnh ![alt](url): hiển thị ảnh xem trước ngay trong ô soạn khi con trỏ ở ngoài
+                const imgRe = /!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g;
+                let im;
+                while ((im = imgRe.exec(docText)) !== null) {
+                    const iFrom = im.index;
+                    const iTo = iFrom + im[0].length;
+                    if (ranges.some(r => iFrom < r.to && iTo > r.from)) continue;
+                    const cursorInside = focused && sel.from <= iTo && sel.to >= iFrom;
+                    if (!cursorInside) {
+                        decos.push({
+                            from: iFrom,
+                            to: iTo,
+                            deco: CM.Decoration.replace({
+                                widget: new ImageLiveWidget(im[2], im[1], iFrom, iTo)
+                            })
+                        });
+                    }
                 }
 
                 return CM.Decoration.set(decos.map(d => d.deco.range(d.from, d.to)), true);

@@ -333,3 +333,21 @@ body.dark-mode .smp-color-purple { color: #c792ea; }
 @media (pointer: coarse) { .smp-slash-menu { overflow-y: auto; -webkit-overflow-scrolling: touch; } .smp-slash-item { min-height: 44px; } .smp-ve-host .cm-content, .smp-ve-native { font-size: 16px; } }
 .smp-ve-fallback-preview { display: none; margin-top: 8px; padding: 10px 12px; border-top: 1px dashed var(--border-light, #ddd); font-size: 0.95rem; }
 
+
+/* ===== Upload & Hi?n th? ?nh (Cloudinary + Lightbox) ===== */
+.smp-ve-wrap.is-dragover { border-color: var(--accent-cyan, #ab3334); box-shadow: 0 0 0 2px rgba(92,225,230,0.25); }
+.smp-ve-img-btn { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border-light, #e5dac4); background: var(--card-bg, #fffdf7); color: var(--text-muted, #745f4d); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.72; transition: opacity 0.2s, color 0.2s, border-color 0.2s; z-index: 3; padding: 0; }
+.smp-ve-img-btn:hover { opacity: 1; color: var(--accent-cyan, #ab3334); border-color: var(--accent-cyan, #ab3334); }
+.smp-ve-img-btn.is-uploading { opacity: 1; color: var(--accent-gold, #c9933e); animation: spin360 1s linear infinite; pointer-events: none; }
+body.dark-mode .smp-ve-img-btn { background: #1f2228; border-color: #323842; color: #aaa; }
+.smp-ve-host .cm-scroller { padding-right: 42px; }
+.smp-editor-img-widget { display: inline-block; margin: 6px 0; max-width: 100%; }
+.smp-editor-img-widget img { max-width: 100%; max-height: 220px; border-radius: 6px; border: 1px solid var(--border-light, #e5dac4); cursor: pointer; display: block; }
+.smp-rich-img-wrap { margin: 12px 0; text-align: center; }
+.smp-rich-img-wrap img { max-width: 100%; max-height: 460px; border-radius: 8px; border: 1px solid var(--border-light, #e5dac4); cursor: zoom-in; transition: transform 0.15s ease; display: inline-block; }
+.smp-rich-img-wrap img:hover { transform: scale(1.01); }
+.smp-img-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 100200; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+.smp-img-lightbox.show { display: flex; }
+.smp-img-lb-img { max-width: 94vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); object-fit: contain; }
+.smp-img-lb-close { position: absolute; top: 16px; right: 20px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+

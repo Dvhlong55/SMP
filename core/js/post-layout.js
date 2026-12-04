@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!document.querySelector('link[href*="smp-rich-editor.css"]')) {
         const linkRichEditor = document.createElement('link');
         linkRichEditor.rel = 'stylesheet';
-        linkRichEditor.href = depthPrefix + 'core/css/smp-rich-editor.css?v=5';
+        linkRichEditor.href = depthPrefix + 'core/css/smp-rich-editor.css?v=6';
         head.appendChild(linkRichEditor);
     }
     if (contentHtml.includes('solution-mailbox') && !document.querySelector('link[href*="mailbox.css"]')) {
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
         depthPrefix + "core/js/layout.js?v=111",
         depthPrefix + "core/js/shared.js?v=59",
         depthPrefix + "core/js/saved.js?v=35",
-        depthPrefix + "core/js/smp-rich-editor.js?v=6",
+        depthPrefix + "core/js/smp-rich-editor.js?v=7",
         depthPrefix + "core/js/comment.js?v=40"
     ];
 
