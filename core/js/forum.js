@@ -627,7 +627,10 @@ async function loadThreadList() {
             const normalizedApiThreads = apiThreads
                 .filter(t => !curatedIds.has(t.id))
                 .map(t => ({ ...t, viewCount: (t.viewCount || 0) + FORUM_VIEW_OFFSET }));
-            allPostsCache = [...SMP_CURATED_FORUM_THREADS, ...normalizedApiThreads];
+            allPostsCache = [...SMP_CURATED_FORUM_THREADS, ...normalizedApiThreads].sort((a, b) => {
+                const toMs = (s) => s ? new Date(s.endsWith('Z') ? s : s + 'Z').getTime() || 0 : 0;
+                return toMs(b.createdAt) - toMs(a.createdAt);
+            });
         }
         applyFilters();
     } catch (err) {
