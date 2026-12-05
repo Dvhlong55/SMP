@@ -115,7 +115,7 @@ let tagsConfig = {};
 let allPostsCache = [];
 let currentFilters = { level1: 'all', level2: null, level3: null, keyword: '' };
 
-const FORUM_VIEW_OFFSET = 1000;
+const FORUM_VIEW_OFFSET = 0;
 
 const SMP_CURATED_FORUM_THREADS = [
     {
