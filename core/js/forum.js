@@ -679,19 +679,31 @@ function applyFilters() {
         if (tags.length > 0) {
             tagsHtml = '<div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center;">' + tags.map(tag => `<span class="${getTagClass(tag)}" title="${escapeHTML(getDisplayName(tag))}">${getForumTagIcon(tag)}<span>${escapeHTML(getDisplayName(tag))}</span></span>`).join('') + '</div>';
         }
+        const previewRaw = String(t.content || '').replace(/\[TAGS:\s*(.+?)\]\n*/i, '').trim();
+        const previewHtml = previewRaw ? `<div class="thread-item-preview" onclick="event.stopPropagation()">${renderLatexText(previewRaw)}</div>` : '';
         return `
         <div class="thread-item" onclick="openThread('${t.id}')">
-            <div class="thread-item-title">${escapeHTML(t.title)}${t.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}</div>
+            <div class="thread-item-head">
+                <div class="thread-item-title">${escapeHTML(t.title)}${t.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}</div>
+                ${previewRaw ? `<button type="button" class="thread-preview-toggle" title="Thu gọn / Xem nhanh" aria-label="Thu gọn hoặc xem nhanh" onclick="toggleThreadQuickPreview(event, this)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}
+            </div>
             <div class="thread-item-meta">
                 <span title="Lượt xem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>${t.viewCount}</span>
                 <span title="Phản hồi"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>${t.replyCount}</span>
             </div>
             ${tagsHtml}
+            ${previewHtml}
         </div>
         `;
     }).join('');
     typesetForumEl(container);
 }
+
+window.toggleThreadQuickPreview = function(e, btn) {
+    if (e) e.stopPropagation();
+    const card = btn && btn.closest('.thread-item');
+    if (card) card.classList.toggle('is-collapsed');
+};
 
 // ─── Thread Detail ────────────────────────────────────────────────────────
 async function openThread(threadId, skipPushState = false) {
