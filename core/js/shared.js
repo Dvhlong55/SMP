@@ -1751,7 +1751,7 @@ window.fixMathJaxOverflow = function() {
                 mjx.style.verticalAlign = 'middle';
                 mjx.style.overflowX = 'auto';
                 mjx.style.overflowY = 'hidden';
-                mjx.style.maxWidth = '100%';
+                mjx.style.setProperty('max-width', '100%', 'important');
                 mjx.style.minWidth = '0';
                 mjx.style.padding = '5px 0';
                 mjx.style.touchAction = 'pan-x pan-y';
@@ -1762,7 +1762,7 @@ window.fixMathJaxOverflow = function() {
                 mjx.style.verticalAlign = '';
                 mjx.style.overflowX = '';
                 mjx.style.overflowY = '';
-                mjx.style.maxWidth = '';
+                mjx.style.removeProperty('max-width');
                 mjx.style.minWidth = '';
                 mjx.style.padding = '';
                 mjx.style.touchAction = '';
@@ -1829,6 +1829,12 @@ function attachMathSwipe(el) {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(window.fixMathJaxOverflow, 180);
     }, { passive: true });
+    document.addEventListener('toggle', (e) => {
+        if (e.target && e.target.tagName === 'DETAILS' && e.target.open) {
+            requestAnimationFrame(window.fixMathJaxOverflow);
+            setTimeout(window.fixMathJaxOverflow, 80);
+        }
+    }, true);
     if (document.readyState === 'complete') {
         setTimeout(window.fixMathJaxOverflow, 150);
     } else {

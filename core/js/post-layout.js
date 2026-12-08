@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!document.querySelector('link[href*="shared.css"]')) {
         const linkShared = document.createElement('link');
         linkShared.rel = 'stylesheet';
-        linkShared.href = depthPrefix + 'core/css/shared.css?v=105';
+        linkShared.href = depthPrefix + 'core/css/shared.css?v=106';
         head.appendChild(linkShared);
     }
     if (!document.querySelector('link[href*="post.css"]')) {
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const scriptsToLoad = [
         depthPrefix + "core/js/sidebar-data.js?v=101",
         depthPrefix + "core/js/layout.js?v=112",
-        depthPrefix + "core/js/shared.js?v=62",
+        depthPrefix + "core/js/shared.js?v=63",
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=9",
         depthPrefix + "core/js/comment.js?v=40"
