@@ -1628,20 +1628,18 @@ window.addEventListener('beforeinstallprompt', (e) => {
                     <div class="smp-inst-head">
                         <h3 class="smp-inst-title">
                             <img src="/core/image/favicon-192.png" alt="SMP">
-                            <span>Thêm SMP vào màn hình chính</span>
+                            <span>Thêm vào màn hình chính</span>
                         </h3>
                         <button type="button" class="smp-inst-close" aria-label="Đóng">&times;</button>
                     </div>
-                    <p class="smp-inst-desc">Mở SMP như một ứng dụng độc lập: toàn màn hình, vào nhanh chỉ 1 chạm và tiện theo dõi bài viết mới.</p>
                     <div class="smp-inst-tabs">
-                        <button type="button" class="smp-inst-tab" data-os="android">Android (Chrome)</button>
-                        <button type="button" class="smp-inst-tab" data-os="ios">iOS (Safari)</button>
+                        <button type="button" class="smp-inst-tab" data-os="android">Android</button>
+                        <button type="button" class="smp-inst-tab" data-os="ios">iOS</button>
                     </div>
                     <div class="smp-inst-pane" data-pane="android">
                         <ol class="smp-inst-steps">
-                            <li>Mở trang bằng trình duyệt <strong>Chrome</strong> (hoặc <strong>Edge</strong>, tránh trình duyệt bên trong Facebook/Zalo/Messenger).</li>
-                            <li>Bấm nút <strong>Cài đặt ngay</strong> bên dưới (nếu hiện sẵn) để xác nhận 1 chạm.</li>
-                            <li>Hoặc bấm biểu tượng <strong>3 chấm dọc (⋮)</strong> ở góc trên bên phải → chọn <strong>Thêm vào Màn hình chính</strong> (hoặc <strong>Cài đặt ứng dụng</strong>) → bấm <strong>Cài đặt</strong>.</li>
+                            <li>Mở bằng <strong>Chrome</strong> hoặc <strong>Edge</strong>.</li>
+                            <li>Bấm <strong>Cài đặt ngay</strong> bên dưới, hoặc bấm <strong>⋮</strong> (góc trên phải) → <strong>Thêm vào Màn hình chính</strong>.</li>
                         </ol>
                         <button type="button" class="smp-inst-now" id="smp-inst-android-btn" style="display:none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1650,12 +1648,10 @@ window.addEventListener('beforeinstallprompt', (e) => {
                     </div>
                     <div class="smp-inst-pane" data-pane="ios">
                         <ol class="smp-inst-steps">
-                            <li>Mở trang bằng trình duyệt <strong>Safari</strong> (không mở trong trình duyệt phụ của Facebook/Zalo/Messenger).</li>
-                            <li>Trên thanh công cụ phía dưới, bấm nút <strong>Menu (••• / ≡)</strong> ở góc phải để mở menu rồi chọn <strong>Chia sẻ</strong> (ô vuông có mũi tên lên <strong>↑</strong>) — <em>hoặc bấm thẳng nút Chia sẻ (↑) nếu đang hiện sẵn trên iOS cũ</em>.</li>
-                            <li>Cuộn xuống (bấm <strong>Xem thêm</strong> nếu chưa thấy) rồi chọn <strong>Thêm vào MH chính</strong> (biểu tượng <strong>ô vuông bo tròn có dấu +</strong>).</li>
-                            <li>Bấm <strong>Thêm</strong> ở góc trên bên phải để hoàn tất.</li>
+                            <li>Mở bằng <strong>Safari</strong>.</li>
+                            <li>Bấm <strong>••• / ≡</strong> → <strong>Chia sẻ (↑)</strong>.</li>
+                            <li>Chọn <strong>Thêm vào MH chính</strong> (ô vuông có dấu <strong>+</strong>) → <strong>Thêm</strong>.</li>
                         </ol>
-                        <div class="smp-inst-note">Sau khi thêm, bạn mở SMP từ icon ngoài màn hình chính thì nút tải xuống này sẽ tự động ẩn đi.</div>
                     </div>
                 </div>
             `;
