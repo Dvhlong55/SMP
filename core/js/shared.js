@@ -1606,7 +1606,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
                 .smp-inst-pane { display: none; font-size: 0.86rem; line-height: 1.55; }
                 .smp-inst-pane.active { display: block; }
                 .smp-inst-steps { margin: 0; padding-left: 18px; }
-                .smp-inst-steps li { margin-bottom: 8px; }
+                .smp-inst-steps li { margin-bottom: 9px; }
+                .smp-inst-ico {
+                    display: inline-flex; align-items: center; justify-content: center;
+                    vertical-align: -4px; padding: 2px 5px; margin: 0 2px;
+                    border-radius: 6px; background: rgba(128,128,128,0.14);
+                    color: var(--text-dark, #201610);
+                }
+                body.dark-mode .smp-inst-ico { color: #eaecef; background: rgba(255,255,255,0.12); }
                 .smp-inst-now {
                     width: 100%; margin-top: 10px; padding: 10px 14px; border: none; border-radius: 10px;
                     background: var(--accent-cyan, #ab3334); color: #fff; font-size: 0.88rem; font-weight: 600;
@@ -1639,7 +1646,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
                     <div class="smp-inst-pane" data-pane="android">
                         <ol class="smp-inst-steps">
                             <li>Mở bằng <strong>Chrome</strong> hoặc <strong>Edge</strong>.</li>
-                            <li>Bấm <strong>Cài đặt ngay</strong> bên dưới, hoặc bấm <strong>⋮</strong> (góc trên phải) → <strong>Thêm vào Màn hình chính</strong>.</li>
+                            <li>Bấm <strong>Cài đặt ngay</strong> bên dưới, hoặc bấm <span class="smp-inst-ico" aria-label="Menu 3 chấm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> (góc trên phải) → <strong>Thêm vào Màn hình chính</strong>.</li>
                         </ol>
                         <button type="button" class="smp-inst-now" id="smp-inst-android-btn" style="display:none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1649,8 +1656,8 @@ window.addEventListener('beforeinstallprompt', (e) => {
                     <div class="smp-inst-pane" data-pane="ios">
                         <ol class="smp-inst-steps">
                             <li>Mở bằng <strong>Safari</strong>.</li>
-                            <li>Bấm <strong>••• / ≡</strong> → <strong>Chia sẻ (↑)</strong>.</li>
-                            <li>Chọn <strong>Thêm vào MH chính</strong> (ô vuông có dấu <strong>+</strong>) → <strong>Thêm</strong>.</li>
+                            <li>Bấm <span class="smp-inst-ico" aria-label="Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span> (hoặc bấm thẳng nút Chia sẻ <span class="smp-inst-ico" aria-label="Chia sẻ iOS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>) → chọn <strong>Chia sẻ</strong>.</li>
+                            <li>Chọn <span class="smp-inst-ico" aria-label="Thêm vào MH chính"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span> <strong>Thêm vào MH chính</strong> → <strong>Thêm</strong>.</li>
                         </ol>
                     </div>
                 </div>
