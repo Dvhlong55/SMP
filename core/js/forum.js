@@ -350,11 +350,11 @@ function getForumTagIcon(tag) {
         'THPT': '<span class="chip-latex">\\(\\Delta\\)</span>',
         'VMO': '<span class="chip-latex">\\(\\mathbb{Z}\\)</span>',
         'Đại Học': '<span class="chip-latex">\\(\\nabla\\)</span>',
-        'Dai-So': '<span class="chip-latex">\\(P(x)\\)</span>',
-        'Đại Số': '<span class="chip-latex">\\(P(x)\\)</span>',
-        'Dai-So-Giai-Tich': '<span class="chip-latex">\\(P(x)\\)</span>',
-        'Đại Số Tuyến Tính': '<span class="chip-latex">\\(A\\)</span>',
-        'Đại Số Đại Cương': '<span class="chip-latex">\\(G\\)</span>',
+        'Dai-So': '<span class="chip-latex">\\(x^2\\)</span>',
+        'Đại Số': '<span class="chip-latex">\\(x^2\\)</span>',
+        'Dai-So-Giai-Tich': '<span class="chip-latex">\\(f(x)\\)</span>',
+        'Đại Số Tuyến Tính': '<span class="chip-latex">\\(A^T\\)</span>',
+        'Đại Số Đại Cương': '<span class="chip-latex">\\((G,\\cdot)\\)</span>',
         'Da-Thuc': '<span class="chip-latex">\\(P(x)\\)</span>',
         'Bat-Dang-Thuc': '<span class="chip-latex">\\(\\ge\\)</span>',
         'Bất Đẳng Thức': '<span class="chip-latex">\\(\\ge\\)</span>',
@@ -372,7 +372,7 @@ function getForumTagIcon(tag) {
         'Day-So': '<span class="chip-latex">\\((a_n)\\)</span>',
         'Day-So-Gioi-Han': '<span class="chip-latex">\\((a_n)\\)</span>',
         'So-Hoc': '<span class="chip-latex">\\(\\varphi(n)\\)</span>',
-        'Số Học': '<span class="chip-latex">\\(\\varphi(n)\\)</span>',
+        'Số Học': '<span class="chip-latex">\\(\\mathbb{Z}\\)</span>',
         'Chia-Het-Dong-Du': '<span class="chip-latex">\\(\\equiv\\)</span>',
         'Phuong-Trinh-Nghiem-Nguyen': '<span class="chip-latex">\\(\\mathbb{Z}\\)</span>',
         'Cap-Can-Nguyen-Thuy': '<span class="chip-latex">\\(\\text{ord}\\)</span>',
@@ -380,7 +380,7 @@ function getForumTagIcon(tag) {
         'To-Hop': '<span class="chip-latex">\\(C_n^k\\)</span>',
         'Tổ Hợp / Rời Rạc': '<span class="chip-latex">\\(C_n^k\\)</span>',
         'To-Hop-Xac-Suat': '<span class="chip-latex">\\(C_n^k\\)</span>',
-        'Toán Rời Rạc': '<span class="chip-latex">\\(C_n^k\\)</span>',
+        'Toán Rời Rạc': '<span class="chip-latex">\\(\\binom{n}{k}\\)</span>',
         'Bai-Toan-Dem': '<span class="chip-latex">\\(C_n^k\\)</span>',
         'Dai-So-To-Hop': '<span class="chip-latex">\\(C_n^k\\)</span>',
         'Nhi-Thuc-Newton': '<span class="chip-latex">\\(\\binom{n}{k}\\)</span>',
@@ -502,8 +502,7 @@ function renderMainFilterLevel(level, items) {
         if (!c) return;
         if (!items || items.length === 0) { c.style.display = 'none'; return; }
         c.style.display = 'flex';
-        c.innerHTML = items.map(i => `<button class="nav-filter-btn chip-mode lvl3" data-val="${i}" title="${getDisplayName(i)}" onclick="selectMainFilter(3, '${i}')"><span class="chip-icon">${getForumTagIcon(i)}</span><span class="chip-label">${getDisplayName(i)}</span></button>`).join('');
-        typesetForumEl(c);
+        c.innerHTML = items.map(i => `<button class="nav-filter-btn lvl3" data-val="${i}" title="${getDisplayName(i)}" onclick="selectMainFilter(3, '${i}')"><span class="chip-label">${getDisplayName(i)}</span></button>`).join('');
     }
 }
 
@@ -677,7 +676,10 @@ function applyFilters() {
         let tagsHtml = '';
         const tags = parseTagsFromContent(t.content);
         if (tags.length > 0) {
-            tagsHtml = '<div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center;">' + tags.map(tag => `<span class="${getTagClass(tag)}" title="${escapeHTML(getDisplayName(tag))}">${getForumTagIcon(tag)}<span>${escapeHTML(getDisplayName(tag))}</span></span>`).join('') + '</div>';
+            tagsHtml = '<div style="margin-top: 8px; display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; touch-action: pan-x; scrollbar-width: none; align-items: center;">' + tags.map(tag => {
+                const iconHtml = getTagLevel(tag) >= 3 ? '' : getForumTagIcon(tag);
+                return `<span class="${getTagClass(tag)}" style="flex-shrink: 0;" title="${escapeHTML(getDisplayName(tag))}">${iconHtml}<span>${escapeHTML(getDisplayName(tag))}</span></span>`;
+            }).join('') + '</div>';
         }
         const previewRaw = String(t.content || '').replace(/\[TAGS:\s*(.+?)\]\n*/i, '').trim();
         const previewHtml = previewRaw ? `<div class="thread-item-preview" onclick="event.stopPropagation()">${renderLatexText(previewRaw)}</div>` : '';
