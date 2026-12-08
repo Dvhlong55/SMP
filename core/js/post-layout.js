@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 6. Tải song song toàn bộ script nhưng giữ nguyên thứ tự thực thi (async = false)
     const scriptsToLoad = [
         depthPrefix + "core/js/sidebar-data.js?v=101",
-        depthPrefix + "core/js/layout.js?v=113",
+        depthPrefix + "core/js/layout.js?v=114",
         depthPrefix + "core/js/shared.js?v=68",
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=9",
