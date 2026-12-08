@@ -8,27 +8,29 @@
     if ('caches' in window) {
         caches.keys().then(function(names) {
             for (let name of names) {
-                if (name !== 'smp-cache-v194') caches.delete(name);
+                if (name !== 'smp-cache-v195') caches.delete(name);
             }
         }).catch(function(){});
     }
 
-    // ── Inject Favicon (Light: đỏ không nền, Dark: kem không nền) ───────────────
-    if (!document.querySelector('link[rel="icon"]')) {
-        const linkLight = document.createElement('link');
-        linkLight.rel = 'icon';
-        linkLight.type = 'image/png';
-        linkLight.media = '(prefers-color-scheme: light)';
-        linkLight.href = '/core/image/favicon.png?v=3';
-        document.head.appendChild(linkLight);
-
-        const linkDark = document.createElement('link');
-        linkDark.rel = 'icon';
-        linkDark.type = 'image/png';
-        linkDark.media = '(prefers-color-scheme: dark)';
-        linkDark.href = '/core/image/favicon-dark.png?v=3';
-        document.head.appendChild(linkDark);
-    }
+    // ── Inject / Sync Favicon (Light: đỏ không nền, Dark: kem không nền) ───────────────
+    (function syncFaviconByColorScheme() {
+        const darkQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+            const isDark = !!(darkQuery && darkQuery.matches);
+            const href = isDark ? '/core/image/favicon-dark.png?v=4' : '/core/image/favicon.png?v=4';
+            document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(el => el.remove());
+            const link = document.createElement('link');
+            link.rel = 'icon';
+            link.type = 'image/png';
+            link.href = href;
+            document.head.appendChild(link);
+        };
+        apply();
+        if (darkQuery && typeof darkQuery.addEventListener === 'function') {
+            darkQuery.addEventListener('change', apply);
+        }
+    })();
 
     // ── Ensure Viewport-Fit=Cover for iOS Safe Areas ───────────────
     let viewportMeta = document.querySelector('meta[name="viewport"]');
