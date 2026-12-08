@@ -1527,193 +1527,182 @@ window.addEventListener('beforeinstallprompt', (e) => {
             installBtn.style.display = 'none';
         });
     }
-    if (typeof window.refreshSmpA2HSBanner === 'function') {
-        window.refreshSmpA2HSBanner();
+    if (typeof window.syncSmpInstallButton === 'function') {
+        window.syncSmpInstallButton();
     }
 });
 
-// === MOBILE "THÊM VÀO MÀN HÌNH" NOTIFICATION BAR (NGAY TRÊN THANH ĐIỀU HƯỚNG) ===
-(function initMobileA2HSBanner() {
-    const DISMISS_KEY = 'smp_a2hs_dismissed_at';
-    const DISMISS_DAYS = 7;
-
+// === MOBILE INSTALL APP (TOP-LEFT NEXT TO SMP + MODAL HƯỚNG DẪN ANDROID / IOS) ===
+(function initMobileInstallGuide() {
     function isStandalone() {
         return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
                window.navigator.standalone === true;
-    }
-
-    function isDismissedRecently() {
-        try {
-            const ts = Number(localStorage.getItem(DISMISS_KEY) || 0);
-            return ts && (Date.now() - ts) < DISMISS_DAYS * 24 * 60 * 60 * 1000;
-        } catch (e) { return false; }
     }
 
     function isIOS() {
         return /iphone|ipad|ipod/i.test(navigator.userAgent || '');
     }
 
-    function shouldShow() {
-        if (window.innerWidth > 768) return false;
-        if (isStandalone()) return false;
-        if (isDismissedRecently()) return false;
-        // Chỉ hiện trên iOS Safari hoặc trình duyệt hỗ trợ cài PWA (hoặc mọi mobile web chưa cài)
-        return true;
+    function syncButton() {
+        const btn = document.getElementById('mobile-install-app-btn');
+        if (!btn) return;
+        const show = window.innerWidth <= 768 && !isStandalone();
+        btn.style.display = show ? 'inline-flex' : 'none';
     }
 
-    function mountBanner() {
-        if (!shouldShow() || document.getElementById('smp-a2hs-banner')) return;
+    window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        const btn = document.getElementById('mobile-install-app-btn');
+        if (btn) btn.style.display = 'none';
+        const modal = document.getElementById('smp-install-modal');
+        if (modal) modal.classList.remove('show');
+    });
 
-        const style = document.createElement('style');
-        style.textContent = `
-            #smp-a2hs-banner {
-                display: none;
-                position: fixed;
-                left: 10px;
-                right: 10px;
-                bottom: 64px;
-                z-index: 9988;
-                background: rgba(255, 253, 247, 0.94);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border: 1px solid var(--border-light, #e5dac4);
-                border-radius: 12px;
-                padding: 8px 10px;
-                box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
-                color: var(--text-dark, #201610);
-                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-                flex-direction: column;
-                gap: 6px;
-            }
-            body.dark-mode #smp-a2hs-banner {
-                background: rgba(24, 28, 34, 0.94);
-                border-color: rgba(255, 255, 255, 0.14);
-                color: #eaecef;
-            }
-            @media (max-width: 768px) {
-                #smp-a2hs-banner.is-visible { display: flex; }
-                body.has-a2hs-banner #smp-fb-fab { bottom: 126px; }
-            }
-            .smp-a2hs-row {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-            .smp-a2hs-icon {
-                width: 28px;
-                height: 28px;
-                border-radius: 7px;
-                flex-shrink: 0;
-                object-fit: cover;
-            }
-            .smp-a2hs-text {
-                flex: 1;
-                min-width: 0;
-                font-size: 0.8rem;
-                line-height: 1.3;
-            }
-            .smp-a2hs-text strong {
-                display: block;
-                font-size: 0.84rem;
-                font-weight: 600;
-            }
-            .smp-a2hs-text span {
-                color: var(--text-muted, #6f5b47);
-                font-size: 0.74rem;
-            }
-            body.dark-mode .smp-a2hs-text span { color: #9aa4b2; }
-            .smp-a2hs-btn {
-                flex-shrink: 0;
-                border: none;
-                border-radius: 999px;
-                background: var(--accent-cyan, #ab3334);
-                color: #fff;
-                padding: 6px 12px;
-                font-size: 0.78rem;
-                font-weight: 600;
-                cursor: pointer;
-            }
-            body.dark-mode .smp-a2hs-btn { color: #111; }
-            .smp-a2hs-close {
-                flex-shrink: 0;
-                width: 24px;
-                height: 24px;
-                border-radius: 50%;
-                border: none;
-                background: transparent;
-                color: var(--text-muted, #6f5b47);
-                font-size: 16px;
-                line-height: 1;
-                cursor: pointer;
-                padding: 0;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-            .smp-a2hs-ios-tip {
-                display: none;
-                font-size: 0.76rem;
-                line-height: 1.4;
-                padding: 6px 8px;
-                border-radius: 8px;
-                background: rgba(128, 128, 128, 0.1);
-            }
-            .smp-a2hs-ios-tip.show { display: block; }
-        `;
-        document.head.appendChild(style);
+    window.addEventListener('resize', syncButton);
 
-        const banner = document.createElement('div');
-        banner.id = 'smp-a2hs-banner';
-        banner.className = 'is-visible';
-        banner.innerHTML = `
-            <div class="smp-a2hs-row">
-                <img class="smp-a2hs-icon" src="/core/image/favicon-192.png" alt="SMP">
-                <div class="smp-a2hs-text">
-                    <strong>Thêm vào màn hình</strong>
-                    <span>Mở nhanh &amp; theo dõi tiện hơn</span>
+    window.openSmpInstallModal = function () {
+        let modal = document.getElementById('smp-install-modal');
+        if (!modal) {
+            const style = document.createElement('style');
+            style.textContent = `
+                #smp-install-modal {
+                    position: fixed; inset: 0; z-index: 100160;
+                    background: rgba(0, 0, 0, 0.48);
+                    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+                    display: none; align-items: center; justify-content: center; padding: 16px;
+                }
+                #smp-install-modal.show { display: flex; }
+                .smp-inst-card {
+                    width: 100%; max-width: 410px;
+                    background: var(--card-bg, #fffdf7); color: var(--text-dark, #201610);
+                    border: 1px solid var(--border-light, #e5dac4); border-radius: 16px;
+                    padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+                    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+                }
+                body.dark-mode .smp-inst-card { background: #1b1f26; color: #eaecef; border-color: #2d333d; }
+                .smp-inst-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+                .smp-inst-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.02rem; font-weight: 600; }
+                .smp-inst-title img { width: 28px; height: 28px; border-radius: 7px; }
+                .smp-inst-close {
+                    width: 28px; height: 28px; border-radius: 50%; border: none;
+                    background: rgba(128,128,128,0.14); color: inherit; font-size: 16px; cursor: pointer;
+                    display: inline-flex; align-items: center; justify-content: center;
+                }
+                .smp-inst-desc { font-size: 0.84rem; color: var(--text-muted, #6f5b47); margin: 0 0 12px; line-height: 1.45; }
+                body.dark-mode .smp-inst-desc { color: #9aa4b2; }
+                .smp-inst-tabs {
+                    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
+                    background: rgba(128,128,128,0.12); border-radius: 10px; margin-bottom: 14px;
+                }
+                .smp-inst-tab {
+                    border: none; background: transparent; color: var(--text-muted, #6f5b47);
+                    padding: 7px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 500; cursor: pointer;
+                }
+                .smp-inst-tab.active {
+                    background: var(--card-bg, #fff); color: var(--text-dark, #111);
+                    box-shadow: 0 1px 4px rgba(0,0,0,0.12); font-weight: 600;
+                }
+                body.dark-mode .smp-inst-tab.active { background: #2c323c; color: #fff; }
+                .smp-inst-pane { display: none; font-size: 0.86rem; line-height: 1.55; }
+                .smp-inst-pane.active { display: block; }
+                .smp-inst-steps { margin: 0; padding-left: 18px; }
+                .smp-inst-steps li { margin-bottom: 8px; }
+                .smp-inst-now {
+                    width: 100%; margin-top: 10px; padding: 10px 14px; border: none; border-radius: 10px;
+                    background: var(--accent-cyan, #ab3334); color: #fff; font-size: 0.88rem; font-weight: 600;
+                    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+                }
+                body.dark-mode .smp-inst-now { color: #111; }
+                .smp-inst-note {
+                    margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+                    background: rgba(128,128,128,0.08); font-size: 0.78rem; color: var(--text-muted, #6f5b47);
+                }
+                body.dark-mode .smp-inst-note { color: #9aa4b2; }
+            `;
+            document.head.appendChild(style);
+
+            modal = document.createElement('div');
+            modal.id = 'smp-install-modal';
+            modal.innerHTML = `
+                <div class="smp-inst-card" role="dialog" aria-modal="true">
+                    <div class="smp-inst-head">
+                        <h3 class="smp-inst-title">
+                            <img src="/core/image/favicon-192.png" alt="SMP">
+                            <span>Thêm SMP vào màn hình chính</span>
+                        </h3>
+                        <button type="button" class="smp-inst-close" aria-label="Đóng">&times;</button>
+                    </div>
+                    <p class="smp-inst-desc">Mở SMP như một ứng dụng độc lập: toàn màn hình, vào nhanh chỉ 1 chạm và tiện theo dõi bài viết mới.</p>
+                    <div class="smp-inst-tabs">
+                        <button type="button" class="smp-inst-tab" data-os="android">Android (Chrome)</button>
+                        <button type="button" class="smp-inst-tab" data-os="ios">iOS (Safari)</button>
+                    </div>
+                    <div class="smp-inst-pane" data-pane="android">
+                        <ol class="smp-inst-steps">
+                            <li>Mở trang bằng trình duyệt <strong>Chrome</strong> hoặc <strong>Edge</strong>.</li>
+                            <li>Bấm nút <strong>Cài đặt ngay</strong> bên dưới (nếu hiện sẵn) hoặc bấm biểu tượng menu <strong>⋮</strong> ở góc trên bên phải.</li>
+                            <li>Chọn <strong>Thêm vào màn hình chính</strong> / <strong>Cài đặt ứng dụng</strong> → xác nhận <strong>Cài đặt</strong>.</li>
+                        </ol>
+                        <button type="button" class="smp-inst-now" id="smp-inst-android-btn" style="display:none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Cài đặt ngay
+                        </button>
+                    </div>
+                    <div class="smp-inst-pane" data-pane="ios">
+                        <ol class="smp-inst-steps">
+                            <li>Mở trang bằng trình duyệt <strong>Safari</strong> (không mở trong trình duyệt phụ của Facebook/Zalo/Messenger).</li>
+                            <li>Bấm biểu tượng <strong>Chia sẻ</strong> (hình vuông có mũi tên hướng lên <strong>↑</strong>) ở thanh dưới cùng.</li>
+                            <li>Cuộn xuống và chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>).</li>
+                            <li>Bấm <strong>Thêm</strong> ở góc trên bên phải để hoàn tất.</li>
+                        </ol>
+                        <div class="smp-inst-note">Sau khi thêm, bạn mở SMP từ icon ngoài màn hình chính thì nút tải xuống này sẽ tự động ẩn đi.</div>
+                    </div>
                 </div>
-                <button type="button" class="smp-a2hs-btn" id="smp-a2hs-action">Thêm</button>
-                <button type="button" class="smp-a2hs-close" id="smp-a2hs-close" aria-label="Đóng">&times;</button>
-            </div>
-            <div class="smp-a2hs-ios-tip" id="smp-a2hs-ios-tip">
-                Bấm biểu tượng <strong>Chia sẻ (↑)</strong> ở thanh trình duyệt rồi chọn <strong>Thêm vào MH chính</strong>.
-            </div>
-        `;
-        document.body.appendChild(banner);
-        document.body.classList.add('has-a2hs-banner');
+            `;
+            document.body.appendChild(modal);
 
-        function dismiss() {
-            banner.classList.remove('is-visible');
-            document.body.classList.remove('has-a2hs-banner');
-            try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.closest('.smp-inst-close')) {
+                    modal.classList.remove('show');
+                }
+            });
+            modal.querySelectorAll('.smp-inst-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const os = tab.dataset.os;
+                    modal.querySelectorAll('.smp-inst-tab').forEach(t => t.classList.toggle('active', t.dataset.os === os));
+                    modal.querySelectorAll('.smp-inst-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === os));
+                });
+            });
+            modal.querySelector('#smp-inst-android-btn').addEventListener('click', async () => {
+                if (typeof deferredPrompt !== 'undefined' && deferredPrompt) {
+                    deferredPrompt.prompt();
+                    try {
+                        const { outcome } = await deferredPrompt.userChoice;
+                        if (outcome === 'accepted') {
+                            modal.classList.remove('show');
+                            syncButton();
+                        }
+                    } catch (e) {}
+                    deferredPrompt = null;
+                }
+            });
         }
 
-        banner.querySelector('#smp-a2hs-close').addEventListener('click', dismiss);
-        banner.querySelector('#smp-a2hs-action').addEventListener('click', async () => {
-            if (typeof deferredPrompt !== 'undefined' && deferredPrompt) {
-                deferredPrompt.prompt();
-                try {
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') dismiss();
-                } catch (e) {}
-                deferredPrompt = null;
-                return;
-            }
-            const tip = banner.querySelector('#smp-a2hs-ios-tip');
-            if (isIOS()) {
-                tip.classList.toggle('show');
-            } else {
-                tip.innerHTML = 'Mở menu trình duyệt (<strong>⋮</strong>) và chọn <strong>Thêm vào màn hình chính</strong> / <strong>Cài đặt ứng dụng</strong>.';
-                tip.classList.toggle('show');
-            }
-        });
-    }
+        const defaultOs = isIOS() ? 'ios' : 'android';
+        modal.querySelectorAll('.smp-inst-tab').forEach(t => t.classList.toggle('active', t.dataset.os === defaultOs));
+        modal.querySelectorAll('.smp-inst-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === defaultOs));
+        const androidBtn = modal.querySelector('#smp-inst-android-btn');
+        if (androidBtn) {
+            androidBtn.style.display = (typeof deferredPrompt !== 'undefined' && deferredPrompt) ? 'inline-flex' : 'none';
+        }
+        modal.classList.add('show');
+    };
 
-    window.refreshSmpA2HSBanner = mountBanner;
+    window.syncSmpInstallButton = syncButton;
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(mountBanner, 300));
+        document.addEventListener('DOMContentLoaded', () => setTimeout(syncButton, 150));
     } else {
-        setTimeout(mountBanner, 300);
+        setTimeout(syncButton, 150);
     }
 })();
 
