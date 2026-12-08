@@ -1646,7 +1646,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
                     <div class="smp-inst-pane" data-pane="android">
                         <ol class="smp-inst-steps">
                             <li>Mở bằng <strong>Chrome</strong> hoặc <strong>Edge</strong>.</li>
-                            <li>Bấm <strong>Cài đặt ngay</strong> bên dưới, hoặc bấm <span class="smp-inst-ico" aria-label="Menu 3 chấm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> (góc trên phải) → <strong>Thêm vào Màn hình chính</strong>.</li>
+                            <li>Bấm <strong>Cài đặt ngay</strong> bên dưới, hoặc bấm <span class="smp-inst-ico" aria-label="Menu 3 chấm"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> (góc trên phải) → <strong>Thêm vào Màn hình chính</strong> → <strong>Cài đặt</strong> (hoặc <strong>Tạo lối tắt</strong>).</li>
                         </ol>
                         <button type="button" class="smp-inst-now" id="smp-inst-android-btn" style="display:none;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
