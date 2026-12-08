@@ -1527,7 +1527,195 @@ window.addEventListener('beforeinstallprompt', (e) => {
             installBtn.style.display = 'none';
         });
     }
+    if (typeof window.refreshSmpA2HSBanner === 'function') {
+        window.refreshSmpA2HSBanner();
+    }
 });
+
+// === MOBILE "THÊM VÀO MÀN HÌNH" NOTIFICATION BAR (NGAY TRÊN THANH ĐIỀU HƯỚNG) ===
+(function initMobileA2HSBanner() {
+    const DISMISS_KEY = 'smp_a2hs_dismissed_at';
+    const DISMISS_DAYS = 7;
+
+    function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+               window.navigator.standalone === true;
+    }
+
+    function isDismissedRecently() {
+        try {
+            const ts = Number(localStorage.getItem(DISMISS_KEY) || 0);
+            return ts && (Date.now() - ts) < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+        } catch (e) { return false; }
+    }
+
+    function isIOS() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+    }
+
+    function shouldShow() {
+        if (window.innerWidth > 768) return false;
+        if (isStandalone()) return false;
+        if (isDismissedRecently()) return false;
+        // Chỉ hiện trên iOS Safari hoặc trình duyệt hỗ trợ cài PWA (hoặc mọi mobile web chưa cài)
+        return true;
+    }
+
+    function mountBanner() {
+        if (!shouldShow() || document.getElementById('smp-a2hs-banner')) return;
+
+        const style = document.createElement('style');
+        style.textContent = `
+            #smp-a2hs-banner {
+                display: none;
+                position: fixed;
+                left: 10px;
+                right: 10px;
+                bottom: 64px;
+                z-index: 9988;
+                background: rgba(255, 253, 247, 0.94);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid var(--border-light, #e5dac4);
+                border-radius: 12px;
+                padding: 8px 10px;
+                box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+                color: var(--text-dark, #201610);
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+                flex-direction: column;
+                gap: 6px;
+            }
+            body.dark-mode #smp-a2hs-banner {
+                background: rgba(24, 28, 34, 0.94);
+                border-color: rgba(255, 255, 255, 0.14);
+                color: #eaecef;
+            }
+            @media (max-width: 768px) {
+                #smp-a2hs-banner.is-visible { display: flex; }
+                body.has-a2hs-banner #smp-fb-fab { bottom: 126px; }
+            }
+            .smp-a2hs-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .smp-a2hs-icon {
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
+                flex-shrink: 0;
+                object-fit: cover;
+            }
+            .smp-a2hs-text {
+                flex: 1;
+                min-width: 0;
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            .smp-a2hs-text strong {
+                display: block;
+                font-size: 0.84rem;
+                font-weight: 600;
+            }
+            .smp-a2hs-text span {
+                color: var(--text-muted, #6f5b47);
+                font-size: 0.74rem;
+            }
+            body.dark-mode .smp-a2hs-text span { color: #9aa4b2; }
+            .smp-a2hs-btn {
+                flex-shrink: 0;
+                border: none;
+                border-radius: 999px;
+                background: var(--accent-cyan, #ab3334);
+                color: #fff;
+                padding: 6px 12px;
+                font-size: 0.78rem;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            body.dark-mode .smp-a2hs-btn { color: #111; }
+            .smp-a2hs-close {
+                flex-shrink: 0;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: none;
+                background: transparent;
+                color: var(--text-muted, #6f5b47);
+                font-size: 16px;
+                line-height: 1;
+                cursor: pointer;
+                padding: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .smp-a2hs-ios-tip {
+                display: none;
+                font-size: 0.76rem;
+                line-height: 1.4;
+                padding: 6px 8px;
+                border-radius: 8px;
+                background: rgba(128, 128, 128, 0.1);
+            }
+            .smp-a2hs-ios-tip.show { display: block; }
+        `;
+        document.head.appendChild(style);
+
+        const banner = document.createElement('div');
+        banner.id = 'smp-a2hs-banner';
+        banner.className = 'is-visible';
+        banner.innerHTML = `
+            <div class="smp-a2hs-row">
+                <img class="smp-a2hs-icon" src="/core/image/favicon-192.png" alt="SMP">
+                <div class="smp-a2hs-text">
+                    <strong>Thêm vào màn hình</strong>
+                    <span>Mở nhanh &amp; theo dõi tiện hơn</span>
+                </div>
+                <button type="button" class="smp-a2hs-btn" id="smp-a2hs-action">Thêm</button>
+                <button type="button" class="smp-a2hs-close" id="smp-a2hs-close" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="smp-a2hs-ios-tip" id="smp-a2hs-ios-tip">
+                Bấm biểu tượng <strong>Chia sẻ (↑)</strong> ở thanh trình duyệt rồi chọn <strong>Thêm vào MH chính</strong>.
+            </div>
+        `;
+        document.body.appendChild(banner);
+        document.body.classList.add('has-a2hs-banner');
+
+        function dismiss() {
+            banner.classList.remove('is-visible');
+            document.body.classList.remove('has-a2hs-banner');
+            try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+        }
+
+        banner.querySelector('#smp-a2hs-close').addEventListener('click', dismiss);
+        banner.querySelector('#smp-a2hs-action').addEventListener('click', async () => {
+            if (typeof deferredPrompt !== 'undefined' && deferredPrompt) {
+                deferredPrompt.prompt();
+                try {
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') dismiss();
+                } catch (e) {}
+                deferredPrompt = null;
+                return;
+            }
+            const tip = banner.querySelector('#smp-a2hs-ios-tip');
+            if (isIOS()) {
+                tip.classList.toggle('show');
+            } else {
+                tip.innerHTML = 'Mở menu trình duyệt (<strong>⋮</strong>) và chọn <strong>Thêm vào màn hình chính</strong> / <strong>Cài đặt ứng dụng</strong>.';
+                tip.classList.toggle('show');
+            }
+        });
+    }
+
+    window.refreshSmpA2HSBanner = mountBanner;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(mountBanner, 300));
+    } else {
+        setTimeout(mountBanner, 300);
+    }
+})();
 
 // === MATHJAX OVERFLOW FIXER ===
 // Chỉ chạy khi cần (sau typeset / resize), tách pha ĐỌC - GHI để tránh Layout Thrashing gây giật lag
