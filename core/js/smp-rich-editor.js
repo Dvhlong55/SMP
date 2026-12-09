@@ -660,11 +660,14 @@
                 if (cmView) {
                     const curLen = cmView.state.doc.length;
                     cmView.dispatch({ changes: { from: 0, to: curLen, insert: str } });
+                    cmView.requestMeasure();
                 }
             },
             focus() {
-                if (cmView) cmView.focus();
-                else textarea.focus();
+                if (cmView) {
+                    cmView.requestMeasure();
+                    cmView.focus();
+                } else textarea.focus();
             },
             wrapSelection(before, after) {
                 if (cmView) {
