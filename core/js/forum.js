@@ -803,10 +803,10 @@ async function openThread(threadId, skipPushState = false) {
                     </div>
                     <div class="post-actions">
                         ${!isAuthor && token ? `
-                        <button id="like-thread-btn" onclick="toggleLikeThread('${thread.id}', this)" title="Thích"
-                            style="background:none; border:1px solid ${thread.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${thread.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 9px; border-radius:4px; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:0.8rem; transition:all 0.2s;">
-                            ${thread.likedByMe ? '♥' : '♡'} <span id="like-thread-count">${thread.likeCount || 0}</span>
-                        </button>` : (thread.likeCount > 0 ? `<span style="font-size:0.8rem; color:var(--text-muted);"><span style="color:#e74c3c; margin-right:4px;">♥</span>${thread.likeCount}</span>` : '')}
+                        <button id="like-thread-btn" onclick="toggleLikeThread('${thread.id}', this)" title="Thích" aria-label="Thích"
+                            style="background:none; border:1px solid ${thread.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${thread.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:1.1rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s;">
+                            ${thread.likedByMe ? '♥' : '♡'}
+                        </button>` : ''}
                         <button id="save-thread-btn"
                             data-id="${thread.id}"
                             data-title="${escapeHTML(thread.title)}"
@@ -845,14 +845,14 @@ async function openThread(threadId, skipPushState = false) {
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                             </div>
                             <div class="post-actions">
-                                ${canLikeReply ? `<button class="btn-like" id="like-reply-${r.id}" onclick="toggleLikeReply('${currentThreadId}','${r.id}',this)" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:3px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem; transition:all 0.2s;">${r.likedByMe ? '♥' : '♡'} <span>${r.likeCount || 0}</span></button>` : (r.likeCount > 0 ? `<span style="font-size:0.75rem;color:var(--text-muted);"><span style="color:#e74c3c; margin-right:4px;">♥</span> ${r.likeCount}</span>` : '')}
-                                <button class="btn-secondary" onclick="replyToUser('${escapeHTML(r.author_name)}')" title="Trả lời" aria-label="Trả lời" style="font-size:0.75rem; padding:3px 8px; display:inline-flex; align-items:center; justify-content:center;">↳</button>
-                                ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="font-size:0.7rem;padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
+                                ${canLikeReply ? `<button class="btn-like" id="like-reply-${r.id}" onclick="toggleLikeReply('${currentThreadId}','${r.id}',this)" title="Thích" aria-label="Thích" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:1.1rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s;">${r.likedByMe ? '♥' : '♡'}</button>` : ''}
+                                <button class="btn-secondary" onclick="replyToUser('${escapeHTML(r.author_name)}')" title="Trả lời" aria-label="Trả lời" style="font-size:1.05rem; line-height:1; padding:4px 10px; display:inline-flex; align-items:center; justify-content:center;">↳</button>
+                                ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="font-size:0.85rem;padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
                                 ${canEditReply ? `
-                                    <button class="btn-secondary" title="Chỉnh sửa" aria-label="Chỉnh sửa" style="font-size:0.7rem; padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;" data-content="${escapeHTML(r.content)}" onclick="showEditReplyModal('${r.id}', this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                                    <button class="btn-secondary" title="Chỉnh sửa" aria-label="Chỉnh sửa" style="font-size:0.85rem; padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;" data-content="${escapeHTML(r.content)}" onclick="showEditReplyModal('${r.id}', this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
                                 ` : ''}
                                 ${canDeleteReply ? `
-                                    <button class="btn-danger" title="Xóa" aria-label="Xóa" style="font-size:0.7rem; padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;" onclick="deleteReply('${r.id}', '${currentThreadId}')"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="btn-danger" title="Xóa" aria-label="Xóa" style="font-size:0.85rem; padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;" onclick="deleteReply('${r.id}', '${currentThreadId}')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
                                 ` : ''}
                             </div>
                         </div>
@@ -896,11 +896,11 @@ window.toggleLikeThread = async function(threadId, btn) {
         const data = await res.json();
         const countEl = btn.querySelector('span') || document.getElementById('like-thread-count');
         if (data.liked) {
-            btn.innerHTML = `♥ <span>${data.likeCount}</span>`;
+            btn.innerHTML = '♥';
             btn.style.color = '#e74c3c';
             btn.style.borderColor = '#e74c3c';
         } else {
-            btn.innerHTML = `♡ <span>${data.likeCount}</span>`;
+            btn.innerHTML = '♡';
             btn.style.color = 'var(--text-muted)';
             btn.style.borderColor = 'var(--border-light)';
         }
@@ -919,11 +919,11 @@ window.toggleLikeReply = async function(threadId, replyId, btn) {
         if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi'); }
         const data = await res.json();
         if (data.liked) {
-            btn.innerHTML = `♥ <span>${data.likeCount}</span>`;
+            btn.innerHTML = '♥';
             btn.style.color = '#e74c3c';
             btn.style.borderColor = '#e74c3c';
         } else {
-            btn.innerHTML = `♡ <span>${data.likeCount}</span>`;
+            btn.innerHTML = '♡';
             btn.style.color = 'var(--text-muted)';
             btn.style.borderColor = 'var(--border-light)';
         }
