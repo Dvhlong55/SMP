@@ -86,8 +86,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (user.is_admin || user.role === 'admin' || (user.username && user.username.toUpperCase() === 'SMP')) {
                 const adminTabBtn = document.getElementById('tab-btn-admin');
                 if (adminTabBtn) adminTabBtn.style.display = 'inline-block';
-                const classTabBtn = document.getElementById('tab-btn-class');
-                if (classTabBtn) classTabBtn.style.display = 'inline-block';
             }
 
             const isGirlfriend = (user.id === '6a3026dcbd79864b9da81e70') || 
@@ -585,8 +583,6 @@ async function checkAdminAccess(token, API_BASE_URL) {
         if (res.ok) {
             const adminTabBtn = document.getElementById('tab-btn-admin');
             if (adminTabBtn) adminTabBtn.style.display = 'inline-block';
-            const classTabBtn = document.getElementById('tab-btn-class');
-            if (classTabBtn) classTabBtn.style.display = 'inline-block';
         }
     } catch (e) {
         // Not admin or network error
