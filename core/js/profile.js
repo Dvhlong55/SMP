@@ -647,7 +647,7 @@ function renderAdminUsers(users) {
             <td style="color: var(--prof-muted); font-family: monospace;">...${shortId}</td>
             <td style="font-weight: bold; color: var(--prof-ink);">${u.username}</td>
             <td>${u.points}</td>
-            <td>-</td>
+            <td>${typeof u.streak === 'number' ? u.streak : '-'}</td>
             <td>${statusHtml}</td>
             <td>
                 <button class="prof-btn-edit" onclick="openUserInspector('${u.id}')">Kiểm Tra</button>
