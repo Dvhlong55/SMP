@@ -25,29 +25,6 @@
     <style>
         .giscus-section-outer { display: none !important; }
 
-        .prop-criteria { margin: 0 0 24px 0; }
-        .prop-criteria summary {
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--accent-cyan);
-            user-select: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .prop-criteria-body {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 3px solid var(--accent-cyan);
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--exam-text-color);
-        }
-        .prop-criteria-body ul { margin: 0; padding-left: 18px; }
-        .prop-criteria-body li { margin-bottom: 4px; }
-
         .prop-grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -193,23 +170,19 @@
             <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Đóng góp bài toán cho mục Thách Thức</h2>
         </div>
 
-        <details class="prop-criteria">
-            <summary>Xem tiêu chí duyệt bài viết</summary>
-            <div class="prop-criteria-body">
-                <ul>
-                    <li>Bài toán rõ ràng, đầy đủ giả thiết, kèm lời giải hoặc hướng dẫn chi tiết.</li>
-                    <li>Ưu tiên bài tự sáng tác hoặc khai thác sâu theo tinh thần Olympic / chuyên Toán.</li>
-                    <li>Có thể đính kèm hình vẽ, PDF hoặc file <code>.tex</code> minh họa ở bên dưới.</li>
-                </ul>
-            </div>
-        </details>
+        <h2 class="smp-section-title">§1. Tiêu Chí Duyệt Bài Viết</h2>
+        <ul style="padding-left: 20px; line-height: 1.85; margin-bottom: 24px;">
+            <li>Bài toán rõ ràng, đầy đủ giả thiết, kèm lời giải hoặc hướng dẫn chi tiết.</li>
+            <li>Ưu tiên bài tự sáng tác hoặc khai thác sâu theo tinh thần Olympic / chuyên Toán.</li>
+            <li>Có thể đính kèm hình vẽ, PDF hoặc file <code>.tex</code> minh họa ở bên dưới.</li>
+        </ul>
 
         <div id="prop-auth-notice" class="prop-auth-notice">
             Vui lòng <a href="javascript:void(0)" onclick="if(window.openAuthModal) openAuthModal();" style="color:var(--accent-cyan);font-weight:600;">đăng nhập</a> để gửi bài đề xuất về ban biên tập.
         </div>
 
         <div id="prop-card-form">
-            <h2>01. Phân Loại</h2>
+            <h2 class="smp-section-title">§2. Phân Loại</h2>
             <div class="prop-grid-2">
                 <div class="prop-field">
                     <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
@@ -241,7 +214,7 @@
                 </div>
             </div>
 
-            <h2>02. Nội Dung</h2>
+            <h2 class="smp-section-title">§3. Nội Dung</h2>
             <div class="prop-field">
                 <label class="prop-label" for="problem-statement">Tóm tắt / Nội dung bài viết <span class="req">*</span></label>
                 <div class="latex-editor-wrap">
