@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: '§ Một Số Bài Dãy Chọn Lọc VMO 2026',
+        date: 'December 12, 2026',
+        url: '/posts/math/vmo/day-so-chon-loc-vmo-2026.html',
+        tags: ['Dãy Số', 'Giải Tích', 'VMO'],
+        page: '/pages/toanhoc.html'
+    },
+    {
         title: '§ Đồng Dạng Tương Ứng Và Ứng Dụng',
         date: 'November 29, 2026',
         url: '/posts/math/vmo/dong-dang-tuong-ung-va-ung-dung.html',
