@@ -142,7 +142,27 @@
         }
         body.dark-mode .diff-btn.selected { color: #111; }
         .file-names { font-size: 0.74rem; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace; }
-        .latex-editor-wrap { position: relative; }
+        .latex-editor-wrap {
+            position: relative;
+            border: 1px solid rgba(28,25,23,0.14);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.55);
+            padding: 10px 12px;
+            transition: border-color .2s, background .2s, box-shadow .2s;
+        }
+        .latex-editor-wrap:focus-within {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.85);
+            box-shadow: 0 0 0 3px rgba(153,27,27,0.08);
+        }
+        .latex-editor-wrap .smp-ve-editor {
+            min-height: 100px;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+            outline: none;
+        }
         .latex-editor-wrap .smp-ve-img-btn { display: none !important; }
         .prop-bottom-bar {
             display: flex;
