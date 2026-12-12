@@ -24,7 +24,7 @@
     <!-- EmailJS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
-    <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=104">
+    <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=108">
     <!-- CodeMirror 5 Core & Theme -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.css">
@@ -67,6 +67,34 @@
             --exam-title-color: #1e293b;
             --exam-divider-color: rgba(15,23,42,0.08);
             --accent-cyan: #009eb3;
+        }
+
+        html.parchment-mode,
+        body.parchment-mode {
+            --body-bg: #f4ecdc;
+            --widget-title-color: #2f2419;
+            --widget-link-color: #6b5843;
+            --widget-badge-bg: rgba(171, 51, 52, 0.08);
+            --widget-badge-color: #ab3334;
+            --exam-paper-bg: #fdfaf2;
+            --exam-paper-border: #e5dac4;
+            --exam-text-color: #3d3222;
+            --exam-bold-color: #23190f;
+            --exam-title-color: #23190f;
+            --exam-divider-color: #e5dac4;
+            --accent-cyan: #ab3334;
+        }
+        html.parchment-mode .form-label,
+        body.parchment-mode .form-label,
+        html.parchment-mode .form-input,
+        body.parchment-mode .form-input,
+        html.parchment-mode .form-textarea,
+        body.parchment-mode .form-textarea,
+        html.parchment-mode .form-select,
+        body.parchment-mode .form-select,
+        html.parchment-mode .latex-preview-box,
+        body.parchment-mode .latex-preview-box {
+            color: #2f2419;
         }
 
         body {
@@ -576,12 +604,8 @@
                                 </div>
                             </div>
 
-                            <!-- Hàng 2: Trường + Lớp -->
+                            <!-- Hàng 2: Chủ đề + Nguồn gốc -->
                             <div class="form-row">
-                                <div class="form-field">
-                                    <label class="form-label" for="author-school">Trường / Đơn vị</label>
-                                    <input type="text" id="author-school" class="form-input" placeholder="THPT Chuyên ...">
-                                </div>
                                 <div class="form-field">
                                     <label class="form-label" for="problem-topic">Chủ đề bài toán <span class="req">*</span></label>
                                     <select id="problem-topic" class="form-input form-select">
@@ -595,7 +619,13 @@
                                         <option value="Khác">Khác</option>
                                     </select>
                                 </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
+                                    <input type="text" id="problem-source" class="form-input" placeholder="Tự nghĩ / trích từ kỳ thi...">
+                                </div>
                             </div>
+                            <input type="hidden" id="author-school" value="">
+                            <input type="hidden" id="extra-note" value="">
 
                             <!-- Độ khó -->
                             <div class="form-field">
@@ -635,20 +665,6 @@
                                         <span style="opacity:0.4;font-style:italic;font-family:'Inter',sans-serif;font-size:0.85rem;">Bắt đầu gõ để xem preview...</span>
                                     </div>
                                 </div>
-                            </div>
-
-                            <!-- Nguồn gốc -->
-                            <div class="form-field">
-                                <label class="form-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
-                                <input type="text" id="problem-source" class="form-input"
-                                    placeholder="Bài toán tự nghĩ / trích từ ... / lấy từ kỳ thi ...">
-                            </div>
-
-                            <!-- Ghi chú thêm -->
-                            <div class="form-field">
-                                <label class="form-label" for="extra-note">Ghi chú thêm cho Ban biên tập</label>
-                                <textarea id="extra-note" class="form-textarea mono" rows="3"
-                                    placeholder="Ví dụ: bài này có nhiều lời giải, tôi đề xuất đặt vào câu 3, ..."></textarea>
                             </div>
 
                             <!-- Đính kèm file -->
@@ -711,8 +727,8 @@
     </div>
 
     <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=111"></script>
-    <script src="/core/js/shared.js?v=57"></script>
+    <script src="/core/js/layout.js?v=120"></script>
+    <script src="/core/js/shared.js?v=69"></script>
     <script>
     // ══════════════════════════════════════════════════
     //  CẤU HÌNH GOOGLE APPS SCRIPT WEB APP
