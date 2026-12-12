@@ -11,13 +11,7 @@
     <meta name="apple-mobile-web-app-title" content="SMP">
     <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
     <title>SMP — Gửi Bài Toán Đề Xuất</title>
-    <meta name="description" content="Đóng góp bài toán cho mục Thách Thức của SMP. Ưu tiên bài chưa công bố.">
-    <meta name="post-id" content="GuiBaiDeXuat">
-    <meta name="category-name" content="MATH">
-    <meta name="category-url" content="/pages/toanhoc.html">
-    <meta name="subcategory-name" content="Phiêu Lưu">
-    <meta name="subcategory-filter" content="phieu-luu">
-    <script src="/core/js/post-layout.js?v=12"></script>
+    <meta name="description" content="Đóng góp bài toán cho mục Thách Thức của SMP — Secrets of Mathematical Principles.">
     <script>
         window.MathJax = {
             tex: {
@@ -29,61 +23,188 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
     <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=108">
-    <link rel="stylesheet" href="/core/css/smp-template.css?v=5">
+    <link rel="icon" type="image/png" href="/core/image/favicon.png">
     <style>
+        body { overflow-x: hidden; }
+
         :root {
-            --prop-bg: rgba(255,255,255,0.03);
-            --prop-border: rgba(92,225,230,0.16);
-            --prop-text: #e2e8f0;
-            --prop-title: #ffffff;
-            --prop-muted: #94a3b8;
+            --body-bg: #0b1111;
+            --widget-title-color: #fff;
+            --widget-link-color: #888;
+            --widget-badge-bg: rgba(255,255,255,0.05);
+            --widget-badge-color: #aaa;
+            --exam-paper-bg: rgba(255,255,255,0.025);
+            --exam-paper-border: rgba(92,225,230,0.09);
+            --exam-text-color: #ddd;
+            --exam-bold-color: #f4f4f4;
+            --exam-title-color: #f0f0f0;
+            --exam-divider-color: rgba(92,225,230,0.1);
         }
+
         body:not(.dark-mode) {
-            --prop-bg: #ffffff;
-            --prop-border: rgba(15,23,42,0.12);
-            --prop-text: #334155;
-            --prop-title: #0f172a;
-            --prop-muted: #64748b;
+            --body-bg: #f8fafc;
+            --widget-title-color: #1e293b;
+            --widget-link-color: #64748b;
+            --widget-badge-bg: rgba(0,0,0,0.05);
+            --widget-badge-color: #475569;
+            --exam-paper-bg: #ffffff;
+            --exam-paper-border: rgba(15,23,42,0.08);
+            --exam-text-color: #334155;
+            --exam-bold-color: #0f172a;
+            --exam-title-color: #1e293b;
+            --exam-divider-color: rgba(15,23,42,0.08);
             --accent-cyan: #009eb3;
         }
-        html.parchment-mode, body.parchment-mode {
-            --prop-bg: #fdfaf2;
-            --prop-border: #e5dac4;
-            --prop-text: #3d3222;
-            --prop-title: #23190f;
-            --prop-muted: #6b5843;
+
+        html.parchment-mode,
+        body.parchment-mode {
+            --body-bg: #f4ecdc;
+            --widget-title-color: #2f2419;
+            --widget-link-color: #6b5843;
+            --widget-badge-bg: rgba(171, 51, 52, 0.08);
+            --widget-badge-color: #ab3334;
+            --exam-paper-bg: #fdfaf2;
+            --exam-paper-border: #e5dac4;
+            --exam-text-color: #3d3222;
+            --exam-bold-color: #23190f;
+            --exam-title-color: #23190f;
+            --exam-divider-color: #e5dac4;
             --accent-cyan: #ab3334;
         }
-        .prop-wrap {
-            max-width: 860px;
-            margin: 12px auto 48px;
-            padding: 0 20px;
-            box-sizing: border-box;
+
+        body {
+            background-color: var(--body-bg);
+            transition: background-color 0.3s ease;
         }
-        .prop-hero h1 {
+
+        .main-wrapper {
+            position: relative;
+            max-width: 2000px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            transform: none !important;
+            left: 0 !important;
+            transition: transform 0s !important;
+        }
+
+        .main-content-layout {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 100px;
+            margin-top: 20px;
+        }
+
+        .tags-comment-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            z-index: 1;
+        }
+
+        .side-widget-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--widget-title-color);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: color 0.3s ease;
+        }
+        body:not(.dark-mode) .side-widget-title {
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .side-widget-list {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .side-widget-list a {
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--widget-link-color); text-decoration: none; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .side-widget-list a:hover { color: var(--accent-cyan); transform: translateX(4px); }
+        .side-widget-list a span {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            background: var(--widget-badge-bg); padding: 2px 8px;
+            border-radius: 12px; color: var(--widget-badge-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        @media (max-width: 1100px) {
+            .main-content-layout { grid-template-columns: 1fr; gap: 28px; }
+            .tags-comment-sidebar { position: static; }
+        }
+
+        .main-articles-body { min-width: 0; overflow: hidden; }
+
+        .exam-meta { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .exam-tag {
+            font-size: 0.7rem; font-family: 'JetBrains Mono', monospace;
+            padding: 4px 13px; border-radius: 20px;
+            border: 1px solid rgba(171,51,52,0.35);
+            color: var(--accent-cyan, #ab3334);
+        }
+        body.dark-mode .exam-tag {
+            border-color: rgba(92,225,230,0.35);
+        }
+
+        .page-hero { margin-bottom: 18px; }
+        .page-hero h1 {
             font-family: 'Playfair Display', serif;
             font-size: 1.85rem;
-            color: var(--prop-title);
-            margin: 0 0 6px 0;
+            color: var(--exam-title-color);
+            margin: 0 0 8px 0;
+            line-height: 1.3;
         }
-        .prop-hero p {
-            font-size: 0.96rem;
-            color: var(--prop-muted);
-            margin: 0 0 10px 0;
-            line-height: 1.6;
+        .page-hero p {
+            font-size: 1rem;
+            color: var(--exam-text-color);
+            opacity: 0.82;
+            margin: 0;
+            line-height: 1.65;
         }
-        .prop-card {
-            background: var(--prop-bg);
-            border: 1px solid var(--prop-border);
+
+        .prop-criteria { margin-bottom: 22px; }
+        .prop-criteria summary {
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .prop-criteria-body {
+            margin-top: 10px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--exam-paper-border);
+            background: var(--exam-paper-bg);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--exam-text-color);
+        }
+        .prop-criteria-body ul { margin: 0; padding-left: 18px; }
+        .prop-criteria-body li { margin-bottom: 4px; }
+
+        .guidelines-panel {
+            background: var(--exam-paper-bg);
+            border: 1px solid var(--exam-paper-border);
             border-radius: 12px;
-            padding: 26px 30px;
-            color: var(--prop-text);
-            margin-top: 14px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+            color: var(--exam-text-color);
         }
+
         .prop-section {
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-            border-bottom: 1px dashed var(--prop-border);
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px dashed var(--exam-divider-color);
         }
         .prop-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .prop-section-title {
@@ -93,7 +214,7 @@
             letter-spacing: 1.1px;
             text-transform: uppercase;
             color: var(--accent-cyan);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .prop-grid-2 {
             display: grid;
@@ -109,218 +230,256 @@
         .prop-field:last-child { margin-bottom: 0; }
         .prop-label {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            color: var(--prop-title);
+            color: var(--exam-title-color);
         }
         .prop-label .req { color: #e11d48; margin-left: 2px; }
         .prop-input, .prop-select {
             width: 100%;
             box-sizing: border-box;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border-radius: 8px;
-            border: 1px solid var(--prop-border);
-            background: rgba(128,128,128,0.05);
-            color: var(--prop-text);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            border: 1px solid var(--exam-paper-border);
+            background: rgba(255,255,255,0.55);
+            color: var(--exam-text-color);
+            font-family: inherit;
+            font-size: 0.92rem;
             outline: none;
+            transition: border-color .2s;
+        }
+        body.dark-mode .prop-input, body.dark-mode .prop-select {
+            background: rgba(255,255,255,0.04);
         }
         .prop-input:focus, .prop-select:focus { border-color: var(--accent-cyan); }
-        .diff-group { display: flex; flex-wrap: wrap; gap: 8px; }
-        .diff-btn {
-            padding: 6px 13px;
+
+        .diff-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .diff-pill {
+            padding: 6px 14px;
             border-radius: 999px;
-            border: 1px solid var(--prop-border);
+            border: 1px solid var(--exam-paper-border);
             background: transparent;
-            color: var(--prop-text);
+            color: var(--exam-text-color);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all .15s;
         }
-        .diff-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-        .diff-btn.selected {
+        .diff-pill.active {
             background: var(--accent-cyan);
             border-color: var(--accent-cyan);
             color: #fff;
             font-weight: 600;
         }
-        body.dark-mode .diff-btn.selected { color: #111; }
-        .file-names { font-size: 0.74rem; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace; }
+        body.dark-mode .diff-pill.active { color: #111; }
+
         .latex-editor-wrap {
             position: relative;
-            border: 1px solid rgba(28,25,23,0.14);
+            border: 1px solid var(--exam-paper-border);
             border-radius: 10px;
-            background: rgba(255,255,255,0.55);
-            padding: 10px 12px;
+            background: rgba(255,255,255,0.6);
+            padding: 10px 14px;
             transition: border-color .2s, background .2s, box-shadow .2s;
         }
+        body.dark-mode .latex-editor-wrap {
+            background: rgba(255,255,255,0.03);
+        }
         .latex-editor-wrap:focus-within {
-            border-color: var(--accent);
-            background: rgba(255,255,255,0.85);
-            box-shadow: 0 0 0 3px rgba(153,27,27,0.08);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(171,51,52,0.08);
+        }
+        body.dark-mode .latex-editor-wrap:focus-within {
+            box-shadow: 0 0 0 3px rgba(92,225,230,0.1);
         }
         .latex-editor-wrap .smp-ve-editor {
-            min-height: 100px;
-            font-family: var(--font-body);
-            font-size: 0.92rem;
+            min-height: 110px;
+            font-size: 0.95rem;
             line-height: 1.65;
-            color: var(--text-primary);
+            color: var(--exam-text-color);
             outline: none;
         }
         .latex-editor-wrap .smp-ve-img-btn { display: none !important; }
+
         .prop-bottom-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 12px;
             margin-top: 14px;
         }
         .prop-attach-btn {
-            position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 8px 10px;
+            width: 36px;
+            height: 36px;
             border-radius: 8px;
-            border: 1px solid var(--prop-border);
+            border: 1px solid var(--exam-paper-border);
             background: transparent;
-            color: var(--prop-text);
+            color: var(--exam-text-color);
             cursor: pointer;
+            transition: border-color .18s, color .18s, background .18s;
         }
-        .prop-attach-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-        .prop-attach-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .prop-attach-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .prop-attach-btn input { display: none; }
+        .file-names {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            word-break: break-all;
+        }
         .submit-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 9px 12px;
+            width: 38px;
+            height: 38px;
             border-radius: 8px;
             border: none;
             background: var(--accent-cyan);
             color: #fff;
             cursor: pointer;
+            transition: opacity .15s, transform .15s;
         }
         body.dark-mode .submit-btn { color: #111; }
-        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .auth-notice {
-            padding: 14px 16px;
-            border-radius: 8px;
-            border: 1px dashed var(--prop-border);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84rem;
-            color: var(--prop-muted);
-            text-align: center;
+        .submit-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .prop-auth-notice {
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--exam-paper-border);
+            background: var(--exam-paper-bg);
+            color: var(--exam-text-color);
+            font-size: 0.92rem;
+            display: none;
         }
-        .auth-notice a { color: var(--accent-cyan); font-weight: 600; text-decoration: underline; }
+
         .success-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
-            z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(4px); padding: 20px;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; z-index: 9999; padding: 20px;
         }
         .success-overlay.active { display: flex; }
         .success-box {
-            max-width: 420px; width: 100%; background: var(--prop-bg); border: 1px solid var(--prop-border);
-            border-radius: 14px; padding: 26px 22px; text-align: center; color: var(--prop-text);
+            max-width: 420px; width: 100%; background: var(--exam-paper-bg); border: 1px solid var(--exam-paper-border);
+            border-radius: 14px; padding: 26px 22px; text-align: center; color: var(--exam-text-color);
         }
-        .success-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--prop-title); margin-bottom: 8px; }
+        .success-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--exam-title-color); margin-bottom: 8px; }
         .success-close {
-            padding: 8px 20px; border-radius: 6px; background: var(--accent-cyan); color: #fff;
+            padding: 8px 20px; border-radius: 6px; border: none; background: var(--accent-cyan); color: #fff;
             font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-top: 12px;
         }
         body.dark-mode .success-close { color: #111; }
+
         @media (max-width: 680px) {
             .prop-grid-2 { grid-template-columns: 1fr; }
-            .prop-card { padding: 18px 16px; }
+            .guidelines-panel { padding: 20px 18px; }
         }
     </style>
 </head>
 <body>
-    <div id="smp-post-content" style="display: none;">
-            <div class="prop-wrap fade-up">
+    <div id="sidebar-placeholder"></div>
 
-                <div class="prop-hero">
-                    <h1>Gửi Bài Toán Đề Xuất</h1>
-                    <p>Đóng góp bài toán cho mục Thách Thức của SMP.</p>
-                    <details class="igo-hint-clean" style="margin: 0;">
-                        <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Xem tiêu chí chọn bài</summary>
-                        <div class="igo-hint-content">
-                            <ul style="padding-left: 18px; margin: 4px 0; line-height: 1.75; font-size: 0.92rem;">
-                                <li><b>Ưu tiên bài sáng tác / chưa công bố:</b> Bài toán tự nghĩ hoặc biến thể mới sẽ được đánh giá cao hơn.</li>
-                                <li><b>Kèm lời giải hoàn chỉnh:</b> Bắt buộc có lời giải hoặc hướng dẫn chi tiết.</li>
-                                <li><b>Ghi rõ nguồn gốc:</b> Nếu trích từ kỳ thi hoặc tài liệu khác, vui lòng ghi rõ nguồn để tránh trùng lặp.</li>
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+
+        <main>
+            <div class="main-content-layout">
+                <aside class="tags-comment-sidebar">
+                    <div id="left-sidebar-placeholder"></div>
+                </aside>
+
+                <div class="main-articles-body">
+                    <div class="exam-meta fade-up">
+                        <span class="exam-tag"><a href="/pages/toanhoc.html" style="color: inherit; text-decoration: none;">MATH</a> &nbsp;&rsaquo;&nbsp; <a href="/pages/toanhoc.html?filter=phieu-luu" style="color: inherit; text-decoration: none;">Phiêu Lưu</a> &nbsp;&rsaquo;&nbsp; Gửi Bài Toán Đề Xuất</span>
+                    </div>
+
+                    <div class="page-hero fade-up">
+                        <h1>Gửi Bài Toán Đề Xuất</h1>
+                        <p>Đóng góp bài toán cho mục Thách Thức của SMP. Ưu tiên bài chưa công bố hoặc có lời giải đẹp.</p>
+                    </div>
+
+                    <details class="prop-criteria fade-up">
+                        <summary>Xem tiêu chí chọn bài</summary>
+                        <div class="prop-criteria-body">
+                            <ul>
+                                <li>Bài toán rõ ràng, đầy đủ giả thiết, kèm lời giải hoặc hướng dẫn chi tiết.</li>
+                                <li>Ưu tiên bài tự sáng tác hoặc khai thác sâu theo tinh thần Olympic / chuyên Toán.</li>
+                                <li>Có thể đính kèm hình vẽ, PDF hoặc file <code>.tex</code> minh họa ở bên dưới.</li>
                             </ul>
                         </div>
                     </details>
-                </div>
 
-                <div id="prop-auth-notice" class="auth-notice" style="display: none;">
-                    Bạn cần <a href="#" onclick="if(window.openAuthModal) window.openAuthModal('login'); return false;">đăng nhập</a> để gửi bài đề xuất (hệ thống tự động đính kèm tên và email tài khoản của bạn).
-                </div>
-
-                <div class="prop-card" id="prop-card-form">
-                    <div class="prop-section">
-                        <div class="prop-section-title">01. Phân Loại</div>
-                        <div class="prop-grid-2" style="margin-bottom: 14px;">
-                            <div class="prop-field" style="margin-bottom: 0;">
-                                <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
-                                <select id="tag-l1" class="prop-select"></select>
-                            </div>
-                            <div class="prop-field" style="margin-bottom: 0;">
-                                <label class="prop-label" for="tag-l2">Chuyên đề <span class="req">*</span></label>
-                                <select id="tag-l2" class="prop-select"></select>
-                            </div>
-                        </div>
-                        <div class="prop-grid-2" style="margin-bottom: 14px;">
-                            <div class="prop-field" style="margin-bottom: 0;" id="wrap-tag-l3">
-                                <label class="prop-label" for="tag-l3">Chủ đề chi tiết</label>
-                                <select id="tag-l3" class="prop-select"></select>
-                            </div>
-                            <div class="prop-field" style="margin-bottom: 0;">
-                                <label class="prop-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
-                                <input type="text" id="problem-source" class="prop-input" placeholder="Tự nghĩ / trích từ kỳ thi...">
-                            </div>
-                        </div>
-                        <div class="prop-field">
-                            <label class="prop-label">Độ khó ước tính (1 → 5) <span class="req">*</span></label>
-                            <div class="diff-group" id="diff-group">
-                                <button type="button" class="diff-btn" data-val="1 - Rất dễ" onclick="selectDiff(this)">1 — Rất dễ</button>
-                                <button type="button" class="diff-btn" data-val="2 - Dễ" onclick="selectDiff(this)">2 — Dễ</button>
-                                <button type="button" class="diff-btn" data-val="3 - Trung bình" onclick="selectDiff(this)">3 — Trung bình</button>
-                                <button type="button" class="diff-btn" data-val="4 - Khó" onclick="selectDiff(this)">4 — Khó</button>
-                                <button type="button" class="diff-btn" data-val="5 - Rất khó" onclick="selectDiff(this)">5 — Rất khó</button>
-                            </div>
-                            <input type="hidden" id="diff-val" value="">
-                        </div>
+                    <div id="prop-auth-notice" class="prop-auth-notice fade-up">
+                        Vui lòng <a href="javascript:void(0)" onclick="if(window.openAuthModal) openAuthModal();" style="color:var(--accent-cyan);font-weight:600;">đăng nhập</a> để gửi bài đề xuất về ban biên tập.
                     </div>
 
-                    <div class="prop-section">
-                        <div class="prop-section-title">02. Nội Dung</div>
-                        <div class="prop-field">
-                            <label class="prop-label" for="problem-statement">Đề bài <span class="req">*</span></label>
-                            <div class="latex-editor-wrap">
-                                <textarea id="problem-statement" class="latex-textarea" rows="5" placeholder="Nhập đề bài... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
+                    <div class="guidelines-panel fade-up" id="prop-card-form">
+                        <div class="prop-section">
+                            <div class="prop-section-title">01. Phân Loại</div>
+                            <div class="prop-grid-2">
+                                <div class="prop-field">
+                                    <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
+                                    <select id="tag-l1" class="prop-select"></select>
+                                </div>
+                                <div class="prop-field">
+                                    <label class="prop-label" for="tag-l2">Chuyên đề <span class="req">*</span></label>
+                                    <select id="tag-l2" class="prop-select"></select>
+                                </div>
+                            </div>
+                            <div class="prop-grid-2">
+                                <div class="prop-field" id="wrap-tag-l3" style="display:none;">
+                                    <label class="prop-label" for="tag-l3">Chủ đề con</label>
+                                    <select id="tag-l3" class="prop-select"></select>
+                                </div>
+                                <div class="prop-field">
+                                    <label class="prop-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
+                                    <input type="text" id="problem-source" class="prop-input" placeholder="Tự nghĩ / trích từ kỳ thi...">
+                                </div>
+                            </div>
+                            <div class="prop-field">
+                                <label class="prop-label">Độ khó ước tính (1 &rarr; 5) <span class="req">*</span></label>
+                                <div class="diff-pills" id="diff-pills">
+                                    <button type="button" class="diff-pill" data-diff="1 — Rất dễ">1 — Rất dễ</button>
+                                    <button type="button" class="diff-pill" data-diff="2 — Dễ">2 — Dễ</button>
+                                    <button type="button" class="diff-pill" data-diff="3 — Trung bình">3 — Trung bình</button>
+                                    <button type="button" class="diff-pill" data-diff="4 — Khó">4 — Khó</button>
+                                    <button type="button" class="diff-pill" data-diff="5 — Rất khó">5 — Rất khó</button>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="prop-field">
-                            <label class="prop-label" for="problem-solution">Lời giải / Hướng dẫn <span class="req">*</span></label>
-                            <div class="latex-editor-wrap">
-                                <textarea id="problem-solution" class="latex-textarea" rows="6" placeholder="Nhập lời giải / hướng dẫn... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
+                        <div class="prop-section">
+                            <div class="prop-section-title">02. Nội Dung</div>
+                            <div class="prop-field">
+                                <label class="prop-label" for="problem-statement">Đề bài <span class="req">*</span></label>
+                                <div class="latex-editor-wrap">
+                                    <textarea id="problem-statement" class="latex-textarea" rows="5" placeholder="Nhập đề bài... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="prop-bottom-bar">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <label class="prop-attach-btn" title="Đính kèm ảnh / PDF / .tex / .docx" aria-label="Đính kèm file">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                                    <input type="file" id="proposal-files" accept="image/*,.pdf,.tex,.docx" multiple>
-                                </label>
-                                <span class="file-names" id="file-names"></span>
+                            <div class="prop-field">
+                                <label class="prop-label" for="problem-solution">Lời giải / Hướng dẫn <span class="req">*</span></label>
+                                <div class="latex-editor-wrap">
+                                    <textarea id="problem-solution" class="latex-textarea" rows="6" placeholder="Nhập lời giải / hướng dẫn... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
+                                </div>
                             </div>
-                            <button type="button" class="submit-btn" id="submit-btn" onclick="submitProposal()" title="Gửi bài đề xuất" aria-label="Gửi bài đề xuất">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
-                            </button>
+
+                            <div class="prop-bottom-bar">
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <label class="prop-attach-btn" title="Đính kèm ảnh / PDF / .tex / .docx" aria-label="Đính kèm file">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                        <input type="file" id="proposal-files" accept="image/*,.pdf,.tex,.docx" multiple>
+                                    </label>
+                                    <span class="file-names" id="file-names"></span>
+                                </div>
+                                <button type="button" class="submit-btn" id="submit-btn" onclick="submitProposal()" title="Gửi bài đề xuất" aria-label="Gửi bài đề xuất">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -389,7 +548,7 @@
             l3Wrap.style.display = 'none';
             if (v1 && tagsConfig[v1]) {
                 const l2Keys = Object.keys(tagsConfig[v1]);
-                l2Sel.innerHTML += l2Keys.map(k => `<option value="${k}">${k.replace(/-/g, ' ')}</option>`).join('');
+                l2Sel.innerHTML += l2Keys.map(k => `<option value="${k}">${k}</option>`).join('');
             }
         });
 
@@ -397,78 +556,73 @@
             const v1 = l1Sel.value;
             const v2 = l2Sel.value;
             l3Sel.innerHTML = '<option value="">-- Không chọn --</option>';
-            const list = (v1 && v2 && tagsConfig[v1]) ? tagsConfig[v1][v2] : null;
-            if (Array.isArray(list) && list.length > 0) {
+            l3Wrap.style.display = 'none';
+            if (v1 && v2 && tagsConfig[v1] && Array.isArray(tagsConfig[v1][v2]) && tagsConfig[v1][v2].length > 0) {
+                l3Sel.innerHTML += tagsConfig[v1][v2].map(k => `<option value="${k}">${k}</option>`).join('');
                 l3Wrap.style.display = 'flex';
-                l3Sel.innerHTML += list.map(k => `<option value="${k}">${k.replace(/-/g, ' ')}</option>`).join('');
-            } else {
-                l3Wrap.style.display = 'none';
             }
         });
-        l3Wrap.style.display = 'none';
     }
 
-    function selectDiff(btn) {
-        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        document.getElementById('diff-val').value = btn.dataset.val;
-    }
-
-    const fileInput = document.getElementById('proposal-files');
-    if (fileInput) {
-        fileInput.addEventListener('change', () => {
-            const namesEl = document.getElementById('file-names');
-            const files = Array.from(fileInput.files || []);
-            namesEl.textContent = files.length ? 'Đã chọn: ' + files.map(f => f.name).join(', ') : '';
+    let selectedDiff = '';
+    document.querySelectorAll('.diff-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.diff-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedDiff = btn.dataset.diff;
         });
-    }
+    });
 
-    function readFileAsBase64(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve({ name: file.name, type: file.type || 'application/octet-stream', data: String(reader.result).split(',')[1] || '' });
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-        });
+    let selectedFiles = [];
+    document.getElementById('proposal-files').addEventListener('change', (e) => {
+        selectedFiles = Array.from(e.target.files || []);
+        document.getElementById('file-names').textContent = selectedFiles.length ? selectedFiles.map(f => f.name).join(', ') : '';
+    });
+
+    async function readFilesBase64(files) {
+        return Promise.all(files.map(file => new Promise(resolve => {
+            const r = new FileReader();
+            r.onload = () => resolve({ name: file.name, mimeType: file.type || 'application/octet-stream', base64: String(r.result || '').split(',')[1] || '' });
+            r.onerror = () => resolve(null);
+            r.readAsDataURL(file);
+        }))).then(arr => arr.filter(Boolean));
     }
 
     async function submitProposal() {
-        const l1 = document.getElementById('tag-l1').value.trim();
-        const l2 = document.getElementById('tag-l2').value.trim();
-        const l3 = document.getElementById('tag-l3').value.trim();
-        const problemSource = document.getElementById('problem-source').value.trim();
-        const diffVal = document.getElementById('diff-val').value.trim();
-        const statement = (window.SMPRichEditor ? window.SMPRichEditor.getValue('problem-statement') : document.getElementById('problem-statement').value).trim();
-        const solution = (window.SMPRichEditor ? window.SMPRichEditor.getValue('problem-solution') : document.getElementById('problem-solution').value).trim();
+        const l1 = document.getElementById('tag-l1').value;
+        const l2 = document.getElementById('tag-l2').value;
+        const l3 = document.getElementById('tag-l3').value;
+        const source = document.getElementById('problem-source').value.trim();
+        const stmtEl = document.getElementById('problem-statement');
+        const solEl = document.getElementById('problem-solution');
+        const statement = stmtEl ? stmtEl.value.trim() : '';
+        const solution = solEl ? solEl.value.trim() : '';
 
-        if (!l1 || !l2 || !problemSource || !diffVal || !statement || !solution) {
-            alert('Vui lòng điền đầy đủ các trường bắt buộc (*).');
-            return;
-        }
-
-        const authorName = localStorage.getItem('smp_username') || 'Thành viên SMP';
-        const authorContact = localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || authorName;
-        const problemTopic = [l1, l2, l3].filter(Boolean).join(' > ');
+        if (!l1 || !l2) { alert('Vui lòng chọn Cấp độ và Chuyên đề.'); return; }
+        if (!source) { alert('Vui lòng nhập Nguồn gốc bài toán.'); return; }
+        if (!selectedDiff) { alert('Vui lòng chọn Độ khó ước tính.'); return; }
+        if (!statement) { alert('Vui lòng nhập Đề bài.'); return; }
+        if (!solution) { alert('Vui lòng nhập Lời giải / Hướng dẫn.'); return; }
 
         const btn = document.getElementById('submit-btn');
         btn.disabled = true;
-        btn.textContent = 'Đang gửi...';
-
         try {
-            const files = Array.from((fileInput && fileInput.files) || []);
-            const attachments = await Promise.all(files.map(readFileAsBase64));
+            const attachments = selectedFiles.length ? await readFilesBase64(selectedFiles) : [];
+            const topic = [l1, l2, l3].filter(Boolean).join(' > ');
+            const author = localStorage.getItem('smp_username') || 'Thành viên SMP';
+            const contact = localStorage.getItem('smp_user_email') || 'Không có email';
 
             await fetch(GAS_WEB_APP_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     type: 'problem',
-                    authorName,
-                    authorContact,
-                    problemTopic,
-                    problemSource,
-                    difficulty: diffVal,
+                    authorName: author,
+                    authorContact: contact,
+                    problemTopic: topic,
+                    problemSource: source,
+                    difficulty: selectedDiff,
                     statement,
                     solution,
                     attachments
@@ -477,22 +631,20 @@
 
             document.getElementById('success-overlay').classList.add('active');
             document.getElementById('problem-source').value = '';
-            document.getElementById('diff-val').value = '';
-            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('selected'));
             if (window.SMPRichEditor) {
                 SMPRichEditor.setValue('problem-statement', '');
                 SMPRichEditor.setValue('problem-solution', '');
             } else {
-                document.getElementById('problem-statement').value = '';
-                document.getElementById('problem-solution').value = '';
+                stmtEl.value = '';
+                solEl.value = '';
             }
-            if (fileInput) fileInput.value = '';
+            selectedFiles = [];
+            document.getElementById('proposal-files').value = '';
             document.getElementById('file-names').textContent = '';
         } catch (err) {
-            alert('Đã xảy ra lỗi khi kết nối máy chủ!');
+            alert('Không thể gửi bài đề xuất. Vui lòng thử lại sau.');
         } finally {
             btn.disabled = false;
-            btn.textContent = 'Gửi bài đề xuất';
         }
     }
 
