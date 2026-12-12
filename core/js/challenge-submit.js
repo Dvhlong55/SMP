@@ -25,13 +25,14 @@
                 </div>
                 <form class="csb-form" style="display:none; position:relative;">
                     <textarea id="${textareaId}" rows="4" placeholder="Viết lời giải... (gõ / để mở menu, bôi đen để định dạng)"></textarea>
-                    <div class="csb-link-row" style="display:none; margin-top:8px;">
-                        <input type="url" class="csb-link-input" placeholder="Dán link lời giải (Google Drive, ảnh, PDF)..." style="width:100%; box-sizing:border-box; padding:7px 10px; border-radius:6px; border:1px solid var(--border-light, rgba(128,128,128,0.3)); background:transparent; color:inherit; font-family:'JetBrains Mono',monospace; font-size:0.78rem; outline:none;">
-                    </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
-                        <button type="button" class="csb-link-btn" title="Đính kèm link" aria-label="Đính kèm link" style="display:inline-flex; align-items:center; justify-content:center; padding:7px 9px; border-radius:8px; border:1px solid var(--border-light, rgba(128,128,128,0.3)); background:transparent; color:var(--text-muted, inherit); cursor:pointer;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                        </button>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <label class="csb-attach-btn" title="Đính kèm ảnh / PDF" aria-label="Đính kèm ảnh / PDF" style="position:relative; display:inline-flex; align-items:center; justify-content:center; padding:7px 9px; border-radius:8px; border:1px solid var(--border-light, rgba(128,128,128,0.3)); background:transparent; color:var(--text-muted, inherit); cursor:pointer;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                <input type="file" class="csb-file-input" accept="image/*,.pdf" multiple style="position:absolute; inset:0; opacity:0; cursor:pointer;">
+                            </label>
+                            <span class="csb-file-names" style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--accent-cyan);"></span>
+                        </div>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <span class="csb-status" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--accent-cyan);"></span>
                             <button type="submit" class="csb-send-btn" title="Gửi lời giải" aria-label="Gửi lời giải" style="display:inline-flex; align-items:center; justify-content:center; padding:8px 10px; border-radius:8px; background:var(--accent-cyan); color:#fff; border:none; cursor:pointer;">
@@ -69,26 +70,32 @@
         });
 
         const form = details.querySelector('.csb-form');
-        const linkBtn = details.querySelector('.csb-link-btn');
-        const linkRow = details.querySelector('.csb-link-row');
-        const linkInput = details.querySelector('.csb-link-input');
-        if (linkBtn && linkRow) {
-            linkBtn.addEventListener('click', () => {
-                const show = linkRow.style.display === 'none';
-                linkRow.style.display = show ? 'block' : 'none';
-                if (show && linkInput) linkInput.focus();
+        const fileInput = details.querySelector('.csb-file-input');
+        const fileNamesEl = details.querySelector('.csb-file-names');
+        if (fileInput && fileNamesEl) {
+            fileInput.addEventListener('change', () => {
+                const files = Array.from(fileInput.files || []);
+                fileNamesEl.textContent = files.length ? files.map(f => f.name).join(', ') : '';
+            });
+        }
+
+        function readB64(file) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve({ name: file.name, type: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' });
+                r.onerror = reject;
+                r.readAsDataURL(file);
             });
         }
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue(textareaId) : document.getElementById(textareaId).value).trim();
-            const linkVal = linkInput ? linkInput.value.trim() : '';
-            if (!content && !linkVal) {
-                alert('Vui lòng nhập lời giải hoặc đính kèm link trước khi gửi.');
+            const files = Array.from((fileInput && fileInput.files) || []);
+            if (!content && files.length === 0) {
+                alert('Vui lòng nhập lời giải hoặc đính kèm file trước khi gửi.');
                 return;
             }
-            const finalSolution = linkVal ? `${content}\n\n[Link đính kèm]: ${linkVal}`.trim() : content;
             const btn = form.querySelector('.csb-send-btn');
             const statusEl = form.querySelector('.csb-status');
             btn.disabled = true;
@@ -99,6 +106,7 @@
             const challengeTitle = document.title || 'Thách Thức SMP';
 
             try {
+                const attachments = await Promise.all(files.map(readB64));
                 await fetch(GAS_WEB_APP_URL, {
                     method: 'POST',
                     mode: 'no-cors',
@@ -111,15 +119,15 @@
                         problemSource: problemTitle,
                         difficulty: 'Thách Thức',
                         statement: `[${challengeTitle}] — ${problemTitle}`,
-                        solution: finalSolution,
-                        attachments: []
+                        solution: content || '(Đính kèm file)',
+                        attachments
                     })
                 });
                 statusEl.textContent = '✓ Đã gửi lời giải về Ban biên tập!';
                 if (window.SMPRichEditor) window.SMPRichEditor.setValue(textareaId, '');
                 else document.getElementById(textareaId).value = '';
-                if (linkInput) linkInput.value = '';
-                if (linkRow) linkRow.style.display = 'none';
+                if (fileInput) fileInput.value = '';
+                if (fileNamesEl) fileNamesEl.textContent = '';
             } catch (err) {
                 statusEl.textContent = '';
                 alert('Lỗi kết nối khi gửi lời giải!');

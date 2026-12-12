@@ -998,17 +998,6 @@
                                         <div class="mailbox-form" id="solution-form">
                                             <input type="hidden" id="sol-problem" value="Câu đố trong ngày: Hình học phẳng — Tỉ số đáy AD/BC">
 
-                                            <div class="mailbox-row">
-                                                <div class="mailbox-field">
-                                                    <label class="mailbox-label" for="sol-name">Tên / Biệt danh <span class="req">*</span></label>
-                                                    <input type="text" id="sol-name" class="mailbox-input" placeholder="Ví dụ: SMP...">
-                                                </div>
-                                                <div class="mailbox-field">
-                                                    <label class="mailbox-label" for="sol-contact">Email <span class="req">*</span></label>
-                                                    <input type="text" id="sol-contact" class="mailbox-input" placeholder="Để SMP phản hồi...">
-                                                </div>
-                                            </div>
-
                                             <div class="mailbox-field">
                                                 <label class="mailbox-label" for="sol-content">Lời giải <span class="req">*</span></label>
                                                 <textarea id="sol-content" class="mailbox-textarea" placeholder="Nhập lời giải của bạn... (gõ / để chèn công thức, bôi đen để định dạng)"></textarea>
@@ -1016,9 +1005,8 @@
 
                                             <div class="mailbox-bottom-bar">
                                                 <div>
-                                                    <label class="mailbox-attach-btn" for="sol-images" title="Đính kèm file ảnh hoặc PDF">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                                                        <span>Đính kèm ảnh / PDF</span>
+                                                    <label class="mailbox-attach-btn" for="sol-images" title="Đính kèm ảnh / PDF" aria-label="Đính kèm ảnh / PDF" style="padding: 8px 10px;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                                                         <input type="file" id="sol-images" accept="image/*,.pdf" multiple>
                                                     </label>
                                                     <div class="mailbox-file-names" id="file-names"></div>
