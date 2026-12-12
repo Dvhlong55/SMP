@@ -3,175 +3,33 @@
 <head>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#121212">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="SMP">
     <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
     <title>SMP — Gửi Bài Toán Đề Xuất</title>
     <meta name="description" content="Đóng góp bài toán cho mục Thách Thức của SMP — Secrets of Mathematical Principles.">
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
-    <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=108">
-    <link rel="icon" type="image/png" href="/core/image/favicon.png">
+
+    <meta name="post-id" content="GuiBaiDeXuat">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="Phiêu Lưu">
+    <meta name="subcategory-filter" content="phieu-luu">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <link rel="stylesheet" href="/core/css/smp-rich-editor.css?v=4">
+    <script src="/core/js/smp-rich-editor.js?v=9"></script>
     <style>
-        body { overflow-x: hidden; }
+        .giscus-section-outer { display: none !important; }
 
-        :root {
-            --body-bg: #0b1111;
-            --widget-title-color: #fff;
-            --widget-link-color: #888;
-            --widget-badge-bg: rgba(255,255,255,0.05);
-            --widget-badge-color: #aaa;
-            --exam-paper-bg: rgba(255,255,255,0.025);
-            --exam-paper-border: rgba(92,225,230,0.09);
-            --exam-text-color: #ddd;
-            --exam-bold-color: #f4f4f4;
-            --exam-title-color: #f0f0f0;
-            --exam-divider-color: rgba(92,225,230,0.12);
-        }
-
-        body:not(.dark-mode) {
-            --body-bg: #f8fafc;
-            --widget-title-color: #1e293b;
-            --widget-link-color: #64748b;
-            --widget-badge-bg: rgba(0,0,0,0.05);
-            --widget-badge-color: #475569;
-            --exam-paper-bg: #ffffff;
-            --exam-paper-border: rgba(15,23,42,0.1);
-            --exam-text-color: #334155;
-            --exam-bold-color: #0f172a;
-            --exam-title-color: #1e293b;
-            --exam-divider-color: rgba(15,23,42,0.1);
-            --accent-cyan: #009eb3;
-        }
-
-        html.parchment-mode,
-        body.parchment-mode {
-            --body-bg: #f4ecdc;
-            --widget-title-color: #2f2419;
-            --widget-link-color: #6b5843;
-            --widget-badge-bg: rgba(171, 51, 52, 0.08);
-            --widget-badge-color: #ab3334;
-            --exam-paper-bg: #fdfaf2;
-            --exam-paper-border: #e5dac4;
-            --exam-text-color: #3d3222;
-            --exam-bold-color: #23190f;
-            --exam-title-color: #23190f;
-            --exam-divider-color: #d9cbb0;
-            --accent-cyan: #ab3334;
-        }
-
-        body {
-            background-color: var(--body-bg);
-            transition: background-color 0.3s ease;
-        }
-
-        .main-wrapper {
-            position: relative;
-            max-width: 2000px !important;
-            width: 100% !important;
-            margin: 0 auto !important;
-            transform: none !important;
-            left: 0 !important;
-            transition: transform 0s !important;
-        }
-
-        .main-content-layout {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 100px;
-            margin-top: 20px;
-        }
-
-        .tags-comment-sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
-            position: sticky;
-            top: 100px;
-            height: fit-content;
-            z-index: 1;
-        }
-
-        .side-widget-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            color: var(--widget-title-color);
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            transition: color 0.3s ease;
-        }
-        body:not(.dark-mode) .side-widget-title {
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-
-        .side-widget-list {
-            list-style: none; padding: 0; margin: 0;
-            display: flex; flex-direction: column; gap: 12px;
-        }
-        .side-widget-list a {
-            display: flex; justify-content: space-between; align-items: center;
-            color: var(--widget-link-color); text-decoration: none; font-size: 0.85rem; transition: all 0.2s;
-        }
-        .side-widget-list a:hover { color: var(--accent-cyan); transform: translateX(4px); }
-        .side-widget-list a span {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
-            background: var(--widget-badge-bg); padding: 2px 8px;
-            border-radius: 12px; color: var(--widget-badge-color);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        @media (max-width: 1100px) {
-            .main-content-layout { grid-template-columns: 1fr; gap: 28px; }
-            .tags-comment-sidebar { position: static; }
-        }
-
-        .main-articles-body { min-width: 0; overflow: hidden; }
-
-        .exam-meta { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .exam-tag {
-            font-size: 0.7rem; font-family: 'JetBrains Mono', monospace;
-            padding: 4px 13px; border-radius: 20px;
-            border: 1px solid rgba(171,51,52,0.35);
-            color: var(--accent-cyan, #ab3334);
-        }
-        body.dark-mode .exam-tag {
-            border-color: rgba(92,225,230,0.35);
-        }
-
-        .page-hero { margin-bottom: 16px; }
-        .page-hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.95rem;
-            color: var(--exam-title-color);
-            margin: 0 0 8px 0;
-            line-height: 1.3;
-        }
-        .page-hero p {
-            font-size: 1rem;
-            color: var(--exam-text-color);
-            opacity: 0.85;
-            margin: 0;
-            line-height: 1.65;
-        }
-
-        .prop-criteria { margin-bottom: 26px; }
+        .prop-criteria { margin: 0 0 24px 0; }
         .prop-criteria summary {
             cursor: pointer;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--accent-cyan);
             user-select: none;
@@ -183,32 +41,13 @@
             margin-top: 10px;
             padding: 12px 16px;
             border-left: 3px solid var(--accent-cyan);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             line-height: 1.65;
             color: var(--exam-text-color);
         }
         .prop-criteria-body ul { margin: 0; padding-left: 18px; }
         .prop-criteria-body li { margin-bottom: 4px; }
 
-        .prop-form-open {
-            color: var(--exam-text-color);
-            margin-bottom: 36px;
-        }
-        .prop-section {
-            padding-bottom: 26px;
-            margin-bottom: 26px;
-            border-bottom: 1px dashed var(--exam-divider-color);
-        }
-        .prop-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .prop-section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--exam-title-color);
-            margin: 0 0 16px 0;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--exam-divider-color);
-        }
         .prop-grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -237,7 +76,7 @@
             background: rgba(255,255,255,0.6);
             color: var(--exam-text-color);
             font-family: inherit;
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             outline: none;
             transition: border-color .2s;
         }
@@ -266,8 +105,7 @@
         }
         body.dark-mode .diff-pill.active { color: #111; }
 
-        /* Pure Forum-style SMPRichEditor wrapper */
-        .latex-editor-wrap { position: relative; margin-bottom: 4px; }
+        .latex-editor-wrap { position: relative; margin-bottom: 6px; }
         .latex-editor-wrap .smp-ve-img-btn { display: none !important; }
 
         .prop-bottom-bar {
@@ -288,7 +126,7 @@
             background: transparent;
             color: var(--exam-text-color);
             cursor: pointer;
-            transition: border-color .18s, color .18s, background .18s;
+            transition: border-color .18s, color .18s;
         }
         .prop-attach-btn:hover {
             border-color: var(--accent-cyan);
@@ -347,126 +185,89 @@
     </style>
 </head>
 <body>
-    <div id="sidebar-placeholder"></div>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1><b>$\S$ Gửi Bài Toán Đề Xuất</b></h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Đóng góp bài toán cho mục Thách Thức</h2>
+        </div>
 
-    <div class="main-wrapper">
-        <div id="topbar-placeholder"></div>
+        <details class="prop-criteria">
+            <summary>Xem tiêu chí chọn bài</summary>
+            <div class="prop-criteria-body">
+                <ul>
+                    <li>Bài toán rõ ràng, đầy đủ giả thiết, kèm lời giải hoặc hướng dẫn chi tiết.</li>
+                    <li>Ưu tiên bài tự sáng tác hoặc khai thác sâu theo tinh thần Olympic / chuyên Toán.</li>
+                    <li>Có thể đính kèm hình vẽ, PDF hoặc file <code>.tex</code> minh họa ở bên dưới.</li>
+                </ul>
+            </div>
+        </details>
 
-        <main>
-            <div class="main-content-layout">
-                <aside class="tags-comment-sidebar">
-                    <div id="left-sidebar-placeholder"></div>
+        <div id="prop-auth-notice" class="prop-auth-notice">
+            Vui lòng <a href="javascript:void(0)" onclick="if(window.openAuthModal) openAuthModal();" style="color:var(--accent-cyan);font-weight:600;">đăng nhập</a> để gửi bài đề xuất về ban biên tập.
+        </div>
 
-                    <div class="side-widget">
-                        <h3 class="side-widget-title">Mục Lục</h3>
-                        <ul class="side-widget-list">
-                            <li><a href="#sec-tieu-chi">Tiêu chí chọn bài</a></li>
-                            <li><a href="#sec-phan-loai">01. Phân loại</a></li>
-                            <li><a href="#sec-noi-dung">02. Nội dung</a></li>
-                        </ul>
-                    </div>
-                </aside>
-
-                <div class="main-articles-body">
-                    <div class="exam-meta fade-up">
-                        <span class="exam-tag"><a href="/pages/toanhoc.html" style="color: inherit; text-decoration: none;">MATH</a> &nbsp;&rsaquo;&nbsp; <a href="/pages/toanhoc.html?filter=phieu-luu" style="color: inherit; text-decoration: none;">Phiêu Lưu</a> &nbsp;&rsaquo;&nbsp; Gửi Bài Toán Đề Xuất</span>
-                    </div>
-
-                    <div class="page-hero fade-up">
-                        <h1>Gửi Bài Toán Đề Xuất</h1>
-                        <p>Đóng góp bài toán cho mục Thách Thức của SMP. Ưu tiên bài chưa công bố hoặc có lời giải đẹp.</p>
-                    </div>
-
-                    <details class="prop-criteria fade-up" id="sec-tieu-chi">
-                        <summary>Xem tiêu chí chọn bài</summary>
-                        <div class="prop-criteria-body">
-                            <ul>
-                                <li>Bài toán rõ ràng, đầy đủ giả thiết, kèm lời giải hoặc hướng dẫn chi tiết.</li>
-                                <li>Ưu tiên bài tự sáng tác hoặc khai thác sâu theo tinh thần Olympic / chuyên Toán.</li>
-                                <li>Có thể đính kèm hình vẽ, PDF hoặc file <code>.tex</code> minh họa ở bên dưới.</li>
-                            </ul>
-                        </div>
-                    </details>
-
-                    <div id="prop-auth-notice" class="prop-auth-notice fade-up">
-                        Vui lòng <a href="javascript:void(0)" onclick="if(window.openAuthModal) openAuthModal();" style="color:var(--accent-cyan);font-weight:600;">đăng nhập</a> để gửi bài đề xuất về ban biên tập.
-                    </div>
-
-                    <div class="prop-form-open fade-up" id="prop-card-form">
-                        <div class="prop-section" id="sec-phan-loai">
-                            <h2 class="prop-section-title">01. Phân Loại</h2>
-                            <div class="prop-grid-2">
-                                <div class="prop-field">
-                                    <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
-                                    <select id="tag-l1" class="prop-select"></select>
-                                </div>
-                                <div class="prop-field">
-                                    <label class="prop-label" for="tag-l2">Chuyên đề <span class="req">*</span></label>
-                                    <select id="tag-l2" class="prop-select"></select>
-                                </div>
-                            </div>
-                            <div class="prop-grid-2">
-                                <div class="prop-field" id="wrap-tag-l3" style="display:none;">
-                                    <label class="prop-label" for="tag-l3">Chủ đề con</label>
-                                    <select id="tag-l3" class="prop-select"></select>
-                                </div>
-                                <div class="prop-field">
-                                    <label class="prop-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
-                                    <input type="text" id="problem-source" class="prop-input" placeholder="Tự nghĩ / trích từ kỳ thi...">
-                                </div>
-                            </div>
-                            <div class="prop-field">
-                                <label class="prop-label">Độ khó ước tính (1 &rarr; 5) <span class="req">*</span></label>
-                                <div class="diff-pills" id="diff-pills">
-                                    <button type="button" class="diff-pill" data-diff="1 — Rất dễ">1 — Rất dễ</button>
-                                    <button type="button" class="diff-pill" data-diff="2 — Dễ">2 — Dễ</button>
-                                    <button type="button" class="diff-pill" data-diff="3 — Trung bình">3 — Trung bình</button>
-                                    <button type="button" class="diff-pill" data-diff="4 — Khó">4 — Khó</button>
-                                    <button type="button" class="diff-pill" data-diff="5 — Rất khó">5 — Rất khó</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="prop-section" id="sec-noi-dung">
-                            <h2 class="prop-section-title">02. Nội Dung</h2>
-                            <div class="prop-field">
-                                <label class="prop-label" for="problem-statement">Đề bài <span class="req">*</span></label>
-                                <div class="latex-editor-wrap">
-                                    <textarea id="problem-statement" class="latex-textarea" rows="5" placeholder="Nhập đề bài... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="prop-field">
-                                <label class="prop-label" for="problem-solution">Lời giải / Hướng dẫn <span class="req">*</span></label>
-                                <div class="latex-editor-wrap">
-                                    <textarea id="problem-solution" class="latex-textarea" rows="6" placeholder="Nhập lời giải / hướng dẫn... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
-                                </div>
-                            </div>
-
-                            <div class="prop-bottom-bar">
-                                <div style="display:flex; align-items:center; gap:8px;">
-                                    <label class="prop-attach-btn" title="Đính kèm ảnh / PDF / .tex / .docx" aria-label="Đính kèm file">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                                        <input type="file" id="proposal-files" accept="image/*,.pdf,.tex,.docx" multiple>
-                                    </label>
-                                    <span class="file-names" id="file-names"></span>
-                                </div>
-                                <button type="button" class="submit-btn" id="submit-btn" onclick="submitProposal()" title="Gửi bài đề xuất" aria-label="Gửi bài đề xuất">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+        <div id="prop-card-form">
+            <h2>01. Phân Loại</h2>
+            <div class="prop-grid-2">
+                <div class="prop-field">
+                    <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
+                    <select id="tag-l1" class="prop-select"></select>
+                </div>
+                <div class="prop-field">
+                    <label class="prop-label" for="tag-l2">Chuyên đề <span class="req">*</span></label>
+                    <select id="tag-l2" class="prop-select"></select>
+                </div>
+            </div>
+            <div class="prop-grid-2">
+                <div class="prop-field" id="wrap-tag-l3" style="display:none;">
+                    <label class="prop-label" for="tag-l3">Chủ đề con</label>
+                    <select id="tag-l3" class="prop-select"></select>
+                </div>
+                <div class="prop-field">
+                    <label class="prop-label" for="problem-source">Nguồn gốc bài toán <span class="req">*</span></label>
+                    <input type="text" id="problem-source" class="prop-input" placeholder="Tự nghĩ / trích từ kỳ thi...">
+                </div>
+            </div>
+            <div class="prop-field">
+                <label class="prop-label">Độ khó ước tính (1 &rarr; 5) <span class="req">*</span></label>
+                <div class="diff-pills" id="diff-pills">
+                    <button type="button" class="diff-pill" data-diff="1 — Rất dễ">1 — Rất dễ</button>
+                    <button type="button" class="diff-pill" data-diff="2 — Dễ">2 — Dễ</button>
+                    <button type="button" class="diff-pill" data-diff="3 — Trung bình">3 — Trung bình</button>
+                    <button type="button" class="diff-pill" data-diff="4 — Khó">4 — Khó</button>
+                    <button type="button" class="diff-pill" data-diff="5 — Rất khó">5 — Rất khó</button>
                 </div>
             </div>
 
-            <footer class="site-footer fade-up">
-                <div class="footer-divider"></div>
-                <div class="footer-bottom">
-                    <p>&copy; 2026 <span class="footer-brand">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
+            <h2>02. Nội Dung</h2>
+            <div class="prop-field">
+                <label class="prop-label" for="problem-statement">Đề bài <span class="req">*</span></label>
+                <div class="latex-editor-wrap">
+                    <textarea id="problem-statement" class="latex-textarea" rows="5" placeholder="Nhập đề bài... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
                 </div>
-            </footer>
-        </main>
+            </div>
+
+            <div class="prop-field">
+                <label class="prop-label" for="problem-solution">Lời giải / Hướng dẫn <span class="req">*</span></label>
+                <div class="latex-editor-wrap">
+                    <textarea id="problem-solution" class="latex-textarea" rows="6" placeholder="Nhập lời giải / hướng dẫn... (gõ / để mở menu công thức, bôi đen để định dạng)"></textarea>
+                </div>
+            </div>
+
+            <div class="prop-bottom-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <label class="prop-attach-btn" title="Đính kèm ảnh / PDF / .tex / .docx" aria-label="Đính kèm file">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        <input type="file" id="proposal-files" accept="image/*,.pdf,.tex,.docx" multiple>
+                    </label>
+                    <span class="file-names" id="file-names"></span>
+                </div>
+                <button type="button" class="submit-btn" id="submit-btn" onclick="submitProposal()" title="Gửi bài đề xuất" aria-label="Gửi bài đề xuất">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                </button>
+            </div>
+        </div>
     </div>
 
     <div class="success-overlay" id="success-overlay">
@@ -477,10 +278,6 @@
         </div>
     </div>
 
-    <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=120"></script>
-    <script src="/core/js/shared.js?v=69"></script>
-    <script src="/core/js/smp-rich-editor.js?v=9"></script>
     <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwdOWHrWq0fSP9gW8UMk-MjH2pWwlipoZHFDDiI6u2Qx7k8NM7bt6Pe5KYylU1CunOqAA/exec';
     const TAG_LABELS = {
@@ -534,8 +331,10 @@
     };
     const tagLabel = (key) => TAG_LABELS[key] || key;
     let tagsConfig = {};
+    let selectedDiff = '';
+    let selectedFiles = [];
 
-    document.addEventListener('DOMContentLoaded', async () => {
+    function initProposalForm() {
         const token = localStorage.getItem('smp_access_token');
         const notice = document.getElementById('prop-auth-notice');
         const card = document.getElementById('prop-card-form');
@@ -550,12 +349,33 @@
             SMPRichEditor.attach('problem-solution', { minHeight: 150, placeholder: 'Nhập lời giải / hướng dẫn... (gõ / để mở menu công thức)' });
         }
 
-        try {
-            const res = await fetch('/core/data/tags-config.json');
-            tagsConfig = await res.json();
-            initTagSelectors();
-        } catch (e) {}
-    });
+        document.querySelectorAll('.diff-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.diff-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedDiff = btn.dataset.diff;
+            });
+        });
+
+        const fileInp = document.getElementById('proposal-files');
+        if (fileInp) {
+            fileInp.addEventListener('change', (e) => {
+                selectedFiles = Array.from(e.target.files || []);
+                document.getElementById('file-names').textContent = selectedFiles.length ? selectedFiles.map(f => f.name).join(', ') : '';
+            });
+        }
+
+        fetch('/core/data/tags-config.json')
+            .then(res => res.json())
+            .then(data => { tagsConfig = data; initTagSelectors(); })
+            .catch(() => {});
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(initProposalForm, 120));
+    } else {
+        setTimeout(initProposalForm, 120);
+    }
 
     function initTagSelectors() {
         const l1Sel = document.getElementById('tag-l1');
@@ -588,21 +408,6 @@
             }
         });
     }
-
-    let selectedDiff = '';
-    document.querySelectorAll('.diff-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.diff-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            selectedDiff = btn.dataset.diff;
-        });
-    });
-
-    let selectedFiles = [];
-    document.getElementById('proposal-files').addEventListener('change', (e) => {
-        selectedFiles = Array.from(e.target.files || []);
-        document.getElementById('file-names').textContent = selectedFiles.length ? selectedFiles.map(f => f.name).join(', ') : '';
-    });
 
     async function readFilesBase64(files) {
         return Promise.all(files.map(file => new Promise(resolve => {
