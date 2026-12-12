@@ -418,15 +418,15 @@
             line-height: 1.2 !important;
         }
 
-        .mobile-only-forum-btn {
-            display: none !important;
+        .topbar-forum-btn {
+            display: inline-flex;
+            position: relative;
         }
         @media (max-width: 768px) {
-            .mobile-only-forum-btn {
-                display: inline-flex !important;
+            .topbar-forum-btn {
                 order: 0;
             }
-            .mobile-only-forum-btn svg,
+            .topbar-forum-btn svg,
             #notif-toggle-btn svg,
             .topbar-controls .search-icon svg {
                 width: 20px !important;
@@ -696,6 +696,11 @@
             </nav>
 
             <div class="topbar-controls" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+                <a href="/pages/forum.html" id="topbar-forum-btn" class="topbar-nav-btn topbar-forum-btn" title="Diễn đàn (Forum)" aria-label="Diễn đàn" style="position: relative;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span id="top-forum-badge" style="display:none; position:absolute; top:7px; right:7px; background:#e74c3c; width:6px; height:6px; border-radius:50%; box-shadow:0 0 0 2px var(--topbar-bg,#fff);"></span>
+                </a>
+
                 <div class="search-wrapper">
                     <input id="search-input" class="search-input" type="text" placeholder="Tìm kiếm bài viết...">
                     <span class="search-icon" onclick="this.parentElement.classList.toggle('mobile-active'); document.getElementById('search-input').focus();" title="Tìm kiếm">
@@ -703,10 +708,6 @@
                     </span>
                     <div id="search-results" class="search-results"></div>
                 </div>
-                
-                <a href="/pages/forum.html" class="topbar-nav-btn mobile-only-forum-btn" title="Diễn đàn (Forum)" aria-label="Diễn đàn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </a>
 
                 <div class="notif-wrapper" style="position: relative;">
                     <button id="notif-toggle-btn" class="topbar-nav-btn" onclick="if(window.toggleNotificationDropdown) window.toggleNotificationDropdown(event)" title="Thông báo" style="position: relative;">
@@ -1569,7 +1570,71 @@ function initLayout() {
                 btn.classList.add('active');
             }
         });
+        const topbarForumBtn = document.getElementById('topbar-forum-btn');
+        if (topbarForumBtn && curPath.includes('forum.html')) {
+            topbarForumBtn.classList.add('active');
+        }
     } catch(e) {}
+
+    // ── Forum New Post Red Dot Indicator ──────────────────────────────────────
+    (function initForumUnreadBadge() {
+        const badge = document.getElementById('top-forum-badge');
+        const forumBtn = document.getElementById('topbar-forum-btn');
+        const curPath = window.location.pathname.toLowerCase();
+        const LAST_SEEN_KEY = 'smp_forum_last_seen';
+        const CACHE_TS_KEY = 'smp_forum_latest_ts_cache';
+        const CACHE_TIME_KEY = 'smp_forum_latest_ts_time';
+
+        function markForumSeen() {
+            localStorage.setItem(LAST_SEEN_KEY, String(Date.now()));
+            if (badge) badge.style.display = 'none';
+        }
+
+        if (curPath.includes('forum.html')) {
+            markForumSeen();
+            return;
+        }
+
+        if (forumBtn) {
+            forumBtn.addEventListener('click', markForumSeen);
+        }
+
+        function applyForumBadge(latestTs) {
+            if (!badge || !latestTs) return;
+            const lastSeen = parseInt(localStorage.getItem(LAST_SEEN_KEY) || '0', 10);
+            badge.style.display = latestTs > lastSeen ? 'block' : 'none';
+        }
+
+        async function checkForumLatest() {
+            try {
+                const now = Date.now();
+                const cachedTime = parseInt(sessionStorage.getItem(CACHE_TIME_KEY) || '0', 10);
+                const cachedTs = parseInt(sessionStorage.getItem(CACHE_TS_KEY) || '0', 10);
+                if (cachedTs && (now - cachedTime) < 60000) {
+                    applyForumBadge(cachedTs);
+                    return;
+                }
+                const backendUrl = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
+                const res = await fetch(`${backendUrl}/api/forum/threads`);
+                if (!res.ok) return;
+                const threads = await res.json();
+                if (!Array.isArray(threads) || threads.length === 0) return;
+                let latestTs = 0;
+                for (const t of threads) {
+                    const ts = Date.parse(t.createdAt || '');
+                    if (!Number.isNaN(ts) && ts > latestTs) latestTs = ts;
+                }
+                if (latestTs > 0) {
+                    sessionStorage.setItem(CACHE_TS_KEY, String(latestTs));
+                    sessionStorage.setItem(CACHE_TIME_KEY, String(now));
+                    applyForumBadge(latestTs);
+                }
+            } catch (e) {}
+        }
+
+        checkForumLatest();
+        setInterval(checkForumLatest, 60000);
+    })();
 
     // Inject Auth Modal into body
     document.body.insertAdjacentHTML('beforeend', AUTH_MODAL_HTML);

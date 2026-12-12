@@ -1676,7 +1676,7 @@ body.embed-mode .main-content-layout {
 }
 
 /* Red dot badge */
-#top-notif-badge, #side-notif-badge {
+#top-notif-badge, #side-notif-badge, #top-forum-badge {
     background-color: #e74c3c !important; /* accent-red fallback */
 }
 
