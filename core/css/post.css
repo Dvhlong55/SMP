@@ -516,6 +516,20 @@ body.light-mode .side-widget-title {
 .exam-paper p   { margin: 10px 0; }
 .exam-paper ol,
 .exam-paper ul  { margin: 10px 0; padding-left: 18px; }
+
+/* Tối ưu hiệu năng cuộn cho các bài viết dài nhiều công thức/hình ảnh */
+.exam-paper > p,
+.exam-paper > ul,
+.exam-paper > ol,
+.exam-paper .smp-graybox,
+.exam-paper .smp-longnote,
+.exam-paper details.igo-hint-clean {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
+}
+.exam-paper details.igo-hint-clean:not([open]) .igo-hint-content {
+    content-visibility: hidden;
+}
 .exam-paper li  { margin: 8px 0; }
 .exam-paper b,
 .exam-paper strong {
