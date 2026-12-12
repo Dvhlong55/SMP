@@ -38,7 +38,7 @@
             --exam-text-color: #ddd;
             --exam-bold-color: #f4f4f4;
             --exam-title-color: #f0f0f0;
-            --exam-divider-color: rgba(92,225,230,0.1);
+            --exam-divider-color: rgba(92,225,230,0.12);
         }
 
         body:not(.dark-mode) {
@@ -48,11 +48,11 @@
             --widget-badge-bg: rgba(0,0,0,0.05);
             --widget-badge-color: #475569;
             --exam-paper-bg: #ffffff;
-            --exam-paper-border: rgba(15,23,42,0.08);
+            --exam-paper-border: rgba(15,23,42,0.1);
             --exam-text-color: #334155;
             --exam-bold-color: #0f172a;
             --exam-title-color: #1e293b;
-            --exam-divider-color: rgba(15,23,42,0.08);
+            --exam-divider-color: rgba(15,23,42,0.1);
             --accent-cyan: #009eb3;
         }
 
@@ -68,7 +68,7 @@
             --exam-text-color: #3d3222;
             --exam-bold-color: #23190f;
             --exam-title-color: #23190f;
-            --exam-divider-color: #e5dac4;
+            --exam-divider-color: #d9cbb0;
             --accent-cyan: #ab3334;
         }
 
@@ -151,10 +151,10 @@
             border-color: rgba(92,225,230,0.35);
         }
 
-        .page-hero { margin-bottom: 18px; }
+        .page-hero { margin-bottom: 16px; }
         .page-hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.85rem;
+            font-size: 1.95rem;
             color: var(--exam-title-color);
             margin: 0 0 8px 0;
             line-height: 1.3;
@@ -162,12 +162,12 @@
         .page-hero p {
             font-size: 1rem;
             color: var(--exam-text-color);
-            opacity: 0.82;
+            opacity: 0.85;
             margin: 0;
             line-height: 1.65;
         }
 
-        .prop-criteria { margin-bottom: 22px; }
+        .prop-criteria { margin-bottom: 26px; }
         .prop-criteria summary {
             cursor: pointer;
             font-family: 'JetBrains Mono', monospace;
@@ -181,10 +181,8 @@
         }
         .prop-criteria-body {
             margin-top: 10px;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid var(--exam-paper-border);
-            background: var(--exam-paper-bg);
+            padding: 12px 16px;
+            border-left: 3px solid var(--accent-cyan);
             font-size: 0.9rem;
             line-height: 1.65;
             color: var(--exam-text-color);
@@ -192,40 +190,35 @@
         .prop-criteria-body ul { margin: 0; padding-left: 18px; }
         .prop-criteria-body li { margin-bottom: 4px; }
 
-        .guidelines-panel {
-            background: var(--exam-paper-bg);
-            border: 1px solid var(--exam-paper-border);
-            border-radius: 12px;
-            padding: 28px 32px;
-            margin-bottom: 32px;
+        .prop-form-open {
             color: var(--exam-text-color);
+            margin-bottom: 36px;
         }
-
         .prop-section {
-            padding-bottom: 22px;
-            margin-bottom: 22px;
+            padding-bottom: 26px;
+            margin-bottom: 26px;
             border-bottom: 1px dashed var(--exam-divider-color);
         }
         .prop-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .prop-section-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            color: var(--accent-cyan);
-            margin-bottom: 14px;
+            color: var(--exam-title-color);
+            margin: 0 0 16px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--exam-divider-color);
         }
         .prop-grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 16px;
         }
         .prop-field {
             display: flex;
             flex-direction: column;
             gap: 6px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .prop-field:last-child { margin-bottom: 0; }
         .prop-label {
@@ -241,7 +234,7 @@
             padding: 10px 12px;
             border-radius: 8px;
             border: 1px solid var(--exam-paper-border);
-            background: rgba(255,255,255,0.55);
+            background: rgba(255,255,255,0.6);
             color: var(--exam-text-color);
             font-family: inherit;
             font-size: 0.92rem;
@@ -273,31 +266,8 @@
         }
         body.dark-mode .diff-pill.active { color: #111; }
 
-        .latex-editor-wrap {
-            position: relative;
-            border: 1px solid var(--exam-paper-border);
-            border-radius: 10px;
-            background: rgba(255,255,255,0.6);
-            padding: 10px 14px;
-            transition: border-color .2s, background .2s, box-shadow .2s;
-        }
-        body.dark-mode .latex-editor-wrap {
-            background: rgba(255,255,255,0.03);
-        }
-        .latex-editor-wrap:focus-within {
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 0 3px rgba(171,51,52,0.08);
-        }
-        body.dark-mode .latex-editor-wrap:focus-within {
-            box-shadow: 0 0 0 3px rgba(92,225,230,0.1);
-        }
-        .latex-editor-wrap .smp-ve-editor {
-            min-height: 110px;
-            font-size: 0.95rem;
-            line-height: 1.65;
-            color: var(--exam-text-color);
-            outline: none;
-        }
+        /* Pure Forum-style SMPRichEditor wrapper */
+        .latex-editor-wrap { position: relative; margin-bottom: 4px; }
         .latex-editor-wrap .smp-ve-img-btn { display: none !important; }
 
         .prop-bottom-bar {
@@ -349,12 +319,9 @@
         .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .prop-auth-notice {
-            padding: 18px 20px;
-            border-radius: 10px;
-            border: 1px solid var(--exam-paper-border);
-            background: var(--exam-paper-bg);
+            padding: 18px 0;
             color: var(--exam-text-color);
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             display: none;
         }
 
@@ -376,7 +343,6 @@
 
         @media (max-width: 680px) {
             .prop-grid-2 { grid-template-columns: 1fr; }
-            .guidelines-panel { padding: 20px 18px; }
         }
     </style>
 </head>
@@ -390,6 +356,15 @@
             <div class="main-content-layout">
                 <aside class="tags-comment-sidebar">
                     <div id="left-sidebar-placeholder"></div>
+
+                    <div class="side-widget">
+                        <h3 class="side-widget-title">Mục Lục</h3>
+                        <ul class="side-widget-list">
+                            <li><a href="#sec-tieu-chi">Tiêu chí chọn bài</a></li>
+                            <li><a href="#sec-phan-loai">01. Phân loại</a></li>
+                            <li><a href="#sec-noi-dung">02. Nội dung</a></li>
+                        </ul>
+                    </div>
                 </aside>
 
                 <div class="main-articles-body">
@@ -402,7 +377,7 @@
                         <p>Đóng góp bài viết, chuyên đề hoặc tài liệu cho SMP. Ưu tiên bài chưa công bố hoặc có lời giải đẹp.</p>
                     </div>
 
-                    <details class="prop-criteria fade-up">
+                    <details class="prop-criteria fade-up" id="sec-tieu-chi">
                         <summary>Xem tiêu chí duyệt bài viết</summary>
                         <div class="prop-criteria-body">
                             <ul>
@@ -417,9 +392,9 @@
                         Vui lòng <a href="javascript:void(0)" onclick="if(window.openAuthModal) openAuthModal();" style="color:var(--accent-cyan);font-weight:600;">đăng nhập</a> để gửi bài đề xuất về ban biên tập.
                     </div>
 
-                    <div class="guidelines-panel fade-up" id="prop-card-form">
-                        <div class="prop-section">
-                            <div class="prop-section-title">01. Phân Loại</div>
+                    <div class="prop-form-open fade-up" id="prop-card-form">
+                        <div class="prop-section" id="sec-phan-loai">
+                            <h2 class="prop-section-title">01. Phân Loại</h2>
                             <div class="prop-grid-2">
                                 <div class="prop-field">
                                     <label class="prop-label" for="tag-l1">Cấp độ / Phân mục <span class="req">*</span></label>
@@ -452,8 +427,8 @@
                             </div>
                         </div>
 
-                        <div class="prop-section">
-                            <div class="prop-section-title">02. Nội Dung</div>
+                        <div class="prop-section" id="sec-noi-dung">
+                            <h2 class="prop-section-title">02. Nội Dung</h2>
                             <div class="prop-field">
                                 <label class="prop-label" for="problem-statement">Tóm tắt / Nội dung bài viết <span class="req">*</span></label>
                                 <div class="latex-editor-wrap">
@@ -508,6 +483,56 @@
     <script src="/core/js/smp-rich-editor.js?v=9"></script>
     <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwdOWHrWq0fSP9gW8UMk-MjH2pWwlipoZHFDDiI6u2Qx7k8NM7bt6Pe5KYylU1CunOqAA/exec';
+    const TAG_LABELS = {
+        'Dai-So-Giai-Tich': 'Đại Số & Giải Tích',
+        'Ham-So-Do-Thi': 'Hàm Số & Đồ Thị',
+        'Phuong-Trinh-Bat-PT': 'Phương Trình & Bất Phương Trình',
+        'Luong-Giac': 'Lượng Giác',
+        'Mu-Logarit': 'Mũ & Logarit',
+        'Day-So-Gioi-Han': 'Dãy Số & Giới Hạn',
+        'Dao-Ham-Tich-Phan': 'Đạo Hàm & Tích Phân',
+        'So-Phuc': 'Số Phức',
+        'Hinh-Hoc': 'Hình Học',
+        'Toa-Do-Phong-Oxy': 'Tọa Độ Phẳng Oxy',
+        'Hinh-Khong-Gian': 'Hình Không Gian',
+        'Khoi-Da-Dien-Tron-Xoay': 'Khối Đa Diện & Tròn Xoay',
+        'Toa-Do-Khong-Gian-Oxyz': 'Tọa Độ Không Gian Oxyz',
+        'To-Hop-Xac-Suat': 'Tổ Hợp & Xác Suất',
+        'Dai-So-To-Hop': 'Đại Số Tổ Hợp',
+        'Nhi-Thuc-Newton': 'Nhị Thức Newton',
+        'Xac-Suat': 'Xác Suất',
+        'Thong-Ke': 'Thống Kê',
+        'De-Thi': 'Đề Thi',
+        'Thi-Tot-Nghiep-THPT': 'Thi Tốt Nghiệp THPT',
+        'Danh-Gia-Nang-Luc': 'Đánh Giá Năng Lực',
+        'De-Kiem-Tra-Truong-So': 'Đề Kiểm Tra Trường / Sở',
+        'Dai-So': 'Đại Số',
+        'Bat-Dang-Thuc': 'Bất Đẳng Thức',
+        'Da-Thuc': 'Đa Thức',
+        'Phuong-Trinh-Ham': 'Phương Trình Hàm',
+        'Giai-Tich': 'Giải Tích',
+        'Day-So': 'Dãy Số',
+        'Tinh-Chat-Ham-So': 'Tính Chất Hàm Số',
+        'Dong-Quy-Thang-Hang': 'Đồng Quy & Thẳng Hàng',
+        'Hang-Diem-Cuc-Doi-Cuc': 'Hàng Điểm & Cực Đối Cực',
+        'Phep-Bien-Hinh': 'Phép Biến Hình',
+        'Mo-hinh': 'Mô Hình',
+        'So-Hoc': 'Số Học',
+        'Chia-Het-Dong-Du': 'Chia Hết & Đồng Dư',
+        'Phuong-Trinh-Nghiem-Nguyen': 'Phương Trình Nghiệm Nguyên',
+        'Cap-Can-Nguyen-Thuy': 'Cấp & Căn Nguyên Thủy',
+        'Ham-So-Hoc': 'Hàm Số Học',
+        'To-Hop': 'Tổ Hợp',
+        'Bai-Toan-Dem': 'Bài Toán Đếm',
+        'Ly-Thuyet-Do-Thi': 'Lý Thuyết Đồ Thị',
+        'Bat-Bien-Nua-Bat-Bien': 'Bất Biến & Nửa Bất Biến',
+        'Cuc-Han-Dirichlet': 'Cực Hạn & Dirichlet',
+        'Tro-Choi-Toan-Hoc': 'Trò Chơi Toán Học',
+        'VMO-Chinh-Thuc': 'VMO Chính Thức',
+        'TST-Chon-Doi-Tuyen': 'TST Chọn Đội Tuyển',
+        'Tap-Huan-Trai-He': 'Tập Huấn & Trại Hè'
+    };
+    const tagLabel = (key) => TAG_LABELS[key] || key;
     let tagsConfig = {};
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -539,7 +564,7 @@
         const l3Wrap = document.getElementById('wrap-tag-l3');
 
         const l1Keys = Object.keys(tagsConfig);
-        l1Sel.innerHTML = '<option value="">-- Chọn cấp độ --</option>' + l1Keys.map(k => `<option value="${k}">${k}</option>`).join('');
+        l1Sel.innerHTML = '<option value="">-- Chọn cấp độ --</option>' + l1Keys.map(k => `<option value="${k}">${tagLabel(k)}</option>`).join('');
 
         l1Sel.addEventListener('change', () => {
             const v1 = l1Sel.value;
@@ -548,7 +573,7 @@
             l3Wrap.style.display = 'none';
             if (v1 && tagsConfig[v1]) {
                 const l2Keys = Object.keys(tagsConfig[v1]);
-                l2Sel.innerHTML += l2Keys.map(k => `<option value="${k}">${k}</option>`).join('');
+                l2Sel.innerHTML += l2Keys.map(k => `<option value="${k}">${tagLabel(k)}</option>`).join('');
             }
         });
 
@@ -558,7 +583,7 @@
             l3Sel.innerHTML = '<option value="">-- Không chọn --</option>';
             l3Wrap.style.display = 'none';
             if (v1 && v2 && tagsConfig[v1] && Array.isArray(tagsConfig[v1][v2]) && tagsConfig[v1][v2].length > 0) {
-                l3Sel.innerHTML += tagsConfig[v1][v2].map(k => `<option value="${k}">${k}</option>`).join('');
+                l3Sel.innerHTML += tagsConfig[v1][v2].map(k => `<option value="${k}">${tagLabel(k)}</option>`).join('');
                 l3Wrap.style.display = 'flex';
             }
         });
@@ -608,7 +633,7 @@
         btn.disabled = true;
         try {
             const attachments = selectedFiles.length ? await readFilesBase64(selectedFiles) : [];
-            const topic = [l1, l2, l3].filter(Boolean).join(' > ');
+            const topic = [l1, l2, l3].filter(Boolean).map(tagLabel).join(' > ');
             const author = localStorage.getItem('smp_username') || 'Thành viên SMP';
             const contact = localStorage.getItem('smp_user_email') || 'Không có email';
 
