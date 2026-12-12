@@ -146,10 +146,13 @@
         if (headers.length === 0) return;
         paper.dataset.csbInit = '1';
 
+        const examEnd = paper.querySelector('.exam-end');
         headers.forEach((h3, i) => {
             const box = buildSubmitBox(h3.textContent.trim() || `Bài ${i + 1}`, i + 1);
             if (i + 1 < headers.length) {
                 headers[i + 1].parentNode.insertBefore(box, headers[i + 1]);
+            } else if (examEnd && examEnd.parentNode === paper) {
+                paper.insertBefore(box, examEnd);
             } else {
                 paper.appendChild(box);
             }
