@@ -1,0 +1,134 @@
+(function () {
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwdOWHrWq0fSP9gW8UMk-MjH2pWwlipoZHFDDiI6u2Qx7k8NM7bt6Pe5KYylU1CunOqAA/exec';
+
+    function ensureRichEditorLoaded() {
+        if (window.SMPRichEditor) return Promise.resolve();
+        return new Promise((resolve) => {
+            const s = document.createElement('script');
+            s.src = '/core/js/smp-rich-editor.js?v=9';
+            s.onload = () => resolve();
+            s.onerror = () => resolve();
+            document.body.appendChild(s);
+        });
+    }
+
+    function buildSubmitBox(problemTitle, idx) {
+        const details = document.createElement('details');
+        details.className = 'igo-hint-clean smp-challenge-submit-box';
+        const textareaId = `challenge-sol-${idx}`;
+
+        details.innerHTML = `
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gửi lời giải</summary>
+            <div class="igo-hint-content">
+                <div class="csb-auth-notice" style="display:none; font-family:'JetBrains Mono',monospace; font-size:0.84rem; opacity:0.8;">
+                    Bạn cần <a href="#" onclick="if(window.openAuthModal) window.openAuthModal('login'); return false;" style="color:var(--accent-cyan); text-decoration:underline;">đăng nhập</a> để gửi lời giải.
+                </div>
+                <form class="csb-form" style="display:none; position:relative;">
+                    <textarea id="${textareaId}" rows="4" placeholder="Viết lời giải... (gõ / để mở menu, bôi đen để định dạng)"></textarea>
+                    <div style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:8px;">
+                        <span class="csb-status" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--accent-cyan);"></span>
+                        <button type="submit" class="csb-send-btn" title="Gửi lời giải" aria-label="Gửi lời giải" style="display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; background:var(--accent-cyan); color:#fff; border:none; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                            <span>Gửi lời giải</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        let attached = false;
+        details.addEventListener('toggle', async () => {
+            if (!details.open) return;
+            const token = localStorage.getItem('smp_access_token');
+            const notice = details.querySelector('.csb-auth-notice');
+            const form = details.querySelector('.csb-form');
+            if (!token) {
+                notice.style.display = 'block';
+                form.style.display = 'none';
+                return;
+            }
+            notice.style.display = 'none';
+            form.style.display = 'block';
+            if (!attached) {
+                attached = true;
+                await ensureRichEditorLoaded();
+                if (window.SMPRichEditor) {
+                    window.SMPRichEditor.attach(textareaId, {
+                        minHeight: 110,
+                        placeholder: 'Viết lời giải... (gõ / để mở menu, bôi đen để định dạng)'
+                    });
+                }
+            }
+        });
+
+        const form = details.querySelector('.csb-form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue(textareaId) : document.getElementById(textareaId).value).trim();
+            if (!content) {
+                alert('Vui lòng nhập lời giải trước khi gửi.');
+                return;
+            }
+            const btn = form.querySelector('.csb-send-btn');
+            const statusEl = form.querySelector('.csb-status');
+            btn.disabled = true;
+            statusEl.textContent = 'Đang gửi...';
+
+            const authorName = localStorage.getItem('smp_username') || 'Thành viên SMP';
+            const authorContact = localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || authorName;
+            const challengeTitle = document.title || 'Thách Thức SMP';
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        type: 'challenge_solution',
+                        authorName,
+                        authorContact,
+                        problemTopic: challengeTitle,
+                        problemSource: problemTitle,
+                        difficulty: 'Thách Thức',
+                        statement: `[${challengeTitle}] — ${problemTitle}`,
+                        solution: content,
+                        attachments: []
+                    })
+                });
+                statusEl.textContent = '✓ Đã gửi lời giải về Ban biên tập!';
+                if (window.SMPRichEditor) window.SMPRichEditor.setValue(textareaId, '');
+                else document.getElementById(textareaId).value = '';
+            } catch (err) {
+                statusEl.textContent = '';
+                alert('Lỗi kết nối khi gửi lời giải!');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        return details;
+    }
+
+    function initChallengeSubmitBoxes() {
+        const paper = document.querySelector('.exam-paper');
+        if (!paper || paper.dataset.csbInit === '1') return;
+        const headers = Array.from(paper.querySelectorAll('h3'));
+        if (headers.length === 0) return;
+        paper.dataset.csbInit = '1';
+
+        headers.forEach((h3, i) => {
+            const box = buildSubmitBox(h3.textContent.trim() || `Bài ${i + 1}`, i + 1);
+            if (i + 1 < headers.length) {
+                headers[i + 1].parentNode.insertBefore(box, headers[i + 1]);
+            } else {
+                paper.appendChild(box);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(initChallengeSubmitBoxes, 150));
+    } else {
+        setTimeout(initChallengeSubmitBoxes, 150);
+    }
+})();
