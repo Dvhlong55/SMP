@@ -1029,6 +1029,49 @@
                     </div>
                 </div>
 
+                <div class="prof-settings-group" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                        <div class="prof-group-heading" style="border: none; margin: 0; padding: 0;">Lượt Truy Cập Web</div>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" class="prof-btn-edit admin-traffic-tab active" data-mode="daily" onclick="switchAdminTrafficTab('daily')" style="font-weight: 600;">Theo Ngày</button>
+                            <button type="button" class="prof-btn-edit admin-traffic-tab" data-mode="monthly" onclick="switchAdminTrafficTab('monthly')">Theo Tháng</button>
+                            <button type="button" class="prof-btn-edit admin-traffic-tab" data-mode="yearly" onclick="switchAdminTrafficTab('yearly')">Theo Năm</button>
+                        </div>
+                    </div>
+                    <div class="admin-stats-container" style="margin-bottom: 16px;">
+                        <div class="admin-stat-card">
+                            <h3>Hôm Nay</h3>
+                            <div class="value" id="admin-traffic-today">...</div>
+                            <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;" id="admin-traffic-today-uniq">...</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>Tháng Này</h3>
+                            <div class="value" id="admin-traffic-month">...</div>
+                            <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;" id="admin-traffic-month-uniq">...</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>Năm Nay</h3>
+                            <div class="value" id="admin-traffic-year">...</div>
+                            <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;" id="admin-traffic-year-uniq">...</div>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto; max-height: 320px; overflow-y: auto; background: var(--prof-card-bg); border: 1px solid var(--prof-line); border-radius: 4px;">
+                        <table class="admin-users-table">
+                            <thead>
+                                <tr>
+                                    <th id="admin-traffic-col-period">Ngày</th>
+                                    <th>Lượt Truy Cập</th>
+                                    <th>Khách Truy Cập</th>
+                                    <th style="min-width: 140px;">Tỷ Lệ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-traffic-tbody">
+                                <tr><td colspan="4" style="text-align:center; color: var(--prof-muted); padding: 16px;">Đang tải thống kê...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <div class="prof-settings-group">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                         <div class="prof-group-heading" style="border: none; margin: 0; padding: 0;">Danh Sách Thành Viên</div>
@@ -1146,10 +1189,10 @@
 
     <!-- Layout scripts -->
     <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=116"></script>
+    <script src="/core/js/layout.js?v=117"></script>
     <script src="/core/js/shared.js?v=69"></script>
     <!-- Profile script -->
-    <script src="/core/js/profile.js?v=17"></script>
+    <script src="/core/js/profile.js?v=18"></script>
     
 </body>
 </html>

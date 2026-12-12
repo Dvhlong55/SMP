@@ -573,6 +573,8 @@ window.handleDeleteAccount = async function() {
 // ADMIN DASHBOARD LOGIC
 // ============================================
 let allAdminUsers = [];
+let adminTrafficData = null;
+let currentTrafficMode = 'daily';
 let currentInspectorUserId = null;
 
 async function checkAdminAccess(token, API_BASE_URL) {
@@ -596,9 +598,10 @@ async function loadAdminDashboard() {
     const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
     
     try {
-        const [statsRes, usersRes] = await Promise.all([
+        const [statsRes, usersRes, trafficRes] = await Promise.all([
             fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { 'Authorization': `Bearer ${token}` } }),
-            fetch(`${API_BASE_URL}/api/admin/users`, { headers: { 'Authorization': `Bearer ${token}` } })
+            fetch(`${API_BASE_URL}/api/admin/users`, { headers: { 'Authorization': `Bearer ${token}` } }),
+            fetch(`${API_BASE_URL}/api/admin/traffic`, { headers: { 'Authorization': `Bearer ${token}` } })
         ]);
         
         if (statsRes.ok) {
@@ -612,9 +615,72 @@ async function loadAdminDashboard() {
             allAdminUsers = await usersRes.json();
             renderAdminUsers(allAdminUsers);
         }
+
+        if (trafficRes.ok) {
+            adminTrafficData = await trafficRes.json();
+            renderAdminTrafficSummary();
+            renderAdminTrafficTable();
+        }
     } catch (e) {
         console.error("Failed to load admin data", e);
     }
+}
+
+function renderAdminTrafficSummary() {
+    if (!adminTrafficData) return;
+    const t = adminTrafficData.today || { hits: 0, unique: 0 };
+    const m = adminTrafficData.this_month || { hits: 0, unique: 0 };
+    const y = adminTrafficData.this_year || { hits: 0, unique: 0 };
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('admin-traffic-today', t.hits.toLocaleString('vi-VN'));
+    setTxt('admin-traffic-today-uniq', `${t.unique.toLocaleString('vi-VN')} khách truy cập`);
+    setTxt('admin-traffic-month', m.hits.toLocaleString('vi-VN'));
+    setTxt('admin-traffic-month-uniq', `${m.unique.toLocaleString('vi-VN')} lượt khách/ngày`);
+    setTxt('admin-traffic-year', y.hits.toLocaleString('vi-VN'));
+    setTxt('admin-traffic-year-uniq', `${y.unique.toLocaleString('vi-VN')} lượt khách/ngày`);
+}
+
+window.switchAdminTrafficTab = function(mode) {
+    currentTrafficMode = mode;
+    document.querySelectorAll('.admin-traffic-tab').forEach(btn => {
+        const isActive = btn.dataset.mode === mode;
+        btn.classList.toggle('active', isActive);
+        btn.style.fontWeight = isActive ? '700' : '400';
+        btn.style.borderColor = isActive ? 'var(--prof-accent)' : '';
+        btn.style.color = isActive ? 'var(--prof-accent)' : '';
+    });
+    const colEl = document.getElementById('admin-traffic-col-period');
+    if (colEl) {
+        colEl.textContent = mode === 'daily' ? 'Ngày' : (mode === 'monthly' ? 'Tháng' : 'Năm');
+    }
+    renderAdminTrafficTable();
+};
+
+function renderAdminTrafficTable() {
+    const tbody = document.getElementById('admin-traffic-tbody');
+    if (!tbody || !adminTrafficData) return;
+    const rows = adminTrafficData[currentTrafficMode] || [];
+    if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: var(--prof-muted); padding: 16px;">Chưa có dữ liệu truy cập.</td></tr>';
+        return;
+    }
+    const maxHits = Math.max(1, ...rows.map(r => r.hits || 0));
+    tbody.innerHTML = rows.map(r => {
+        const pct = Math.round(((r.hits || 0) / maxHits) * 100);
+        return `
+            <tr>
+                <td style="font-family: monospace; font-weight: 600; color: var(--prof-ink);">${r.period}</td>
+                <td style="font-weight: 600;">${(r.hits || 0).toLocaleString('vi-VN')}</td>
+                <td style="color: var(--prof-muted);">${(r.unique || 0).toLocaleString('vi-VN')}</td>
+                <td>
+                    <div style="width: 100%; height: 8px; background: rgba(128,128,128,0.15); border-radius: 4px; overflow: hidden;">
+                        <div style="width: ${pct}%; height: 100%; background: var(--prof-accent, #0284c7); border-radius: 4px;"></div>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
 }
 
 window.filterAdminUsers = function(query) {

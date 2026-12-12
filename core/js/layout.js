@@ -1636,6 +1636,27 @@ function initLayout() {
         setInterval(checkForumLatest, 60000);
     })();
 
+    // ── Site Traffic Visit Tracking ───────────────────────────────────────────
+    (function trackSiteVisit() {
+        try {
+            const VISITOR_KEY = 'smp_site_visitor_id';
+            let vid = localStorage.getItem(VISITOR_KEY);
+            if (!vid) {
+                vid = 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem(VISITOR_KEY, vid);
+            }
+            const backendUrl = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
+            setTimeout(() => {
+                fetch(`${backendUrl}/api/views/site/visit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ visitor_id: vid }),
+                    keepalive: true
+                }).catch(() => {});
+            }, 400);
+        } catch (e) {}
+    })();
+
     // Inject Auth Modal into body
     document.body.insertAdjacentHTML('beforeend', AUTH_MODAL_HTML);
 
