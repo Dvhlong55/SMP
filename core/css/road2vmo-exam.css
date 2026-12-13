@@ -134,16 +134,24 @@ body:not(.dark-mode) .r2v-badge-gold {
     margin: 0 0 10px;
 }
 
+.r2v-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
 .r2v-choice-card {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    text-align: left;
+    text-align: center;
     padding: 13px 15px;
-    margin-bottom: 10px;
     border-radius: 10px;
     border: 1px solid var(--border-light, rgba(255, 255, 255, 0.12));
     background: rgba(128, 128, 128, 0.05);
     color: inherit;
+    font-family: inherit;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -165,9 +173,10 @@ body.parchment-mode .r2v-choice-card.selected {
 }
 
 .r2v-choice-title {
+    font-family: inherit;
     font-weight: 700;
-    font-size: 0.96rem;
-    margin-bottom: 3px;
+    font-size: 1rem;
+    margin: 0;
 }
 
 .r2v-choice-desc {

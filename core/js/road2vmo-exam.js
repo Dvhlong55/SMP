@@ -209,14 +209,14 @@
 
             <div class="r2v-option-group" style="max-width: 560px; margin: 0 auto 24px;">
                 <h4>Chọn Chế Độ Giám Thị</h4>
-                <button type="button" class="r2v-choice-card ${currentMode === "strict" ? "selected" : ""}" data-select-mode="strict">
-                    <div class="r2v-choice-title">Thi thật (Strict Mode — 180 phút)</div>
-                    <div class="r2v-choice-desc">Đếm ngược từ 03:00:00, tự động phóng toàn màn hình và lưu mốc giờ vào trình duyệt (F5 không bị mất giờ).</div>
-                </button>
-                <button type="button" class="r2v-choice-card ${currentMode === "stopwatch" ? "selected" : ""}" data-select-mode="stopwatch">
-                    <div class="r2v-choice-title">Tự luyện (Stopwatch Mode)</div>
-                    <div class="r2v-choice-desc">Đồng hồ bấm giờ đếm xuôi từ 00:00:00 để tự đo tốc độ giải từng bài.</div>
-                </button>
+                <div class="r2v-choice-grid">
+                    <button type="button" class="r2v-choice-card ${currentMode === "strict" ? "selected" : ""}" data-select-mode="strict">
+                        <div class="r2v-choice-title">Thi thật</div>
+                    </button>
+                    <button type="button" class="r2v-choice-card ${currentMode === "stopwatch" ? "selected" : ""}" data-select-mode="stopwatch">
+                        <div class="r2v-choice-title">Tự luyện</div>
+                    </button>
+                </div>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px;">
