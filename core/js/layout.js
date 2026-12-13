@@ -8,7 +8,7 @@
     if ('caches' in window) {
         caches.keys().then(function(names) {
             for (let name of names) {
-                if (name !== 'smp-cache-v234') caches.delete(name);
+                if (name !== 'smp-cache-v235') caches.delete(name);
             }
         }).catch(function(){});
     }
@@ -1638,6 +1638,21 @@ function initLayout() {
         setInterval(checkForumLatest, 60000);
     })();
 
+    // ── Header gửi kèm khi ghi lượt xem: để backend loại trừ lượt của chủ site (tài khoản SMP) ──
+    window.smpViewHeaders = function (extra) {
+        const headers = Object.assign({}, extra || {});
+        try {
+            const token = localStorage.getItem('smp_access_token');
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            // Đã từng đăng nhập SMP trên thiết bị này → gắn cờ để vẫn loại trừ khi đăng xuất
+            if (token && localStorage.getItem('smp_username') === 'SMP') {
+                localStorage.setItem('smp_owner_device', '1');
+            }
+            if (localStorage.getItem('smp_owner_device') === '1') headers['X-SMP-Skip'] = '1';
+        } catch (e) {}
+        return headers;
+    };
+
     // ── Site Traffic Visit Tracking ───────────────────────────────────────────
     (function trackSiteVisit() {
         try {
@@ -1652,6 +1667,10 @@ function initLayout() {
             const device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
             const path = window.location.pathname || '/';
 
+            // Chủ site: không đếm, không cần gọi server
+            window.smpViewHeaders();
+            if (localStorage.getItem('smp_owner_device') === '1') return;
+
             let newSession = false;
             try {
                 if (sessionStorage.getItem(SESSION_KEY) !== '1') {
@@ -1663,7 +1682,7 @@ function initLayout() {
             setTimeout(() => {
                 fetch(`${backendUrl}/api/views/site/visit`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: window.smpViewHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify({ visitor_id: vid, path, device, new_session: newSession }),
                     keepalive: true
                 }).catch(() => {});
@@ -1674,7 +1693,7 @@ function initLayout() {
                 if (document.visibilityState !== 'visible') return;
                 fetch(`${backendUrl}/api/views/site/ping`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: window.smpViewHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify({ visitor_id: vid, path }),
                     keepalive: true
                 }).catch(() => {});

@@ -1973,7 +1973,7 @@ function initShared() {
         const postIdMeta = document.querySelector('meta[name="post-id"]');
         const postId = postIdMeta ? postIdMeta.getAttribute('content') : null;
         if (postId) {
-            fetch(`${API_BASE}/api/views/${postId}`, { method: 'POST' })
+            fetch(`${API_BASE}/api/views/${postId}`, { method: 'POST', headers: (window.smpViewHeaders ? window.smpViewHeaders() : {}) })
                 .then(res => res.json())
                 .then(data => {
                     if (data.views !== undefined) {

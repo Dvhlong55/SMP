@@ -482,7 +482,7 @@
         const viewNumEl = container.querySelector('#roadmap-view-number');
         if (viewNumEl && viewCfg.postId) {
             const apiBase = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
-            fetch(`${apiBase}/api/views/${viewCfg.postId}`, { method: 'POST' })
+            fetch(`${apiBase}/api/views/${viewCfg.postId}`, { method: 'POST', headers: (window.smpViewHeaders ? window.smpViewHeaders() : {}) })
                 .then(res => res.json())
                 .then(d => {
                     if (d && typeof d.views === 'number') {

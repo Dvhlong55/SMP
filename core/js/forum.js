@@ -753,7 +753,7 @@ async function openThread(threadId, skipPushState = false) {
                 replies = curated.defaultReplies ? [...curated.defaultReplies] : [];
             }
             // Tăng lượt xem thật trên backend và cộng dồn vào mốc baseViewCount
-            fetch(`${API_BASE}/api/views/${threadId}`, { method: 'POST' })
+            fetch(`${API_BASE}/api/views/${threadId}`, { method: 'POST', headers: (window.smpViewHeaders ? window.smpViewHeaders() : {}) })
                 .then(r => r.ok ? r.json() : null)
                 .then(d => {
                     if (d && typeof d.views === 'number') {
