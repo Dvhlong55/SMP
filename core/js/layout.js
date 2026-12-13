@@ -8,7 +8,7 @@
     if ('caches' in window) {
         caches.keys().then(function(names) {
             for (let name of names) {
-                if (name !== 'smp-cache-v197') caches.delete(name);
+                if (name !== 'smp-cache-v198') caches.delete(name);
             }
         }).catch(function(){});
     }
@@ -1642,20 +1642,43 @@ function initLayout() {
     (function trackSiteVisit() {
         try {
             const VISITOR_KEY = 'smp_site_visitor_id';
+            const SESSION_KEY = 'smp_site_session_counted';
             let vid = localStorage.getItem(VISITOR_KEY);
             if (!vid) {
                 vid = 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
                 localStorage.setItem(VISITOR_KEY, vid);
             }
             const backendUrl = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
+            const device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
+            const path = window.location.pathname || '/';
+
+            let newSession = false;
+            try {
+                if (sessionStorage.getItem(SESSION_KEY) !== '1') {
+                    sessionStorage.setItem(SESSION_KEY, '1');
+                    newSession = true;
+                }
+            } catch (e) {}
+
             setTimeout(() => {
                 fetch(`${backendUrl}/api/views/site/visit`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ visitor_id: vid }),
+                    body: JSON.stringify({ visitor_id: vid, path, device, new_session: newSession }),
                     keepalive: true
                 }).catch(() => {});
             }, 400);
+
+            // Heartbeat 60s/lần khi tab đang hiển thị → đếm "đang online"
+            setInterval(() => {
+                if (document.visibilityState !== 'visible') return;
+                fetch(`${backendUrl}/api/views/site/ping`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ visitor_id: vid, path }),
+                    keepalive: true
+                }).catch(() => {});
+            }, 60000);
         } catch (e) {}
     })();
 

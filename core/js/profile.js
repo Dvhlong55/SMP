@@ -635,6 +635,49 @@ function renderAdminTrafficSummary() {
     setTxt('admin-traffic-month-uniq', `${m.unique.toLocaleString('vi-VN')} lượt khách/ngày`);
     setTxt('admin-traffic-year', y.hits.toLocaleString('vi-VN'));
     setTxt('admin-traffic-year-uniq', `${y.unique.toLocaleString('vi-VN')} lượt khách/ngày`);
+
+    // Đang online + thiết bị + phiên hôm nay
+    setTxt('admin-traffic-online', (adminTrafficData.online_now || 0).toLocaleString('vi-VN'));
+    const mob = t.mobile || 0, desk = t.desktop || 0;
+    const devTotal = mob + desk;
+    setTxt('admin-traffic-device', devTotal > 0
+        ? `📱 ${Math.round(mob / devTotal * 100)}% · 💻 ${Math.round(desk / devTotal * 100)}%`
+        : '—');
+    setTxt('admin-traffic-sessions', `${(t.sessions || 0).toLocaleString('vi-VN')} phiên truy cập`);
+
+    renderAdminTrafficChart();
+    renderAdminTopPages();
+}
+
+function renderAdminTrafficChart() {
+    const el = document.getElementById('admin-traffic-chart');
+    if (!el || !adminTrafficData) return;
+    const rows = (adminTrafficData.daily || []).slice(0, 30).reverse();
+    if (rows.length === 0) {
+        el.innerHTML = '<div style="color: var(--prof-muted); font-size: 0.8rem;">Chưa có dữ liệu.</div>';
+        return;
+    }
+    const maxHits = Math.max(1, ...rows.map(r => r.hits || 0));
+    el.innerHTML = rows.map(r => {
+        const h = Math.max(3, Math.round(((r.hits || 0) / maxHits) * 100));
+        return `<div title="${r.period}: ${(r.hits || 0).toLocaleString('vi-VN')} lượt · ${(r.unique || 0).toLocaleString('vi-VN')} khách" style="flex:1; min-width:3px; height:${h}%; background: var(--prof-accent, #0284c7); opacity:0.85; border-radius: 2px 2px 0 0;"></div>`;
+    }).join('');
+}
+
+function renderAdminTopPages() {
+    const el = document.getElementById('admin-top-pages');
+    if (!el || !adminTrafficData) return;
+    const pages = adminTrafficData.top_pages || [];
+    if (pages.length === 0) {
+        el.innerHTML = '<div style="padding: 12px; color: var(--prof-muted); text-align:center;">Chưa có dữ liệu.</div>';
+        return;
+    }
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    el.innerHTML = pages.map((p, i) => `
+        <div style="display:flex; justify-content:space-between; gap:10px; padding: 8px 12px; ${i ? 'border-top: 1px solid var(--prof-line);' : ''}">
+            <a href="${esc(p.path)}" target="_blank" rel="noopener" style="color: var(--prof-ink); text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${i + 1}. ${esc(p.path)}</a>
+            <strong style="flex-shrink:0;">${(p.hits || 0).toLocaleString('vi-VN')}</strong>
+        </div>`).join('');
 }
 
 window.switchAdminTrafficTab = function(mode) {
