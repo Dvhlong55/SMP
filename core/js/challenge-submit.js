@@ -139,20 +139,36 @@
         return details;
     }
 
+    function hasHintOrSolution(startEl, stopEl) {
+        let cur = startEl.nextElementSibling;
+        while (cur && cur !== stopEl) {
+            if (cur.tagName === 'DETAILS' && !cur.classList.contains('csb-details')) return true;
+            if (cur.querySelector && cur.querySelector('details:not(.csb-details), .smp-hint-box, .hint-box, .solution-box, .igo-hint-trigger')) return true;
+            const txt = (cur.textContent || '').trim();
+            if (/^(lời giải|gợi ý|hướng dẫn giải|đáp án|chứng minh)\b/i.test(txt)) return true;
+            cur = cur.nextElementSibling;
+        }
+        return false;
+    }
+
     function initChallengeSubmitBoxes() {
         const paper = document.querySelector('.exam-paper');
         if (!paper || paper.dataset.csbInit === '1') return;
-        const headers = Array.from(paper.querySelectorAll('h3'));
+        const headers = Array.from(paper.querySelectorAll('h3')).filter(h3 =>
+            h3.classList.contains('smp-problem-header') ||
+            /^(bài|câu|problem)\s*\d+/i.test(h3.textContent.trim())
+        );
         if (headers.length === 0) return;
         paper.dataset.csbInit = '1';
 
         const examEnd = paper.querySelector('.exam-end');
         headers.forEach((h3, i) => {
+            const stopEl = (i + 1 < headers.length) ? headers[i + 1] : ((examEnd && examEnd.parentNode === paper) ? examEnd : null);
+            if (hasHintOrSolution(h3, stopEl)) return;
+
             const box = buildSubmitBox(h3.textContent.trim() || `Bài ${i + 1}`, i + 1);
-            if (i + 1 < headers.length) {
-                headers[i + 1].parentNode.insertBefore(box, headers[i + 1]);
-            } else if (examEnd && examEnd.parentNode === paper) {
-                paper.insertBefore(box, examEnd);
+            if (stopEl && stopEl.parentNode) {
+                stopEl.parentNode.insertBefore(box, stopEl);
             } else {
                 paper.appendChild(box);
             }
