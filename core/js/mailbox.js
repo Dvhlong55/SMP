@@ -110,7 +110,11 @@ async function sendSolution() {
     const fbEl      = document.getElementById('sol-fb');
 
     const name    = nameEl ? nameEl.value.trim() : (localStorage.getItem('smp_username') || 'Thành viên SMP');
-    const contact = contactEl ? contactEl.value.trim() : (localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || 'Không có email');
+    let contact   = contactEl ? contactEl.value.trim() : '';
+    if (!contactEl) {
+        const fetchedEmail = window.getSMPUserEmail ? await window.getSMPUserEmail() : '';
+        contact = fetchedEmail || localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || name;
+    }
     const fb      = fbEl ? fbEl.value.trim() : '';
 
     const problem = document.getElementById('sol-problem').value;

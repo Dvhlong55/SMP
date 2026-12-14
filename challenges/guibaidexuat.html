@@ -414,7 +414,8 @@
             const filesData = selectedFiles.length ? await readFilesBase64(selectedFiles) : [];
             const topic = [l1, l2, l3].filter(Boolean).map(tagLabel).join(' > ');
             const author = localStorage.getItem('smp_username') || 'Thành viên SMP';
-            const contact = localStorage.getItem('smp_user_email') || 'Không có email';
+            const fetchedEmail = window.getSMPUserEmail ? await window.getSMPUserEmail() : '';
+            const contact = fetchedEmail || localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || author;
 
             await fetch(GAS_WEB_APP_URL, {
                 method: 'POST',

@@ -2185,6 +2185,27 @@ window.getUserId = function() {
     return '';
 };
 
+window.getSMPUserEmail = async function() {
+    const cached = localStorage.getItem('smp_user_email');
+    if (cached && cached.includes('@')) return cached;
+    const token = localStorage.getItem('smp_access_token');
+    if (!token) return '';
+    try {
+        const base = (typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : 'https://smp-backend-kcwn.onrender.com';
+        const res = await fetch(`${base}/api/auth/me`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+            const u = await res.json();
+            if (u && u.email) {
+                localStorage.setItem('smp_user_email', u.email);
+                return u.email;
+            }
+        }
+    } catch (e) {}
+    return '';
+};
+
 // === SYNC SAVED POSTS STATE ===
 async function syncSavedPostsState() {
     const token = localStorage.getItem('smp_access_token');

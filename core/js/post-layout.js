@@ -289,8 +289,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const scriptsToLoad = [
         depthPrefix + "core/js/sidebar-data.js?v=101",
         depthPrefix + "core/js/layout.js?v=121",
-        depthPrefix + "core/js/shared.js?v=69",
-        ...((!document.querySelector('meta[name="solution-submit"][content="false"]')) ? [depthPrefix + "core/js/challenge-submit.js?v=6"] : []),
+        depthPrefix + "core/js/shared.js?v=70",
+        ...((!document.querySelector('meta[name="solution-submit"][content="false"]')) ? [depthPrefix + "core/js/challenge-submit.js?v=7"] : []),
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=10",
         depthPrefix + "core/js/comment.js?v=40"

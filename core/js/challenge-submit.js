@@ -102,7 +102,8 @@
             statusEl.textContent = 'Đang gửi...';
 
             const authorName = localStorage.getItem('smp_username') || 'Thành viên SMP';
-            const authorContact = localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || authorName;
+            const fetchedEmail = window.getSMPUserEmail ? await window.getSMPUserEmail() : '';
+            const authorContact = fetchedEmail || localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || authorName;
             const challengeTitle = document.title || 'Thách Thức SMP';
 
             try {
