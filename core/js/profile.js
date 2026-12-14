@@ -657,6 +657,29 @@ function renderAdminTrafficSummary() {
 
     renderAdminTrafficChart();
     renderAdminTopPages();
+    renderAdminOnlinePages();
+}
+
+window.toggleOnlinePagesBox = function() {
+    const box = document.getElementById('admin-online-pages-box');
+    if (!box) return;
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+};
+
+function renderAdminOnlinePages() {
+    const box = document.getElementById('admin-online-pages-box');
+    if (!box || !adminTrafficData) return;
+    const pages = adminTrafficData.online_pages || [];
+    if (pages.length === 0) {
+        box.innerHTML = '<div style="color: var(--prof-muted);">Hiện chưa có ai đang hoạt động trong 5 phút qua.</div>';
+        return;
+    }
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    box.innerHTML = `<div style="font-size: 0.78rem; color: var(--prof-muted); margin-bottom: 6px;">Đang xem trực tiếp:</div>` + pages.map(p => `
+        <div style="display:flex; justify-content:space-between; gap:10px; padding: 4px 0;">
+            <a href="${esc(p.path)}" target="_blank" rel="noopener" style="color: var(--prof-ink); text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(p.path)}</a>
+            <strong style="flex-shrink:0; color: var(--prof-accent);">${p.count}</strong>
+        </div>`).join('');
 }
 
 function renderAdminTrafficChart() {
@@ -748,11 +771,17 @@ function renderAdminTrafficTable() {
 }
 
 window.filterAdminUsers = function(query) {
-    const q = query.toLowerCase();
-    const filtered = allAdminUsers.filter(u => 
-        u.username.toLowerCase().includes(q) || 
+    const searchEl = document.getElementById('admin-search-user');
+    const filterEl = document.getElementById('admin-user-filter');
+    const q = (typeof query === 'string' ? query : (searchEl ? searchEl.value : '')).toLowerCase();
+    const mode = filterEl ? filterEl.value : 'all';
+    let filtered = allAdminUsers.filter(u =>
+        u.username.toLowerCase().includes(q) ||
         (u.email && u.email.toLowerCase().includes(q))
     );
+    if (mode === 'flagged') filtered = filtered.filter(u => u.flagged);
+    else if (mode === 'suspended') filtered = filtered.filter(u => u.is_suspended);
+    else if (mode === 'points') filtered = [...filtered].sort((a, b) => (b.points || 0) - (a.points || 0));
     renderAdminUsers(filtered);
 };
 

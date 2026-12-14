@@ -1051,8 +1051,8 @@
                             <div class="value" id="admin-traffic-year">...</div>
                             <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;" id="admin-traffic-year-uniq">...</div>
                         </div>
-                        <div class="admin-stat-card">
-                            <h3>Đang Online</h3>
+                        <div class="admin-stat-card" onclick="toggleOnlinePagesBox()" style="cursor: pointer;" title="Bấm để xem trang đang có người đọc">
+                            <h3>Đang Online ▾</h3>
                             <div class="value" id="admin-traffic-online">...</div>
                             <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;">trong 5 phút qua</div>
                         </div>
@@ -1062,6 +1062,7 @@
                             <div style="font-size: 0.78rem; color: var(--prof-muted); margin-top: 4px;" id="admin-traffic-sessions">...</div>
                         </div>
                     </div>
+                    <div id="admin-online-pages-box" style="display: none; background: var(--prof-card-bg); border: 1px solid var(--prof-line); border-radius: 4px; padding: 10px 12px; margin-bottom: 16px; font-size: 0.82rem;"></div>
                     <div style="background: var(--prof-card-bg); border: 1px solid var(--prof-line); border-radius: 4px; padding: 14px 14px 8px; margin-bottom: 16px;">
                         <div id="admin-traffic-chart-title" style="font-size: 0.8rem; color: var(--prof-muted); margin-bottom: 8px;">Lượt truy cập 30 ngày gần nhất</div>
                         <div id="admin-traffic-chart" style="display: flex; align-items: flex-end; gap: 3px; height: 110px;"></div>
@@ -1091,7 +1092,15 @@
                 <div class="prof-settings-group">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                         <div class="prof-group-heading" style="border: none; margin: 0; padding: 0;">Danh Sách Thành Viên</div>
-                        <input type="text" id="admin-search-user" oninput="filterAdminUsers(this.value)" placeholder="Tìm kiếm username/email..." class="prof-input" style="max-width: 250px;">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <select id="admin-user-filter" onchange="filterAdminUsers()" class="prof-input" style="width: auto; min-width: 150px;">
+                                <option value="all">Tất cả</option>
+                                <option value="flagged">Đang cảnh báo</option>
+                                <option value="suspended">Đã khóa</option>
+                                <option value="points">Điểm cao nhất</option>
+                            </select>
+                            <input type="text" id="admin-search-user" oninput="filterAdminUsers()" placeholder="Tìm kiếm username/email..." class="prof-input" style="max-width: 220px;">
+                        </div>
                     </div>
                     <div style="overflow-x: auto; background: var(--prof-card-bg); border: 1px solid var(--prof-line); border-radius: 4px;">
                         <table class="admin-users-table">
@@ -1208,7 +1217,7 @@
     <script src="/core/js/layout.js?v=122"></script>
     <script src="/core/js/shared.js?v=70"></script>
     <!-- Profile script -->
-    <script src="/core/js/profile.js?v=21"></script>
+    <script src="/core/js/profile.js?v=22"></script>
     
 </body>
 </html>
