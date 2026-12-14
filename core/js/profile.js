@@ -589,9 +589,14 @@ async function checkAdminAccess(token, API_BASE_URL) {
     }
 }
 
-async function loadAdminDashboard() {
+async function loadAdminDashboard(isManual = false) {
     const token = localStorage.getItem('smp_access_token');
     const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
+    const refreshBtn = document.getElementById('admin-refresh-btn');
+    if (isManual && refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = 'Đang tải...';
+    }
     
     try {
         const [statsRes, usersRes, trafficRes] = await Promise.all([
@@ -619,6 +624,11 @@ async function loadAdminDashboard() {
         }
     } catch (e) {
         console.error("Failed to load admin data", e);
+    } finally {
+        if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = '↻ Làm mới';
+        }
     }
 }
 
@@ -651,10 +661,18 @@ function renderAdminTrafficSummary() {
 
 function renderAdminTrafficChart() {
     const el = document.getElementById('admin-traffic-chart');
+    const titleEl = document.getElementById('admin-traffic-chart-title');
+    const labelsEl = document.getElementById('admin-traffic-chart-labels');
     if (!el || !adminTrafficData) return;
-    const rows = (adminTrafficData.daily || []).slice(0, 30).reverse();
+    if (titleEl) {
+        titleEl.textContent = currentTrafficMode === 'daily'
+            ? 'Lượt truy cập 30 ngày gần nhất'
+            : (currentTrafficMode === 'monthly' ? 'Lượt truy cập 12 tháng gần nhất' : 'Lượt truy cập theo năm');
+    }
+    const rows = (adminTrafficData[currentTrafficMode] || []).slice(0, 30).reverse();
     if (rows.length === 0) {
         el.innerHTML = '<div style="color: var(--prof-muted); font-size: 0.8rem;">Chưa có dữ liệu.</div>';
+        if (labelsEl) labelsEl.innerHTML = '';
         return;
     }
     const maxHits = Math.max(1, ...rows.map(r => r.hits || 0));
@@ -662,6 +680,12 @@ function renderAdminTrafficChart() {
         const h = Math.max(3, Math.round(((r.hits || 0) / maxHits) * 100));
         return `<div title="${r.period}: ${(r.hits || 0).toLocaleString('vi-VN')} lượt · ${(r.unique || 0).toLocaleString('vi-VN')} khách" style="flex:1; min-width:3px; height:${h}%; background: var(--prof-accent, #0284c7); opacity:0.85; border-radius: 2px 2px 0 0;"></div>`;
     }).join('');
+    if (labelsEl) {
+        const first = rows[0].period;
+        const mid = rows.length >= 3 ? rows[Math.floor(rows.length / 2)].period : '';
+        const last = rows.length >= 2 ? rows[rows.length - 1].period : '';
+        labelsEl.innerHTML = `<span>${first}</span><span>${mid}</span><span>${last}</span>`;
+    }
 }
 
 function renderAdminTopPages() {
@@ -693,6 +717,7 @@ window.switchAdminTrafficTab = function(mode) {
     if (colEl) {
         colEl.textContent = mode === 'daily' ? 'Ngày' : (mode === 'monthly' ? 'Tháng' : 'Năm');
     }
+    renderAdminTrafficChart();
     renderAdminTrafficTable();
 };
 

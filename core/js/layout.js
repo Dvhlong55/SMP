@@ -1,4 +1,4 @@
-// ============================================
+﻿// ============================================
 //   SMP - SHARED LAYOUT INJECTOR
 //   Injects sidebar + topbar into every page
 // ============================================
@@ -8,7 +8,7 @@
     if ('caches' in window) {
         caches.keys().then(function(names) {
             for (let name of names) {
-                if (name !== 'smp-cache-v235') caches.delete(name);
+                if (name !== 'smp-cache-v236') caches.delete(name);
             }
         }).catch(function(){});
     }
