@@ -142,7 +142,9 @@
             if (cur.tagName === 'DETAILS' && !cur.classList.contains('csb-details')) return true;
             if (cur.querySelector && cur.querySelector('details:not(.csb-details), .smp-hint-box, .hint-box, .solution-box, .igo-hint-trigger')) return true;
             const txt = (cur.textContent || '').trim();
-            if (/^(lời giải|gợi ý|hướng dẫn giải|đáp án|chứng minh)\b/i.test(txt)) return true;
+            if (/^(lời giải|gợi ý|hướng dẫn giải|đáp án)(\s*[:.\-–—]|$)/i.test(txt)) return true;
+            const firstBold = cur.querySelector && cur.querySelector(':scope > b, :scope > strong');
+            if (firstBold && /^(lời giải|gợi ý|hướng dẫn giải|đáp án|chứng minh)\s*[:.\-–—]?$/i.test(firstBold.textContent.trim())) return true;
             cur = cur.nextElementSibling;
         }
         return false;
