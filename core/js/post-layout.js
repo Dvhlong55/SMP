@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!document.querySelector('link[href*="smp-rich-editor.css"]')) {
         const linkRichEditor = document.createElement('link');
         linkRichEditor.rel = 'stylesheet';
-        linkRichEditor.href = depthPrefix + 'core/css/smp-rich-editor.css?v=7';
+        linkRichEditor.href = depthPrefix + 'core/css/smp-rich-editor.css?v=8';
         head.appendChild(linkRichEditor);
     }
     if (contentHtml.includes('solution-mailbox') && !document.querySelector('link[href*="mailbox.css"]')) {
