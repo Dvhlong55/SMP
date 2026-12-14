@@ -599,10 +599,11 @@ async function loadAdminDashboard(isManual = false) {
     }
     
     try {
-        const [statsRes, usersRes, trafficRes] = await Promise.all([
+        const [statsRes, usersRes, trafficRes, modRes] = await Promise.all([
             fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { 'Authorization': `Bearer ${token}` } }),
             fetch(`${API_BASE_URL}/api/admin/users`, { headers: { 'Authorization': `Bearer ${token}` } }),
-            fetch(`${API_BASE_URL}/api/admin/traffic`, { headers: { 'Authorization': `Bearer ${token}` } })
+            fetch(`${API_BASE_URL}/api/admin/traffic`, { headers: { 'Authorization': `Bearer ${token}` } }),
+            fetch(`${API_BASE_URL}/api/admin/recent-activity`, { headers: { 'Authorization': `Bearer ${token}` } })
         ]);
         
         if (statsRes.ok) {
@@ -621,6 +622,9 @@ async function loadAdminDashboard(isManual = false) {
             adminTrafficData = await trafficRes.json();
             renderAdminTrafficSummary();
             renderAdminTrafficTable();
+        }
+        if (modRes && modRes.ok) {
+            renderAdminModeration(await modRes.json());
         }
     } catch (e) {
         console.error("Failed to load admin data", e);
@@ -783,6 +787,56 @@ window.filterAdminUsers = function(query) {
     else if (mode === 'suspended') filtered = filtered.filter(u => u.is_suspended);
     else if (mode === 'points') filtered = [...filtered].sort((a, b) => (b.points || 0) - (a.points || 0));
     renderAdminUsers(filtered);
+};
+
+function renderAdminModeration(items) {
+    const el = document.getElementById('admin-moderation-list');
+    if (!el) return;
+    if (!Array.isArray(items) || items.length === 0) {
+        el.innerHTML = '<div style="padding: 14px; text-align: center; color: var(--prof-muted);">Chưa có hoạt động nào.</div>';
+        return;
+    }
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const kindLabel = { comment: 'Bình luận bài viết', forum_reply: 'Bình luận Forum', forum_thread: 'Chủ đề Forum' };
+    el.innerHTML = items.map((it, idx) => {
+        const dt = it.createdAt ? new Date(it.createdAt.endsWith('Z') ? it.createdAt : it.createdAt + 'Z').toLocaleString('vi-VN') : '';
+        const link = it.kind === 'comment'
+            ? ''
+            : `<a href="/pages/forum.html?threadId=${encodeURIComponent(it.parent_id)}" target="_blank" rel="noopener" style="color: var(--prof-accent); text-decoration: none; font-size: 0.78rem;">Xem ↗</a>`;
+        return `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding: 10px 14px; ${idx ? 'border-top: 1px solid var(--prof-line);' : ''}">
+                <div style="min-width: 0; flex: 1;">
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom: 4px; font-size: 0.78rem;">
+                        <span style="padding: 1px 6px; border-radius: 4px; background: rgba(128,128,128,0.14); font-weight: 600;">${kindLabel[it.kind] || it.kind}</span>
+                        <strong>${esc(it.author_name)}</strong>
+                        <span style="color: var(--prof-muted);">${dt}</span>
+                        ${link}
+                    </div>
+                    <div style="color: var(--prof-ink); word-break: break-word;">${esc(it.content)}</div>
+                </div>
+                <button type="button" class="prof-btn-edit" style="color:#e74c3c; border-color:rgba(231,76,60,0.4); flex-shrink:0;" onclick="deleteAdminModerationItem('${it.kind}','${it.id}')">Xóa</button>
+            </div>
+        `;
+    }).join('');
+}
+
+window.deleteAdminModerationItem = async function(kind, id) {
+    if (!confirm('Xác nhận xóa nội dung này?')) return;
+    const token = localStorage.getItem('smp_access_token');
+    const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/admin/moderation/${kind}/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+            const d = await res.json().catch(() => ({}));
+            throw new Error(d.detail || 'Không thể xóa.');
+        }
+        loadAdminDashboard(true);
+    } catch (e) {
+        alert(e.message);
+    }
 };
 
 function renderAdminUsers(users) {
