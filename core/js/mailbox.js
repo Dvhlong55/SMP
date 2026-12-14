@@ -105,18 +105,19 @@ function updatePreview() {
 
 // ── Gửi form qua Google Apps Script ──
 async function sendSolution() {
-    const name    = document.getElementById('sol-name').value.trim();
+    const nameEl    = document.getElementById('sol-name');
     const contactEl = document.getElementById('sol-contact');
-    const fbEl    = document.getElementById('sol-fb');
-    
-    const contact = contactEl ? contactEl.value.trim() : '';
+    const fbEl      = document.getElementById('sol-fb');
+
+    const name    = nameEl ? nameEl.value.trim() : (localStorage.getItem('smp_username') || 'Thành viên SMP');
+    const contact = contactEl ? contactEl.value.trim() : (localStorage.getItem('smp_user_email') || localStorage.getItem('smp_email') || 'Không có email');
     const fb      = fbEl ? fbEl.value.trim() : '';
-    
+
     const problem = document.getElementById('sol-problem').value;
     const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('sol-content') : document.getElementById('sol-content').value).trim();
     const fileInput = document.getElementById('sol-images');
 
-    if (!name || !contact || !problem || !content || (fbEl && !fb)) {
+    if ((nameEl && !name) || (contactEl && !contact) || !problem || (!content && (!fileInput || fileInput.files.length === 0)) || (fbEl && !fb)) {
         alert('Vui lòng điền đầy đủ các trường bắt buộc (có dấu *)!');
         return;
     }
@@ -169,8 +170,8 @@ async function sendSolution() {
             alert('Lời giải và file đã được gửi thành công đến Google Drive của tác giả!');
             
             // Reset form
-            document.getElementById('sol-name').value    = '';
-            document.getElementById('sol-contact').value = '';
+            if (nameEl) nameEl.value = '';
+            if (contactEl) contactEl.value = '';
             document.getElementById('sol-problem').value = '';
             if (window.SMPRichEditor) window.SMPRichEditor.setValue('sol-content', '');
             else document.getElementById('sol-content').value = '';

@@ -386,7 +386,7 @@
     async function readFilesBase64(files) {
         return Promise.all(files.map(file => new Promise(resolve => {
             const r = new FileReader();
-            r.onload = () => resolve({ name: file.name, mimeType: file.type || 'application/octet-stream', base64: String(r.result || '').split(',')[1] || '' });
+            r.onload = () => resolve({ name: file.name, mimeType: file.type || 'application/octet-stream', data: String(r.result || '').split(',')[1] || '' });
             r.onerror = () => resolve(null);
             r.readAsDataURL(file);
         }))).then(arr => arr.filter(Boolean));
@@ -399,8 +399,8 @@
         const source = document.getElementById('problem-source').value.trim();
         const stmtEl = document.getElementById('problem-statement');
         const solEl = document.getElementById('problem-solution');
-        const statement = stmtEl ? stmtEl.value.trim() : '';
-        const solution = solEl ? solEl.value.trim() : '';
+        const statement = (window.SMPRichEditor ? window.SMPRichEditor.getValue('problem-statement') : (stmtEl ? stmtEl.value : '')).trim();
+        const solution = (window.SMPRichEditor ? window.SMPRichEditor.getValue('problem-solution') : (solEl ? solEl.value : '')).trim();
 
         if (!l1 || !l2) { alert('Vui lòng chọn Cấp độ và Chuyên đề.'); return; }
         if (!source) { alert('Vui lòng nhập Nguồn gốc bài toán.'); return; }
@@ -411,7 +411,7 @@
         const btn = document.getElementById('submit-btn');
         btn.disabled = true;
         try {
-            const attachments = selectedFiles.length ? await readFilesBase64(selectedFiles) : [];
+            const filesData = selectedFiles.length ? await readFilesBase64(selectedFiles) : [];
             const topic = [l1, l2, l3].filter(Boolean).map(tagLabel).join(' > ');
             const author = localStorage.getItem('smp_username') || 'Thành viên SMP';
             const contact = localStorage.getItem('smp_user_email') || 'Không có email';
@@ -419,17 +419,13 @@
             await fetch(GAS_WEB_APP_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    type: 'problem',
-                    authorName: author,
-                    authorContact: contact,
-                    problemTopic: topic,
-                    problemSource: source,
-                    difficulty: selectedDiff,
-                    statement,
-                    solution,
-                    attachments
+                    type: 'loi_giai',
+                    name: author,
+                    contact: contact,
+                    problem: `[Đề xuất] ${topic} — ${source} (Độ khó: ${selectedDiff})`,
+                    content: `ĐỀ BÀI:\n${statement}\n\nLỜI GIẢI / HƯỚNG DẪN:\n${solution}`,
+                    files: filesData
                 })
             });
 

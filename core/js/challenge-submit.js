@@ -82,7 +82,7 @@
         function readB64(file) {
             return new Promise((resolve, reject) => {
                 const r = new FileReader();
-                r.onload = () => resolve({ name: file.name, type: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' });
+                r.onload = () => resolve({ name: file.name, mimeType: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] || '' });
                 r.onerror = reject;
                 r.readAsDataURL(file);
             });
@@ -106,21 +106,17 @@
             const challengeTitle = document.title || 'Thách Thức SMP';
 
             try {
-                const attachments = await Promise.all(files.map(readB64));
+                const filesData = await Promise.all(files.map(readB64));
                 await fetch(GAS_WEB_APP_URL, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
-                        type: 'challenge_solution',
-                        authorName,
-                        authorContact,
-                        problemTopic: challengeTitle,
-                        problemSource: problemTitle,
-                        difficulty: 'Thách Thức',
-                        statement: `[${challengeTitle}] — ${problemTitle}`,
-                        solution: content || '(Đính kèm file)',
-                        attachments
+                        type: 'loi_giai',
+                        name: authorName,
+                        contact: authorContact,
+                        problem: `[${challengeTitle}] — ${problemTitle}`,
+                        content: content || '(Đính kèm file)',
+                        files: filesData
                     })
                 });
                 statusEl.textContent = '✓ Đã gửi lời giải về Ban biên tập!';
