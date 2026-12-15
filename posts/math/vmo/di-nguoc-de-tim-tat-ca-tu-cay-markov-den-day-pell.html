@@ -44,15 +44,15 @@
 
         <p>Xét phương trình</p>
         $$x^2+y^2+z^2=3xyz.$$
-        <p>Thử vài số nhỏ, ta thấy $(1,1,1)$ và $(2,1,1)$ là nghiệm. Kém hiển nhiên hơn, $(5,2,1)$ và $(29,5,2)$ cũng vậy. Nghiệm cứ xuất hiện, càng lúc càng lớn. Làm sao tìm được tất cả, và chắc chắn không sót bộ nào?</p>
+        <p>Thử vài số nhỏ, ta thấy ngay $(1,1,1)$ và $(2,1,1)$ là nghiệm. Ít hiển nhiên hơn một chút, $(5,2,1)$ và $(29,5,2)$ cũng là nghiệm. Nghiệm cứ thế xuất hiện, ngày một lớn dần. Vậy làm sao tìm được tất cả, và chắc chắn không bỏ sót bộ nào?</p>
 
         <h3>Một trò chơi nhỏ</h3>
-        <p>Lấy bộ $(29,5,2)$, giữ lại hai số nhỏ và thay số lớn nhất $x$ bởi $3yz-x$:</p>
+        <p>Lấy bộ $(29,5,2)$, giữ lại hai số nhỏ hơn và thay số lớn nhất $x$ bằng $3yz-x$:</p>
         $$3\cdot5\cdot2-29=1.$$
-        <p>Ta được $(5,2,1)$, vẫn là nghiệm. Lặp lại, mỗi lần đều viết theo thứ tự giảm dần:</p>
+        <p>Ta thu được $(5,2,1)$, vẫn là một nghiệm. Lặp lại thao tác ấy và luôn viết bộ ba theo thứ tự giảm dần:</p>
         $$(29,5,2)\to(5,2,1)\to(2,1,1)\to(1,1,1).$$
-        <p>Một bộ nghiệm lớn đã "rơi" về bộ nhỏ nhất. Thử với $(433,29,5)$, bạn cũng sẽ về đúng chỗ đó.</p>
-        <p>Vì phép thay này có thể làm ngược lại, nên đọc chuỗi trên từ phải sang trái, ta có công thức dựng ra $(29,5,2)$ từ $(1,1,1)$. Nếu <i>mọi</i> nghiệm đều đi lùi được về $(1,1,1)$, thì mọi nghiệm đều mọc lên từ đó:</p>
+        <p>Một bộ nghiệm lớn đã "rơi" dần về bộ nhỏ nhất. Nếu thử với $(433,29,5)$, bạn cũng sẽ đi về đúng điểm xuất phát đó.</p>
+        <p>Vì phép biến đổi này hoàn toàn đảo ngược được, nên khi đọc chuỗi trên từ phải sang trái, ta có ngay cách dựng $(29,5,2)$ từ $(1,1,1)$. Nếu <i>mọi</i> nghiệm đều lùi được về $(1,1,1)$, thì mọi nghiệm đều sinh ra từ gốc đó:</p>
 
         <figure style="margin: 22px auto; text-align: center; max-width: 720px;">
             <svg viewBox="0 0 720 385" style="width: 100%; height: auto; display: block; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây nghiệm Markov sinh từ (1,1,1)">
@@ -141,12 +141,12 @@
             <li><b>Luôn lùi được:</b> mọi nghiệm ngoài nghiệm gốc đều biến được thành một nghiệm "nhỏ hơn".</li>
             <li><b>Luôn quay lại được:</b> từ nghiệm nhỏ hơn ấy, có một quy tắc dựng lại nghiệm ban đầu.</li>
         </ol>
-        <p>Các số nguyên dương không thể giảm mãi, nên hành trình đi lùi phải dừng, và nó chỉ có thể dừng ở gốc.</p>
-        <p>Điều thú vị là lập luận này không dành riêng cho phương trình Markov. Với phương trình Pell, cái cây thu lại thành một đường thẳng. Ta hãy phát biểu ý tưởng ở dạng tổng quát, rồi xem nó xử lí cả hai trường hợp.</p>
+        <p>Các số nguyên dương không thể giảm mãi, nên hành trình đi lùi buộc phải dừng lại — và điểm dừng duy nhất chính là nghiệm gốc.</p>
+        <p>Điều thú vị là lập luận này không chỉ dành riêng cho phương trình Markov. Với phương trình Pell, cái cây rẽ nhánh thu gọn lại thành một đường thẳng. Hãy cùng phát biểu ý tưởng này ở dạng tổng quát, rồi xem nó giải quyết trọn vẹn cả hai bài toán trên như thế nào.</p>
 
         <hr style="border: none; border-top: 1px dashed var(--exam-divider-color); margin: 24px 0;">
 
-        <p><i>Kỹ thuật truy hồi ngược</i> và áp dụng xuyên suốt cho hai trường hợp điển hình: cấu trúc dãy nghiệm (Phương trình Pell loại I) và cấu trúc cây nghiệm (Phương trình Markov).</p>
+        <p>Trong bài viết này, ta sẽ hệ thống hóa lập luận ấy thành một phương pháp chung — gọi là <i>kỹ thuật truy hồi ngược</i> — và áp dụng xuyên suốt cho hai mô hình điển hình: cấu trúc dãy nghiệm (Phương trình Pell loại I) và cấu trúc cây nghiệm (Phương trình Markov).</p>
 
         <h2 class="smp-section-title">I. Mô hình tổng quát của kỹ thuật truy hồi ngược</h2>
 
@@ -176,7 +176,7 @@
             <li>Nếu $u_n \notin S_0$ thì đặt $u_{n+1} = g(u_n) \in S$.</li>
         </ul>
 
-        <p>Giả sử phản chứng quá trình trên không bao giờ dừng. Khi đó ta thu được một dãy vô hạn $(u_n)_{n \ge 0}$ trong $S \setminus S_0$. Theo điều kiện (1), dãy số nguyên dương $(\mu(u_n))_{n \ge 0}$ giảm ngặt:</p>
+        <p>Giả sử phản chứng rằng quá trình trên kéo dài vô hạn. Khi đó ta thu được một dãy vô hạn $(u_n)_{n \ge 0}$ trong $S \setminus S_0$. Theo điều kiện (1), dãy số nguyên dương $(\mu(u_n))_{n \ge 0}$ giảm ngặt:</p>
         $$\mu(u_0) > \mu(u_1) > \mu(u_2) > \dots \ge 1$$
         <p>Điều này mâu thuẫn với nguyên lý cực hạn của tập số nguyên dương $\mathbb{Z}^+$.</p>
 
@@ -206,7 +206,7 @@
         <p>Giả sử $S \neq \emptyset$ và gọi $(x_0, y_0) \in S$ là nghiệm cơ sở (nghiệm có $x_0$ nhỏ nhất; vì $y = \sqrt{\frac{x^2 - 1}{D}}$ đồng biến theo $x > 0$ nên $y_0$ cũng nhỏ nhất). Chứng minh rằng mọi nghiệm $(a, b) \in S$ đều nằm trong dãy $(x_n, y_n)_{n \ge 0}$ xác định bởi:</p>
         $$(x_0, y_0), \qquad \begin{cases} x_{n+1} = x_0 x_n + D y_0 y_n \\ y_{n+1} = y_0 x_n + x_0 y_n \end{cases} \quad (n \ge 0)$$
 
-        <p><i>Định hướng.</i> Đồng nhất thức Brahmagupta–Fibonacci cho phép nhân hai nghiệm bất kỳ để tạo ra nghiệm mới theo cả dấu cộng (tăng) lẫn dấu trừ (giảm). Vì phép biến đổi dấu cộng đẩy nghiệm tăng dần thành một dãy, ta dùng chính phép biến đổi dấu trừ làm ánh xạ chiều giảm $g$ và kiểm tra nó luôn giữ nghiệm nằm trong $(\mathbb{Z}^+)^2$ đồng thời làm giảm hoành độ.</p>
+        <p><i>Định hướng.</i> Đồng nhất thức Brahmagupta–Fibonacci cho phép nhân hai nghiệm bất kỳ để tạo ra nghiệm mới theo cả dấu cộng (chiều tăng) lẫn dấu trừ (chiều giảm). Vì phép nhân mang dấu cộng đẩy nghiệm tăng dần thành một dãy, ta chọn chính phép biến đổi mang dấu trừ làm ánh xạ chiều giảm $g$, rồi kiểm tra rằng nó luôn giữ nghiệm nằm trong $(\mathbb{Z}^+)^2$ đồng thời làm giảm hoành độ.</p>
 
         <p><i>Chứng minh.</i></p>
 
@@ -266,7 +266,7 @@
         <p><b>Bài toán.</b> Mô tả toàn bộ tập nghiệm nguyên dương (không kể thứ tự) của phương trình Markov:</p>
         $$x^2 + y^2 + z^2 = 3xyz \qquad (1)$$
 
-        <p><i>Định hướng.</i> Phương trình $(1)$ đối xứng theo ba biến và là phương trình bậc hai đối với từng biến. Khi cố định hai biến, định lý Viète cho phép đổi biến còn lại sang nghiệm thứ hai của phương trình bậc hai đó. Vì phép đổi này có tính tự nghịch đảo, ta sắp xếp các bộ nghiệm theo thứ tự $x \ge y \ge z$ rồi chọn ánh xạ giảm $g$ là phép đổi thành phần lớn nhất $x$, còn hai phép đổi trên $y, z$ đóng vai trò là họ ánh xạ chiều tăng $\mathcal{F}$.</p>
+        <p><i>Định hướng.</i> Phương trình $(1)$ đối xứng theo ba biến và có bậc hai đối với từng biến. Khi cố định hai biến, định lý Viète cho phép chuyển biến còn lại sang nghiệm thứ hai của phương trình bậc hai đó. Vì phép đổi này có tính tự nghịch đảo, ta sắp xếp mỗi bộ nghiệm theo thứ tự $x \ge y \ge z$, chọn ánh xạ giảm $g$ là phép đổi thành phần lớn nhất $x$, còn hai phép đổi trên $y, z$ đóng vai trò là họ ánh xạ chiều tăng $\mathcal{F}$.</p>
 
         <p><i>Chứng minh.</i></p>
         <p>Do tính đối xứng của $(1)$, ta xét tập các bộ nghiệm đã sắp xếp không tăng:</p>
