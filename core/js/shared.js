@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: '§ Đi Ngược Để Tìm Tất Cả: Từ Cây Markov Đến Dãy Pell',
+        date: 'December 15, 2026',
+        url: '/posts/math/vmo/di-nguoc-de-tim-tat-ca-tu-cay-markov-den-day-pell.html',
+        tags: ['Số Học', 'VMO'],
+        page: '/pages/toanhoc.html'
+    },
+    {
         title: '§ Một Số Bài Dãy Chọn Lọc VMO 2026',
         date: 'December 12, 2026',
         url: '/posts/math/vmo/day-so-chon-loc-vmo-2026.html',

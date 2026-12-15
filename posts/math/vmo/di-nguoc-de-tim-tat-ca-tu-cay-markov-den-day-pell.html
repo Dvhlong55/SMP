@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đi ngược để tìm tất cả: từ cây Markov đến dãy Pell</title>
+
+    <meta name="post-id" content="DiNguocTuMarkovDenPell">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Kỹ thuật truy hồi ngược giải phương trình nghiệm nguyên: mô hình tổng quát và áp dụng cho cấu trúc dãy nghiệm (Phương trình Pell loại I) và cấu trúc cây nghiệm (Phương trình Markov).">
+    <meta property="og:title" content="SMP — Đi ngược để tìm tất cả: từ cây Markov đến dãy Pell">
+    <meta property="og:description" content="Kỹ thuật truy hồi ngược giải phương trình nghiệm nguyên: mô hình tổng quát và áp dụng cho cấu trúc dãy nghiệm (Phương trình Pell loại I) và cấu trúc cây nghiệm (Phương trình Markov).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/di-nguoc-de-tim-tat-ca-tu-cay-markov-den-day-pell.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Đi ngược để tìm tất cả: từ cây Markov đến dãy Pell">
+    <meta name="twitter:description" content="Kỹ thuật truy hồi ngược giải phương trình nghiệm nguyên: mô hình tổng quát và áp dụng cho cấu trúc dãy nghiệm (Phương trình Pell loại I) và cấu trúc cây nghiệm (Phương trình Markov).">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1><b>$\S$ Đi Ngược Để Tìm Tất Cả: Từ Cây Markov Đến Dãy Pell</b></h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">December 15, 2026</h2>
+        </div>
+
+        <p>Xét phương trình</p>
+        $$x^2+y^2+z^2=3xyz.$$
+        <p>Thử vài số nhỏ, ta thấy $(1,1,1)$ và $(2,1,1)$ là nghiệm. Kém hiển nhiên hơn, $(5,2,1)$ và $(29,5,2)$ cũng vậy. Nghiệm cứ xuất hiện, càng lúc càng lớn. Làm sao <b>tìm được tất cả</b>, và chắc chắn không sót bộ nào?</p>
+
+        <h3>Một trò chơi nhỏ</h3>
+        <p>Lấy bộ $(29,5,2)$, giữ lại hai số nhỏ và thay số lớn nhất $x$ bởi $3yz-x$:</p>
+        $$3\cdot5\cdot2-29=1.$$
+        <p>Ta được $(5,2,1)$, vẫn là nghiệm. Lặp lại, mỗi lần đều viết theo thứ tự giảm dần:</p>
+        $$(29,5,2)\to(5,2,1)\to(2,1,1)\to(1,1,1).$$
+        <p>Một bộ nghiệm lớn đã "rơi" về bộ nhỏ nhất. Thử với $(433,29,5)$, bạn cũng sẽ về đúng chỗ đó.</p>
+        <p>Vì phép thay này có thể làm ngược lại, nên đọc chuỗi trên từ phải sang trái, ta có công thức <b>dựng</b> ra $(29,5,2)$ từ $(1,1,1)$. Nếu <i>mọi</i> nghiệm đều đi lùi được về $(1,1,1)$, thì mọi nghiệm đều mọc lên từ đó:</p>
+
+        <div class="smp-graybox" style="overflow-x: auto;">
+<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; line-height: 1.55;">(1,1,1)
+   │
+(2,1,1)
+   │
+(5,2,1)
+   ├── (13,5,1)
+   │      ├── (34,13,1)
+   │      └── (194,13,5)
+   └── (29,5,2)
+          ├── (169,29,2)
+          └── (433,29,5)</pre>
+        </div>
+
+        <h3>Ý tưởng đằng sau</h3>
+        <p>Để chứng minh không sót nghiệm nào, ta chỉ cần hai điều:</p>
+        <ol style="padding-left: 22px; line-height: 1.85; margin-bottom: 16px;">
+            <li><b>Luôn lùi được:</b> mọi nghiệm ngoài nghiệm gốc đều biến được thành một nghiệm "nhỏ hơn".</li>
+            <li><b>Luôn quay lại được:</b> từ nghiệm nhỏ hơn ấy, có một quy tắc dựng lại nghiệm ban đầu.</li>
+        </ol>
+        <p>Các số nguyên dương không thể giảm mãi, nên hành trình đi lùi phải dừng, và nó chỉ có thể dừng ở gốc.</p>
+        <p>Điều thú vị là lập luận này không dành riêng cho phương trình Markov. Với phương trình Pell, cái cây thu lại thành một đường thẳng. Ta hãy phát biểu ý tưởng ở dạng tổng quát, rồi xem nó xử lí cả hai trường hợp.</p>
+
+        <hr style="border: none; border-top: 1px dashed var(--exam-divider-color); margin: 24px 0;">
+
+        <p><b>kỹ thuật truy hồi ngược</b> và áp dụng xuyên suốt cho hai trường hợp điển hình: <b>cấu trúc dãy nghiệm</b> (Phương trình Pell loại I) và <b>cấu trúc cây nghiệm</b> (Phương trình Markov).</p>
+
+        <h2 class="smp-section-title">I. Mô hình tổng quát của kỹ thuật truy hồi ngược</h2>
+
+        <p>Trong nhiều bài toán giải phương trình nghiệm nguyên, ta thường dễ dàng tìm được một tập nghiệm cơ sở $S_0$ cùng một số quy tắc biến đổi giúp sinh ra vô hạn nghiệm mới. Khi đó chiều thuận (mọi phần tử sinh ra đều là nghiệm) là hiển nhiên; phần cốt lõi luôn là chứng minh <i>chiều đảo</i>: mọi nghiệm của phương trình đều nằm trong tập nghiệm vừa sinh ra.</p>
+
+        <p>Cho tập hợp $S \neq \emptyset$ (tập nghiệm cần xác định) và một tập con khác rỗng $S_0 \subset S$ (tập nghiệm cơ sở). Xét một họ các ánh xạ chiều tăng $\mathcal{F} = \{f_i : S \to S\}_{i \in I}$ (với tập chỉ số $I \neq \emptyset$).</p>
+
+        <p>Ta định nghĩa <i>tập nghiệm sinh bởi $S_0$ dưới tác động của $\mathcal{F}$</i>, ký hiệu là $\langle S_0 \rangle_{\mathcal{F}}$, là tập hợp tất cả các phần tử có dạng</p>
+        $$(f_{i_k} \circ f_{i_{k-1}} \circ \dots \circ f_{i_1})(u_0)$$
+        <p>với $u_0 \in S_0$, $k \in \mathbb{N}$ và $f_{i_1}, \dots, f_{i_k} \in \mathcal{F}$ (quy ước với $k = 0$, biểu thức này chính là $u_0$). Hiển nhiên $\langle S_0 \rangle_{\mathcal{F}} \subseteq S$.</p>
+
+        <div class="smp-graybox" style="margin: 20px 0; border-left: 4px solid var(--accent-cyan);">
+            <p style="margin-top: 0;"><b>Định lý (Tiêu chuẩn truy hồi ngược).</b><br>
+            <i>Giả sử tồn tại một ánh xạ chiều giảm $g : S \setminus S_0 \to S$ và một hàm đo $\mu : S \to \mathbb{Z}^+$ thỏa mãn đồng thời hai điều kiện sau với mọi $u \in S \setminus S_0$:</i></p>
+            <ol style="padding-left: 22px; line-height: 1.8; margin-bottom: 10px;">
+                <li>$\mu(g(u)) &lt; \mu(u)$.</li>
+                <li><i>Tồn tại $f \in \mathcal{F}$ sao cho $f(g(u)) = u$.</i></li>
+            </ol>
+            <p style="margin-bottom: 0;"><i>Khi đó $S = \langle S_0 \rangle_{\mathcal{F}}$.</i></p>
+        </div>
+
+        <p><i>Chứng minh.</i><br>
+        Lấy tùy ý $u \in S$. Ta xây dựng dãy $(u_n)$ các phần tử thuộc $S$ bằng quy nạp như sau:</p>
+        <ul style="padding-left: 22px; line-height: 1.8;">
+            <li>Đặt $u_0 = u$.</li>
+            <li>Nếu $u_n \in S_0$ thì dừng quá trình.</li>
+            <li>Nếu $u_n \notin S_0$ thì đặt $u_{n+1} = g(u_n) \in S$.</li>
+        </ul>
+
+        <p>Giả sử phản chứng quá trình trên không bao giờ dừng. Khi đó ta thu được một dãy vô hạn $(u_n)_{n \ge 0}$ trong $S \setminus S_0$. Theo điều kiện (1), dãy số nguyên dương $(\mu(u_n))_{n \ge 0}$ giảm ngặt:</p>
+        $$\mu(u_0) > \mu(u_1) > \mu(u_2) > \dots \ge 1$$
+        <p>Điều này mâu thuẫn với nguyên lý cực hạn của tập số nguyên dương $\mathbb{Z}^+$.</p>
+
+        <p>Do đó quá trình phải dừng sau hữu hạn bước, tức là tồn tại số tự nhiên $k \ge 0$ sao cho $u_k \in S_0$ và $u_0, u_1, \dots, u_{k-1} \in S \setminus S_0$.</p>
+
+        <p>Với mỗi $j \in \{0, 1, \dots, k-1\}$, do $u_j \in S \setminus S_0$ nên theo điều kiện (2), tồn tại ánh xạ $f_{i_{j+1}} \in \mathcal{F}$ sao cho</p>
+        $$u_j = f_{i_{j+1}}(g(u_j)) = f_{i_{j+1}}(u_{j+1})$$
+        <p>Áp dụng đẳng thức trên liên tiếp từ $j = k-1$ lùi về $j = 0$, ta thu được:</p>
+        $$\begin{aligned}
+        u_{k-1} &= f_{i_k}(u_k) \\
+        u_{k-2} &= f_{i_{k-1}}(u_{k-1}) = (f_{i_{k-1}} \circ f_{i_k})(u_k) \\
+        &\;\;\vdots \\
+        u = u_0 &= (f_{i_1} \circ f_{i_2} \circ \dots \circ f_{i_k})(u_k) \in \langle S_0 \rangle_{\mathcal{F}}
+        \end{aligned}$$
+        <p>Vì $u \in S$ tùy ý nên $S \subseteq \langle S_0 \rangle_{\mathcal{F}}$. Kết hợp với $\langle S_0 \rangle_{\mathcal{F}} \subseteq S$, ta có $S = \langle S_0 \rangle_{\mathcal{F}}$. $\blacksquare$</p>
+
+        <p><i>Nhận xét.</i> Tùy theo số lượng ánh xạ trong $\mathcal{F}$, tập nghiệm $S$ có hai dạng cấu trúc phổ biến:</p>
+        <ul style="padding-left: 22px; line-height: 1.8;">
+            <li>Khi $|\mathcal{F}| = 1$ ($\mathcal{F} = \{f\}$), mỗi phần tử $u \in S$ đều có dạng $u = f^{(k)}(u_0)$, tạo thành một <i>dãy nghiệm</i> xuất phát từ $S_0$.</li>
+            <li>Khi $|\mathcal{F}| \ge 2$, các phần tử của $S$ phân nhánh tạo thành một <i>cây nghiệm</i> xuất phát từ $S_0$.</li>
+        </ul>
+
+        <h2 class="smp-section-title">II. Ví dụ 1: Phương trình Pell loại I (Cấu trúc dãy nghiệm)</h2>
+
+        <p><b>Bài toán.</b> Cho số nguyên dương $D$ không phải là số chính phương. Xét tập nghiệm nguyên dương của phương trình Pell loại I:</p>
+        $$S = \left\{ (x, y) \in (\mathbb{Z}^+)^2 \;\middle|\; x^2 - Dy^2 = 1 \right\}$$
+        <p>Giả sử $S \neq \emptyset$ và gọi $(x_0, y_0) \in S$ là nghiệm cơ sở (nghiệm có $x_0$ nhỏ nhất; vì $y = \sqrt{\frac{x^2 - 1}{D}}$ đồng biến theo $x > 0$ nên $y_0$ cũng nhỏ nhất). Chứng minh rằng mọi nghiệm $(a, b) \in S$ đều nằm trong dãy $(x_n, y_n)_{n \ge 0}$ xác định bởi:</p>
+        $$(x_0, y_0), \qquad \begin{cases} x_{n+1} = x_0 x_n + D y_0 y_n \\ y_{n+1} = y_0 x_n + x_0 y_n \end{cases} \quad (n \ge 0)$$
+
+        <p><i>Định hướng.</i> Đồng nhất thức Brahmagupta–Fibonacci cho phép nhân hai nghiệm bất kỳ để tạo ra nghiệm mới theo cả dấu cộng (tăng) lẫn dấu trừ (giảm). Vì phép biến đổi dấu cộng đẩy nghiệm tăng dần thành một dãy, ta dùng chính phép biến đổi dấu trừ làm ánh xạ chiều giảm $g$ và kiểm tra nó luôn giữ nghiệm nằm trong $(\mathbb{Z}^+)^2$ đồng thời làm giảm hoành độ.</p>
+
+        <p><i>Chứng minh.</i></p>
+
+        <p><i>1. Thiết lập mô hình</i><br>
+        Ta chọn:</p>
+        <ul style="padding-left: 22px; line-height: 1.85;">
+            <li>Tập nghiệm cơ sở: $S_0 = \{(x_0, y_0)\}$.</li>
+            <li>Họ ánh xạ chiều tăng $\mathcal{F} = \{f\}$, với $f : (\mathbb{Z}^+)^2 \to (\mathbb{Z}^+)^2$ xác định bởi:
+                $$f(a, b) = (x_0 a + D y_0 b,\; y_0 a + x_0 b)$$
+                Dễ thấy $f^{(n)}(x_0, y_0) = (x_n, y_n)$ với mọi $n \ge 0$.
+            </li>
+            <li>Ánh xạ chiều giảm $g : S \setminus S_0 \to \mathbb{Z}^2$ xác định bởi:
+                $$g(a, b) = (a', b') = (x_0 a - D y_0 b,\; x_0 b - y_0 a)$$
+            </li>
+            <li>Hàm đo $\mu : S \to \mathbb{Z}^+$ xác định bởi $\mu(a, b) = a$.</li>
+        </ul>
+
+        <p><i>2. Kiểm tra tính đóng của $f$ trên $S$ ($f(S) \subseteq S$)</i><br>
+        Với mọi $(a, b) \in S$, ta có $x_0 a + D y_0 b \in \mathbb{Z}^+$ và $y_0 a + x_0 b \in \mathbb{Z}^+$. Theo đồng nhất thức Brahmagupta–Fibonacci:</p>
+        $$(x_0 a + D y_0 b)^2 - D(y_0 a + x_0 b)^2 = (x_0^2 - D y_0^2)(a^2 - D b^2) = 1 \cdot 1 = 1$$
+        <p>Do đó $f(a, b) \in S$.</p>
+
+        <p><i>3. Kiểm tra tính khôi phục $f(g(a, b)) = (a, b)$</i><br>
+        Với mọi $(a, b) \in S \setminus S_0$, đặt $(a', b') = g(a, b) = (x_0 a - D y_0 b,\; x_0 b - y_0 a)$. Ta tính trực tiếp:</p>
+        $$\begin{aligned}
+        x_0 a' + D y_0 b' &= x_0(x_0 a - D y_0 b) + D y_0(x_0 b - y_0 a) = (x_0^2 - D y_0^2)a = a \\
+        y_0 a' + x_0 b' &= y_0(x_0 a - D y_0 b) + x_0(x_0 b - y_0 a) = (x_0^2 - D y_0^2)b = b
+        \end{aligned}$$
+        <p>Suy ra $f(g(a, b)) = (a, b)$ với mọi $(a, b) \in S \setminus S_0$.</p>
+
+        <p><i>4. Kiểm tra tính đóng của $g$ trên $S \setminus S_0$ ($g(S \setminus S_0) \subseteq S$)</i><br>
+        Lấy bất kỳ $(a, b) \in S \setminus S_0$. Do tính nhỏ nhất của nghiệm cơ sở $(x_0, y_0)$, ta có $a > x_0 \ge 2$ và $b > y_0 \ge 1$. Đặt $(a', b') = g(a, b)$, ta có $a', b' \in \mathbb{Z}$ và:</p>
+        $$a'^2 - D b'^2 = (x_0 a - D y_0 b)^2 - D(x_0 b - y_0 a)^2 = (x_0^2 - D y_0^2)(a^2 - D b^2) = 1$$
+        <p>Ta chứng minh $a' > 0$ và $b' > 0$:</p>
+        <ul style="padding-left: 22px; line-height: 1.85;">
+            <li>Xét hiệu bình phương của hai số hạng trong $b' = x_0 b - y_0 a$:
+                $$(x_0 b)^2 - (y_0 a)^2 = (1 + D y_0^2) b^2 - y_0^2 (1 + D b^2) = b^2 - y_0^2 > 0$$
+                Vì $x_0 b > 0$ và $y_0 a > 0$, suy ra $b' > 0$.
+            </li>
+            <li>Xét hiệu bình phương của hai số hạng trong $a' = x_0 a - D y_0 b$:
+                $$(x_0 a)^2 - (D y_0 b)^2 = (1 + D y_0^2)(1 + D b^2) - D^2 y_0^2 b^2 = 1 + D(y_0^2 + b^2) > 0$$
+                Vì $x_0 a > 0$ và $D y_0 b > 0$, suy ra $a' > 0$.
+            </li>
+        </ul>
+        <p>Vậy $(a', b') \in (\mathbb{Z}^+)^2$ và $a'^2 - D b'^2 = 1$, nên $g(a, b) \in S$.</p>
+
+        <p><i>5. Kiểm tra điều kiện giảm ngặt $\mu(g(a, b)) < \mu(a, b)$</i><br>
+        Từ bước 3 và bước 4, với $(a', b') = g(a, b) \in S$, ta có $a' \ge 1$, $b' \ge 1$, $x_0 \ge 2$, $D \ge 2$, $y_0 \ge 1$ nên:</p>
+        $$a = x_0 a' + D y_0 b' > x_0 a' > a'$$
+        <p>Tức là $\mu(g(a, b)) = a' < a = \mu(a, b)$.</p>
+
+        <p><i>6. Kết luận</i><br>
+        Theo Định lý truy hồi ngược, $S = \langle S_0 \rangle_{\{f\}}$, nghĩa là mọi $(a, b) \in S$ đều có dạng $(a, b) = f^{(k)}(x_0, y_0) = (x_k, y_k)$ với một số tự nhiên $k \ge 0$. $\blacksquare$</p>
+
+        <h2 class="smp-section-title">III. Ví dụ 2: Phương trình Markov (Cấu trúc cây nghiệm)</h2>
+
+        <p><b>Bài toán.</b> Mô tả toàn bộ tập nghiệm nguyên dương (không kể thứ tự) của phương trình Markov:</p>
+        $$x^2 + y^2 + z^2 = 3xyz \qquad (1)$$
+
+        <p><i>Định hướng.</i> Phương trình $(1)$ đối xứng theo ba biến và là phương trình bậc hai đối với từng biến. Khi cố định hai biến, định lý Viète cho phép đổi biến còn lại sang nghiệm thứ hai của phương trình bậc hai đó. Vì phép đổi này có tính tự nghịch đảo, ta sắp xếp các bộ nghiệm theo thứ tự $x \ge y \ge z$ rồi chọn ánh xạ giảm $g$ là phép đổi thành phần lớn nhất $x$, còn hai phép đổi trên $y, z$ đóng vai trò là họ ánh xạ chiều tăng $\mathcal{F}$.</p>
+
+        <p><i>Chứng minh.</i></p>
+        <p>Do tính đối xứng của $(1)$, ta xét tập các bộ nghiệm đã sắp xếp không tăng:</p>
+        $$S = \left\{ (x, y, z) \in (\mathbb{Z}^+)^3 \;\middle|\; x^2 + y^2 + z^2 = 3xyz,\; x \ge y \ge z \right\}$$
+
+        <p><i>1. Phép biến đổi Viète và xác định tập nghiệm cơ sở $S_0$</i><br>
+        Với mỗi $(x, y, z) \in S$, xét phương trình bậc hai theo ẩn $t$:</p>
+        $$t^2 - 3yz \cdot t + (y^2 + z^2) = 0$$
+        <p>Phương trình có một nghiệm là $x$, nên nghiệm thứ hai là</p>
+        $$x' = 3yz - x = \frac{y^2 + z^2}{x}$$
+        <p>Dễ thấy $x' \in \mathbb{Z}$ (từ $3yz - x$) và $x' > 0$ (từ $\frac{y^2 + z^2}{x}$), nên $(x', y, z)$ sau khi sắp xếp lại cũng thuộc $S$. Tương tự cho hai biến $y$ và $z$.</p>
+
+        <p>Trước hết ta tìm các bộ nghiệm <i>suy biến</i> (có ít nhất hai thành phần bằng nhau). Không mất tính tổng quát, giả sử $y = z$. Thay vào $(1)$ ta được:</p>
+        $$x^2 + 2y^2 = 3xy^2$$
+        <p>Từ đây $y^2 \mid x^2 \implies y \mid x$. Đặt $x = ky$ ($k \in \mathbb{Z}^+$), rút gọn cho $y^2$ ta có:</p>
+        $$k^2 + 2 = 3ky \iff k(3y - k) = 2$$
+        <p>Xét các ước nguyên dương của $2$:</p>
+        <ul style="padding-left: 22px; line-height: 1.85;">
+            <li>$k = 1 \implies 3y - 1 = 2 \implies y = 1, x = 1$, cho bộ $(1, 1, 1)$.</li>
+            <li>$k = 2 \implies 3y - 2 = 1 \implies y = 1, x = 2$, cho bộ $(2, 1, 1)$.</li>
+        </ul>
+        <p>Như vậy chỉ có đúng hai bộ nghiệm suy biến trong $S$ là $(1, 1, 1)$ và $(2, 1, 1)$. Mọi bộ nghiệm khác trong $S$ đều thỏa mãn $x > y > z \ge 1$.</p>
+
+        <p><i>2. Thiết lập mô hình</i><br>
+        Ta chọn:</p>
+        <ul style="padding-left: 22px; line-height: 1.85;">
+            <li>Tập nghiệm cơ sở: $S_0 = \{(1, 1, 1)\}$.</li>
+            <li>Họ ánh xạ chiều tăng $\mathcal{F} = \{f_1, f_2\}$ trên $S$ xác định bởi:
+                $$f_1(x, y, z) = (3xz - y,\; x,\; z), \qquad f_2(x, y, z) = (3xy - z,\; x,\; y)$$
+                (chú ý: với $(x, y, z) \in S$, ta có $3xz - y = \frac{x^2 + z^2}{y} > \frac{x^2}{y} \ge x$ và $3xy - z = \frac{x^2 + y^2}{z} > \frac{x^2}{z} \ge x$, nên thứ tự không tăng của bộ ba sau khi áp dụng $f_1, f_2$ luôn được bảo toàn, tức $f_1(S) \subseteq S$ và $f_2(S) \subseteq S$).
+            </li>
+            <li>Hàm đo $\mu : S \to \mathbb{Z}^+$ xác định bởi $\mu(x, y, z) = x + y + z$.</li>
+            <li>Ánh xạ chiều giảm $g : S \setminus S_0 \to S$ xác định bằng cách thay thành phần lớn nhất $x$ bởi $x' = 3yz - x$ rồi sắp xếp lại theo thứ tự không tăng:
+                <ul style="padding-left: 20px; margin-top: 6px;">
+                    <li>Với $(2, 1, 1)$: $x' = 3\cdot 1\cdot 1 - 2 = 1$, nên $g(2, 1, 1) = (1, 1, 1) \in S_0$.</li>
+                    <li>Với $(x, y, z) \in S$ có $x > y > z \ge 1$: đặt $x' = 3yz - x$. Ta sẽ chứng minh $x' < y$, khi đó $g(x, y, z)$ là một trong hai bộ $(y, z, x')$ hoặc $(y, x', z)$ tùy theo $x' \le z$ hay $x' > z$.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <p><i>3. Kiểm tra điều kiện giảm ngặt $\mu(g(u)) < \mu(u)$</i><br>
+        Với $u = (2, 1, 1)$, ta có $\mu(g(u)) = \mu(1, 1, 1) = 3 < 4 = \mu(2, 1, 1)$.</p>
+
+        <p>Với $u = (x, y, z) \in S$ thỏa mãn $x > y > z \ge 1$, xét tam thức bậc hai $h(t) = t^2 - 3yz \cdot t + (y^2 + z^2)$ có hai nghiệm là $x$ và $x'$. Tính giá trị tại $t = y$:</p>
+        $$h(y) = 2y^2 + z^2 - 3y^2 z = z^2 - y^2(3z - 2)$$
+        <p>Vì $y > z \ge 1$ nên $y^2 > z^2$ và $3z - 2 \ge 1$, suy ra $y^2(3z - 2) > z^2$, tức $h(y) < 0$. Do hệ số bậc hai của $h(t)$ dương nên $y$ nằm chặt giữa hai nghiệm $x'$ và $x$. Mà $x > y$, nên bắt buộc:</p>
+        $$x' < y < x$$
+        <p>Từ đó $\mu(g(x, y, z)) = x' + y + z < x + y + z = \mu(x, y, z)$.</p>
+
+        <p><i>4. Kiểm tra tính khôi phục (tồn tại $f \in \mathcal{F}$ sao cho $f(g(u)) = u$)</i></p>
+        <ul style="padding-left: 22px; line-height: 1.85;">
+            <li>Với $u = (2, 1, 1)$: ta có $g(u) = (1, 1, 1)$ và $f_1(1, 1, 1) = (3\cdot 1\cdot 1 - 1, 1, 1) = (2, 1, 1) = u$.</li>
+            <li>Với $u = (x, y, z)$ có $x > y > z \ge 1$:
+                <ul style="padding-left: 20px; margin-top: 6px;">
+                    <li><i>Trường hợp 1 ($x' > z$):</i> Khi đó $y > x' > z$, nên $g(u) = (y, x', z)$. Áp dụng $f_1$:
+                        $$f_1(g(u)) = f_1(y, x', z) = (3yz - x',\; y,\; z) = (x, y, z) = u$$
+                    </li>
+                    <li><i>Trường hợp 2 ($x' \le z$):</i> Khi đó $y > z \ge x'$, nên $g(u) = (y, z, x')$. Áp dụng $f_2$:
+                        $$f_2(g(u)) = f_2(y, z, x') = (3yz - x',\; y,\; z) = (x, y, z) = u$$
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+        <p><i>5. Kết luận</i><br>
+        Cả hai điều kiện của Định lý truy hồi ngược đều thỏa mãn. Do đó $S = \langle \{(1, 1, 1)\} \rangle_{\{f_1, f_2\}}$, tức là mọi nghiệm nguyên dương (không kể hoán vị) của phương trình Markov $(1)$ đều nằm trên cây nghiệm sinh từ gốc $(1, 1, 1)$ bởi hai phép biến đổi $f_1, f_2$:</p>
+        $$(1, 1, 1) \xrightarrow{\;f_1\;} (2, 1, 1) \xrightarrow{\;f_1\;} (5, 2, 1) \longrightarrow \begin{cases} \xrightarrow{\;f_1\;} (13, 5, 1) \longrightarrow \dots \\ \xrightarrow{\;f_2\;} (29, 5, 2) \longrightarrow \dots \end{cases} \quad \blacksquare$$
+    </div>
+</body>
+</html>
