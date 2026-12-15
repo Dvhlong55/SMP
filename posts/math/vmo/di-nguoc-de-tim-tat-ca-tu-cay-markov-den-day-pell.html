@@ -54,19 +54,86 @@
         <p>Một bộ nghiệm lớn đã "rơi" về bộ nhỏ nhất. Thử với $(433,29,5)$, bạn cũng sẽ về đúng chỗ đó.</p>
         <p>Vì phép thay này có thể làm ngược lại, nên đọc chuỗi trên từ phải sang trái, ta có công thức <b>dựng</b> ra $(29,5,2)$ từ $(1,1,1)$. Nếu <i>mọi</i> nghiệm đều đi lùi được về $(1,1,1)$, thì mọi nghiệm đều mọc lên từ đó:</p>
 
-        <div class="smp-graybox" style="overflow-x: auto;">
-<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; line-height: 1.55;">(1,1,1)
-   │
-(2,1,1)
-   │
-(5,2,1)
-   ├── (13,5,1)
-   │      ├── (34,13,1)
-   │      └── (194,13,5)
-   └── (29,5,2)
-          ├── (169,29,2)
-          └── (433,29,5)</pre>
-        </div>
+        <figure style="margin: 22px auto; text-align: center; max-width: 720px;">
+            <svg viewBox="0 0 720 385" style="width: 100%; height: auto; display: block; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây nghiệm Markov sinh từ (1,1,1)">
+                <defs>
+                    <marker id="markov-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor" fill-opacity="0.65"/>
+                    </marker>
+                </defs>
+
+                <!-- Edges -->
+                <g stroke="currentColor" stroke-opacity="0.5" stroke-width="1.6" fill="none" marker-end="url(#markov-arrow)">
+                    <line x1="360" y1="54" x2="360" y2="90"/>
+                    <line x1="360" y1="124" x2="360" y2="160"/>
+                    <line x1="335" y1="194" x2="205" y2="239"/>
+                    <line x1="385" y1="194" x2="515" y2="239"/>
+                    <line x1="162" y1="274" x2="108" y2="320"/>
+                    <line x1="198" y1="274" x2="252" y2="320"/>
+                    <line x1="522" y1="274" x2="468" y2="320"/>
+                    <line x1="558" y1="274" x2="612" y2="320"/>
+                </g>
+
+                <!-- Edge Labels -->
+                <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" font-weight="700" text-anchor="middle">
+                    <text x="374" y="76" fill="#0284c7">f₁</text>
+                    <text x="374" y="146" fill="#0284c7">f₁</text>
+                    <text x="256" y="213" fill="#0284c7">f₁</text>
+                    <text x="464" y="213" fill="#e11d48">f₂</text>
+                    <text x="121" y="298" fill="#0284c7">f₁</text>
+                    <text x="238" y="298" fill="#e11d48">f₂</text>
+                    <text x="481" y="298" fill="#0284c7">f₁</text>
+                    <text x="598" y="298" fill="#e11d48">f₂</text>
+                </g>
+
+                <!-- Root Node (1,1,1) -->
+                <g transform="translate(360,36)">
+                    <rect x="-46" y="-17" width="92" height="34" rx="8" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.8"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700" fill="currentColor">(1, 1, 1)</text>
+                </g>
+
+                <!-- Level 1: (2,1,1) -->
+                <g transform="translate(360,108)">
+                    <rect x="-46" y="-16" width="92" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.4"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="currentColor">(2, 1, 1)</text>
+                </g>
+
+                <!-- Level 2: (5,2,1) -->
+                <g transform="translate(360,178)">
+                    <rect x="-46" y="-16" width="92" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.4"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="currentColor">(5, 2, 1)</text>
+                </g>
+
+                <!-- Level 3: (13,5,1) & (29,5,2) -->
+                <g transform="translate(180,256)">
+                    <rect x="-52" y="-16" width="104" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.4"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="currentColor">(13, 5, 1)</text>
+                </g>
+                <g transform="translate(540,256)">
+                    <rect x="-52" y="-16" width="104" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="#e11d48" stroke-opacity="0.55" stroke-width="1.4"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="currentColor">(29, 5, 2)</text>
+                </g>
+
+                <!-- Level 4 Leaves -->
+                <g transform="translate(92,338)">
+                    <rect x="-56" y="-16" width="112" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" fill="currentColor">(34, 13, 1)</text>
+                </g>
+                <g transform="translate(268,338)">
+                    <rect x="-60" y="-16" width="120" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" fill="currentColor">(194, 13, 5)</text>
+                </g>
+                <g transform="translate(452,338)">
+                    <rect x="-60" y="-16" width="120" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" fill="currentColor">(169, 29, 2)</text>
+                </g>
+                <g transform="translate(628,338)">
+                    <rect x="-60" y="-16" width="120" height="32" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.3"/>
+                    <text x="0" y="5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" fill="currentColor">(433, 29, 5)</text>
+                </g>
+            </svg>
+            <figcaption style="margin-top: 8px; font-size: 0.92rem; opacity: 0.8;"><i>Hình 1.</i> Cây nghiệm Markov sinh từ bộ gốc $(1, 1, 1)$.</figcaption>
+        </figure>
 
         <h3>Ý tưởng đằng sau</h3>
         <p>Để chứng minh không sót nghiệm nào, ta chỉ cần hai điều:</p>
