@@ -152,46 +152,28 @@
 
         <p>Trong nhiều bài toán giải phương trình nghiệm nguyên, ta thường dễ dàng tìm được một tập nghiệm cơ sở $S_0$ cùng một số quy tắc biến đổi giúp sinh ra vô hạn nghiệm mới. Khi đó chiều thuận (mọi phần tử sinh ra đều là nghiệm) là hiển nhiên; phần cốt lõi luôn là chứng minh <i>chiều đảo</i>: mọi nghiệm của phương trình đều nằm trong tập nghiệm vừa sinh ra.</p>
 
-        <p>Cho tập hợp $S \neq \emptyset$ (tập nghiệm cần xác định) và một tập con khác rỗng $S_0 \subset S$ (tập nghiệm cơ sở). Xét một họ các ánh xạ chiều tăng $\mathcal{F} = \{f_i : S \to S\}_{i \in I}$ (với tập chỉ số $I \neq \emptyset$).</p>
-
-        <p>Ta định nghĩa <i>tập nghiệm sinh bởi $S_0$ dưới tác động của $\mathcal{F}$</i>, ký hiệu là $\langle S_0 \rangle_{\mathcal{F}}$, là tập hợp tất cả các phần tử có dạng</p>
-        $$(f_{i_k} \circ f_{i_{k-1}} \circ \dots \circ f_{i_1})(u_0)$$
-        <p>với $u_0 \in S_0$, $k \in \mathbb{N}$ và $f_{i_1}, \dots, f_{i_k} \in \mathcal{F}$ (quy ước với $k = 0$, biểu thức này chính là $u_0$). Hiển nhiên $\langle S_0 \rangle_{\mathcal{F}} \subseteq S$.</p>
+        <p>Cho tập nghiệm cần xác định $S \neq \emptyset$, một tập nghiệm cơ sở $S_0 \subset S$ ($S_0 \neq \emptyset$) và một họ các phép biến đổi sinh nghiệm $\mathcal{F} = \{f_i : S \to S\}_{i \in I}$ (tức mỗi $f \in \mathcal{F}$ biến một nghiệm thuộc $S$ thành một nghiệm mới thuộc $S$). Khi xuất phát từ một nghiệm cơ sở $u_0 \in S_0$ rồi áp dụng liên tiếp hữu hạn lần các phép biến đổi trong $\mathcal{F}$, ta luôn thu được các nghiệm nằm trong $S$. Phần khó nhất là chứng minh chiều đảo: mọi nghiệm thuộc $S$ đều sinh ra được theo cách này.</p>
 
         <div class="smp-graybox" style="margin: 20px 0; border-left: 4px solid var(--accent-cyan);">
-            <p style="margin-top: 0;"><b>Định lý (Tiêu chuẩn truy hồi ngược).</b><br>
-            <i>Giả sử tồn tại một ánh xạ chiều giảm $g : S \setminus S_0 \to S$ và một hàm đo $\mu : S \to \mathbb{Z}^+$ thỏa mãn đồng thời hai điều kiện sau với mọi $u \in S \setminus S_0$:</i></p>
+            <p style="margin-top: 0;"><b>Định lý (Nguyên lý truy hồi ngược).</b><br>
+            <i>Giả sử tồn tại một đại lượng đo nguyên dương $\mu : S \to \mathbb{Z}^+$ (gọi là độ lớn của nghiệm) và một phép lùi $g : S \setminus S_0 \to S$ sao cho với mọi nghiệm $u \in S \setminus S_0$, ta có đồng thời hai điều kiện:</i></p>
             <ol style="padding-left: 22px; line-height: 1.8; margin-bottom: 10px;">
-                <li>$\mu(g(u)) &lt; \mu(u)$.</li>
-                <li><i>Tồn tại $f \in \mathcal{F}$ sao cho $f(g(u)) = u$.</i></li>
+                <li><b>Xuống thang:</b> $\mu(g(u)) &lt; \mu(u)$.</li>
+                <li><b>Lên thang (khôi phục):</b> Tồn tại phép biến đổi $f \in \mathcal{F}$ sao cho $u = f(g(u))$.</li>
             </ol>
-            <p style="margin-bottom: 0;"><i>Khi đó $S = \langle S_0 \rangle_{\mathcal{F}}$.</i></p>
+            <p style="margin-bottom: 0;"><i>Khi đó, mọi nghiệm $u \in S$ đều nhận được từ một nghiệm cơ sở thuộc $S_0$ sau hữu hạn bước áp dụng các phép biến đổi trong $\mathcal{F}$.</i></p>
         </div>
 
         <p><i>Chứng minh.</i><br>
-        Lấy tùy ý $u \in S$. Ta xây dựng dãy $(u_n)$ các phần tử thuộc $S$ bằng quy nạp như sau:</p>
-        <ul style="padding-left: 22px; line-height: 1.8;">
-            <li>Đặt $u_0 = u$.</li>
-            <li>Nếu $u_n \in S_0$ thì dừng quá trình.</li>
-            <li>Nếu $u_n \notin S_0$ thì đặt $u_{n+1} = g(u_n) \in S$.</li>
-        </ul>
+        Lấy tùy ý một nghiệm $u \in S$. Ta xây dựng dãy xuống thang $(u_n)$ xuất phát từ $u_0 = u$: chừng nào $u_n \notin S_0$, ta đặt $u_{n+1} = g(u_n) \in S$; nếu $u_n \in S_0$ thì dừng.</p>
 
-        <p>Giả sử phản chứng rằng quá trình trên kéo dài vô hạn. Khi đó ta thu được một dãy vô hạn $(u_n)_{n \ge 0}$ trong $S \setminus S_0$. Theo điều kiện (1), dãy số nguyên dương $(\mu(u_n))_{n \ge 0}$ giảm ngặt:</p>
-        $$\mu(u_0) > \mu(u_1) > \mu(u_2) > \dots \ge 1$$
-        <p>Điều này mâu thuẫn với nguyên lý cực hạn của tập số nguyên dương $\mathbb{Z}^+$.</p>
+        <p>Giả sử phản chứng rằng quá trình này không bao giờ dừng. Khi đó ta thu được dãy vô hạn các nghiệm $(u_n)_{n \ge 0}$ trong $S \setminus S_0$, kéo theo dãy số nguyên dương $(\mu(u_n))_{n \ge 0}$ giảm ngặt:</p>
+        $$\mu(u_0) > \mu(u_1) > \mu(u_2) > \dots \ge 1,$$
+        <p>mâu thuẫn với nguyên lý cực hạn (phương pháp lùi vô hạn Fermat) trên tập số nguyên dương $\mathbb{Z}^+$.</p>
 
-        <p>Do đó quá trình phải dừng sau hữu hạn bước, tức là tồn tại số tự nhiên $k \ge 0$ sao cho $u_k \in S_0$ và $u_0, u_1, \dots, u_{k-1} \in S \setminus S_0$.</p>
-
-        <p>Với mỗi $j \in \{0, 1, \dots, k-1\}$, do $u_j \in S \setminus S_0$ nên theo điều kiện (2), tồn tại ánh xạ $f_{i_{j+1}} \in \mathcal{F}$ sao cho</p>
-        $$u_j = f_{i_{j+1}}(g(u_j)) = f_{i_{j+1}}(u_{j+1})$$
-        <p>Áp dụng đẳng thức trên liên tiếp từ $j = k-1$ lùi về $j = 0$, ta thu được:</p>
-        $$\begin{aligned}
-        u_{k-1} &= f_{i_k}(u_k) \\
-        u_{k-2} &= f_{i_{k-1}}(u_{k-1}) = (f_{i_{k-1}} \circ f_{i_k})(u_k) \\
-        &\;\;\vdots \\
-        u = u_0 &= (f_{i_1} \circ f_{i_2} \circ \dots \circ f_{i_k})(u_k) \in \langle S_0 \rangle_{\mathcal{F}}
-        \end{aligned}$$
-        <p>Vì $u \in S$ tùy ý nên $S \subseteq \langle S_0 \rangle_{\mathcal{F}}$. Kết hợp với $\langle S_0 \rangle_{\mathcal{F}} \subseteq S$, ta có $S = \langle S_0 \rangle_{\mathcal{F}}$. $\blacksquare$</p>
+        <p>Vậy quá trình xuống thang buộc phải dừng sau hữu hạn bước, tức là tồn tại số tự nhiên $k \ge 0$ sao cho $u_k \in S_0$ và $u_0, u_1, \dots, u_{k-1} \in S \setminus S_0$. Với mỗi $j = k-1, k-2, \dots, 0$, nhờ điều kiện lên thang, tồn tại $f_{i_{j+1}} \in \mathcal{F}$ sao cho $u_j = f_{i_{j+1}}(u_{j+1})$. Đi ngược từ $u_k \in S_0$ lên, ta khôi phục được:</p>
+        $$u_k \xrightarrow{f_{i_k}} u_{k-1} \xrightarrow{f_{i_{k-1}}} \dots \xrightarrow{f_{i_1}} u_0 = u.$$
+        <p>Suy ra mọi nghiệm $u \in S$ đều sinh ra từ $S_0$ bằng hữu hạn phép biến đổi trong $\mathcal{F}$. $\blacksquare$</p>
 
         <p><i>Nhận xét.</i> Tùy theo số lượng ánh xạ trong $\mathcal{F}$, tập nghiệm $S$ có hai dạng cấu trúc phổ biến:</p>
         <ul style="padding-left: 22px; line-height: 1.8;">
@@ -259,7 +241,7 @@
         <p>Tức là $\mu(g(a, b)) = a' < a = \mu(a, b)$.</p>
 
         <p><i>6. Kết luận</i><br>
-        Theo Định lý truy hồi ngược, $S = \langle S_0 \rangle_{\{f\}}$, nghĩa là mọi $(a, b) \in S$ đều có dạng $(a, b) = f^{(k)}(x_0, y_0) = (x_k, y_k)$ với một số tự nhiên $k \ge 0$. $\blacksquare$</p>
+        Theo Nguyên lý truy hồi ngược, mọi nghiệm $(a, b) \in S$ đều nhận được từ $(x_0, y_0)$ sau hữu hạn lần áp dụng phép biến đổi $f$, tức có dạng $(a, b) = f^{(k)}(x_0, y_0) = (x_k, y_k)$ với một số tự nhiên $k \ge 0$. $\blacksquare$</p>
 
         <h2 class="smp-section-title">III. Ví dụ 2: Phương trình Markov (Cấu trúc cây nghiệm)</h2>
 
@@ -332,7 +314,7 @@
         </ul>
 
         <p><i>5. Kết luận</i><br>
-        Cả hai điều kiện của Định lý truy hồi ngược đều thỏa mãn. Do đó $S = \langle \{(1, 1, 1)\} \rangle_{\{f_1, f_2\}}$, tức là mọi nghiệm nguyên dương (không kể hoán vị) của phương trình Markov $(1)$ đều nằm trên cây nghiệm sinh từ gốc $(1, 1, 1)$ bởi hai phép biến đổi $f_1, f_2$:</p>
+        Cả hai điều kiện của Nguyên lý truy hồi ngược đều thỏa mãn. Do đó mọi nghiệm nguyên dương (không kể hoán vị) của phương trình Markov $(1)$ đều sinh ra từ gốc $(1, 1, 1)$ qua hai phép biến đổi $f_1, f_2$, tạo thành cây nghiệm:</p>
         $$(1, 1, 1) \xrightarrow{\;f_1\;} (2, 1, 1) \xrightarrow{\;f_1\;} (5, 2, 1) \longrightarrow \begin{cases} \xrightarrow{\;f_1\;} (13, 5, 1) \longrightarrow \dots \\ \xrightarrow{\;f_2\;} (29, 5, 2) \longrightarrow \dots \end{cases} \quad \blacksquare$$
     </div>
 </body>
