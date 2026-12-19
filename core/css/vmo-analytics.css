@@ -1,0 +1,199 @@
+/* SMP VMO Analytics Dashboard (Dark / Parchment / Light) */
+.vmo-analytics {
+    --va-surface: rgba(0, 0, 0, 0.03);
+    --va-border: rgba(0, 0, 0, 0.12);
+    --va-text: #1f2937;
+    --va-muted: #6b7280;
+    --va-accent: #0284c7;
+    --va-gold: #b45309;
+    --va-green: #047857;
+    --va-badge-bg: rgba(2, 132, 199, 0.08);
+    --va-note-bg: rgba(0, 0, 0, 0.025);
+    margin: 24px 0 36px 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html.dark-mode .vmo-analytics,
+body.dark-mode .vmo-analytics {
+    --va-surface: rgba(255, 255, 255, 0.03);
+    --va-border: rgba(255, 255, 255, 0.12);
+    --va-text: #eef2f7;
+    --va-muted: #9aa7b8;
+    --va-accent: #4de8d0;
+    --va-gold: #fbbf24;
+    --va-green: #34d399;
+    --va-badge-bg: rgba(77, 232, 208, 0.1);
+    --va-note-bg: rgba(255, 255, 255, 0.03);
+}
+
+html.parchment-mode .vmo-analytics,
+body.parchment-mode .vmo-analytics {
+    --va-surface: rgba(139, 58, 58, 0.03);
+    --va-border: rgba(139, 58, 58, 0.2);
+    --va-text: #2c1e16;
+    --va-muted: #6e5849;
+    --va-accent: #9b2c2c;
+    --va-gold: #975a16;
+    --va-green: #276749;
+    --va-badge-bg: rgba(155, 44, 44, 0.08);
+    --va-note-bg: rgba(139, 58, 58, 0.04);
+}
+
+.vmo-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--va-text);
+    margin: 0 0 14px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--va-border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vmo-section-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--va-muted);
+    font-weight: 400;
+}
+
+.vmo-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.vmo-kpi-card {
+    background: var(--va-surface);
+    border: 1px solid var(--va-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vmo-kpi-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--va-muted);
+}
+
+.vmo-kpi-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--va-text);
+    line-height: 1.2;
+}
+
+.vmo-kpi-value.accent { color: var(--va-accent); }
+.vmo-kpi-value.gold { color: var(--va-gold); }
+
+.vmo-kpi-hint {
+    font-size: 0.72rem;
+    color: var(--va-muted);
+}
+
+.vmo-chart-card {
+    background: var(--va-surface);
+    border: 1px solid var(--va-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.vmo-chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.vmo-chart-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--va-text);
+    margin: 0;
+}
+
+.vmo-chart-note {
+    font-size: 0.75rem;
+    color: var(--va-muted);
+}
+
+.vmo-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+@media (max-width: 600px) {
+    .vmo-canvas-wrap { height: 240px; }
+}
+
+.vmo-placeholder {
+    padding: 18px;
+    border: 1px dashed var(--va-border);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--va-muted);
+}
+
+.vmo-source-foot {
+    font-size: 0.74rem;
+    color: var(--va-muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* Badges & Editorial Note injected under each VMO year heading */
+.vmo-year-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: -4px 0 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.vmo-badge {
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--va-badge-bg);
+    color: var(--va-text);
+    border: 1px solid var(--va-border);
+    white-space: nowrap;
+}
+
+.vmo-badge.first {
+    color: var(--va-gold);
+    border-color: currentColor;
+    font-weight: 600;
+}
+
+.vmo-badge.tst {
+    color: var(--va-accent);
+    border-color: currentColor;
+    font-weight: 600;
+}
+
+.vmo-year-note {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--va-muted);
+    background: var(--va-note-bg);
+    border-left: 2px solid var(--va-accent);
+    padding: 5px 10px;
+    margin: 0 0 8px 0;
+    border-radius: 0 6px 6px 0;
+}
