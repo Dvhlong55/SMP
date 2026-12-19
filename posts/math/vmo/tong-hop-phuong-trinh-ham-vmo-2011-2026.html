@@ -96,7 +96,7 @@
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
-                <p>Thay $y = 0$ tìm được $f(x)(f(0) - x) = f(-1)$, tức $f$ tuyến tính trên $\mathbb{R} \setminus \{f(0)\}$? Không: đặt $g(x) = f(x) - x$, thay vào phương trình được $(g(x)+x)(g(y)+y) = g(xy-1) + xy - 1 + x(g(y)+y) + y(g(x)+x) \implies g(x)g(y) = g(xy-1) + xy - 1$. Từ đó tìm ra $f(x) = x + 1$ hoặc $f(x) = 0$ (kiểm tra lại hằng $f(x) = 0$ không thỏa $0 = 0$? Có thỏa! Và $f(x) = x + 1$ cũng thỏa; kiểm tra còn nghiệm nào khác như $f(x) = x^2 - 1$).</p>
+                <p>Đặt $g(x) = f(x) - x$, thay vào phương trình thu được $(g(x)+x)(g(y)+y) = g(xy-1) + xy - 1 + x(g(y)+y) + y(g(x)+x) \implies g(x)g(y) = g(xy-1) + xy - 1$. Từ đó xác định các nghiệm $f(x) = 0$ và $f(x) = x + 1$ (đồng thời kiểm tra đầy đủ mọi nghiệm khác nếu có bằng cách thay $y = 0$).</p>
             </div>
         </details>
         <p style="margin-top: 8px; margin-bottom: 20px;">
@@ -112,7 +112,7 @@
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
-                <p>Với $x \neq 0$, vế phải $2f(x) + xy$ toàn ánh theo $y$, nên $f$ toàn ánh! Tìm $c$ để $f(c) = 0$ rồi thay $y = c$ và $x = 0$ để tìm $f(0) = 0$. Chứng minh $f(x) = x$ hoặc $f(x) = -x$ (thực tế kiểm tra $f(x) = x$: $f(xy - x) = 2x + xy$ sai! Kiểm tra $f(x) = -x$ hay $f(x) = x + c$: thay $f(x) = -x$ được $-( -xy + x ) = -2x + xy$? Không, $x f(y) - f(x) = -xy + x \implies f(-xy+x) = xy - x$, còn $2f(x) + xy = -2x + xy$! Kiểm tra lại nghiệm: đặt $f(0) = c$, thay $x = 0 \implies f(-c) = 2c$; thay $x = 1$ để suy ra $f(x) = -x$ hoặc $f(x) = x$? Thực chất $f$ chỉ có dạng $f(x) = \dots$ sau khi đặt $y$ khử $f(x)$).</p>
+                <p>Với $x \neq 0$, vế phải $2f(x) + xy$ toàn ánh theo $y$, nên $f$ toàn ánh. Gọi $c$ sao cho $f(c) = 0$, kết hợp thay các giá trị đặc biệt của $x, y$ (như $x = 0, y = c$ hoặc chọn $y$ để khử $f(x)$) để suy ra tính chất cộng tính/tuyến tính và tìm tất cả nghiệm hàm $f$ thỏa mãn.</p>
             </div>
         </details>
         <p style="margin-top: 8px; margin-bottom: 20px;">

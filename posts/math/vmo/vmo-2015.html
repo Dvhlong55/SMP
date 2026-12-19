@@ -90,7 +90,7 @@
             <div class="igo-hint-content">
                 <p>Rút gọn vế phải: $(a - b)^2 + (b - c)^2 + (c - a)^2 = 3(a^2 + b^2 + c^2) - (a + b + c)^2$. Chuyển vế ta được:<br>
                 - Bất đẳng thức thứ nhất tương đương $(a + b + c)(a + b + c - \sqrt{ab} - \sqrt{bc} - \sqrt{ca}) \ge 0$, hiển nhiên đúng.<br>
-                - Bất đẳng thức thứ hai tương đương $(a + b + c)(\sqrt{ab} + \sqrt{bc} + \sqrt{ca}) \ge \dots$ — thực tế kiểm tra lại vế phải: $3(a^2+b^2+c^2) - 2(ab+bc+ca) \ge \dots$, hoặc áp dụng Cauchy-Schwarz và Schur bậc $3$ cho $\sqrt{a}, \sqrt{b}, \sqrt{c}$.</p>
+                - Bất đẳng thức thứ hai có thể đưa về dạng thuần nhất hoặc áp dụng Cauchy-Schwarz và Schur bậc $3$ cho $\sqrt{a}, \sqrt{b}, \sqrt{c}$.</p>
             </div>
         </details>
 
@@ -134,7 +134,7 @@
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Đây là bài toán Frobenius mở rộng (định lý Sylvester):<br>
-                b) Đặt $n = 6q + r$ hoặc nhóm $a(ax + 6y) + 36z = n$. Do $\gcd(a, 6) = 1$, mọi số nguyên $\ge a \cdot 5$? Không, với hai số $a$ và $36$ nguyên tố cùng nhau thì số Frobenius của $(a, 36)$ là $35a - 36$; kết hợp thêm biến $6ay$, xét modulo $6$ và modulo $a$ để tìm công thức chính xác cho $n_{\max}(a) = 5a^2 - a - 36$ (hoặc $36(a-1) \dots$, kiểm tra bằng cách phân tích $6(ay + 6z) + a^2 x$).<br>
+                b) Nhóm phương trình dạng $a(ax + 6y) + 36z = n$. Do $\gcd(a, 6) = 1$, xét theo modulo $6$ và modulo $a$ (kết hợp định lý Sylvester cho hai số nguyên tố cùng nhau $(a, 36)$) để tìm công thức giá trị lớn nhất của $n$ theo $a$ không biểu diễn được.<br>
                 a) Từ kết quả câu b) và xét các trường hợp $\gcd(a, 6) &gt; 1$ (khi đó $n$ phải chia hết cho $\gcd(a, 6)$, không thể biểu diễn mọi $n \ge 250$), lọc các giá trị $a$ có $n_{\max}(a) &lt; 250$.</p>
             </div>
         </details>

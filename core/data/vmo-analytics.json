@@ -739,7 +739,7 @@
       "tags": [
         "ALG-03"
       ],
-      "realWorld": true,
+      "realWorld": false,
       "url": "/posts/math/vmo/vmo-2015.html"
     },
     {
@@ -791,6 +791,7 @@
       "points": 7.0,
       "subject": "Số học",
       "tags": [
+        "NT-04",
         "NT-01"
       ],
       "realWorld": false,
@@ -969,7 +970,7 @@
       "tags": [
         "ALG-02"
       ],
-      "realWorld": true,
+      "realWorld": false,
       "url": "/posts/math/vmo/vmo-2017.html"
     },
     {
