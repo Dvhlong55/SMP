@@ -1,5 +1,5 @@
 {
-  "total": 289,
+  "total": 296,
   "counts": {
     "life": 1,
     "math": 72,
@@ -7,7 +7,7 @@
     "phieuluu": 2,
     "thcs": 45,
     "uni": 12,
-    "vmo": 123,
+    "vmo": 130,
     "non-math": 2
   },
   "posts": [
@@ -2795,6 +2795,39 @@
       "description": "Tuyển tập và phân loại toàn bộ các bài toán Đa thức từ các kỳ thi chọn đội tuyển HSGQG (TST Tỉnh) năm học 2026-2027 trên cả nước."
     },
     {
+      "id": "TongHopDaThucVMO",
+      "slug": "tong-hop-da-thuc-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Đa thức VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-da-thuc-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Đa thức trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026"
+    },
+    {
+      "id": "TongHopDaiSoUngDungVMO",
+      "slug": "tong-hop-dai-so-ung-dung-vmo-2011-2026",
+      "title": "SMP — Tổng hợp BĐT, Hệ PT & Mô hình hóa VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-dai-so-ung-dung-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Bất đẳng thức, Hệ phương trình và Toán mô hình hóa thực tiễn (VMO 2011 – 2026)"
+    },
+    {
+      "id": "TongHopDaySoGiaiTichVMO",
+      "slug": "tong-hop-day-so-giai-tich-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Dãy số & Giải tích VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-day-so-giai-tich-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026"
+    },
+    {
       "id": "TongHopDaySoTST2026",
       "slug": "tong-hop-day-so-tst-tinh-2026",
       "title": "Tổng hợp Giải Tích & Dãy Số TST Tỉnh 2026 - Môn Toán",
@@ -2817,6 +2850,17 @@
       "description": "Tuyển tập và phân loại toàn bộ các bài toán Hình học phẳng từ các kỳ thi chọn đội tuyển HSGQG (TST Tỉnh) năm học 2026-2027 trên cả nước."
     },
     {
+      "id": "TongHopHinhHocVMO",
+      "slug": "tong-hop-hinh-hoc-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Hình học VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-hinh-hoc-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Hình học phẳng & không gian trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026"
+    },
+    {
       "id": "TongHopPhuongTrinhHamTST2026",
       "slug": "tong-hop-phuong-trinh-ham-tst-tinh-2026",
       "title": "Tổng hợp Phương Trình Hàm TST Tỉnh 2026 - Môn Toán",
@@ -2826,6 +2870,17 @@
       "subcategory": "VMO & HSG QG",
       "filter": "vmo",
       "description": "Tuyển tập và phân loại toàn bộ các bài toán Phương trình hàm từ các kỳ thi chọn đội tuyển HSGQG (TST Tỉnh) năm học 2026-2027 trên cả nước."
+    },
+    {
+      "id": "TongHopPTHVMO",
+      "slug": "tong-hop-phuong-trinh-ham-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Phương trình hàm VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-phuong-trinh-ham-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Phương trình hàm trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026"
     },
     {
       "id": "TongHopSoHocTST2026",
@@ -2839,6 +2894,17 @@
       "description": "Tuyển tập và phân loại toàn bộ các bài toán Số học từ các kỳ thi chọn đội tuyển HSGQG (TST Tỉnh) năm học 2026-2027 trên cả nước."
     },
     {
+      "id": "TongHopSoHocVMO",
+      "slug": "tong-hop-so-hoc-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Số học VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-so-hoc-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Số học trong Kỳ thi chọn HSG Quốc gia (VMO) giai đoạn 2011 – 2026"
+    },
+    {
       "id": "TongHopToHopTST2026",
       "slug": "tong-hop-to-hop-tst-tinh-2026",
       "title": "Tổng hợp Tổ Hợp TST Tỉnh 2026 - Môn Toán",
@@ -2848,6 +2914,17 @@
       "subcategory": "VMO & HSG QG",
       "filter": "vmo",
       "description": "Tuyển tập và phân loại toàn bộ các bài toán Tổ hợp và Rời rạc từ các kỳ thi chọn đội tuyển HSGQG (TST Tỉnh) năm học 2026-2027 trên cả nước."
+    },
+    {
+      "id": "TongHopToHopVMO",
+      "slug": "tong-hop-to-hop-vmo-2011-2026",
+      "title": "SMP — Tổng hợp Tổ hợp VMO (2011 – 2026)",
+      "url": "/posts/math/vmo/tong-hop-to-hop-vmo-2011-2026.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026"
     },
     {
       "id": "TongHopToanKhacTST2026",

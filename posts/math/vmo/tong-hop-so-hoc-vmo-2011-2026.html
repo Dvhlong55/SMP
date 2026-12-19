@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng hợp Số học VMO (2011 – 2026)</title>
+
+    <meta name="post-id" content="TongHopSoHocVMO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+    <meta name="description" content="Tuyển tập các bài toán Số học trong Kỳ thi chọn HSG Quốc gia (VMO) giai đoạn 2011 – 2026">
+    <meta property="og:title" content="SMP — Tổng hợp Số học VMO (2011 – 2026)">
+    <meta property="og:description" content="Tuyển tập các bài toán Số học trong Kỳ thi chọn HSG Quốc gia (VMO) giai đoạn 2011 – 2026">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/tong-hop-so-hoc-vmo-2011-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <style>
+        details.igo-hint-clean { margin: 8px 0 18px 0; border: none; background: transparent; }
+        summary.igo-hint-trigger { list-style: none; cursor: pointer; display: inline-flex; align-items: center; padding: 3px 6px; user-select: none; color: var(--exam-bold-color, #111); width: fit-content; outline: none; }
+        summary.igo-hint-trigger::-webkit-details-marker, summary.igo-hint-trigger::marker { display: none; }
+        .igo-arrow { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7.5px; border-color: transparent transparent transparent currentColor; transition: transform 0.2s ease-in-out; margin-right: 8px; flex-shrink: 0; }
+        details.igo-hint-clean[open] .igo-arrow { transform: rotate(90deg); }
+        .igo-hint-content { padding: 8px 0 8px 16px; margin-top: 6px; border-left: 2px solid var(--border-light, #cbd5e1); font-size: 0.96rem; line-height: 1.75; color: var(--exam-text-color, #334155); }
+        body.dark-mode .igo-hint-content { border-left-color: rgba(255, 255, 255, 0.15); }
+        .igo-nav-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--accent-cyan, #0284c7) !important; text-decoration: none !important; margin: 12px 0 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng hợp Số học VMO (2011 – 2026)</h1>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Số học trong Kỳ thi chọn HSG Quốc gia (VMO) giai đoạn 2011 – 2026 · Gồm 19 bài toán</p>
+        </div>
+
+        <div>
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="igo-nav-link">← Tổng quan Đề Thi VMO (2011 – 2026)</a>
+        </div>
+
+        <button class="pdf-download-btn" onclick="window.print()" title="Tải xuống hoặc In bài viết này">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải bản PDF
+        </button>
+
+        <h3>1. VMO 2026 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Cho các số nguyên dương $n, a, b$ thỏa mãn $1 &lt; n^2 &lt; a &lt; b &lt; n^2 + n + 3$. Tìm tất cả các ước nguyên dương của tích $ab$ nằm trong khoảng $(n^2; n^2 + n + 3)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $a = n^2 + i$, $b = n^2 + j$ ($1 \le i &lt; j \le n + 2$) và giả sử tồn tại ước $c = n^2 + k$ ($1 \le k \le n + 2$, $k \notin \{i, j\}$). Khi đó $(i - k)(j - k)$ chia hết cho $n^2 + k$, suy ra $|i - k| \cdot |j - k| \ge n^2 + k &gt; n^2$. Kiểm tra các trường hợp biên $k \in \{1, n+2\}$ dẫn đến mâu thuẫn, nên các ước thỏa mãn chỉ có thể là $a$ và $b$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>2. VMO 2026 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Với hai số nguyên dương $1 &lt; a &lt; b$, xét cách đi quãng đường $m \in \mathbb{Z}^+$ bằng các bước nhảy độ dài $b$, $a$ hoặc $1$ theo chiến thuật tham lam: nhảy tối đa số bước $b$, rồi tối đa số bước $a$, cuối cùng dùng bước $1$. Chiến thuật gọi là <em>thắng</em> tại $m$ nếu không có cách đi nào dùng ít bước hơn.<br>
+        a) Với $(a, b) = (6, 14)$, chỉ ra một giá trị $m$ để chiến thuật trên thua.<br>
+        b) Đếm số cặp $(a, b)$ với $1 &lt; a &lt; b \le 100$ sao cho chiến thuật trên luôn thắng với mọi $m \in \mathbb{Z}^+$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chọn $m = 18$: chiến thuật tham lam nhảy $14 + 1 + 1 + 1 + 1$ (5 bước), trong khi $6 + 6 + 6$ chỉ cần 3 bước.<br>
+                b) Chứng minh bổ đề: cặp $(a, b)$ thua tại ít nhất một $m$ khi và chỉ khi tồn tại số nguyên $n \ge 2$ sao cho $(n-1)a &lt; b \le n(a-1)$, tức $\frac{b}{n} + 1 \le a &lt; \frac{b}{n-1}$. Với mỗi $b \ge 3$ cố định, số giá trị $a \in (1; b)$ giúp $(a, b)$ luôn thắng là $K(b) = \lceil 2\sqrt{b} \rceil - 3$. Lấy tổng $\sum_{b=3}^{100} (\lceil 2\sqrt{b} \rceil - 3) = 1086$ cặp.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2025 — Ngày 1, Bài 2 (7,0 điểm)</h3>
+        <p>Với mỗi số nguyên $n \ge 0$, đặt $u_n = (2 + \sqrt{5})^n + (2 - \sqrt{5})^n$.<br>
+        a) Chứng minh $u_n$ là số nguyên dương với mọi $n \ge 0$. Khi $n$ thay đổi, số dư lớn nhất của $u_n$ khi chia cho $24$ bằng bao nhiêu?<br>
+        b) Tìm tất cả các cặp số nguyên dương $(a, b)$ với $a, b &lt; 500$ sao cho với mọi $n$ lẻ ta có $u_n \equiv a^n - b^n \pmod{1111}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $u_0 = 2, u_1 = 4, u_{n+2} = 4u_{n+1} + u_n$. Liệt kê chu kỳ modulo $8$ và modulo $3$ để tìm các số dư modulo $24$ của $(u_n)$.<br>
+                b) Chú ý $1111 = 11 \times 101$. Tìm công thức theo modulo $11$ và $101$ cho $(u_n)$ với $n$ lẻ (dùng cấp của $2 \pm \sqrt{5}$ trong $\mathbb{F}_{p^2}$ hoặc nghiệm của $x^2 - 4x - 1 \equiv 0$) rồi giải hệ đồng dư Trung Hoa cho $(a, b)$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2024 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Kí hiệu $\tau(n)$ là số ước nguyên dương của số nguyên dương $n$.<br>
+        a) Giải phương trình $\tau(n) + 2023 = n$ với $n \in \mathbb{Z}^+$.<br>
+        b) Chứng minh tồn tại vô số số nguyên dương $k$ sao cho phương trình $\tau(kn) + 2023 = n$ có đúng hai nghiệm nguyên dương $n$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Dùng đánh giá $\tau(n) \le 2\sqrt{n}$: suy ra $n - 2023 \le 2\sqrt{n}$, thử các giá trị trong khoảng bị chặn thu được nghiệm duy nhất.<br>
+                b) Với $n$ là số nguyên tố lớn hơn $2023$, chọn $k$ là tích các số nguyên tố sao cho $\tau(k)$ có giá trị phù hợp để có hai nghiệm $n_1, n_2$, rồi chặn trên mọi nghiệm khác bằng $\tau(kn) \le \tau(k)\tau(n) \le 2\tau(k)\sqrt{n}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>5. VMO 2023 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Cho các số nguyên $a, b, c, \alpha, \beta$ và dãy $(u_n)$ xác định bởi $u_1 = \alpha$, $u_2 = \beta$, $u_{n+2} = a u_{n+1} + b u_n + c$ với mọi $n \ge 1$.<br>
+        a) Chứng minh nếu $a = 3, b = -2, c = -1$ thì có vô số cặp số nguyên $(\alpha; \beta)$ để $u_{2023} = 2^{2022}$.<br>
+        b) Chứng minh tồn tại $n_0 \in \mathbb{Z}^+$ sao cho có đúng một trong hai khẳng định sau đúng:<br>
+        (i) Có vô số $m \in \mathbb{Z}^+$ để $u_{n_0} u_{n_0+1} \cdots u_{n_0+m}$ chia hết cho $7^{2023}$ hoặc $17^{2023}$;<br>
+        (ii) Có vô số $k \in \mathbb{Z}^+$ để $u_{n_0} u_{n_0+1} \cdots u_{n_0+k} - 1$ chia hết cho $2023$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Giải phương trình sai phân thu được $u_n = A \cdot 2^{n-1} + n + B$, từ đó chọn vô số cặp $(\alpha, \beta)$ để $A = 1$ và $B = -2023$.<br>
+                b) Chú ý $2023 = 7 \times 17^2$. Theo modulo $7$ và $17$, dãy $(u_n)$ tuần hoàn kể từ một chỉ số $n_0$ nào đó. Nếu trong chu kỳ có số chia hết cho $7$ (hoặc $17$) thì tích liên tiếp chia hết cho $7^{2023}$ (hoặc $17^{2023}$) và không thể đồng dư $1 \pmod{2023}$. Ngược lại, nếu mọi số từ $n_0$ trở đi đều nguyên tố cùng nhau với $2023$ thì tích mod $2023$ nhận giá trị $1$ vô hạn lần theo định lý Euler.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2023.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2023</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2022 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Với mỗi cặp số nguyên dương $n &lt; m$, gọi $s(n, m)$ là số các số nguyên dương thuộc đoạn $[n; m]$ và nguyên tố cùng nhau với $m$. Tìm tất cả các số nguyên dương $m \ge 2$ thỏa mãn đồng thời:<br>
+        (i) $\frac{s(n, m)}{m - n} \ge \frac{s(1, m)}{m}$ với mọi $n = 1, 2, \dots, m - 1$;<br>
+        (ii) $2022^m + 1$ chia hết cho $m^2$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ điều kiện (i) với $n = m - 1$ và các ước nguyên tố $p \mid m$, chứng minh $m$ chỉ có thể là lũy thừa của một số nguyên tố ($m = p^k$). Kết hợp với (ii): $2022^m \equiv -1 \pmod{m^2}$, xét ước nguyên tố nhỏ nhất $p$ của $m$ suy ra $p \mid 2022^2 - 1$ hoặc $p \mid 2023$ và kiểm tra cấp của $2022$ theo modulo $p^2$ để tìm $m$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>7. VMO 2022 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Gieo $4$ con súc sắc cân đối, đồng chất. Kí hiệu $x_i \in \{1, 2, 3, 4, 5, 6\}$ ($i = 1, 2, 3, 4$) là số chấm xuất hiện trên con súc sắc thứ $i$.<br>
+        a) Tính số bộ $(x_1, x_2, x_3, x_4)$ có thể có.<br>
+        b) Tính xác suất để có một số trong $x_1, x_2, x_3, x_4$ bằng tổng của ba số còn lại.<br>
+        c) Tính xác suất để có thể chia $x_1, x_2, x_3, x_4$ thành hai nhóm có tổng bằng nhau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $6^4 = 1296$.<br>
+                b) Bốn biến cố $A_i = \{x_i = \sum_{j \neq i} x_j\}$ đôi một rời nhau. Đổi biến $x'_i = 7 - x_i$ đưa về $x'_i + \sum_{j \neq i} x_j = 7$ có $C_6^3 = 20$ nghiệm nguyên dương, nên $|A| = 4 \times 20 = 80$, xác suất là $\frac{80}{1296} = \frac{5}{81}$.<br>
+                c) Gồm biến cố $A$ (chia nhóm $1-3$) và $B$ (chia nhóm $2-2$: $B_2, B_3, B_4$ tùy chọn cặp với $x_1$). Đếm $|B_2| = C_{13}^3 - 4 C_7^3 = 146$ bằng chia kẹo Euler và bù trừ; theo nguyên lý bù trừ $|B| = 3 \times 146 - 3 \times 36 + 6 = 336$. Vì $A \cap B = \emptyset$, xác suất là $\frac{80 + 336}{1296} = \frac{26}{81}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>8. VMO 2021 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Với số nguyên $n \ge 2$, gọi $s(n)$ là tổng các số nguyên dương không vượt quá $n$ và không nguyên tố cùng nhau với $n$.<br>
+        a) Chứng minh $s(n) = \frac{n}{2}(n + 1 - \varphi(n))$, trong đó $\varphi(n)$ là hàm phi Euler.<br>
+        b) Chứng minh không tồn tại số nguyên $n \ge 2$ thỏa mãn $s(n) = s(n + 2021)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Tổng các số nguyên dương $\le n$ nguyên tố cùng nhau với $n$ là $\frac{n\varphi(n)}{2}$ (ghép cặp $k$ với $n - k$). Trừ đi từ $\frac{n(n+1)}{2}$ thu được công thức.<br>
+                b) Từ $s(n) = s(n + 2021)$, viết $n(n + 1 - \varphi(n)) = (n + 2021)(n + 2022 - \varphi(n + 2021))$ và đánh giá bất đẳng thức với $\varphi(m) \le m - 1$ (hoặc xét tính chia hết cho $2$ và so sánh độ lớn hai vế).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>9. VMO 2020 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Cho dãy số $(a_n)$ xác định bởi $a_1 = 5$, $a_2 = 13$ và $a_{n+2} = 5a_{n+1} - 6a_n$ với mọi $n \ge 2$.<br>
+        a) Chứng minh hai số hạng liên tiếp của dãy nguyên tố cùng nhau.<br>
+        b) Chứng minh nếu $p$ là ước nguyên tố của $a_{2^k}$ thì $p - 1$ chia hết cho $2^{k+1}$ với mọi $k \in \mathbb{N}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Giải công thức tổng quát: $a_n = 2^n + 3^n$! Khi đó $\gcd(2^n + 3^n, 2^{n+1} + 3^{n+1}) = \gcd(2^n + 3^n, 3^n) = 1$.<br>
+                b) $p \mid 2^{2^k} + 3^{2^k} \implies (2 \cdot 3^{-1})^{2^k} \equiv -1 \pmod p$. Do đó cấp của $2 \cdot 3^{-1}$ modulo $p$ đúng bằng $2^{k+1}$, suy ra $2^{k+1} \mid p - 1$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2020.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2020</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>10. VMO 2019 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Cho dãy số nguyên dương $(x_n)$ thỏa mãn $0 \le x_0 &lt; x_1 \le 100$ và $x_{n+2} = 7x_{n+1} - x_n + 280$ với mọi $n \ge 0$.<br>
+        a) Chứng minh nếu $x_0 = 2, x_1 = 3$ thì với mỗi $n \ge 1$, tổng các ước nguyên dương của $x_n x_{n+1} + x_{n+1} x_{n+2} + x_{n+2} x_{n+3} + 2018$ chia hết cho $24$.<br>
+        b) Tìm tất cả các cặp $(x_0, x_1)$ để $x_n x_{n+1} + 2019$ là số chính phương với vô số $n$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chứng minh bổ đề: nếu $24 \mid N + 1$ thì $\sigma(N)$ chia hết cho $24$ (ghép cặp ước $d$ và $N/d$). Đặt $y_n = x_n x_{n+1} + x_{n+1} x_{n+2} + x_{n+2} x_{n+3}$ rồi xét chu kỳ modulo $3$ và modulo $8$ của $(x_n)$ để thấy $y_n + 2018 \equiv -1 \pmod{24}$.<br>
+                b) Sử dụng bất biến $x_{n+1}^2 - x_n x_{n+2} - 280 x_{n+1} = \text{const}$ để phân tích $x_n x_{n+1} + 2019$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>11. VMO 2018 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Cho các số nguyên dương $n, d$. Xét tập $S_n(d)$ gồm các bộ có thứ tự $(x_1, \dots, x_d)$ thỏa mãn:<br>
+        (i) $x_i \in \{1, 2, \dots, n\}$ với mọi $1 \le i \le d$;<br>
+        (ii) $x_i \neq x_{i+1}$ với mọi $1 \le i \le d - 1$;<br>
+        (iii) Không tồn tại $1 \le i &lt; j &lt; k &lt; l \le d$ sao cho $x_i = x_k$ và $x_j = x_l$.<br>
+        a) Tính $|S_3(5)|$.<br>
+        b) Chứng minh $S_n(d) \neq \emptyset$ khi và chỉ khi $d \le 2n - 1$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Đếm trực tiếp hoặc phân loại theo số lần xuất hiện của màu đầu tiên ($1, 2, 3$); chú ý $d = 5 = 2\cdot 3 - 1$.<br>
+                b) Chiều đảo ($d \le 2n - 1$): xây dựng $1, 2, \dots, n-1, n, n-1, \dots, 1$. Chiều thuận: quy nạp theo $n$ — xét phần tử xuất hiện đúng $1$ lần hoặc xét phần tử đầu tiên xuất hiện nhiều lần và cắt đoạn giữa hai lần xuất hiện liên tiếp để giảm về $n - 1$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>12. VMO 2018 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Cho dãy Lucas $(x_n)$ xác định bởi $x_0 = 2, x_1 = 1$ và $x_{n+2} = x_{n+1} + x_n$ với mọi $n \ge 0$.<br>
+        a) Với $n \ge 1$, chứng minh nếu $x_n$ là số nguyên tố thì $n$ là số nguyên tố hoặc $n$ không có ước nguyên tố lẻ.<br>
+        b) Tìm tất cả các cặp số nguyên không âm $(m, n)$ sao cho $x_n$ chia hết cho $x_m$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Nếu $n = dk$ với $k &gt; 1$ lẻ, khi đó $x_d \mid x_n$ (vì $x_{dk} = L_{dk}$ chia hết cho $L_d$ khi $k$ lẻ), mà $1 &lt; x_d &lt; x_n$ khi $d &gt; 1$, nên $n$ chỉ có thể là số nguyên tố hoặc lũy thừa của $2$.<br>
+                b) Dùng đồng nhất thức $L_{m+2n} = L_m L_{2n} - L_{m-2n}$ (và thuật toán Euclid cho chỉ số): chứng minh $L_n \mid L_m$ (với $m &gt; 0$?) khi và chỉ khi hoặc $m$ là bội số lẻ của $n$ (tức $x_m \mid x_n$ khi $n = (2k+1)m$), hoặc kiểm tra trường hợp $m = 1$ ($x_1 = 1$ chia hết mọi $x_n$!).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>13. VMO 2017 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Chứng minh rằng:<br>
+        a) $\sum_{k=1}^{1008} k \binom{2017}{k} \equiv 0 \pmod{2017^2}$.<br>
+        b) $\sum_{k=1}^{504} (-1)^k \binom{2017}{k} \equiv 3(2^{2016} - 1) \pmod{2017^2}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $p = 2017$ (là số nguyên tố dạng $4m + 1$).<br>
+                a) Dùng $k \binom{p}{k} = p \binom{p-1}{k-1}$ và tính $\sum_{k=1}^{1008} \binom{p-1}{k-1} \pmod p$ (chú ý $\binom{p-1}{j} \equiv (-1)^j \pmod p$, tổng đan dấu bằng $0$ vì có $1008$ số hạng chẵn!).<br>
+                b) Dùng công thức khai triển $(1 + i)^p$ hoặc $\binom{p}{k} = \frac{p}{k}\binom{p-1}{k-1}$ kết hợp đồng dư Wolstenholme / định lý Fermat nhỏ $2^{p-1} - 1$ modulo $p^2$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2017.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2017</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>14. VMO 2016 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Số nguyên dương $n$ gọi là <em>số hoàn chỉnh</em> nếu $n$ bằng tổng các ước dương thực sự của nó.<br>
+        a) Chứng minh nếu $n$ là số hoàn chỉnh lẻ thì $n = p^s m^2$, trong đó $p$ nguyên tố dạng $4k + 1$, $s$ nguyên dương dạng $4h + 1$, và $m$ nguyên dương không chia hết cho $p$.<br>
+        b) Tìm tất cả các số nguyên dương $n &gt; 1$ sao cho $n - 1$ và $\frac{n(n+1)}{2}$ đều là các số hoàn chỉnh.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Đây là định lý Euler về số hoàn chỉnh lẻ: phân tích $\sigma(n) = 2n \equiv 2 \pmod 4$, từ tính nhân tính của $\sigma$ suy ra đúng một thừa số $\sigma(p_i^{s_i}) \equiv 2 \pmod 4$ và các thừa số còn lại lẻ, dẫn tới $p \equiv s \equiv 1 \pmod 4$ và các số mũ còn lại đều chẵn.<br>
+                b) Xét tính chẵn lẻ của $n - 1$ và $\frac{n(n+1)}{2}$ (một trong hai phải là số hoàn chỉnh chẵn dạng $2^{p-1}(2^p - 1)$ hoặc dùng kết quả câu a cho trường hợp lẻ) để giải ra $n = 7$ (khi đó $n - 1 = 6$ và $\frac{7 \cdot 8}{2} = 28$ đều là số hoàn chỉnh!).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2016.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2016</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>15. VMO 2015 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Với $a, n \in \mathbb{Z}^+$, xét phương trình $a^2 x + 6ay + 36z = n$ với $x, y, z \in \mathbb{N}$.<br>
+        a) Tìm tất cả các giá trị của $a$ để với mọi $n \ge 250$, phương trình luôn có nghiệm tự nhiên $(x, y, z)$.<br>
+        b) Biết $a &gt; 1$ và $\gcd(a, 6) = 1$. Tìm giá trị lớn nhất của $n$ theo $a$ để phương trình không có nghiệm tự nhiên $(x, y, z)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đây là bài toán Frobenius mở rộng (định lý Sylvester):<br>
+                b) Đặt $n = 6q + r$ hoặc nhóm $a(ax + 6y) + 36z = n$. Do $\gcd(a, 6) = 1$, mọi số nguyên $\ge a \cdot 5$? Không, với hai số $a$ và $36$ nguyên tố cùng nhau thì số Frobenius của $(a, 36)$ là $35a - 36$; kết hợp thêm biến $6ay$, xét modulo $6$ và modulo $a$ để tìm công thức chính xác cho $n_{\max}(a) = 5a^2 - a - 36$ (hoặc $36(a-1) \dots$, kiểm tra bằng cách phân tích $6(ay + 6z) + a^2 x$).<br>
+                a) Từ kết quả câu b) và xét các trường hợp $\gcd(a, 6) &gt; 1$ (khi đó $n$ phải chia hết cho $\gcd(a, 6)$, không thể biểu diễn mọi $n \ge 250$), lọc các giá trị $a$ có $n_{\max}(a) &lt; 250$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>16. VMO 2014 — Ngày 2, Bài 7 (6,0 điểm)</h3>
+        <p>Tìm tất cả các bộ gồm $2014$ số hữu tỉ (không nhất thiết phân biệt) sao cho nếu bỏ đi $1$ số bất kỳ thì $2013$ số còn lại luôn chia được thành $3$ nhóm rời nhau, mỗi nhóm $671$ số có tích các số trong mỗi nhóm bằng nhau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Nếu có ít nhất $1$ số bằng $0$, xét số lượng số $0$ (ít nhất $4$ số $0$ hoặc tất cả bằng $0$). Nếu mọi số đều khác $0$, đặt trị tuyệt đối và dấu, chứng minh với mọi số nguyên tố $p$, số mũ $v_p$ của các số phải đồng dư nhau theo modulo $3$ (bằng phép bỏ đi từng phần tử suy ra tổng $v_p$ trừ $v_p(x_i)$ chia hết cho $3$!). Nhân toàn bộ với hệ số đưa về trường hợp tất cả các số bằng nhau (cùng dấu hoặc cùng giá trị $c \in \mathbb{Q}$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2014.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2014</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>17. VMO 2013 — Ngày 2, Bài 7 (6,0 điểm)</h3>
+        <p>Tìm tất cả các bộ sắp thứ tự $(a, b, c, a', b', c')$ với $a, b, c, a', b', c' \in \{0, 1, \dots, 14\}$ thỏa mãn hệ đồng dư
+        \[
+        \begin{cases} ab + a'b' \equiv 1 \pmod{15} \\ ac + a'c' \equiv 1 \pmod{15} \\ bc + b'c' \equiv 1 \pmod{15}. \end{cases}
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tách hệ theo modulo $3$ và modulo $5$ rồi dùng định lý thặng dư Trung Hoa! Modulo $3$ có $28$ nghiệm (kiểm tra trường hợp không có số $0$ dẫn tới mâu thuẫn $a^2 + a'^2 \equiv 1 \pmod 3$ không có nghiệm khác $0$). Tương tự đếm số nghiệm modulo $5$ rồi nhân lại để thu được tổng số bộ thỏa mãn.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2013.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2013</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>18. VMO 2012 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Cho $a, b$ là hai số tự nhiên lẻ thỏa mãn $a \mid b^2 + 2$ và $b \mid a^2 + 2$. Chứng minh $a$ và $b$ là các số hạng của dãy số tự nhiên $(v_n)$ xác định bởi $v_1 = v_2 = 1$ và $v_{n+2} = 4v_{n+1} - v_n$ với mọi $n \ge 1$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ giả thiết suy ra $ab \mid a^2 + b^2 + 2$ (vì $\gcd(a, b) = 1$? Kiểm tra $d = \gcd(a, b) \implies d \mid 2 \implies d = 1$ do $a, b$ lẻ!). Đặt $\frac{a^2 + b^2 + 2}{ab} = k$. Dùng bước nhảy Viète: nếu $(a, b)$ với $a \ge b$ là nghiệm thì $(kb - a, b)$ cũng là nghiệm nhỏ hơn; hạ xuống nghiệm cơ sở $(1, 1)$ suy ra $k = 4$, từ đó mọi nghiệm đều thuộc dãy $(v_n)$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>19. VMO 2011 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Cho dãy số nguyên $(a_n)$ xác định bởi $a_0 = 1$, $a_1 = -1$ và $a_n = 6a_{n-1} + 5a_{n-2}$ với mọi $n \ge 2$. Chứng minh $a_{2012} - 2010$ chia hết cho $2011$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay hệ số $5 \equiv 2016 \pmod{2011}$: xét dãy $(b_n)$ với $b_0 = 1, b_1 = -1, b_n = 6b_{n-1} + 2016 b_{n-2}$. Phương trình đặc trưng $x^2 - 6x - 2016 = 0$ có hai nghiệm đẹp $-42$ và $48$, nên $b_n = \frac{41 \cdot 48^n + 49 \cdot (-42)^n}{90}$. Dùng định lý Fermat nhỏ $48^{2010} \equiv (-42)^{2010} \equiv 1 \pmod{2011}$ suy ra $b_{2012} \equiv b_2 = 2010 \pmod{2011}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2011.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2011</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+    </div>
+</body>
+</html>

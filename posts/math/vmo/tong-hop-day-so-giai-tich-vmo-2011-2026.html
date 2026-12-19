@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng hợp Dãy số & Giải tích VMO (2011 – 2026)</title>
+
+    <meta name="post-id" content="TongHopDaySoGiaiTichVMO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+    <meta name="description" content="Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:title" content="SMP — Tổng hợp Dãy số & Giải tích VMO (2011 – 2026)">
+    <meta property="og:description" content="Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/tong-hop-day-so-giai-tich-vmo-2011-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <style>
+        details.igo-hint-clean { margin: 8px 0 18px 0; border: none; background: transparent; }
+        summary.igo-hint-trigger { list-style: none; cursor: pointer; display: inline-flex; align-items: center; padding: 3px 6px; user-select: none; color: var(--exam-bold-color, #111); width: fit-content; outline: none; }
+        summary.igo-hint-trigger::-webkit-details-marker, summary.igo-hint-trigger::marker { display: none; }
+        .igo-arrow { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7.5px; border-color: transparent transparent transparent currentColor; transition: transform 0.2s ease-in-out; margin-right: 8px; flex-shrink: 0; }
+        details.igo-hint-clean[open] .igo-arrow { transform: rotate(90deg); }
+        .igo-hint-content { padding: 8px 0 8px 16px; margin-top: 6px; border-left: 2px solid var(--border-light, #cbd5e1); font-size: 0.96rem; line-height: 1.75; color: var(--exam-text-color, #334155); }
+        body.dark-mode .igo-hint-content { border-left-color: rgba(255, 255, 255, 0.15); }
+        .igo-nav-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--accent-cyan, #0284c7) !important; text-decoration: none !important; margin: 12px 0 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng hợp Dãy số & Giải tích VMO (2011 – 2026)</h1>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 18 bài toán</p>
+        </div>
+
+        <div>
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="igo-nav-link">← Tổng quan Đề Thi VMO (2011 – 2026)</a>
+        </div>
+
+        <button class="pdf-download-btn" onclick="window.print()" title="Tải xuống hoặc In bài viết này">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải bản PDF
+        </button>
+
+        <h3>1. VMO 2026 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Với mỗi số nguyên dương $n$, xét đa thức $P_n(x) = x^{3n} - 3 \cdot 4^{n-1} x^n - 2^{3n-3}$.<br>
+        a) Chứng minh $P_n(x)$ có đúng một nghiệm thực dương, kí hiệu là $a_n$.<br>
+        b) Đặt $b_n = \frac{2 - a_n}{n}$ và $c_n = b_1 + b_2 + \cdots + b_n$. Chứng minh dãy số $(c_n)_{n=1}^{\infty}$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $P_n(0) &lt; 0$, $\lim_{x \to +\infty} P_n(x) = +\infty$, và $P_n'(x) = 3nx^{n-1}(x^{2n} - 4^{n-1})$ chỉ đổi dấu một lần trên $(0; +\infty)$ nên có duy nhất một nghiệm dương $a_n$.<br>
+                b) Nhận xét $a_n \in (0; 2)$. Đặt $x = 2\sqrt[n]{\cos\varphi}$ với $\varphi \in [0; \frac{\pi}{2}]$, phương trình $P_n(x) = 0$ quy về $\cos 3\varphi = \frac{1}{2}$, cho $a_n = 2\left(\cos\frac{\pi}{9}\right)^{1/n}$. Dùng $A^{1/n} = e^{\frac{1}{n}\ln A} \ge 1 + \frac{1}{n}\ln A$ suy ra $0 &lt; b_n &lt; -\frac{2\ln\cos(\pi/9)}{n^2}$, nên $(c_n)$ tăng và bị chặn trên.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>2. VMO 2025 — Ngày 1, Bài 1 (7,0 điểm)</h3>
+        <p>Xét đa thức $P(x) = x^4 - x^3 + x$.<br>
+        a) Chứng minh với mọi số dương $a$, đa thức $P(x) - a$ có duy nhất một nghiệm dương.<br>
+        b) Xét dãy $(a_n)$ với $a_1 = \frac{1}{3}$ và $a_{n+1}$ là nghiệm dương của $P(x) - a_n$ ($n \ge 1$). Chứng minh $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Trên $[0; +\infty)$, $P'(x) = 4x^3 - 3x^2 + 1 = x^2(4x - 3) + 1 &gt; 0$ (đạt cực tiểu $1 - \frac{27}{64} &gt; 0$ tại $x = \frac{1}{2}$), nên $P$ đồng biến ngặt từ $0$ lên $+\infty$. Do đó $P(x) = a$ có duy nhất nghiệm dương.<br>
+                b) Vì $P(x) &lt; x$ với $x \in (0; 1)$ và $P(a_{n+1}) = a_n$, ta có $0 &lt; a_n &lt; a_{n+1} &lt; 1$. Vậy $(a_n)$ tăng và bị chặn trên bởi $1$, suy ra $\lim a_n = 1$ (nghiệm dương của $P(x) = x$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2023 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Xét dãy số $(a_n)$ thỏa mãn $a_1 = \frac{1}{2}$, $a_{n+1} = \sqrt[3]{3a_{n+1} - a_n}$ và $0 \le a_n \le 1$ với mọi $n \ge 1$.<br>
+        a) Chứng minh $(a_n)$ được xác định duy nhất và có giới hạn hữu hạn.<br>
+        b) Cho dãy $(b_n)$ xác định bởi $b_n = (1 + 2a_1)(1 + 2^2 a_2)\cdots(1 + 2^n a_n)$ với mọi $n \ge 1$. Chứng minh $(b_n)$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Hàm $g(x) = x^3 - 3x$ giảm ngặt trên $[0; 1]$ từ $0$ xuống $-2$, nên với mỗi $a_n \in [0; 1]$ có duy nhất $a_{n+1} \in [0; 1]$ thỏa $a_{n+1}^3 - 3a_{n+1} = -a_n$. Do $a_{n+1} \le \frac{a_n}{3 - a_{n+1}^2} \le \frac{a_n}{2}$ nên $(a_n)$ giảm về $0$.<br>
+                b) Từ $a_n \le \frac{1}{2^n}$, ta có $2^n a_n$ giảm và bị chặn (thực tế $a_{n+1} \approx \frac{a_n}{3}$ nên $\sum 2^n a_n$ hội tụ), do đó tích vô hạn $\prod (1 + 2^n a_n)$ hội tụ.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2023.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2023</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2022 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho số thực $a \ge 0$ và dãy số $(u_n)$ xác định bởi $u_1 = 6$ và
+        \[
+        u_{n+1} = \frac{2n + a}{n} + \sqrt{\frac{n + a}{n} u_n + 4}, \quad \forall n \ge 1.
+        \]
+        a) Với $a = 0$, chứng minh $(u_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
+        b) Với mọi $a \ge 0$, chứng minh $(u_n)$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Khi $a = 0$, bằng quy nạp ta có $6 = u_1 \ge u_n \ge u_{n+1} \ge 4$, nên $\lim u_n = l \in [4, 6]$ thỏa $l = 2 + \sqrt{l + 4} \implies l = 5$.<br>
+                b) Đặt $k_0 = \lfloor a \rfloor + 1$ và $M = \max\{u_1, \dots, u_{k_0}, 8\}$. Chứng minh $4 \le u_n \le M$ với mọi $n \ge 1$, rồi xét hai trường hợp: hoặc tồn tại $n_0 \ge k_0$ để $u_{n_0} \ge u_{n_0+1}$ (khi đó dãy giảm từ $n_0$ trở đi), hoặc dãy tăng từ $k_0$ trở đi.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>5. VMO 2021 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số thực $(x_n)$ có $x_1 \in \left(0, \frac{1}{2}\right)$ và $x_{n+1} = 3x_n^2 - 2nx_n^3$ với mọi $n \ge 1$.<br>
+        a) Chứng minh $\lim x_n = 0$.<br>
+        b) Đặt $y_n = x_1 + 2x_2 + \cdots + n x_n$. Chứng minh $(y_n)$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Bằng quy nạp chứng minh $0 &lt; x_n &lt; \frac{1}{n+1}$ (hoặc $0 &lt; x_{n+1} &lt; \frac{3}{4} x_n$ từ $x_n &lt; \frac{1}{2}$), suy ra $\lim x_n = 0$.<br>
+                b) Từ $x_{n+1} \le 3x_n^2$ và $x_n$ giảm nhanh theo cấp số nhân (hoặc $x_n \le c \cdot q^n$ với $q \in (0, 1)$), chuỗi $\sum n x_n$ hội tụ theo tiêu chuẩn D'Alembert.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2021 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Cho đa thức $P(x) = a_{21}x^{21} + a_{20}x^{20} + \cdots + a_1 x + a_0$ có các hệ số thuộc $[1011, 2021]$. Biết $P(x)$ có nghiệm nguyên và $c &gt; 0$ sao cho $|a_{k+2} - a_k| \le c$ với mọi $k \in \{0, 1, \dots, 19\}$.<br>
+        a) Chứng minh $P(x)$ có đúng một nghiệm nguyên.<br>
+        b) Chứng minh $\sum_{k=0}^{10} (a_{2k+1} - a_{2k})^2 \le 440c^2$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Mọi hệ số dương nên nghiệm nguyên phải âm, mà với $x \le -2$ thì $|a_{21}x^{21}|$ hoặc giá trị $P(x)$ không thể triệt tiêu? Thực tế vì $a_k \in [1011, 2021]$, $x = -1$ là nghiệm nguyên duy nhất có thể! (Nếu $x \le -2$, phân tích $a_{2k+1} x + a_{2k} &lt; 0$ với $x \le -2$ vì $2 a_{2k+1} \ge 2022 &gt; 2021 \ge a_{2k}$).<br>
+                b) Vì $P(-1) = 0 \implies \sum_{k=0}^{10} (a_{2k+1} - a_{2k}) = 0$. Đặt $d_k = a_{2k+1} - a_{2k}$; từ $|a_{k+2} - a_k| \le c$ suy ra $|d_{k+1} - d_k| \le 2c$, dùng bất đẳng thức Abel / Cauchy-Schwarz cho dãy có tổng bằng $0$ và hiệu liên tiếp bị chặn.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>7. VMO 2020 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 1$ và $x_{n+1} = x_n + 3\sqrt{x_n} + \frac{n}{\sqrt{x_n}}$ với mọi $n \ge 1$.<br>
+        a) Chứng minh $\lim_{n \to +\infty} \frac{n}{x_n} = 0$.<br>
+        b) Tính $\lim_{n \to +\infty} \frac{n^2}{x_n}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Dùng AM-GM: $x_{n+1} - x_n \ge 2\sqrt{3n}$, suy ra $x_n \ge c \cdot n\sqrt{n}$, nên $\frac{n}{x_n} \to 0$.<br>
+                b) Đặt $x_n = c_n n^2$ hoặc áp dụng định lý Stolz-Cesàro cho $\frac{x_n}{n^2}$: xét $\sqrt{x_{n+1}} - \sqrt{x_n} = \frac{3\sqrt{x_n} + n/\sqrt{x_n}}{\sqrt{x_{n+1}} + \sqrt{x_n}} \to \frac{3}{2}$, suy ra $\frac{\sqrt{x_n}}{n} \to \frac{3}{2}$, vậy $\lim \frac{n^2}{x_n} = \frac{4}{9}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2020.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2020</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>8. VMO 2019 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho hàm số liên tục $f : \mathbb{R} \to (0; +\infty)$ thỏa mãn $\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = 0$.<br>
+        a) Chứng minh $f(x)$ đạt giá trị lớn nhất trên $\mathbb{R}$.<br>
+        b) Chứng minh tồn tại hai dãy $(x_n), (y_n)$ với $x_n &lt; y_n$ ($\forall n \ge 1$) sao cho chúng cùng hội tụ tới một giới hạn và thỏa mãn $f(x_n) = f(y_n)$ với mọi $n$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chọn $a &lt; 0 &lt; b$ sao cho $f(x) &lt; f(0)$ ngoài $[a; b]$, rồi áp dụng định lý Weierstrass trên đoạn $[a; b]$.<br>
+                b) Gọi $c$ là điểm đạt cực đại $M$. Nếu tồn tại đoạn $[A; B]$ chứa $c$ sao cho $f(x) &lt; M$ với mọi $x \in [A; B] \setminus \{c\}$, dùng định lý giá trị trung gian liên tiếp chọn $x_n &lt; c &lt; y_n$ với $f(x_n) = f(y_n) \to M$ (hoặc trích dãy con hội tụ về $c$). Nếu ngược lại, xét tập điểm đạt giá trị $M$ để chọn $x_n &lt; y_n$ cùng tiến về một điểm biên của tập đó.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>9. VMO 2019 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Xét đa thức $f(x) = x^2 - \alpha x + 1$ với $\alpha \in \mathbb{R}$.<br>
+        a) Khi $\alpha = \frac{\sqrt{15}}{2}$, hãy viết $f(x)$ thành thương của hai đa thức có các hệ số không âm.<br>
+        b) Tìm tất cả các giá trị $\alpha$ để $f(x)$ viết được thành thương của hai đa thức có các hệ số không âm.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Nhân liên tiếp với $(x^2 + \frac{\sqrt{15}}{2}x + 1)$, rồi $(x^4 + \frac{7}{4}x^2 + 1)$ và $(x^8 + \frac{17}{16}x^4 + 1)$ để thu được tử thức $x^{16} + \frac{223}{256}x^8 + 1$ có mọi hệ số dương.<br>
+                b) Thay $x = 1$ vào $P(x) = Q(x) f(x)$ suy ra $2 - \alpha &gt; 0 \implies \alpha &lt; 2$. Ngược lại với mọi $\alpha &lt; 2$, đặt $u_0 = \alpha$ và $u_{n+1} = 2 - u_n^2$ (hoặc dùng $\alpha = 2\cos\theta$), dãy $(u_n)$ sẽ nhận giá trị âm sau hữu hạn bước, chứng tỏ quá trình nhân liên hợp kết thúc!</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>10. VMO 2018 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 2$ và $x_{n+1} = \sqrt{x_n + 8} - \sqrt{x_n + 3}$ với mọi $n \ge 1$.<br>
+        a) Chứng minh $(x_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
+        b) Với mỗi số nguyên dương $n$, chứng minh $n \le x_1 + x_2 + \cdots + x_n \le n + 1$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Hàm $f(x) = \sqrt{x + 8} - \sqrt{x + 3}$ nghịch biến trên $[0; +\infty)$ và có điểm bất động duy nhất $x = 1$. Dùng ánh xạ co $|x_{n+1} - 1| \le q |x_n - 1|$ (hoặc chia dãy chẵn, lẻ đơn điệu) để chứng minh $\lim x_n = 1$.<br>
+                b) Dùng quy nạp chứng minh tính chất: nếu $x_n &gt; 1$ thì $x_{n+1} &lt; 1$ và $x_n + x_{n+1} &gt; 2$; nếu $x_n &lt; 1$ thì $x_{n+1} &gt; 1$ và $x_n + x_{n+1} &lt; 2$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>11. VMO 2017 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho số thực $a$ và dãy số $(u_n)$ xác định bởi $u_1 = a$ và $u_{n+1} = \frac{1}{2} + \sqrt{\frac{2n + 3}{n + 1} u_n + \frac{1}{4}}$ với mọi $n \in \mathbb{N}^*$.<br>
+        a) Khi $a = 5$, chứng minh $(u_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
+        b) Tìm tất cả các giá trị của $a$ để dãy $(u_n)$ xác định và có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Khi $n \to \infty$, $\frac{2n+3}{n+1} \to 2$, dãy giới hạn thỏa $l = \frac{1}{2} + \sqrt{2l + \frac{1}{4}} \implies l = 3$. Chứng minh $|u_{n+1} - 3| \le \frac{5}{6}|u_n - 3| + \frac{6}{5(n+1)}$ để suy ra $\lim u_n = 3$.<br>
+                b) Điều kiện xác định dẫn đến $u_2$ tồn tại ($2a + \frac{1}{4} \ge 0$? thực tế $u_1$ chỉ cần $\frac{5}{2}a + \frac{1}{4} \ge 0$ và các số hạng sau dương); kiểm tra nghiệm $a$ thỏa mãn điều kiện xác định và hội tụ về $3$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2017.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2017</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>12. VMO 2016 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>a) Cho dãy số $(a_n)$ xác định bởi $a_n = \ln(2n^2 + 1) - \ln(n^2 + n + 1)$ ($n \ge 1$). Chứng minh chỉ có hữu hạn số $n$ sao cho $\{a_n\} &lt; \frac{1}{2}$ (với $\{x\}$ là phần lẻ của $x$).<br>
+        b) Cho dãy số $(b_n)$ xác định bởi $b_n = \ln(2n^2 + 1) + \ln(n^2 + n + 1)$ ($n \ge 1$). Chứng minh tồn tại vô hạn số $n$ sao cho $\{b_n\} &lt; \frac{1}{2016}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Nhận xét $\lim_{n \to \infty} a_n = \ln 2 \approx 0{,}693 \in (\frac{1}{2}; 1)$, nên từ một chỉ số $N$ trở đi $a_n \in (\frac{1}{2}; 1)$, suy ra $\{a_n\} = a_n &gt; \frac{1}{2}$.<br>
+                b) Ta có $\lim b_n = +\infty$, $b_n$ tăng và $\lim(b_{n+1} - b_n) = 0$. Do đó khoảng cách giữa các số hạng liên tiếp tiến về $0$, nên dãy $(b_n)$ chắc chắn rơi vào các khoảng $[k; k + \frac{1}{2016})$ vô hạn lần khi $k$ đủ lớn!</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2016.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2016</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>13. VMO 2015 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho $a \ge 0$ và dãy số $(u_n)$ xác định bởi $u_1 = 3$ và $u_{n+1} = \frac{1}{2}u_n + \frac{n^2}{4n^2 + a}\sqrt{u_n^2 + 3}$ với mọi $n \ge 1$.<br>
+        a) Với $a = 0$, chứng minh $(u_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
+        b) Với mọi $a \in [0; 1]$, chứng minh $(u_n)$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Khi $a = 0$, $u_{n+1} = \frac{1}{2}u_n + \frac{1}{4}\sqrt{u_n^2 + 3}$, chứng minh $1 &lt; u_{n+1} &lt; u_n \le 3$ bằng quy nạp, suy ra $\lim u_n = 1$.<br>
+                b) Dùng bất đẳng thức $|u_{n+1} - 1| \le q |u_n - 1| + \varepsilon_n$ với $q \in (0, 1)$ và $\varepsilon_n \to 0$ (do $\frac{n^2}{4n^2 + a} \to \frac{1}{4}$), suy ra $\lim u_n = 1$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>14. VMO 2015 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Cho dãy đa thức $f_n(x)$ xác định bởi $f_0(x) = 2$, $f_1(x) = 3x$ và $f_n(x) = 3x f_{n-1}(x) + (1 - x - 2x^2)f_{n-2}(x)$ với mọi $n \ge 2$. Tìm tất cả các số nguyên dương $n$ để $f_n(x)$ chia hết cho $x^3 - x^2 + x$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giải phương trình đặc trưng $t^2 - 3xt - (1 - x - 2x^2) = 0$ có hai nghiệm $2x - 1$ và $x + 1$, suy ra $f_n(x) = (2x - 1)^n + (x + 1)^n$. Cần $f_n(x)$ chia hết cho $x(x^2 - x + 1)$: tại $x = 0$ cần $(-1)^n + 1 = 0 \implies n$ lẻ; tại nghiệm phức $\omega$ của $x^2 - x + 1 = 0$ ($\omega^3 = -1$, $2\omega - 1 = \sqrt{3}i\dots$, kiểm tra môđun $|2\omega - 1| = \sqrt{3} \neq 1 = |\omega + 1|$!), suy ra $(2\omega - 1)^n + (\omega + 1)^n = 0$ vô nghiệm với mọi $n \ge 1$! Vậy không có $n$ thỏa mãn (hoặc kiểm tra kỹ $f_n(\omega)$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>15. VMO 2014 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho hai dãy số dương $(x_n), (y_n)$ xác định bởi $x_1 = 1$, $y_1 = \sqrt{3}$ và
+        \[
+        \begin{cases} x_{n+1} y_{n+1} - x_n = 0 \\ x_{n+1}^2 + y_n = 2 \end{cases} \quad (\forall n \ge 1).
+        \]
+        Chứng minh hai dãy số trên hội tụ và tìm giới hạn của chúng.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $y_n = 2 - x_{n+1}^2 &gt; 0$ và $x_{n+1} = \sqrt{2 - y_n}$, kiểm tra quy nạp $x_n \in (0, \sqrt{2})$ và $y_n \in (0, 2)$. Rút $y_n$ theo $x_n$ thu được $x_{n+1}^2 + \frac{x_{n-1}}{x_n} = 2$ (hoặc chứng minh $x_{2k+1}$ và $x_{2k}$ đơn điệu ngược chiều và hội tụ về cùng giới hạn $1$), suy ra $\lim x_n = \lim y_n = 1$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2014.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2014</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>16. VMO 2013 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Cho dãy số thực $(a_n)$ xác định bởi $a_1 = 1$ và $a_{n+1} = 3 - \frac{a_n + 2}{2^{a_n}}$ với mọi $n \ge 1$. Chứng minh dãy $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét $f(x) = 3 - \frac{x + 2}{2^x}$ trên $[1; 3]$: đạo hàm $f'(x) = \frac{(x+2)\ln 2 - 1}{2^x} &gt; 0$ với $x \ge 1$, nên $f$ đồng biến. Vì $a_2 = 3 - \frac{3}{2} = \frac{3}{2} &gt; a_1 = 1$ và $f(x) &lt; 3$, suy ra $(a_n)$ tăng ngặt và bị chặn trên bởi $3$. Giải phương trình giới hạn $l = 3 - \frac{l + 2}{2^l}$ thu được nghiệm duy nhất $l = 2$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2013.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2013</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>17. VMO 2012 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số thực $(x_n)$ xác định bởi $x_1 = 3$ và $x_n = \frac{n + 2}{3n}(x_{n-1} + 2)$ với mọi $n \ge 2$. Chứng minh dãy $(x_n)$ có giới hạn hữu hạn khi $n \to +\infty$ và tính giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chú ý $\frac{n+2}{3n} \to \frac{1}{3}$, nên giới hạn dự đoán là $l = \frac{1}{3}(l + 2) \implies l = 1$. Chứng minh bằng quy nạp $x_n &gt; 1$ và xét hiệu $x_n - 1 = \frac{n+2}{3n}(x_{n-1} - 1) + \frac{4 - n}{3n}$, hoặc viết $x_n - 1 \le \frac{5}{9}(x_{n-1} - 1)$ với $n \ge 4$ (hoặc tính công thức trực tiếp bằng cách nhân $n(n+1)3^n$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>18. VMO 2011 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 1$ và $x_n = \frac{2n}{(n - 1)^2} \sum_{i=1}^{n-1} x_i$ với mọi $n \ge 2$. Chứng minh dãy $y_n = x_{n+1} - x_n$ có giới hạn hữu hạn khi $n \to +\infty$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $\sum_{i=1}^{n-1} x_i = \frac{(n-1)^2}{2n} x_n$, rút ra công thức truy hồi $x_{n+1} = \frac{(n+1)(n^2+1)}{n^3} x_n$, suy ra $y_n = x_{n+1} - x_n = \frac{n^2 + n + 1}{n^3} x_n$. Bằng quy nạp chứng minh $x_n \le 4(n - 1)$ với mọi $n \ge 2$, rồi kiểm tra $(y_n)$ tăng và bị chặn trên bởi $4$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2011.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2011</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+    </div>
+</body>
+</html>

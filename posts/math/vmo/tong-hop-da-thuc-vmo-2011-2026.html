@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng hợp Đa thức VMO (2011 – 2026)</title>
+
+    <meta name="post-id" content="TongHopDaThucVMO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+    <meta name="description" content="Tuyển tập các bài toán Đa thức trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:title" content="SMP — Tổng hợp Đa thức VMO (2011 – 2026)">
+    <meta property="og:description" content="Tuyển tập các bài toán Đa thức trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/tong-hop-da-thuc-vmo-2011-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <style>
+        details.igo-hint-clean { margin: 8px 0 18px 0; border: none; background: transparent; }
+        summary.igo-hint-trigger { list-style: none; cursor: pointer; display: inline-flex; align-items: center; padding: 3px 6px; user-select: none; color: var(--exam-bold-color, #111); width: fit-content; outline: none; }
+        summary.igo-hint-trigger::-webkit-details-marker, summary.igo-hint-trigger::marker { display: none; }
+        .igo-arrow { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7.5px; border-color: transparent transparent transparent currentColor; transition: transform 0.2s ease-in-out; margin-right: 8px; flex-shrink: 0; }
+        details.igo-hint-clean[open] .igo-arrow { transform: rotate(90deg); }
+        .igo-hint-content { padding: 8px 0 8px 16px; margin-top: 6px; border-left: 2px solid var(--border-light, #cbd5e1); font-size: 0.96rem; line-height: 1.75; color: var(--exam-text-color, #334155); }
+        body.dark-mode .igo-hint-content { border-left-color: rgba(255, 255, 255, 0.15); }
+        .igo-nav-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--accent-cyan, #0284c7) !important; text-decoration: none !important; margin: 12px 0 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng hợp Đa thức VMO (2011 – 2026)</h1>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Đa thức trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 14 bài toán</p>
+        </div>
+
+        <div>
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="igo-nav-link">← Tổng quan Đề Thi VMO (2011 – 2026)</a>
+        </div>
+
+        <button class="pdf-download-btn" onclick="window.print()" title="Tải xuống hoặc In bài viết này">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải bản PDF
+        </button>
+
+        <h3>1. VMO 2026 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Với mỗi số nguyên dương $n$, xét đa thức $P_n(x) = x^{3n} - 3 \cdot 4^{n-1} x^n - 2^{3n-3}$.<br>
+        a) Chứng minh $P_n(x)$ có đúng một nghiệm thực dương, kí hiệu là $a_n$.<br>
+        b) Đặt $b_n = \frac{2 - a_n}{n}$ và $c_n = b_1 + b_2 + \cdots + b_n$. Chứng minh dãy số $(c_n)_{n=1}^{\infty}$ có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $P_n(0) &lt; 0$, $\lim_{x \to +\infty} P_n(x) = +\infty$, và $P_n'(x) = 3nx^{n-1}(x^{2n} - 4^{n-1})$ chỉ đổi dấu một lần trên $(0; +\infty)$ nên có duy nhất một nghiệm dương $a_n$.<br>
+                b) Nhận xét $a_n \in (0; 2)$. Đặt $x = 2\sqrt[n]{\cos\varphi}$ với $\varphi \in [0; \frac{\pi}{2}]$, phương trình $P_n(x) = 0$ quy về $\cos 3\varphi = \frac{1}{2}$, cho $a_n = 2\left(\cos\frac{\pi}{9}\right)^{1/n}$. Dùng $A^{1/n} = e^{\frac{1}{n}\ln A} \ge 1 + \frac{1}{n}\ln A$ suy ra $0 &lt; b_n &lt; -\frac{2\ln\cos(\pi/9)}{n^2}$, nên $(c_n)$ tăng và bị chặn trên.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>2. VMO 2026 — Ngày 2, Bài 6 (6,0 điểm)</h3>
+        <p>a) Tìm số nghiệm thực dương phân biệt của đa thức $Q(x) = x^3 - 5x^2 + 4x - 1$.<br>
+        b) Cho các số nguyên $a, b, c, d$ sao cho đa thức $P(x) = ax^3 + bx^2 + cx + d$ có $3$ nghiệm thực dương phân biệt và không có nghiệm hữu tỉ. Tìm giá trị nhỏ nhất của $S = |a| + |b| + |c| + |d|$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Xét $R(x) = -x^3 Q(1/x) = x^3 - 4x^2 + 5x - 1$. Cực trị của $R$ tại $x = 1$ và $x = \frac{5}{3}$ đều dương, $R(0) = -1 &lt; 0$, nên $R(x)$ và $Q(x)$ đều có duy nhất $1$ nghiệm thực dương.<br>
+                b) Chuẩn hóa $a &gt; 0$ và đặt $A = a, B = -b, C = c, D = -d &gt; 0$. Từ định lý Viète cho $3$ nghiệm dương phân biệt $r, s, t$ suy ra $3AC &lt; B^2$, $3BD &lt; C^2$ và $9AD &lt; BC$. Xét $S \le 12$ dẫn tới $AD \in \{1, 2\}$; thử từng trường hợp đều loại do không đủ $3$ nghiệm dương phân biệt hoặc có nghiệm hữu tỉ $x = 1$. Với $(A, B, C, D) = (1, 5, 6, 1)$, tức $P(x) = x^3 - 5x^2 + 6x - 1$, đa thức có $3$ nghiệm dương phân biệt và bất khả quy theo dấu hiệu $P(\pm 1) \neq 0$, nên $S_{\min} = 13$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2025 — Ngày 1, Bài 1 (7,0 điểm)</h3>
+        <p>Xét đa thức $P(x) = x^4 - x^3 + x$.<br>
+        a) Chứng minh với mọi số dương $a$, đa thức $P(x) - a$ có duy nhất một nghiệm dương.<br>
+        b) Xét dãy $(a_n)$ với $a_1 = \frac{1}{3}$ và $a_{n+1}$ là nghiệm dương của $P(x) - a_n$ ($n \ge 1$). Chứng minh $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Trên $[0; +\infty)$, $P'(x) = 4x^3 - 3x^2 + 1 = x^2(4x - 3) + 1 &gt; 0$ (đạt cực tiểu $1 - \frac{27}{64} &gt; 0$ tại $x = \frac{1}{2}$), nên $P$ đồng biến ngặt từ $0$ lên $+\infty$. Do đó $P(x) = a$ có duy nhất nghiệm dương.<br>
+                b) Vì $P(x) &lt; x$ với $x \in (0; 1)$ và $P(a_{n+1}) = a_n$, ta có $0 &lt; a_n &lt; a_{n+1} &lt; 1$. Vậy $(a_n)$ tăng và bị chặn trên bởi $1$, suy ra $\lim a_n = 1$ (nghiệm dương của $P(x) = x$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2025 — Ngày 2, Bài 6 (6,0 điểm)</h3>
+        <p>Cho các số thực không âm $a, b, c$ thỏa mãn $a + b + c = 3$. Chứng minh rằng
+        \[
+        \sqrt{3a^2 + 4bc + b + c} + \sqrt{3b^2 + 4ca + c + a} + \sqrt{3c^2 + 4ab + a + b} \ge 9.
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay $b + c = 3 - a$, biểu thức dưới căn đầu tiên là $3a^2 + 4bc + 3 - a$. Có thể sử dụng bất đẳng thức Holder $(\sum \sqrt{u_a})^2 (\sum u_a (k + \dots)) \ge \dots$ hoặc đánh giá tuyến tính / đồng bậc hóa bằng $a + b + c = 3$ để đưa về bất đẳng thức đa thức đối xứng bậc 3, 4 (chú ý dấu bằng xảy ra tại $a = b = c = 1$ và các điểm biên như $(3, 0, 0)$ hay $(1.5, 1.5, 0)$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>5. VMO 2024 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Tìm tất cả các đa thức $P(x), Q(x)$ hệ số thực sao cho với mọi số thực $a$ thì $P(a)$ là nghiệm của phương trình
+        \[
+        x^{2023} + Q(a) x^2 + (a^{2024} + a)x + a^3 + 2025a = 0.
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét bậc $\deg P$: nếu $\deg P \ge 2$ thì bậc của $P(a)^{2023}$ lớn hơn hẳn các hạng tử còn lại (trừ khi $Q$ triệt tiêu nó, nhưng khi $a \to \infty$ thì $\deg Q$ cũng phải rất lớn và kéo theo điều kiện chia hết). Phân tích bậc theo $a$ cho thấy $\deg P \le 1$, đặt $P(x) = mx + c$ rồi thay vào đồng nhất thức để tìm $P(x)$ và $Q(x)$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2024 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Với mỗi đa thức $P(x)$, đặt $P_1(x) = P(x)$ và $P_{n+1}(x) = P(P_n(x))$ với mọi $n \ge 1$. Cho số thực $a &gt; 2$. Tồn tại hay không đa thức $P(x)$ hệ số thực sao cho với mọi $t \in (-a; a)$, phương trình $P_{2024}(x) = t$ có đúng $2^{2024}$ nghiệm thực phân biệt?</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Có tồn tại! Chọn $P(x) = x^2 - a$ (với $a &gt; 2$). Bằng quy nạp chứng minh với mọi $n \ge 1$ và mọi $t \in (-a; a)$, phương trình $P_n(x) = t$ có đúng $2^n$ nghiệm thực phân biệt thuộc $(-a; a)$ vì $-a &lt; -\sqrt{a + t} &lt; 0 &lt; \sqrt{a + t} &lt; a$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>7. VMO 2022 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Cho $P(x)$ và $Q(x)$ là hai đa thức khác hằng có các hệ số nguyên không âm, trong đó mọi hệ số của $P(x)$ đều không vượt quá $2021$ còn $Q(x)$ có ít nhất một hệ số lớn hơn $2021$. Giả sử $P(2022) = Q(2022)$ và $P(x), Q(x)$ có chung nghiệm hữu tỉ $\frac{p}{q} \neq 0$ ($\gcd(p, q) = 1$). Chứng minh $|p| + n|q| \le Q(n) - P(n)$ với mọi $n = 1, 2, \dots, 2021$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $Q(2022) = P(2022)$ và quy tắc chuyển cơ số $2022$ (thay $2022 x^k$ thành $x^{k+1}$ làm giảm tổng hệ số nhưng giữ nguyên giá trị tại $2022$), sau hữu hạn bước biến đổi từ $Q$ thu được đa thức có mọi hệ số $\le 2021$, trùng với $P(x)$, nên $Q(n) &gt; P(n)$ với mọi $1 \le n \le 2021$. Vì $p &gt; 0, q &lt; 0$ nên $|p| + n|q| = p - nq$, và $p - nq$ là ước của $P(n)$ lẫn $Q(n)$, suy ra $p - nq \mid Q(n) - P(n) &gt; 0$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>8. VMO 2021 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Cho đa thức $P(x) = a_{21}x^{21} + a_{20}x^{20} + \cdots + a_1 x + a_0$ có các hệ số thuộc $[1011, 2021]$. Biết $P(x)$ có nghiệm nguyên và $c &gt; 0$ sao cho $|a_{k+2} - a_k| \le c$ với mọi $k \in \{0, 1, \dots, 19\}$.<br>
+        a) Chứng minh $P(x)$ có đúng một nghiệm nguyên.<br>
+        b) Chứng minh $\sum_{k=0}^{10} (a_{2k+1} - a_{2k})^2 \le 440c^2$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Mọi hệ số dương nên nghiệm nguyên phải âm, mà với $x \le -2$ thì $|a_{21}x^{21}|$ hoặc giá trị $P(x)$ không thể triệt tiêu? Thực tế vì $a_k \in [1011, 2021]$, $x = -1$ là nghiệm nguyên duy nhất có thể! (Nếu $x \le -2$, phân tích $a_{2k+1} x + a_{2k} &lt; 0$ với $x \le -2$ vì $2 a_{2k+1} \ge 2022 &gt; 2021 \ge a_{2k}$).<br>
+                b) Vì $P(-1) = 0 \implies \sum_{k=0}^{10} (a_{2k+1} - a_{2k}) = 0$. Đặt $d_k = a_{2k+1} - a_{2k}$; từ $|a_{k+2} - a_k| \le c$ suy ra $|d_{k+1} - d_k| \le 2c$, dùng bất đẳng thức Abel / Cauchy-Schwarz cho dãy có tổng bằng $0$ và hiệu liên tiếp bị chặn.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>9. VMO 2019 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Với mỗi đa thức $f(x) = a_0 + a_1 x + \cdots + a_n x^n$, đặt $\Gamma(f(x)) = a_0^2 + a_1^2 + \cdots + a_n^2$. Cho $P(x) = (x + 1)(x + 2)\cdots(x + 2020)$. Chứng minh tồn tại ít nhất $2019$ đa thức đôi một phân biệt $Q_k(x)$ ($1 \le k \le 2^{2019}$) hệ số dương thỏa mãn $\deg Q_k(x) = 2020$ và $\Gamma(Q_k(x)^n) = \Gamma(P(x)^n)$ với mọi $n \in \mathbb{Z}^+$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chú ý $\Gamma(f(x))$ chính là hệ số tự do của $f(x) f(1/x)$. Nếu đổi dấu hoặc đảo ngược một thừa số $(x + r)$ thành $(rx + 1)$ thì $(x+r)(1/x+r) = (rx+1)(r/x+1)$ nên biểu thức $f(x)f(1/x)$ không đổi! Với $2019$ thừa số $(x + 2), \dots, (x + 2020)$, mỗi thừa số có thể thay bằng $(kx + 1)$ để tạo $2^{2019}$ đa thức $Q_k(x)$ phân biệt.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>10. VMO 2019 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Xét đa thức $f(x) = x^2 - \alpha x + 1$ với $\alpha \in \mathbb{R}$.<br>
+        a) Khi $\alpha = \frac{\sqrt{15}}{2}$, hãy viết $f(x)$ thành thương của hai đa thức có các hệ số không âm.<br>
+        b) Tìm tất cả các giá trị $\alpha$ để $f(x)$ viết được thành thương của hai đa thức có các hệ số không âm.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Nhân liên tiếp với $(x^2 + \frac{\sqrt{15}}{2}x + 1)$, rồi $(x^4 + \frac{7}{4}x^2 + 1)$ và $(x^8 + \frac{17}{16}x^4 + 1)$ để thu được tử thức $x^{16} + \frac{223}{256}x^8 + 1$ có mọi hệ số dương.<br>
+                b) Thay $x = 1$ vào $P(x) = Q(x) f(x)$ suy ra $2 - \alpha &gt; 0 \implies \alpha &lt; 2$. Ngược lại với mọi $\alpha &lt; 2$, đặt $u_0 = \alpha$ và $u_{n+1} = 2 - u_n^2$ (hoặc dùng $\alpha = 2\cos\theta$), dãy $(u_n)$ sẽ nhận giá trị âm sau hữu hạn bước, chứng tỏ quá trình nhân liên hợp kết thúc!</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>11. VMO 2017 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Tồn tại hay không đa thức $P(x)$ với hệ số nguyên thỏa mãn
+        \[
+        P(1 + \sqrt[3]{2}) = 1 + \sqrt[3]{2} \quad \text{và} \quad P(1 + \sqrt{5}) = 2 + 3\sqrt{5}?
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Không tồn tại! Vì $P(x) - x$ nhận $1 + \sqrt[3]{2}$ làm nghiệm nên $(x - 1)^3 - 2 \mid P(x) - x$ trong $\mathbb{Z}[x]$. Thay $x = 1 + \sqrt{5}$ vào suy ra $(\sqrt{5})^3 - 2 = 5\sqrt{5} - 2$ phải chia hết $(P(1 + \sqrt{5}) - (1 + \sqrt{5})) = 1 + 2\sqrt{5}$ trong vành $\mathbb{Z}[\sqrt{5}]$, điều này vô lý khi lấy chuẩn (norm): $N(5\sqrt{5} - 2) = |4 - 125| = 121$ không chia hết $N(1 + 2\sqrt{5}) = |1 - 20| = 19$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2017.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2017</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>12. VMO 2015 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Cho dãy đa thức $f_n(x)$ xác định bởi $f_0(x) = 2$, $f_1(x) = 3x$ và $f_n(x) = 3x f_{n-1}(x) + (1 - x - 2x^2)f_{n-2}(x)$ với mọi $n \ge 2$. Tìm tất cả các số nguyên dương $n$ để $f_n(x)$ chia hết cho $x^3 - x^2 + x$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giải phương trình đặc trưng $t^2 - 3xt - (1 - x - 2x^2) = 0$ có hai nghiệm $2x - 1$ và $x + 1$, suy ra $f_n(x) = (2x - 1)^n + (x + 1)^n$. Cần $f_n(x)$ chia hết cho $x(x^2 - x + 1)$: tại $x = 0$ cần $(-1)^n + 1 = 0 \implies n$ lẻ; tại nghiệm phức $\omega$ của $x^2 - x + 1 = 0$ ($\omega^3 = -1$, $2\omega - 1 = \sqrt{3}i\dots$, kiểm tra môđun $|2\omega - 1| = \sqrt{3} \neq 1 = |\omega + 1|$!), suy ra $(2\omega - 1)^n + (\omega + 1)^n = 0$ vô nghiệm với mọi $n \ge 1$! Vậy không có $n$ thỏa mãn (hoặc kiểm tra kỹ $f_n(\omega)$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>13. VMO 2014 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Cho đa thức $P(x) = (x^2 - 7x + 6)^{2n} + 13$ với $n \in \mathbb{Z}^+$. Chứng minh $P(x)$ không thể biểu diễn được dưới dạng tích của $n + 1$ đa thức khác hằng với hệ số nguyên.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử $P(x) = Q_1(x)\cdots Q_{n+1}(x)$. Do $P(x) &gt; 0$ trên $\mathbb{R}$ nên các $Q_i(x)$ đều bậc chẵn $\ge 2$ và có thể chọn $Q_i(x) &gt; 0$ với mọi $x \in \mathbb{R}$. Thay $x = 1$ và $x = 6$ (là hai nghiệm của $x^2 - 7x + 6 = 0$), ta có $\prod Q_i(1) = \prod Q_i(6) = 13$ (số nguyên tố!). Suy ra $n$ đa thức bằng $1$ tại cả $x = 1$ và $x = 6$; dùng định lý chia đa thức cho $Q_i(x) - 1 = (x - 1)(x - 6) R_i(x)$ và xét tại một giá trị nguyên khác (như $x = 2, 3, 4, 5$) để suy ra mâu thuẫn.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2014.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2014</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>14. VMO 2011 — Ngày 2, Bài 7 (6,0 điểm)</h3>
+        <p>Cho $n \in \mathbb{Z}^+$. Chứng minh đa thức $P(x, y) = x^n + xy + y^n$ không thể viết dưới dạng $P(x, y) = G(x, y) \cdot H(x, y)$ với $G, H$ là hai đa thức khác hằng hệ số thực.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử $P(x, y) = G(x, y) H(x, y)$ với $\deg G, \deg H \ge 1$. Thay $y = 0$ suy ra $G(x, 0) = a_2 x^{n-k}$ và $H(x, 0) = a_1 x^k$ ($a_1 a_2 = 1$). Viết $H(x, y) = a_1 x^k + y H_1(x, y)$ và $G(x, y) = a_2 x^{n-k} + y G_1(x, y)$, thay vào đồng nhất thức rồi cho $y = 0$ thu được $x = a_1 x^k G_1(x, 0) + a_2 x^{n-k} H_1(x, 0)$. Xét các trường hợp $k, n - k \ge 2$ và $k = 1$ (hoặc $n - k = 1$) để dẫn tới mâu thuẫn về bậc.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2011.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2011</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+    </div>
+</body>
+</html>

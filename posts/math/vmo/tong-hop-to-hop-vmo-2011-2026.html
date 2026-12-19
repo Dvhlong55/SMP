@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng hợp Tổ hợp VMO (2011 – 2026)</title>
+
+    <meta name="post-id" content="TongHopToHopVMO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+    <meta name="description" content="Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:title" content="SMP — Tổng hợp Tổ hợp VMO (2011 – 2026)">
+    <meta property="og:description" content="Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/tong-hop-to-hop-vmo-2011-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <style>
+        details.igo-hint-clean { margin: 8px 0 18px 0; border: none; background: transparent; }
+        summary.igo-hint-trigger { list-style: none; cursor: pointer; display: inline-flex; align-items: center; padding: 3px 6px; user-select: none; color: var(--exam-bold-color, #111); width: fit-content; outline: none; }
+        summary.igo-hint-trigger::-webkit-details-marker, summary.igo-hint-trigger::marker { display: none; }
+        .igo-arrow { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7.5px; border-color: transparent transparent transparent currentColor; transition: transform 0.2s ease-in-out; margin-right: 8px; flex-shrink: 0; }
+        details.igo-hint-clean[open] .igo-arrow { transform: rotate(90deg); }
+        .igo-hint-content { padding: 8px 0 8px 16px; margin-top: 6px; border-left: 2px solid var(--border-light, #cbd5e1); font-size: 0.96rem; line-height: 1.75; color: var(--exam-text-color, #334155); }
+        body.dark-mode .igo-hint-content { border-left-color: rgba(255, 255, 255, 0.15); }
+        .igo-nav-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--accent-cyan, #0284c7) !important; text-decoration: none !important; margin: 12px 0 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng hợp Tổ hợp VMO (2011 – 2026)</h1>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 19 bài toán</p>
+        </div>
+
+        <div>
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="igo-nav-link">← Tổng quan Đề Thi VMO (2011 – 2026)</a>
+        </div>
+
+        <button class="pdf-download-btn" onclick="window.print()" title="Tải xuống hoặc In bài viết này">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải bản PDF
+        </button>
+
+        <h3>1. VMO 2026 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Trên bảng ban đầu ghi bộ ba số $(1, 1, 1)$. Ở mỗi lượt, từ bộ $(x, y, z)$ hiện có, ta được thay bằng một trong hai bộ sau:<br>
+        (i) $(y, z, x + z)$; hoặc (ii) $(x + z + 1, x + y + z + 1, x + y + 2z + 1)$.<br>
+        a) Chứng minh cần đúng $4$ lượt để xuất hiện bộ có dạng $(a, b, 6)$.<br>
+        b) Tìm số lượt $k$ nhỏ nhất để có thể thu được bộ có dạng $(c, d, 129)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét dãy truy hồi $u_1 = u_2 = u_3 = 1$ và $u_{n+3} = u_{n+2} + u_n$ ($1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60, 88, 129, \dots$). Nếu biểu diễn số thứ ba theo hệ đếm cơ sở $\{u_n\}$ (kiểu Zeckendorf tương ứng), thao tác (i) tương ứng với thêm $0$ vào cuối biểu diễn, còn thao tác (ii) tương ứng với thêm $001$. Từ $129 = u_{15}$ suy ra $k = 12$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>2. VMO 2025 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Xét bảng $3k \times 3k$ ($k \in \mathbb{Z}^+$). Cần đặt $4k$ viên bi vào các ô (mỗi ô tối đa $1$ viên) sao cho mỗi hàng, mỗi cột có ít nhất $1$ viên bi, và mỗi viên bi nằm cùng hàng hoặc cùng cột với ít nhất $1$ viên bi khác.<br>
+        a) Với $k = 1$, có bao nhiêu cách đặt $4$ viên bi thỏa mãn?<br>
+        b) Với $k \ge 1$ tổng quát, tìm số tự nhiên $N$ lớn nhất sao cho với mọi cách đánh dấu $N$ ô phân biệt trên bảng, luôn tồn tại một cách đặt $4k$ viên bi hợp lệ tránh toàn bộ $N$ ô đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Với bảng $3 \times 3$ và $4$ viên bi, mỗi hàng/cột có ít nhất $1$ viên nên có đúng một hàng $2$ bi và một cột $2$ bi; ô giao của chúng bắt buộc có bi hay không tùy cấu hình hình chữ $L$ hoặc hai cặp: đếm trực tiếp theo vị trí các hàng/cột chứa $2$ bi.<br>
+                b) Cấu hình $4k$ viên bi hợp lệ tối giản tách thành $k$ khối độc lập cỡ $3 \times 3$ (hoặc ghép đôi hàng/cột). Từ điều kiện chặn của cấu hình $N$ ô đánh dấu (ví dụ phủ một số hàng/cột hoặc một ô giao), xác định $N_{\max}$ bằng nguyên lý cực hạn và phép ghép khối.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2024 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số $\{a_n\}_{n=1}^{\infty}$ xác định bởi $a_n = \frac{1}{4^{\lfloor -\log_4 n \rfloor}}$ và đặt $b_n = \frac{1}{n^2}\left(\sum_{k=1}^n a_k - \frac{1}{a_1 + a_2}\right)$ với mọi $n \ge 1$.<br>
+        a) Tìm một đa thức $P(x)$ hệ số thực sao cho $b_n = P\!\left(\frac{a_n}{n}\right)$ với mọi $n \ge 1$.<br>
+        b) Chứng minh tồn tại một dãy số nguyên dương $\{n_k\}_{k=1}^{\infty}$ tăng thực sự sao cho $\lim_{k \to \infty} b_{n_k} = \frac{2024}{2025}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chú ý $\lfloor -\log_4 n \rfloor = -m-1$ khi $4^m &lt; n \le 4^{m+1}$ (và $a_1 = 1$), nên $a_k = 4^{m+1}$ trên các đoạn $(4^m; 4^{m+1}]$. Tính $\sum_{k=1}^n a_k$ theo $n$ và $a_n$ để tìm được đa thức bậc hai $P(x)$ theo biến $\frac{a_n}{n}$.<br>
+                b) Vì $\frac{a_n}{n}$ có thể xấp xỉ tùy ý mọi giá trị trong $[1; 4)$ bằng cách chọn $n \approx \alpha \cdot 4^m$, tìm $\alpha$ sao cho $P(\alpha) = \frac{2024}{2025}$ rồi lấy dãy $n_k$ hội tụ về tỉ số đó.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2024 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Xếp $k$ viên bi vào bảng $2024 \times 2024$ sao cho mỗi ô có tối đa $1$ viên bi và không có hai viên bi nào ở hai ô kề cạnh.<br>
+        a) Với $k = 2024$, hãy chỉ ra một cách xếp thỏa mãn sao cho nếu dịch chuyển bất kỳ viên bi nào sang một ô kề cạnh tùy ý thì cấu hình mới không còn thỏa mãn.<br>
+        b) Tìm giá trị $k$ lớn nhất sao cho với mọi cách xếp $k$ viên bi hợp lệ, luôn có thể chuyển một viên bi sang ô kề cạnh mà không có hai viên bi nào ở hai ô kề nhau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Xếp $2024$ viên bi dọc theo đường chéo chính (hoặc các ô đen xen kẽ trên đường chéo chính và đường chéo phụ kế cận để khóa mọi nước đi sang ô kề cạnh).<br>
+                b) Tô màu bàn cờ đen – trắng (đường chéo chính gồm $2024$ ô trắng) và đếm số bi trên các đường chéo cùng hướng với đường chéo chính để chặn trên giá trị $k$ không còn nước đi hợp lệ.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>5. VMO 2024 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Trong không gian, cho đa diện lồi $D$ sao cho tại mỗi đỉnh của $D$ có một số chẵn các cạnh chứa đỉnh đó. Chọn một mặt $F$ của $D$. Gán cho mỗi cạnh của $D$ một số nguyên dương sao cho tổng các số gán trên các cạnh của mỗi mặt khác $F$ đều chia hết cho $2024$. Chứng minh tổng các số gán trên các cạnh của mặt $F$ cũng chia hết cho $2024$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét đồ thị đối ngẫu hoặc tô $2$ màu các mặt của $D$ sao cho hai mặt kề cạnh có màu khác nhau (vì bậc của mỗi đỉnh đều chẵn nên đồ thị đối ngẫu là đồ thị hai phía!). Khi đó tổng trọng số trên các mặt màu thứ nhất bằng tổng trọng số trên các mặt màu thứ hai (đều bằng tổng trọng số tất cả các cạnh), suy ra tổng các số trên mặt $F$ chia hết cho $2024$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2023 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Có $n \ge 2$ lớp học tổ chức $m \ge 1$ tổ ngoại khóa. Lớp nào cũng tham gia ít nhất $1$ tổ; mỗi tổ có đúng $a$ lớp tham gia; hai tổ bất kỳ có không quá $b$ lớp cùng tham gia.<br>
+        a) Tính $m$ khi $n = 8, a = 4, b = 1$.<br>
+        b) Chứng minh $n \ge 20$ khi $m = 6, a = 10, b = 4$.<br>
+        c) Tìm giá trị nhỏ nhất của $n$ khi $m = 20, a = 4, b = 1$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Áp dụng nguyên lý bù trừ cho $3$ tổ cho thấy $m \le 2$; kết hợp giả thiết mọi lớp đều tham gia suy ra $m = 2$.<br>
+                b) Đếm bằng hai cách số bộ $(A_i; A_j; x)$ với $x \in A_i \cap A_j$ và dùng Cauchy-Schwarz: $b C_m^2 \ge \sum_{i=1}^n C_{d_i}^2 \ge \frac{(ma)^2 - nma}{2n}$, thay số được $n \ge 20$.<br>
+                c) Chia hai trường hợp theo $\max d_i$: nếu có lớp tham gia $\ge 5$ tổ thì $n \ge 1 + 3 \times 5 = 16$; nếu mọi lớp tham gia $\le 4$ tổ thì $n \ge \frac{4 \times 20}{4} = 20$. Xây dựng được mô hình $16$ lớp trên bảng $4 \times 4$, nên $n_{\min} = 16$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2023.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2023</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>7. VMO 2021 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Một học sinh chia $30$ viên bi vào $5$ hộp đánh số $1, 2, 3, 4, 5$ (có thể có hộp rỗng).<br>
+        a) Có bao nhiêu cách chia số bi vào các hộp (phân biệt theo số bi mỗi hộp)?<br>
+        b) Sau khi chia, học sinh sơn $30$ viên bi sao cho không có $2$ viên nào trong cùng một hộp cùng màu và từ $2$ hộp bất kỳ không thể chọn được $8$ viên bi sơn bởi $4$ màu. Chứng minh luôn phải dùng ít nhất $10$ màu.<br>
+        c) Chỉ ra một cách chia sao cho với đúng $10$ màu có thể sơn thỏa mãn điều kiện ở câu b).</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Theo công thức chia kẹo Euler: $\binom{30 + 5 - 1}{5 - 1} = \binom{34}{4}$.<br>
+                b) Giả sử dùng tối đa $9$ màu. Khi đó mỗi cặp hộp bất kỳ có giao số màu không quá $3$ (nếu có $\ge 4$ màu chung thì chọn được $8$ bi từ $4$ màu đó). Đếm bằng hai cách hoặc dùng tính chất tập con kích thước $\le 9$ với giao đôi một $\le 3$ để dẫn đến tổng số bi nhỏ hơn $30$.<br>
+                c) Chia đều $30 = 6 + 6 + 6 + 6 + 6$ và dùng cấu hình thiết kế khối / mặt phẳng xạ ảnh để chọn $5$ tập $6$-phần tử trong $10$ màu có giao đôi một bằng $3$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>8. VMO 2020 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Cho $n &gt; 1$ nguyên dương. Kí hiệu $T$ là tập hợp tất cả các bộ có thứ tự $(x, y, z)$ gồm $3$ số nguyên dương đôi một khác nhau trong $\{1, 2, \dots, 2n\}$. Một tập $A$ các bộ có thứ tự $(u, v)$ gọi là <em>liên kết</em> với $T$ nếu với mỗi $(x, y, z) \in T$ thì $\{(x, y), (x, z), (y, z)\} \cap A \neq \emptyset$.<br>
+        a) Tính $|T|$.<br>
+        b) Chứng minh tồn tại một tập hợp liên kết với $T$ có đúng $2n(n - 1)$ phần tử.<br>
+        c) Chứng minh mỗi tập hợp liên kết với $T$ có ít nhất $2n(n - 1)$ phần tử.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $|T| = 2n(2n - 1)(2n - 2)$.<br>
+                b) Chia $\{1, \dots, 2n\}$ thành hai tập rời nhau $X, Y$ kích thước $n$, lấy $A$ gồm tất cả các cặp có thứ tự nằm hoàn toàn trong $X$ hoặc hoàn toàn trong $Y$: $|A| = 2 \cdot n(n - 1)$. Theo nguyên lý Dirichlet, trong $3$ số $x, y, z$ luôn có $2$ số cùng thuộc $X$ hoặc cùng thuộc $Y$.<br>
+                c) Chuyển sang ngôn ngữ đồ thị có hướng: $A$ là tập cung sao cho mọi bộ $3$ đỉnh theo thứ tự đều chứa ít nhất $1$ cung (phần bù không chứa bộ $3$ theo thứ tự không có cung nào). Áp dụng bất đẳng thức Turán cho đồ thị có hướng để chứng minh $|A| \ge 2n(n - 1)$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2020.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2020</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>9. VMO 2019 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Có một số mảnh giấy hình vuông cùng kích thước, mỗi mảnh chia lưới $5 \times 5$ ở cả hai mặt sao cho mỗi ô tô cùng một màu ở cả hai mặt bằng một trong $n$ màu. Hai mảnh giấy coi là giống nhau nếu có thể xếp chồng khít lên nhau (cho phép xoay và lật) sao cho các ô cùng vị trí có cùng màu. Chứng minh thu được không quá $\frac{1}{8}(n^{25} + 4n^{15} + n^{13} + 2n^7)$ mảnh giấy đôi một không giống nhau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Áp dụng bổ đề Burnside cho nhóm đối xứng $D_4$ (gồm $8$ phép biến hình của hình vuông: $1$ phép đồng nhất giữ nguyên $n^{25}$ cách tô, $2$ phép quay $90^\circ, 270^\circ$ có $7$ quỹ đạo $\to 2n^7$, $1$ phép quay $180^\circ$ có $13$ quỹ đạo $\to n^{13}$, và $4$ phép đối xứng trục gồm $2$ trục giữa + $2$ đường chéo đều có $15$ quỹ đạo $\to 4n^{15}$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2019.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2019</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>10. VMO 2018 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Xét hai mảnh đất hình chữ nhật kích thước $120\,\text{m} \times 100\,\text{m}$.<br>
+        a) Trên mảnh thứ nhất có $9$ bồn hoa hình tròn đường kính $5\,\text{m}$. Chứng minh luôn còn đủ chỗ đặt một ngôi nhà hình chữ nhật kích thước $25\,\text{m} \times 35\,\text{m}$ không giao với các bồn hoa.<br>
+        b) Trên mảnh thứ hai xây một hồ cá hình đa giác lồi sao cho từ mọi điểm trên phần đất còn lại có thể đi không quá $5\,\text{m}$ tới bờ hồ. Chứng minh chu vi hồ không nhỏ hơn $440 - 20\sqrt{2}\,\text{m}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Mở rộng các bồn hoa bán kính $2{,}5\,\text{m}$ thêm nửa kích thước ngôi nhà hoặc chia lưới các dải hình chữ nhật $25 \times 35$: chiếu tâm các hình tròn lên cạnh $120\,\text{m}$ hoặc dùng nguyên lý Dirichlet trên các dải song song.<br>
+                b) Gọi $P$ là chu vi hồ; vùng các điểm cách hồ không quá $5\,\text{m}$ (bao gồm phần đất còn lại) nằm trong lân cận $5$-lồi của đa giác, liên hệ chu vi bao ngoài $2(120 + 100) = 440$ với hiệu chỉnh ở bốn góc để chặn dưới $P \ge 440 - 20\sqrt{2}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>11. VMO 2018 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Trong mặt phẳng $Oxy$, một đường thẳng $d$ cắt đồ thị $(C)$ của hàm số $y = \sqrt[3]{x^2}$ tại ba điểm phân biệt có hoành độ $x_1, x_2, x_3$. Chứng minh rằng:<br>
+        a) $\sqrt[3]{\frac{x_2 x_3}{x_1^2}} + \sqrt[3]{\frac{x_3 x_1}{x_2^2}} + \sqrt[3]{\frac{x_1 x_2}{x_3^2}}$ là một hằng số.<br>
+        b) $\sqrt[3]{\frac{x_1^2}{x_2 x_3}} + \sqrt[3]{\frac{x_2^2}{x_3 x_1}} + \sqrt[3]{\frac{x_3^2}{x_1 x_2}} &lt; -\frac{15}{4}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $t_i = \sqrt[3]{x_i}$ ($i = 1, 2, 3$). Đường thẳng $y = ax + b$ cắt $y = t^2$ với $x = t^3$ cho phương trình $at^3 - t^2 + b = 0$ ($a, b \neq 0$). Theo định lý Viète: $t_1 + t_2 + t_3 = \frac{1}{a}$, $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0$, $t_1 t_2 t_3 = -\frac{b}{a}$.<br>
+                a) Từ $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0 \implies \frac{1}{t_1} + \frac{1}{t_2} + \frac{1}{t_3} = 0$, suy ra tổng $\frac{t_2 t_3}{t_1^2} + \frac{t_3 t_1}{t_2^2} + \frac{t_1 t_2}{t_3^2} = t_1 t_2 t_3 \left(\frac{1}{t_1^3} + \frac{1}{t_2^3} + \frac{1}{t_3^3}\right) = 3$.<br>
+                b) Đặt $u = \frac{t_1^2}{t_2 t_3}, \dots$ và dùng điều kiện phương trình bậc $3$ có $3$ nghiệm thực phân biệt ($0 &lt; \dots$) để chặn dưới/trên biểu thức nhỏ hơn $-\frac{15}{4}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>12. VMO 2017 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Cho $n &gt; 1$ và bảng $ABCD$ kích thước $n \times n$ tô ba màu đen, trắng, xám một cách <em>đối xứng</em>: đường chéo $AC$ màu xám, mỗi cặp ô đối xứng qua $AC$ cùng màu đen hoặc cùng màu trắng. Điền $0$ vào ô xám, mỗi ô trắng một số nguyên dương và mỗi ô đen một số nguyên âm sao cho cặp đối xứng qua $AC$ điền cùng một số thuộc $[-k, k]$ ($k \in \mathbb{Z}^+$), và tại mỗi giao điểm của hàng và cột: nếu là ô đen thì tập số dương trên hàng và cột đó rời nhau; nếu là ô trắng thì tập số âm trên hàng và cột đó rời nhau.<br>
+        a) Với $n = 5$ và bảng tô màu đối xứng cho trước (hai ô đen đối xứng ở $(1, 3), (2, 4)$... trên mỗi nửa), tìm $k$ nhỏ nhất để tồn tại cách điền $k$-cân đối.<br>
+        b) Với $n = 2017$, tìm giá trị nhỏ nhất của $k$ để với mọi cách tô màu đối xứng, luôn tồn tại cách điền số $k$-cân đối.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chuyển bài toán sang tô màu cạnh của đồ thị đầy đủ $K_n$ (hai màu đen/trắng): đánh số mỗi cạnh $(i, j)$ bằng một số nguyên dương trong $[1, k]$ (dấu âm nếu đen, dấu dương nếu trắng) sao cho không có hai cạnh cùng màu kề nhau có chung nhãn! Với đồ thị con mỗi màu, chỉ cần số màu bằng chỉ số sắc cạnh (tối đa $n$ hoặc $n - 1$ tùy tính chẵn lẻ, kiểm tra chặn dưới bằng cấu hình không có cạnh kề chung nhãn).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2017.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2017</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>13. VMO 2016 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Trồng hai loại cây trên bảng $m \times n$ (mỗi ô một cây). Cách trồng gọi là <em>ấn tượng</em> nếu: (i) số cây hai loại bằng nhau; (ii) chênh lệch số cây hai loại trên mỗi cột không nhỏ hơn $\frac{1}{2}$ số ô của cột đó.<br>
+        a) Chỉ ra một cách trồng ấn tượng khi $m = n = 2016$.<br>
+        b) Chứng minh nếu có một cách trồng ấn tượng thì cả $m$ và $n$ đều chia hết cho $4$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Với bảng $4 \times 4$, xây dựng mẫu có $2$ cột gồm $3$ cây A, $1$ cây B và $2$ cột gồm $1$ cây A, $3$ cây B (hoặc dùng mẫu tổng quát từ câu b ghép lại).<br>
+                b) Trên mỗi hàng/cột có $m$ ô mà $|a - b| \ge \frac{m}{2}$ thì loại nhiều hơn có ít nhất $\lceil \frac{3m}{4} \rceil$ cây và loại ít hơn có tối đa $\lfloor \frac{m}{4} \rfloor$ cây. Đếm tổng số cây mỗi loại theo cột và hàng, kết hợp điều kiện bằng nhau $\frac{mn}{2}$ và tính chẵn lẻ để suy ra $4 \mid m$ và $4 \mid n$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2016.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2016</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>14. VMO 2015 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Cho số nguyên dương $k$. Tìm số các số tự nhiên $n$ không vượt quá $10^k$ thỏa mãn đồng thời: (i) $n$ chia hết cho $3$; (ii) mọi chữ số thập phân của $n$ thuộc $\{2, 0, 1, 5\}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Số $10^k$ không thỏa (ii), nên xét các số có $k$ chữ số (kể cả số $0$ ở đầu) từ $\{0, 1, 2, 5\}$. Dùng hàm sinh $(1 + x + x^2 + x^5)^k$ và định lý RUF (căn bậc ba của đơn vị $\omega = e^{2\pi i / 3}$): số cách chia hết cho $3$ là $\frac{1}{3}\bigl(4^k + 2\operatorname{Re}(1 + \omega + \omega^2 + \omega^5)^k\bigr) = \frac{4^k + 2}{3}$ (lưu ý trừ đi số $0$ nếu đề tính $n \in \mathbb{N}^*$ hay giữ nguyên nếu $0 \in \mathbb{N}$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>15. VMO 2015 — Ngày 2, Bài 7 (6,0 điểm)</h3>
+        <p>Có $m$ nữ và $n$ nam ($m, n \ge 2$) tham gia liên hoan song ca. Mỗi buổi diễn một chương trình gồm một số bài song ca nam – nữ sao cho mỗi đôi hát không quá $1$ bài và mỗi học sinh hát ít nhất $1$ bài. Tất cả các chương trình khác nhau đều được biểu diễn đúng $1$ lần.<br>
+        a) Một chương trình gọi là <em>lệ thuộc</em> vào học sinh $X$ nếu hủy mọi bài của $X$ thì có ít nhất một học sinh khác không hát bài nào. Chứng minh trong các chương trình lệ thuộc vào $X$, số chương trình có lẻ bài bằng số chương trình có chẵn bài.<br>
+        b) Chứng minh có thể sắp xếp các buổi diễn sao cho số bài hát ở hai buổi liên tiếp bất kỳ không cùng tính chẵn lẻ.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Mô hình hóa bằng đồ thị hai phía $K_{m, n}$ không có đỉnh cô lập:<br>
+                a) Chọn một đỉnh $Y$ khác giới với $X$ hoặc xét phép đảo cạnh (thêm/bớt một cạnh nối với $X$ không làm thay đổi tính lệ thuộc nếu ghép cặp khéo léo) để lập song ánh giữa tập đồ thị có số cạnh chẵn và lẻ.<br>
+                b) Tức là chứng minh tổng số đồ thị có số cạnh chẵn bằng tổng số đồ thị có số cạnh lẻ (chênh lệch bằng $0$ hoặc $\pm 1$)! Dùng tính chất $(1 - 1)^k$ hoặc chia lớp đồ thị theo tính lệ thuộc và dùng kết quả câu a) để quy nạp.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2015.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2015</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>16. VMO 2014 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Cho đa giác đều $103$ cạnh. Tô màu đỏ $79$ đỉnh và màu xanh $24$ đỉnh còn lại. Gọi $A$ là số cặp đỉnh đỏ kề nhau và $B$ là số cặp đỉnh xanh kề nhau.<br>
+        a) Tìm tất cả các giá trị có thể của cặp $(A, B)$.<br>
+        b) Xác định số cách tô màu để $B = 14$ (hai cách tô màu coi là như nhau nếu nhận được từ nhau qua một phép quay).</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Nếu có $k$ đoạn đỉnh xanh liên tiếp (và $k$ đoạn đỉnh đỏ liên tiếp xen kẽ, $1 \le k \le 24$) thì $B = 24 - k$ và $A = 79 - k$, nên $A - B = 55$ với $0 \le B \le 23$.<br>
+                b) Khi $B = 14 \implies k = 10$ đoạn xanh và $10$ đoạn đỏ. Số nghiệm nguyên dương của $x_1 + \cdots + x_{10} = 24$ là $\binom{23}{9}$ và của $y_1 + \cdots + y_{10} = 79$ là $\binom{78}{9}$. Vì $\gcd(103, 10) = 1$ (hoặc $\gcd(79, 24) = 1$) nên mọi cấu hình không có đối xứng quay không tầm thường: số cách phân biệt theo phép quay là $\frac{1}{10} \binom{23}{9} \binom{78}{9}$ (kiểm tra chia $103$ theo đếm Burnside / đánh số đoạn).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2014.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2014</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>17. VMO 2013 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Trên đường thẳng ghi sẵn một số số tự nhiên. Ở mỗi bước, vào giữa mỗi cặp số kề nhau hiện có ta điền thêm số bằng tổng hai số thuộc cặp đó. Hỏi sau $2013$ bước, số $2013$ xuất hiện bao nhiêu lần trong các trường hợp:<br>
+        a) Các số ban đầu là $1$ và $1000$?<br>
+        b) Các số ban đầu là $1, 2, \dots, 1000$ xếp theo thứ tự tăng dần từ trái sang phải?</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đây chính là bài toán dãy Stern–Brocot! Nếu hai số đầu là $(a, b)$ thì các số xuất hiện sau $k$ bước là tất cả các tổ hợp $ma + nb$ với $\gcd(m, n) = 1$ và độ sâu Euclid $Oc(m, n) \le k$. Do $k = 2013$ đủ lớn nên mọi cặp $(m, n)$ nguyên tố cùng nhau thỏa $ma + nb = 2013$ đều xuất hiện đúng $1$ lần!<br>
+                a) Đếm nghiệm nguyên dương của $m + 1000n = 2013$ với $\gcd(m, n) = 1$: chỉ có $n = 1, m = 1013$ và $n = 2, m = 13$ (2 lần).<br>
+                b) Xét từng cặp $(i, i+1)$ ($1 \le i \le 999$): với $i = 1 \implies m + 2n = 2013$, đếm cặp $(m, n)$ nguyên tố cùng nhau... Tổng cộng sử dụng hàm $\varphi(2013)$: $\varphi(2013) - 2 = 1200 - 2 = 1198$ lần.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2013.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2013</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>18. VMO 2012 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Cho số nguyên dương $n$. Xếp $n$ học sinh nam và $n$ học sinh nữ thành một hàng ngang tùy ý. Mỗi học sinh $X$ được cho số kẹo bằng đúng số cách chọn ra hai học sinh khác giới với $X$ và đứng ở hai phía của $X$. Chứng minh tổng số kẹo tất cả $2n$ học sinh nhận được không vượt quá $\frac{1}{3}n(n^2 - 1)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Mỗi chiếc kẹo tương ứng với một bộ ba học sinh $(A, X, B)$ xếp theo thứ tự đó mà $A, B$ cùng giới và khác giới với $X$. Đếm bằng hai cách: xét bất kỳ $2$ học sinh cùng giới $A, B$ và $1$ học sinh khác giới $X$; mỗi bộ $3$ gồm $2$ nam $1$ nữ đóng góp tối đa $1$ kẹo (nếu bạn nữ đứng giữa) và $2$ nữ $1$ nam đóng góp tối đa $1$ kẹo, nhưng thực tế đánh giá chính xác hơn qua vị trí $k$-th nam và $l$-th nữ để chứng minh tổng $\le \frac{1}{3}n(n^2 - 1)$ (dấu bằng khi xếp xen kẽ đều hoặc đối xứng).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>19. VMO 2012 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Xếp $5$ cô gái $G_1, G_2, G_3, G_4, G_5$ và $12$ chàng trai vào $17$ chiếc ghế hàng ngang sao cho: (1) mỗi người ngồi đúng $1$ ghế; (2) các cô gái xếp đúng thứ tự $G_1, G_2, G_3, G_4, G_5$ từ trái sang phải; (3) giữa $G_1, G_2$ có ít nhất $3$ chàng trai; (4) giữa $G_4, G_5$ có ít nhất $1$ và nhiều nhất $4$ chàng trai. Hỏi có tất cả bao nhiêu cách xếp?</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chọn vị trí của $5$ cô gái (xác định qua số chàng trai ở $6$ khoảng: $x_1 + x_2 + x_3 + x_4 + x_5 + x_6 = 12$ với $x_1, x_3, x_4, x_6 \ge 0$, $x_2 \ge 3$ và $1 \le x_5 \le 4$), rồi nhân với $12!$ cách xếp $12$ chàng trai. Dùng chia kẹo Euler và trừ trường hợp $x_5 \ge 5$: số nghiệm của $x'_1 + \dots + x'_6 = 8$ trừ đi số nghiệm khi $x'_5 \ge 4$, tức $\binom{13}{5} - \binom{9}{5} = 1287 - 126 = 1161$. Vậy có $1161 \times 12!$ cách.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+    </div>
+</body>
+</html>

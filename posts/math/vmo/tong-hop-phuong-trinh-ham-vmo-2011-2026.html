@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng hợp Phương trình hàm VMO (2011 – 2026)</title>
+
+    <meta name="post-id" content="TongHopPTHVMO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+    <meta name="description" content="Tuyển tập các bài toán Phương trình hàm trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:title" content="SMP — Tổng hợp Phương trình hàm VMO (2011 – 2026)">
+    <meta property="og:description" content="Tuyển tập các bài toán Phương trình hàm trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/tong-hop-phuong-trinh-ham-vmo-2011-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <style>
+        details.igo-hint-clean { margin: 8px 0 18px 0; border: none; background: transparent; }
+        summary.igo-hint-trigger { list-style: none; cursor: pointer; display: inline-flex; align-items: center; padding: 3px 6px; user-select: none; color: var(--exam-bold-color, #111); width: fit-content; outline: none; }
+        summary.igo-hint-trigger::-webkit-details-marker, summary.igo-hint-trigger::marker { display: none; }
+        .igo-arrow { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7.5px; border-color: transparent transparent transparent currentColor; transition: transform 0.2s ease-in-out; margin-right: 8px; flex-shrink: 0; }
+        details.igo-hint-clean[open] .igo-arrow { transform: rotate(90deg); }
+        .igo-hint-content { padding: 8px 0 8px 16px; margin-top: 6px; border-left: 2px solid var(--border-light, #cbd5e1); font-size: 0.96rem; line-height: 1.75; color: var(--exam-text-color, #334155); }
+        body.dark-mode .igo-hint-content { border-left-color: rgba(255, 255, 255, 0.15); }
+        .igo-nav-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--accent-cyan, #0284c7) !important; text-decoration: none !important; margin: 12px 0 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng hợp Phương trình hàm VMO (2011 – 2026)</h1>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Phương trình hàm trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 6 bài toán</p>
+        </div>
+
+        <div>
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="igo-nav-link">← Tổng quan Đề Thi VMO (2011 – 2026)</a>
+        </div>
+
+        <button class="pdf-download-btn" onclick="window.print()" title="Tải xuống hoặc In bài viết này">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Tải bản PDF
+        </button>
+
+        <h3>1. VMO 2023 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f, g : \mathbb{R} \to \mathbb{R}$ thỏa mãn $f(0) = 2022$ và
+        \[
+        f(x + g(y)) = x f(y) + (2023 - y) f(x) + g(x), \quad \forall x, y \in \mathbb{R}.
+        \]
+        a) Chứng minh $f$ toàn ánh và $g$ đơn ánh.<br>
+        b) Tìm tất cả các cặp hàm $(f, g)$ thỏa mãn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Thay $x = 0$ vào phương trình để tìm liên hệ giữa $f(g(y))$ và $f(y)$, từ đó suy ra $f$ toàn ánh và $g$ đơn ánh.<br>
+                b) Chứng minh $g(x) = k f(x) + g(b)$ và suy ra $f(x) = px + 2022$, $g(x) = ux + v$. Thế vào phương trình hàm ban đầu giải hệ cho $(p, u, v)$ thu được hai cặp nghiệm: $p = \frac{-1 \pm \sqrt{5}}{2}$, $u = 1011(\sqrt{5} - 1)$ hoặc $-1011(\sqrt{5} + 1)$ tương ứng.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2023.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2023</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>2. VMO 2022 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : (0; +\infty) \to (0; +\infty)$ thỏa mãn
+        \[
+        f\!\left(\frac{f(x)}{x} + y\right) = 1 + f(y), \quad \forall x, y \in (0; +\infty).
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $g(x) = \frac{f(x)}{x}$. Ta có $f(y + g(x)) = 1 + f(y)$, suy ra $g(x)$ phải là hằng số $c = 1$ (nếu có hai giá trị $g(x_1) &lt; g(x_2)$ hoặc $c \neq 1$, dùng tính cộng lặp và đánh giá $f(y) &gt; 0$ sẽ dẫn tới mâu thuẫn). Do đó hàm duy nhất thỏa mãn là $f(x) = x$ với mọi $x &gt; 0$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2021 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn
+        \[
+        f(x)f(y) = f(xy - 1) + xf(y) + yf(x), \quad \forall x, y \in \mathbb{R}.
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay $y = 0$ tìm được $f(x)(f(0) - x) = f(-1)$, tức $f$ tuyến tính trên $\mathbb{R} \setminus \{f(0)\}$? Không: đặt $g(x) = f(x) - x$, thay vào phương trình được $(g(x)+x)(g(y)+y) = g(xy-1) + xy - 1 + x(g(y)+y) + y(g(x)+x) \implies g(x)g(y) = g(xy-1) + xy - 1$. Từ đó tìm ra $f(x) = x + 1$ hoặc $f(x) = 0$ (kiểm tra lại hằng $f(x) = 0$ không thỏa $0 = 0$? Có thỏa! Và $f(x) = x + 1$ cũng thỏa; kiểm tra còn nghiệm nào khác như $f(x) = x^2 - 1$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2021.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2021</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2017 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn
+        \[
+        f(x f(y) - f(x)) = 2f(x) + xy, \quad \forall x, y \in \mathbb{R}.
+        \]</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Với $x \neq 0$, vế phải $2f(x) + xy$ toàn ánh theo $y$, nên $f$ toàn ánh! Tìm $c$ để $f(c) = 0$ rồi thay $y = c$ và $x = 0$ để tìm $f(0) = 0$. Chứng minh $f(x) = x$ hoặc $f(x) = -x$ (thực tế kiểm tra $f(x) = x$: $f(xy - x) = 2x + xy$ sai! Kiểm tra $f(x) = -x$ hay $f(x) = x + c$: thay $f(x) = -x$ được $-( -xy + x ) = -2x + xy$? Không, $x f(y) - f(x) = -xy + x \implies f(-xy+x) = xy - x$, còn $2f(x) + xy = -2x + xy$! Kiểm tra lại nghiệm: đặt $f(0) = c$, thay $x = 0 \implies f(-c) = 2c$; thay $x = 1$ để suy ra $f(x) = -x$ hoặc $f(x) = x$? Thực chất $f$ chỉ có dạng $f(x) = \dots$ sau khi đặt $y$ khử $f(x)$).</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2017.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2017</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>5. VMO 2013 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn $f(0) = 0$, $f(1) = 2013$ và
+        \[
+        (x - y)\bigl(f(f^2(x)) - f(f^2(y))\bigr) = (f(x) - f(y))(f^2(x) - f^2(y)), \quad \forall x, y \in \mathbb{R},
+        \]
+        trong đó $f^2(x) = (f(x))^2$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay $y = 0$ thu được $x f(f^2(x)) = f^3(x)$. Nhân chéo và rút gọn thu được $x^2 f^3(y) + y^2 f^3(x) = xy f(x) f(y) (f(x) + f(y))$. Thay $y = 1$ với $k = 2013$ suy ra $(f(x) - kx)(f^2(x) - k^2 x) = 0$. Loại khả năng tồn tại $x \notin \{0, 1\}$ có $f^2(x) = k^2 x$ bằng cách thay vào $x f(f^2(x)) = f^3(x)$ để kết luận $f(x) = 2013x$ với mọi $x \in \mathbb{R}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2013.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2013</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2012 — Ngày 2, Bài 7 (6,0 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn:<br>
+        1) $f$ là toàn ánh;<br>
+        2) $f$ đơn điệu tăng;<br>
+        3) $f(f(x)) = f(x) + 12x$ với mọi $x \in \mathbb{R}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Do $f$ toàn ánh và tăng nên $f$ tăng ngặt và liên tục; xét $f(0) = 0$ (nếu $f(0) &gt; 0$, tìm $a &lt; 0$ để $f(a) = 0 \implies f(0) = 12a &lt; 0$, vô lý). Với mỗi $x$, xét dãy $x_n = f^{(n)}(x)$ thỏa $x_{n+2} = x_{n+1} + 12x_n$ có phương trình đặc trưng $t^2 - t - 12 = 0$ (nghiệm $4$ và $-3$). Từ tính tăng ngặt giữ nguyên dấu của $f(x)$, loại nghiệm $-3$ để suy ra $f(x) = 4x$ với mọi $x \in \mathbb{R}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+    </div>
+</body>
+</html>

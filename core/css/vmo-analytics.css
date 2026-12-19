@@ -129,3 +129,118 @@ body.parchment-mode .vmo-analytics {
     font-weight: 400;
     color: var(--va-muted);
 }
+
+/* Interactive Heatmap (23 sub-topics x 16 years) */
+.vmo-heatmap-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 6px;
+}
+
+.vmo-heatmap-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+    font-size: 0.76rem;
+    font-weight: 400;
+    min-width: 680px;
+}
+
+.vmo-heatmap-table th {
+    font-weight: 500;
+    color: var(--va-muted);
+    padding: 4px 3px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.vmo-heatmap-table th.vmo-hm-label,
+.vmo-heatmap-table td.vmo-hm-label {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    text-align: left;
+    padding: 4px 10px 4px 4px;
+    white-space: nowrap;
+    background: var(--exam-bg, #fff);
+    color: var(--va-text);
+    min-width: 210px;
+}
+
+html.dark-mode .vmo-heatmap-table th.vmo-hm-label,
+html.dark-mode .vmo-heatmap-table td.vmo-hm-label,
+body.dark-mode .vmo-heatmap-table th.vmo-hm-label,
+body.dark-mode .vmo-heatmap-table td.vmo-hm-label {
+    background: #141418;
+}
+
+html.parchment-mode .vmo-heatmap-table th.vmo-hm-label,
+html.parchment-mode .vmo-heatmap-table td.vmo-hm-label,
+body.parchment-mode .vmo-heatmap-table th.vmo-hm-label,
+body.parchment-mode .vmo-heatmap-table td.vmo-hm-label {
+    background: #fbf5e6;
+}
+
+.vmo-hm-cell {
+    height: 24px;
+    min-width: 28px;
+    border-radius: 4px;
+    text-align: center;
+    vertical-align: middle;
+    background: var(--va-surface);
+    border: 1px solid var(--va-border);
+    font-variant-numeric: tabular-nums;
+}
+
+.vmo-hm-cell a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none !important;
+    color: inherit !important;
+    font-weight: 500;
+}
+
+.vmo-hm-cell.lv1 { background: rgba(2, 132, 199, 0.25); border-color: rgba(2, 132, 199, 0.4); color: var(--va-text); }
+.vmo-hm-cell.lv2 { background: rgba(2, 132, 199, 0.55); border-color: rgba(2, 132, 199, 0.7); color: #fff; }
+html.parchment-mode .vmo-hm-cell.lv1,
+body.parchment-mode .vmo-hm-cell.lv1 { background: rgba(155, 44, 44, 0.2); border-color: rgba(155, 44, 44, 0.35); color: #2c1e16; }
+html.parchment-mode .vmo-hm-cell.lv2,
+body.parchment-mode .vmo-hm-cell.lv2 { background: rgba(155, 44, 44, 0.55); border-color: rgba(155, 44, 44, 0.75); color: #fff; }
+html.dark-mode .vmo-hm-cell.lv1,
+body.dark-mode .vmo-hm-cell.lv1 { background: rgba(77, 232, 208, 0.22); border-color: rgba(77, 232, 208, 0.4); color: #eef2f7; }
+html.dark-mode .vmo-hm-cell.lv2,
+body.dark-mode .vmo-hm-cell.lv2 { background: rgba(77, 232, 208, 0.55); border-color: rgba(77, 232, 208, 0.75); color: #0e1116; }
+
+/* Topic-split list at bottom of de-thi-vmo.html */
+.vmo-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 24px;
+    margin-top: 12px;
+}
+
+.vmo-topic-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--va-border, rgba(128, 128, 128, 0.25));
+    text-decoration: none !important;
+    color: var(--exam-text-color, #222) !important;
+    font-size: 0.96rem;
+    transition: color 0.15s;
+}
+
+.vmo-topic-link:hover {
+    color: var(--accent-cyan, #0284c7) !important;
+}
+
+.vmo-topic-count {
+    font-size: 0.8rem;
+    color: var(--text-muted, #6b7280);
+    font-variant-numeric: tabular-nums;
+    margin-left: 8px;
+}
