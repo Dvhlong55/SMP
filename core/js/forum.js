@@ -836,15 +836,22 @@ async function openThread(threadId, skipPushState = false) {
                 const canDeleteReply = isExactReplyAuthor || isAdmin;
                 const canLikeReply = !isExactReplyAuthor && !!token;
 
+                const canApproveReply = isAdmin && !isCuratedReply && !r.isApproved && !isExactReplyAuthor;
+                const approvedBadge = r.isApproved
+                    ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.75rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${r.approvedPoints ? ` (+${r.approvedPoints}đ)` : ''}</span>`
+                    : '';
+
                 return `
-                    <div class="post-card reply" id="reply-${r.id}">
+                    <div class="post-card reply" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
                         <div class="post-meta">
                             <div>
                                 <span class="post-author">${escapeHTML(r.author_name)}</span>
                                 <span class="post-date" style="margin-left:10px;">${formatDate(r.createdAt)}</span>
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
+                                ${approvedBadge}
                             </div>
                             <div class="post-actions">
+                                ${canApproveReply ? `<button class="btn-secondary" title="Duyệt lời giải & cộng điểm" style="font-size:0.8rem; padding:4px 10px; color:#2ecc71; border-color:rgba(46,204,113,0.4);" onclick="approveForumReply('${r.id}')">✓ Duyệt</button>` : ''}
                                 ${canLikeReply ? `<button class="btn-like" id="like-reply-${r.id}" onclick="toggleLikeReply('${currentThreadId}','${r.id}',this)" title="Thích" aria-label="Thích" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:1.05rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${r.likedByMe ? '♥' : '♡'}${r.likeCount ? `<span style="font-size:0.8rem;">${r.likeCount}</span>` : ''}</button>` : ''}
                                 <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" onclick="replyToUser(this.dataset.author)" title="Trả lời" aria-label="Trả lời" style="font-size:1.05rem; line-height:1; padding:4px 10px; display:inline-flex; align-items:center; justify-content:center;">↳</button>
                                 ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="font-size:0.85rem;padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
@@ -1330,3 +1337,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100);
     }
 });
+
+// Admin: Approve a forum reply and award 1-5 points
+window.approveForumReply = async function(replyId) {
+    const token = localStorage.getItem('smp_access_token');
+    if (!token) return;
+    const rawPts = prompt('Nhập số điểm thưởng cho lời giải này (1 đến 5):', '3');
+    if (rawPts === null) return;
+    const points = parseInt(rawPts, 10);
+    if (isNaN(points) || points < 1 || points > 5) {
+        alert('Số điểm phải nằm trong khoảng từ 1 đến 5.');
+        return;
+    }
+    try {
+        const res = await fetch(`${API_BASE}/api/forum/replies/${encodeURIComponent(replyId)}/approve`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ points })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Không thể duyệt lời giải');
+        alert(`Đã duyệt lời giải và cộng +${points} điểm!`);
+        if (currentThreadId) openThread(currentThreadId);
+    } catch (err) {
+        alert('Lỗi: ' + err.message);
+    }
+};
