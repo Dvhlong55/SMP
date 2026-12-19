@@ -1,3 +1,9 @@
+function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const token = localStorage.getItem('smp_access_token');
     const username = localStorage.getItem('smp_username');
