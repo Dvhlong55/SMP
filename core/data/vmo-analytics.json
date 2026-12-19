@@ -18,7 +18,7 @@
     "Số học",
     "Tổ hợp",
     "Hình học",
-    "Mô hình hóa thực tiễn"
+    "Toán thực tế"
   ],
   "tags": [
     {
@@ -155,7 +155,7 @@
     },
     {
       "code": "APP-01",
-      "subject": "Mô hình hóa thực tiễn",
+      "subject": "Toán thực tế",
       "nameVi": "Toán mô hình hóa & Ứng dụng (CT 2018)",
       "nameEn": "Mathematical Modeling"
     }
@@ -1769,7 +1769,7 @@
       "day": "Ngày 1",
       "label": "Bài 2",
       "points": 5.0,
-      "subject": "Mô hình hóa thực tiễn",
+      "subject": "Toán thực tế",
       "tags": [
         "APP-01",
         "GEO-05"

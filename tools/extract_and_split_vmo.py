@@ -78,7 +78,7 @@ TOPIC_PAGES = [
         "post_id": "TongHopDaiSoUngDungVMO",
         "title": "Tổng hợp BĐT, Hệ PT & Mô hình hóa VMO (2011 – 2026)",
         "subtitle": "Tuyển tập các bài toán Bất đẳng thức, Hệ phương trình và Toán mô hình hóa thực tiễn (VMO 2011 – 2026)",
-        "subjects": {"Mô hình hóa thực tiễn"},
+        "subjects": {"Toán thực tế"},
         "tag_filter_in": {"ALG-03", "ALG-04", "APP-01"},
     },
 ]
@@ -98,7 +98,7 @@ def classify_problem(text_raw: str) -> tuple[str, list[str], bool]:
     is_geo = any(k in t for k in geo_kw) and not any(k in t for k in ["đồ thị", "lưới điểm", "ô vuông", "tô màu", "mỗi lượt", "bảng ô"])
 
     if "quỹ đạo" in t and "oxyz" in t:
-        return "Mô hình hóa thực tiễn", ["APP-01", "GEO-05"], True
+        return "Toán thực tế", ["APP-01", "GEO-05"], True
 
     if is_geo:
         if any(k in t for k in ["tứ diện", "hình chóp", "mặt cầu", "oxyz", "elip"]):

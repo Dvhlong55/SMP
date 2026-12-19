@@ -35,7 +35,7 @@
                     'Tổ hợp': '#34d399',
                     'Đại số': '#a78bfa',
                     'Giải tích': '#f472b6',
-                    'Mô hình hóa thực tiễn': '#38bdf8'
+                    'Toán thực tế': '#f97316'
                 }
             };
         }
@@ -55,7 +55,7 @@
                     'Tổ hợp': '#047857',
                     'Đại số': '#6d28d9',
                     'Giải tích': '#be123c',
-                    'Mô hình hóa thực tiễn': '#0f766e'
+                    'Toán thực tế': '#c2410c'
                 }
             };
         }
@@ -74,7 +74,7 @@
                 'Tổ hợp': '#059669',
                 'Đại số': '#7c3aed',
                 'Giải tích': '#e11d48',
-                'Mô hình hóa thực tiễn': '#0891b2'
+                'Toán thực tế': '#ea580c'
             }
         };
     }
