@@ -1611,9 +1611,11 @@ body.embed-mode .main-content-layout {
         max-width: 100% !important;
         overflow-wrap: break-word !important;
     }
-    mjx-container svg {
+    mjx-container svg,
+    mjx-container[jax="CHTML"] {
         max-width: 100% !important;
         height: auto !important; /* Đảm bảo tỷ lệ công thức không bị méo */
+        overflow-x: visible !important;
     }
 
     /* Mấy thẻ code/pre cũng hay làm vỡ layout */
