@@ -683,8 +683,9 @@ function applyFilters() {
         }
         const previewRaw = String(t.content || '').replace(/\[TAGS:\s*(.+?)\]\n*/i, '').trim();
         const previewHtml = previewRaw ? `<div class="thread-item-preview" onclick="event.stopPropagation()">${renderLatexText(previewRaw)}</div>` : '';
+        const activeCls = (currentThreadId && String(currentThreadId) === String(t.id)) ? ' is-active' : '';
         return `
-        <div class="thread-item" onclick="openThread('${t.id}')">
+        <div class="thread-item${activeCls}" data-thread-id="${escapeHTML(t.id)}" onclick="openThread('${t.id}')">
             <div class="thread-item-head">
                 <div class="thread-item-title">${escapeHTML(t.title)}${t.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}</div>
                 ${previewRaw ? `<button type="button" class="thread-preview-toggle" title="Thu gọn / Xem nhanh" aria-label="Thu gọn hoặc xem nhanh" onclick="toggleThreadQuickPreview(event, this)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}
@@ -717,8 +718,17 @@ async function openThread(threadId, skipPushState = false) {
             window.history.pushState({ threadId }, '', url.pathname + url.search);
         }
     }
-    document.getElementById('thread-list-view').style.display = 'none';
+    const ws = document.getElementById('forum-workspace');
+    const fc = document.getElementById('forum-container');
+    if (ws) ws.classList.add('split-active');
+    if (fc) fc.classList.add('split-active');
+    document.querySelectorAll('.thread-item.is-active').forEach(el => el.classList.remove('is-active'));
+    const activeItem = document.querySelector(`.thread-item[data-thread-id="${CSS.escape ? CSS.escape(String(threadId)) : threadId}"]`);
+    if (activeItem) activeItem.classList.add('is-active');
     document.getElementById('thread-detail-view').style.display = 'block';
+    if (window.innerWidth <= 960) {
+        document.getElementById('thread-list-view').style.display = 'none';
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const mainContent = document.getElementById('thread-main-content');
@@ -1080,6 +1090,11 @@ async function deleteReply(replyId, threadId) {
 }
 
 function showForumList(skipPushState = false) {
+    const ws = document.getElementById('forum-workspace');
+    const fc = document.getElementById('forum-container');
+    if (ws) ws.classList.remove('split-active');
+    if (fc) fc.classList.remove('split-active');
+    document.querySelectorAll('.thread-item.is-active').forEach(el => el.classList.remove('is-active'));
     document.getElementById('thread-detail-view').style.display = 'none';
     document.getElementById('thread-list-view').style.display = 'block';
     document.getElementById('edit-thread-form-container').style.display = 'none';

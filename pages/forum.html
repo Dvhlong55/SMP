@@ -364,6 +364,65 @@
             border-color: var(--accent-purple) !important;
             background: rgba(185,117,255,0.08);
         }
+
+        /* ── AoPS-style 2-column Master-Detail Split View ── */
+        .forum-container.split-active {
+            max-width: 1380px !important;
+            width: 96% !important;
+        }
+        @media (min-width: 961px) {
+            .forum-workspace.split-active {
+                display: grid;
+                grid-template-columns: 330px minmax(0, 1fr);
+                gap: 24px;
+                align-items: start;
+            }
+            .forum-workspace.split-active #thread-list-view {
+                display: block !important;
+                position: sticky;
+                top: 76px;
+                max-height: calc(100vh - 96px);
+                overflow-y: auto;
+                padding-right: 6px;
+                scrollbar-width: thin;
+            }
+            .forum-workspace.split-active #thread-detail-view {
+                display: block !important;
+                min-width: 0;
+            }
+            .forum-workspace.split-active .thread-item {
+                padding: 12px 14px;
+                margin-bottom: 8px;
+            }
+            .forum-workspace.split-active .thread-item-preview,
+            .forum-workspace.split-active .thread-preview-toggle {
+                display: none !important;
+            }
+            .forum-workspace.split-active .thread-item-title {
+                font-size: 0.94rem;
+                line-height: 1.4;
+            }
+            .forum-workspace.split-active .forum-title {
+                font-size: 1.25rem;
+            }
+        }
+        @media (max-width: 960px) {
+            .forum-workspace.split-active #thread-list-view {
+                display: none !important;
+            }
+            .forum-workspace.split-active #thread-detail-view {
+                display: block !important;
+            }
+        }
+        .thread-item.is-active {
+            border-left: 3px solid var(--accent-cyan) !important;
+            background: rgba(92, 225, 230, 0.08) !important;
+        }
+        html.parchment-mode .thread-item.is-active,
+        body.parchment-mode .thread-item.is-active {
+            border-left-color: #9b2c2c !important;
+            background: rgba(155, 44, 44, 0.08) !important;
+        }
     </style>
     <!-- SMP SEO START -->
     <meta name="description" content="Diễn đàn trao đổi lời giải, cùng nhau thảo luận các bài toán khó và cùng nhau tiến bộ.">
@@ -385,7 +444,8 @@
         <div id="sidebar-placeholder"></div>
 
         <main>
-            <div class="forum-container fade-up">
+            <div class="forum-container fade-up" id="forum-container">
+                <div class="forum-workspace" id="forum-workspace">
 
                 <!-- VIEW 1: DANH SÁCH CHỦ ĐỀ -->
                 <div id="thread-list-view">
@@ -506,6 +566,7 @@
                     </div>
                 </div>
 
+                </div><!-- /forum-workspace -->
             </div>
         </main>
     </div>
