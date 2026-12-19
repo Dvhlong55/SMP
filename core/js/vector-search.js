@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     tagsHtml = '<div style="margin-top: 8px;">' + tags.map(tag => {
                         const style = window.getTagStyle ? window.getTagStyle(tag) : '';
                         const name = window.getDisplayName ? window.getDisplayName(tag) : tag;
-                        return `<span class="forum-tag" style="${style}">${name}</span>`;
+                        const safeName = window.escapeHTML ? window.escapeHTML(name) : String(name).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+                        return `<span class="forum-tag" style="${style}">${safeName}</span>`;
                     }).join('') + '</div>';
                 }
                 

@@ -41,12 +41,14 @@ async function loadSavedPosts(token) {
         
         let html = '';
         posts.forEach(post => {
+            const safeUrl = /^(https?:\/\/|\/)/i.test(post.postUrl || '') ? escapeHTML(post.postUrl) : '#';
+            const safeId = escapeHTML(post.postId);
             html += `
-                <div class="saved-card" id="saved-card-${post.postId}">
-                    <a href="${post.postUrl}" class="saved-title">${escapeHTML(post.postTitle)}</a>
+                <div class="saved-card" id="saved-card-${safeId}">
+                    <a href="${safeUrl}" class="saved-title">${escapeHTML(post.postTitle)}</a>
                     <div class="saved-actions">
-                        <a href="${post.postUrl}" style="color: var(--accent-gold); font-size: 0.9rem; font-family: 'JetBrains Mono', monospace;">Đọc tiếp &rarr;</a>
-                        <button class="unsave-btn" onclick="unsavePost('${post.postId}')">Bỏ lưu</button>
+                        <a href="${safeUrl}" style="color: var(--accent-gold); font-size: 0.9rem; font-family: 'JetBrains Mono', monospace;">Đọc tiếp &rarr;</a>
+                        <button class="unsave-btn" data-post-id="${safeId}" onclick="unsavePost(this.dataset.postId)">Bỏ lưu</button>
                     </div>
                 </div>
             `;

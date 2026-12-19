@@ -8,6 +8,7 @@ const API_BASE_URL = 'https://smp-backend-kcwn.onrender.com';
 window.handleExpiredSession = function(errUrl) {
     localStorage.removeItem('smp_access_token');
     localStorage.removeItem('smp_username');
+    localStorage.removeItem('smp_user_id');
     if (window.applyAuthUI) {
         window.applyAuthUI(null);
     }
@@ -63,11 +64,11 @@ window.fetch = async function(...args) {
             return res;
         }
 
-        if (res.status === 401 || (res.status === 403 && (!url || !url.includes('/api/admin/')))) {
+        if (res.status === 401) {
             // Check if we are currently logged in to avoid intercepting non-logged-in requests
             if (localStorage.getItem('smp_access_token')) {
                 const debugUrl = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url);
-                console.warn('Session expired (401/403). Logging out...', debugUrl);
+                console.warn('Session expired (401). Logging out...', debugUrl);
                 window.handleExpiredSession(debugUrl);
             }
         }
@@ -295,6 +296,7 @@ window.handleRegister = async function(event) {
 window.handleLogout = function() {
     localStorage.removeItem('smp_access_token');
     localStorage.removeItem('smp_username');
+    localStorage.removeItem('smp_user_id');
     applyAuthUI(null);
     window.closeAuthModal();
     // Show brief toast and reload page

@@ -858,7 +858,7 @@ function renderAdminUsers(users) {
         
         tr.innerHTML = `
             <td style="color: var(--prof-muted); font-family: monospace;">...${shortId}</td>
-            <td style="font-weight: bold; color: var(--prof-ink);">${u.username}</td>
+            <td style="font-weight: bold; color: var(--prof-ink);">${escapeHtml(u.username)}</td>
             <td>${u.points}</td>
             <td>${typeof u.streak === 'number' ? u.streak : '-'}</td>
             <td>${statusHtml}</td>
@@ -945,7 +945,7 @@ window.openUserInspector = async function(userId) {
                     <div style="font-size: 0.8rem; color: var(--prof-muted); margin-bottom: 4px;">
                         ${new Date(c.createdAt).toLocaleString('vi-VN')}
                     </div>
-                    <div style="color: var(--prof-ink); margin-bottom: 4px;">${c.content}</div>
+                    <div style="color: var(--prof-ink); margin-bottom: 4px;">${escapeHtml(c.content)}</div>
                 `;
                 commentsList.appendChild(div);
             });

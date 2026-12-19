@@ -152,11 +152,13 @@ class NotificationsController {
             const isRead = notif.read;
             const itemClass = isRead ? 'notif-dropdown-item' : 'notif-dropdown-item unread';
             
+            const safeUrl = /^(https?:\/\/|\/)/i.test(notif.url || '') ? this.escapeHTML(notif.url) : '#';
+            const safeId = this.escapeHTML(notif.id);
             html += `
                 <div class="${itemClass}">
                     ${!isRead ? '<div class="notif-unread-dot"></div>' : '<div class="notif-dot-placeholder"></div>'}
                     <div class="notif-item-body">
-                        <a href="${notif.url}" onclick="notifCtrl.markReadAndGo('${notif.id}', '${notif.url}', event)" class="notif-item-link">
+                        <a href="${safeUrl}" data-id="${safeId}" data-url="${safeUrl}" onclick="notifCtrl.markReadAndGo(this.dataset.id, this.dataset.url, event)" class="notif-item-link">
                             <span class="notif-item-sender">${this.escapeHTML(notif.senderName)}</span> ${this.escapeHTML(notif.message)}
                         </a>
                         <div class="notif-item-time">${this.formatDate(notif.createdAt)}</div>
@@ -287,10 +289,12 @@ class NotificationsController {
             const isRead = notif.read;
             const cardClass = isRead ? 'notif-full-card' : 'notif-full-card unread';
             
+            const safeUrl = /^(https?:\/\/|\/)/i.test(notif.url || '') ? this.escapeHTML(notif.url) : '#';
+            const safeId = this.escapeHTML(notif.id);
             html += `
                 <div class="${cardClass}">
                     <div class="notif-full-content">
-                        <a href="${notif.url}" onclick="notifCtrl.markReadAndGo('${notif.id}', '${notif.url}', event)" class="notif-full-link">
+                        <a href="${safeUrl}" data-id="${safeId}" data-url="${safeUrl}" onclick="notifCtrl.markReadAndGo(this.dataset.id, this.dataset.url, event)" class="notif-full-link">
                             <span class="notif-full-sender">${this.escapeHTML(notif.senderName)}</span> ${this.escapeHTML(notif.message)}
                         </a>
                         <div class="notif-full-time">${this.formatDate(notif.createdAt)}</div>

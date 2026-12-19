@@ -356,7 +356,7 @@ function renderCommentsSection(postId, comments, container) {
             let replyBtn = '';
             if (token && !isCommentAuthor) {
                 replyBtn = `
-                    <button class="comment-reply-btn" onclick="replyToCommentAuthor('${escapeHTML(comment.username)}')">
+                    <button class="comment-reply-btn" data-author="${escapeHTML(comment.username)}" onclick="replyToCommentAuthor(this.dataset.author)">
                         ↳ Trả lời
                     </button>
                 `;
