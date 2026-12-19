@@ -1450,33 +1450,86 @@ const ALL_POSTS = [
 
 // === LIVE SEARCH ===
 const LiveSearch = {
+    _posts: null,
+    _loading: false,
+    _normalize(str) {
+        return String(str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .replace(/Đ/g, 'd');
+    },
+    _ensureIndex() {
+        if (this._posts || this._loading) return;
+        this._loading = true;
+        fetch('/core/data/posts-index.json')
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+                const seen = new Set();
+                const merged = [];
+                // Prioritize ALL_POSTS metadata (has date & tags), then append missing from posts-index.json
+                for (const p of ALL_POSTS) {
+                    if (!p || !p.url || seen.has(p.url)) continue;
+                    seen.add(p.url);
+                    merged.push(p);
+                }
+                if (data && Array.isArray(data.posts)) {
+                    for (const p of data.posts) {
+                        if (!p || !p.url || seen.has(p.url)) continue;
+                        seen.add(p.url);
+                        const tags = [p.categoryName, p.subcategory, p.category].filter(Boolean);
+                        merged.push({
+                            title: p.title || p.slug,
+                            date: p.categoryName || p.category || '',
+                            url: p.url,
+                            tags: tags,
+                        });
+                    }
+                }
+                this._posts = merged;
+            })
+            .catch(() => {
+                this._posts = ALL_POSTS;
+            })
+            .finally(() => {
+                this._loading = false;
+            });
+    },
     init() {
         const bindInput = (inputId, dropdownId) => {
             const input = document.getElementById(inputId);
             const dropdown = document.getElementById(dropdownId);
             if (!input || !dropdown) return;
 
+            input.addEventListener('focus', () => this._ensureIndex());
+
             input.addEventListener('input', () => {
-                const q = input.value.trim().toLowerCase();
+                this._ensureIndex();
+                const rawQ = input.value.trim();
+                const q = this._normalize(rawQ);
                 if (q.length < 2) { dropdown.classList.remove('show'); return; }
 
-                const hits = ALL_POSTS.filter(p =>
-                    p.title.toLowerCase().includes(q) ||
-                    p.tags.some(t => t.toLowerCase().includes(q))
+                const source = this._posts || ALL_POSTS;
+                const hits = source.filter(p =>
+                    this._normalize(p.title).includes(q) ||
+                    (Array.isArray(p.tags) && p.tags.some(t => this._normalize(t).includes(q)))
                 );
 
                 if (hits.length === 0) {
                     dropdown.innerHTML = '<div class="search-no-results">Không tìm thấy bài viết phù hợp</div>';
                 } else {
-                    dropdown.innerHTML = hits.slice(0, 6).map(p => {
+                    const maxShow = 10;
+                    dropdown.innerHTML = hits.slice(0, maxShow).map(p => {
                         const isExternal = p.url.startsWith('http');
+                        const metaParts = [p.date, (p.tags || []).join(', ')].filter(Boolean).join(' · ');
                         return `
                             <a class="search-result-item" href="${p.url}" ${isExternal ? 'target="_blank"' : ''}>
                                 <div class="search-result-title">${p.title}</div>
-                                <div class="search-result-date">${p.date} · ${p.tags.join(', ')}</div>
+                                <div class="search-result-date">${metaParts}</div>
                             </a>
                         `;
-                    }).join('');
+                    }).join('') + (hits.length > maxShow ? `<div class="search-no-results" style="font-size:0.8rem;">Hiển thị ${maxShow}/${hits.length} kết quả</div>` : '');
                 }
                 dropdown.classList.add('show');
             });
