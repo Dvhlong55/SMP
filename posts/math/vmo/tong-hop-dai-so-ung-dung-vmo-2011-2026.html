@@ -41,7 +41,7 @@
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
             <h1>Tổng hợp BĐT, Hệ PT & Mô hình hóa VMO (2011 – 2026)</h1>
-            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Bất đẳng thức, Hệ phương trình và Toán mô hình hóa thực tiễn (VMO 2011 – 2026) · Gồm 10 bài toán</p>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Bất đẳng thức, Hệ phương trình và Toán mô hình hóa thực tiễn (VMO 2011 – 2026) · Gồm 12 bài toán</p>
         </div>
 
         <div>
@@ -66,7 +66,24 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>2. VMO 2020 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>2. VMO 2023 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <p>Tìm số thực dương $k$ lớn nhất sao cho bất đẳng thức
+        \[
+        \frac{1}{kab + c^2} + \frac{1}{kbc + a^2} + \frac{1}{kca + b^2} \ge \frac{k + 3}{a^2 + b^2 + c^2}
+        \]
+        đúng với mọi bộ ba số thực dương $(a; b; c)$ thỏa mãn $a^2 + b^2 + c^2 = 2(ab + bc + ca)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Cho $a = b = 1$ và $c \to 0^+$ (hoặc $a = b = 1, c = 2$ — nghiệm của $c^2 - 4c + 2 = 0$?) — với $a = b = 1, c \to 0$ không thỏa điều kiện, còn khi $c = 0$ thì $a = b$, cho $k \le 2$ (kiểm tra với $(a, b, c) = (1, 1, 4)$? Không, $a^2+b^2+c^2 = 2(ab+bc+ca) \iff \sqrt{a}, \sqrt{b}, \sqrt{c}$ là ba cạnh tam giác suy biến: cho $c = 0, a = b = 1$ thu được $2 + \frac{1}{k} \ge \frac{k+3}{2} \implies k \le 2$ hoặc kiểm tra $k = 2$). Chuẩn hóa $a + b + c = 2$, suy ra $ab + bc + ca = 1$, đặt $r = abc \in (0; \frac{4}{27}]$; chứng minh với $k = 2$ bất đẳng thức quy về $27r^2 - 4r \le 0$, đúng!</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2023.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2023</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2020 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>a) Cho ba số thực $a, b, c$ thỏa $a^2 + b^2 + c^2 = 1$. Chứng minh $|a - b| + |b - c| + |c - a| \le 2\sqrt{2}$.<br>
         b) Cho $2019$ số thực $a_1, a_2, \dots, a_{2019}$ thỏa $a_1^2 + a_2^2 + \cdots + a_{2019}^2 = 1$. Tìm giá trị lớn nhất của $S = |a_1 - a_2| + |a_2 - a_3| + \cdots + |a_{2019} - a_1|$.</p>
         <details class="igo-hint-clean">
@@ -81,7 +98,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>3. VMO 2020 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <h3>4. VMO 2020 — Ngày 2, Bài 5 (6,0 điểm)</h3>
         <p>Cho hệ phương trình (tham số $a$):
         \[
         \begin{cases} x - ay = yz \\ y - az = zx \\ z - ax = xy \end{cases} \quad (x, y, z \in \mathbb{R}).
@@ -100,7 +117,24 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>4. VMO 2016 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>5. VMO 2018 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Trong mặt phẳng $Oxy$, một đường thẳng $d$ cắt đồ thị $(C)$ của hàm số $y = \sqrt[3]{x^2}$ tại ba điểm phân biệt có hoành độ $x_1, x_2, x_3$. Chứng minh rằng:<br>
+        a) $\sqrt[3]{\frac{x_2 x_3}{x_1^2}} + \sqrt[3]{\frac{x_3 x_1}{x_2^2}} + \sqrt[3]{\frac{x_1 x_2}{x_3^2}}$ là một hằng số.<br>
+        b) $\sqrt[3]{\frac{x_1^2}{x_2 x_3}} + \sqrt[3]{\frac{x_2^2}{x_3 x_1}} + \sqrt[3]{\frac{x_3^2}{x_1 x_2}} &lt; -\frac{15}{4}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $t_i = \sqrt[3]{x_i}$ ($i = 1, 2, 3$). Đường thẳng $y = ax + b$ cắt $y = t^2$ với $x = t^3$ cho phương trình $at^3 - t^2 + b = 0$ ($a, b \neq 0$). Theo định lý Viète: $t_1 + t_2 + t_3 = \frac{1}{a}$, $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0$, $t_1 t_2 t_3 = -\frac{b}{a}$.<br>
+                a) Từ $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0 \implies \frac{1}{t_1} + \frac{1}{t_2} + \frac{1}{t_3} = 0$, suy ra tổng $\frac{t_2 t_3}{t_1^2} + \frac{t_3 t_1}{t_2^2} + \frac{t_1 t_2}{t_3^2} = t_1 t_2 t_3 \left(\frac{1}{t_1^3} + \frac{1}{t_2^3} + \frac{1}{t_3^3}\right) = 3$.<br>
+                b) Đặt $u = \frac{t_1^2}{t_2 t_3}, \dots$ và dùng điều kiện phương trình bậc $3$ có $3$ nghiệm thực phân biệt ($0 &lt; \dots$) để chặn dưới/trên biểu thức nhỏ hơn $-\frac{15}{4}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>6. VMO 2016 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Giải hệ phương trình
         \[
         \begin{cases} 6x - y + z^2 = 3 \\ x^2 - y^2 - 2z = -1 \\ 6x^2 - 3y^2 - y - 2z^2 = 0 \end{cases} \quad (x, y, z \in \mathbb{R}).
@@ -116,7 +150,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>5. VMO 2016 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <h3>7. VMO 2016 — Ngày 2, Bài 5 (6,0 điểm)</h3>
         <p>Tìm tất cả các số thực $a$ để tồn tại hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn $f(1) = 2016$ và
         \[
         f(x + y + f(y)) = f(x) + ay, \quad \forall x, y \in \mathbb{R}.
@@ -132,7 +166,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>6. VMO 2015 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>8. VMO 2015 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>Cho các số thực không âm $a, b, c$. Chứng minh rằng
         \[
         3(a^2 + b^2 + c^2) \ge (a + b + c)(\sqrt{ab} + \sqrt{bc} + \sqrt{ca}) + (a - b)^2 + (b - c)^2 + (c - a)^2 \ge (a + b + c)^2.
@@ -150,7 +184,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>7. VMO 2014 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <h3>9. VMO 2014 — Ngày 2, Bài 6 (7,0 điểm)</h3>
         <p>Tìm giá trị lớn nhất của biểu thức
         \[
         T = \frac{x^3 y^4 z^3}{(x^4 + y^4)(xy + z^2)^3} + \frac{y^3 z^4 x^3}{(y^4 + z^4)(yz + x^2)^3} + \frac{z^3 x^4 y^3}{(z^4 + x^4)(zx + y^2)^3}
@@ -167,7 +201,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>8. VMO 2013 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>10. VMO 2013 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Giải hệ phương trình
         \[
         \begin{cases} \sqrt{\sin^2 x + \dfrac{1}{\sin^2 x}} + \sqrt{\cos^2 y + \dfrac{1}{\cos^2 y}} = \sqrt{\dfrac{20y}{x + y}} \\ \sqrt{\sin^2 y + \dfrac{1}{\sin^2 y}} + \sqrt{\cos^2 x + \dfrac{1}{\cos^2 x}} = \sqrt{\dfrac{20x}{x + y}} \end{cases} \quad (x, y \in \mathbb{R}).
@@ -183,7 +217,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>9. VMO 2012 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>11. VMO 2012 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>Cho các cấp số cộng $(a_n), (b_n)$ và số nguyên $m &gt; 2$. Xét $m$ tam thức bậc hai $P_k(x) = x^2 + a_k x + b_k$ ($k = 1, 2, \dots, m$). Chứng minh nếu $P_1(x)$ và $P_m(x)$ đều không có nghiệm thực thì tất cả các tam thức còn lại cũng không có nghiệm thực.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
@@ -196,7 +230,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>10. VMO 2011 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>12. VMO 2011 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho $x &gt; 0$ và $n \in \mathbb{Z}^+$. Chứng minh bất đẳng thức
         \[
         \frac{x^n (x^{n+1} + 1)}{x^n + 1} \le \left(\frac{x + 1}{2}\right)^{2n+1}.

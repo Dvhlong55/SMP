@@ -19,9 +19,9 @@
     <meta name="subcategory-filter" content="vmo">
 
     <script src="/core/js/post-layout.js?v=11"></script>
-    <link rel="stylesheet" href="/core/css/vmo-analytics.css?v=3">
+    <link rel="stylesheet" href="/core/css/vmo-analytics.css?v=5">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
-    <script src="/core/js/vmo-analytics.js?v=4" defer></script>
+    <script src="/core/js/vmo-analytics.js?v=5" defer></script>
     <!-- SMP SEO START -->
     <meta name="description" content="Tổng quan hệ thống đề thi chính thức và gợi ý giải Kỳ thi chọn Học sinh Giỏi Quốc gia môn Toán THPT (VMO) từ năm 2011 đến 2026.">
     <meta property="og:title" content="SMP — Tổng Quan Đề Thi VMO (2011 – 2026)">
@@ -133,12 +133,43 @@
         <p><strong>Kỳ thi chọn Học sinh Giỏi Quốc gia môn Toán THPT (VMO)</strong> do Bộ Giáo dục và Đào tạo tổ chức thường niên nhằm tuyển chọn các học sinh xuất sắc nhất toàn quốc và chọn đội tuyển dự kỳ thi TST (chọn đội tuyển IMO). Mỗi kỳ thi gồm <strong>2 ngày thi liên tiếp</strong> (180 phút/ngày), thang điểm tổng 40 điểm.</p>
         <p>Từ năm 2011 đến 2024, đề thi gồm 7 bài (Ngày 1: 4 bài × 5 điểm; Ngày 2: 3 bài với thang điểm 6–7–7). Từ năm học 2024–2025 (VMO 2025) theo chương trình giáo dục phổ thông mới, kỳ thi có một số năm đổi mới sang cấu trúc 6 bài (3 bài/ngày) hoặc 7 bài tùy năm, kết hợp thêm các mô hình toán học thực tiễn (như bài toán quỹ đạo vệ tinh ở VMO 2026).</p>
 
-        <!-- DASHBOARD PHÂN TÍCH VMO (2011 - 2026) -->
-        <div id="vmo-analytics-root"></div>
+        <!-- DASHBOARD PHÂN TÍCH VMO (2011 - 2026) — CHUẨN MỤC LỤC SMP -->
+        <div class="vmo-analytics">
+            <h2 class="smp-section-title" id="vmo-sec-kpi">Điểm chuẩn trung bình VMO (2011 – 2026)</h2>
+            <div id="vmo-kpi-box"></div>
+
+            <h2 class="smp-section-title" id="vmo-sec-cutoff">Biến động Điểm chuẩn &amp; Mốc TST</h2>
+            <div class="vmo-chart-card">
+                <div class="vmo-chart-head">
+                    <div class="vmo-chart-note">Bấm vào nhãn chú thích bên dưới để ẩn/hiện từng đường giải</div>
+                </div>
+                <div class="vmo-canvas-wrap">
+                    <canvas id="vmo-cutoff-canvas"></canvas>
+                </div>
+            </div>
+
+            <h2 class="smp-section-title" id="vmo-sec-subjects">Cơ cấu Phân môn theo Năm</h2>
+            <div class="vmo-chart-card">
+                <div class="vmo-chart-head">
+                    <div class="vmo-chart-note">Tỷ trọng điểm từng phân môn trên thang 40 điểm (2011 – 2026)</div>
+                </div>
+                <div class="vmo-canvas-wrap">
+                    <canvas id="vmo-subject-canvas"></canvas>
+                </div>
+            </div>
+
+            <h2 class="smp-section-title" id="vmo-sec-heatmap">Bản đồ nhiệt Chuyên đề con</h2>
+            <div class="vmo-chart-card">
+                <div class="vmo-chart-head">
+                    <div class="vmo-chart-note">Di chuột để xem tên bài, bấm vào ô màu để mở thẳng đề thi năm đó</div>
+                </div>
+                <div id="vmo-heatmap-box"></div>
+            </div>
+        </div>
 
         <!-- MỤC LỤC KIỂU IGO -->
         <div class="igo-toc-section">
-            <div class="igo-toc-heading">Mục lục các năm (2011 – 2026)</div>
+            <h2 class="smp-section-title" id="vmo-sec-years">Đề thi các năm (2011 – 2026)</h2>
             <div class="igo-toc-grid">
                 <div class="igo-toc-col">
                     <div class="igo-toc-year-name">VMO 2026 · Năm học 2025 – 2026</div>
@@ -432,31 +463,31 @@
 
         <!-- TỔNG HỢP THEO CHUYÊN ĐỀ (2011 - 2026) -->
         <div class="igo-toc-section">
-            <div class="igo-toc-heading">Tổng hợp theo chuyên đề (2011 – 2026)</div>
+            <h2 class="smp-section-title" id="vmo-sec-topics">Tổng hợp theo chuyên đề (2011 – 2026)</h2>
             <div class="vmo-topics-grid">
                 <a href="/posts/math/vmo/tong-hop-hinh-hoc-vmo-2011-2026.html" class="vmo-topic-link">
                     <span>Hình học phẳng &amp; không gian</span>
-                    <span class="vmo-topic-count">30 bài</span>
-                </a>
-                <a href="/posts/math/vmo/tong-hop-so-hoc-vmo-2011-2026.html" class="vmo-topic-link">
-                    <span>Số học</span>
-                    <span class="vmo-topic-count">19 bài</span>
+                    <span class="vmo-topic-count">28 bài</span>
                 </a>
                 <a href="/posts/math/vmo/tong-hop-to-hop-vmo-2011-2026.html" class="vmo-topic-link">
                     <span>Tổ hợp</span>
-                    <span class="vmo-topic-count">19 bài</span>
+                    <span class="vmo-topic-count">20 bài</span>
                 </a>
                 <a href="/posts/math/vmo/tong-hop-day-so-giai-tich-vmo-2011-2026.html" class="vmo-topic-link">
                     <span>Dãy số &amp; Giải tích</span>
-                    <span class="vmo-topic-count">18 bài</span>
+                    <span class="vmo-topic-count">19 bài</span>
+                </a>
+                <a href="/posts/math/vmo/tong-hop-so-hoc-vmo-2011-2026.html" class="vmo-topic-link">
+                    <span>Số học</span>
+                    <span class="vmo-topic-count">17 bài</span>
                 </a>
                 <a href="/posts/math/vmo/tong-hop-da-thuc-vmo-2011-2026.html" class="vmo-topic-link">
                     <span>Đa thức</span>
                     <span class="vmo-topic-count">14 bài</span>
                 </a>
                 <a href="/posts/math/vmo/tong-hop-dai-so-ung-dung-vmo-2011-2026.html" class="vmo-topic-link">
-                    <span>BĐT, Hệ PT &amp; Mô hình hóa</span>
-                    <span class="vmo-topic-count">10 bài</span>
+                    <span>BĐT, Hệ PT &amp; Toán thực tế</span>
+                    <span class="vmo-topic-count">12 bài</span>
                 </a>
                 <a href="/posts/math/vmo/tong-hop-phuong-trinh-ham-vmo-2011-2026.html" class="vmo-topic-link">
                     <span>Phương trình hàm</span>

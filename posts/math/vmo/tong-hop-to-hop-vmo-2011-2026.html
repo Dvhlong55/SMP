@@ -41,7 +41,7 @@
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
             <h1>Tổng hợp Tổ hợp VMO (2011 – 2026)</h1>
-            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 19 bài toán</p>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Tổ hợp, Đồ thị, Bất biến & Cực trị trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 20 bài toán</p>
         </div>
 
         <div>
@@ -69,7 +69,23 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>2. VMO 2025 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <h3>2. VMO 2026 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <p>Với hai số nguyên dương $1 &lt; a &lt; b$, xét cách đi quãng đường $m \in \mathbb{Z}^+$ bằng các bước nhảy độ dài $b$, $a$ hoặc $1$ theo chiến thuật tham lam: nhảy tối đa số bước $b$, rồi tối đa số bước $a$, cuối cùng dùng bước $1$. Chiến thuật gọi là <em>thắng</em> tại $m$ nếu không có cách đi nào dùng ít bước hơn.<br>
+        a) Với $(a, b) = (6, 14)$, chỉ ra một giá trị $m$ để chiến thuật trên thua.<br>
+        b) Đếm số cặp $(a, b)$ với $1 &lt; a &lt; b \le 100$ sao cho chiến thuật trên luôn thắng với mọi $m \in \mathbb{Z}^+$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chọn $m = 18$: chiến thuật tham lam nhảy $14 + 1 + 1 + 1 + 1$ (5 bước), trong khi $6 + 6 + 6$ chỉ cần 3 bước.<br>
+                b) Chứng minh bổ đề: cặp $(a, b)$ thua tại ít nhất một $m$ khi và chỉ khi tồn tại số nguyên $n \ge 2$ sao cho $(n-1)a &lt; b \le n(a-1)$, tức $\frac{b}{n} + 1 \le a &lt; \frac{b}{n-1}$. Với mỗi $b \ge 3$ cố định, số giá trị $a \in (1; b)$ giúp $(a, b)$ luôn thắng là $K(b) = \lceil 2\sqrt{b} \rceil - 3$. Lấy tổng $\sum_{b=3}^{100} (\lceil 2\sqrt{b} \rceil - 3) = 1086$ cặp.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2026.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2026</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>3. VMO 2025 — Ngày 2, Bài 5 (7,0 điểm)</h3>
         <p>Xét bảng $3k \times 3k$ ($k \in \mathbb{Z}^+$). Cần đặt $4k$ viên bi vào các ô (mỗi ô tối đa $1$ viên) sao cho mỗi hàng, mỗi cột có ít nhất $1$ viên bi, và mỗi viên bi nằm cùng hàng hoặc cùng cột với ít nhất $1$ viên bi khác.<br>
         a) Với $k = 1$, có bao nhiêu cách đặt $4$ viên bi thỏa mãn?<br>
         b) Với $k \ge 1$ tổng quát, tìm số tự nhiên $N$ lớn nhất sao cho với mọi cách đánh dấu $N$ ô phân biệt trên bảng, luôn tồn tại một cách đặt $4k$ viên bi hợp lệ tránh toàn bộ $N$ ô đó.</p>
@@ -82,22 +98,6 @@
         </details>
         <p style="margin-top: 8px; margin-bottom: 20px;">
             <a href="/posts/math/vmo/vmo-2025.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2025</a>
-        </p>
-        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
-
-        <h3>3. VMO 2024 — Ngày 1, Bài 1 (5,0 điểm)</h3>
-        <p>Cho dãy số $\{a_n\}_{n=1}^{\infty}$ xác định bởi $a_n = \frac{1}{4^{\lfloor -\log_4 n \rfloor}}$ và đặt $b_n = \frac{1}{n^2}\left(\sum_{k=1}^n a_k - \frac{1}{a_1 + a_2}\right)$ với mọi $n \ge 1$.<br>
-        a) Tìm một đa thức $P(x)$ hệ số thực sao cho $b_n = P\!\left(\frac{a_n}{n}\right)$ với mọi $n \ge 1$.<br>
-        b) Chứng minh tồn tại một dãy số nguyên dương $\{n_k\}_{k=1}^{\infty}$ tăng thực sự sao cho $\lim_{k \to \infty} b_{n_k} = \frac{2024}{2025}$.</p>
-        <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
-            <div class="igo-hint-content">
-                <p>a) Chú ý $\lfloor -\log_4 n \rfloor = -m-1$ khi $4^m &lt; n \le 4^{m+1}$ (và $a_1 = 1$), nên $a_k = 4^{m+1}$ trên các đoạn $(4^m; 4^{m+1}]$. Tính $\sum_{k=1}^n a_k$ theo $n$ và $a_n$ để tìm được đa thức bậc hai $P(x)$ theo biến $\frac{a_n}{n}$.<br>
-                b) Vì $\frac{a_n}{n}$ có thể xấp xỉ tùy ý mọi giá trị trong $[1; 4)$ bằng cách chọn $n \approx \alpha \cdot 4^m$, tìm $\alpha$ sao cho $P(\alpha) = \frac{2024}{2025}$ rồi lấy dãy $n_k$ hội tụ về tỉ số đó.</p>
-            </div>
-        </details>
-        <p style="margin-top: 8px; margin-bottom: 20px;">
-            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
@@ -148,7 +148,25 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>7. VMO 2021 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <h3>7. VMO 2022 — Ngày 2, Bài 6 (7,0 điểm)</h3>
+        <p>Gieo $4$ con súc sắc cân đối, đồng chất. Kí hiệu $x_i \in \{1, 2, 3, 4, 5, 6\}$ ($i = 1, 2, 3, 4$) là số chấm xuất hiện trên con súc sắc thứ $i$.<br>
+        a) Tính số bộ $(x_1, x_2, x_3, x_4)$ có thể có.<br>
+        b) Tính xác suất để có một số trong $x_1, x_2, x_3, x_4$ bằng tổng của ba số còn lại.<br>
+        c) Tính xác suất để có thể chia $x_1, x_2, x_3, x_4$ thành hai nhóm có tổng bằng nhau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) $6^4 = 1296$.<br>
+                b) Bốn biến cố $A_i = \{x_i = \sum_{j \neq i} x_j\}$ đôi một rời nhau. Đổi biến $x'_i = 7 - x_i$ đưa về $x'_i + \sum_{j \neq i} x_j = 7$ có $C_6^3 = 20$ nghiệm nguyên dương, nên $|A| = 4 \times 20 = 80$, xác suất là $\frac{80}{1296} = \frac{5}{81}$.<br>
+                c) Gồm biến cố $A$ (chia nhóm $1-3$) và $B$ (chia nhóm $2-2$: $B_2, B_3, B_4$ tùy chọn cặp với $x_1$). Đếm $|B_2| = C_{13}^3 - 4 C_7^3 = 146$ bằng chia kẹo Euler và bù trừ; theo nguyên lý bù trừ $|B| = 3 \times 146 - 3 \times 36 + 6 = 336$. Vì $A \cap B = \emptyset$, xác suất là $\frac{80 + 336}{1296} = \frac{26}{81}$.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2022.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2022</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>8. VMO 2021 — Ngày 2, Bài 6 (7,0 điểm)</h3>
         <p>Một học sinh chia $30$ viên bi vào $5$ hộp đánh số $1, 2, 3, 4, 5$ (có thể có hộp rỗng).<br>
         a) Có bao nhiêu cách chia số bi vào các hộp (phân biệt theo số bi mỗi hộp)?<br>
         b) Sau khi chia, học sinh sơn $30$ viên bi sao cho không có $2$ viên nào trong cùng một hộp cùng màu và từ $2$ hộp bất kỳ không thể chọn được $8$ viên bi sơn bởi $4$ màu. Chứng minh luôn phải dùng ít nhất $10$ màu.<br>
@@ -166,7 +184,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>8. VMO 2020 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <h3>9. VMO 2020 — Ngày 2, Bài 7 (7,0 điểm)</h3>
         <p>Cho $n &gt; 1$ nguyên dương. Kí hiệu $T$ là tập hợp tất cả các bộ có thứ tự $(x, y, z)$ gồm $3$ số nguyên dương đôi một khác nhau trong $\{1, 2, \dots, 2n\}$. Một tập $A$ các bộ có thứ tự $(u, v)$ gọi là <em>liên kết</em> với $T$ nếu với mỗi $(x, y, z) \in T$ thì $\{(x, y), (x, z), (y, z)\} \cap A \neq \emptyset$.<br>
         a) Tính $|T|$.<br>
         b) Chứng minh tồn tại một tập hợp liên kết với $T$ có đúng $2n(n - 1)$ phần tử.<br>
@@ -184,7 +202,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>9. VMO 2019 — Ngày 2, Bài 7 (7,0 điểm)</h3>
+        <h3>10. VMO 2019 — Ngày 2, Bài 7 (7,0 điểm)</h3>
         <p>Có một số mảnh giấy hình vuông cùng kích thước, mỗi mảnh chia lưới $5 \times 5$ ở cả hai mặt sao cho mỗi ô tô cùng một màu ở cả hai mặt bằng một trong $n$ màu. Hai mảnh giấy coi là giống nhau nếu có thể xếp chồng khít lên nhau (cho phép xoay và lật) sao cho các ô cùng vị trí có cùng màu. Chứng minh thu được không quá $\frac{1}{8}(n^{25} + 4n^{15} + n^{13} + 2n^7)$ mảnh giấy đôi một không giống nhau.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
@@ -197,7 +215,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>10. VMO 2018 — Ngày 1, Bài 3 (5,0 điểm)</h3>
+        <h3>11. VMO 2018 — Ngày 1, Bài 3 (5,0 điểm)</h3>
         <p>Xét hai mảnh đất hình chữ nhật kích thước $120\,\text{m} \times 100\,\text{m}$.<br>
         a) Trên mảnh thứ nhất có $9$ bồn hoa hình tròn đường kính $5\,\text{m}$. Chứng minh luôn còn đủ chỗ đặt một ngôi nhà hình chữ nhật kích thước $25\,\text{m} \times 35\,\text{m}$ không giao với các bồn hoa.<br>
         b) Trên mảnh thứ hai xây một hồ cá hình đa giác lồi sao cho từ mọi điểm trên phần đất còn lại có thể đi không quá $5\,\text{m}$ tới bờ hồ. Chứng minh chu vi hồ không nhỏ hơn $440 - 20\sqrt{2}\,\text{m}$.</p>
@@ -206,23 +224,6 @@
             <div class="igo-hint-content">
                 <p>a) Mở rộng các bồn hoa bán kính $2{,}5\,\text{m}$ thêm nửa kích thước ngôi nhà hoặc chia lưới các dải hình chữ nhật $25 \times 35$: chiếu tâm các hình tròn lên cạnh $120\,\text{m}$ hoặc dùng nguyên lý Dirichlet trên các dải song song.<br>
                 b) Gọi $P$ là chu vi hồ; vùng các điểm cách hồ không quá $5\,\text{m}$ (bao gồm phần đất còn lại) nằm trong lân cận $5$-lồi của đa giác, liên hệ chu vi bao ngoài $2(120 + 100) = 440$ với hiệu chỉnh ở bốn góc để chặn dưới $P \ge 440 - 20\sqrt{2}$.</p>
-            </div>
-        </details>
-        <p style="margin-top: 8px; margin-bottom: 20px;">
-            <a href="/posts/math/vmo/vmo-2018.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2018</a>
-        </p>
-        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
-
-        <h3>11. VMO 2018 — Ngày 1, Bài 4 (5,0 điểm)</h3>
-        <p>Trong mặt phẳng $Oxy$, một đường thẳng $d$ cắt đồ thị $(C)$ của hàm số $y = \sqrt[3]{x^2}$ tại ba điểm phân biệt có hoành độ $x_1, x_2, x_3$. Chứng minh rằng:<br>
-        a) $\sqrt[3]{\frac{x_2 x_3}{x_1^2}} + \sqrt[3]{\frac{x_3 x_1}{x_2^2}} + \sqrt[3]{\frac{x_1 x_2}{x_3^2}}$ là một hằng số.<br>
-        b) $\sqrt[3]{\frac{x_1^2}{x_2 x_3}} + \sqrt[3]{\frac{x_2^2}{x_3 x_1}} + \sqrt[3]{\frac{x_3^2}{x_1 x_2}} &lt; -\frac{15}{4}$.</p>
-        <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
-            <div class="igo-hint-content">
-                <p>Đặt $t_i = \sqrt[3]{x_i}$ ($i = 1, 2, 3$). Đường thẳng $y = ax + b$ cắt $y = t^2$ với $x = t^3$ cho phương trình $at^3 - t^2 + b = 0$ ($a, b \neq 0$). Theo định lý Viète: $t_1 + t_2 + t_3 = \frac{1}{a}$, $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0$, $t_1 t_2 t_3 = -\frac{b}{a}$.<br>
-                a) Từ $t_1 t_2 + t_2 t_3 + t_3 t_1 = 0 \implies \frac{1}{t_1} + \frac{1}{t_2} + \frac{1}{t_3} = 0$, suy ra tổng $\frac{t_2 t_3}{t_1^2} + \frac{t_3 t_1}{t_2^2} + \frac{t_1 t_2}{t_3^2} = t_1 t_2 t_3 \left(\frac{1}{t_1^3} + \frac{1}{t_2^3} + \frac{1}{t_3^3}\right) = 3$.<br>
-                b) Đặt $u = \frac{t_1^2}{t_2 t_3}, \dots$ và dùng điều kiện phương trình bậc $3$ có $3$ nghiệm thực phân biệt ($0 &lt; \dots$) để chặn dưới/trên biểu thức nhỏ hơn $-\frac{15}{4}$.</p>
             </div>
         </details>
         <p style="margin-top: 8px; margin-bottom: 20px;">
@@ -347,6 +348,19 @@
         </details>
         <p style="margin-top: 8px; margin-bottom: 20px;">
             <a href="/posts/math/vmo/vmo-2012.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2012</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>20. VMO 2011 — Ngày 1, Bài 4 (5,0 điểm)</h3>
+        <p>Cho ngũ giác lồi $ABCDE$ có các cạnh và hai đường chéo $AC, AD$ độ dài không vượt quá $\sqrt{3}$. Trong ngũ giác lấy $2011$ điểm phân biệt bất kỳ. Chứng minh tồn tại một hình tròn đơn vị có tâm nằm trên cạnh của ngũ giác $ABCDE$ và chứa ít nhất $403$ điểm trong số $2011$ điểm đã cho.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Bổ đề: Nếu điểm $I$ nằm trong tam giác $XYZ$ có cả ba cạnh $\le \sqrt{3}$ thì $\min\{IX, IY, IZ\} \le 1$ (vì trong ba góc ở $I$ luôn có một góc $\ge 120^\circ$, áp dụng định lý cosin). Chia ngũ giác thành $\triangle ABC, \triangle ACD, \triangle ADE$; mỗi điểm trong $2011$ điểm cách ít nhất một trong $5$ đỉnh $A, B, C, D, E$ không quá $1$. Theo nguyên lý Dirichlet, có một đỉnh chứa ít nhất $\lceil \frac{2011}{5} \rceil = 403$ điểm trong hình tròn đơn vị tâm tại đỉnh đó.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2011.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2011</a>
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
     </div>

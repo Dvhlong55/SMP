@@ -92,7 +92,6 @@
     function renderKPIs(container, data) {
         const s = data.summary || {};
         container.innerHTML = `
-            <div class="vmo-section-title">Điểm chuẩn trung bình VMO (2011 – 2026)</div>
             <div class="vmo-kpi-grid">
                 <div class="vmo-kpi-card">
                     <span class="vmo-kpi-label">Khuyến khích</span>
@@ -227,7 +226,7 @@
                 const lv = list.length >= 2 ? 'lv2' : 'lv1';
                 const title = list.map(pr => `VMO ${pr.year} — ${pr.label} (${pr.points}đ)`).join('\n');
                 const href = list[0].url || `/posts/math/vmo/vmo-${y}.html`;
-                return `<td class="vmo-hm-cell ${lv}" title="${esc(title)}"><a href="${esc(href)}">${list.length}</a></td>`;
+                return `<td class="vmo-hm-cell ${lv}" title="${esc(title)}"><a href="${esc(href)}" aria-label="${esc(title)}"></a></td>`;
             }).join('');
             return `<tr><td class="vmo-hm-label">${esc(tag.nameVi)}</td>${cells}</tr>`;
         }).join('');
@@ -240,51 +239,26 @@
                     <tbody>${rows}</tbody>
                 </table>
             </div>
+            <div class="vmo-hm-legend">
+                <span class="vmo-hm-legend-item"><span class="vmo-hm-swatch"></span> 0 bài</span>
+                <span class="vmo-hm-legend-item"><span class="vmo-hm-swatch lv1"></span> 1 bài</span>
+                <span class="vmo-hm-legend-item"><span class="vmo-hm-swatch lv2"></span> 2+ bài</span>
+            </div>
         `;
     }
 
     function mount(data) {
-        const root = document.getElementById('vmo-analytics-root');
-        if (!root) return false;
+        const kpiBox = document.getElementById('vmo-kpi-box');
+        const c1 = document.getElementById('vmo-cutoff-canvas');
+        const c2 = document.getElementById('vmo-subject-canvas');
+        const hm = document.getElementById('vmo-heatmap-box');
+        if (!kpiBox && !c1) return false;
 
-        const hasProblems = data.problems && data.problems.length > 0;
-        root.className = 'vmo-analytics';
-        root.innerHTML = `
-            <div id="vmo-kpi-box"></div>
-            <div class="vmo-chart-card">
-                <div class="vmo-chart-head">
-                    <h3 class="vmo-chart-title">Biến động Điểm chuẩn VMO &amp; Mốc TST (2011 – 2026)</h3>
-                    <span class="vmo-chart-note">Bấm vào nhãn chú thích bên dưới để ẩn/hiện từng đường giải</span>
-                </div>
-                <div class="vmo-canvas-wrap">
-                    <canvas id="vmo-cutoff-canvas"></canvas>
-                </div>
-            </div>
-            ${hasProblems ? `
-            <div class="vmo-chart-card">
-                <div class="vmo-chart-head">
-                    <h3 class="vmo-chart-title">Cơ cấu Phân môn theo Năm (% trên thang 40 điểm)</h3>
-                    <span class="vmo-chart-note">${data.problems.length} bài toán giai đoạn 2011 – 2026</span>
-                </div>
-                <div class="vmo-canvas-wrap">
-                    <canvas id="vmo-subject-canvas"></canvas>
-                </div>
-            </div>
-            <div class="vmo-chart-card">
-                <div class="vmo-chart-head">
-                    <h3 class="vmo-chart-title">Bản đồ nhiệt Chuyên đề con (2011 – 2026)</h3>
-                    <span class="vmo-chart-note">Bấm vào ô số để mở thẳng đề thi năm đó</span>
-                </div>
-                <div id="vmo-heatmap-box"></div>
-            </div>
-            ` : ''}
-        `;
-
-        renderKPIs(document.getElementById('vmo-kpi-box'), data);
-        renderCutoffChart(document.getElementById('vmo-cutoff-canvas'), data);
-        if (hasProblems) {
-            renderSubjectChart(document.getElementById('vmo-subject-canvas'), data);
-            renderHeatmap(document.getElementById('vmo-heatmap-box'), data);
+        if (kpiBox) renderKPIs(kpiBox, data);
+        if (c1) renderCutoffChart(c1, data);
+        if (data.problems && data.problems.length > 0) {
+            if (c2) renderSubjectChart(c2, data);
+            if (hm) renderHeatmap(hm, data);
         }
         return true;
     }

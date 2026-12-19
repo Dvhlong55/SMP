@@ -41,7 +41,7 @@
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
             <h1>Tổng hợp Dãy số & Giải tích VMO (2011 – 2026)</h1>
-            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 18 bài toán</p>
+            <p style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tuyển tập các bài toán Dãy số, Giới hạn & Giải tích trong Kỳ thi chọn HSG Quốc gia (VMO) 2011 – 2026 · Gồm 19 bài toán</p>
         </div>
 
         <div>
@@ -85,7 +85,23 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>3. VMO 2023 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>3. VMO 2024 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <p>Cho dãy số $\{a_n\}_{n=1}^{\infty}$ xác định bởi $a_n = \frac{1}{4^{\lfloor -\log_4 n \rfloor}}$ và đặt $b_n = \frac{1}{n^2}\left(\sum_{k=1}^n a_k - \frac{1}{a_1 + a_2}\right)$ với mọi $n \ge 1$.<br>
+        a) Tìm một đa thức $P(x)$ hệ số thực sao cho $b_n = P\!\left(\frac{a_n}{n}\right)$ với mọi $n \ge 1$.<br>
+        b) Chứng minh tồn tại một dãy số nguyên dương $\{n_k\}_{k=1}^{\infty}$ tăng thực sự sao cho $\lim_{k \to \infty} b_{n_k} = \frac{2024}{2025}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>a) Chú ý $\lfloor -\log_4 n \rfloor = -m-1$ khi $4^m &lt; n \le 4^{m+1}$ (và $a_1 = 1$), nên $a_k = 4^{m+1}$ trên các đoạn $(4^m; 4^{m+1}]$. Tính $\sum_{k=1}^n a_k$ theo $n$ và $a_n$ để tìm được đa thức bậc hai $P(x)$ theo biến $\frac{a_n}{n}$.<br>
+                b) Vì $\frac{a_n}{n}$ có thể xấp xỉ tùy ý mọi giá trị trong $[1; 4)$ bằng cách chọn $n \approx \alpha \cdot 4^m$, tìm $\alpha$ sao cho $P(\alpha) = \frac{2024}{2025}$ rồi lấy dãy $n_k$ hội tụ về tỉ số đó.</p>
+            </div>
+        </details>
+        <p style="margin-top: 8px; margin-bottom: 20px;">
+            <a href="/posts/math/vmo/vmo-2024.html" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO 2024</a>
+        </p>
+        <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
+
+        <h3>4. VMO 2023 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Xét dãy số $(a_n)$ thỏa mãn $a_1 = \frac{1}{2}$, $a_{n+1} = \sqrt[3]{3a_{n+1} - a_n}$ và $0 \le a_n \le 1$ với mọi $n \ge 1$.<br>
         a) Chứng minh $(a_n)$ được xác định duy nhất và có giới hạn hữu hạn.<br>
         b) Cho dãy $(b_n)$ xác định bởi $b_n = (1 + 2a_1)(1 + 2^2 a_2)\cdots(1 + 2^n a_n)$ với mọi $n \ge 1$. Chứng minh $(b_n)$ có giới hạn hữu hạn.</p>
@@ -101,7 +117,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>4. VMO 2022 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>5. VMO 2022 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho số thực $a \ge 0$ và dãy số $(u_n)$ xác định bởi $u_1 = 6$ và
         \[
         u_{n+1} = \frac{2n + a}{n} + \sqrt{\frac{n + a}{n} u_n + 4}, \quad \forall n \ge 1.
@@ -120,7 +136,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>5. VMO 2021 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>6. VMO 2021 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho dãy số thực $(x_n)$ có $x_1 \in \left(0, \frac{1}{2}\right)$ và $x_{n+1} = 3x_n^2 - 2nx_n^3$ với mọi $n \ge 1$.<br>
         a) Chứng minh $\lim x_n = 0$.<br>
         b) Đặt $y_n = x_1 + 2x_2 + \cdots + n x_n$. Chứng minh $(y_n)$ có giới hạn hữu hạn.</p>
@@ -136,7 +152,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>6. VMO 2021 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <h3>7. VMO 2021 — Ngày 2, Bài 5 (6,0 điểm)</h3>
         <p>Cho đa thức $P(x) = a_{21}x^{21} + a_{20}x^{20} + \cdots + a_1 x + a_0$ có các hệ số thuộc $[1011, 2021]$. Biết $P(x)$ có nghiệm nguyên và $c &gt; 0$ sao cho $|a_{k+2} - a_k| \le c$ với mọi $k \in \{0, 1, \dots, 19\}$.<br>
         a) Chứng minh $P(x)$ có đúng một nghiệm nguyên.<br>
         b) Chứng minh $\sum_{k=0}^{10} (a_{2k+1} - a_{2k})^2 \le 440c^2$.</p>
@@ -152,7 +168,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>7. VMO 2020 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>8. VMO 2020 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 1$ và $x_{n+1} = x_n + 3\sqrt{x_n} + \frac{n}{\sqrt{x_n}}$ với mọi $n \ge 1$.<br>
         a) Chứng minh $\lim_{n \to +\infty} \frac{n}{x_n} = 0$.<br>
         b) Tính $\lim_{n \to +\infty} \frac{n^2}{x_n}$.</p>
@@ -168,7 +184,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>8. VMO 2019 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>9. VMO 2019 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho hàm số liên tục $f : \mathbb{R} \to (0; +\infty)$ thỏa mãn $\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = 0$.<br>
         a) Chứng minh $f(x)$ đạt giá trị lớn nhất trên $\mathbb{R}$.<br>
         b) Chứng minh tồn tại hai dãy $(x_n), (y_n)$ với $x_n &lt; y_n$ ($\forall n \ge 1$) sao cho chúng cùng hội tụ tới một giới hạn và thỏa mãn $f(x_n) = f(y_n)$ với mọi $n$.</p>
@@ -184,7 +200,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>9. VMO 2019 — Ngày 2, Bài 5 (6,0 điểm)</h3>
+        <h3>10. VMO 2019 — Ngày 2, Bài 5 (6,0 điểm)</h3>
         <p>Xét đa thức $f(x) = x^2 - \alpha x + 1$ với $\alpha \in \mathbb{R}$.<br>
         a) Khi $\alpha = \frac{\sqrt{15}}{2}$, hãy viết $f(x)$ thành thương của hai đa thức có các hệ số không âm.<br>
         b) Tìm tất cả các giá trị $\alpha$ để $f(x)$ viết được thành thương của hai đa thức có các hệ số không âm.</p>
@@ -200,7 +216,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>10. VMO 2018 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>11. VMO 2018 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 2$ và $x_{n+1} = \sqrt{x_n + 8} - \sqrt{x_n + 3}$ với mọi $n \ge 1$.<br>
         a) Chứng minh $(x_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
         b) Với mỗi số nguyên dương $n$, chứng minh $n \le x_1 + x_2 + \cdots + x_n \le n + 1$.</p>
@@ -216,7 +232,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>11. VMO 2017 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>12. VMO 2017 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho số thực $a$ và dãy số $(u_n)$ xác định bởi $u_1 = a$ và $u_{n+1} = \frac{1}{2} + \sqrt{\frac{2n + 3}{n + 1} u_n + \frac{1}{4}}$ với mọi $n \in \mathbb{N}^*$.<br>
         a) Khi $a = 5$, chứng minh $(u_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
         b) Tìm tất cả các giá trị của $a$ để dãy $(u_n)$ xác định và có giới hạn hữu hạn.</p>
@@ -232,7 +248,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>12. VMO 2016 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>13. VMO 2016 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>a) Cho dãy số $(a_n)$ xác định bởi $a_n = \ln(2n^2 + 1) - \ln(n^2 + n + 1)$ ($n \ge 1$). Chứng minh chỉ có hữu hạn số $n$ sao cho $\{a_n\} &lt; \frac{1}{2}$ (với $\{x\}$ là phần lẻ của $x$).<br>
         b) Cho dãy số $(b_n)$ xác định bởi $b_n = \ln(2n^2 + 1) + \ln(n^2 + n + 1)$ ($n \ge 1$). Chứng minh tồn tại vô hạn số $n$ sao cho $\{b_n\} &lt; \frac{1}{2016}$.</p>
         <details class="igo-hint-clean">
@@ -247,7 +263,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>13. VMO 2015 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>14. VMO 2015 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho $a \ge 0$ và dãy số $(u_n)$ xác định bởi $u_1 = 3$ và $u_{n+1} = \frac{1}{2}u_n + \frac{n^2}{4n^2 + a}\sqrt{u_n^2 + 3}$ với mọi $n \ge 1$.<br>
         a) Với $a = 0$, chứng minh $(u_n)$ có giới hạn hữu hạn và tìm giới hạn đó.<br>
         b) Với mọi $a \in [0; 1]$, chứng minh $(u_n)$ có giới hạn hữu hạn.</p>
@@ -263,7 +279,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>14. VMO 2015 — Ngày 2, Bài 5 (7,0 điểm)</h3>
+        <h3>15. VMO 2015 — Ngày 2, Bài 5 (7,0 điểm)</h3>
         <p>Cho dãy đa thức $f_n(x)$ xác định bởi $f_0(x) = 2$, $f_1(x) = 3x$ và $f_n(x) = 3x f_{n-1}(x) + (1 - x - 2x^2)f_{n-2}(x)$ với mọi $n \ge 2$. Tìm tất cả các số nguyên dương $n$ để $f_n(x)$ chia hết cho $x^3 - x^2 + x$.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
@@ -276,7 +292,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>15. VMO 2014 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>16. VMO 2014 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho hai dãy số dương $(x_n), (y_n)$ xác định bởi $x_1 = 1$, $y_1 = \sqrt{3}$ và
         \[
         \begin{cases} x_{n+1} y_{n+1} - x_n = 0 \\ x_{n+1}^2 + y_n = 2 \end{cases} \quad (\forall n \ge 1).
@@ -293,7 +309,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>16. VMO 2013 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>17. VMO 2013 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>Cho dãy số thực $(a_n)$ xác định bởi $a_1 = 1$ và $a_{n+1} = 3 - \frac{a_n + 2}{2^{a_n}}$ với mọi $n \ge 1$. Chứng minh dãy $(a_n)$ có giới hạn hữu hạn và tìm giới hạn đó.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
@@ -306,7 +322,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>17. VMO 2012 — Ngày 1, Bài 1 (5,0 điểm)</h3>
+        <h3>18. VMO 2012 — Ngày 1, Bài 1 (5,0 điểm)</h3>
         <p>Cho dãy số thực $(x_n)$ xác định bởi $x_1 = 3$ và $x_n = \frac{n + 2}{3n}(x_{n-1} + 2)$ với mọi $n \ge 2$. Chứng minh dãy $(x_n)$ có giới hạn hữu hạn khi $n \to +\infty$ và tính giới hạn đó.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
@@ -319,7 +335,7 @@
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">
 
-        <h3>18. VMO 2011 — Ngày 1, Bài 2 (5,0 điểm)</h3>
+        <h3>19. VMO 2011 — Ngày 1, Bài 2 (5,0 điểm)</h3>
         <p>Cho dãy số $(x_n)$ xác định bởi $x_1 = 1$ và $x_n = \frac{2n}{(n - 1)^2} \sum_{i=1}^{n-1} x_i$ với mọi $n \ge 2$. Chứng minh dãy $y_n = x_{n+1} - x_n$ có giới hạn hữu hạn khi $n \to +\infty$.</p>
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>

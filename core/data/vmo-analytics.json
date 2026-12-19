@@ -385,9 +385,10 @@
       "day": "Ngày 1",
       "label": "Bài 4",
       "points": 5.0,
-      "subject": "Hình học",
+      "subject": "Tổ hợp",
       "tags": [
-        "GEO-01"
+        "COM-05",
+        "COM-04"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2011.html"
@@ -1046,10 +1047,10 @@
       "day": "Ngày 1",
       "label": "Bài 4",
       "points": 5.0,
-      "subject": "Tổ hợp",
+      "subject": "Đại số",
       "tags": [
-        "COM-03",
-        "COM-05"
+        "ALG-04",
+        "ANA-02"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2018.html"
@@ -1455,10 +1456,9 @@
       "day": "Ngày 2",
       "label": "Bài 6",
       "points": 7.0,
-      "subject": "Số học",
+      "subject": "Tổ hợp",
       "tags": [
-        "NT-03",
-        "NT-04"
+        "COM-01"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2022.html"
@@ -1510,9 +1510,9 @@
       "day": "Ngày 1",
       "label": "Bài 3",
       "points": 5.0,
-      "subject": "Hình học",
+      "subject": "Đại số",
       "tags": [
-        "GEO-01"
+        "ALG-03"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2023.html"
@@ -1578,9 +1578,9 @@
       "day": "Ngày 1",
       "label": "Bài 1",
       "points": 5.0,
-      "subject": "Tổ hợp",
+      "subject": "Giải tích",
       "tags": [
-        "COM-01"
+        "ANA-01"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2024.html"
@@ -1837,9 +1837,10 @@
       "day": "Ngày 2",
       "label": "Bài 7",
       "points": 7.0,
-      "subject": "Số học",
+      "subject": "Tổ hợp",
       "tags": [
-        "NT-01"
+        "COM-01",
+        "COM-02"
       ],
       "realWorld": false,
       "url": "/posts/math/vmo/vmo-2026.html"

@@ -84,6 +84,17 @@ TOPIC_PAGES = [
 ]
 
 
+# Manual overrides verified directly against problem statements (2011-2026)
+MANUAL_OVERRIDES = {
+    "VMO2011_N1_B4": ("Tổ hợp", ["COM-05", "COM-04"]),
+    "VMO2018_N1_B4": ("Đại số", ["ALG-04", "ANA-02"]),
+    "VMO2022_N2_B6": ("Tổ hợp", ["COM-01"]),
+    "VMO2023_N1_B3": ("Đại số", ["ALG-03"]),
+    "VMO2024_N1_B1": ("Giải tích", ["ANA-01"]),
+    "VMO2026_N2_B7": ("Tổ hợp", ["COM-01", "COM-02"]),
+}
+
+
 def strip_html(s: str) -> str:
     return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
@@ -220,10 +231,13 @@ def extract_year_problems(year: int) -> list[dict]:
         stmt_html = (chunk[:m_det.start()] if m_det else chunk).strip()
 
         plain = strip_html(stmt_html + " " + hint_html)
+        pid = f"VMO{year}_N{1 if day == 'Ngày 1' else 2}_B{pnum}"
         subject, tags, real_world = classify_problem(plain)
+        if pid in MANUAL_OVERRIDES:
+            subject, tags = MANUAL_OVERRIDES[pid]
 
         problems.append({
-            "id": f"VMO{year}_N{1 if day == 'Ngày 1' else 2}_B{pnum}",
+            "id": pid,
             "year": year,
             "day": day,
             "num": pnum,
