@@ -617,7 +617,7 @@ async function loadThreadList() {
             );
             try {
                 const [res] = await Promise.all([
-                    fetch(`${API_BASE}/api/forum/threads`),
+                    fetch(`${API_BASE}/api/forum/threads?limit=100`),
                     ...curatedViewPromises
                 ]);
                 if (res && res.ok) apiThreads = await res.json();
@@ -845,7 +845,7 @@ async function openThread(threadId, skipPushState = false) {
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                             </div>
                             <div class="post-actions">
-                                ${canLikeReply ? `<button class="btn-like" id="like-reply-${r.id}" onclick="toggleLikeReply('${currentThreadId}','${r.id}',this)" title="Thích" aria-label="Thích" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:1.1rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s;">${r.likedByMe ? '♥' : '♡'}</button>` : ''}
+                                ${canLikeReply ? `<button class="btn-like" id="like-reply-${r.id}" onclick="toggleLikeReply('${currentThreadId}','${r.id}',this)" title="Thích" aria-label="Thích" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:1.05rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${r.likedByMe ? '♥' : '♡'}${r.likeCount ? `<span style="font-size:0.8rem;">${r.likeCount}</span>` : ''}</button>` : ''}
                                 <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" onclick="replyToUser(this.dataset.author)" title="Trả lời" aria-label="Trả lời" style="font-size:1.05rem; line-height:1; padding:4px 10px; display:inline-flex; align-items:center; justify-content:center;">↳</button>
                                 ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="font-size:0.85rem;padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
                                 ${canEditReply ? `

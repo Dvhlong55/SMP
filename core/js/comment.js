@@ -307,9 +307,14 @@ async function loadComments(postId, container) {
         container.innerHTML = `
             <div class="comments-container">
                 <h3 class="comments-title">Bình Luận</h3>
-                <div style="text-align: center; padding: 20px; color: #e74c3c;">Không thể kết nối đến máy chủ bình luận.</div>
+                <div style="text-align: center; padding: 20px; color: #e74c3c;">
+                    <div style="margin-bottom: 10px;">Không thể kết nối đến máy chủ bình luận (máy chủ có thể đang khởi động lại).</div>
+                    <button type="button" class="comment-retry-btn" style="padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border-light); background: transparent; color: var(--text-main); cursor: pointer;">↻ Thử lại</button>
+                </div>
             </div>
         `;
+        const retryBtn = container.querySelector('.comment-retry-btn');
+        if (retryBtn) retryBtn.addEventListener('click', () => loadComments(postId, container));
     }
 }
 

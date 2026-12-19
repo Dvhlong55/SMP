@@ -1726,9 +1726,28 @@ function initLayout() {
 
     // Load comments on any page that has the comment container
     if ((document.getElementById('smp-comments-container') || document.getElementById('giscus-container')) && !document.querySelector('script[src*="comment.js"]')) {
-        const script = document.createElement('script');
-        script.src = depthPrefix + 'core/js/comment.js?v=36';
-        document.body.appendChild(script);
+        if (!document.querySelector('link[href*="smp-rich-editor.css"]')) {
+            const editorCss = document.createElement('link');
+            editorCss.rel = 'stylesheet';
+            editorCss.href = depthPrefix + 'core/css/smp-rich-editor.css?v=1';
+            document.head.appendChild(editorCss);
+        }
+        const loadCommentScript = () => {
+            if (!document.querySelector('script[src*="comment.js"]')) {
+                const script = document.createElement('script');
+                script.src = depthPrefix + 'core/js/comment.js?v=36';
+                document.body.appendChild(script);
+            }
+        };
+        if (!document.querySelector('script[src*="smp-rich-editor.js"]')) {
+            const editorScript = document.createElement('script');
+            editorScript.src = depthPrefix + 'core/js/smp-rich-editor.js?v=1';
+            editorScript.onload = loadCommentScript;
+            editorScript.onerror = loadCommentScript;
+            document.body.appendChild(editorScript);
+        } else {
+            loadCommentScript();
+        }
     }
 
     // ── Inject notifications script ──────────────────────────────────────────
