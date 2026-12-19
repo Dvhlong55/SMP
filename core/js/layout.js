@@ -4,15 +4,6 @@
 // ============================================
 
 (function() {
-    // ── Clear stale Service Worker caches ───────────────
-    if ('caches' in window) {
-        caches.keys().then(function(names) {
-            for (let name of names) {
-                if (name !== 'smp-cache-v238') caches.delete(name);
-            }
-        }).catch(function(){});
-    }
-
     // ── Inject / Sync Favicon (Light: đỏ không nền, Dark: kem không nền) ───────────────
     (function syncFaviconByColorScheme() {
         const darkQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');

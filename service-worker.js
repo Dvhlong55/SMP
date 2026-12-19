@@ -2,6 +2,7 @@
 const urlsToCache = [
   '/',
   '/index.html',
+  '/home.html',
   '/pages/toanhoc.html',
   '/pages/khampha.html',
   '/pages/nonmath.html',
