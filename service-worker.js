@@ -1,8 +1,9 @@
-﻿const CACHE_NAME = 'smp-cache-v248';
+﻿const CACHE_NAME = 'smp-cache-v249';
 const urlsToCache = [
   '/',
   '/index.html',
   '/pages/toanhoc.html',
+  '/pages/khampha.html',
   '/pages/nonmath.html',
   '/pages/forum.html',
   '/pages/saved.html',
