@@ -2,3 +2,6 @@
 **/.vscode/
 scratch/
 
+
+# Private local-only files
+posts/math/vmo/love/
