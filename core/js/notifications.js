@@ -330,6 +330,10 @@ class NotificationsController {
 
     async syncArticles(token) {
         if (sessionStorage.getItem('smp_articles_synced') === 'true') return;
+        let user = null;
+        try { user = JSON.parse(localStorage.getItem('smp_user') || 'null'); } catch (_) {}
+        const isAdmin = user && (user.role === 'admin' || user.username === 'SMP');
+        if (!isAdmin) return;
         const backendUrl = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
         try {
             const payload = ALL_POSTS.map(p => ({

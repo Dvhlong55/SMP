@@ -699,7 +699,7 @@ window.approveComment = async function(commentId, postId) {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.detail || 'Không thể duyệt bình luận');
         alert(`Đã duyệt bình luận và cộng +${points} điểm!`);
-        const container = document.getElementById('smp-comments-container') || document.getElementById('giscus-container');
+        const container = document.getElementById('smp-comments-wrapper') || document.getElementById('smp-comments-container') || document.getElementById('giscus-container');
         if (container) loadComments(postId, container);
     } catch (err) {
         alert('Lỗi: ' + err.message);

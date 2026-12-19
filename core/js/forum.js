@@ -935,12 +935,19 @@ window.toggleLikeReply = async function(threadId, replyId, btn) {
         });
         if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi'); }
         const data = await res.json();
+        const existingSpan = btn.querySelector('span');
+        let nextCount = typeof data.likeCount === 'number'
+            ? data.likeCount
+            : (existingSpan ? parseInt(existingSpan.textContent, 10) || 0 : 0);
+        if (typeof data.likeCount !== 'number') {
+            nextCount = data.liked ? nextCount + 1 : Math.max(0, nextCount - 1);
+        }
+        const heart = data.liked ? '♥' : '♡';
+        btn.innerHTML = nextCount > 0 ? `${heart} <span>${nextCount}</span>` : heart;
         if (data.liked) {
-            btn.innerHTML = '♥';
             btn.style.color = '#e74c3c';
             btn.style.borderColor = '#e74c3c';
         } else {
-            btn.innerHTML = '♡';
             btn.style.color = 'var(--text-muted)';
             btn.style.borderColor = 'var(--border-light)';
         }
@@ -1037,9 +1044,13 @@ async function deleteThread(threadId) {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Lỗi xóa chủ đề');
-        // Back to list
+        // Back to list and exit split-view
         document.getElementById('thread-detail-view').style.display = 'none';
         document.getElementById('thread-list-view').style.display = 'block';
+        const workspace = document.querySelector('.forum-workspace');
+        const container = document.querySelector('.forum-container');
+        if (workspace) workspace.classList.remove('split-active');
+        if (container) container.classList.remove('split-active');
         currentThreadId = null;
         loadThreadList();
     } catch (err) {
