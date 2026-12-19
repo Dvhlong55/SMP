@@ -1392,3 +1392,26 @@ window.approveForumReply = async function(replyId) {
         alert('Lỗi: ' + err.message);
     }
 };
+
+// Close modals or exit split-view on Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+    const historyModal = document.getElementById('history-modal');
+    if (historyModal && historyModal.style.display && historyModal.style.display !== 'none') {
+        historyModal.style.display = 'none';
+        return;
+    }
+    const workspace = document.querySelector('.forum-workspace');
+    const container = document.querySelector('.forum-container');
+    if (workspace && workspace.classList.contains('split-active')) {
+        workspace.classList.remove('split-active');
+        if (container) container.classList.remove('split-active');
+        const detailView = document.getElementById('thread-detail-view');
+        const listView = document.getElementById('thread-list-view');
+        if (detailView) detailView.style.display = 'none';
+        if (listView) listView.style.display = 'block';
+        currentThreadId = null;
+    }
+});

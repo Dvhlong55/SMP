@@ -1520,13 +1520,16 @@ const LiveSearch = {
                     dropdown.innerHTML = '<div class="search-no-results">Không tìm thấy bài viết phù hợp</div>';
                 } else {
                     const maxShow = 10;
+                    const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
                     dropdown.innerHTML = hits.slice(0, maxShow).map(p => {
-                        const isExternal = p.url.startsWith('http');
+                        const rawUrl = String(p.url || '');
+                        const isExternal = /^https?:\/\//i.test(rawUrl);
+                        const safeUrl = (isExternal || rawUrl.startsWith('/')) ? escHtml(rawUrl) : '#';
                         const metaParts = [p.date, (p.tags || []).join(', ')].filter(Boolean).join(' · ');
                         return `
-                            <a class="search-result-item" href="${p.url}" ${isExternal ? 'target="_blank"' : ''}>
-                                <div class="search-result-title">${p.title}</div>
-                                <div class="search-result-date">${metaParts}</div>
+                            <a class="search-result-item" href="${safeUrl}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                                <div class="search-result-title">${escHtml(p.title)}</div>
+                                <div class="search-result-date">${escHtml(metaParts)}</div>
                             </a>
                         `;
                     }).join('') + (hits.length > maxShow ? `<div class="search-no-results" style="font-size:0.8rem;">Hiển thị ${maxShow}/${hits.length} kết quả</div>` : '');
