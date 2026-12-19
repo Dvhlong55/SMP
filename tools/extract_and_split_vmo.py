@@ -262,7 +262,7 @@ def render_topic_page(spec: dict, items: list[dict]) -> str:
         {p['stmt_html']}
         {p['hint_html']}
         <p style="margin-top: 8px; margin-bottom: 20px;">
-            <a href="{p['url']}" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;">↗ Xem toàn bộ đề thi VMO {p['year']}</a>
+            <a href="{p['url']}" style="color: var(--accent-cyan, #0284c7); text-decoration: none; font-size: 0.9rem;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:4px;" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>Xem toàn bộ đề thi VMO {p['year']}</a>
         </p>
         <hr style="border: none; border-top: 1px dashed rgba(128,128,128,0.25); margin: 22px 0;">""")
 
