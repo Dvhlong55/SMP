@@ -367,14 +367,24 @@ function renderCommentsSection(postId, comments, container) {
                 `;
             }
 
+            const isAdminUser = !!(currentUsername && currentUsername.toUpperCase() === 'SMP');
+            const approvedBadge = comment.isApproved
+                ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.72rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${comment.approvedPoints ? ` (+${comment.approvedPoints}đ)` : ''}</span>`
+                : '';
+            const approveBtn = (token && isAdminUser && !comment.isApproved && !isCommentAuthor)
+                ? `<button type="button" style="margin-left:8px; padding:2px 8px; border-radius:4px; font-size:0.75rem; background:transparent; color:#2ecc71; border:1px solid rgba(46,204,113,0.4); cursor:pointer;" onclick="approveComment('${comment.id}', '${postId}')">✓ Duyệt</button>`
+                : '';
+
             commentsListHTML += `
-                <div class="comment-item">
+                <div class="comment-item" ${comment.isApproved ? 'style="border-left:3px solid #2ecc71; padding-left:10px;"' : ''}>
                     <div class="comment-meta">
                         <div>
                             <span class="comment-author">${escapeHTML(comment.username)}</span>
                             <span class="comment-date" style="margin-left: 8px;">(${timeStr})</span>
+                            ${approvedBadge}
                             ${likeBtn}
                             ${replyBtn}
+                            ${approveBtn}
                         </div>
                         ${deleteBtn}
                     </div>
@@ -665,3 +675,33 @@ function toggleCommentPreview(textareaId, previewId) {
 }
 
 window.toggleCommentPreview = toggleCommentPreview;
+
+// Admin: Approve a comment and award 1-5 points
+window.approveComment = async function(commentId, postId) {
+    const token = localStorage.getItem('smp_access_token');
+    if (!token) return;
+    const rawPts = prompt('Nhập số điểm thưởng cho bình luận này (1 đến 5):', '2');
+    if (rawPts === null) return;
+    const points = parseInt(rawPts, 10);
+    if (isNaN(points) || points < 1 || points > 5) {
+        alert('Số điểm phải nằm trong khoảng từ 1 đến 5.');
+        return;
+    }
+    try {
+        const res = await fetch(`${COMMENT_API_BASE}/api/comments/${encodeURIComponent(commentId)}/approve`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ points })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Không thể duyệt bình luận');
+        alert(`Đã duyệt bình luận và cộng +${points} điểm!`);
+        const container = document.getElementById('smp-comments-container') || document.getElementById('giscus-container');
+        if (container) loadComments(postId, container);
+    } catch (err) {
+        alert('Lỗi: ' + err.message);
+    }
+};
