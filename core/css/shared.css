@@ -689,8 +689,9 @@ main {
     letter-spacing: 2px;
     text-transform: uppercase;
     font-family: 'JetBrains Mono', monospace;
-    color: var(--accent-cyan);
-    background: var(--accent-cyan-dim);
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    border: 1px solid var(--border-light) !important;
     padding: 3px 8px;
     border-radius: 3px;
     margin-bottom: 0;
