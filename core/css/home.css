@@ -1,20 +1,26 @@
         /* Featured post hero (sized to match post cards below) */
         .featured-hero {
-            background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
+            background: linear-gradient(110deg, rgba(18, 18, 18, 0.82) 0%, rgba(18, 18, 18, 0.72) 100%),
                         url('/core/image/road-to-vmo-hero.webp?v=2') center/cover no-repeat;
-            border: 1px solid rgba(201, 169, 110, 0.4);
+            border: 1px solid var(--border-light);
             border-radius: 10px;
             padding: 26px 26px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
             position: relative;
             overflow: hidden;
             transition: all 0.3s ease;
         }
-        html.parchment-mode .featured-hero {
-            background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
+        html.light-mode .featured-hero,
+        body.light-mode .featured-hero {
+            background: linear-gradient(110deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.82) 100%),
                         url('/core/image/road-to-vmo-hero.webp?v=2') center/cover no-repeat !important;
-            border: 1px solid rgba(201, 169, 110, 0.45) !important;
-            box-shadow: 0 4px 20px rgba(60, 40, 20, 0.08) !important;
+            border: 1px solid var(--border-light) !important;
+        }
+        html.parchment-mode .featured-hero {
+            background: linear-gradient(110deg, rgba(255, 253, 247, 0.90) 0%, rgba(251, 245, 230, 0.84) 100%),
+                        url('/core/image/road-to-vmo-hero.webp?v=2') center/cover no-repeat !important;
+            border: 1px solid #e5dac4 !important;
+            box-shadow: 0 4px 20px rgba(60, 40, 20, 0.06) !important;
         }
         .featured-hero::after {
             content: none !important;
@@ -22,39 +28,44 @@
         }
         .featured-label {
             font-size: 0.7rem;
-            color: #f3d58d !important;
-            text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+            color: var(--accent-gold);
             letter-spacing: 3px;
             text-transform: uppercase;
             font-family: 'JetBrains Mono', monospace;
             margin-bottom: 10px;
         }
         html.parchment-mode .featured-label {
-            color: #f3d58d !important;
+            color: #ab3334 !important;
         }
         .featured-hero h2 {
             font-family: 'Playfair Display', serif;
             font-size: 1.2rem;
-            color: #ffffff !important;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            color: #ffffff;
             margin: 0 0 12px 0;
             line-height: 1.45;
             max-width: 100%;
         }
+        html.light-mode .featured-hero h2,
+        body.light-mode .featured-hero h2 {
+            color: #111827 !important;
+        }
         html.parchment-mode .featured-hero h2 {
-            color: #ffffff !important;
+            color: #201610 !important;
         }
         .featured-hero p {
-            color: rgba(248, 250, 252, 0.94) !important;
-            text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+            color: rgba(241, 245, 249, 0.88);
             font-size: 0.88rem;
             line-height: 1.65;
             margin-bottom: 14px;
             max-width: 100%;
             font-family: 'JetBrains Mono', monospace;
         }
+        html.light-mode .featured-hero p,
+        body.light-mode .featured-hero p {
+            color: #374151 !important;
+        }
         html.parchment-mode .featured-hero p {
-            color: rgba(248, 250, 252, 0.94) !important;
+            color: #4a3b30 !important;
         }
         .featured-link {
             display: inline-flex;
