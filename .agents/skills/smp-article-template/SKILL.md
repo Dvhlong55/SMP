@@ -98,3 +98,12 @@ Always hide **Gợi ý** and **Lời giải** by default using `<details class="
 
 - Write in **natural, warm, concise Vietnamese** suitable for a math student community. Avoid stiff corporate wording (*"triển khai"*, *"trụ cột"*, *"hạng mục"*).
 - After adding a new post, run `python Code/SMP/tools/build_site.py` to refresh `core/data/posts-index.json` and bump `CACHE_NAME` in `service-worker.js` when updating `home.html` or core assets.
+
+## 6. Card & Daily Challenge Standards
+
+- **All `.card` components** across the site must place `.card-date` at the **top-left** and `.card-tag` at the **top-right** on the same horizontal row (enforced globally in `core/css/shared.css`).
+- **Featured Hero (`.featured-hero`) on `home.html`:** use the cover image as a softened background (`linear-gradient(...)` + `url(...) center/cover`) with high-contrast bright text and subtle `text-shadow`.
+- **Daily Challenge (`.challenge-card`) on `home.html`:**
+  - Do **NOT** add a separate `<h3>` title above the problem statement.
+  - Render `.challenge-problem` using the standard scientific serif font (`"Times New Roman", Times, serif`, matching SMP comments/hints).
+  - Use a subtle border matching SMP Gợi ý (`border-left: 3px solid var(--border-light)`), not a harsh red bar.
