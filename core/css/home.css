@@ -238,35 +238,32 @@
             color: #201610 !important;
         }
         .home-challenge-box .challenge-card::before {
-            content: '∑';
-            position: absolute;
-            right: 20px; top: 16px;
-            font-size: 4.5rem;
-            color: rgba(92,225,230,0.04);
-            font-family: 'Playfair Display', serif;
-            line-height: 1;
-            pointer-events: none;
+            content: none !important;
+            display: none !important;
         }
         html.parchment-mode .home-challenge-box .challenge-card::before {
-            color: rgba(171, 51, 52, 0.04) !important;
+            content: none !important;
+            display: none !important;
         }
         html.parchment-mode .home-challenge-box .challenge-card h3 {
             color: #201610 !important;
         }
         .home-challenge-box .challenge-problem {
-            padding: 16px 18px;
+            padding: 6px 0 6px 16px;
             margin-bottom: 18px;
-            font-size: 0.92rem;
-            line-height: 1.8;
-            background: rgba(255, 255, 255, 0.03);
-            border-left: 3px solid var(--accent-cyan);
-            border-radius: 0 8px 8px 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.02rem;
+            line-height: 1.68;
+            background: transparent;
+            border: none;
+            border-left: 3px solid var(--border-light);
+            border-radius: 0;
             color: #ddd;
         }
         html.parchment-mode .home-challenge-box .challenge-problem {
-            background: #fbf5e6 !important;
-            border: 1px solid #e5dac4 !important;
-            border-left: 3px solid #ab3334 !important;
+            background: transparent !important;
+            border: none !important;
+            border-left: 3px solid #d4c9b5 !important;
             color: #201610 !important;
         }
         .home-challenge-box .challenge-problem p {
