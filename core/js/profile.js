@@ -660,9 +660,16 @@ function renderAdminTrafficSummary() {
     setTxt('admin-traffic-online', (adminTrafficData.online_now || 0).toLocaleString('vi-VN'));
     const mob = t.mobile || 0, desk = t.desktop || 0;
     const devTotal = mob + desk;
-    setTxt('admin-traffic-device', devTotal > 0
-        ? `📱 ${Math.round(mob / devTotal * 100)}% · 💻 ${Math.round(desk / devTotal * 100)}%`
-        : '—');
+    const devEl = document.getElementById('admin-traffic-device');
+    if (devEl) {
+        if (devTotal > 0) {
+            const mobIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:3px;" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
+            const deskIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:3px;" aria-hidden="true"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg>';
+            devEl.innerHTML = `${mobIcon}${Math.round(mob / devTotal * 100)}% · ${deskIcon}${Math.round(desk / devTotal * 100)}%`;
+        } else {
+            devEl.textContent = '—';
+        }
+    }
     setTxt('admin-traffic-sessions', `${(t.sessions || 0).toLocaleString('vi-VN')} phiên truy cập`);
 
     renderAdminTrafficChart();
