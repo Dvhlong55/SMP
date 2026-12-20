@@ -56,13 +56,39 @@ Reference implementation: `Code/SMP/posts/math/vmo/chuoi-dieu-hoa-cho-olympiad.h
 </html>
 ```
 
-## 2. Standard Section & Box Classes (DO NOT invent custom wrappers)
+## 2. Standard Section & Environment Classes (DO NOT invent custom wrappers)
 
-- **Main section heading:** `<h2 class="smp-section-title">§1. [Tên Mục]</h2>`
-- **Subsection heading:** `<h3 class="smp-subsection-title">§1.1 [Tên Mục Con]</h3>`
-- **Definition / Lemma / Theorem box:** `<div class="smp-graybox"><b>Định lý / Bổ đề.</b> ...</div>`
-- **Extended note / remark box:** `<div class="smp-longnote"><b>Mở rộng.</b> ...</div>`
-- **Problem badge heading:** `<h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 1</span></h3>`
+Taken verbatim from `chuoi-dieu-hoa-cho-olympiad.html`:
+
+- **Lời dẫn (intro):**
+  ```html
+  <p style="font-style: italic; color: var(--text-muted); margin-bottom: 24px;"><b>Lời dẫn.</b> ...</p>
+  ```
+- **Main section heading:**
+  ```html
+  <h2 class="smp-section-title">§1. [Tên Mục]</h2>
+  ```
+- **Subsection heading:**
+  ```html
+  <h3 class="smp-subsection-title">§1.1 [Tên Mục Con]</h3>
+  ```
+- **Definition / Lemma / Theorem / Key Inequality (`smp-graybox`):**
+  ```html
+  <div class="smp-graybox">
+      <b>Định lý / Bổ đề / Định nghĩa.</b> ...
+  </div>
+  ```
+- **Extended Note / Remark / Conclusion (`smp-longnote`):**
+  ```html
+  <div class="smp-longnote">
+      <b>Mở rộng / Lưu ý / Lời kết.</b> ...
+  </div>
+  ```
+- **Problem / Example Header (`smp-problem-header` + `smp-problem-badge`):**
+  ```html
+  <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 1</span></h3>
+  <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 1</span> (Nguồn đề)</h3>
+  ```
 
 ## 3. Collapsible Hint & Solution (REQUIRED for examples / exercises)
 
