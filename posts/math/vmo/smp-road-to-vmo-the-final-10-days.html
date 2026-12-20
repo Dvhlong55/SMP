@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Road to VMO: The Final 10 Days</title>
+
+    <meta name="post-id" content="SMPRoadToVMO2026">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=11"></script>
+
+    <!-- SMP SEO START -->
+    <meta name="description" content="Chiến dịch SMP Road to VMO — The Final 10 Days: kết nối kho đề VMO Archive (2011–2026), chuỗi SMP Challenge và hệ thống thi thử Road2VMO Test.">
+    <meta property="og:title" content="SMP — Road to VMO: The Final 10 Days">
+    <meta property="og:description" content="Giữ phong độ – Vững tâm thế – Sẵn sàng chinh phục VMO. Kết nối VMO Archive, SMP Challenge và Road2VMO Test.">
+    <meta property="og:image" content="https://smp-math.com/core/image/road-to-vmo-hero.webp">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/smp-road-to-vmo-the-final-10-days.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <style>
+        .rtv-hero {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 18px 0 32px 0;
+            padding: 44px 32px;
+            background: linear-gradient(95deg, rgba(10, 14, 26, 0.90) 0%, rgba(10, 14, 26, 0.72) 55%, rgba(10, 14, 26, 0.48) 100%),
+                        url('/core/image/road-to-vmo-hero.webp') center/cover no-repeat;
+            border: 1px solid rgba(201, 169, 110, 0.35);
+            color: #f8fafc;
+        }
+        .rtv-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e5c98b;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rtv-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            line-height: 1.25;
+            border: none;
+            padding: 0;
+        }
+        .rtv-hero p {
+            color: rgba(241, 245, 249, 0.9);
+            font-size: 1.02rem;
+            max-width: 640px;
+            margin: 0;
+            line-height: 1.65;
+        }
+        .rtv-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 22px 0 34px 0;
+        }
+        .rtv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .rtv-card:hover {
+            border-color: var(--accent-cyan, #0284c7);
+            transform: translateY(-2px);
+        }
+        .rtv-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .rtv-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-light);
+            color: var(--accent-cyan, #0284c7);
+            background: rgba(92, 225, 230, 0.08);
+            flex-shrink: 0;
+        }
+        .rtv-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .rtv-status.ready {
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .rtv-status.pending {
+            color: #d97706;
+            border-color: rgba(217, 119, 6, 0.4);
+            background: rgba(217, 119, 6, 0.08);
+        }
+        .rtv-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin: 2px 0 0 0;
+            color: var(--text-dark);
+        }
+        .rtv-card p {
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+            flex: 1;
+        }
+        .rtv-card-link {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent-cyan, #0284c7);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .rtv-card-link:hover {
+            text-decoration: underline;
+        }
+        .rtv-table-wrap {
+            overflow-x: auto;
+            margin: 16px 0 28px 0;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+        }
+        .rtv-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+        .rtv-table th, .rtv-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+        .rtv-table th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            background: rgba(128, 128, 128, 0.06);
+        }
+        .rtv-table tr:last-child td {
+            border-bottom: none;
+        }
+        .rtv-table a {
+            color: var(--accent-cyan, #0284c7);
+            text-decoration: none;
+        }
+        .rtv-table a:hover {
+            text-decoration: underline;
+        }
+        .rtv-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0 8px 0;
+        }
+        .rtv-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            background: var(--card-bg);
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .rtv-cta:hover {
+            border-color: var(--accent-cyan, #0284c7);
+            color: var(--accent-cyan, #0284c7);
+            transform: translateY(-1px);
+        }
+        .rtv-cta.primary {
+            background: rgba(92, 225, 230, 0.12);
+            border-color: rgba(92, 225, 230, 0.45);
+            color: var(--accent-cyan, #0284c7);
+        }
+        .rtv-h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .rtv-h2 svg {
+            color: var(--accent-cyan, #0284c7);
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .rtv-hero {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <div class="header-top">
+                <div><b>Secrets of Mathematical Principles</b></div>
+                <div>20/12/2026</div>
+            </div>
+            <h1>SMP Road to VMO — The Final 10 Days</h1>
+            <p class="subtitle">Giữ phong độ – Vững tâm thế – Sẵn sàng chinh phục VMO</p>
+        </div>
+
+        <div class="rtv-hero">
+            <div class="rtv-eyebrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                THE FINAL 10 DAYS
+            </div>
+            <h2>Kết nối 3 trụ cột sẵn có của SMP</h2>
+            <p>Không chạy nước rút quá tải, không xây lại từ đầu. Chiến dịch kết nối kho đề <strong>VMO Archive</strong>, chuỗi thử thách <strong>SMP Challenge</strong> và hệ thống thi thử <strong>Road2VMO Test</strong> giúp thí sinh giữ nhịp ổn định trong 10 ngày cuối trước kỳ thi.</p>
+        </div>
+
+        <h2 class="rtv-h2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            Ba trụ cột của chiến dịch
+        </h2>
+
+        <div class="rtv-pillars">
+            <div class="rtv-card">
+                <div class="rtv-card-head">
+                    <span class="rtv-card-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </span>
+                    <span class="rtv-status ready">Đã có</span>
+                </div>
+                <h3>01. VMO Archive</h3>
+                <p>Kho đề thi VMO từ 2011 đến 2026 chia Ngày 1 &amp; Ngày 2, kèm biểu đồ điểm chuẩn, cơ cấu phân môn, bản đồ nhiệt và 7 bài tổng hợp theo chuyên đề (116 lượt / 111 bài duy nhất).</p>
+                <a href="/posts/math/vmo/de-thi-vmo.html" class="rtv-card-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Mở VMO Archive
+                </a>
+            </div>
+
+            <div class="rtv-card">
+                <div class="rtv-card-head">
+                    <span class="rtv-card-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </span>
+                    <span class="rtv-status pending">Bổ sung bộ 6 + 6</span>
+                </div>
+                <h3>02. SMP Challenge</h3>
+                <p>Nối tiếp chuỗi Thách Thức số 1, 2, 3 đã có. Bộ tiếp theo hướng tới Thách Thức số 4 &amp; số 5 (6 + 6 bài định hướng VMO, không chia THCS/THPT, đủ mức độ từ dễ đến rất khó).</p>
+                <a href="/pages/khampha.html?filter=thach-thuc" class="rtv-card-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Xem chuỗi Thách Thức
+                </a>
+            </div>
+
+            <div class="rtv-card">
+                <div class="rtv-card-head">
+                    <span class="rtv-card-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                    </span>
+                    <span class="rtv-status pending">Còn đợt Lần 3</span>
+                </div>
+                <h3>03. Road2VMO Test</h3>
+                <p>Hệ thống phòng thi thử trực tuyến chuẩn 180 phút/ngày, cấu trúc 7 bài (40 điểm), có đồng hồ đếm ngược, tự luyện đếm xuôi, barem tự chấm và chứng nhận. Đã mở Lần 1 &amp; Lần 2.</p>
+                <a href="/posts/math/vmo/road2vmo-test.html" class="rtv-card-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    Vào phòng thi thử
+                </a>
+            </div>
+        </div>
+
+        <h2 class="rtv-h2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Khung lịch trình 10 ngày cuối (T−10 → T−1)
+        </h2>
+
+        <div class="rtv-table-wrap">
+            <table class="rtv-table">
+                <thead>
+                    <tr>
+                        <th style="width: 84px;">Mốc</th>
+                        <th>Nội dung trọng tâm</th>
+                        <th style="width: 190px;">Liên kết trực tiếp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T−10</strong></td>
+                        <td>Khởi động chiến dịch: <em>“10 ngày cuối trước VMO – Giữ phong độ, không cần chạy nước rút!”</em></td>
+                        <td>Bài viết này</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−9</strong></td>
+                        <td>Giới thiệu kho đề &amp; thống kê chuyên đề 2011–2026</td>
+                        <td><a href="/posts/math/vmo/de-thi-vmo.html">VMO Archive</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−8</strong></td>
+                        <td>Công bố chuỗi Thách Thức tiếp theo (định hướng VMO)</td>
+                        <td><a href="/pages/khampha.html?filter=thach-thuc">SMP Challenge</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−7</strong></td>
+                        <td>Hướng dẫn trải nghiệm phòng thi thử 180 phút &amp; barem tự chấm</td>
+                        <td><a href="/posts/math/vmo/road2vmo-test.html">Road2VMO Test</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−6</strong></td>
+                        <td>Điểm lại các bài toán nổi bật từ kho đề VMO</td>
+                        <td><a href="/posts/math/vmo/de-thi-vmo.html#vmo-sec-topics">7 chuyên đề VMO</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−5</strong></td>
+                        <td>Nhắc lịch tham gia thi thử giữ nhịp thời gian</td>
+                        <td><a href="/posts/math/vmo/road2vmo-test.html">Road2VMO Test</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−4</strong></td>
+                        <td>Giới thiệu lời giải &amp; ý tưởng hay từ cộng đồng</td>
+                        <td><a href="/pages/forum.html">Diễn đàn SMP</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>T−3 → T−1</strong></td>
+                        <td>Nhắc nhở giữ phong độ, checklist trước ngày thi và lời chúc từ SMP</td>
+                        <td>Cập nhật tại SMP</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="rtv-h2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Tình trạng triển khai
+        </h2>
+
+        <div class="rtv-table-wrap">
+            <table class="rtv-table">
+                <thead>
+                    <tr>
+                        <th>Hạng mục</th>
+                        <th style="width: 150px;">Trạng thái</th>
+                        <th>Đường dẫn</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kho đề VMO 2011–2026 &amp; biểu đồ thống kê</td>
+                        <td><span class="rtv-status ready">Đã có</span></td>
+                        <td><a href="/posts/math/vmo/de-thi-vmo.html">de-thi-vmo.html</a></td>
+                    </tr>
+                    <tr>
+                        <td>Thách Thức số 1, 2, 3 &amp; trang gửi bài đề xuất</td>
+                        <td><span class="rtv-status ready">Đã có</span></td>
+                        <td><a href="/pages/khampha.html?filter=thach-thuc">khampha.html</a></td>
+                    </tr>
+                    <tr>
+                        <td>Thách Thức số 4, 5 (bộ 6 + 6 câu tiếp theo)</td>
+                        <td><span class="rtv-status pending">Đang chuẩn bị</span></td>
+                        <td><a href="/pages/khampha.html?filter=thach-thuc">khampha.html</a></td>
+                    </tr>
+                    <tr>
+                        <td>Road2VMO Test — Lần 1 &amp; Lần 2 (Ngày 1 &amp; 2)</td>
+                        <td><span class="rtv-status ready">Đã mở</span></td>
+                        <td><a href="/posts/math/vmo/road2vmo-test.html">road2vmo-test.html</a></td>
+                    </tr>
+                    <tr>
+                        <td>Road2VMO Test — Lần 3 (Ngày 1 &amp; 2 + barem)</td>
+                        <td><span class="rtv-status pending">Chưa mở</span></td>
+                        <td><a href="/posts/math/vmo/road2vmo-test.html">road2vmo-test.html</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="rtv-cta-row">
+            <a href="/posts/math/vmo/de-thi-vmo.html" class="rtv-cta primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                Mở VMO Archive
+            </a>
+            <a href="/pages/khampha.html?filter=thach-thuc" class="rtv-cta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Tham gia Challenge
+            </a>
+            <a href="/posts/math/vmo/road2vmo-test.html" class="rtv-cta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                Thi thử Road2VMO
+            </a>
+        </div>
+    </div>
+</body>
+</html>

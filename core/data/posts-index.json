@@ -1,5 +1,5 @@
 {
-  "total": 296,
+  "total": 297,
   "counts": {
     "life": 1,
     "math": 72,
@@ -7,7 +7,7 @@
     "phieuluu": 2,
     "thcs": 45,
     "uni": 12,
-    "vmo": 130,
+    "vmo": 131,
     "non-math": 2
   },
   "posts": [
@@ -2694,6 +2694,17 @@
       "subcategory": "VMO",
       "filter": "vmo",
       "description": "Giới thiệu kỳ thi thử VMO trực tuyến Road2VMO Test (Lần 1, 2, 3): quy chế 2 ngày thi chuẩn VMO 180 phút, phòng thi bấm giờ giám thị và Certificate điện tử."
+    },
+    {
+      "id": "SMPRoadToVMO2026",
+      "slug": "smp-road-to-vmo-the-final-10-days",
+      "title": "SMP — Road to VMO: The Final 10 Days",
+      "url": "/posts/math/vmo/smp-road-to-vmo-the-final-10-days.html",
+      "category": "vmo",
+      "categoryName": "MATH",
+      "subcategory": "VMO",
+      "filter": "vmo",
+      "description": "Chiến dịch SMP Road to VMO — The Final 10 Days: kết nối kho đề VMO Archive (2011–2026), chuỗi SMP Challenge và hệ thống thi thử Road2VMO Test."
     },
     {
       "id": "SoDaiSoVaDaThucToiTieu",
