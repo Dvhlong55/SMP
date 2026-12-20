@@ -1,7 +1,7 @@
         /* Featured post hero (sized to match post cards below) */
         .featured-hero {
             background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
-                        url('/core/image/road-to-vmo-hero.webp') center/cover no-repeat;
+                        url('/core/image/road-to-vmo-hero.webp?v=2') center/cover no-repeat;
             border: 1px solid rgba(201, 169, 110, 0.4);
             border-radius: 10px;
             padding: 26px 26px;
@@ -12,7 +12,7 @@
         }
         html.parchment-mode .featured-hero {
             background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
-                        url('/core/image/road-to-vmo-hero.webp') center/cover no-repeat !important;
+                        url('/core/image/road-to-vmo-hero.webp?v=2') center/cover no-repeat !important;
             border: 1px solid rgba(201, 169, 110, 0.45) !important;
             box-shadow: 0 4px 20px rgba(60, 40, 20, 0.08) !important;
         }
