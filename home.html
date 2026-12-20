@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="/core/css/shared.css?v=108">
     <link rel="stylesheet" href="/core/css/mailbox.css">
     <link rel="stylesheet" href="/core/css/smp-rich-editor.css?v=8">
-    <link rel="stylesheet" href="/core/css/home.css?v=5">
+    <link rel="stylesheet" href="/core/css/home.css?v=6">
     <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png?v=4">
     <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png?v=4">
     <!-- SMP SEO START -->
@@ -178,7 +178,11 @@
                             <div class="section-label">Video Giới Thiệu</div>
                             <div class="home-intro-video fade-up">
                                 <div class="home-intro-video-frame">
-                                    <iframe src="https://www.youtube.com/embed/IzlilkzZc_0?rel=0" title="Giới thiệu SMP — Secrets of Mathematical Principles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                                    <button type="button" class="smp-yt-facade" aria-label="Phát video giới thiệu SMP" onclick="const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/IzlilkzZc_0?rel=0&autoplay=1&modestbranding=1';f.title='Giới thiệu SMP';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;this.replaceWith(f);">
+                                        <span class="smp-yt-play" aria-hidden="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                        </span>
+                                    </button>
                                 </div>
                             </div>
 
