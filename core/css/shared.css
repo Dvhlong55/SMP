@@ -681,6 +681,9 @@ main {
 .card:hover::before { transform: scaleX(1); }
 
 .card-tag {
+    position: absolute;
+    top: 26px;
+    right: 28px;
     display: inline-block;
     font-size: 0.7rem;
     letter-spacing: 2px;
@@ -690,13 +693,21 @@ main {
     background: var(--accent-cyan-dim);
     padding: 3px 8px;
     border-radius: 3px;
-    margin-bottom: 12px;
+    margin-bottom: 0;
     align-self: flex-start;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .card-date {
     font-size: 0.72rem;
     color: var(--text-muted);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    min-height: 22px;
+    padding-right: 120px;
+    display: flex;
+    align-items: center;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-family: 'JetBrains Mono', monospace;
