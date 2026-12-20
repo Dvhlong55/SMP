@@ -1,55 +1,52 @@
         /* Featured post hero (sized to match post cards below) */
         .featured-hero {
-            background: linear-gradient(135deg, #0f1a1a 0%, #1a1a0f 100%);
-            border: 1px solid rgba(92,225,230,0.15);
-            border-radius: 8px;
-            padding: 22px 24px;
+            background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
+                        url('/core/image/road-to-vmo-hero.webp') center/cover no-repeat;
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            border-radius: 10px;
+            padding: 26px 26px;
             margin-bottom: 24px;
             position: relative;
             overflow: hidden;
             transition: all 0.3s ease;
         }
         html.parchment-mode .featured-hero {
-            background: #fffdf7 !important;
-            border: 1px solid #e5dac4 !important;
-            box-shadow: 0 4px 20px rgba(60, 40, 20, 0.04) !important;
+            background: linear-gradient(110deg, rgba(10, 14, 26, 0.62) 0%, rgba(10, 14, 26, 0.48) 60%, rgba(10, 14, 26, 0.36) 100%),
+                        url('/core/image/road-to-vmo-hero.webp') center/cover no-repeat !important;
+            border: 1px solid rgba(201, 169, 110, 0.45) !important;
+            box-shadow: 0 4px 20px rgba(60, 40, 20, 0.08) !important;
         }
         .featured-hero::after {
-            content: '✦';
-            position: absolute;
-            right: 22px; top: 16px;
-            font-size: 2.8rem;
-            color: rgba(201,169,110,0.08);
-            line-height: 1;
-            pointer-events: none;
-        }
-        html.parchment-mode .featured-hero::after {
-            color: rgba(171, 51, 52, 0.06) !important;
+            content: none !important;
+            display: none !important;
         }
         .featured-label {
             font-size: 0.7rem;
-            color: var(--accent-gold);
+            color: #f3d58d !important;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.45);
             letter-spacing: 3px;
             text-transform: uppercase;
             font-family: 'JetBrains Mono', monospace;
             margin-bottom: 10px;
         }
         html.parchment-mode .featured-label {
-            color: #ab3334 !important;
+            color: #f3d58d !important;
         }
         .featured-hero h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            color: #fff;
+            font-size: 1.2rem;
+            color: #ffffff !important;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
             margin: 0 0 12px 0;
-            line-height: 1.5;
+            line-height: 1.45;
             max-width: 100%;
         }
         html.parchment-mode .featured-hero h2 {
-            color: #201610 !important;
+            color: #ffffff !important;
         }
         .featured-hero p {
-            color: #888;
+            color: rgba(248, 250, 252, 0.94) !important;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.55);
             font-size: 0.88rem;
             line-height: 1.65;
             margin-bottom: 14px;
@@ -57,7 +54,7 @@
             font-family: 'JetBrains Mono', monospace;
         }
         html.parchment-mode .featured-hero p {
-            color: #5a483a !important;
+            color: rgba(248, 250, 252, 0.94) !important;
         }
         .featured-link {
             display: inline-flex;
