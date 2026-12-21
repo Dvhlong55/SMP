@@ -2383,28 +2383,22 @@ body.embed-mode .main-content-layout {
     background: transparent !important;
 }
 
-/* Light-mode Sidebar */
-html.light-mode .sidebar,
-body.light-mode .sidebar {
+/* Light-mode Sidebar (SMP default theme has no .dark-mode or .parchment-mode) */
+html:not(.dark-mode):not(.parchment-mode) .sidebar {
     background: #ffffff !important;
     border-right: 1px solid #e5e7eb !important;
     color: #1f2937 !important;
 }
-html.light-mode .sidebar .sidebar-nav a,
-body.light-mode .sidebar .sidebar-nav a,
-html.light-mode .sidebar .sidebar-social-btn,
-body.light-mode .sidebar .sidebar-social-btn {
+html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-nav a,
+html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-social-btn {
     color: #374151 !important;
 }
-html.light-mode .sidebar .sidebar-nav a:hover,
-body.light-mode .sidebar .sidebar-nav a:hover,
-html.light-mode .sidebar .sidebar-nav a.active,
-body.light-mode .sidebar .sidebar-nav a.active {
+html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-nav a:hover,
+html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-nav a.active {
     background: rgba(2, 132, 199, 0.08) !important;
     color: #0284c7 !important;
 }
-html.light-mode .sidebar .sidebar-divider,
-body.light-mode .sidebar .sidebar-divider {
+html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     background: #e5e7eb !important;
 }
 
