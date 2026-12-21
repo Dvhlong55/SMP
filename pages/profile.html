@@ -961,30 +961,35 @@
                         </div>
                     </div>
 
-                    <!-- Hiệu ứng nền Toán học -->
+                    <!-- Hiệu ứng nền -->
                     <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 14px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
                             <div class="prof-row-info">
-                                <div class="prof-row-title">Hiệu ứng nền Toán học</div>
-                                <div class="prof-row-desc">Bật và chọn kiểu nền động hiển thị trên toàn hệ thống SMP.</div>
+                                <div class="prof-row-title">Hiệu ứng nền</div>
                             </div>
-                            <label class="smp-switch" aria-label="Bật tắt hiệu ứng nền Toán học">
+                            <label class="smp-switch" aria-label="Bật tắt hiệu ứng nền">
                                 <input type="checkbox" id="prof-math-bg-switch" onchange="toggleProfileMathBg(this.checked)">
                                 <span class="smp-slider"></span>
                             </label>
                         </div>
                         <div class="smp-bg-picker" id="prof-math-bg-picker">
-                            <button type="button" class="smp-bg-frame" data-bg-style="formulas" onclick="selectMathBgStyle('formulas')">
+                            <button type="button" class="smp-bg-frame" data-bg-style="formulas" aria-label="Style 1" onclick="selectMathBgStyle('formulas')">
                                 <span class="smp-bg-thumb thumb-formulas">y = sin x · ζ(s) · ∫</span>
-                                <span class="smp-bg-label">Công thức bay</span>
                             </button>
-                            <button type="button" class="smp-bg-frame" data-bg-style="vortex" onclick="selectMathBgStyle('vortex')">
-                                <span class="smp-bg-thumb thumb-vortex"></span>
-                                <span class="smp-bg-label">Hố đen Toán học</span>
-                            </button>
-                            <button type="button" class="smp-bg-frame" data-bg-style="grid" onclick="selectMathBgStyle('grid')">
+                            <button type="button" class="smp-bg-frame" data-bg-style="grid" aria-label="Style 2" onclick="selectMathBgStyle('grid')">
                                 <span class="smp-bg-thumb thumb-grid">∿ ∿</span>
-                                <span class="smp-bg-label">Lưới &amp; Sóng sin</span>
+                            </button>
+                            <button type="button" class="smp-bg-frame" data-bg-style="constellation" aria-label="Style 3" onclick="selectMathBgStyle('constellation')">
+                                <span class="smp-bg-thumb thumb-constellation">•─•</span>
+                            </button>
+                            <button type="button" class="smp-bg-frame" data-bg-style="orbit" aria-label="Style 4" onclick="selectMathBgStyle('orbit')">
+                                <span class="smp-bg-thumb thumb-orbit">◎</span>
+                            </button>
+                            <button type="button" class="smp-bg-frame" data-bg-style="dots" aria-label="Style 5" onclick="selectMathBgStyle('dots')">
+                                <span class="smp-bg-thumb thumb-dots"></span>
+                            </button>
+                            <button type="button" class="smp-bg-frame" data-bg-style="horizon" aria-label="Style 6" onclick="selectMathBgStyle('horizon')">
+                                <span class="smp-bg-thumb thumb-horizon"></span>
                             </button>
                         </div>
                     </div>
@@ -1005,31 +1010,46 @@
                         .smp-switch input:checked + .smp-slider::before { transform: translateX(22px); }
 
                         .smp-bg-picker {
-                            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+                            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
                         }
-                        @media (max-width: 640px) { .smp-bg-picker { grid-template-columns: 1fr; } }
+                        @media (max-width: 640px) { .smp-bg-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
                         .smp-bg-frame {
-                            display: flex; flex-direction: column; gap: 7px; padding: 8px;
-                            border-radius: 8px; border: 2px solid var(--prof-line);
-                            background: transparent; cursor: pointer; text-align: left;
+                            padding: 4px; border-radius: 8px; border: 2px solid var(--prof-line);
+                            background: transparent; cursor: pointer;
                             transition: border-color 0.2s ease, transform 0.2s ease;
                         }
                         .smp-bg-frame:hover { transform: translateY(-2px); border-color: var(--accent-cyan); }
                         .smp-bg-frame.active { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px var(--accent-cyan-dim); }
                         .smp-bg-thumb {
                             display: flex; align-items: center; justify-content: center;
-                            width: 100%; height: 74px; border-radius: 5px;
+                            width: 100%; height: 68px; border-radius: 5px;
                             font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
                             overflow: hidden;
                         }
                         .thumb-formulas { background: linear-gradient(135deg, #0d1520, #162436); color: #7dd3fc; font-style: italic; }
-                        .thumb-vortex { background: url('/core/image/bg-vortex-math.jpg') center/cover no-repeat; }
                         .thumb-grid {
                             background-color: #101820; color: #5ce1e6; font-size: 1.3rem;
                             background-image: linear-gradient(rgba(92,225,230,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(92,225,230,0.18) 1px, transparent 1px);
-                            background-size: 16px 16px;
+                            background-size: 14px 14px;
                         }
-                        .smp-bg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600; color: var(--text-dark); }
+                        .thumb-constellation {
+                            background: radial-gradient(circle at 25% 30%, rgba(92,225,230,0.22), #0f161e 70%);
+                            color: #93e9f0; font-size: 1.15rem; letter-spacing: 3px;
+                        }
+                        .thumb-orbit {
+                            background: radial-gradient(circle at 60% 50%, rgba(92,225,230,0.18) 0 18px, transparent 19px 28px, rgba(92,225,230,0.14) 29px 30px, #0d131a 31px);
+                            color: #5ce1e6; font-size: 1.8rem;
+                        }
+                        .thumb-dots {
+                            background-color: #0e141b;
+                            background-image: radial-gradient(rgba(125,211,252,0.5) 1.5px, transparent 1.5px);
+                            background-size: 12px 12px;
+                        }
+                        .thumb-horizon {
+                            background:
+                                linear-gradient(to bottom, #0b1016 0% 48%, rgba(92,225,230,0.55) 49%, #0e1a24 50%),
+                                repeating-linear-gradient(90deg, transparent 0 18px, rgba(92,225,230,0.18) 18px 19px);
+                        }
                     </style>
 
                     <!-- Đổi tên người dùng -->
@@ -1292,7 +1312,7 @@
 
     <!-- Layout scripts -->
     <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=124"></script>
+    <script src="/core/js/layout.js?v=125"></script>
     <script src="/core/js/shared.js?v=70"></script>
     <!-- Profile script -->
     <script src="/core/js/profile.js?v=23"></script>

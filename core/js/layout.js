@@ -1847,7 +1847,7 @@ if (document.readyState === 'loading') {
     initLayout();
 }
 
-/* === GLOBAL ETHEREAL MATH BACKGROUND (Toggle & Style Picker in Settings) === */
+/* === GLOBAL ETHEREAL MATH BACKGROUND (Toggle & 6 Minimal Styles in Settings) === */
 (function () {
     let rafId = null;
     let resizeHandler = null;
@@ -1864,32 +1864,6 @@ if (document.readyState === 'loading') {
                 height: 100vh;
                 pointer-events: none;
                 z-index: 0;
-            }
-            #smp-math-bg-vortex {
-                position: fixed;
-                inset: -4%;
-                width: 108vw;
-                height: 108vh;
-                pointer-events: none;
-                z-index: 0;
-                background: url('/core/image/bg-vortex-math.jpg') center/cover no-repeat;
-                animation: smpVortexDrift 24s ease-in-out infinite alternate;
-            }
-            #smp-math-bg-vortex::after {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background: rgba(255, 255, 255, 0.78);
-            }
-            html.dark-mode #smp-math-bg-vortex::after {
-                background: rgba(10, 14, 18, 0.66);
-            }
-            html.parchment-mode #smp-math-bg-vortex::after {
-                background: rgba(248, 241, 225, 0.76);
-            }
-            @keyframes smpVortexDrift {
-                0% { transform: scale(1.0) translate(0, 0); }
-                100% { transform: scale(1.08) translate(-1.5%, -1.5%); }
             }
             html.smp-math-bg-on .main-wrapper,
             html.smp-math-bg-on main {
@@ -1913,30 +1887,18 @@ if (document.readyState === 'loading') {
         }
         const c = document.getElementById('smp-math-bg-canvas');
         if (c) c.remove();
-        const v = document.getElementById('smp-math-bg-vortex');
-        if (v) v.remove();
         document.documentElement.classList.remove('smp-math-bg-on');
     }
 
     function getThemeColors() {
         const root = document.documentElement;
         if (root.classList.contains('dark-mode')) {
-            return { fg: 'rgba(226, 242, 255, 0.38)', glow: 'rgba(92, 225, 230, 0.5)', grid: 'rgba(92, 225, 230, 0.08)' };
+            return { fg: 'rgba(226, 242, 255, 0.36)', accent: 'rgba(92, 225, 230, 0.5)', soft: 'rgba(92, 225, 230, 0.14)', grid: 'rgba(92, 225, 230, 0.08)' };
         }
         if (root.classList.contains('parchment-mode')) {
-            return { fg: 'rgba(140, 45, 45, 0.25)', glow: 'rgba(171, 51, 52, 0.22)', grid: 'rgba(140, 45, 45, 0.08)' };
+            return { fg: 'rgba(140, 45, 45, 0.25)', accent: 'rgba(171, 51, 52, 0.35)', soft: 'rgba(171, 51, 52, 0.10)', grid: 'rgba(140, 45, 45, 0.08)' };
         }
-        return { fg: 'rgba(0, 110, 130, 0.28)', glow: 'rgba(0, 158, 179, 0.28)', grid: 'rgba(0, 110, 130, 0.08)' };
-    }
-
-    function startVortexBg() {
-        stopMathBg();
-        ensureStyle();
-        document.documentElement.classList.add('smp-math-bg-on');
-        const div = document.createElement('div');
-        div.id = 'smp-math-bg-vortex';
-        div.setAttribute('aria-hidden', 'true');
-        document.body.prepend(div);
+        return { fg: 'rgba(0, 110, 130, 0.28)', accent: 'rgba(0, 158, 179, 0.38)', soft: 'rgba(0, 158, 179, 0.10)', grid: 'rgba(0, 110, 130, 0.08)' };
     }
 
     function startCanvasBg(mode) {
@@ -1979,6 +1941,19 @@ if (document.readyState === 'loading') {
 
         function spawn() {
             particles = [];
+            if (mode === 'constellation') {
+                const count = Math.max(24, Math.min(48, Math.floor((W * H) / 36000)));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        r: 1.8 + Math.random() * 1.8
+                    });
+                }
+                return;
+            }
             const count = Math.max(14, Math.min(26, Math.floor(W / 65)));
             for (let i = 0; i < count; i++) {
                 const tpl = items[i % items.length];
@@ -1997,7 +1972,7 @@ if (document.readyState === 'loading') {
 
         function draw(ts) {
             ctx.clearRect(0, 0, W, H);
-            const { fg, glow, grid } = getThemeColors();
+            const { fg, accent, soft, grid } = getThemeColors();
 
             if (mode === 'grid') {
                 ctx.strokeStyle = grid;
@@ -2008,18 +1983,15 @@ if (document.readyState === 'loading') {
                 for (let y = 0; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
                 ctx.stroke();
 
-                const waves = [
+                [
                     { y: H * 0.35, amp: 46, freq: 0.006, speed: 0.0009, alpha: 0.65 },
                     { y: H * 0.62, amp: 60, freq: 0.0045, speed: -0.0007, alpha: 0.5 },
                     { y: H * 0.78, amp: 32, freq: 0.009, speed: 0.0012, alpha: 0.45 }
-                ];
-                waves.forEach(w => {
+                ].forEach(w => {
                     ctx.save();
-                    ctx.strokeStyle = fg;
+                    ctx.strokeStyle = accent;
                     ctx.globalAlpha = w.alpha;
-                    ctx.shadowColor = glow;
-                    ctx.shadowBlur = 8;
-                    ctx.lineWidth = 1.8;
+                    ctx.lineWidth = 1.6;
                     ctx.beginPath();
                     for (let x = 0; x <= W; x += 6) {
                         const y = w.y + Math.sin(x * w.freq + ts * w.speed) * w.amp;
@@ -2033,6 +2005,117 @@ if (document.readyState === 'loading') {
                 return;
             }
 
+            if (mode === 'constellation') {
+                const maxD = 155;
+                for (let i = 0; i < particles.length; i++) {
+                    const a = particles[i];
+                    a.x += a.vx;
+                    a.y += a.vy;
+                    if (a.x < 0 || a.x > W) a.vx *= -1;
+                    if (a.y < 0 || a.y > H) a.vy *= -1;
+                    ctx.fillStyle = accent;
+                    ctx.beginPath();
+                    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const b = particles[j];
+                        const dx = a.x - b.x, dy = a.y - b.y;
+                        const d = Math.hypot(dx, dy);
+                        if (d < maxD) {
+                            ctx.strokeStyle = soft;
+                            ctx.globalAlpha = (1 - d / maxD) * 0.9;
+                            ctx.lineWidth = 1.1;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.globalAlpha = 1;
+                }
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+
+            if (mode === 'orbit') {
+                const cx = W * 0.72, cy = H * 0.42;
+                const radii = [90, 155, 230, 315, 410];
+                ctx.save();
+                radii.forEach((r, idx) => {
+                    ctx.strokeStyle = grid;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    const ang = ts * (0.00025 + idx * 0.00009) * (idx % 2 === 0 ? 1 : -1) + idx * 1.1;
+                    const px = cx + Math.cos(ang) * r;
+                    const py = cy + Math.sin(ang) * r;
+                    ctx.fillStyle = accent;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3.2 + (idx % 2), 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.restore();
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+
+            if (mode === 'dots') {
+                const gap = 38;
+                const cx = W * 0.5, cy = H * 0.5;
+                ctx.fillStyle = fg;
+                for (let x = gap / 2; x < W; x += gap) {
+                    for (let y = gap / 2; y < H; y += gap) {
+                        const dist = Math.hypot(x - cx, y - cy);
+                        const wave = 0.5 + 0.5 * Math.sin(dist * 0.012 - ts * 0.0018);
+                        ctx.globalAlpha = 0.12 + 0.42 * wave;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 1.3 + 1.1 * wave, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1;
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+
+            if (mode === 'horizon') {
+                const vx = W * 0.5, vy = H * 0.46;
+                ctx.strokeStyle = grid;
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                const rays = 18;
+                for (let i = -rays; i <= rays; i++) {
+                    ctx.moveTo(vx, vy);
+                    ctx.lineTo(vx + i * (W / 14), H + 40);
+                }
+                ctx.stroke();
+
+                const offset = (ts * 0.028) % 60;
+                ctx.strokeStyle = soft;
+                for (let k = 1; k <= 12; k++) {
+                    const p = ((k * 60 + offset) / 720);
+                    const y = vy + p * p * (H - vy + 60);
+                    ctx.globalAlpha = 0.25 + 0.65 * p;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(W, y);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 0.55;
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, vy);
+                ctx.lineTo(W, vy);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+
+            // Default: 'formulas'
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
                 p.x += p.vx;
@@ -2049,8 +2132,8 @@ if (document.readyState === 'loading') {
                 ctx.globalAlpha = pulse * p.tpl.depth;
                 ctx.strokeStyle = fg;
                 ctx.fillStyle = fg;
-                ctx.shadowColor = glow;
-                ctx.shadowBlur = p.tpl.depth > 0.8 ? 10 : 3;
+                ctx.shadowColor = accent;
+                ctx.shadowBlur = p.tpl.depth > 0.8 ? 8 : 2;
                 ctx.lineWidth = 1.4;
 
                 if (p.tpl.type === 'text') {
@@ -2108,22 +2191,21 @@ if (document.readyState === 'loading') {
 
     window.setSmpMathBg = function (enabled, style) {
         if (style) localStorage.setItem('smp-math-bg-style', style);
-        const curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
-        localStorage.setItem('smp-math-bg', enabled ? 'true' : 'false');
-        if (!enabled) {
-            stopMathBg();
-        } else if (curStyle === 'vortex') {
-            startVortexBg();
-        } else {
-            startCanvasBg(curStyle);
+        let curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
+        if (curStyle === 'vortex') {
+            curStyle = 'formulas';
+            localStorage.setItem('smp-math-bg-style', curStyle);
         }
+        localStorage.setItem('smp-math-bg', enabled ? 'true' : 'false');
+        if (!enabled) stopMathBg();
+        else startCanvasBg(curStyle);
     };
 
     function initMathBgFromStorage() {
         if (localStorage.getItem('smp-math-bg') === 'true' && !document.getElementById('math-bg-canvas')) {
-            const curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
-            if (curStyle === 'vortex') startVortexBg();
-            else startCanvasBg(curStyle);
+            let curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
+            if (curStyle === 'vortex') curStyle = 'formulas';
+            startCanvasBg(curStyle);
         }
     }
 
