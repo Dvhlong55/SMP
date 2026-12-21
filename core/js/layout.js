@@ -1846,3 +1846,208 @@ if (document.readyState === 'loading') {
 } else {
     initLayout();
 }
+
+/* === GLOBAL ETHEREAL MATH BACKGROUND (Toggle in Settings: smp-math-bg) === */
+(function () {
+    let rafId = null;
+    let resizeHandler = null;
+
+    function ensureStyle() {
+        if (document.getElementById('smp-math-bg-style')) return;
+        const st = document.createElement('style');
+        st.id = 'smp-math-bg-style';
+        st.textContent = `
+            #smp-math-bg-canvas {
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                pointer-events: none;
+                z-index: 0;
+            }
+            html.smp-math-bg-on .main-wrapper,
+            html.smp-math-bg-on main {
+                background: transparent !important;
+                background-color: transparent !important;
+                position: relative;
+                z-index: 1;
+            }
+        `;
+        document.head.appendChild(st);
+    }
+
+    function stopMathBg() {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        if (resizeHandler) {
+            window.removeEventListener('resize', resizeHandler);
+            resizeHandler = null;
+        }
+        const c = document.getElementById('smp-math-bg-canvas');
+        if (c) c.remove();
+        document.documentElement.classList.remove('smp-math-bg-on');
+    }
+
+    function startMathBg() {
+        if (document.getElementById('smp-math-bg-canvas')) return;
+        ensureStyle();
+        document.documentElement.classList.add('smp-math-bg-on');
+
+        const canvas = document.createElement('canvas');
+        canvas.id = 'smp-math-bg-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.prepend(canvas);
+
+        const ctx = canvas.getContext('2d');
+        const items = [
+            { type: 'text', text: 'y = sin x', size: 22, depth: 1.0 },
+            { type: 'text', text: '∫ dx / sin²x = -cot x + C', size: 20, depth: 0.75 },
+            { type: 'text', text: 'ζ(s) = ∑ 1 / nˢ', size: 22, depth: 0.9 },
+            { type: 'text', text: 'S = πr²', size: 21, depth: 0.85 },
+            { type: 'text', text: 'sin α = 1 / √(1 + cot²α)', size: 17, depth: 0.65 },
+            { type: 'text', text: '∫ dx / (a² + x²) = (1/a) arctan(x/a)', size: 18, depth: 0.55 },
+            { type: 'text', text: 'φ(pᵏ) = pᵏ⁻¹(p - 1)', size: 18, depth: 0.8 },
+            { type: 'text', text: 'V = ⅓ πr²h', size: 20, depth: 0.7 },
+            { type: 'circle', r: 28, depth: 0.9 },
+            { type: 'triangle', size: 48, depth: 0.85 },
+            { type: 'sine', w: 90, h: 36, depth: 0.95 },
+            { type: 'parallelogram', w: 68, h: 36, depth: 0.6 }
+        ];
+
+        let particles = [];
+        let W = 0, H = 0, DPR = 1;
+
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * DPR;
+            canvas.height = H * DPR;
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        }
+
+        function spawn() {
+            particles = [];
+            const count = Math.max(14, Math.min(26, Math.floor(W / 65)));
+            for (let i = 0; i < count; i++) {
+                const tpl = items[i % items.length];
+                particles.push({
+                    tpl,
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.28 * tpl.depth,
+                    vy: (-0.15 - Math.random() * 0.25) * tpl.depth,
+                    rot: (Math.random() - 0.5) * 0.22,
+                    vrot: (Math.random() - 0.5) * 0.0008,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function getThemeColors() {
+            const root = document.documentElement;
+            if (root.classList.contains('dark-mode')) {
+                return { fg: 'rgba(226, 242, 255, 0.36)', glow: 'rgba(92, 225, 230, 0.5)' };
+            }
+            if (root.classList.contains('parchment-mode')) {
+                return { fg: 'rgba(140, 45, 45, 0.24)', glow: 'rgba(171, 51, 52, 0.22)' };
+            }
+            return { fg: 'rgba(0, 110, 130, 0.26)', glow: 'rgba(0, 158, 179, 0.28)' };
+        }
+
+        function draw(ts) {
+            ctx.clearRect(0, 0, W, H);
+            const { fg, glow } = getThemeColors();
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vrot;
+                if (p.y < -80) p.y = H + 80;
+                if (p.x < -140) p.x = W + 140;
+                if (p.x > W + 140) p.x = -140;
+
+                const pulse = 0.72 + 0.28 * Math.sin(ts * 0.001 + p.phase);
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.globalAlpha = pulse * p.tpl.depth;
+                ctx.strokeStyle = fg;
+                ctx.fillStyle = fg;
+                ctx.shadowColor = glow;
+                ctx.shadowBlur = p.tpl.depth > 0.8 ? 10 : 3;
+                ctx.lineWidth = 1.4;
+
+                if (p.tpl.type === 'text') {
+                    ctx.font = 'italic 500 ' + p.tpl.size + 'px "JetBrains Mono", monospace';
+                    ctx.fillText(p.tpl.text, 0, 0);
+                } else if (p.tpl.type === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.tpl.r, 0, Math.PI * 2);
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(p.tpl.r, 0);
+                    ctx.stroke();
+                } else if (p.tpl.type === 'triangle') {
+                    const s = p.tpl.size;
+                    ctx.beginPath();
+                    ctx.moveTo(-s * 0.6, s * 0.4);
+                    ctx.lineTo(s * 0.6, s * 0.4);
+                    ctx.lineTo(s * 0.1, -s * 0.55);
+                    ctx.closePath();
+                    ctx.stroke();
+                } else if (p.tpl.type === 'sine') {
+                    ctx.beginPath();
+                    ctx.moveTo(-p.tpl.w / 2, 0);
+                    ctx.lineTo(p.tpl.w / 2, 0);
+                    ctx.moveTo(0, p.tpl.h / 2);
+                    ctx.lineTo(0, -p.tpl.h / 2);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    for (let x = -p.tpl.w / 2; x <= p.tpl.w / 2; x += 4) {
+                        const y = -Math.sin((x / p.tpl.w) * Math.PI * 2) * (p.tpl.h * 0.38);
+                        if (x === -p.tpl.w / 2) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                } else if (p.tpl.type === 'parallelogram') {
+                    const pw = p.tpl.w, ph = p.tpl.h;
+                    ctx.beginPath();
+                    ctx.moveTo(-pw * 0.4, ph * 0.4);
+                    ctx.lineTo(pw * 0.35, ph * 0.4);
+                    ctx.lineTo(pw * 0.5, -ph * 0.4);
+                    ctx.lineTo(-pw * 0.25, -ph * 0.4);
+                    ctx.closePath();
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+            rafId = requestAnimationFrame(draw);
+        }
+
+        resizeHandler = () => { resize(); spawn(); };
+        resize();
+        spawn();
+        window.addEventListener('resize', resizeHandler);
+        rafId = requestAnimationFrame(draw);
+    }
+
+    window.setSmpMathBg = function (enabled) {
+        localStorage.setItem('smp-math-bg', enabled ? 'true' : 'false');
+        if (enabled) startMathBg();
+        else stopMathBg();
+    };
+
+    function initMathBgFromStorage() {
+        if (localStorage.getItem('smp-math-bg') === 'true' && !document.getElementById('math-bg-canvas')) {
+            startMathBg();
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMathBgFromStorage);
+    } else {
+        initMathBgFromStorage();
+    }
+})();

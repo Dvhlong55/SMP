@@ -961,6 +961,17 @@
                         </div>
                     </div>
 
+                    <!-- Hiệu ứng nền Toán học -->
+                    <div class="prof-setting-row">
+                        <div class="prof-row-info">
+                            <div class="prof-row-title">Hiệu ứng nền Toán học</div>
+                            <div class="prof-row-desc">Hiển thị công thức và hình học chuyển động mờ ảo phía sau trên toàn hệ thống.</div>
+                        </div>
+                        <div class="prof-row-ctrl">
+                            <button type="button" id="prof-math-bg-toggle" class="prof-theme-btn" style="padding: 8px 16px; border: 1px solid var(--prof-line); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; cursor: pointer;" onclick="toggleProfileMathBg()">Tắt</button>
+                        </div>
+                    </div>
+
                     <!-- Đổi tên người dùng -->
                     <div class="prof-setting-row">
                         <div class="prof-row-info">
@@ -1221,10 +1232,29 @@
 
     <!-- Layout scripts -->
     <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=122"></script>
+    <script src="/core/js/layout.js?v=123"></script>
     <script src="/core/js/shared.js?v=70"></script>
     <!-- Profile script -->
     <script src="/core/js/profile.js?v=23"></script>
+    <script>
+        function syncMathBgToggleUI() {
+            var btn = document.getElementById('prof-math-bg-toggle');
+            if (!btn) return;
+            var on = localStorage.getItem('smp-math-bg') === 'true';
+            btn.textContent = on ? 'Đang bật' : 'Tắt';
+            btn.classList.toggle('active', on);
+            btn.style.background = on ? 'var(--accent-cyan)' : 'transparent';
+            btn.style.color = on ? (document.documentElement.classList.contains('dark-mode') ? '#0d1012' : '#fff') : 'var(--text-dark)';
+        }
+        window.toggleProfileMathBg = function () {
+            var next = localStorage.getItem('smp-math-bg') !== 'true';
+            if (typeof window.setSmpMathBg === 'function') window.setSmpMathBg(next);
+            else localStorage.setItem('smp-math-bg', next ? 'true' : 'false');
+            syncMathBgToggleUI();
+        };
+        document.addEventListener('DOMContentLoaded', syncMathBgToggleUI);
+        syncMathBgToggleUI();
+    </script>
     
 </body>
 </html>
