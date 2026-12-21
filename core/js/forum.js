@@ -1415,3 +1415,45 @@ document.addEventListener('keydown', (e) => {
         currentThreadId = null;
     }
 });
+
+// ─── Multi-Reaction Helpers (heart, smile, haha, wow, sad) ──────────────────
+const SMP_REACTION_META = [
+    { type: 'heart', label: 'Tim', color: '#e74c3c', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' },
+    { type: 'smile', label: 'Cười :)', color: '#10b981', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
+    { type: 'haha', label: 'Haha', color: '#f59e0b', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 13.5c.8 2.6 2.5 4 4.5 4s3.7-1.4 4.5-4H7.5z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
+    { type: 'wow', label: 'Wow', color: '#3b82f6', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="15" r="2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
+    { type: 'sad', label: 'Buồn', color: '#8b5cf6', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' }
+];
+
+window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
+    const token = getToken();
+    if (!token) { alert('Vui lòng đăng nhập để thả cảm xúc!'); return; }
+    const endpoint = replyId
+        ? `${API_BASE}/api/forum/threads/${encodeURIComponent(threadId)}/replies/${encodeURIComponent(replyId)}/react`
+        : `${API_BASE}/api/forum/threads/${encodeURIComponent(threadId)}/react`;
+    try {
+        const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({ type })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Không thể thả cảm xúc');
+        if (wrapEl) {
+            wrapEl.classList.remove('open');
+            wrapEl.querySelectorAll('.smp-reaction-opt').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.type === data.userReaction);
+            });
+            const trigger = wrapEl.querySelector('.smp-react-trigger');
+            if (trigger) {
+                const meta = SMP_REACTION_META.find(m => m.type === data.userReaction) || SMP_REACTION_META[0];
+                const total = data.total || 0;
+                trigger.innerHTML = total > 0 ? `${meta.svg} <span>${total}</span>` : meta.svg;
+                trigger.style.color = data.userReaction ? meta.color : 'var(--text-muted)';
+                trigger.style.borderColor = data.userReaction ? meta.color : 'var(--border-light)';
+            }
+        }
+    } catch (err) {
+        alert(err.message);
+    }
+};

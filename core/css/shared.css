@@ -2268,3 +2268,73 @@ body.embed-mode .main-content-layout {
 }
 .comment-item a { color: var(--accent-cyan); text-decoration: underline; font-size: 0.85rem; }
 
+/* ── macOS Dock Wave Effect (desktop only) ── */
+@media (hover: hover) and (pointer: fine) {
+    .top-bar a,
+    .top-bar button,
+    .sidebar .cat-item,
+    .sidebar .nav-link,
+    .sidebar .sidebar-link,
+    .sidebar a {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
+        transform-origin: center;
+        will-change: transform;
+    }
+    .sidebar .cat-item,
+    .sidebar .nav-link,
+    .sidebar .sidebar-link,
+    .sidebar a {
+        transform-origin: left center;
+    }
+}
+
+/* ── Forum Multi-Reaction Picker (SVG monochrome standard) ── */
+.smp-react-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.smp-reaction-picker {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    z-index: 60;
+    white-space: nowrap;
+}
+.smp-react-wrap:hover .smp-reaction-picker,
+.smp-react-wrap.open .smp-reaction-picker {
+    display: inline-flex;
+}
+.smp-reaction-opt {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.smp-reaction-opt:hover {
+    transform: translateY(-3px) scale(1.18);
+    background: rgba(128, 128, 128, 0.12);
+    color: var(--text-dark);
+}
+.smp-reaction-opt.active[data-type="heart"] { color: #e74c3c; }
+.smp-reaction-opt.active[data-type="smile"] { color: #10b981; }
+.smp-reaction-opt.active[data-type="haha"]  { color: #f59e0b; }
+.smp-reaction-opt.active[data-type="wow"]   { color: #3b82f6; }
+.smp-reaction-opt.active[data-type="sad"]   { color: #8b5cf6; }
+

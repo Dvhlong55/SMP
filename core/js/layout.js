@@ -1774,6 +1774,61 @@ function initLayout() {
         _footerEl.classList.add('notranslate');
         _footerEl.setAttribute('translate', 'no');
     }
+
+    initDockWave();
+}
+
+// macOS Dock-style cosine proximity wave for topbar & sidebar (desktop pointer only)
+function initDockWave() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function attachWave(containerSel, itemSel, axis) {
+        const container = document.querySelector(containerSel);
+        if (!container) return;
+        let rafId = null;
+
+        const reset = () => {
+            container.querySelectorAll(itemSel).forEach(el => {
+                el.style.transform = '';
+                el.classList.remove('dock-active');
+            });
+        };
+
+        container.addEventListener('mousemove', (e) => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                const items = Array.from(container.querySelectorAll(itemSel));
+                const radius = axis === 'y' ? 95 : 110;
+                items.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
+                    const cursor = axis === 'y' ? e.clientY : e.clientX;
+                    const dist = Math.abs(cursor - center);
+                    if (dist < radius) {
+                        const t = Math.cos((dist / radius) * (Math.PI / 2));
+                        const scale = 1 + 0.14 * t;
+                        const shift = (axis === 'y' ? 5 : -2) * t;
+                        el.classList.add('dock-active');
+                        el.style.transform = axis === 'y'
+                            ? `translateX(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`
+                            : `translateY(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
+                    } else {
+                        el.classList.remove('dock-active');
+                        el.style.transform = '';
+                    }
+                });
+            });
+        });
+
+        container.addEventListener('mouseleave', () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            reset();
+        });
+    }
+
+    attachWave('.top-bar', '.top-bar a, .top-bar button', 'x');
+    attachWave('.sidebar', '.sidebar .cat-item, .sidebar .nav-link, .sidebar .sidebar-link, .sidebar a', 'y');
 }
 
 if (document.readyState === 'loading') {
