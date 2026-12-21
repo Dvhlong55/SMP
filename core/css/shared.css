@@ -2353,12 +2353,16 @@ body.embed-mode .main-content-layout {
 .smp-reaction-opt.active[data-type="sad"]   { color: #8b5cf6; }
 
 /* Borderless 5-icon horizontal social dock in sidebar */
+.sidebar-divider {
+    width: 110px !important;
+    margin: 12px auto 8px auto !important;
+}
 .sidebar-socials {
     display: flex !important;
     align-items: center;
     justify-content: center;
-    gap: 14px !important;
-    padding: 6px 0 10px 0 !important;
+    gap: 10px !important;
+    padding: 4px 0 10px 0 !important;
 }
 .sidebar-socials .sidebar-social-btn {
     border: none !important;

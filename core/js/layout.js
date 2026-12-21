@@ -1790,47 +1790,49 @@ function initDockWave() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     function attachWave(containerSel, itemSel, axis) {
-        const container = document.querySelector(containerSel);
-        if (!container) return;
-        let rafId = null;
+        const containers = document.querySelectorAll(containerSel);
+        if (!containers.length) return;
+        containers.forEach(container => {
+            let rafId = null;
 
-        const reset = () => {
-            container.querySelectorAll(itemSel).forEach(el => {
-                el.style.transform = '';
-                el.classList.remove('dock-active');
-            });
-        };
+            const reset = () => {
+                container.querySelectorAll(itemSel).forEach(el => {
+                    el.style.transform = '';
+                    el.classList.remove('dock-active');
+                });
+            };
 
-        container.addEventListener('mousemove', (e) => {
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(() => {
-                const items = Array.from(container.querySelectorAll(itemSel));
-                const radius = axis === 'y' ? 58 : 72;
-                items.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
-                    const cursor = axis === 'y' ? e.clientY : e.clientX;
-                    const dist = Math.abs(cursor - center);
-                    if (dist < radius) {
-                        const c = Math.cos((dist / radius) * (Math.PI / 2));
-                        const t = c * c; // tighter focus like Apple Dock
-                        const scale = 1 + 0.085 * t;
-                        const shift = (axis === 'y' ? 4 : -2) * t;
-                        el.classList.add('dock-active');
-                        el.style.transform = axis === 'y'
-                            ? `translateX(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`
-                            : `translateY(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
-                    } else {
-                        el.classList.remove('dock-active');
-                        el.style.transform = '';
-                    }
+            container.addEventListener('mousemove', (e) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    const items = Array.from(container.querySelectorAll(itemSel));
+                    const radius = axis === 'y' ? 58 : 68;
+                    items.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
+                        const cursor = axis === 'y' ? e.clientY : e.clientX;
+                        const dist = Math.abs(cursor - center);
+                        if (dist < radius) {
+                            const c = Math.cos((dist / radius) * (Math.PI / 2));
+                            const t = c * c;
+                            const scale = 1 + 0.16 * t;
+                            const shift = (axis === 'y' ? 4 : -3) * t;
+                            el.classList.add('dock-active');
+                            el.style.transform = axis === 'y'
+                                ? `translateX(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`
+                                : `translateY(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
+                        } else {
+                            el.classList.remove('dock-active');
+                            el.style.transform = '';
+                        }
+                    });
                 });
             });
-        });
 
-        container.addEventListener('mouseleave', () => {
-            if (rafId) cancelAnimationFrame(rafId);
-            reset();
+            container.addEventListener('mouseleave', () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                reset();
+            });
         });
     }
 
