@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SMP">
     <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
-    <title>SMP — Giới Thiệu Hệ Sinh Thái Toán Học</title>
-    <meta name="description" content="Khám phá SMP (smp-math.com): 6 tuyển tập đề thi Olympic & Chuyên Toán, gợi ý tư duy ẩn gọn, 3 Roadmap kèm Mindmap, Phiêu Lưu AI & Giả thuyết Riemann, LaTeX Quick Viewer và 3 bộ màu tùy chỉnh.">
+    <title>SMP — Secrets of Mathematical Principles</title>
+    <meta name="description" content="Hệ sinh thái Toán học SMP: Đề thi Olympic & Chuyên Toán, Gợi ý tư duy, Roadmap Mindmap, Phiêu Lưu AI và LaTeX Quick Viewer.">
 
     <script>
         window.MathJax = {
@@ -39,73 +39,123 @@
 
     <style>
         :root {
-            --demo-surface: #ffffff;
-            --demo-surface-soft: #f6f8fa;
-            --demo-border: rgba(0, 0, 0, 0.1);
-            --demo-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+            --demo-surface: rgba(255, 255, 255, 0.86);
+            --demo-border: rgba(0, 0, 0, 0.09);
+            --demo-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            --demo-math-fg: rgba(0, 110, 130, 0.24);
+            --demo-math-glow: rgba(0, 158, 179, 0.25);
         }
         html.dark-mode {
-            --demo-surface: #14181b;
-            --demo-surface-soft: rgba(255, 255, 255, 0.03);
-            --demo-border: rgba(92, 225, 230, 0.16);
-            --demo-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --demo-surface: rgba(20, 24, 27, 0.82);
+            --demo-border: rgba(92, 225, 230, 0.18);
+            --demo-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+            --demo-math-fg: rgba(226, 242, 255, 0.34);
+            --demo-math-glow: rgba(92, 225, 230, 0.45);
         }
         html.parchment-mode {
-            --demo-surface: #fffdf7;
-            --demo-surface-soft: #fbf5e6;
+            --demo-surface: rgba(255, 253, 247, 0.88);
             --demo-border: #e5dac4;
-            --demo-shadow: 0 6px 24px rgba(60, 40, 20, 0.05);
+            --demo-shadow: 0 8px 26px rgba(60, 40, 20, 0.06);
+            --demo-math-fg: rgba(140, 45, 45, 0.22);
+            --demo-math-glow: rgba(171, 51, 52, 0.2);
         }
 
         mjx-container { max-width: 100%; overflow-x: auto !important; overflow-y: hidden; }
+
+        /* Ethereal Floating Math Background (Image 3 style) */
+        #math-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .main-wrapper, main, .demo-wrap, .site-footer {
+            position: relative;
+            z-index: 1;
+        }
 
         .demo-wrap {
             width: 100%;
             max-width: 1380px;
             margin: 0 auto;
-            padding: 28px clamp(18px, 4vw, 56px) 48px;
+            padding: 32px clamp(18px, 4vw, 56px) 48px;
         }
+
+        /* Hero with Cat */
         .demo-hero {
-            padding: 12px 0 8px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 36px;
+            align-items: center;
+            padding: 16px 0 12px;
         }
-        .demo-kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--accent-cyan);
-            margin-bottom: 10px;
+        @media (max-width: 900px) {
+            .demo-hero { grid-template-columns: 1fr; text-align: center; }
         }
         .demo-h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 3.8vw, 3.1rem);
-            line-height: 1.22;
-            margin: 0 0 14px 0;
+            font-size: clamp(2.1rem, 4vw, 3.35rem);
+            line-height: 1.2;
+            margin: 0 0 22px 0;
             color: var(--text-dark);
-            max-width: 980px;
         }
         .demo-h2 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-            margin: 0 0 10px 0;
+            margin: 0 0 20px 0;
             color: var(--text-dark);
         }
-        .demo-lead {
-            font-size: 1.02rem;
-            color: var(--text-muted);
-            max-width: 860px;
-            margin: 0 0 22px 0;
-            line-height: 1.7;
-        }
         .demo-section {
-            margin-top: 52px;
+            margin-top: 56px;
+        }
+
+        @keyframes catFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .hero-cat-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-cat-card {
+            position: relative;
+            width: min(320px, 78vw);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--demo-border);
+            box-shadow: var(--demo-shadow);
+            animation: catFloat 5.5s ease-in-out infinite;
+            background: var(--demo-surface);
+        }
+        .hero-cat-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .hero-cat-mini {
+            position: absolute;
+            bottom: -10px;
+            right: -12px;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
         }
 
         .hero-cta-row {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 20px;
+            margin-top: 12px;
+        }
+        @media (max-width: 900px) {
+            .hero-cta-row { justify-content: center; }
         }
         .btn-primary-smp {
             display: inline-flex;
@@ -115,10 +165,10 @@
             color: #fff;
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            padding: 11px 20px;
-            border-radius: 7px;
+            padding: 12px 22px;
+            border-radius: 8px;
             border: 1px solid var(--accent-cyan);
             cursor: pointer;
             transition: transform 0.2s ease, opacity 0.2s ease;
@@ -134,14 +184,41 @@
             color: var(--text-dark);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            padding: 11px 20px;
-            border-radius: 7px;
+            font-size: 0.85rem;
+            padding: 12px 22px;
+            border-radius: 8px;
             border: 1px solid var(--demo-border);
             cursor: pointer;
             transition: border-color 0.2s ease, color 0.2s ease;
         }
         .btn-ghost-smp:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        .btn-mega-register {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--accent-cyan);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 18px 46px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0, 158, 179, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        html.dark-mode .btn-mega-register {
+            color: #0d1012;
+            box-shadow: 0 10px 28px rgba(92, 225, 230, 0.25);
+        }
+        html.parchment-mode .btn-mega-register {
+            box-shadow: 0 10px 28px rgba(171, 51, 52, 0.25);
+        }
+        .btn-mega-register:hover { transform: translateY(-3px); }
 
         .demo-grid-3 {
             display: grid;
@@ -161,9 +238,10 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            backdrop-filter: blur(8px);
             background: var(--demo-surface);
             border: 1px solid var(--demo-border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 22px;
             text-decoration: none;
             color: inherit;
@@ -187,28 +265,24 @@
         }
         .demo-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.18rem;
-            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
             color: var(--text-dark);
-        }
-        .demo-card p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin: 0 0 14px 0;
-            line-height: 1.6;
         }
         .demo-card-cta {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             font-weight: 700;
             color: var(--accent-cyan);
+            margin-top: 8px;
         }
 
         .hint-sandbox {
+            backdrop-filter: blur(8px);
             background: var(--demo-surface);
             border: 1px solid var(--demo-border);
             border-left: 4px solid var(--accent-cyan);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 24px 28px;
             box-shadow: var(--demo-shadow);
         }
@@ -220,7 +294,7 @@
         }
 
         .theme-preview-card {
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 20px;
             cursor: pointer;
             transition: transform 0.2s ease;
@@ -229,11 +303,11 @@
         .theme-preview-card.parchment { background: #f8f1e1; color: #201610; border: 2px solid #ab3334; }
         .theme-preview-card.light { background: #ffffff; color: #1a1a1a; border: 2px solid #009eb3; }
         .theme-preview-card.dark { background: #0d1012; color: #e8e8e8; border: 2px solid #5ce1e6; }
-        .theme-preview-title { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
-        .theme-preview-desc { font-size: 0.88rem; opacity: 0.85; margin: 0; line-height: 1.55; }
+        .theme-preview-title { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.92rem; }
     </style>
 </head>
 <body>
+    <canvas id="math-bg-canvas" aria-hidden="true"></canvas>
     <div id="sidebar-placeholder"></div>
 
     <div class="main-wrapper">
@@ -243,28 +317,30 @@
             <div class="demo-wrap">
                 <!-- 00. HERO -->
                 <section class="demo-hero fade-up">
-                    <div class="demo-kicker">00 · Secrets of Mathematical Principles</div>
-                    <h1 class="demo-h1">Tìm đề Olympic &amp; Chuyên Toán chuẩn — không còn lục từng file PDF rời rạc.</h1>
-                    <p class="demo-lead">
-                        SMP tổng hợp trọn bộ đề thi chính thức VMO, IGO, HSSV, OTSV, Chuyên Toán và 34 đề TST Tỉnh 2026–2027, đi kèm gợi ý tư duy ẩn gọn, 3 lộ trình Roadmap có Mindmap, mục Phiêu Lưu AI &amp; Toán học và bộ công cụ LaTeX Quick Viewer.
-                    </p>
-                    <div class="hero-cta-row">
-                        <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" class="btn-primary-smp">Xem 34 Đề TST Tỉnh →</a>
-                        <a href="/home.html" class="btn-ghost-smp">Mở Trang Chủ SMP</a>
+                    <div>
+                        <h1 class="demo-h1">Tìm đề Olympic &amp; Chuyên Toán chuẩn — không còn lục từng file PDF rời rạc.</h1>
+                        <div class="hero-cta-row">
+                            <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" class="btn-primary-smp">Xem 34 Đề TST Tỉnh →</a>
+                            <a href="/home.html" class="btn-ghost-smp">Mở Trang Chủ SMP</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-cat-stage">
+                        <div class="hero-cat-card">
+                            <img src="/core/image/demo-cat-think.jpg" alt="Mèo suy nghĩ Toán học">
+                        </div>
+                        <img src="/core/image/demo-cat-load.jpg" alt="Mèo đen Toán học" class="hero-cat-mini">
                     </div>
                 </section>
 
                 <!-- 01. 6 TUYỂN TẬP ĐỀ THI -->
                 <section class="demo-section fade-up">
-                    <div class="demo-kicker">01 · Tuyển Tập Đề Thi</div>
                     <h2 class="demo-h2">6 Hệ Thống Đề Thi Olympic &amp; Chuyên Toán</h2>
-                    <p class="demo-lead">Phân loại rõ ràng theo kỳ thi, năm học và địa phương — hiển thị số lượng bài toán trực quan.</p>
                     <div class="demo-grid-3">
                         <a class="demo-card" href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html">
                             <div>
                                 <span class="demo-card-tag">34 ĐỀ • 2026–2027</span>
                                 <h3>TST Tỉnh (Chọn Đội Tuyển)</h3>
-                                <p>34 đề thi chính thức của các Sở GD&amp;ĐT và trường chuyên cùng 8 chuyên đề tổng hợp phân loại theo mảng.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập TST →</span>
                         </a>
@@ -272,7 +348,6 @@
                             <div>
                                 <span class="demo-card-tag">2011 – 2026</span>
                                 <h3>Kỳ Thi VMO (HSG Quốc Gia)</h3>
-                                <p>Trọn bộ đề thi chính thức Ngày 1 &amp; Ngày 2 qua các năm kèm gợi ý giải chuẩn hóa.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập VMO →</span>
                         </a>
@@ -280,7 +355,6 @@
                             <div>
                                 <span class="demo-card-tag">31 ĐỀ • THCS</span>
                                 <h3>Đề Thi Chuyên Toán Lớp 10</h3>
-                                <p>Hệ thống đề tuyển sinh vào lớp 10 Chuyên Toán của các tỉnh thành và trường chuyên trọng điểm.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập Chuyên Toán →</span>
                         </a>
@@ -288,7 +362,6 @@
                             <div>
                                 <span class="demo-card-tag">2017 – 2025</span>
                                 <h3>IGO (Olympic Hình Học Iran)</h3>
-                                <p>Đầy đủ 3 cấp độ Elementary, Intermediate, Advanced với hình vẽ và gợi ý từng bước.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập IGO →</span>
                         </a>
@@ -296,7 +369,6 @@
                             <div>
                                 <span class="demo-card-tag">2016 – 2025</span>
                                 <h3>Olympic HSSV (Khối THPT)</h3>
-                                <p>Tuyển tập đề thi Olympic Toán học Sinh viên và Học sinh Toàn quốc khối THPT Chuyên.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập HSSV →</span>
                         </a>
@@ -304,7 +376,6 @@
                             <div>
                                 <span class="demo-card-tag">2013 – 2025</span>
                                 <h3>OTSV (Olympic Toán Sinh Viên)</h3>
-                                <p>Đầy đủ 2 môn Đại số &amp; Giải tích cho cả Bảng A và Bảng B qua hơn một thập kỷ.</p>
                             </div>
                             <span class="demo-card-cta">Mở tuyển tập OTSV →</span>
                         </a>
@@ -313,9 +384,7 @@
 
                 <!-- 02. CƠ CHẾ GỢI Ý ẨN GỌN -->
                 <section class="demo-section fade-up">
-                    <div class="demo-kicker">02 · Tự Rèn Tư Duy</div>
-                    <h2 class="demo-h2">Cơ Chế Gợi Ý Ẩn Gọn Dưới Từng Bài Toán</h2>
-                    <p class="demo-lead">Không làm lộ thẳng đáp án — chỉ mở đúng mấu chốt tư duy khi bạn cần một cú hích. Bấm thử ngay bên dưới:</p>
+                    <h2 class="demo-h2">Cơ Chế Gợi Ý Ẩn Gọn</h2>
                     <div class="hint-sandbox">
                         <h3>[TST TP. Hồ Chí Minh 2026 — Bài 1]</h3>
                         <p>Xét ba dãy số $(x_n)$, $(y_n)$, $(z_n)$ xác định bởi $x_1 = 3$, $y_1 = 4$, $z_1 = 5$ và</p>
@@ -332,15 +401,12 @@
 
                 <!-- 03. ROADMAP & MINDMAP -->
                 <section class="demo-section fade-up">
-                    <div class="demo-kicker">03 · Lộ Trình Học Tập</div>
-                    <h2 class="demo-h2">3 Roadmap Chuyên Sâu Kèm Sơ Đồ Mindmap</h2>
-                    <p class="demo-lead">Biết chính xác mình đang ở đâu và cần ôn chuyên đề nào tiếp theo với chế độ chuyển đổi sang Mindmap trực quan.</p>
+                    <h2 class="demo-h2">3 Roadmap Kèm Sơ Đồ Mindmap</h2>
                     <div class="demo-grid-3">
                         <a class="demo-card" href="/pages/roadmap.html">
                             <div>
                                 <span class="demo-card-tag">ROADMAP • VMO</span>
                                 <h3>Số Học Olympic</h3>
-                                <p>Từ đồng dư, cấp số học, định lý Fermat–Euler đến đa thức nguyên và hàm số học nâng cao.</p>
                             </div>
                             <span class="demo-card-cta">Xem Roadmap &amp; Mindmap →</span>
                         </a>
@@ -348,7 +414,6 @@
                             <div>
                                 <span class="demo-card-tag">ROADMAP • VMO</span>
                                 <h3>Tổ Hợp Olympic</h3>
-                                <p>Đếm bằng song ánh, bất biến, đơn biến, lý thuyết đồ thị và tổ hợp cực trị.</p>
                             </div>
                             <span class="demo-card-cta">Xem Roadmap Tổ Hợp →</span>
                         </a>
@@ -356,7 +421,6 @@
                             <div>
                                 <span class="demo-card-tag">ROADMAP • THCS</span>
                                 <h3>Ôn Thi Chuyên Toán</h3>
-                                <p>Lộ trình hệ thống cho học sinh lớp 8–9 hướng tới các trường THPT Chuyên toàn quốc.</p>
                             </div>
                             <span class="demo-card-cta">Xem Roadmap Chuyên Toán →</span>
                         </a>
@@ -368,45 +432,37 @@
                     <div class="demo-grid-2">
                         <a class="demo-card" href="/posts/math/phieuluu/claude-va-gia-thuyet-riemann.html">
                             <div>
-                                <span class="demo-card-tag">04 · PHIÊU LƯU &amp; AI</span>
+                                <span class="demo-card-tag">PHIÊU LƯU &amp; AI</span>
                                 <h3>§ Claude AI Và Giả Thuyết Riemann (20–21/11/2026)</h3>
-                                <p>Theo dõi những bước ngoặt lớn của toán học đương đại và sức mạnh ngày càng lớn của AI kết hợp kiểm chứng hình thức Lean 4.</p>
                             </div>
-                            <span class="demo-card-cta">Đọc bài viết Phiêu Lưu →</span>
+                            <span class="demo-card-cta">Đọc bài viết →</span>
                         </a>
                         <a class="demo-card" href="/tools/latex-quick-viewer/index.html">
                             <div>
-                                <span class="demo-card-tag">05 · TOOL &amp; EXTENSION</span>
+                                <span class="demo-card-tag">TOOL &amp; EXTENSION</span>
                                 <h3>LaTeX Quick Viewer — Dịch &amp; Gõ LaTeX Trên Facebook</h3>
-                                <p>Chuyển ngay bình luận toán viết thô trên Facebook thành công thức đẹp, đồng thời gõ &amp; chèn trực tiếp LaTeX ngay khi thảo luận lời giải.</p>
                             </div>
                             <span class="demo-card-cta">Mở LaTeX Quick Viewer →</span>
                         </a>
                     </div>
                 </section>
 
-                <!-- 06. 3 BỘ MÀU & ĐĂNG KÝ NHẬN THÔNG BÁO -->
+                <!-- 06. 3 BỘ MÀU & ĐĂNG KÝ -->
                 <section class="demo-section fade-up">
-                    <div class="demo-kicker">06 · Cá Nhân Hóa &amp; Kết Nối</div>
-                    <h2 class="demo-h2">3 Bộ Màu Tùy Chọn &amp; Đăng Ký Nhận Thông Báo</h2>
-                    <p class="demo-lead">Giao diện đồng bộ theo tài khoản SMP của bạn (mặc định Sáng cho khách mới). Bấm thử trực tiếp một trong 3 bộ màu dưới đây hoặc đăng ký tài khoản để nhận thông báo bài viết mới nhất:</p>
+                    <h2 class="demo-h2">3 Bộ Màu Tùy Chọn</h2>
                     <div class="demo-grid-3">
                         <div class="theme-preview-card light" onclick="applySmpTheme('light')">
                             <div class="theme-preview-title">01. Sáng (Light — Mặc định)</div>
-                            <p class="theme-preview-desc">Sạch sẽ, tương phản cao, phù hợp in ấn hoặc học tập ban ngày.</p>
                         </div>
                         <div class="theme-preview-card parchment" onclick="applySmpTheme('parchment')">
                             <div class="theme-preview-title">02. Giấy Cổ Điển (Parchment)</div>
-                            <p class="theme-preview-desc">Dịu mắt khi đọc đề và làm toán dài giờ, nhấn đỏ son truyền thống.</p>
                         </div>
                         <div class="theme-preview-card dark" onclick="applySmpTheme('dark')">
                             <div class="theme-preview-title">03. Tối (Dark Mode)</div>
-                            <p class="theme-preview-desc">Nền tối hiện đại với điểm nhấn cyan, bảo vệ mắt vào ban đêm.</p>
                         </div>
                     </div>
-                    <div class="hero-cta-row">
-                        <button type="button" class="btn-primary-smp" onclick="if(window.openAuthModal){window.openAuthModal('register');}else{window.location.href='/pages/profile.html';}">Đăng Ký Nhận Thông Báo →</button>
-                        <a href="/pages/toanhoc.html?filter=tools" class="btn-ghost-smp">Khám Phá Thêm Bộ Tool LaTeX</a>
+                    <div class="hero-cta-row" style="margin-top: 32px; justify-content: center;">
+                        <button type="button" class="btn-mega-register" onclick="if(window.openAuthModal){window.openAuthModal('register');}else{window.location.href='/pages/profile.html';}">Đăng Ký Ngay →</button>
                     </div>
                 </section>
             </div>
@@ -438,6 +494,134 @@
             localStorage.setItem('smp-theme', mode);
             localStorage.setItem('smp-dark-mode', mode === 'dark' ? 'true' : 'false');
         };
+
+        /* Ethereal Floating Math Formulas & Geometry Canvas (Image 3 style) */
+        (function initEtherealMathBg() {
+            var canvas = document.getElementById('math-bg-canvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var items = [
+                { type: 'text', text: 'y = sin x', size: 22, depth: 1.0 },
+                { type: 'text', text: '∫ dx / sin²x = -cot x + C', size: 20, depth: 0.75 },
+                { type: 'text', text: 'ζ(s) = ∑ 1 / nˢ', size: 22, depth: 0.9 },
+                { type: 'text', text: 'S = πr²', size: 21, depth: 0.85 },
+                { type: 'text', text: 'sin α = 1 / √(1 + cot²α)', size: 17, depth: 0.65 },
+                { type: 'text', text: '∫ dx / (a² + x²) = (1/a) arctan(x/a)', size: 18, depth: 0.55 },
+                { type: 'text', text: 'φ(pᵏ) = pᵏ⁻¹(p - 1)', size: 18, depth: 0.8 },
+                { type: 'text', text: 'V = ⅓ πr²h', size: 20, depth: 0.7 },
+                { type: 'circle', r: 28, depth: 0.9 },
+                { type: 'triangle', size: 48, depth: 0.85 },
+                { type: 'sine', w: 90, h: 36, depth: 0.95 },
+                { type: 'parallelogram', w: 68, h: 36, depth: 0.6 }
+            ];
+
+            var particles = [];
+            var W = 0, H = 0, DPR = 1;
+
+            function resize() {
+                DPR = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth;
+                H = window.innerHeight;
+                canvas.width = W * DPR;
+                canvas.height = H * DPR;
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            }
+
+            function spawn() {
+                particles = [];
+                var count = Math.max(14, Math.min(26, Math.floor(W / 65)));
+                for (var i = 0; i < count; i++) {
+                    var tpl = items[i % items.length];
+                    particles.push({
+                        tpl: tpl,
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        vx: (Math.random() - 0.5) * 0.28 * tpl.depth,
+                        vy: (-0.15 - Math.random() * 0.25) * tpl.depth,
+                        rot: (Math.random() - 0.5) * 0.22,
+                        vrot: (Math.random() - 0.5) * 0.0008,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function draw(ts) {
+                ctx.clearRect(0, 0, W, H);
+                var st = getComputedStyle(document.documentElement);
+                var fg = st.getPropertyValue('--demo-math-fg').trim() || 'rgba(0,110,130,0.22)';
+                var glow = st.getPropertyValue('--demo-math-glow').trim() || 'rgba(0,158,179,0.25)';
+
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+                    if (p.y < -80) p.y = H + 80;
+                    if (p.x < -140) p.x = W + 140;
+                    if (p.x > W + 140) p.x = -140;
+
+                    var pulse = 0.72 + 0.28 * Math.sin(ts * 0.001 + p.phase);
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = pulse * p.tpl.depth;
+                    ctx.strokeStyle = fg;
+                    ctx.fillStyle = fg;
+                    ctx.shadowColor = glow;
+                    ctx.shadowBlur = p.tpl.depth > 0.8 ? 10 : 3;
+                    ctx.lineWidth = 1.4;
+
+                    if (p.tpl.type === 'text') {
+                        ctx.font = 'italic 500 ' + p.tpl.size + 'px "JetBrains Mono", monospace';
+                        ctx.fillText(p.tpl.text, 0, 0);
+                    } else if (p.tpl.type === 'circle') {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.tpl.r, 0, Math.PI * 2);
+                        ctx.moveTo(0, 0);
+                        ctx.lineTo(p.tpl.r, 0);
+                        ctx.stroke();
+                    } else if (p.tpl.type === 'triangle') {
+                        var s = p.tpl.size;
+                        ctx.beginPath();
+                        ctx.moveTo(-s * 0.6, s * 0.4);
+                        ctx.lineTo(s * 0.6, s * 0.4);
+                        ctx.lineTo(s * 0.1, -s * 0.55);
+                        ctx.closePath();
+                        ctx.stroke();
+                    } else if (p.tpl.type === 'sine') {
+                        ctx.beginPath();
+                        ctx.moveTo(-p.tpl.w / 2, 0);
+                        ctx.lineTo(p.tpl.w / 2, 0);
+                        ctx.moveTo(0, p.tpl.h / 2);
+                        ctx.lineTo(0, -p.tpl.h / 2);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        for (var x = -p.tpl.w / 2; x <= p.tpl.w / 2; x += 4) {
+                            var y = -Math.sin((x / p.tpl.w) * Math.PI * 2) * (p.tpl.h * 0.38);
+                            if (x === -p.tpl.w / 2) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.stroke();
+                    } else if (p.tpl.type === 'parallelogram') {
+                        var pw = p.tpl.w, ph = p.tpl.h;
+                        ctx.beginPath();
+                        ctx.moveTo(-pw * 0.4, ph * 0.4);
+                        ctx.lineTo(pw * 0.35, ph * 0.4);
+                        ctx.lineTo(pw * 0.5, -ph * 0.4);
+                        ctx.lineTo(-pw * 0.25, -ph * 0.4);
+                        ctx.closePath();
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+                requestAnimationFrame(draw);
+            }
+
+            resize();
+            spawn();
+            window.addEventListener('resize', function () { resize(); spawn(); });
+            requestAnimationFrame(draw);
+        })();
     </script>
 </body>
 </html>
