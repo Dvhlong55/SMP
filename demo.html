@@ -2,15 +2,15 @@
 <html lang="vi">
 <head>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#ffffff">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SMP">
     <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
-    <title>SMP — Giới Thiệu Hệ Sinh Thái Toán Học (Demo)</title>
+    <title>SMP — Giới Thiệu Hệ Sinh Thái Toán Học</title>
     <meta name="description" content="Khám phá SMP (smp-math.com): 6 tuyển tập đề thi Olympic & Chuyên Toán, gợi ý tư duy ẩn gọn, 3 Roadmap kèm Mindmap, Phiêu Lưu AI & Giả thuyết Riemann, LaTeX Quick Viewer và 3 bộ màu tùy chỉnh.">
 
     <script>
@@ -25,13 +25,15 @@
         (function () {
             var s = localStorage.getItem('smp-theme');
             var d = localStorage.getItem('smp-dark-mode');
-            var t = s || (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
+            var t = s || (d !== null ? (d === 'true' ? 'dark' : 'light') : 'light');
             if (t === 'dark') document.documentElement.classList.add('dark-mode');
             else if (t === 'parchment') document.documentElement.classList.add('parchment-mode');
+            localStorage.setItem('smp-sidebar-collapsed', 'true');
+            document.documentElement.classList.add('sidebar-collapsed');
         })();
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="/core/css/shared.css?v=99">
+    <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=99">
     <link rel="stylesheet" href="/core/css/smp-template.css?v=2">
     <link rel="icon" type="image/png" href="/core/image/favicon.png">
 
@@ -55,154 +57,50 @@
             --demo-shadow: 0 6px 24px rgba(60, 40, 20, 0.05);
         }
 
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            color: var(--text-dark);
-            background-color: var(--bg-color, #ffffff);
-            line-height: 1.65;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-        html.dark-mode body { background-color: #0d1012; }
-        html.parchment-mode body { background-color: #f8f1e1; }
-
         mjx-container { max-width: 100%; overflow-x: auto !important; overflow-y: hidden; }
 
-        /* Top Bar */
-        .demo-topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.88);
-            border-bottom: 1px solid var(--demo-border);
-        }
-        html.dark-mode .demo-topbar { background: rgba(13, 16, 18, 0.88); }
-        html.parchment-mode .demo-topbar { background: rgba(248, 241, 225, 0.9); }
-
-        .demo-topbar-inner {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .demo-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-dark);
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-        }
-        .demo-brand-badge {
-            padding: 3px 8px;
-            border-radius: 5px;
-            font-size: 0.72rem;
-            background: var(--accent-cyan-dim);
-            color: var(--accent-cyan);
-            border: 1px solid var(--accent-cyan);
-        }
-
-        .demo-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .theme-switcher {
-            display: inline-flex;
-            padding: 3px;
-            border-radius: 8px;
-            background: var(--demo-surface-soft);
-            border: 1px solid var(--demo-border);
-            gap: 3px;
-        }
-        .theme-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .theme-btn.active {
-            background: var(--accent-cyan);
-            color: #fff;
-            font-weight: 700;
-        }
-        html.dark-mode .theme-btn.active { color: #0d1012; }
-
-        .demo-nav-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            text-decoration: none;
-            color: var(--text-dark);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--demo-border);
-            background: var(--demo-surface);
-            transition: all 0.2s ease;
-        }
-        .demo-nav-link:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-
-        /* Container & Sections */
         .demo-wrap {
-            max-width: 1120px;
+            width: 100%;
+            max-width: 1380px;
             margin: 0 auto;
-            padding: 36px 20px 72px;
+            padding: 28px clamp(18px, 4vw, 56px) 48px;
         }
-        .demo-section {
-            margin-top: 56px;
+        .demo-hero {
+            padding: 12px 0 8px;
         }
         .demo-kicker {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--accent-cyan);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         .demo-h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-            line-height: 1.25;
+            font-size: clamp(2rem, 3.8vw, 3.1rem);
+            line-height: 1.22;
             margin: 0 0 14px 0;
             color: var(--text-dark);
+            max-width: 980px;
         }
         .demo-h2 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+            font-size: clamp(1.45rem, 2.4vw, 1.95rem);
             margin: 0 0 10px 0;
             color: var(--text-dark);
         }
         .demo-lead {
-            font-size: 1rem;
+            font-size: 1.02rem;
             color: var(--text-muted);
-            max-width: 780px;
-            margin: 0 0 24px 0;
+            max-width: 860px;
+            margin: 0 0 22px 0;
+            line-height: 1.7;
+        }
+        .demo-section {
+            margin-top: 52px;
         }
 
-        /* Hero Grid */
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 1.15fr;
-            gap: 32px;
-            align-items: center;
-        }
-        @media (max-width: 900px) {
-            .hero-grid { grid-template-columns: 1fr; }
-        }
         .hero-cta-row {
             display: flex;
             flex-wrap: wrap;
@@ -217,15 +115,17 @@
             color: #fff;
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            padding: 10px 18px;
+            padding: 11px 20px;
             border-radius: 7px;
             border: 1px solid var(--accent-cyan);
+            cursor: pointer;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
         html.dark-mode .btn-primary-smp { color: #0d1012; }
         .btn-primary-smp:hover { transform: translateY(-2px); opacity: 0.92; }
+
         .btn-ghost-smp {
             display: inline-flex;
             align-items: center;
@@ -234,57 +134,29 @@
             color: var(--text-dark);
             text-decoration: none;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            padding: 10px 18px;
+            font-size: 0.82rem;
+            padding: 11px 20px;
             border-radius: 7px;
             border: 1px solid var(--demo-border);
+            cursor: pointer;
             transition: border-color 0.2s ease, color 0.2s ease;
         }
         .btn-ghost-smp:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
 
-        .video-card {
-            background: var(--demo-surface);
-            border: 1px solid var(--demo-border);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--demo-shadow);
-        }
-        .video-card-bar {
-            display: flex;
-            justify-content: space-between;
-            padding: 9px 14px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--accent-cyan);
-            border-bottom: 1px solid var(--demo-border);
-        }
-        .video-frame {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-        }
-        .video-frame iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* Grids & Cards */
         .demo-grid-3 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
         }
         .demo-grid-2 {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .demo-grid-3, .demo-grid-2 { grid-template-columns: 1fr; }
         }
+
         .demo-card {
             display: flex;
             flex-direction: column;
@@ -292,7 +164,7 @@
             background: var(--demo-surface);
             border: 1px solid var(--demo-border);
             border-radius: 10px;
-            padding: 20px;
+            padding: 22px;
             text-decoration: none;
             color: inherit;
             box-shadow: var(--demo-shadow);
@@ -306,8 +178,8 @@
             display: inline-block;
             width: fit-content;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            padding: 3px 8px;
+            font-size: 0.72rem;
+            padding: 3px 9px;
             border-radius: 4px;
             color: var(--accent-cyan);
             background: var(--accent-cyan-dim);
@@ -315,299 +187,257 @@
         }
         .demo-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             margin: 0 0 8px 0;
             color: var(--text-dark);
         }
         .demo-card p {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: var(--text-muted);
             margin: 0 0 14px 0;
+            line-height: 1.6;
         }
         .demo-card-cta {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--accent-cyan);
         }
 
-        /* Live Hint Sandbox */
         .hint-sandbox {
             background: var(--demo-surface);
             border: 1px solid var(--demo-border);
             border-left: 4px solid var(--accent-cyan);
             border-radius: 10px;
-            padding: 22px 24px;
+            padding: 24px 28px;
             box-shadow: var(--demo-shadow);
         }
         .hint-sandbox h3 {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.98rem;
-            margin: 0 0 10px 0;
+            margin: 0 0 12px 0;
             color: var(--accent-cyan);
         }
 
-        /* Theme Showcase Cards */
         .theme-preview-card {
             border-radius: 10px;
-            padding: 18px;
+            padding: 20px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
         .theme-preview-card:hover { transform: translateY(-2px); }
         .theme-preview-card.parchment { background: #f8f1e1; color: #201610; border: 2px solid #ab3334; }
         .theme-preview-card.light { background: #ffffff; color: #1a1a1a; border: 2px solid #009eb3; }
         .theme-preview-card.dark { background: #0d1012; color: #e8e8e8; border: 2px solid #5ce1e6; }
-        .theme-preview-title { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
-        .theme-preview-desc { font-size: 0.85rem; opacity: 0.85; margin: 0; }
-
-        .demo-footer {
-            margin-top: 64px;
-            padding-top: 24px;
-            border-top: 1px solid var(--demo-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
+        .theme-preview-title { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+        .theme-preview-desc { font-size: 0.88rem; opacity: 0.85; margin: 0; line-height: 1.55; }
     </style>
 </head>
 <body>
-    <header class="demo-topbar">
-        <div class="demo-topbar-inner">
-            <a href="/home.html" class="demo-brand">
-                <span>SMP</span>
-                <span class="demo-brand-badge">DEMO TOUR</span>
-            </a>
+    <div id="sidebar-placeholder"></div>
 
-            <div class="demo-controls">
-                <div class="theme-switcher" role="group" aria-label="Chọn bộ màu SMP">
-                    <button type="button" class="theme-btn" data-theme-btn="parchment" onclick="setSmpTheme('parchment')">Giấy</button>
-                    <button type="button" class="theme-btn" data-theme-btn="light" onclick="setSmpTheme('light')">Sáng</button>
-                    <button type="button" class="theme-btn" data-theme-btn="dark" onclick="setSmpTheme('dark')">Tối</button>
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+
+        <main>
+            <div class="demo-wrap">
+                <!-- 00. HERO -->
+                <section class="demo-hero fade-up">
+                    <div class="demo-kicker">00 · Secrets of Mathematical Principles</div>
+                    <h1 class="demo-h1">Tìm đề Olympic &amp; Chuyên Toán chuẩn — không còn lục từng file PDF rời rạc.</h1>
+                    <p class="demo-lead">
+                        SMP tổng hợp trọn bộ đề thi chính thức VMO, IGO, HSSV, OTSV, Chuyên Toán và 34 đề TST Tỉnh 2026–2027, đi kèm gợi ý tư duy ẩn gọn, 3 lộ trình Roadmap có Mindmap, mục Phiêu Lưu AI &amp; Toán học và bộ công cụ LaTeX Quick Viewer.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" class="btn-primary-smp">Xem 34 Đề TST Tỉnh →</a>
+                        <a href="/home.html" class="btn-ghost-smp">Mở Trang Chủ SMP</a>
+                    </div>
+                </section>
+
+                <!-- 01. 6 TUYỂN TẬP ĐỀ THI -->
+                <section class="demo-section fade-up">
+                    <div class="demo-kicker">01 · Tuyển Tập Đề Thi</div>
+                    <h2 class="demo-h2">6 Hệ Thống Đề Thi Olympic &amp; Chuyên Toán</h2>
+                    <p class="demo-lead">Phân loại rõ ràng theo kỳ thi, năm học và địa phương — hiển thị số lượng bài toán trực quan.</p>
+                    <div class="demo-grid-3">
+                        <a class="demo-card" href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html">
+                            <div>
+                                <span class="demo-card-tag">34 ĐỀ • 2026–2027</span>
+                                <h3>TST Tỉnh (Chọn Đội Tuyển)</h3>
+                                <p>34 đề thi chính thức của các Sở GD&amp;ĐT và trường chuyên cùng 8 chuyên đề tổng hợp phân loại theo mảng.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập TST →</span>
+                        </a>
+                        <a class="demo-card" href="/posts/math/vmo/de-thi-vmo.html">
+                            <div>
+                                <span class="demo-card-tag">2011 – 2026</span>
+                                <h3>Kỳ Thi VMO (HSG Quốc Gia)</h3>
+                                <p>Trọn bộ đề thi chính thức Ngày 1 &amp; Ngày 2 qua các năm kèm gợi ý giải chuẩn hóa.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập VMO →</span>
+                        </a>
+                        <a class="demo-card" href="/posts/math/dethichuyen/de-thi-chuyen-toan-thcs.html">
+                            <div>
+                                <span class="demo-card-tag">31 ĐỀ • THCS</span>
+                                <h3>Đề Thi Chuyên Toán Lớp 10</h3>
+                                <p>Hệ thống đề tuyển sinh vào lớp 10 Chuyên Toán của các tỉnh thành và trường chuyên trọng điểm.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập Chuyên Toán →</span>
+                        </a>
+                        <a class="demo-card" href="/posts/math/de-thi-igo-2017-2025.html">
+                            <div>
+                                <span class="demo-card-tag">2017 – 2025</span>
+                                <h3>IGO (Olympic Hình Học Iran)</h3>
+                                <p>Đầy đủ 3 cấp độ Elementary, Intermediate, Advanced với hình vẽ và gợi ý từng bước.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập IGO →</span>
+                        </a>
+                        <a class="demo-card" href="/posts/math/de-thi-olympic-toan-hssv-thpt.html">
+                            <div>
+                                <span class="demo-card-tag">2016 – 2025</span>
+                                <h3>Olympic HSSV (Khối THPT)</h3>
+                                <p>Tuyển tập đề thi Olympic Toán học Sinh viên và Học sinh Toàn quốc khối THPT Chuyên.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập HSSV →</span>
+                        </a>
+                        <a class="demo-card" href="/posts/math/uni/de-thi-olympic-toan-sinh-vien.html">
+                            <div>
+                                <span class="demo-card-tag">2013 – 2025</span>
+                                <h3>OTSV (Olympic Toán Sinh Viên)</h3>
+                                <p>Đầy đủ 2 môn Đại số &amp; Giải tích cho cả Bảng A và Bảng B qua hơn một thập kỷ.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở tuyển tập OTSV →</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 02. CƠ CHẾ GỢI Ý ẨN GỌN -->
+                <section class="demo-section fade-up">
+                    <div class="demo-kicker">02 · Tự Rèn Tư Duy</div>
+                    <h2 class="demo-h2">Cơ Chế Gợi Ý Ẩn Gọn Dưới Từng Bài Toán</h2>
+                    <p class="demo-lead">Không làm lộ thẳng đáp án — chỉ mở đúng mấu chốt tư duy khi bạn cần một cú hích. Bấm thử ngay bên dưới:</p>
+                    <div class="hint-sandbox">
+                        <h3>[TST TP. Hồ Chí Minh 2026 — Bài 1]</h3>
+                        <p>Xét ba dãy số $(x_n)$, $(y_n)$, $(z_n)$ xác định bởi $x_1 = 3$, $y_1 = 4$, $z_1 = 5$ và</p>
+                        <p>$$x_{n+1} = \frac{x_n + y_n}{2}, \quad y_{n+1} = \frac{y_n + z_n}{2}, \quad z_{n+1} = \frac{z_n + x_n}{2}, \quad \forall n \ge 1.$$</p>
+                        <p>(1) Chứng minh $x_n, y_n, z_n$ là độ dài ba cạnh của một tam giác có chu vi bằng $12$. (2) Đặt $d_n = (x_n - y_n)^2 + (y_n - z_n)^2 + (z_n - x_n)^2$, chứng minh $(d_n)$ hội tụ và tính $\lim d_n$.</p>
+                        <details class="igo-hint-clean">
+                            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+                            <div class="igo-hint-content">
+                                <p>(1) Chứng minh bất biến tổng $x_{n+1} + y_{n+1} + z_{n+1} = 12$ và quy nạp $3 \le x_n, y_n, z_n \le 5$, suy ra $x_n &lt; 6 &lt; y_n + z_n$. (2) Biến đổi hiệu $x_{n+1} - y_{n+1} = \frac{x_n - z_n}{2}$ để thu được $d_{n+1} = \frac{1}{4}d_n$, nên $\lim d_n = 0$.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- 03. ROADMAP & MINDMAP -->
+                <section class="demo-section fade-up">
+                    <div class="demo-kicker">03 · Lộ Trình Học Tập</div>
+                    <h2 class="demo-h2">3 Roadmap Chuyên Sâu Kèm Sơ Đồ Mindmap</h2>
+                    <p class="demo-lead">Biết chính xác mình đang ở đâu và cần ôn chuyên đề nào tiếp theo với chế độ chuyển đổi sang Mindmap trực quan.</p>
+                    <div class="demo-grid-3">
+                        <a class="demo-card" href="/pages/roadmap.html">
+                            <div>
+                                <span class="demo-card-tag">ROADMAP • VMO</span>
+                                <h3>Số Học Olympic</h3>
+                                <p>Từ đồng dư, cấp số học, định lý Fermat–Euler đến đa thức nguyên và hàm số học nâng cao.</p>
+                            </div>
+                            <span class="demo-card-cta">Xem Roadmap &amp; Mindmap →</span>
+                        </a>
+                        <a class="demo-card" href="/pages/roadmap-to-hop.html">
+                            <div>
+                                <span class="demo-card-tag">ROADMAP • VMO</span>
+                                <h3>Tổ Hợp Olympic</h3>
+                                <p>Đếm bằng song ánh, bất biến, đơn biến, lý thuyết đồ thị và tổ hợp cực trị.</p>
+                            </div>
+                            <span class="demo-card-cta">Xem Roadmap Tổ Hợp →</span>
+                        </a>
+                        <a class="demo-card" href="/pages/roadmap-chuyen-toan.html">
+                            <div>
+                                <span class="demo-card-tag">ROADMAP • THCS</span>
+                                <h3>Ôn Thi Chuyên Toán</h3>
+                                <p>Lộ trình hệ thống cho học sinh lớp 8–9 hướng tới các trường THPT Chuyên toàn quốc.</p>
+                            </div>
+                            <span class="demo-card-cta">Xem Roadmap Chuyên Toán →</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 04. PHIÊU LƯU & 05. LATEX QUICK VIEWER -->
+                <section class="demo-section fade-up">
+                    <div class="demo-grid-2">
+                        <a class="demo-card" href="/posts/math/phieuluu/claude-va-gia-thuyet-riemann.html">
+                            <div>
+                                <span class="demo-card-tag">04 · PHIÊU LƯU &amp; AI</span>
+                                <h3>§ Claude AI Và Giả Thuyết Riemann (20–21/11/2026)</h3>
+                                <p>Theo dõi những bước ngoặt lớn của toán học đương đại và sức mạnh ngày càng lớn của AI kết hợp kiểm chứng hình thức Lean 4.</p>
+                            </div>
+                            <span class="demo-card-cta">Đọc bài viết Phiêu Lưu →</span>
+                        </a>
+                        <a class="demo-card" href="/tools/latex-quick-viewer/index.html">
+                            <div>
+                                <span class="demo-card-tag">05 · TOOL &amp; EXTENSION</span>
+                                <h3>LaTeX Quick Viewer — Dịch &amp; Gõ LaTeX Trên Facebook</h3>
+                                <p>Chuyển ngay bình luận toán viết thô trên Facebook thành công thức đẹp, đồng thời gõ &amp; chèn trực tiếp LaTeX ngay khi thảo luận lời giải.</p>
+                            </div>
+                            <span class="demo-card-cta">Mở LaTeX Quick Viewer →</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 06. 3 BỘ MÀU & ĐĂNG KÝ NHẬN THÔNG BÁO -->
+                <section class="demo-section fade-up">
+                    <div class="demo-kicker">06 · Cá Nhân Hóa &amp; Kết Nối</div>
+                    <h2 class="demo-h2">3 Bộ Màu Tùy Chọn &amp; Đăng Ký Nhận Thông Báo</h2>
+                    <p class="demo-lead">Giao diện đồng bộ theo tài khoản SMP của bạn (mặc định Sáng cho khách mới). Bấm thử trực tiếp một trong 3 bộ màu dưới đây hoặc đăng ký tài khoản để nhận thông báo bài viết mới nhất:</p>
+                    <div class="demo-grid-3">
+                        <div class="theme-preview-card light" onclick="applySmpTheme('light')">
+                            <div class="theme-preview-title">01. Sáng (Light — Mặc định)</div>
+                            <p class="theme-preview-desc">Sạch sẽ, tương phản cao, phù hợp in ấn hoặc học tập ban ngày.</p>
+                        </div>
+                        <div class="theme-preview-card parchment" onclick="applySmpTheme('parchment')">
+                            <div class="theme-preview-title">02. Giấy Cổ Điển (Parchment)</div>
+                            <p class="theme-preview-desc">Dịu mắt khi đọc đề và làm toán dài giờ, nhấn đỏ son truyền thống.</p>
+                        </div>
+                        <div class="theme-preview-card dark" onclick="applySmpTheme('dark')">
+                            <div class="theme-preview-title">03. Tối (Dark Mode)</div>
+                            <p class="theme-preview-desc">Nền tối hiện đại với điểm nhấn cyan, bảo vệ mắt vào ban đêm.</p>
+                        </div>
+                    </div>
+                    <div class="hero-cta-row">
+                        <button type="button" class="btn-primary-smp" onclick="if(window.openAuthModal){window.openAuthModal('register');}else{window.location.href='/pages/profile.html';}">Đăng Ký Nhận Thông Báo →</button>
+                        <a href="/pages/toanhoc.html?filter=tools" class="btn-ghost-smp">Khám Phá Thêm Bộ Tool LaTeX</a>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="site-footer fade-up">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 <span class="footer-brand">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
                 </div>
-                <a href="/home.html" class="demo-nav-link">← Trang Chủ</a>
-                <a href="/pages/profile.html" class="demo-nav-link">Đăng ký / Thông báo</a>
-            </div>
-        </div>
-    </header>
+            </footer>
+        </main>
+    </div>
 
-    <main class="demo-wrap">
-        <!-- 00. HERO & VIDEO DEMO -->
-        <section class="hero-grid">
-            <div>
-                <div class="demo-kicker">00 · Secrets of Mathematical Principles</div>
-                <h1 class="demo-h1">Tìm đề Olympic &amp; Chuyên Toán chuẩn — không còn lục từng file PDF rời rạc.</h1>
-                <p class="demo-lead">
-                    SMP tổng hợp trọn bộ đề thi chính thức VMO, IGO, HSSV, OTSV, Chuyên Toán và 34 đề TST Tỉnh 2026–2027, đi kèm gợi ý tư duy ẩn gọn, 3 lộ trình Roadmap có Mindmap, mục Phiêu Lưu AI &amp; Toán học và bộ công cụ LaTeX Quick Viewer.
-                </p>
-                <div class="hero-cta-row">
-                    <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" class="btn-primary-smp">Xem 34 Đề TST Tỉnh →</a>
-                    <a href="/home.html" class="btn-ghost-smp">Mở Trang Chủ SMP</a>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-bar">
-                    <span>Video Giới Thiệu SMP</span>
-                    <span>1080p • 60fps</span>
-                </div>
-                <div class="video-frame">
-                    <iframe src="https://www.youtube.com/embed/IzlilkzZc_0?rel=0" title="Giới thiệu SMP — Secrets of Mathematical Principles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-                </div>
-            </div>
-        </section>
-
-        <!-- 01. 6 TUYỂN TẬP ĐỀ THI -->
-        <section class="demo-section">
-            <div class="demo-kicker">01 · Tuyển Tập Đề Thi</div>
-            <h2 class="demo-h2">6 Hệ Thống Đề Thi Olympic &amp; Chuyên Toán</h2>
-            <p class="demo-lead">Phân loại rõ ràng theo kỳ thi, năm học và địa phương — hiển thị số lượng bài toán trực quan.</p>
-            <div class="demo-grid-3">
-                <a class="demo-card" href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html">
-                    <div>
-                        <span class="demo-card-tag">34 ĐỀ • 2026–2027</span>
-                        <h3>TST Tỉnh (Chọn Đội Tuyển)</h3>
-                        <p>34 đề thi chính thức của các Sở GD&amp;ĐT và trường chuyên cùng 8 chuyên đề tổng hợp phân loại theo mảng.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập TST →</span>
-                </a>
-                <a class="demo-card" href="/posts/math/vmo/de-thi-vmo.html">
-                    <div>
-                        <span class="demo-card-tag">2011 – 2026</span>
-                        <h3>Kỳ Thi VMO (HSG Quốc Gia)</h3>
-                        <p>Trọn bộ đề thi chính thức Ngày 1 &amp; Ngày 2 qua các năm kèm gợi ý giải chuẩn hóa.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập VMO →</span>
-                </a>
-                <a class="demo-card" href="/posts/math/dethichuyen/de-thi-chuyen-toan-thcs.html">
-                    <div>
-                        <span class="demo-card-tag">31 ĐỀ • THCS</span>
-                        <h3>Đề Thi Chuyên Toán Lớp 10</h3>
-                        <p>Hệ thống đề tuyển sinh vào lớp 10 Chuyên Toán của các tỉnh thành và trường chuyên trọng điểm.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập Chuyên Toán →</span>
-                </a>
-                <a class="demo-card" href="/posts/math/de-thi-igo-2017-2025.html">
-                    <div>
-                        <span class="demo-card-tag">2017 – 2025</span>
-                        <h3>IGO (Olympic Hình Học Iran)</h3>
-                        <p>Đầy đủ 3 cấp độ Elementary, Intermediate, Advanced với hình vẽ và gợi ý từng bước.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập IGO →</span>
-                </a>
-                <a class="demo-card" href="/posts/math/de-thi-olympic-toan-hssv-thpt.html">
-                    <div>
-                        <span class="demo-card-tag">2016 – 2025</span>
-                        <h3>Olympic HSSV (Khối THPT)</h3>
-                        <p>Tuyển tập đề thi Olympic Toán học Sinh viên và Học sinh Toàn quốc khối THPT Chuyên.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập HSSV →</span>
-                </a>
-                <a class="demo-card" href="/posts/math/uni/de-thi-olympic-toan-sinh-vien.html">
-                    <div>
-                        <span class="demo-card-tag">2013 – 2025</span>
-                        <h3>OTSV (Olympic Toán Sinh Viên)</h3>
-                        <p>Đầy đủ 2 môn Đại số &amp; Giải tích cho cả Bảng A và Bảng B qua hơn một thập kỷ.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở tuyển tập OTSV →</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 02. CƠ CHẾ GỢI Ý ẨN GỌN -->
-        <section class="demo-section">
-            <div class="demo-kicker">02 · Tự Rèn Tư Duy</div>
-            <h2 class="demo-h2">Cơ Chế Gợi Ý Ẩn Gọn Dưới Từng Bài Toán</h2>
-            <p class="demo-lead">Không làm lộ thẳng đáp án — chỉ mở đúng mấu chốt tư duy khi bạn cần một cú hích. Bấm thử ngay bên dưới:</p>
-            <div class="hint-sandbox">
-                <h3>[TST TP. Hồ Chí Minh 2026 — Bài 1]</h3>
-                <p>Xét ba dãy số $(x_n)$, $(y_n)$, $(z_n)$ xác định bởi $x_1 = 3$, $y_1 = 4$, $z_1 = 5$ và</p>
-                <p>$$x_{n+1} = \frac{x_n + y_n}{2}, \quad y_{n+1} = \frac{y_n + z_n}{2}, \quad z_{n+1} = \frac{z_n + x_n}{2}, \quad \forall n \ge 1.$$</p>
-                <p>(1) Chứng minh $x_n, y_n, z_n$ là độ dài ba cạnh của một tam giác có chu vi bằng $12$. (2) Đặt $d_n = (x_n - y_n)^2 + (y_n - z_n)^2 + (z_n - x_n)^2$, chứng minh $(d_n)$ hội tụ và tính $\lim d_n$.</p>
-                <details class="igo-hint-clean">
-                    <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
-                    <div class="igo-hint-content">
-                        <p>(1) Chứng minh bất biến tổng $x_{n+1} + y_{n+1} + z_{n+1} = 12$ và quy nạp $3 \le x_n, y_n, z_n \le 5$, suy ra $x_n &lt; 6 &lt; y_n + z_n$. (2) Biến đổi hiệu $x_{n+1} - y_{n+1} = \frac{x_n - z_n}{2}$ để thu được $d_{n+1} = \frac{1}{4}d_n$, nên $\lim d_n = 0$.</p>
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <!-- 03. ROADMAP & MINDMAP -->
-        <section class="demo-section">
-            <div class="demo-kicker">03 · Lộ Trình Học Tập</div>
-            <h2 class="demo-h2">3 Roadmap Chuyên Sâu Kèm Sơ Đồ Mindmap</h2>
-            <p class="demo-lead">Biết chính xác mình đang ở đâu và cần ôn chuyên đề nào tiếp theo với chế độ chuyển đổi sang Mindmap trực quan.</p>
-            <div class="demo-grid-3">
-                <a class="demo-card" href="/pages/roadmap.html">
-                    <div>
-                        <span class="demo-card-tag">ROADMAP • VMO</span>
-                        <h3>Số Học Olympic</h3>
-                        <p>Từ đồng dư, cấp số học, định lý Fermat–Euler đến đa thức nguyên và hàm số học nâng cao.</p>
-                    </div>
-                    <span class="demo-card-cta">Xem Roadmap &amp; Mindmap →</span>
-                </a>
-                <a class="demo-card" href="/pages/roadmap-to-hop.html">
-                    <div>
-                        <span class="demo-card-tag">ROADMAP • VMO</span>
-                        <h3>Tổ Hợp Olympic</h3>
-                        <p>Đếm bằng song ánh, bất biến, đơn biến, lý thuyết đồ thị và tổ hợp cực trị.</p>
-                    </div>
-                    <span class="demo-card-cta">Xem Roadmap Tổ Hợp →</span>
-                </a>
-                <a class="demo-card" href="/pages/roadmap-chuyen-toan.html">
-                    <div>
-                        <span class="demo-card-tag">ROADMAP • THCS</span>
-                        <h3>Ôn Thi Chuyên Toán</h3>
-                        <p>Lộ trình hệ thống cho học sinh lớp 8–9 hướng tới các trường THPT Chuyên toàn quốc.</p>
-                    </div>
-                    <span class="demo-card-cta">Xem Roadmap Chuyên Toán →</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 04. PHIÊU LƯU & 05. LATEX QUICK VIEWER -->
-        <section class="demo-section">
-            <div class="demo-grid-2">
-                <a class="demo-card" href="/posts/math/phieuluu/claude-va-gia-thuyet-riemann.html">
-                    <div>
-                        <span class="demo-card-tag">04 · PHIÊU LƯU &amp; AI</span>
-                        <h3>§ Claude AI Và Giả Thuyết Riemann (20–21/11/2026)</h3>
-                        <p>Theo dõi những bước ngoặt lớn của toán học đương đại và sức mạnh ngày càng lớn của AI kết hợp kiểm chứng hình thức Lean 4.</p>
-                    </div>
-                    <span class="demo-card-cta">Đọc bài viết Phiêu Lưu →</span>
-                </a>
-                <a class="demo-card" href="/tools/latex-quick-viewer/index.html">
-                    <div>
-                        <span class="demo-card-tag">05 · TOOL &amp; EXTENSION</span>
-                        <h3>LaTeX Quick Viewer — Dịch &amp; Gõ LaTeX Trên Facebook</h3>
-                        <p>Chuyển ngay bình luận toán viết thô trên Facebook thành công thức đẹp, đồng thời gõ &amp; chèn trực tiếp LaTeX ngay khi thảo luận lời giải.</p>
-                    </div>
-                    <span class="demo-card-cta">Mở LaTeX Quick Viewer →</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 06. 3 BỘ MÀU & ĐĂNG KÝ NHẬN THÔNG BÁO -->
-        <section class="demo-section">
-            <div class="demo-kicker">06 · Cá Nhân Hóa &amp; Kết Nối</div>
-            <h2 class="demo-h2">3 Bộ Màu Tùy Chọn &amp; Đăng Ký Nhận Thông Báo</h2>
-            <p class="demo-lead">Bấm trực tiếp vào một trong 3 thẻ dưới đây để chuyển đổi toàn bộ giao diện theo sở thích, hoặc đăng ký tài khoản để nhận thông báo bài viết mới nhất.</p>
-            <div class="demo-grid-3">
-                <div class="theme-preview-card parchment" onclick="setSmpTheme('parchment')">
-                    <div class="theme-preview-title">01. Giấy Cổ Điển (Parchment)</div>
-                    <p class="theme-preview-desc">Dịu mắt khi đọc đề và làm toán dài giờ, nhấn đỏ son truyền thống.</p>
-                </div>
-                <div class="theme-preview-card light" onclick="setSmpTheme('light')">
-                    <div class="theme-preview-title">02. Sáng (Light Mode)</div>
-                    <p class="theme-preview-desc">Sạch sẽ, tương phản cao, phù hợp in ấn hoặc học tập ban ngày.</p>
-                </div>
-                <div class="theme-preview-card dark" onclick="setSmpTheme('dark')">
-                    <div class="theme-preview-title">03. Tối (Dark Mode)</div>
-                    <p class="theme-preview-desc">Nền tối hiện đại với điểm nhấn cyan, bảo vệ mắt vào ban đêm.</p>
-                </div>
-            </div>
-            <div class="hero-cta-row">
-                <a href="/pages/profile.html" class="btn-primary-smp">Đăng Ký Nhận Thông Báo →</a>
-                <a href="/pages/toanhoc.html?filter=tools" class="btn-ghost-smp">Khám Phá Thêm Bộ Tool LaTeX</a>
-            </div>
-        </section>
-
-        <footer class="demo-footer">
-            <span>smp-math.com — Học Toán Sâu Sắc, Tư Duy Độc Lập</span>
-            <span>© 2026 SMP</span>
-        </footer>
-    </main>
-
+    <script src="/core/js/sidebar-data.js?v=99"></script>
+    <script src="/core/js/layout.js?v=101"></script>
+    <script src="/core/js/shared.js?v=53"></script>
     <script>
-        function updateThemeButtons(mode) {
-            document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
-                btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === mode);
-            });
-        }
-
-        window.setSmpTheme = function (mode) {
+        window.applySmpTheme = function (mode) {
             var root = document.documentElement;
             root.classList.remove('parchment-mode', 'dark-mode');
-            if (mode === 'parchment') root.classList.add('parchment-mode');
-            else if (mode === 'dark') root.classList.add('dark-mode');
+            if (document.body) document.body.classList.remove('parchment-mode', 'dark-mode');
+            if (mode === 'parchment') {
+                root.classList.add('parchment-mode');
+                if (document.body) document.body.classList.add('parchment-mode');
+            } else if (mode === 'dark') {
+                root.classList.add('dark-mode');
+                if (document.body) document.body.classList.add('dark-mode');
+            }
             localStorage.setItem('smp-theme', mode);
             localStorage.setItem('smp-dark-mode', mode === 'dark' ? 'true' : 'false');
-            updateThemeButtons(mode);
         };
-
-        (function initThemeUI() {
-            var root = document.documentElement;
-            var cur = root.classList.contains('dark-mode')
-                ? 'dark'
-                : (root.classList.contains('parchment-mode') ? 'parchment' : 'light');
-            updateThemeButtons(cur);
-        })();
     </script>
 </body>
 </html>
