@@ -226,6 +226,13 @@ mjx-container[data-overflow-active="1"] {
     scrollbar-width: thin;
 }
 
+mjx-container[data-overflow-active="1"]:not([display="true"]) {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    padding: 0.45em 0 !important;
+    line-height: normal !important;
+}
+
 mjx-container[display="true"] {
     display: block;
     width: 100%;
