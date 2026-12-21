@@ -2449,11 +2449,39 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    z-index: 5;
+    pointer-events: auto !important;
 }
 .topbar .search-wrapper.mobile-active .search-icon {
     position: absolute !important;
     right: 8px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
+}
+
+/* Borderless enlarged forum action icons (thread header & replies) */
+.post-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px !important;
+}
+.post-actions .btn-like,
+.post-actions .btn-secondary,
+.post-actions .btn-danger,
+.post-actions #save-thread-btn,
+.post-actions #like-thread-btn {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 5px !important;
+    font-size: 1.25rem !important;
+}
+.post-actions .btn-like svg,
+.post-actions .btn-secondary svg,
+.post-actions .btn-danger svg,
+.post-actions #save-thread-btn svg,
+.post-actions #like-thread-btn svg {
+    width: 19px !important;
+    height: 19px !important;
 }
 

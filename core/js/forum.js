@@ -812,11 +812,15 @@ async function openThread(threadId, skipPushState = false) {
                         <span class="post-date" style="margin-left:12px;" title="Lượt xem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg><span id="thread-detail-view-num">${thread.viewCount}</span></span>
                     </div>
                     <div class="post-actions">
-                        ${!isAuthor && token ? `
-                        <button id="like-thread-btn" onclick="toggleLikeThread('${thread.id}', this)" title="Thích" aria-label="Thích"
-                            style="background:none; border:1px solid ${thread.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${thread.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:1.1rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s;">
-                            ${thread.likedByMe ? '♥' : '♡'}
-                        </button>` : ''}
+                        ${!isAuthor && token ? `<span class="smp-react-wrap" id="react-wrap-thread-${thread.id}">
+                            <button type="button" id="like-thread-btn" class="btn-like smp-react-trigger" data-thread-id="${thread.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc"
+                                style="background:none; border:none; color:${thread.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 6px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:color 0.2s;">
+                                ${SMP_REACTION_META[0].svg}${thread.likeCount ? `<span style="font-size:0.85rem;">${thread.likeCount}</span>` : ''}
+                            </button>
+                            <span class="smp-reaction-picker" role="menu">
+                                ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${thread.id}',null,'${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
+                            </span>
+                        </span>` : ''}
                         <button id="save-thread-btn"
                             data-id="${thread.id}"
                             data-title="${escapeHTML(thread.title)}"
