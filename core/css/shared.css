@@ -2272,6 +2272,12 @@ body.embed-mode .main-content-layout {
 @media (hover: hover) and (pointer: fine) {
     .topbar a,
     .topbar button,
+    .sidebar-socials .sidebar-social-btn.dock-active,
+    .sidebar-nav a.dock-active,
+    .topbar a.dock-active,
+    .topbar button.dock-active {
+        transition: transform 0.04s linear, color 0.15s ease, background 0.15s ease !important;
+    }
     .sidebar .cat-item,
     .sidebar .nav-link,
     .sidebar .sidebar-link,
@@ -2279,6 +2285,12 @@ body.embed-mode .main-content-layout {
         transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
         transform-origin: center;
         will-change: transform;
+    }
+    .sidebar-socials .sidebar-social-btn.dock-active,
+    .sidebar-nav a.dock-active,
+    .topbar a.dock-active,
+    .topbar button.dock-active {
+        transition: transform 0.04s linear, color 0.15s ease, background 0.15s ease !important;
     }
     .sidebar .cat-item,
     .sidebar .nav-link,
