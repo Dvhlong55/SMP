@@ -371,9 +371,7 @@ function renderCommentsSection(postId, comments, container) {
             const approvedBadge = comment.isApproved
                 ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.72rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${comment.approvedPoints ? ` (+${comment.approvedPoints}đ)` : ''}</span>`
                 : '';
-            const approveBtn = (token && isAdminUser && !comment.isApproved && !isCommentAuthor)
-                ? `<button type="button" style="margin-left:8px; padding:2px 8px; border-radius:4px; font-size:0.75rem; background:transparent; color:#2ecc71; border:1px solid rgba(46,204,113,0.4); cursor:pointer;" onclick="approveComment('${comment.id}', '${postId}')">✓ Duyệt</button>`
-                : '';
+            const approveBtn = ''; // Temporarily hidden per owner request
 
             commentsListHTML += `
                 <div class="comment-item" ${comment.isApproved ? 'style="border-left:3px solid #2ecc71; padding-left:10px;"' : ''}>

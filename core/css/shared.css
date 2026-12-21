@@ -2309,11 +2309,12 @@ body.embed-mode .main-content-layout {
 .smp-reaction-picker {
     position: absolute;
     bottom: 100%;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
     display: none;
     align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
+    gap: 4px;
+    padding: 5px 8px;
     margin-bottom: 6px;
     background: var(--card-bg);
     border: 1px solid var(--border-light);
@@ -2336,8 +2337,8 @@ body.embed-mode .main-content-layout {
     display: inline-flex;
 }
 .smp-reaction-opt {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 1px solid transparent;
     background: transparent;
@@ -2350,8 +2351,8 @@ body.embed-mode .main-content-layout {
     transition: transform 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 .smp-reaction-opt svg {
-    width: 19px;
-    height: 19px;
+    width: 16px;
+    height: 16px;
 }
 .smp-reaction-opt:hover {
     transform: translateY(-3px) scale(1.18);
@@ -2474,15 +2475,15 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     background: transparent !important;
     box-shadow: none !important;
     padding: 4px 5px !important;
-    font-size: 1.25rem !important;
+    font-size: 1.05rem !important;
 }
 .post-actions .btn-like svg,
 .post-actions .btn-secondary svg,
 .post-actions .btn-danger svg,
 .post-actions #save-thread-btn svg,
 .post-actions #like-thread-btn svg {
-    width: 19px !important;
-    height: 19px !important;
+    width: 16px !important;
+    height: 16px !important;
 }
 
 /* Borderless enlarged save star icon on all .card items */
@@ -2491,10 +2492,10 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     background: transparent !important;
     box-shadow: none !important;
     padding: 4px !important;
-    font-size: 1.25rem !important;
+    font-size: 1.05rem !important;
 }
 .card-save-btn svg {
-    width: 19px !important;
-    height: 19px !important;
+    width: 16px !important;
+    height: 16px !important;
 }
 

@@ -850,7 +850,7 @@ async function openThread(threadId, skipPushState = false) {
                 const canDeleteReply = isExactReplyAuthor || isAdmin;
                 const canLikeReply = !isExactReplyAuthor && !!token;
 
-                const canApproveReply = isAdmin && !isCuratedReply && !r.isApproved && !isExactReplyAuthor;
+                const canApproveReply = false; // Temporarily hidden per owner request (was: isAdmin && !isCuratedReply && !r.isApproved && !isExactReplyAuthor)
                 const approvedBadge = r.isApproved
                     ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.75rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${r.approvedPoints ? ` (+${r.approvedPoints}đ)` : ''}</span>`
                     : '';
