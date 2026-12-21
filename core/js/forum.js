@@ -812,15 +812,18 @@ async function openThread(threadId, skipPushState = false) {
                         <span class="post-date" style="margin-left:12px;" title="Lượt xem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg><span id="thread-detail-view-num">${thread.viewCount}</span></span>
                     </div>
                     <div class="post-actions">
-                        ${!isAuthor && token ? `<span class="smp-react-wrap" id="react-wrap-thread-${thread.id}">
+                        ${!isAuthor && token ? (() => {
+                            const rs = getReactionState(thread);
+                            return `<span class="smp-react-wrap" id="react-wrap-thread-${thread.id}">
                             <button type="button" id="like-thread-btn" class="btn-like smp-react-trigger" data-thread-id="${thread.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc"
-                                style="background:none; border:none; color:${thread.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 6px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:color 0.2s;">
-                                ${SMP_REACTION_META[0].svg}${thread.likeCount ? `<span style="font-size:0.85rem;">${thread.likeCount}</span>` : ''}
+                                style="background:none; border:none; color:${rs.activeType ? rs.meta.color : 'var(--text-muted)'}; padding:4px 6px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:color 0.2s;">
+                                ${rs.meta.svg}${rs.total > 0 ? `<span style="font-size:0.85rem;">${rs.total}</span>` : ''}
                             </button>
                             <span class="smp-reaction-picker" role="menu">
-                                ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${thread.id}',null,'${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
+                                ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt${m.type === rs.activeType ? ' active' : ''}" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${thread.id}',null,'${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
                             </span>
-                        </span>` : ''}
+                        </span>`;
+                        })() : ''}
                         <button id="save-thread-btn"
                             data-id="${thread.id}"
                             data-title="${escapeHTML(thread.title)}"
@@ -866,12 +869,15 @@ async function openThread(threadId, skipPushState = false) {
                             </div>
                             <div class="post-actions">
                                 ${canApproveReply ? `<button class="btn-secondary" title="Duyệt lời giải & cộng điểm" style="font-size:0.8rem; padding:4px 10px; color:#2ecc71; border-color:rgba(46,204,113,0.4);" onclick="approveForumReply('${r.id}')">✓ Duyệt</button>` : ''}
-                                ${canLikeReply ? `<span class="smp-react-wrap" id="react-wrap-${r.id}">
-                                    <button type="button" class="btn-like smp-react-trigger" data-thread-id="${currentThreadId}" data-reply-id="${r.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc" style="background:none; border:1px solid ${r.likedByMe ? '#e74c3c' : 'var(--border-light)'}; color:${r.likedByMe ? '#e74c3c' : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.9rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${(SMP_REACTION_META[0].svg)}${r.likeCount ? `<span style="font-size:0.8rem;">${r.likeCount}</span>` : ''}</button>
+                                ${canLikeReply ? (() => {
+                                    const rs = getReactionState(r);
+                                    return `<span class="smp-react-wrap" id="react-wrap-${r.id}">
+                                    <button type="button" class="btn-like smp-react-trigger" data-thread-id="${currentThreadId}" data-reply-id="${r.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc" style="background:none; border:1px solid ${rs.activeType ? rs.meta.color : 'var(--border-light)'}; color:${rs.activeType ? rs.meta.color : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.9rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${rs.meta.svg}${rs.total > 0 ? `<span style="font-size:0.8rem;">${rs.total}</span>` : ''}</button>
                                     <span class="smp-reaction-picker" role="menu">
-                                        ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${currentThreadId}','${r.id}','${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
+                                        ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt${m.type === rs.activeType ? ' active' : ''}" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${currentThreadId}','${r.id}','${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
                                     </span>
-                                </span>` : ''}
+                                </span>`;
+                                })() : ''}
                                 <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" onclick="replyToUser(this.dataset.author)" title="Trả lời" aria-label="Trả lời" style="font-size:1.05rem; line-height:1; padding:4px 10px; display:inline-flex; align-items:center; justify-content:center;">↳</button>
                                 ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="font-size:0.85rem;padding:5px 10px;display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
                                 ${canEditReply ? `
@@ -1467,6 +1473,19 @@ const SMP_REACTION_META = [
     { type: 'sad', label: 'Buồn', color: '#8b5cf6', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' }
 ];
 
+function getReactionState(item) {
+    const activeType = item && (item.userReaction || (item.likedByMe ? 'heart' : null)) || null;
+    const meta = SMP_REACTION_META.find(m => m.type === activeType) || SMP_REACTION_META[0];
+    let total = 0;
+    if (item && item.reactions && typeof item.reactions === 'object') {
+        total = Object.values(item.reactions).reduce((sum, v) => sum + (Number(v) || 0), 0);
+    }
+    if (!total && item && typeof item.likeCount === 'number') {
+        total = item.likeCount;
+    }
+    return { activeType, meta, total };
+}
+
 window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
     const token = getToken();
     if (!token) { alert('Vui lòng đăng nhập để thả cảm xúc!'); return; }
@@ -1489,7 +1508,11 @@ window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
             const trigger = wrapEl.querySelector('.smp-react-trigger');
             if (trigger) {
                 const meta = SMP_REACTION_META.find(m => m.type === data.userReaction) || SMP_REACTION_META[0];
-                const total = data.total || 0;
+                const total = typeof data.total === 'number'
+                    ? data.total
+                    : (data.reactions && typeof data.reactions === 'object'
+                        ? Object.values(data.reactions).reduce((sum, v) => sum + (Number(v) || 0), 0)
+                        : (data.likeCount || 0));
                 trigger.innerHTML = total > 0 ? `${meta.svg} <span>${total}</span>` : meta.svg;
                 trigger.style.color = data.userReaction ? meta.color : 'var(--text-muted)';
                 trigger.style.borderColor = data.userReaction ? meta.color : 'var(--border-light)';
