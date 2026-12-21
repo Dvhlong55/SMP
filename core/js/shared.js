@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: '§ Thách Thức (Số 4)',
+        date: 'December 21, 2026',
+        url: '/challenges/ThachThucKiNaySo42026.html',
+        tags: ['Thách Thức', 'Dãy Số', 'Số Học', 'Hình Học', 'Phiêu Lưu'],
+        page: '/pages/khampha.html?filter=phieu-luu'
+    },
+    {
         title: '§ Đi Ngược Để Tìm Tất Cả: Từ Cây Markov Đến Dãy Pell',
         date: 'December 15, 2026',
         url: '/posts/math/vmo/di-nguoc-de-tim-tat-ca-tu-cay-markov-den-day-pell.html',
