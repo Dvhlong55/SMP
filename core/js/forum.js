@@ -800,6 +800,10 @@ async function openThread(threadId, skipPushState = false) {
 
         mainContent.innerHTML = `
             <div class="post-card op">
+                <div class="post-top-meta" style="display:flex; align-items:center; gap:14px; margin-bottom:10px; font-size:0.78rem; color:var(--text-muted); font-family:'JetBrains Mono', monospace;">
+                    <span class="post-date"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${formatDate(thread.createdAt)}</span>
+                    <span class="post-date" title="Lượt xem"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg><span id="thread-detail-view-num">${thread.viewCount}</span></span>
+                </div>
                 <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--text-dark); margin-bottom:16px;">
                     ${escapeHTML(thread.title)}
                     ${thread.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
@@ -808,8 +812,6 @@ async function openThread(threadId, skipPushState = false) {
                 <div class="post-meta">
                     <div>
                         <span class="post-author"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</span>
-                        <span class="post-date" style="margin-left:12px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${formatDate(thread.createdAt)}</span>
-                        <span class="post-date" style="margin-left:12px;" title="Lượt xem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg><span id="thread-detail-view-num">${thread.viewCount}</span></span>
                     </div>
                     <div class="post-actions">
                         ${!isAuthor && token ? (() => {
