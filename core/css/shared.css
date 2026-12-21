@@ -2270,13 +2270,13 @@ body.embed-mode .main-content-layout {
 
 /* ── macOS Dock Wave Effect (desktop only) ── */
 @media (hover: hover) and (pointer: fine) {
-    .top-bar a,
-    .top-bar button,
+    .topbar a,
+    .topbar button,
     .sidebar .cat-item,
     .sidebar .nav-link,
     .sidebar .sidebar-link,
     .sidebar a {
-        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
         transform-origin: center;
         will-change: transform;
     }

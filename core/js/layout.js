@@ -1799,16 +1799,17 @@ function initDockWave() {
             if (rafId) cancelAnimationFrame(rafId);
             rafId = requestAnimationFrame(() => {
                 const items = Array.from(container.querySelectorAll(itemSel));
-                const radius = axis === 'y' ? 95 : 110;
+                const radius = axis === 'y' ? 58 : 72;
                 items.forEach(el => {
                     const rect = el.getBoundingClientRect();
                     const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
                     const cursor = axis === 'y' ? e.clientY : e.clientX;
                     const dist = Math.abs(cursor - center);
                     if (dist < radius) {
-                        const t = Math.cos((dist / radius) * (Math.PI / 2));
-                        const scale = 1 + 0.14 * t;
-                        const shift = (axis === 'y' ? 5 : -2) * t;
+                        const c = Math.cos((dist / radius) * (Math.PI / 2));
+                        const t = c * c; // tighter focus like Apple Dock
+                        const scale = 1 + 0.085 * t;
+                        const shift = (axis === 'y' ? 4 : -2) * t;
                         el.classList.add('dock-active');
                         el.style.transform = axis === 'y'
                             ? `translateX(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`
@@ -1827,7 +1828,7 @@ function initDockWave() {
         });
     }
 
-    attachWave('.top-bar', '.top-bar a, .top-bar button', 'x');
+    attachWave('.topbar', '.topbar a, .topbar button', 'x');
     attachWave('.sidebar', '.sidebar .cat-item, .sidebar .nav-link, .sidebar .sidebar-link, .sidebar a', 'y');
 }
 
