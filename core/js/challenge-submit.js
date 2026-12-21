@@ -151,6 +151,12 @@
     }
 
     function initChallengeSubmitBoxes() {
+        if (!document.getElementById('csb-hide-ve-img-style')) {
+            const st = document.createElement('style');
+            st.id = 'csb-hide-ve-img-style';
+            st.textContent = '.smp-challenge-submit-box .smp-ve-img-btn { display: none !important; } .smp-challenge-submit-box .smp-ve-host .cm-scroller { padding-right: 12px !important; }';
+            document.head.appendChild(st);
+        }
         const paper = document.querySelector('.exam-paper');
         if (!paper || paper.dataset.csbInit === '1') return;
         const headers = Array.from(paper.querySelectorAll('h3')).filter(h3 =>

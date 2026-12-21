@@ -81,6 +81,8 @@ body:not(.dark-mode) .solution-mailbox {
     font-weight: 600;
 }
 
+.mailbox-form .smp-ve-img-btn { display: none !important; }
+.mailbox-form .smp-ve-host .cm-scroller { padding-right: 12px !important; }
 .mailbox-form {
     display: flex;
     flex-direction: column;

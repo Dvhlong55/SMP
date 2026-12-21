@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', function () {
         depthPrefix + "core/js/sidebar-data.js?v=101",
         depthPrefix + "core/js/layout.js?v=121",
         depthPrefix + "core/js/shared.js?v=70",
-        ...((!document.querySelector('meta[name="solution-submit"][content="false"]')) ? [depthPrefix + "core/js/challenge-submit.js?v=8"] : []),
+        ...((!document.querySelector('meta[name="solution-submit"][content="false"]')) ? [depthPrefix + "core/js/challenge-submit.js?v=9"] : []),
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=10",
         depthPrefix + "core/js/comment.js?v=40"
