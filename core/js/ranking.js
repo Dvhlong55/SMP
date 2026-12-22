@@ -21,14 +21,14 @@
             root.innerHTML = '<div class="rk-empty">Chưa có dữ liệu xếp hạng.</div>';
             return;
         }
-        if (countEl) countEl.textContent = `${items.length} thành viên${isDemo ? ' (bản mẫu)' : ''}`;
+        if (countEl) countEl.textContent = `${items.length} thành viên cao nhất${isDemo ? ' (bản mẫu)' : ''}`;
         const flame = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.3 3.2-1.2 5.4-2.5 7-.6.8-1.5 1.8-1.5 3.3 0 1.4.8 2.6 2 3.2-.3-.8-.2-1.8.4-2.6.3-.4.8-.8 1.2-1.2.4 1.3 1.4 2.1 2 3.1.5.8.7 1.7.4 2.6 1.5-.7 2.5-2.2 2.5-4.1 0-2.6-1.5-4.7-2.6-6.2-.7-1-1.3-2.5-1.9-5.1zM12 22c-4.4 0-8-3.4-8-7.6 0-2.9 1.7-5.6 3.5-7.6.2-.2.6-.1.6.2 0 1 .2 1.8.6 2.5.7-2.7 2.2-5 3.2-7.3.1-.3.5-.3.7 0 1.7 2.9 5.4 6.6 5.4 12.2 0 4.2-2.6 7.6-6 7.6z"/></svg>';
 
         root.innerHTML = items.map(u => {
             const topCls = u.rank === 1 ? 'top1' : u.rank === 2 ? 'top2' : u.rank === 3 ? 'top3' : '';
             const initial = escapeHtml((u.username || '?').trim().charAt(0).toUpperCase());
             const href = isDemo ? '/pages/user.html?demo=1' : `/pages/user.html?u=${encodeURIComponent(u.username)}`;
-            const streakHtml = (u.streak !== null && u.streak !== undefined && u.streak > 0)
+            const streakHtml = (u.streak !== null && u.streak !== undefined)
                 ? `<span class="rk-streak" title="Chuỗi ngày">${flame}${escapeHtml(u.streak)}</span>`
                 : '';
             return `
