@@ -2245,6 +2245,93 @@ if (document.readyState === 'loading') {
     initShared();
 }
 
+// === GLOBAL TOAST, CONFIRM & KEYBOARD SHORTCUTS (PHASE 3 UX) ===
+window.smpToast = function (message, type) {
+    type = type || 'info';
+    let wrap = document.getElementById('smp-toast-wrap');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'smp-toast-wrap';
+        wrap.setAttribute('aria-live', 'polite');
+        document.body.appendChild(wrap);
+    }
+    const toast = document.createElement('div');
+    toast.className = 'smp-toast smp-toast-' + type;
+    toast.textContent = String(message || '');
+    wrap.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 220);
+    }, 2600);
+};
+
+window.smpConfirm = function (title, message) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement('div');
+        overlay.className = 'smp-confirm-overlay';
+        const box = document.createElement('div');
+        box.className = 'smp-confirm-box';
+
+        const h = document.createElement('h4');
+        h.textContent = title || 'Xác nhận';
+        const p = document.createElement('p');
+        p.textContent = message || '';
+
+        const actions = document.createElement('div');
+        actions.className = 'smp-confirm-actions';
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'smp-confirm-btn cancel';
+        cancelBtn.textContent = 'Hủy';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'smp-confirm-btn ok';
+        okBtn.textContent = 'Xác nhận';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+        box.appendChild(h);
+        box.appendChild(p);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        const finish = (val) => {
+            document.removeEventListener('keydown', onKey);
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.remove(), 180);
+            resolve(val);
+        };
+        const onKey = (e) => {
+            if (e.key === 'Escape') finish(false);
+            else if (e.key === 'Enter') finish(true);
+        };
+        cancelBtn.addEventListener('click', () => finish(false));
+        okBtn.addEventListener('click', () => finish(true));
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) finish(false); });
+        document.addEventListener('keydown', onKey);
+        requestAnimationFrame(() => overlay.classList.add('show'));
+    });
+};
+
+// Global shortcuts: Ctrl/Cmd + K opens search, Esc closes overlays
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const searchWrapper = document.querySelector('.topbar .search-wrapper');
+        const input = searchWrapper ? searchWrapper.querySelector('.search-input, input') : null;
+        if (input) {
+            e.preventDefault();
+            searchWrapper.classList.add('mobile-active');
+            setTimeout(() => { input.focus(); input.select && input.select(); }, 20);
+        }
+    } else if (e.key === 'Escape') {
+        const notif = document.getElementById('notif-dropdown');
+        if (notif && notif.style.display === 'block') notif.style.display = 'none';
+        document.querySelectorAll('.search-wrapper.mobile-active, .search-wrapper-article.mobile-active').forEach(el => el.classList.remove('mobile-active'));
+    }
+});
+
 window.getUserId = function() {
     const userId = localStorage.getItem('smp_user_id');
     if (userId) return userId;
