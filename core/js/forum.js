@@ -1640,9 +1640,12 @@ const SMP_REACTION_META = [
     }
 ];
 
+const SMP_HEART_OUTLINE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+
 function getReactionState(item) {
     const activeType = item && (item.userReaction || (item.likedByMe ? 'heart' : null)) || null;
-    const meta = SMP_REACTION_META.find(m => m.type === activeType) || SMP_REACTION_META[0];
+    const found = activeType ? SMP_REACTION_META.find(m => m.type === activeType) : null;
+    const meta = found || { type: null, label: 'Tim', color: 'var(--text-muted)', svg: SMP_HEART_OUTLINE_SVG };
     let total = 0;
     if (item && item.reactions && typeof item.reactions === 'object') {
         total = Object.values(item.reactions).reduce((sum, v) => sum + (Number(v) || 0), 0);
@@ -1674,7 +1677,8 @@ window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
             });
             const trigger = wrapEl.querySelector('.smp-react-trigger');
             if (trigger) {
-                const meta = SMP_REACTION_META.find(m => m.type === data.userReaction) || SMP_REACTION_META[0];
+                const found = data.userReaction ? SMP_REACTION_META.find(m => m.type === data.userReaction) : null;
+                const meta = found || { type: null, label: 'Tim', color: 'var(--text-muted)', svg: SMP_HEART_OUTLINE_SVG };
                 const total = typeof data.total === 'number'
                     ? data.total
                     : (data.reactions && typeof data.reactions === 'object'
