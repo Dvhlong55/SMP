@@ -2293,32 +2293,6 @@ body.embed-mode .main-content-layout {
     transform-origin: left center;
 }
 
-/* Floating pill-shaped navigation bar on mobile */
-@media (max-width: 768px) {
-    .topbar {
-        margin: 10px 12px 0 12px !important;
-        width: calc(100% - 24px) !important;
-        border-radius: 999px !important;
-        padding: 0 14px !important;
-        border: 1px solid var(--border-light) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
-        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.10) !important;
-    }
-    html.dark-mode .topbar {
-        background: rgba(20, 20, 24, 0.82) !important;
-        border-color: rgba(255, 255, 255, 0.12) !important;
-    }
-    html.parchment-mode .topbar {
-        background: rgba(255, 253, 247, 0.86) !important;
-        border-color: #e5dac4 !important;
-    }
-    html:not(.dark-mode):not(.parchment-mode) .topbar {
-        background: rgba(255, 255, 255, 0.86) !important;
-        border-color: #e5e7eb !important;
-    }
-}
-
 /* ── Forum Multi-Reaction Picker (SVG monochrome standard) ── */
 .smp-react-wrap {
     position: relative;
@@ -2351,18 +2325,12 @@ body.embed-mode .main-content-layout {
     top: 100%;
     height: 12px;
 }
-.smp-react-wrap:hover .smp-reaction-picker,
+/* Click = heart toggle, Hold (320ms) = open picker (desktop & mobile) */
 .smp-react-wrap.open .smp-reaction-picker {
     display: inline-flex;
 }
 /* Prevent reaction picker from overlapping/clipping near screen edges on mobile */
 @media (max-width: 768px) {
-    .smp-react-wrap:hover .smp-reaction-picker {
-        display: none;
-    }
-    .smp-react-wrap.open .smp-reaction-picker {
-        display: inline-flex;
-    }
     .smp-reaction-picker {
         left: auto;
         right: -8px;

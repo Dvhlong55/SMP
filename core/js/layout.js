@@ -344,39 +344,21 @@
             }
         }
 
-        /* Mobile: Floating pill topbar following viewport + Article mode support */
+        /* Mobile: Fixed topbar following viewport + Article mode support */
         @media (max-width: 768px) {
             .topbar {
                 position: fixed !important;
-                top: calc(8px + env(safe-area-inset-top, 0px)) !important;
-                left: 12px !important;
-                right: 12px !important;
-                width: calc(100% - 24px) !important;
-                border-radius: 999px !important;
-                border: 1px solid var(--border-light) !important;
-                padding: 0 12px !important;
-                backdrop-filter: blur(14px) !important;
-                -webkit-backdrop-filter: blur(14px) !important;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
                 z-index: 1000 !important;
             }
-            html.dark-mode .topbar {
-                background: rgba(20, 20, 24, 0.82) !important;
-                border-color: rgba(255, 255, 255, 0.12) !important;
-            }
-            html.parchment-mode .topbar {
-                background: rgba(255, 253, 247, 0.88) !important;
-                border-color: #e5dac4 !important;
-            }
-            html:not(.dark-mode):not(.parchment-mode) .topbar {
-                background: rgba(255, 255, 255, 0.88) !important;
-                border-color: #e5e7eb !important;
-            }
             .main-wrapper {
-                padding-top: calc(68px + env(safe-area-inset-top, 0px)) !important;
+                padding-top: calc(56px + env(safe-area-inset-top, 0px)) !important;
             }
             body.is-article-page .main-wrapper {
-                padding-top: calc(62px + env(safe-area-inset-top, 0px)) !important;
+                padding-top: calc(48px + env(safe-area-inset-top, 0px)) !important;
             }
             body.is-article-page .topbar-desktop-inner {
                 display: none !important;
@@ -385,8 +367,8 @@
                 display: flex !important;
             }
             body.is-article-page .topbar {
-                padding: 4px 12px !important;
-                min-height: 46px !important;
+                padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px 12px !important;
+                min-height: calc(48px + env(safe-area-inset-top, 0px)) !important;
             }
         }
 
