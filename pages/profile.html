@@ -1105,55 +1105,160 @@
 
             <!-- Tab 2: Trang công khai -->
             <div id="tab-sec-public" class="prof-tab-content" style="display: none;">
+                <style>
+                    .pub-switch {
+                        position: relative;
+                        display: inline-flex;
+                        align-items: center;
+                        width: 44px;
+                        height: 24px;
+                        flex-shrink: 0;
+                        cursor: pointer;
+                    }
+                    .pub-switch input {
+                        position: absolute;
+                        opacity: 0;
+                        width: 0;
+                        height: 0;
+                    }
+                    .pub-switch-track {
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 999px;
+                        background: rgba(128, 128, 128, 0.28);
+                        transition: background 0.22s ease;
+                    }
+                    .pub-switch-track::after {
+                        content: '';
+                        position: absolute;
+                        top: 3px;
+                        left: 3px;
+                        width: 18px;
+                        height: 18px;
+                        border-radius: 50%;
+                        background: #ffffff;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+                        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    .pub-switch input:checked + .pub-switch-track {
+                        background: var(--accent-cyan);
+                    }
+                    .pub-switch input:checked + .pub-switch-track::after {
+                        transform: translateX(20px);
+                    }
+                    .pub-chip-grid {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                    }
+                    .pub-vis-chip {
+                        position: relative;
+                        display: inline-flex;
+                        align-items: center;
+                        cursor: pointer;
+                        user-select: none;
+                    }
+                    .pub-vis-chip input {
+                        position: absolute;
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                    .pub-vis-pill {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 7px 14px;
+                        border-radius: 999px;
+                        border: 1px dashed var(--border-light);
+                        background: transparent;
+                        color: var(--text-muted);
+                        font-size: 0.8rem;
+                        transition: all 0.18s ease;
+                    }
+                    .pub-vis-pill::before {
+                        content: '';
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: currentColor;
+                        opacity: 0.5;
+                        transition: transform 0.18s ease, opacity 0.18s ease;
+                    }
+                    .pub-vis-chip input:checked + .pub-vis-pill {
+                        border-style: solid;
+                        border-color: var(--accent-cyan);
+                        background: var(--accent-cyan-dim);
+                        color: var(--accent-cyan);
+                        font-weight: 500;
+                    }
+                    .pub-vis-chip input:checked + .pub-vis-pill::before {
+                        opacity: 1;
+                        transform: scale(1.2);
+                    }
+                    .pub-vis-chip:hover .pub-vis-pill {
+                        border-color: var(--accent-cyan);
+                    }
+                </style>
                 <div class="prof-settings-container">
-                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 14px;">
+                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 18px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                             <div class="prof-row-info">
                                 <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
-                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Bạn có thể tắt từng mục bất cứ lúc nào.</div>
+                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Chạm để bật/tắt từng mục.</div>
                             </div>
                             <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
                         </div>
-                        <div style="display:flex; flex-direction:column; gap:10px;">
-                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
+
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border-radius:10px; border:1px solid var(--border-light); background:rgba(128,128,128,0.03);">
+                            <div>
+                                <div style="font-size:0.86rem; font-weight:600; color:var(--text-dark);">Chế độ riêng tư</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Ẩn toàn bộ thống kê và hoạt động khỏi người khác.</div>
+                            </div>
+                            <label class="pub-switch" aria-label="Chế độ riêng tư">
                                 <input type="checkbox" id="setting-is-private">
-                                <span>Chuyển toàn bộ trang sang chế độ <b>Riêng tư</b></span>
+                                <span class="pub-switch-track"></span>
                             </label>
-                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px; padding:12px; border:1px dashed var(--border-light); border-radius:8px; font-size:0.83rem;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        </div>
+
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Mục hiển thị công khai:</div>
+                            <div class="pub-chip-grid">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-points" checked>
-                                    <span>Điểm đóng góp</span>
+                                    <span class="pub-vis-pill">Điểm đóng góp</span>
                                 </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-threads" checked>
-                                    <span>Chủ đề Forum</span>
+                                    <span class="pub-vis-pill">Chủ đề Forum</span>
                                 </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-approved" checked>
-                                    <span>Lời giải duyệt</span>
+                                    <span class="pub-vis-pill">Lời giải duyệt</span>
                                 </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-comments" checked>
-                                    <span>Bình luận</span>
+                                    <span class="pub-vis-pill">Bình luận</span>
                                 </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-streak" checked>
-                                    <span>Chuỗi ngày (Streak)</span>
+                                    <span class="pub-vis-pill">Chuỗi ngày</span>
                                 </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <label class="pub-vis-chip">
                                     <input type="checkbox" id="setting-show-recent" checked>
-                                    <span>Chủ đề gần đây</span>
+                                    <span class="pub-vis-pill">Chủ đề gần đây</span>
                                 </label>
                             </div>
-                            <div style="margin-top:4px;">
-                                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
-                                <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
-                                <input type="hidden" id="setting-avatar-badge" value="">
-                            </div>
-                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
-                                <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
-                                <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
-                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
+                            <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+                            <input type="hidden" id="setting-avatar-badge" value="">
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                            <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
+                            <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
                         </div>
                     </div>
                 </div>
