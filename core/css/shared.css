@@ -452,11 +452,19 @@ html.sidebar-collapsed .main-wrapper {
 }
 
 /* === TOPBAR === */
+/* Reset outer viewport margin so sticky .topbar never shifts vertically (-16px bug) */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
 #topbar-placeholder {
+    background-color: var(--topbar-bg);
+    border-bottom: 1px solid rgba(128,128,128,0.15);
     min-height: calc(60px + env(safe-area-inset-top, 0px));
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     contain: layout style;
 }
 
@@ -2411,12 +2419,12 @@ body.embed-mode .main-content-layout {
 /* Facebook-style instant skeleton shimmer overlay during mobile tab switch (keeps topbar & pill nav visible) */
 #smp-nav-skeleton {
     position: fixed;
-    top: calc(56px + env(safe-area-inset-top, 0px));
+    top: calc(60px + env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 900;
-    padding: 18px 16px 90px 16px;
+    padding: 24px 28px 90px 28px;
     background: #ffffff;
     display: flex;
     flex-direction: column;
@@ -2424,6 +2432,12 @@ body.embed-mode .main-content-layout {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.14s ease;
+}
+@media (max-width: 768px) {
+    #smp-nav-skeleton {
+        top: calc(56px + env(safe-area-inset-top, 0px));
+        padding: 18px 16px 90px 16px;
+    }
 }
 html.dark-mode #smp-nav-skeleton {
     background: #121212;
@@ -2497,6 +2511,101 @@ html.dark-mode .smp-skel-line {
 .smp-react-trigger > span {
     display: none !important;
 }
+
+/* Tablet / iPad portrait polish (769px - 1024px): prevent sticky hover & improve touch targets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .topbar {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .topbar-nav {
+        gap: 14px;
+    }
+    .topbar-nav-btn,
+    #topbar-forum-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .card:hover,
+    .post-card:hover {
+        transform: none !important;
+    }
+}
+
+/* Global Toast & Confirm Modal (Theme-aware) */
+#smp-toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+.smp-toast {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: auto;
+    max-width: min(90vw, 420px);
+    text-align: center;
+}
+.smp-toast.show { opacity: 1; transform: translateY(0); }
+.smp-toast-success { border-color: #2ecc71; }
+.smp-toast-error { border-color: #e74c3c; }
+.smp-toast-warn { border-color: #f39c12; }
+
+.smp-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100600;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.smp-confirm-overlay.show { opacity: 1; }
+.smp-confirm-box {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+    font-family: 'JetBrains Mono', monospace;
+}
+.smp-confirm-box h4 { margin: 0 0 8px 0; font-size: 0.98rem; }
+.smp-confirm-box p { margin: 0 0 18px 0; font-size: 0.84rem; opacity: 0.85; line-height: 1.55; }
+.smp-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.smp-confirm-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.smp-confirm-btn.cancel { background: transparent; color: var(--text-muted); }
+.smp-confirm-btn.ok { background: var(--accent-cyan); color: #fff; border-color: var(--accent-cyan); }
 
 /* Mobile bug-report button docked inline right next to SMP / download button (zero overlap) */
 #mobile-topbar-fb-btn {

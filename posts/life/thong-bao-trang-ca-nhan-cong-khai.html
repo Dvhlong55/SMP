@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Trang cá nhân công khai</title>
+
+    <meta name="post-id" content="ThongBaoTrangCaNhanCongKhai122026">
+    <meta name="category-name" content="SMP">
+    <meta name="category-url" content="/home.html">
+    <meta name="subcategory-name" content="Cập nhật">
+    <meta name="subcategory-filter" content="">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <style>
+        #exit-focus-btn,
+        .side-widget,
+        #left-sidebar-placeholder,
+        .left-sidebar,
+        .tags-comment-sidebar,
+        .post-toc-sidebar,
+        .exam-meta,
+        .exam-back-btn,
+        .stats-strip,
+        .site-footer,
+        .mobile-bottom-nav,
+        #smp-fb-fab {
+            display: none !important;
+        }
+        .main-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        .main-wrapper main {
+            display: block !important;
+            width: 100% !important;
+            max-width: 850px !important;
+            margin: 0 auto !important;
+            padding: 36px 24px 72px 24px !important;
+            box-sizing: border-box !important;
+        }
+        .main-content-layout,
+        .main-articles-body,
+        .post-article-row,
+        .post-article-row.has-post-toc {
+            display: block !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+        }
+        .exam-paper {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.95rem !important;
+            line-height: 1.82 !important;
+            padding: 16px 0 28px 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            background: transparent !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+        }
+        .exam-paper h1,
+        .exam-paper h2,
+        .exam-paper h3,
+        .exam-paper p,
+        .exam-paper div,
+        .exam-paper a,
+        .exam-paper button {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+        .exam-paper .header-box {
+            border: none !important;
+            border-bottom: 1px solid var(--exam-divider-color, var(--border-light)) !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 8px 0 22px 0 !important;
+            margin-bottom: 28px !important;
+            box-shadow: none !important;
+        }
+        .exam-paper .header-box h1 {
+            font-size: 1.55rem !important;
+            letter-spacing: -0.02em;
+            margin: 4px 0 10px 0 !important;
+            text-align: center;
+        }
+        .rn-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+        }
+        .rn-date {
+            text-align: center;
+            color: var(--exam-text-color, var(--text-muted));
+            opacity: 0.78;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+        .rn-section-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin: 30px 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-light);
+            color: var(--text-dark);
+        }
+        .rn-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+        }
+        .rn-item:last-of-type { border-bottom: none; }
+        .rn-item-icon {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(128, 128, 128, 0.1);
+            color: var(--accent-cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+        .rn-item-body { flex: 1; min-width: 0; }
+        .rn-item-title {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+        }
+        .rn-item-desc {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+            opacity: 0.88;
+        }
+        .rn-bg-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .rn-bg-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: border-color 0.18s ease, color 0.18s ease;
+        }
+        .rn-bg-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .giscus-section-outer,
+        #smp-comments-wrapper,
+        .smp-comments-section,
+        #smp-comments-container {
+            display: block !important;
+            width: 100% !important;
+            max-width: 850px !important;
+            margin: 18px auto 0 auto !important;
+            box-sizing: border-box !important;
+        }
+        @media (max-width: 768px) {
+            .main-wrapper main { padding: 20px 18px 64px 18px !important; }
+            .exam-paper { font-size: 0.9rem !important; line-height: 1.72 !important; }
+        }
+    </style>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Ra mắt Trang cá nhân công khai trên SMP: xem mức độ đóng góp, bộ sưu tập huy hiệu, tùy chỉnh quyền riêng tư từng mục và chọn ảnh đại diện từ huy hiệu.">
+    <meta property="og:title" content="SMP — Trang cá nhân công khai">
+    <meta property="og:description" content="Ra mắt Trang cá nhân công khai trên SMP: xem mức độ đóng góp, bộ sưu tập huy hiệu, tùy chỉnh quyền riêng tư từng mục và chọn ảnh đại diện từ huy hiệu.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/life/thong-bao-trang-ca-nhan-cong-khai.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <div style="text-align: center;"><span class="rn-badge">SYSTEM ANNOUNCEMENT</span></div>
+            <h1><b>Trang cá nhân công khai</b></h1>
+            <p class="rn-date">December 22, 2026</p>
+        </div>
+
+        <p>Chào mọi người,</p>
+        <p>Mình vừa thêm tính năng Trang cá nhân công khai trên SMP để mọi người có thể xem mức độ đóng góp, kết nối với nhau trên diễn đàn và sưu tầm huy hiệu theo cách gọn gàng, tự nhiên nhất.</p>
+
+        <div class="rn-section-title">Có gì mới</div>
+
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Trang cá nhân công khai</p>
+                <p class="rn-item-desc">Bấm vào tên tác giả ở Diễn đàn hoặc dưới phần bình luận bài viết để xem điểm đóng góp, số chủ đề, lời giải đã duyệt, bình luận, chuỗi ngày và các chủ đề gần đây.</p>
+                <div class="rn-bg-grid">
+                    <a class="rn-bg-btn" href="/pages/profile.html">Mở Hồ sơ của bạn</a>
+                    <a class="rn-bg-btn" href="/pages/user.html?demo=1">Xem bản mẫu</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/><path d="M4 12h16"/><path d="M10 12v2a2 2 0 0 0 4 0v-2"/><path d="M8 6V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Rương huy hiệu &amp; ảnh đại diện</p>
+                <p class="rn-item-desc">Mỗi thành viên có một icon rương kho báu trên trang công khai để mở xem toàn bộ huy hiệu đã đạt (vai trò, đóng góp, kỷ luật và các huy hiệu sự kiện sắp tới). Ảnh đại diện sẽ tự động đeo huy hiệu cao nhất bạn có, hoặc bạn tự đổi lại trong tab Trang công khai. Bảng giải thích 12 huy hiệu nằm ngay cạnh nút Hệ thống điểm trong trang Hồ sơ.</p>
+            </div>
+        </div>
+
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Tab Trang công khai &amp; quyền riêng tư</p>
+                <p class="rn-item-desc">Mặc định hồ sơ và chuỗi ngày được hiển thị công khai. Bạn có thể chuyển toàn bộ sang riêng tư, hoặc bật/tắt riêng từng mục (điểm, chủ đề, lời giải duyệt, bình luận, chuỗi ngày, chủ đề gần đây) và viết giới thiệu ngắn tối đa 2 dòng trong mục Hồ sơ → Trang công khai.</p>
+            </div>
+        </div>
+
+        <div class="rn-section-title">Cải thiện trải nghiệm</div>
+
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Tối ưu tốc độ &amp; thông báo</p>
+                <p class="rn-item-desc">Tối ưu hiển thị mượt hơn trên iPad và điện thoại, giữ thanh điều hướng ổn định hơn khi tải trang, bổ sung phím tắt Ctrl/Cmd + K để tìm kiếm nhanh và thay thế các hộp thoại mặc định bằng thông báo đồng bộ giao diện SMP.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 28px; opacity: 0.9;">Nếu bạn có góp ý hay ý tưởng huy hiệu mới cho các sự kiện sắp tới, cứ để lại bình luận ngay bên dưới nhé.</p>
+        <p style="margin-top: 16px;">Trân trọng,<br>SMP</p>
+    </div>
+</body>
+</html>

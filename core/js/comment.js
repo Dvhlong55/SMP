@@ -377,7 +377,7 @@ function renderCommentsSection(postId, comments, container) {
                 <div class="comment-item" ${comment.isApproved ? 'style="border-left:3px solid #2ecc71; padding-left:10px;"' : ''}>
                     <div class="comment-meta">
                         <div>
-                            <span class="comment-author">${escapeHTML(comment.username)}</span>
+                            <a class="comment-author" href="/pages/user.html?u=${encodeURIComponent(comment.username || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHTML(comment.username)}</a>
                             <span class="comment-date" style="margin-left: 8px;">(${timeStr})</span>
                             ${approvedBadge}
                             ${likeBtn}
@@ -504,7 +504,7 @@ async function handleSubmitComment(event, postId) {
 
 // Handle delete comment
 async function handleDeleteComment(commentId, postId) {
-    if (!confirm('Bạn có chắc chắn muốn xóa bình luận này?')) return;
+    if (window.smpConfirm ? !(await window.smpConfirm('Xóa bình luận', 'Bạn có chắc chắn muốn xóa bình luận này?')) : !confirm('Bạn có chắc chắn muốn xóa bình luận này?')) return;
     
     const token = localStorage.getItem('smp_access_token');
     if (!token) return;
@@ -527,7 +527,7 @@ async function handleDeleteComment(commentId, postId) {
         const wrapper = document.getElementById('smp-comments-wrapper') || document.getElementById('smp-comments-container') || document.getElementById('giscus-container');
         await loadComments(postId, wrapper);
     } catch (err) {
-        alert(err.message);
+        if (window.smpToast) window.smpToast(err.message, 'error'); else alert(err.message);
     }
 }
 
@@ -616,7 +616,7 @@ async function handleLikeComment(commentId, postId, btn) {
             btn.innerHTML = `♡ <span>${data.likeCount}</span>`;
         }
     } catch (err) {
-        alert(err.message);
+        if (window.smpToast) window.smpToast(err.message, 'error'); else alert(err.message);
     } finally {
         btn.disabled = false;
     }
@@ -682,7 +682,7 @@ window.approveComment = async function(commentId, postId) {
     if (rawPts === null) return;
     const points = parseInt(rawPts, 10);
     if (isNaN(points) || points < 1 || points > 5) {
-        alert('Số điểm phải nằm trong khoảng từ 1 đến 5.');
+        if (window.smpToast) window.smpToast('Số điểm phải nằm trong khoảng từ 1 đến 5.', 'warn'); else alert('Số điểm phải nằm trong khoảng từ 1 đến 5.');
         return;
     }
     try {
@@ -696,10 +696,10 @@ window.approveComment = async function(commentId, postId) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.detail || 'Không thể duyệt bình luận');
-        alert(`Đã duyệt bình luận và cộng +${points} điểm!`);
+        if (window.smpToast) window.smpToast(`Đã duyệt bình luận và cộng +${points} điểm!`, 'success'); else alert(`Đã duyệt bình luận và cộng +${points} điểm!`);
         const container = document.getElementById('smp-comments-wrapper') || document.getElementById('smp-comments-container') || document.getElementById('giscus-container');
         if (container) loadComments(postId, container);
     } catch (err) {
-        alert('Lỗi: ' + err.message);
+        if (window.smpToast) window.smpToast('Lỗi: ' + err.message, 'error'); else alert('Lỗi: ' + err.message);
     }
 };

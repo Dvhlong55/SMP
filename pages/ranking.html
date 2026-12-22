@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP — Ranking</title>
+    <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')!=='false')document.documentElement.classList.add('sidebar-collapsed');})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/core/css/shared.css?v=110">
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png?v=4">
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png?v=4">
+    <style>
+        .rk-wrap {
+            max-width: 780px;
+            margin: 28px auto 64px auto;
+            padding: 0 20px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .rk-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        .rk-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .rk-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .rk-list {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .rk-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 18px;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: background 0.16s ease;
+        }
+        .rk-row:last-child { border-bottom: none; }
+        .rk-row:hover { background: rgba(128, 128, 128, 0.05); }
+        .rk-pos {
+            width: 30px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .rk-pos.top1 { color: #b45309; }
+        .rk-pos.top2 { color: #64748b; }
+        .rk-pos.top3 { color: #9a3412; }
+        .rk-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            background: var(--accent-cyan-dim);
+            flex-shrink: 0;
+        }
+        .rk-name-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rk-name {
+            font-size: 0.92rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rk-streak {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.72rem;
+            color: #d97706;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(217, 119, 6, 0.1);
+            flex-shrink: 0;
+        }
+        .rk-pts {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+        .rk-empty {
+            text-align: center;
+            padding: 30px 18px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 600px) {
+            .rk-wrap { padding: 0 14px; margin-top: 18px; }
+            .rk-row { padding: 11px 14px; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-placeholder"></div>
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+        <main>
+            <div class="rk-wrap">
+                <div class="rk-head">
+                    <h1 class="rk-title">Ranking</h1>
+                    <span class="rk-sub" id="rk-count">Bảng xếp hạng đóng góp</span>
+                </div>
+                <div class="rk-list" id="ranking-root">
+                    <div class="rk-empty">Đang tải bảng xếp hạng...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/core/js/sidebar-data.js?v=105"></script>
+    <script src="/core/js/layout.js?v=127"></script>
+    <script src="/core/js/shared.js?v=71"></script>
+    <script src="/core/js/ranking.js?v=1"></script>
+</body>
+</html>

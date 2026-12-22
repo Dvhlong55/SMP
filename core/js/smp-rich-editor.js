@@ -784,7 +784,7 @@
                     } else {
                         textarea.value = textarea.value.replace(placeholder, '');
                     }
-                    alert(err.message || 'Không thể tải ảnh lên.');
+                    if (window.smpToast) window.smpToast(err.message || 'Không thể tải ảnh lên.', 'error'); else alert(err.message || 'Không thể tải ảnh lên.');
                 } finally {
                     imgBtn.classList.remove('is-uploading');
                 }

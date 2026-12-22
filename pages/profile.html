@@ -25,7 +25,10 @@
     <!-- Early Dark Mode Apply -->
     <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
     <!-- CSS -->
-    <link rel="stylesheet" href="/core/css/shared.css?v=108">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/core/css/shared.css?v=110">
     <link rel="stylesheet" href="/core/css/post.css?v=36">
     <style>
         :root {
@@ -842,6 +845,7 @@
             <!-- Tabs: Mono, Underline style -->
             <div class="prof-nav-tabs">
                 <button class="prof-tab-btn active" data-tab="overview" onclick="switchMainTab('overview')">Tổng quan</button>
+                <button class="prof-tab-btn" data-tab="public" onclick="switchMainTab('public')">Trang công khai</button>
                 <button class="prof-tab-btn" data-tab="settings" onclick="switchMainTab('settings')">Cài đặt</button>
                 <button class="prof-tab-btn" id="tab-btn-admin" data-tab="admin" style="display: none;" onclick="switchMainTab('admin')">Quản trị</button>
             </div>
@@ -850,11 +854,11 @@
             <div id="tab-sec-overview" class="prof-tab-content">
                 <!-- 4 Thẻ thống kê căn trái -->
                 <div class="prof-stats-grid">
-                    <div class="prof-stat-box">
-                        <div class="prof-stat-label">điểm</div>
+                    <a href="/pages/ranking.html" class="prof-stat-box" style="text-decoration:none;color:inherit;display:block;" title="Xem bảng xếp hạng">
+                        <div class="prof-stat-label">điểm · ranking →</div>
                         <div class="prof-stat-num" id="stat-points">0</div>
                         <div class="prof-stat-hint" id="stat-points-hint">Giải bài đầu tiên</div>
-                    </div>
+                    </a>
                     <div class="prof-stat-box">
                         <div class="prof-stat-label">chuỗi ngày</div>
                         <div class="prof-stat-num" id="stat-streak">0</div>
@@ -876,7 +880,10 @@
                 <div class="prof-heatmap-section">
                     <div class="prof-heatmap-header">
                         <div class="prof-heatmap-title" id="heatmap-summary">0 lượt truy cập trong 12 tháng qua</div>
-                        <a href="#" onclick="toggleStreakGuide(); return false;" class="prof-guide-link">Hệ thống điểm ?</a>
+                        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                            <a href="#" onclick="toggleBadgeGuide && toggleBadgeGuide(); return false;" class="prof-guide-link">Huy hiệu ?</a>
+                            <a href="#" onclick="toggleStreakGuide(); return false;" class="prof-guide-link">Hệ thống điểm ?</a>
+                        </div>
                     </div>
 
                     <div class="prof-heatmap-wrap">
@@ -1096,6 +1103,186 @@
                 </div>
             </div>
 
+            <!-- Tab 2: Trang công khai -->
+            <div id="tab-sec-public" class="prof-tab-content" style="display: none;">
+                <style>
+                    .pub-switch {
+                        position: relative;
+                        display: inline-flex;
+                        align-items: center;
+                        width: 44px;
+                        height: 24px;
+                        flex-shrink: 0;
+                        cursor: pointer;
+                    }
+                    .pub-switch input {
+                        position: absolute;
+                        opacity: 0;
+                        width: 0;
+                        height: 0;
+                    }
+                    .pub-switch-track {
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 999px;
+                        background: rgba(128, 128, 128, 0.28);
+                        transition: background 0.22s ease;
+                    }
+                    .pub-switch-track::after {
+                        content: '';
+                        position: absolute;
+                        top: 3px;
+                        left: 3px;
+                        width: 18px;
+                        height: 18px;
+                        border-radius: 50%;
+                        background: #ffffff;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+                        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    .pub-switch input:checked + .pub-switch-track {
+                        background: var(--accent-cyan);
+                    }
+                    .pub-switch input:checked + .pub-switch-track::after {
+                        transform: translateX(20px);
+                    }
+                    .pub-chip-grid {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                    }
+                    .pub-vis-chip {
+                        position: relative;
+                        display: inline-flex;
+                        align-items: center;
+                        cursor: pointer;
+                        user-select: none;
+                    }
+                    .pub-vis-chip input {
+                        position: absolute;
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                    .pub-vis-pill {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        padding: 7px 14px;
+                        border-radius: 999px;
+                        border: 1px dashed var(--border-light);
+                        background: transparent;
+                        color: var(--text-muted);
+                        font-size: 0.8rem;
+                        transition: all 0.18s ease;
+                    }
+                    .pub-vis-pill::before {
+                        content: '';
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: currentColor;
+                        opacity: 0.5;
+                        transition: transform 0.18s ease, opacity 0.18s ease;
+                    }
+                    .pub-vis-chip input:checked + .pub-vis-pill {
+                        border-style: solid;
+                        border-color: var(--accent-cyan);
+                        background: var(--accent-cyan-dim);
+                        color: var(--accent-cyan);
+                        font-weight: 500;
+                    }
+                    .pub-vis-chip input:checked + .pub-vis-pill::before {
+                        opacity: 1;
+                        transform: scale(1.2);
+                    }
+                    .pub-vis-chip:hover .pub-vis-pill {
+                        border-color: var(--accent-cyan);
+                    }
+                    .pub-vis-list {
+                        display: flex;
+                        flex-direction: column;
+                        border: 1px solid var(--border-light);
+                        border-radius: 10px;
+                        overflow: hidden;
+                    }
+                    .pub-vis-row {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 14px;
+                        padding: 11px 14px;
+                        border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+                        font-size: 0.85rem;
+                        color: var(--text-dark);
+                    }
+                    .pub-vis-row:last-child { border-bottom: none; }
+                </style>
+                <div class="prof-settings-container">
+                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
+                            <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
+                        </div>
+
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border-radius:10px; border:1px solid var(--border-light); background:rgba(128,128,128,0.03);">
+                            <div style="font-size:0.86rem; font-weight:600; color:var(--text-dark);">Chế độ riêng tư</div>
+                            <label class="pub-switch" aria-label="Chế độ riêng tư">
+                                <input type="checkbox" id="setting-is-private">
+                                <span class="pub-switch-track"></span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Mục hiển thị công khai</div>
+                            <div class="pub-vis-list">
+                                <div class="pub-vis-row">
+                                    <span>Điểm đóng góp</span>
+                                    <label class="pub-switch" aria-label="Điểm đóng góp"><input type="checkbox" id="setting-show-points" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chủ đề Forum</span>
+                                    <label class="pub-switch" aria-label="Chủ đề Forum"><input type="checkbox" id="setting-show-threads" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Lời giải duyệt</span>
+                                    <label class="pub-switch" aria-label="Lời giải duyệt"><input type="checkbox" id="setting-show-approved" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Bình luận</span>
+                                    <label class="pub-switch" aria-label="Bình luận"><input type="checkbox" id="setting-show-comments" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chuỗi ngày</span>
+                                    <label class="pub-switch" aria-label="Chuỗi ngày"><input type="checkbox" id="setting-show-streak" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chủ đề gần đây</span>
+                                    <label class="pub-switch" aria-label="Chủ đề gần đây"><input type="checkbox" id="setting-show-recent" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Ảnh đại diện</div>
+                            <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+                            <input type="hidden" id="setting-avatar-badge" value="">
+                        </div>
+
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Giới thiệu</div>
+                            <textarea id="setting-bio" rows="2" maxlength="110" placeholder="Giới thiệu ngắn (tối đa 2 dòng)..." class="prof-input" style="width:100%; resize:none; line-height:1.5; box-sizing:border-box;"></textarea>
+                        </div>
+
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()" title="Lưu thay đổi" style="display:inline-flex; align-items:center; gap:6px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                <span>Lưu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Tab 3: Admin Dashboard (Chỉ hiện khi admin) -->
             <div id="admin-dashboard-section" class="prof-tab-content" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
@@ -1225,6 +1412,19 @@
     <!-- Floating Tooltip cho Heatmap -->
     <div id="prof-heatmap-tooltip" class="prof-heatmap-tooltip"></div>
 
+    <!-- Modal Giải Thích Huy Hiệu SMP -->
+    <div id="badge-guide-modal" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100500; padding: 18px;">
+        <div style="width: 100%; max-width: 620px; max-height: 82vh; overflow-y: auto; background: var(--card-bg); color: var(--text-dark); border: 1px solid var(--border-light); border-radius: 14px; padding: 22px; font-family: 'JetBrains Mono', monospace; box-shadow: 0 18px 48px rgba(0,0,0,0.28);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:10px; border-bottom:1px dashed var(--border-light);">
+                <h3 style="margin:0; font-size:1rem;">Hệ thống huy hiệu SMP (12 huy hiệu)</h3>
+                <button type="button" onclick="toggleBadgeGuide && toggleBadgeGuide()" aria-label="Đóng" style="border:none; background:transparent; color:var(--text-muted); cursor:pointer; padding:4px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div id="badge-guide-content"></div>
+        </div>
+    </div>
+
     <!-- Modal Hướng Dẫn Hệ Thống Điểm -->
     <div id="streak-guide-modal" style="display: none; align-items: center; justify-content: center; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.65); z-index: 9999; opacity: 0; transition: opacity 0.3s; padding: 20px; box-sizing: border-box; backdrop-filter: blur(4px);">
         <div style="background: var(--prof-paper); border: 1px solid var(--prof-line); border-radius: 8px; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.4); transform: translateY(20px); transition: transform 0.3s;">
@@ -1311,9 +1511,9 @@
     </div>
 
     <!-- Layout scripts -->
-    <script src="/core/js/sidebar-data.js?v=99"></script>
-    <script src="/core/js/layout.js?v=125"></script>
-    <script src="/core/js/shared.js?v=70"></script>
+    <script src="/core/js/sidebar-data.js?v=105"></script>
+    <script src="/core/js/layout.js?v=127"></script>
+    <script src="/core/js/shared.js?v=71"></script>
     <!-- Profile script -->
     <script src="/core/js/profile.js?v=23"></script>
     <script>

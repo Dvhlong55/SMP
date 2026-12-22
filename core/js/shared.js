@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: 'Trang cá nhân công khai',
+        date: 'December 22, 2026',
+        url: '/posts/life/thong-bao-trang-ca-nhan-cong-khai.html',
+        tags: ['Cập nhật'],
+        page: 'SMP'
+    },
+    {
         title: 'Một chút cập nhật mới cho smp-math',
         date: 'December 22, 2026',
         url: '/posts/life/thong-bao-cap-nhat-smp-thang-12-2026.html',
@@ -2014,7 +2021,7 @@ function addSaveButtonsToCards() {
                 const fullUrl = window.location.origin + url;
                 window.toggleSavePost(postId, title, fullUrl, saveBtn);
             } else {
-                alert('Vui lòng đăng nhập để lưu bài viết!');
+                if (window.smpToast) window.smpToast('Vui lòng đăng nhập để lưu bài viết!', 'warn'); else alert('Vui lòng đăng nhập để lưu bài viết!');
             }
         });
 
@@ -2082,7 +2089,7 @@ function initShared() {
 window.toggleSavePost = async function(postId, postTitle, postUrl, btnElement) {
     const token = localStorage.getItem('smp_access_token');
     if (!token) {
-        alert("Vui lòng đăng nhập để lưu bài viết!");
+        if (window.smpToast) window.smpToast("Vui lòng đăng nhập để lưu bài viết!", "warn"); else alert("Vui lòng đăng nhập để lưu bài viết!");
         if (window.openAuthModal) window.openAuthModal('login');
         return;
     }
@@ -2139,11 +2146,11 @@ window.toggleSavePost = async function(postId, postTitle, postUrl, btnElement) {
             }
         } else {
             btnElement.innerHTML = originalHtml;
-            alert(data.detail || "Lỗi lưu bài viết");
+            if (window.smpToast) window.smpToast(data.detail || "Lỗi lưu bài viết", "error"); else alert(data.detail || "Lỗi lưu bài viết");
         }
     } catch (err) {
         btnElement.innerHTML = originalHtml;
-        alert("Không thể kết nối đến máy chủ.");
+        if (window.smpToast) window.smpToast("Không thể kết nối đến máy chủ.", "error"); else alert("Không thể kết nối đến máy chủ.");
     } finally {
         btnElement.disabled = false;
         btnElement.style.opacity = '1';
@@ -2234,11 +2241,103 @@ function initFadeUpAnimation() {
     mutObserver.observe(document.body, { childList: true, subtree: true });
 }
 
+window.smpRefreshShared = function () {
+    try { setActiveNav(); } catch (e) {}
+    try { addSaveButtonsToCards(); } catch (e) {}
+};
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initShared);
 } else {
     initShared();
 }
+
+// === GLOBAL TOAST, CONFIRM & KEYBOARD SHORTCUTS (PHASE 3 UX) ===
+window.smpToast = function (message, type) {
+    type = type || 'info';
+    let wrap = document.getElementById('smp-toast-wrap');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'smp-toast-wrap';
+        wrap.setAttribute('aria-live', 'polite');
+        document.body.appendChild(wrap);
+    }
+    const toast = document.createElement('div');
+    toast.className = 'smp-toast smp-toast-' + type;
+    toast.textContent = String(message || '');
+    wrap.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 220);
+    }, 2600);
+};
+
+window.smpConfirm = function (title, message) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement('div');
+        overlay.className = 'smp-confirm-overlay';
+        const box = document.createElement('div');
+        box.className = 'smp-confirm-box';
+
+        const h = document.createElement('h4');
+        h.textContent = title || 'Xác nhận';
+        const p = document.createElement('p');
+        p.textContent = message || '';
+
+        const actions = document.createElement('div');
+        actions.className = 'smp-confirm-actions';
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'smp-confirm-btn cancel';
+        cancelBtn.textContent = 'Hủy';
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'smp-confirm-btn ok';
+        okBtn.textContent = 'Xác nhận';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(okBtn);
+        box.appendChild(h);
+        box.appendChild(p);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        const finish = (val) => {
+            document.removeEventListener('keydown', onKey);
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.remove(), 180);
+            resolve(val);
+        };
+        const onKey = (e) => {
+            if (e.key === 'Escape') finish(false);
+            else if (e.key === 'Enter') finish(true);
+        };
+        cancelBtn.addEventListener('click', () => finish(false));
+        okBtn.addEventListener('click', () => finish(true));
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) finish(false); });
+        document.addEventListener('keydown', onKey);
+        requestAnimationFrame(() => overlay.classList.add('show'));
+    });
+};
+
+// Global shortcuts: Ctrl/Cmd + K opens search, Esc closes overlays
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const searchWrapper = document.querySelector('.topbar .search-wrapper');
+        const input = searchWrapper ? searchWrapper.querySelector('.search-input, input') : null;
+        if (input) {
+            e.preventDefault();
+            searchWrapper.classList.add('mobile-active');
+            setTimeout(() => { input.focus(); input.select && input.select(); }, 20);
+        }
+    } else if (e.key === 'Escape') {
+        const notif = document.getElementById('notif-dropdown');
+        if (notif && notif.style.display === 'block') notif.style.display = 'none';
+        document.querySelectorAll('.search-wrapper.mobile-active, .search-wrapper-article.mobile-active').forEach(el => el.classList.remove('mobile-active'));
+    }
+});
 
 window.getUserId = function() {
     const userId = localStorage.getItem('smp_user_id');
@@ -2870,7 +2969,7 @@ function initLearningProgressTracker() {
         sendBtn.addEventListener('click', async () => {
             const desc = descEl.value.trim();
             if (!desc) {
-                alert('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.');
+                if (window.smpToast) window.smpToast('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.', 'warn'); else alert('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.');
                 descEl.focus();
                 return;
             }
@@ -2895,13 +2994,13 @@ function initLearningProgressTracker() {
                     mode: 'no-cors',
                     body: JSON.stringify(payload)
                 });
-                alert('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.');
+                if (window.smpToast) window.smpToast('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.', 'success'); else alert('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.');
                 descEl.value = '';
                 selectedFiles = [];
                 renderThumbs();
                 modal.classList.remove('show');
             } catch (err) {
-                alert('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!');
+                if (window.smpToast) window.smpToast('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!', 'error'); else alert('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!');
             } finally {
                 sendBtn.disabled = false;
                 sendBtn.textContent = 'Gửi phản hồi';

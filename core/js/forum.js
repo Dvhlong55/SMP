@@ -5,6 +5,14 @@ let editingReplyId = null;
 // ─── Helpers ──────────────────────────────────────────────────────────────
 function getToken() { return localStorage.getItem('smp_access_token'); }
 function getUsername() { return localStorage.getItem('smp_username'); }
+function smpNotify(msg, type) {
+    if (window.smpToast) window.smpToast(msg, type || 'info');
+    else alert(msg);
+}
+async function smpAskConfirm(title, msg) {
+    if (window.smpConfirm) return await window.smpConfirm(title, msg);
+    return confirm(msg);
+}
 
 function escapeHTML(str) {
     if (!str) return '';
@@ -820,7 +828,7 @@ async function openThread(threadId, skipPushState = false) {
                 ${tagsHtml}
                 <div class="post-meta" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
                     <div>
-                        <span class="post-author"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</span>
+                        <a class="post-author" href="/pages/user.html?u=${encodeURIComponent(thread.author_name || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</a>
                     </div>
                     ${(isAuthor || thread.editedAt) ? `<span class="smp-more-wrap">
                         <button type="button" class="smp-more-btn" aria-label="Tùy chọn" onclick="event.stopPropagation(); document.querySelectorAll('.smp-more-wrap.open').forEach(w=>{if(w!==this.parentElement)w.classList.remove('open');}); this.parentElement.classList.toggle('open');">
@@ -878,7 +886,7 @@ async function openThread(threadId, skipPushState = false) {
                     <div class="post-card reply${isChild ? ' reply-child' : ''}" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
                         <div class="post-meta" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
-                                <span class="post-author">${escapeHTML(r.author_name)}</span>
+                                <a class="post-author" href="/pages/user.html?u=${encodeURIComponent(r.author_name || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHTML(r.author_name)}</a>
                                 <span class="post-date" style="margin-left:10px;" title="${formatDate(r.createdAt)}">${formatRelativeTime(r.createdAt)}</span>
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                                 ${approvedBadge}
@@ -966,7 +974,7 @@ async function openThread(threadId, skipPushState = false) {
 // ─── Like Thread ──────────────────────────────────────────────────────────
 window.toggleLikeThread = async function(threadId, btn) {
     const token = getToken();
-    if (!token) { alert('Vui lòng đăng nhập để tim bài!'); return; }
+    if (!token) { smpNotify('Vui lòng đăng nhập để tim bài!', 'warn'); return; }
     try {
         const res = await fetch(`${API_BASE}/api/forum/threads/${threadId}/like`, {
             method: 'POST',
@@ -984,13 +992,13 @@ window.toggleLikeThread = async function(threadId, btn) {
             btn.style.color = 'var(--text-muted)';
             btn.style.borderColor = 'var(--border-light)';
         }
-    } catch (err) { alert(err.message); }
+    } catch (err) { smpNotify(err.message, 'error'); }
 };
 
 // ─── Like Reply ───────────────────────────────────────────────────────────
 window.toggleLikeReply = async function(threadId, replyId, btn) {
     const token = getToken();
-    if (!token) { alert('Vui lòng đăng nhập để thích bình luận!'); return; }
+    if (!token) { smpNotify('Vui lòng đăng nhập để thích bình luận!', 'warn'); return; }
     try {
         const res = await fetch(`${API_BASE}/api/forum/threads/${threadId}/replies/${replyId}/like`, {
             method: 'POST',
@@ -1014,7 +1022,7 @@ window.toggleLikeReply = async function(threadId, replyId, btn) {
             btn.style.color = 'var(--text-muted)';
             btn.style.borderColor = 'var(--border-light)';
         }
-    } catch (err) { alert(err.message); }
+    } catch (err) { smpNotify(err.message, 'error'); }
 };
 
 // ─── Edit Thread ──────────────────────────────────────────────────────────
@@ -1117,11 +1125,11 @@ async function showHistory(id, type) {
 async function showReplyHistory(replyId) {
     // For replies, inline — just show modal with the reply's editHistory loaded from DOM data
     // (We'd need a separate API for this; for now show a generic modal)
-    alert('Tính năng xem lịch sử bình luận đang phát triển.');
+    smpNotify('Tính năng xem lịch sử bình luận đang phát triển.', 'info');
 }
 
 async function deleteThread(threadId) {
-    if (!confirm('Bạn có chắc chắn muốn xóa chủ đề này? Toàn bộ bình luận sẽ bị xóa theo.')) return;
+    if (!(await smpAskConfirm('Xóa chủ đề', 'Bạn có chắc chắn muốn xóa chủ đề này? Toàn bộ bình luận sẽ bị xóa theo.'))) return;
     const token = getToken();
     if (!token) return;
     try {
@@ -1140,12 +1148,12 @@ async function deleteThread(threadId) {
         currentThreadId = null;
         loadThreadList();
     } catch (err) {
-        alert(err.message);
+        smpNotify(err.message, 'error');
     }
 }
 
 async function deleteReply(replyId, threadId) {
-    if (!confirm('Xóa bình luận này?')) return;
+    if (!(await smpAskConfirm('Xóa bình luận', 'Bạn có chắc chắn muốn xóa bình luận này?'))) return;
     const targetId = String(replyId);
     const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === threadId);
     if (isCurated) {
@@ -1168,7 +1176,7 @@ async function deleteReply(replyId, threadId) {
     }
     const token = getToken();
     if (!token) {
-        alert('Bạn cần đăng nhập để xóa bình luận.');
+        smpNotify('Bạn cần đăng nhập để xóa bình luận.', 'warn');
         return;
     }
     try {
@@ -1182,7 +1190,7 @@ async function deleteReply(replyId, threadId) {
         }
         openThread(threadId);
     } catch (err) {
-        alert(err.message);
+        smpNotify(err.message, 'error');
     }
 }
 
@@ -1246,7 +1254,7 @@ function setupFormHandlers() {
         if (!token) return;
         const title = document.getElementById('thread-title').value.trim();
         let content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('create-content') : document.getElementById('create-content').value).trim();
-        if (!content) { alert('Vui lòng nhập nội dung bài viết.'); return; }
+        if (!content) { smpNotify('Vui lòng nhập nội dung bài viết.', 'warn'); return; }
         
         // Combine tags
         let selectedTags = [];
@@ -1283,7 +1291,7 @@ function setupFormHandlers() {
             allPostsCache = []; // clear cache
             document.getElementById('create-thread-form-container').style.display = 'none';
             loadThreadList();
-        } catch (err) { alert(err.message); }
+        } catch (err) { smpNotify(err.message, 'error'); }
         finally { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 6px;"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Đăng bài'; }
     });
 
@@ -1294,7 +1302,7 @@ function setupFormHandlers() {
         if (!token || !currentThreadId) return;
         const title = document.getElementById('edit-thread-title').value.trim();
         const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('edit-thread-content') : document.getElementById('edit-thread-content').value).trim();
-        if (!content) { alert('Vui lòng nhập nội dung bài viết.'); return; }
+        if (!content) { smpNotify('Vui lòng nhập nội dung bài viết.', 'warn'); return; }
         try {
             const res = await fetch(`${API_BASE}/api/forum/threads/${currentThreadId}`, {
                 method: 'PUT',
@@ -1304,7 +1312,7 @@ function setupFormHandlers() {
             if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi sửa bài'); }
             document.getElementById('edit-thread-form-container').style.display = 'none';
             openThread(currentThreadId);
-        } catch (err) { alert(err.message); }
+        } catch (err) { smpNotify(err.message, 'error'); }
     });
 
     // Submit reply
@@ -1313,7 +1321,7 @@ function setupFormHandlers() {
         const token = getToken();
         if (!token || !currentThreadId) return;
         const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('reply-content') : document.getElementById('reply-content').value).trim();
-        if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
+        if (!content) { smpNotify('Vui lòng nhập nội dung bình luận.', 'warn'); return; }
         const btn = document.getElementById('btn-submit-reply');
         btn.disabled = true; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin360 1s linear infinite;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
         try {
@@ -1343,7 +1351,7 @@ function setupFormHandlers() {
             const prev = document.getElementById('reply-preview');
             if (prev) prev.classList.remove('active');
             openThread(currentThreadId);
-        } catch (err) { alert(err.message); }
+        } catch (err) { smpNotify(err.message, 'error'); }
         finally { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'; }
     });
 
@@ -1351,7 +1359,7 @@ function setupFormHandlers() {
     document.getElementById('btn-save-reply-edit').addEventListener('click', async () => {
         if (!editingReplyId || !currentThreadId) return;
         const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('edit-reply-content') : document.getElementById('edit-reply-content').value).trim();
-        if (!content) { alert('Vui lòng nhập nội dung bình luận.'); return; }
+        if (!content) { smpNotify('Vui lòng nhập nội dung bình luận.', 'warn'); return; }
         
         const isCurated = SMP_CURATED_FORUM_THREADS.some(t => t.id === currentThreadId);
         if (isCurated) {
@@ -1398,7 +1406,7 @@ function setupFormHandlers() {
 
         const token = getToken();
         if (!token) {
-            alert('Vui lòng đăng nhập để lưu chỉnh sửa.');
+            smpNotify('Vui lòng đăng nhập để lưu chỉnh sửa.', 'warn');
             return;
         }
         try {
@@ -1411,22 +1419,31 @@ function setupFormHandlers() {
             document.getElementById('edit-reply-modal').classList.remove('show');
             editingReplyId = null;
             openThread(currentThreadId);
-        } catch (err) { alert(err.message); }
+        } catch (err) { smpNotify(err.message, 'error'); }
     });
 
     // Close history modal clicking outside
-    document.getElementById('history-modal').addEventListener('click', (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
-    });
-    document.getElementById('edit-reply-modal').addEventListener('click', (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
-    });
+    const historyModalEl = document.getElementById('history-modal');
+    if (historyModalEl && !historyModalEl.dataset.pjaxBound) {
+        historyModalEl.dataset.pjaxBound = '1';
+        historyModalEl.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+        });
+    }
+    const editReplyModalEl = document.getElementById('edit-reply-modal');
+    if (editReplyModalEl && !editReplyModalEl.dataset.pjaxBound) {
+        editReplyModalEl.dataset.pjaxBound = '1';
+        editReplyModalEl.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+        });
+    }
 
     // Filter Buttons logic has been replaced by selectMainFilter and selectFormFilter
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+window.smpInitForum = function () {
+    if (!document.getElementById('thread-list-container')) return;
     loadTagsConfig().then(() => loadThreadList()).then(() => {
         const params = new URLSearchParams(window.location.search);
         const tId = params.get('threadId');
@@ -1448,7 +1465,13 @@ document.addEventListener('DOMContentLoaded', () => {
             SMPLatexCore.init('edit-reply-content');
         }, 100);
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitForum);
+} else {
+    window.smpInitForum();
+}
 
 // Admin: Approve a forum reply and award 1-5 points
 window.approveForumReply = async function(replyId) {
@@ -1458,7 +1481,7 @@ window.approveForumReply = async function(replyId) {
     if (rawPts === null) return;
     const points = parseInt(rawPts, 10);
     if (isNaN(points) || points < 1 || points > 5) {
-        alert('Số điểm phải nằm trong khoảng từ 1 đến 5.');
+        smpNotify('Số điểm phải nằm trong khoảng từ 1 đến 5.', 'warn');
         return;
     }
     try {
@@ -1472,10 +1495,10 @@ window.approveForumReply = async function(replyId) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.detail || 'Không thể duyệt lời giải');
-        alert(`Đã duyệt lời giải và cộng +${points} điểm!`);
+        smpNotify(`Đã duyệt lời giải và cộng +${points} điểm!`, 'success');
         if (currentThreadId) openThread(currentThreadId);
     } catch (err) {
-        alert('Lỗi: ' + err.message);
+        smpNotify('Lỗi: ' + err.message, 'error');
     }
 };
 
@@ -1658,7 +1681,7 @@ function getReactionState(item) {
 
 window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
     const token = getToken();
-    if (!token) { alert('Vui lòng đăng nhập để thả cảm xúc!'); return; }
+    if (!token) { smpNotify('Vui lòng đăng nhập để thả cảm xúc!', 'warn'); return; }
     const endpoint = replyId
         ? `${API_BASE}/api/forum/threads/${encodeURIComponent(threadId)}/replies/${encodeURIComponent(replyId)}/react`
         : `${API_BASE}/api/forum/threads/${encodeURIComponent(threadId)}/react`;
@@ -1690,6 +1713,6 @@ window.reactForumItem = async function(threadId, replyId, type, wrapEl) {
             }
         }
     } catch (err) {
-        alert(err.message);
+        smpNotify(err.message, 'error');
     }
 };

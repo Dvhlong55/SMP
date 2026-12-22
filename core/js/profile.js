@@ -4,7 +4,7 @@ function escapeHtml(s) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+window.smpInitProfile = async function () {
     const token = localStorage.getItem('smp_access_token');
     const username = localStorage.getItem('smp_username');
     
@@ -157,7 +157,187 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
-});
+    const badgeModal = document.getElementById('badge-guide-modal');
+    if (badgeModal) {
+        badgeModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                window.toggleBadgeGuide();
+            }
+        });
+    }
+
+    // Load & bind Public Profile / Privacy settings
+    const pubLink = document.getElementById('prof-public-link');
+    if (pubLink && username) {
+        pubLink.href = `/pages/user.html?u=${encodeURIComponent(username)}`;
+    }
+    try {
+        const pRes = await fetch(`${API_BASE_URL}/api/users/me/privacy`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (pRes.ok) {
+            const pData = await pRes.json();
+            const privCb = document.getElementById('setting-is-private');
+            const streakCb = document.getElementById('setting-show-streak');
+            const pointsCb = document.getElementById('setting-show-points');
+            const threadsCb = document.getElementById('setting-show-threads');
+            const approvedCb = document.getElementById('setting-show-approved');
+            const commentsCb = document.getElementById('setting-show-comments');
+            const recentCb = document.getElementById('setting-show-recent');
+            const bioInput = document.getElementById('setting-bio');
+            const avatarInput = document.getElementById('setting-avatar-badge');
+            if (privCb) privCb.checked = !!pData.isPrivate;
+            if (streakCb) streakCb.checked = pData.showStreak !== false;
+            if (pointsCb) pointsCb.checked = pData.showPoints !== false;
+            if (threadsCb) threadsCb.checked = pData.showThreadsCount !== false;
+            if (approvedCb) approvedCb.checked = pData.showApprovedCount !== false;
+            if (commentsCb) commentsCb.checked = pData.showCommentsCount !== false;
+            if (recentCb) recentCb.checked = pData.showRecentThreads !== false;
+            if (avatarInput) avatarInput.value = pData.avatarBadge || '';
+            if (bioInput) bioInput.value = pData.bio || '';
+            if (pubLink && pData.username) {
+                pubLink.href = `/pages/user.html?u=${encodeURIComponent(pData.username)}`;
+            }
+            if (window.renderAvatarBadgePicker) {
+                window._smpEarnedBadges = Array.isArray(pData.earnedBadges) ? pData.earnedBadges : [];
+                window.renderAvatarBadgePicker(pData.avatarBadge || '', pData.username || username || '?');
+            }
+        }
+    } catch (e) {}
+    if (window.renderAvatarBadgePicker) window.renderAvatarBadgePicker((document.getElementById('setting-avatar-badge') || {}).value || '', username || '?');
+};
+
+window.renderAvatarBadgePicker = function (selectedId, uname) {
+    const wrap = document.getElementById('setting-avatar-badge-picker');
+    const hidden = document.getElementById('setting-avatar-badge');
+    if (!wrap || !hidden) return;
+    const ch = (uname || '?').trim().charAt(0).toUpperCase() || '?';
+    const earnedSet = new Set(Array.isArray(window._smpEarnedBadges) ? window._smpEarnedBadges : []);
+    const allOpts = [
+        ['', 'Chữ cái', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', `<span style="font-weight:700;font-size:0.95rem;">${escapeHtml(ch)}</span>`],
+        ['admin', 'SMP Admin', '#b91c1c', 'rgba(185,28,28,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'],
+        ['specialist', 'Ban chuyên môn', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+        ['wikimath', 'WikiMath', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'],
+        ['first_thread', 'Người khởi xướng', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'],
+        ['solver_10', 'Cây bút lời giải', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'],
+        ['streak_30', 'Bền bỉ 30 ngày', '#d97706', 'rgba(217,119,6,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'],
+        ['top_100', 'Trăm điểm đầu tiên', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'],
+        ['champion_gold', 'Quán quân SMP', '#b45309', 'rgba(245,158,11,0.16)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'],
+        ['podium_silver', 'Á quân SMP', '#64748b', 'rgba(148,163,184,0.18)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+        ['podium_bronze', 'Quý quân SMP', '#9a3412', 'rgba(194,65,12,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><circle cx="12" cy="17" r="5"/></svg>'],
+        ['challenge_master', 'Khai phá Thách thức', '#7c3aed', 'rgba(124,58,237,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>']
+    ];
+    // Strictly allow selecting ONLY the default initial letter or badges the user has actually earned
+    const opts = allOpts.filter(([id]) => id === '' || earnedSet.has(id));
+    wrap.innerHTML = opts.map(([id, label, col, bg, svg]) => {
+        const active = (selectedId || '') === id;
+        return `<button type="button" title="${escapeHtml(label)}" onclick="document.getElementById('setting-avatar-badge').value='${id}'; window.renderAvatarBadgePicker('${id}', '${escapeHtml(uname || '?').replace(/'/g, "\\'")}');" style="width:38px;height:38px;border-radius:50%;border:2px solid ${active ? col : 'transparent'};background:${bg};color:${col};display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 0.15s ease;">${svg}</button>`;
+    }).join('');
+};
+
+window.toggleBadgeGuide = function () {
+    const modal = document.getElementById('badge-guide-modal');
+    const body = document.getElementById('badge-guide-content');
+    if (!modal || !body) return;
+    if (modal.style.display === 'flex') {
+        modal.style.display = 'none';
+        return;
+    }
+    const groups = [
+        {
+            name: 'Vai trò hệ thống',
+            items: [
+                ['SMP Admin', 'Quản trị và vận hành hệ thống SMP.', '#b91c1c', 'rgba(185,28,28,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'],
+                ['Ban chuyên môn', 'Duyệt lời giải và giữ chất lượng học thuật.', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+                ['WikiMath', 'Thành viên xây dựng hệ thống kiến thức WikiMath.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'],
+                ['Thành viên', 'Thành viên chính thức đồng hành cùng SMP.', 'var(--text-muted)', 'rgba(128,128,128,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>']
+            ]
+        },
+        {
+            name: 'Đóng góp & Kỷ luật',
+            items: [
+                ['Người khởi xướng', 'Đăng chủ đề đầu tiên trên Diễn đàn Toán học.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'],
+                ['Cây bút lời giải', 'Có từ 10 lời giải được Ban chuyên môn duyệt.', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'],
+                ['Bền bỉ 30 ngày', 'Duy trì chuỗi học tập liên tục 30 ngày trên SMP.', '#d97706', 'rgba(217,119,6,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'],
+                ['Trăm điểm đầu tiên', 'Cán mốc 100 điểm đóng góp cộng đồng.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>']
+            ]
+        },
+        {
+            name: 'Cuộc thi & Sự kiện SMP',
+            items: [
+                ['Quán quân SMP', 'Hạng Nhất trong cuộc thi / sự kiện do SMP tổ chức.', '#b45309', 'rgba(245,158,11,0.16)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'],
+                ['Á quân SMP', 'Hạng Nhì trong cuộc thi / sự kiện do SMP tổ chức.', '#64748b', 'rgba(148,163,184,0.18)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+                ['Quý quân SMP', 'Hạng Ba trong cuộc thi / sự kiện do SMP tổ chức.', '#9a3412', 'rgba(194,65,12,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><circle cx="12" cy="17" r="5"/></svg>'],
+                ['Khai phá Thách thức', 'Giải xuất sắc bộ bài Thách thức Toán học SMP.', '#7c3aed', 'rgba(124,58,237,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>']
+            ]
+        }
+    ];
+    body.innerHTML = groups.map(g => `
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin:14px 0 8px 0;">${g.name}</div>
+        ${g.items.map(([label, desc, col, bg, svg]) => `
+            <div style="display:flex; align-items:center; gap:12px; padding:9px 10px; border-radius:10px; border:1px solid rgba(128,128,128,0.14); margin-bottom:7px;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; color:${col}; background:${bg}; flex-shrink:0;">${svg}</span>
+                <div>
+                    <div style="font-size:0.82rem; font-weight:600; color:var(--text-dark);">${label}</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${desc}</div>
+                </div>
+            </div>
+        `).join('')}
+    `).join('');
+    modal.style.display = 'flex';
+};
+
+window.handleSavePrivacy = async function () {
+    const token = localStorage.getItem('smp_access_token');
+    if (!token) return;
+    const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
+    const privCb = document.getElementById('setting-is-private');
+    const streakCb = document.getElementById('setting-show-streak');
+    const pointsCb = document.getElementById('setting-show-points');
+    const threadsCb = document.getElementById('setting-show-threads');
+    const approvedCb = document.getElementById('setting-show-approved');
+    const commentsCb = document.getElementById('setting-show-comments');
+    const recentCb = document.getElementById('setting-show-recent');
+    const bioInput = document.getElementById('setting-bio');
+    const btn = document.getElementById('btn-save-privacy');
+    if (btn) btn.disabled = true;
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/users/me/privacy`, {
+            method: 'PATCH',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                isPrivate: privCb ? !!privCb.checked : false,
+                showStreak: streakCb ? !!streakCb.checked : true,
+                showPoints: pointsCb ? !!pointsCb.checked : true,
+                showThreadsCount: threadsCb ? !!threadsCb.checked : true,
+                showApprovedCount: approvedCb ? !!approvedCb.checked : true,
+                showCommentsCount: commentsCb ? !!commentsCb.checked : true,
+                showRecentThreads: recentCb ? !!recentCb.checked : true,
+                avatarBadge: (document.getElementById('setting-avatar-badge') || {}).value || '',
+                bio: bioInput ? bioInput.value.trim() : ''
+            })
+        });
+        if (res.ok) {
+            if (window.smpToast) window.smpToast('Đã lưu cài đặt hồ sơ công khai!', 'success');
+        } else {
+            const d = await res.json().catch(() => ({}));
+            if (window.smpToast) window.smpToast(d.detail || 'Không thể lưu cài đặt.', 'error');
+        }
+    } catch (e) {
+        if (window.smpToast) window.smpToast('Lỗi kết nối khi lưu cài đặt.', 'error');
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitProfile);
+} else {
+    window.smpInitProfile();
+}
 
 // ============================================
 // TAB NAVIGATION
@@ -173,15 +353,19 @@ window.switchMainTab = function(tab) {
     });
 
     const overviewSec = document.getElementById('tab-sec-overview');
+    const publicSec = document.getElementById('tab-sec-public');
     const settingsSec = document.getElementById('tab-sec-settings');
     const adminSec = document.getElementById('admin-dashboard-section');
 
     if (overviewSec) overviewSec.style.display = 'none';
+    if (publicSec) publicSec.style.display = 'none';
     if (settingsSec) settingsSec.style.display = 'none';
     if (adminSec) adminSec.style.display = 'none';
 
     if (tab === 'overview' && overviewSec) {
         overviewSec.style.display = 'block';
+    } else if (tab === 'public' && publicSec) {
+        publicSec.style.display = 'block';
     } else if (tab === 'settings' && settingsSec) {
         settingsSec.style.display = 'block';
     } else if (tab === 'admin' && adminSec) {
@@ -537,12 +721,14 @@ async function handleUpdatePassword(e) {
 }
 
 window.handleDeleteAccount = async function() {
-    const confirmed = confirm("CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không?\n\nHành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.");
+    const confirmed = window.smpConfirm
+        ? await window.smpConfirm('Xóa tài khoản', 'CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không? Hành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.')
+        : confirm("CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không?\n\nHành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.");
     if (!confirmed) return;
     
     const doubleConfirm = prompt("Vui lòng nhập 'XÓA' để xác nhận xóa tài khoản:");
     if (doubleConfirm !== 'XÓA') {
-        alert("Thao tác đã được hủy.");
+        if (window.smpToast) window.smpToast("Thao tác đã được hủy.", "info"); else alert("Thao tác đã được hủy.");
         return;
     }
     
@@ -555,7 +741,7 @@ window.handleDeleteAccount = async function() {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
-            alert("Tài khoản của bạn đã được xóa thành công.");
+            if (window.smpToast) window.smpToast("Tài khoản của bạn đã được xóa thành công.", "success"); else alert("Tài khoản của bạn đã được xóa thành công.");
             if (window.handleLogout) {
                 window.handleLogout();
             } else {
@@ -565,11 +751,11 @@ window.handleDeleteAccount = async function() {
             }
         } else {
             const data = await res.json().catch(() => ({}));
-            alert("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."));
+            if (window.smpToast) window.smpToast("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."), "error"); else alert("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."));
         }
     } catch (err) {
         console.error("Delete account error:", err);
-        alert("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.");
+        if (window.smpToast) window.smpToast("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.", "error"); else alert("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.");
     }
 };
 
@@ -834,7 +1020,7 @@ function renderAdminModeration(items) {
 }
 
 window.deleteAdminModerationItem = async function(kind, id) {
-    if (!confirm('Xác nhận xóa nội dung này?')) return;
+    if (window.smpConfirm ? !(await window.smpConfirm('Xóa nội dung', 'Xác nhận xóa nội dung này?')) : !confirm('Xác nhận xóa nội dung này?')) return;
     const token = localStorage.getItem('smp_access_token');
     const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
     try {
@@ -848,7 +1034,7 @@ window.deleteAdminModerationItem = async function(kind, id) {
         }
         loadAdminDashboard(true);
     } catch (e) {
-        alert(e.message);
+        if (window.smpToast) window.smpToast(e.message, "error"); else alert(e.message);
     }
 };
 
@@ -970,7 +1156,7 @@ window.openUserInspector = async function(userId) {
         
     } catch (e) {
         console.error("Error opening inspector", e);
-        alert("Có lỗi xảy ra khi tải dữ liệu người dùng.");
+        if (window.smpToast) window.smpToast("Có lỗi xảy ra khi tải dữ liệu người dùng.", "error"); else alert("Có lỗi xảy ra khi tải dữ liệu người dùng.");
     }
 };
 
@@ -1022,14 +1208,14 @@ async function adminPostRequest(endpoint, body) {
             body: JSON.stringify(body)
         });
         if (res.ok) {
-            alert("Thao tác thành công!");
+            if (window.smpToast) window.smpToast("Thao tác thành công!", "success"); else alert("Thao tác thành công!");
             loadAdminDashboard();
             openUserInspector(currentInspectorUserId);
         } else {
             const d = await res.json();
-            alert("Lỗi: " + (d.detail || "Không rõ nguyên nhân."));
+            if (window.smpToast) window.smpToast("Lỗi: " + (d.detail || "Không rõ nguyên nhân."), "error"); else alert("Lỗi: " + (d.detail || "Không rõ nguyên nhân."));
         }
     } catch (e) {
-        alert("Lỗi kết nối.");
+        if (window.smpToast) window.smpToast("Lỗi kết nối.", "error"); else alert("Lỗi kết nối.");
     }
 }
