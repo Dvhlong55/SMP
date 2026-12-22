@@ -1954,6 +1954,25 @@ function initMobileNavSlider() {
         document.head.appendChild(l);
     };
 
+    const showNavSkeleton = () => {
+        let skel = document.getElementById('smp-nav-skeleton');
+        if (!skel) {
+            skel = document.createElement('div');
+            skel.id = 'smp-nav-skeleton';
+            skel.setAttribute('aria-hidden', 'true');
+            skel.innerHTML = [1, 2, 3].map(() => `
+                <div class="smp-skel-card">
+                    <div class="smp-skel-line short"></div>
+                    <div class="smp-skel-line title"></div>
+                    <div class="smp-skel-line med"></div>
+                    <div class="smp-skel-line"></div>
+                </div>
+            `).join('');
+            document.body.appendChild(skel);
+        }
+        requestAnimationFrame(() => skel.classList.add('show'));
+    };
+
     links.forEach((a, idx) => {
         const href = a.getAttribute('href');
         a.addEventListener('touchstart', () => prefetchUrl(href), { passive: true });
@@ -1963,10 +1982,12 @@ function initMobileNavSlider() {
             // Respect auth modal guard on profile tab when logged out
             if (a.id === 'mobile-bottom-profile' && !localStorage.getItem('smp_access_token')) return;
             e.preventDefault();
+            prefetchUrl(href);
             links.forEach((el, i) => el.classList.toggle('active', i === idx));
             moveTo(idx, true);
+            showNavSkeleton();
             sessionStorage.setItem('smp_last_nav_idx', String(idx));
-            setTimeout(() => { window.location.href = href; }, 150);
+            setTimeout(() => { window.location.href = href; }, 190);
         });
     });
 
