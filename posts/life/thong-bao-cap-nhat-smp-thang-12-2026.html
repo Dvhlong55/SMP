@@ -24,15 +24,37 @@
         .side-widget, #left-sidebar-placeholder, .left-sidebar, .mobile-bottom-nav, #smp-fb-fab {
             display: none !important;
         }
-        .main-content-grid, .content-grid, .home-layout, .article-grid {
+        .main-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .main-content-grid, .content-grid, .home-layout, .article-grid, .post-layout-grid, .post-container {
             display: block !important;
             grid-template-columns: 1fr !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
         }
         .main-wrapper main {
-            max-width: 960px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
             width: 100% !important;
+            max-width: 100% !important;
             margin: 0 auto !important;
-            padding: 24px 28px 64px 28px !important;
+            padding: 24px 20px 64px 20px !important;
+            box-sizing: border-box !important;
+        }
+        .main-wrapper main > *,
+        .paper,
+        .smp-post-paper,
+        #smp-comments-wrapper,
+        .smp-comments-section,
+        #smp-comments-container {
+            width: 100% !important;
+            max-width: 820px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
             box-sizing: border-box !important;
         }
     </style>
