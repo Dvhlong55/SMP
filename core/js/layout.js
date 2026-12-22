@@ -1784,10 +1784,9 @@ function initLayout() {
     initDockWave();
 }
 
-// macOS Dock-style cosine proximity wave for topbar & sidebar (desktop pointer only)
+// macOS Dock-style cosine proximity wave for topbar, sidebar & social docks (desktop, iPad & touch drag)
 function initDockWave() {
-    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     function attachWave(containerSel, itemSel, axis) {
         const containers = document.querySelectorAll(containerSel);
@@ -1802,7 +1801,7 @@ function initDockWave() {
                 });
             };
 
-            container.addEventListener('mousemove', (e) => {
+            const applyAt = (clientX, clientY) => {
                 if (rafId) cancelAnimationFrame(rafId);
                 rafId = requestAnimationFrame(() => {
                     const items = Array.from(container.querySelectorAll(itemSel));
@@ -1810,7 +1809,7 @@ function initDockWave() {
                     items.forEach(el => {
                         const rect = el.getBoundingClientRect();
                         const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
-                        const cursor = axis === 'y' ? e.clientY : e.clientX;
+                        const cursor = axis === 'y' ? clientY : clientX;
                         const dist = Math.abs(cursor - center);
                         if (dist < radius) {
                             const c = Math.cos((dist / radius) * (Math.PI / 2));
@@ -1827,12 +1826,16 @@ function initDockWave() {
                         }
                     });
                 });
-            });
+            };
 
-            container.addEventListener('mouseleave', () => {
-                if (rafId) cancelAnimationFrame(rafId);
-                reset();
-            });
+            container.addEventListener('pointermove', (e) => applyAt(e.clientX, e.clientY), { passive: true });
+            container.addEventListener('touchmove', (e) => {
+                const t = e.touches && e.touches[0];
+                if (t) applyAt(t.clientX, t.clientY);
+            }, { passive: true });
+            container.addEventListener('pointerleave', () => { if (rafId) cancelAnimationFrame(rafId); reset(); });
+            container.addEventListener('touchend', () => { if (rafId) cancelAnimationFrame(rafId); reset(); }, { passive: true });
+            container.addEventListener('touchcancel', () => { if (rafId) cancelAnimationFrame(rafId); reset(); }, { passive: true });
         });
     }
 
