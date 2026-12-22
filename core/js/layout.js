@@ -503,7 +503,7 @@
             .mobile-bottom-nav {
                 display: flex;
                 position: fixed;
-                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                bottom: calc(6px + env(safe-area-inset-bottom, 0px));
                 left: 16px;
                 right: 16px;
                 height: 54px;
@@ -518,9 +518,10 @@
                 padding: 0 8px;
                 box-sizing: border-box;
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-                will-change: transform;
-                transform: translateY(0);
+                opacity: 1;
+                transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.2s ease;
+                will-change: transform, opacity;
+                transform: translateY(0) scale(1);
             }
             html.parchment-mode .mobile-bottom-nav {
                 background-color: rgba(255, 253, 247, 0.88);
@@ -534,7 +535,9 @@
             }
 
             .mobile-bottom-nav.bottom-nav-hidden {
-                transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 20px)) !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+                transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 28px)) scale(0.96) !important;
             }
 
             .mobile-bottom-nav a {
