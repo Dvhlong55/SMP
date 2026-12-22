@@ -17,7 +17,6 @@
     <meta name="category-url" content="/pages/toanhoc.html">
     <meta name="subcategory-name" content="VMO">
     <meta name="subcategory-filter" content="vmo">
-    <meta name="solution-submit" content="true">
 
     <script src="/core/js/post-layout.js?v=12"></script>
     <!-- SMP SEO START -->
@@ -44,51 +43,203 @@
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 1</span></h3>
         <p>Với mỗi số thực $x$, kí hiệu $[x]$ là số nguyên lớn nhất không vượt quá $x$ và $\{x\} = x - [x]$. Cho $u_n = \{(45 + \sqrt{2012})^n\}$. Chứng minh dãy $(u_n)$ có giới hạn và tìm giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $x_n = (45 + \sqrt{2012})^n + (45 - \sqrt{2012})^n$ với $n \in \mathbb{N}^*$. Khi khai triển nhị thức Newton, các số hạng chứa $\sqrt{2012}$ với số mũ lẻ sẽ triệt tiêu lẫn nhau, nên $x_n$ luôn là số nguyên.</p>
+                <p>Ta thấy $44^2 = 1936 &lt; 2012 &lt; 2025 = 45^2$, nên $44 &lt; \sqrt{2012} &lt; 45$, suy ra</p>
+                $$0 &lt; 45 - \sqrt{2012} &lt; 1 \implies 0 &lt; (45 - \sqrt{2012})^n &lt; 1 \quad (\forall n \ge 1).$$
+                <p>Từ đó $x_n - 1 &lt; x_n - (45 - \sqrt{2012})^n &lt; x_n$, tức là $x_n - 1 &lt; (45 + \sqrt{2012})^n &lt; x_n$. Vì $x_n$ là số nguyên nên $[(45 + \sqrt{2012})^n] = x_n - 1$.</p>
+                <p>Do đó</p>
+                $$u_n = (45 + \sqrt{2012})^n - (x_n - 1) = 1 - (45 - \sqrt{2012})^n.$$
+                <p>Vì $0 &lt; 45 - \sqrt{2012} &lt; 1$ nên $\lim_{n \to +\infty} (45 - \sqrt{2012})^n = 0$. Vậy dãy $(u_n)$ có giới hạn hữu hạn và $\lim_{n \to +\infty} u_n = 1$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 2</span></h3>
         <p>Cho dãy số $\{a_n\}$ xác định như sau:</p>
         <p>$$\begin{cases} a_1 = 6, \; a_2 = 14 \\ a_{n+2} = 6a_{n+1} - a_n - 24 \cdot (-1)^n, \; n = 1, 2, 3, \dots \end{cases}$$</p>
         <p>Tính giới hạn $\displaystyle \lim_{n \to +\infty} \sum_{k=1}^n \frac{1}{a_k}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Phương trình đặc trưng $\lambda^2 - 6\lambda + 1 = 0$ có hai nghiệm là</p>
+                $$\lambda_1 = 3 + 2\sqrt{2} = (1 + \sqrt{2})^2, \qquad \lambda_2 = 3 - 2\sqrt{2} = (1 - \sqrt{2})^2.$$
+                <p>Ta tìm nghiệm riêng dạng $a_n^{(p)} = C \cdot (-1)^n$. Thay vào hệ thức truy hồi:</p>
+                $$C(-1)^{n+2} = 6C(-1)^{n+1} - C(-1)^n - 24(-1)^n \implies C = -6C - C - 24 \implies C = -3.$$
+                <p>Vậy công thức tổng quát có dạng $a_n = A(3 + 2\sqrt{2})^n + B(3 - 2\sqrt{2})^n - 3(-1)^n$. Thay $n = 1, a_1 = 6$ và $n = 2, a_2 = 14$ ta được hệ:</p>
+                $$\begin{cases} 3(A + B) + 2\sqrt{2}(A - B) + 3 = 6 \\ 17(A + B) + 12\sqrt{2}(A - B) - 3 = 14 \end{cases} \implies A = B = \frac{1}{2}.$$
+                <p>Do đó</p>
+                $$a_n = \frac{1}{2}\left[(1 + \sqrt{2})^{2n} + (1 - \sqrt{2})^{2n}\right] - 3(-1)^n.$$
+                <p>Đặt $b_n = (1 + \sqrt{2})^n + (1 - \sqrt{2})^n$ ($n \ge 0$). Ta có $b_0 = 2, b_1 = 2$ và $b_{n+2} = 2b_{n+1} + b_n$ với mọi $n \ge 0$. Hơn nữa,</p>
+                $$\begin{aligned} b_{n-1} b_{n+1} &= (1 + \sqrt{2})^{2n} + (1 - \sqrt{2})^{2n} + (-1)^{n-1}\left[(1 + \sqrt{2})^2 + (1 - \sqrt{2})^2\right] \\ &= (1 + \sqrt{2})^{2n} + (1 - \sqrt{2})^{2n} - 6(-1)^n = 2a_n, \end{aligned}$$
+                <p>suy ra $a_n = \frac{1}{2} b_{n-1} b_{n+1}$. Dùng $b_{k+1} - b_{k-1} = 2b_k$, ta tách sai phân:</p>
+                $$\frac{1}{a_k} = \frac{2}{b_{k-1} b_{k+1}} = \frac{b_{k+1} - b_{k-1}}{b_{k-1} b_k b_{k+1}} = \frac{1}{b_{k-1} b_k} - \frac{1}{b_k b_{k+1}}.$$
+                <p>Cộng lại từ $k = 1$ đến $n$:</p>
+                $$\sum_{k=1}^n \frac{1}{a_k} = \frac{1}{b_0 b_1} - \frac{1}{b_n b_{n+1}} = \frac{1}{4} - \frac{1}{b_n b_{n+1}}.$$
+                <p>Vì $b_n \to +\infty$ khi $n \to +\infty$ nên $\displaystyle \lim_{n \to +\infty} \sum_{k=1}^n \frac{1}{a_k} = \frac{1}{4}$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3</span></h3>
         <p>Cho số thực $a$ và dãy số thực $\{x_n\}$ xác định bởi:</p>
-        <p>$$x_1 = a, \quad x_{n+1} = \ln(3 + \cos x_n + \sin x_n) - 2008 \text{ với mọi } n = 0, 1, 2, \dots$$</p>
+        <p>$$x_1 = a, \quad x_{n+1} = \ln(3 + \cos x_n + \sin x_n) - 2008 \text{ với mọi } n = 1, 2, 3, \dots$$</p>
         <p>Chứng minh rằng dãy số $\{x_n\}$ có giới hạn hữu hạn khi $n$ tiến đến dương vô cùng.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Xét hàm số $f(x) = \ln(3 + \cos x + \sin x) - 2008$ trên $\mathbb{R}$. Vì $\cos x + \sin x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right) \in [-\sqrt{2}, \sqrt{2}]$, nên $3 + \cos x + \sin x \ge 3 - \sqrt{2} &gt; 0$. Do đó $f$ xác định, khả vi liên tục và bị chặn trên $\mathbb{R}$.</p>
+                <p>Đạo hàm của $f$ là</p>
+                $$f'(x) = \frac{\cos x - \sin x}{3 + \cos x + \sin x} = \frac{\sqrt{2}\sin\left(\frac{\pi}{4} - x\right)}{3 + \sqrt{2}\sin\left(x + \frac{\pi}{4}\right)}.$$
+                <p>Đặt $q = \frac{\sqrt{2}}{3 - \sqrt{2}}$. Vì $2\sqrt{2} &lt; 3$ (do $8 &lt; 9$) nên $0 &lt; q &lt; 1$, và ta có $|f'(x)| \le q &lt; 1$ với mọi $x \in \mathbb{R}$.</p>
+                <p>Xét hàm $g(x) = f(x) - x$. Ta có $g'(x) = f'(x) - 1 \le q - 1 &lt; 0$ nên $g$ nghịch biến ngặt trên $\mathbb{R}$. Mặt khác, do $f(x)$ bị chặn nên $\lim_{x \to -\infty} g(x) = +\infty$ và $\lim_{x \to +\infty} g(x) = -\infty$. Theo tính liên tục, phương trình $f(x) = x$ có duy nhất một nghiệm $c \in \mathbb{R}$.</p>
+                <p>Với mỗi $n \ge 1$, áp dụng định lý Lagrange cho hàm $f$ trên đoạn giữa $x_n$ và $c$, tồn tại $t_n$ ở giữa $x_n$ và $c$ sao cho:</p>
+                $$|x_{n+1} - c| = |f(x_n) - f(c)| = |f'(t_n)| \cdot |x_n - c| \le q |x_n - c|.$$
+                <p>Áp dụng liên tiếp, ta được $|x_n - c| \le q^{n-1} |x_1 - c|$ với mọi $n \ge 1$. Vì $0 &lt; q &lt; 1$ nên $\lim_{n \to +\infty} q^{n-1} = 0$. Theo nguyên lý kẹp, dãy $(x_n)$ có giới hạn hữu hạn và $\lim_{n \to +\infty} x_n = c$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4</span></h3>
         <p>Cho dãy số $(u_n)$ xác định bởi $u_1 = \sqrt{2 - \sqrt{2}}$ và:</p>
         <p>$$u_{n+1} = \sqrt{2 + u_n}, \quad \forall n \ge 1.$$</p>
         <p>Tính giới hạn sau $\displaystyle \lim \left(2^n \sqrt{2 - u_n}\right)$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $u_n = 2a_n$ với mọi $n \ge 1$. Từ $u_{n+1} = \sqrt{2 + u_n}$, ta có $a_n &gt; 0$ và $a_n = 2a_{n+1}^2 - 1$.</p>
+                <p>Chọn $\varphi = \frac{3\pi}{8} \in \left(0, \frac{\pi}{2}\right)$. Ta có</p>
+                $$a_1 = \frac{\sqrt{2 - \sqrt{2}}}{2} = \sqrt{\frac{1 - \cos\frac{\pi}{4}}{2}} = \sin\frac{\pi}{8} = \cos\frac{3\pi}{8} = \cos\varphi.$$
+                <p>Bằng quy nạp, ta chứng minh $a_n = \cos\frac{\varphi}{2^{n-1}}$ với mọi $n \ge 1$. Thật vậy, nếu đúng với $n$ thì</p>
+                $$2a_{n+1}^2 - 1 = \cos\frac{\varphi}{2^{n-1}} = 2\cos^2\frac{\varphi}{2^n} - 1 \implies a_{n+1} = \cos\frac{\varphi}{2^n}$$
+                <p>(do $a_{n+1} &gt; 0$ và $\frac{\varphi}{2^n} \in \left(0, \frac{\pi}{2}\right)$).</p>
+                <p>Đặt $x_n = \frac{\varphi}{2^{n-1}}$, ta có $A_n = 2^n \sqrt{2 - u_n} = 2^n \sqrt{2(1 - \cos x_n)}$. Áp dụng bất đẳng thức $1 - \frac{x^2}{2} \le \cos x \le 1 - \frac{x^2}{2} + \frac{x^4}{24}$ (đúng với mọi $x \in \mathbb{R}$), ta thu được:</p>
+                $$\frac{x_n^2}{2} - \frac{x_n^4}{24} \le 1 - \cos x_n \le \frac{x_n^2}{2}.$$
+                <p>Thay $x_n = \frac{\varphi}{2^{n-1}}$ vào biểu thức $A_n$:</p>
+                $$\sqrt{(2\varphi)^2 - \frac{\varphi^4}{3 \cdot 2^{2n-2}}} \le A_n \le 2\varphi.$$
+                <p>Khi $n \to +\infty$, phần $\frac{\varphi^4}{3 \cdot 2^{2n-2}} \to 0$ nên vế trái tiến về $2\varphi$. Theo nguyên lý kẹp:</p>
+                $$\lim_{n \to +\infty} \left(2^n \sqrt{2 - u_n}\right) = 2\varphi = \frac{3\pi}{4}.$$
+                <p><i>Cách ngắn gọn hơn:</i> $A_n = 2^n \sqrt{2\left(1 - \cos\frac{\varphi}{2^{n-1}}\right)} = 2^{n+1}\sin\frac{\varphi}{2^n} = 2\varphi \cdot \frac{\sin(\varphi/2^n)}{\varphi/2^n} \longrightarrow 2\varphi = \frac{3\pi}{4}$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 5</span></h3>
         <p>Cho dãy số $(u_n)$ xác định bởi $u_0 = 5$ và $u_{n+1} = \dfrac{1}{2}u_n^2 - 4$ với mọi $n \in \mathbb{N}$.</p>
         <p>a) Chứng minh rằng tồn tại vô số $n$ nguyên dương để $u_n > 2020^n$.</p>
         <p>b) Tính $\displaystyle \lim \frac{2^n u_{n+1}}{u_0 u_1 \dots u_n}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Ta có $u_0 = 5$ và $u_{n+1} - u_n = \frac{1}{2}u_n^2 - u_n - 4 = \frac{1}{2}(u_n - 4)(u_n + 2)$. Bằng quy nạp, dễ thấy $u_n \ge 5$ và $u_{n+1} &gt; u_n$ với mọi $n \ge 0$, tức $(u_n)$ là dãy tăng ngặt.</p>
+                <p>Nếu $(u_n)$ bị chặn trên thì nó hội tụ về một giới hạn hữu hạn $L \ge 5$. Chuyển qua giới hạn ta có $L = \frac{1}{2}L^2 - 4 \iff (L - 4)(L + 2) = 0$, mâu thuẫn với $L \ge 5$. Do đó $\lim_{n \to +\infty} u_n = +\infty$.</p>
+                <p>Vì vậy tồn tại $n_0$ sao cho với mọi $n \ge n_0$, ta có $\frac{u_n}{2} - \frac{4}{u_n} &gt; 2021$, kéo theo</p>
+                $$u_{n+1} = u_n\left(\frac{u_n}{2} - \frac{4}{u_n}\right) &gt; 2021 u_n.$$
+                <p>Áp dụng liên tiếp, với mọi $n &gt; n_0$ ta được</p>
+                $$u_n &gt; 2021^{n - n_0} u_{n_0} = u_{n_0} \cdot 2021^{-n_0} \cdot \left(\frac{2021}{2020}\right)^n \cdot 2020^n.$$
+                <p>Vì $\lim_{n \to +\infty} \left(\frac{2021}{2020}\right)^n = +\infty$, nên với mọi $n$ đủ lớn ta đều có $u_n &gt; 2020^n$.</p>
+                <p><b>b)</b> Từ $u_{n+1} = \frac{1}{2}u_n^2 - 4$, ta biến đổi:</p>
+                $$u_{n+1}^2 - 16 = \left(\frac{1}{2}u_n^2 - 4\right)^2 - 16 = \frac{1}{4}u_n^2(u_n^2 - 16).$$
+                <p>Đặt $v_n = u_n^2 - 16 &gt; 0$ (do $u_n \ge 5$). Ta có $\frac{v_{n+1}}{v_n} = \frac{u_n^2}{4}$. Nhân theo vế từ $0$ đến $n$:</p>
+                $$v_{n+1} = v_0 \cdot \frac{u_0^2 u_1^2 \dots u_n^2}{4^{n+1}}.$$
+                <p>Lấy căn bậc hai (do $u_k, v_k &gt; 0$) và rút gọn:</p>
+                $$\frac{2^n \sqrt{u_{n+1}^2 - 16}}{u_0 u_1 \dots u_n} = \frac{\sqrt{v_0}}{2} = \frac{\sqrt{5^2 - 16}}{2} = \frac{3}{2}.$$
+                <p>Do đó</p>
+                $$\frac{2^n u_{n+1}}{u_0 u_1 \dots u_n} = \frac{3}{2} \cdot \frac{1}{\sqrt{1 - \frac{16}{u_{n+1}^2}}}.$$
+                <p>Vì $\lim_{n \to +\infty} u_{n+1} = +\infty$ nên $\displaystyle \lim_{n \to +\infty} \frac{2^n u_{n+1}}{u_0 u_1 \dots u_n} = \frac{3}{2}$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 6</span></h3>
         <p>Xét dãy số $(a_n)$ thỏa mãn $a_1 = \dfrac{1}{2}$ và:</p>
         <p>$$a_{n+1} = \sqrt[3]{3a_{n+1} - a_n}, \quad 0 \le a_n \le 1, \quad \forall n \in \mathbb{N}^*.$$</p>
         <p>Chứng minh rằng dãy $(a_n)$ xác định duy nhất và có giới hạn hữu hạn.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Hệ thức $a_{n+1} = \sqrt[3]{3a_{n+1} - a_n}$ tương đương với $3a_{n+1} - a_{n+1}^3 = a_n$.</p>
+                <p>Xét hàm số $f(x) = 3x - x^3$ trên đoạn $[0, 1]$. Ta có $f'(x) = 3(1 - x^2) &gt; 0$ với mọi $x \in [0, 1)$, nên $f$ liên tục và đồng biến ngặt trên $[0, 1]$. Mặt khác, $f(0) = 0$ và $f(1) = 2$.</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li><b>Tính xác định duy nhất:</b> Với mỗi $a_n \in [0, 1] \subset [0, 2] = [f(0), f(1)]$, phương trình $f(x) = a_n$ có duy nhất một nghiệm $x \in [0, 1]$, chính là $a_{n+1}$. Vì $a_1 = \frac{1}{2} \in [0, 1]$, theo quy nạp dãy $(a_n)$ xác định duy nhất và $0 \le a_n \le 1$ với mọi $n \ge 1$.</li>
+                    <li><b>Tính hội tụ:</b> Với mọi $x \in [0, 1]$, ta có $f(x) - x = x(2 - x^2) \ge 0$, tức $f(x) \ge x$. Do đó $a_n = f(a_{n+1}) \ge a_{n+1}$ với mọi $n \ge 1$. Dãy $(a_n)$ giảm và bị chặn dưới bởi $0$, nên có giới hạn hữu hạn $L \in [0, 1]$. (Hơn nữa, cho $n \to +\infty$ ta được $L^3 - 2L = 0 \implies L = 0$.)</li>
+                </ul>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 7</span></h3>
         <p>Cho dãy số $(u_n)$ xác định bởi $u_1 = \dfrac{\sqrt{3}}{3}$ và:</p>
         <p>$$u_{n+1} = \frac{\sqrt{u_n^2 + 1} - 1}{u_n}, \quad \forall n \ge 1.$$</p>
         <p>a) Chứng minh rằng dãy số $(u_n)$ bị chặn. Tính $\lim u_n$.</p>
         <p>b) Chứng minh $\dfrac{1}{u_1} + \dfrac{1}{u_2} + \dots + \dfrac{1}{u_{2019}} < 2^{2020}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Ta có $u_1 = \frac{\sqrt{3}}{3} = \tan\frac{\pi}{6}$. Với mỗi $\theta \in \left(0, \frac{\pi}{2}\right)$, biến đổi lượng giác:</p>
+                $$\frac{\sqrt{\tan^2\theta + 1} - 1}{\tan\theta} = \frac{\frac{1}{\cos\theta} - 1}{\frac{\sin\theta}{\cos\theta}} = \frac{1 - \cos\theta}{\sin\theta} = \frac{2\sin^2\frac{\theta}{2}}{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}} = \tan\frac{\theta}{2}.$$
+                <p>Bằng quy nạp, suy ra $u_n = \tan\frac{\pi}{3 \cdot 2^n}$ với mọi $n \ge 1$. Do $0 &lt; \frac{\pi}{3 \cdot 2^n} \le \frac{\pi}{6}$ nên $0 &lt; u_n \le \frac{\sqrt{3}}{3}$, tức dãy $(u_n)$ bị chặn. Ngoài ra, khi $n \to +\infty$ thì $\frac{\pi}{3 \cdot 2^n} \to 0$, nên $\lim_{n \to +\infty} u_n = \tan 0 = 0$.</p>
+                <p><b>b)</b> Dùng bất đẳng thức $\tan x &gt; x$ với mọi $x \in \left(0, \frac{\pi}{2}\right)$, ta có:</p>
+                $$\frac{1}{u_k} = \frac{1}{\tan\left(\frac{\pi}{3 \cdot 2^k}\right)} &lt; \frac{3 \cdot 2^k}{\pi} &lt; 2^k \quad (\text{vì } \pi &gt; 3).$$
+                <p>Cộng lại từ $k = 1$ đến $2019$:</p>
+                $$\frac{1}{u_1} + \frac{1}{u_2} + \dots + \frac{1}{u_{2019}} &lt; 2 + 2^2 + \dots + 2^{2019} = 2^{2020} - 2 &lt; 2^{2020}.$$
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 8</span></h3>
         <p>Cho hai dãy số $(x_n)$ và $(y_n)$ xác định như sau:</p>
         <p>$$\begin{cases} x_1 = y_1 = \sqrt{3} \\ x_{n+1} = x_n + \sqrt{1 + x_n^2} \\ y_{n+1} = \dfrac{y_n}{1 + \sqrt{1 + y_n^2}}, \quad \forall n \ge 1. \end{cases}$$</p>
         <p>Tìm công thức tổng quát của $(x_n)$ và $(y_n)$. Tính $\lim y_n$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li><b>Công thức tổng quát của $(x_n)$:</b> Ta có $x_1 = \sqrt{3} = \cot\frac{\pi}{6}$. Với mỗi $\theta \in \left(0, \frac{\pi}{2}\right)$:
+                    $$\cot\theta + \sqrt{1 + \cot^2\theta} = \frac{\cos\theta + 1}{\sin\theta} = \frac{2\cos^2\frac{\theta}{2}}{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}} = \cot\frac{\theta}{2}.$$
+                    Bằng quy nạp, suy ra $x_n = \cot\frac{\pi}{3 \cdot 2^n}$ với mọi $n \ge 1$.</li>
+                    <li><b>Công thức tổng quát của $(y_n)$:</b> Nhân lượng liên hợp, ta có
+                    $$y_{n+1} = \frac{y_n}{1 + \sqrt{1 + y_n^2}} = \frac{\sqrt{1 + y_n^2} - 1}{y_n}.$$
+                    Ta có $y_1 = \sqrt{3} = \tan\frac{\pi}{3}$. Tương tự Bài 7, với $\theta \in \left(0, \frac{\pi}{2}\right)$ ta có $\frac{\sqrt{1 + \tan^2\theta} - 1}{\tan\theta} = \tan\frac{\theta}{2}$. Bằng quy nạp, suy ra $y_n = \tan\frac{\pi}{3 \cdot 2^{n-1}}$ với mọi $n \ge 1$.</li>
+                    <li><b>Tính $\lim y_n$:</b> Vì $\frac{\pi}{3 \cdot 2^{n-1}} \to 0$ khi $n \to +\infty$, nên $\lim_{n \to +\infty} y_n = \tan 0 = 0$.</li>
+                </ul>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 9</span></h3>
         <p>a) Cho dãy số $(a_n)$ xác định bởi $a_n = \ln(2n^2 + 1) - \ln(n^2 + n + 1)$, với $n = 1, 2, \dots$. Chứng minh rằng chỉ có hữu hạn số $n$ sao cho $\{a_n\} < \dfrac{1}{2}$.</p>
         <p>b) Cho dãy số $(b_n)$ xác định bởi $b_n = \ln(2n^2 + 1) + \ln(n^2 + n + 1)$, với $n = 1, 2, \dots$. Chứng minh rằng tồn tại vô hạn số $n$ sao cho $\{b_n\} < \dfrac{1}{2016}$.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Ta có $a_n = \ln\frac{2n^2 + 1}{n^2 + n + 1}$, nên $\lim_{n \to +\infty} a_n = \ln 2$. Vì $e \approx 2{,}718 &lt; 4$ nên $\sqrt{e} &lt; 2 &lt; e$, suy ra $\frac{1}{2} &lt; \ln 2 &lt; 1$. Chọn $\varepsilon = \min\left(\ln 2 - \frac{1}{2},\; 1 - \ln 2\right) &gt; 0$. Theo định nghĩa giới hạn, tồn tại $n_0$ sao cho với mọi $n \ge n_0$:</p>
+                $$|a_n - \ln 2| &lt; \varepsilon \implies \frac{1}{2} &lt; a_n &lt; 1.$$
+                <p>Khi đó $\{a_n\} = a_n &gt; \frac{1}{2}$ với mọi $n \ge n_0$. Vậy chỉ có hữu hạn số $n$ (nhiều nhất là $n_0 - 1$) thỏa mãn $\{a_n\} &lt; \frac{1}{2}$.</p>
+                <p><b>b)</b> Giả sử phản chứng chỉ có hữu hạn số $n$ để $\{b_n\} &lt; \frac{1}{2016}$. Khi đó tồn tại $n_0$ sao cho $\{b_n\} \ge \frac{1}{2016}$ với mọi $n \ge n_0$. Ta có</p>
+                $$b_{n+1} - b_n = \ln\frac{(2(n+1)^2 + 1)((n+1)^2 + (n+1) + 1)}{(2n^2 + 1)(n^2 + n + 1)} \xrightarrow{n \to +\infty} \ln 1 = 0.$$
+                <p>Mặt khác, $(b_n)$ tăng ngặt và $\lim_{n \to +\infty} b_n = +\infty$. Chọn $n_1 \ge n_0$ sao cho với mọi $n \ge n_1$, ta có $0 &lt; b_{n+1} - b_n &lt; \frac{1}{2016}$.</p>
+                <p>Khi đó với mọi $n \ge n_1$, ta khẳng định $[b_{n+1}] = [b_n]$. Thật vậy, vì $b_{n+1} &gt; b_n$ nên $[b_{n+1}] \ge [b_n]$. Nếu $[b_{n+1}] \ge [b_n] + 1$ thì do $\{b_{n+1}\} \ge \frac{1}{2016}$ và $\{b_n\} &lt; 1$:</p>
+                $$b_{n+1} - b_n = \big([b_{n+1}] - [b_n]\big) + \{b_{n+1}\} - \{b_n\} &gt; 1 + \frac{1}{2016} - 1 = \frac{1}{2016},$$
+                <p>mâu thuẫn với cách chọn $n_1$. Suy ra $[b_n] = [b_{n_1}]$ với mọi $n \ge n_1$, kéo theo $b_n &lt; [b_{n_1}] + 1$, mâu thuẫn với $\lim_{n \to +\infty} b_n = +\infty$. Vậy tồn tại vô hạn $n$ sao cho $\{b_n\} &lt; \frac{1}{2016}$.</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 10</span></h3>
         <p>Cho dãy số $(u_n)$ xác định bởi công thức:</p>
         <p>$$u_1 = 2; \quad u_{n+1} = \begin{cases} \sqrt{u_n + 3} - \dfrac{(2n + 3)u_n - n + 2022}{n + 2023}, & \text{nếu } u_n \le 1 \\ u_n + \dfrac{n}{u_n}, & \text{nếu } u_n > 1 \end{cases}, \quad \forall n = 1, 2, 3, \dots$$</p>
         <p>Chứng minh rằng dãy số $\left(\dfrac{u_n}{n}\right)$ có giới hạn hữu hạn và tính giới hạn đó.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Ta có $u_1 = 2 &gt; 1$. Nếu $u_n &gt; 1$ thì $u_{n+1} = u_n + \frac{n}{u_n} &gt; u_n &gt; 1$ (vì $n \ge 1$). Theo quy nạp, $u_n &gt; 1$ với mọi $n \ge 1$, nên nhánh $u_n \le 1$ không bao giờ xảy ra. Dãy số thực chất chỉ là:</p>
+                $$u_1 = 2, \qquad u_{n+1} = u_n + \frac{n}{u_n} \quad (\forall n \ge 1).$$
+                <p>Bình phương hai vế ta được $u_{n+1}^2 = u_n^2 + 2n + \frac{n^2}{u_n^2}$.</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li><b>Chặn dưới:</b> Từ $u_{k+1}^2 &gt; u_k^2 + 2k$, cộng từ $k = 1$ đến $n - 1$ (với $n \ge 2$):
+                    $$u_n^2 &gt; u_1^2 + 2\sum_{k=1}^{n-1} k = 4 + n(n - 1) &gt; n(n - 1).$$</li>
+                    <li><b>Chặn trên:</b> Với mọi $k \ge 2$, dùng chặn dưới trên ta có $\frac{k^2}{u_k^2} &lt; \frac{k^2}{k(k - 1)} = \frac{k}{k - 1} \le 2$. Tính được $u_2 = 2 + \frac{1}{2} = \frac{5}{2} \implies u_2^2 = \frac{25}{4}$. Cộng hệ thức $u_{k+1}^2 &lt; u_k^2 + 2k + 2$ từ $k = 2$ đến $n - 1$ (với $n \ge 3$):
+                    $$u_n^2 &lt; \frac{25}{4} + \big(n(n - 1) - 2\big) + 2(n - 2) = n^2 + n + \frac{1}{4}.$$</li>
+                </ul>
+                <p>Từ hai đánh giá trên, với mọi $n \ge 3$:</p>
+                $$\sqrt{1 - \frac{1}{n}} &lt; \frac{u_n}{n} &lt; \sqrt{1 + \frac{1}{n} + \frac{1}{4n^2}}.$$
+                <p>Theo nguyên lý kẹp, dãy $\left(\frac{u_n}{n}\right)$ có giới hạn hữu hạn và $\displaystyle \lim_{n \to +\infty} \frac{u_n}{n} = 1$.</p>
+            </div>
+        </details>
     </div>
 </body>
 </html>
