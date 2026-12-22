@@ -587,7 +587,7 @@
     document.head.appendChild(styleEl);
 
     const STORAGE_KEY  = 'smp-sidebar-collapsed';
-    const isInitialCollapsed = localStorage.getItem(STORAGE_KEY) === 'true';
+    const isInitialCollapsed = localStorage.getItem(STORAGE_KEY) !== 'false';
     if (isInitialCollapsed) {
         document.documentElement.classList.add('sidebar-collapsed');
     }
@@ -1134,8 +1134,8 @@
             }
         }
 
-        // Restore state on load — không kích hoạt animation
-        const savedCollapsed = localStorage.getItem(STORAGE_KEY) === 'true';
+        // Restore state on load — default collapsed for new visitors, no animation
+        const savedCollapsed = localStorage.getItem(STORAGE_KEY) !== 'false';
         setCollapsed(savedCollapsed, false);
 
         toggleBtn.addEventListener('click', function() {

@@ -452,6 +452,12 @@ html.sidebar-collapsed .main-wrapper {
 }
 
 /* === TOPBAR === */
+/* Reset outer viewport margin so sticky .topbar never shifts vertically (-16px bug) */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
 #topbar-placeholder {
     background-color: var(--topbar-bg);
     border-bottom: 1px solid rgba(128,128,128,0.15);
