@@ -2736,8 +2736,8 @@ if (document.readyState === 'loading') {
             curMain.className = newMain.className;
             curMain.innerHTML = newMain.innerHTML;
 
-            // Sync page-specific modals/overlays placed directly under <body> (e.g. forum/profile modals)
-            document.querySelectorAll('[data-pjax-extra="1"]').forEach(el => el.remove());
+            // Remove any stray page-specific modals left on <body> (including ones from initial hard load)
+            document.querySelectorAll('[data-pjax-extra="1"], .history-modal-overlay, #edit-reply-modal, #history-modal, #streak-guide-modal, #admin-inspector-modal').forEach(el => el.remove());
             Array.from(newDoc.body.children).forEach(child => {
                 if (child.tagName !== 'DIV') return;
                 const cid = child.id || '';
