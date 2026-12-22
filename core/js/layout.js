@@ -2489,9 +2489,17 @@ if (document.readyState === 'loading') {
         if (initialStylesTagged) return;
         initialStylesTagged = true;
         document.head.querySelectorAll('style').forEach(st => {
-            if (st.id) return; // keep layout.js / math-bg / mathjax / runtime styles with IDs
+            if (st.id) return;
             const txt = st.textContent || '';
-            if (txt.includes('topbar-sidebar-toggle') || txt.includes('smp-math-bg') || txt.includes('MJX-')) return;
+            if (
+                txt.includes('topbar') ||
+                txt.includes('sidebar') ||
+                txt.includes('mobile-bottom-nav') ||
+                txt.includes('smp-math-bg') ||
+                txt.includes('auth-modal') ||
+                txt.includes('MJX-') ||
+                txt.includes('smp-')
+            ) return;
             st.setAttribute('data-pjax-style', '1');
         });
     }
@@ -2552,16 +2560,36 @@ if (document.readyState === 'loading') {
     }
 
     function ensureStylesheets(newDoc) {
-        const existingHrefs = new Set(
-            Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'))
+        const isGlobalSheet = (href) => {
+            const l = (href || '').toLowerCase();
+            return l.includes('shared.css') || l.includes('fonts.googleapis.com');
+        };
+        const targetBases = new Set(
+            Array.from(newDoc.head.querySelectorAll('link[rel="stylesheet"]'))
                 .map(l => (l.getAttribute('href') || '').split('?')[0].toLowerCase())
+                .filter(Boolean)
         );
+        // Disable page-specific stylesheets from previous page to prevent !important CSS leaks
+        document.head.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            if (!href || isGlobalSheet(href)) return;
+            const base = href.split('?')[0].toLowerCase();
+            link.disabled = !targetBases.has(base);
+        });
+        const existingMap = new Map();
+        document.head.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
+            const base = (l.getAttribute('href') || '').split('?')[0].toLowerCase();
+            if (base) existingMap.set(base, l);
+        });
         const waits = [];
         newDoc.head.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
             const href = link.getAttribute('href');
             if (!href) return;
             const base = href.split('?')[0].toLowerCase();
-            if (existingHrefs.has(base)) return;
+            if (existingMap.has(base)) {
+                existingMap.get(base).disabled = false;
+                return;
+            }
             const el = document.createElement('link');
             el.rel = 'stylesheet';
             el.href = href;
@@ -2571,7 +2599,7 @@ if (document.readyState === 'loading') {
                 setTimeout(resolve, 350);
             }));
             document.head.appendChild(el);
-            existingHrefs.add(base);
+            existingMap.set(base, el);
         });
         return Promise.all(waits);
     }
