@@ -792,6 +792,7 @@
     const leftTagsEl = document.getElementById('left-sidebar-placeholder');
     const mainEl = document.querySelector('main');
 
+    if (typeof LEFT_TAGS_HTML !== 'undefined') window._smpLeftTagsHtml = LEFT_TAGS_HTML;
     if (sidebarEl) sidebarEl.outerHTML = SIDEBAR_HTML;
     if (topbarEl)  topbarEl.outerHTML  = TOPBAR_HTML;
     if (leftTagsEl && typeof LEFT_TAGS_HTML !== 'undefined') leftTagsEl.outerHTML = LEFT_TAGS_HTML;
@@ -2734,6 +2735,27 @@ if (document.readyState === 'loading') {
             // Swap ONLY <main> content — .topbar, #main-sidebar, .mobile-bottom-nav & canvas stay 100% mounted!
             curMain.className = newMain.className;
             curMain.innerHTML = newMain.innerHTML;
+
+            // Sync page-specific modals/overlays placed directly under <body> (e.g. forum/profile modals)
+            document.querySelectorAll('[data-pjax-extra="1"]').forEach(el => el.remove());
+            Array.from(newDoc.body.children).forEach(child => {
+                if (child.tagName !== 'DIV') return;
+                const cid = child.id || '';
+                if (cid === 'sidebar-placeholder' || cid === 'smp-splash-screen' || cid === 'main-sidebar' || child.classList.contains('main-wrapper')) return;
+                if (cid && document.getElementById(cid)) return;
+                const clone = child.cloneNode(true);
+                clone.setAttribute('data-pjax-extra', '1');
+                document.body.appendChild(clone);
+            });
+
+            // Re-hydrate left sub-sidebar (#left-sidebar-placeholder) & Home Manim logo (#smp-logo-canvas)
+            const newLeftTags = curMain.querySelector('#left-sidebar-placeholder');
+            if (newLeftTags && window._smpLeftTagsHtml) {
+                newLeftTags.outerHTML = window._smpLeftTagsHtml;
+            }
+            if (curMain.querySelector('#smp-logo-canvas') && typeof window.runManimLogic === 'function') {
+                window.runManimLogic();
+            }
 
             // Ensure topbar & pill nav are visible at top of new page
             const tb = document.querySelector('.topbar');
