@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: 'Trang cá nhân công khai',
+        date: 'December 22, 2026',
+        url: '/posts/life/thong-bao-trang-ca-nhan-cong-khai.html',
+        tags: ['Cập nhật'],
+        page: 'SMP'
+    },
+    {
         title: 'Một chút cập nhật mới cho smp-math',
         date: 'December 22, 2026',
         url: '/posts/life/thong-bao-cap-nhat-smp-thang-12-2026.html',
