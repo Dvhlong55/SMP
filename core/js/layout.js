@@ -516,7 +516,7 @@
                 padding: 0 8px;
                 box-sizing: border-box;
                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-                transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+                transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
                 will-change: transform;
                 transform: translate3d(0, 0, 0);
             }
@@ -533,7 +533,7 @@
 
             .mobile-bottom-nav.bottom-nav-hidden {
                 pointer-events: none !important;
-                transform: translate3d(0, calc(100% + env(safe-area-inset-bottom, 0px) + 20px), 0) !important;
+                transform: translate3d(0, 140%, 0) !important;
             }
 
             .mobile-bottom-nav a {
