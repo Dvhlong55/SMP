@@ -157,6 +157,14 @@ window.smpInitProfile = async function () {
             }
         });
     }
+    const badgeModal = document.getElementById('badge-guide-modal');
+    if (badgeModal) {
+        badgeModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                window.toggleBadgeGuide();
+            }
+        });
+    }
 
     // Load & bind Public Profile / Privacy settings
     const pubLink = document.getElementById('prof-public-link');
@@ -190,6 +198,58 @@ window.smpInitProfile = async function () {
             }
         }
     } catch (e) {}
+};
+
+window.toggleBadgeGuide = function () {
+    const modal = document.getElementById('badge-guide-modal');
+    const body = document.getElementById('badge-guide-content');
+    if (!modal || !body) return;
+    if (modal.style.display === 'flex') {
+        modal.style.display = 'none';
+        return;
+    }
+    const groups = [
+        {
+            name: 'Vai trò hệ thống',
+            items: [
+                ['SMP Admin', 'Quản trị và vận hành hệ thống SMP.', '#b91c1c', 'rgba(185,28,28,0.12)'],
+                ['Ban chuyên môn', 'Duyệt lời giải và giữ chất lượng học thuật.', '#b45309', 'rgba(180,83,9,0.12)'],
+                ['WikiMath', 'Thành viên xây dựng hệ thống kiến thức WikiMath.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)'],
+                ['Thành viên', 'Thành viên chính thức đồng hành cùng SMP.', 'var(--text-muted)', 'rgba(128,128,128,0.12)']
+            ]
+        },
+        {
+            name: 'Đóng góp & Kỷ luật',
+            items: [
+                ['Người khởi xướng', 'Đăng chủ đề đầu tiên trên Diễn đàn Toán học.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)'],
+                ['Cây bút lời giải', 'Có từ 10 lời giải được Ban chuyên môn duyệt.', '#b45309', 'rgba(180,83,9,0.12)'],
+                ['Bền bỉ 30 ngày', 'Duy trì chuỗi học tập liên tục 30 ngày trên SMP.', '#d97706', 'rgba(217,119,6,0.12)'],
+                ['Trăm điểm đầu tiên', 'Cán mốc 100 điểm đóng góp cộng đồng.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)']
+            ]
+        },
+        {
+            name: 'Cuộc thi & Sự kiện SMP',
+            items: [
+                ['Quán quân SMP', 'Hạng Nhất trong cuộc thi / sự kiện do SMP tổ chức.', '#b45309', 'rgba(245,158,11,0.16)'],
+                ['Á quân SMP', 'Hạng Nhì trong cuộc thi / sự kiện do SMP tổ chức.', '#64748b', 'rgba(148,163,184,0.18)'],
+                ['Quý quân SMP', 'Hạng Ba trong cuộc thi / sự kiện do SMP tổ chức.', '#9a3412', 'rgba(194,65,12,0.14)'],
+                ['Khai phá Thách thức', 'Giải xuất sắc bộ bài Thách thức Toán học SMP.', '#7c3aed', 'rgba(124,58,237,0.14)']
+            ]
+        }
+    ];
+    body.innerHTML = groups.map(g => `
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin:14px 0 8px 0;">${g.name}</div>
+        ${g.items.map(([label, desc, col, bg]) => `
+            <div style="display:flex; align-items:center; gap:12px; padding:9px 10px; border-radius:10px; border:1px solid rgba(128,128,128,0.14); margin-bottom:7px;">
+                <span style="width:10px; height:10px; border-radius:50%; background:${col}; box-shadow:0 0 0 5px ${bg}; flex-shrink:0; margin:0 6px;"></span>
+                <div>
+                    <div style="font-size:0.82rem; font-weight:600; color:var(--text-dark);">${label}</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${desc}</div>
+                </div>
+            </div>
+        `).join('')}
+    `).join('');
+    modal.style.display = 'flex';
 };
 
 window.handleSavePrivacy = async function () {
