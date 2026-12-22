@@ -199,7 +199,16 @@
             ? '<span class="up-private-pill" title="Trang cá nhân riêng tư" aria-label="Trang cá nhân riêng tư"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>'
             : '';
 
-        const avatarBadgeObj = data.avatarBadge && BADGE_MAP[data.avatarBadge] ? BADGE_MAP[data.avatarBadge] : null;
+        const BADGE_PRIORITY = [
+            'champion_gold', 'podium_silver', 'podium_bronze',
+            'admin', 'specialist', 'wikimath', 'challenge_master',
+            'solver_10', 'streak_30', 'top_100', 'first_thread'
+        ];
+        let resolvedAvatarId = data.avatarBadge && BADGE_MAP[data.avatarBadge] ? data.avatarBadge : '';
+        if (!resolvedAvatarId && earnedIds.length > 0) {
+            resolvedAvatarId = BADGE_PRIORITY.find(id => earnedIds.includes(id)) || '';
+        }
+        const avatarBadgeObj = resolvedAvatarId && BADGE_MAP[resolvedAvatarId] ? BADGE_MAP[resolvedAvatarId] : null;
         const avatarInner = avatarBadgeObj
             ? avatarBadgeObj.svg.replace('width="14"', 'width="28"').replace('height="14"', 'height="28"').replace('width="13"', 'width="26"').replace('height="13"', 'height="26"')
             : initial;
