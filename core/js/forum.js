@@ -860,7 +860,7 @@ async function openThread(threadId, skipPushState = false) {
         if (replies.length === 0) {
             repliesList.innerHTML = '<div style="color:var(--text-muted); font-style:italic; text-align:center; padding:20px;">Chưa có bình luận nào. Hãy là người đầu tiên!</div>';
         } else {
-            const renderReplyNode = (r, rootParentId) => {
+            const renderReplyNode = (r, rootParentId, childrenHtml) => {
                 const isCuratedReply = !!curated;
                 const isExactReplyAuthor = !!(currentUser && currentUser === r.author_name);
                 const isAdmin = !!(currentUser && currentUser.toUpperCase() === 'SMP');
@@ -868,13 +868,14 @@ async function openThread(threadId, skipPushState = false) {
                 const canDeleteReply = isExactReplyAuthor || isAdmin;
                 const canLikeReply = !isExactReplyAuthor && !!token;
                 const hasMore = canEditReply || canDeleteReply || (r.editHistory && r.editHistory.length > 0);
+                const isChild = r.id !== rootParentId;
 
                 const approvedBadge = r.isApproved
                     ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.75rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${r.approvedPoints ? ` (+${r.approvedPoints}đ)` : ''}</span>`
                     : '';
 
                 return `
-                    <div class="post-card reply" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
+                    <div class="post-card reply${isChild ? ' reply-child' : ''}" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
                         <div class="post-meta" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
                                 <span class="post-author">${escapeHTML(r.author_name)}</span>
@@ -906,6 +907,7 @@ async function openThread(threadId, skipPushState = false) {
                             })() : ''}
                             <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" data-parent="${rootParentId}" onclick="replyToUser(this.dataset.author, this.dataset.parent)" title="Trả lời" aria-label="Trả lời" style="line-height:1; display:inline-flex; align-items:center; justify-content:center;">↳</button>
                         </div>` : ''}
+                        ${childrenHtml || ''}
                     </div>
                 `;
             };
@@ -920,8 +922,8 @@ async function openThread(threadId, skipPushState = false) {
             });
             repliesList.innerHTML = topLevel.map(r => {
                 const kids = childrenByParent[r.id] || [];
-                const kidsHtml = kids.length ? `<div class="reply-children">${kids.map(k => renderReplyNode(k, r.id)).join('')}</div>` : '';
-                return renderReplyNode(r, r.id) + kidsHtml;
+                const kidsHtml = kids.length ? `<div class="reply-children">${kids.map(k => renderReplyNode(k, r.id, '')).join('')}</div>` : '';
+                return renderReplyNode(r, r.id, kidsHtml);
             }).join('');
         }
 

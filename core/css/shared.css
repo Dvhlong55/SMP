@@ -2706,16 +2706,44 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
 .smp-more-item.danger {
     color: #e74c3c;
 }
+/* Continuous | and |_ tree connectors inside parent reply block (no boxes on children) */
 .reply-children {
-    margin-left: 26px;
-    padding-left: 14px;
-    border-left: 2px solid var(--border-light);
+    margin-top: 10px;
+    margin-left: 10px;
+    padding-left: 18px;
+    position: relative;
 }
-@media (max-width: 768px) {
-    .reply-children {
-        margin-left: 14px;
-        padding-left: 12px;
-    }
+.post-card.reply.reply-child {
+    position: relative;
+    border: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 8px 0 6px 0 !important;
+    margin: 0 !important;
+}
+.post-card.reply.reply-child::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--border-light);
+}
+.post-card.reply.reply-child::after {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 18px;
+    width: 12px;
+    height: 1.5px;
+    background: var(--border-light);
+}
+.post-card.reply.reply-child:last-child::before {
+    bottom: auto;
+    height: 19px;
 }
 #smp-toast {
     position: fixed;
