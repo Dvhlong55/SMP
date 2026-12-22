@@ -1808,24 +1808,35 @@ function initDockWave() {
         if (!containers.length) return;
         containers.forEach(container => {
             let rafId = null;
+            let cachedItems = [];
+            let cachedCenters = [];
 
-            const reset = () => {
-                container.querySelectorAll(itemSel).forEach(el => {
-                    el.style.transform = '';
-                    el.classList.remove('dock-active');
+            const cacheLayout = () => {
+                cachedItems = Array.from(container.querySelectorAll(itemSel));
+                cachedCenters = cachedItems.map(el => {
+                    const rect = el.getBoundingClientRect();
+                    return axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
                 });
             };
 
+            const reset = () => {
+                cachedItems.forEach(el => {
+                    el.style.transform = '';
+                    el.classList.remove('dock-active');
+                });
+                cachedItems = [];
+                cachedCenters = [];
+            };
+
             const applyAt = (clientX, clientY) => {
+                if (!cachedItems.length) cacheLayout();
                 if (rafId) cancelAnimationFrame(rafId);
                 rafId = requestAnimationFrame(() => {
-                    const items = Array.from(container.querySelectorAll(itemSel));
                     const radius = axis === 'y' ? 72 : 68;
-                    items.forEach(el => {
-                        const rect = el.getBoundingClientRect();
-                        const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
-                        const cursor = axis === 'y' ? clientY : clientX;
-                        const dist = Math.abs(cursor - center);
+                    const cursor = axis === 'y' ? clientY : clientX;
+                    for (let i = 0; i < cachedItems.length; i++) {
+                        const el = cachedItems[i];
+                        const dist = Math.abs(cursor - cachedCenters[i]);
                         if (dist < radius) {
                             const c = Math.cos((dist / radius) * (Math.PI / 2));
                             const t = c * c;
@@ -1839,10 +1850,12 @@ function initDockWave() {
                             el.classList.remove('dock-active');
                             el.style.transform = '';
                         }
-                    });
+                    }
                 });
             };
 
+            container.addEventListener('pointerenter', cacheLayout, { passive: true });
+            container.addEventListener('touchstart', cacheLayout, { passive: true });
             container.addEventListener('pointermove', (e) => applyAt(e.clientX, e.clientY), { passive: true });
             container.addEventListener('touchmove', (e) => {
                 const t = e.touches && e.touches[0];

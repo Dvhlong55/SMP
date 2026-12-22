@@ -2382,7 +2382,17 @@ body.embed-mode .main-content-layout {
     }
 }
 
+/* Native smooth cross-fade transitions between MPA pages */
+@view-transition {
+    navigation: auto;
+}
+
 /* Keep reaction counts stored in backend, hide numeric badge in UI for now */
+.smp-react-trigger {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
 .smp-react-trigger > span {
     display: none !important;
 }
