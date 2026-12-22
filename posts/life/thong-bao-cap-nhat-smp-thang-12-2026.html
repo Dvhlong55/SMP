@@ -21,13 +21,19 @@
     <script src="/core/js/post-layout.js?v=12"></script>
     <style>
         /* Keep topbar & main .sidebar; hide category stats widget (.side-widget), bottom nav and floating FAB */
-        .side-widget, #left-sidebar-placeholder, .mobile-bottom-nav, #smp-fb-fab {
+        .side-widget, #left-sidebar-placeholder, .left-sidebar, .mobile-bottom-nav, #smp-fb-fab {
             display: none !important;
         }
+        .main-content-grid, .content-grid, .home-layout, .article-grid {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+        }
         .main-wrapper main {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 24px 20px 64px 20px;
+            max-width: 960px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            padding: 24px 28px 64px 28px !important;
+            box-sizing: border-box !important;
         }
     </style>
     <!-- SMP SEO START -->
