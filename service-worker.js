@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'smp-cache-v320';
+﻿const CACHE_NAME = 'smp-cache-v330';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -7,6 +7,8 @@ const urlsToCache = [
   '/pages/khampha.html',
   '/pages/nonmath.html',
   '/pages/forum.html',
+  '/pages/profile.html',
+  '/pages/roadmap.html',
   '/pages/saved.html',
   '/pages/vetoi.html',
   '/pages/auth.html',
@@ -23,77 +25,54 @@ const urlsToCache = [
   '/core/image/favicon.png',
   '/core/image/favicon-192.png',
   '/core/image/favicon-512.png',
-  '/core/image/image_49b1a4.png',
-  '/core/image/mobile_demo.png'
+  '/core/image/image_49b1a4.png'
 ];
 
 self.addEventListener('install', event => {
-  // Bỏ qua chờ để kích hoạt Service Worker mới ngay lập tức
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
 });
 
 self.addEventListener('fetch', event => {
-  // Chỉ xử lý yêu cầu GET
-  if (event.request.method !== 'GET') {
-    return;
-  }
+  if (event.request.method !== 'GET') return;
 
-  // Bỏ qua các yêu cầu gọi API động hoặc các request đến origin khác (như API backend trên Render)
   const url = new URL(event.request.url);
-  if (url.pathname.includes('/api/') || url.origin !== self.location.origin) {
-    return;
-  }
+  if (url.pathname.includes('/api/') || url.origin !== self.location.origin) return;
+  if (!event.request.url.startsWith('http')) return;
 
-  // Chỉ xử lý các giao thức http hoặc https (tránh các lỗi từ chrome-extension://, ws://, ...)
-  if (!event.request.url.startsWith('http')) {
-    return;
-  }
-
-  // Chiến lược: Network First, Fallback to Cache
+  // Safe Network-First with cache fallback (always fresh after deploy, offline-capable)
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // Cập nhật lại cache với dữ liệu mới nhất
         if (response && response.status === 200 && response.type === 'basic') {
-            const responseClone = response.clone();
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(event.request, responseClone);
-            });
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
         }
         return response;
       })
-      .catch(error => {
-        // Nếu rớt mạng, lấy từ cache
-        return caches.match(event.request).then(cachedResponse => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          // Nếu không có trong cache, ném lỗi để trình duyệt xử lý lỗi mạng tự nhiên
+      .catch(error =>
+        caches.match(event.request).then(cached => {
+          if (cached) return cached;
           throw error;
-        });
-      })
+        })
+      )
   );
 });
 
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
-  // Take control of all clients immediately
   event.waitUntil(clients.claim());
   event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
+    caches.keys().then(cacheNames =>
+      Promise.all(
         cacheNames.map(cacheName => {
           if (cacheWhitelist.indexOf(cacheName) === -1) {
             return caches.delete(cacheName);
           }
         })
-      );
-    })
+      )
+    )
   );
 });

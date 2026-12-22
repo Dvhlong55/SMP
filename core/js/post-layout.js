@@ -85,10 +85,21 @@ document.addEventListener('DOMContentLoaded', function () {
         depthPrefix = './';
     }
 
+    if (!document.querySelector('link[href*="fonts.googleapis.com"]')) {
+        const gfPre1 = document.createElement('link');
+        gfPre1.rel = 'preconnect';
+        gfPre1.href = 'https://fonts.googleapis.com';
+        document.head.appendChild(gfPre1);
+        const gfLink = document.createElement('link');
+        gfLink.rel = 'stylesheet';
+        gfLink.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap';
+        document.head.appendChild(gfLink);
+    }
+
     if (!document.querySelector('link[href*="shared.css"]')) {
         const linkShared = document.createElement('link');
         linkShared.rel = 'stylesheet';
-        linkShared.href = depthPrefix + 'core/css/shared.css?v=109';
+        linkShared.href = depthPrefix + 'core/css/shared.css?v=110';
         head.appendChild(linkShared);
     }
     if (!document.querySelector('link[href*="post.css"]')) {

@@ -93,7 +93,7 @@
             const content = (window.SMPRichEditor ? window.SMPRichEditor.getValue(textareaId) : document.getElementById(textareaId).value).trim();
             const files = Array.from((fileInput && fileInput.files) || []);
             if (!content && files.length === 0) {
-                alert('Vui lòng nhập lời giải hoặc đính kèm file trước khi gửi.');
+                if (window.smpToast) window.smpToast('Vui lòng nhập lời giải hoặc đính kèm file trước khi gửi.', 'warn'); else alert('Vui lòng nhập lời giải hoặc đính kèm file trước khi gửi.');
                 return;
             }
             const btn = form.querySelector('.csb-send-btn');
@@ -127,7 +127,7 @@
                 if (fileNamesEl) fileNamesEl.textContent = '';
             } catch (err) {
                 statusEl.textContent = '';
-                alert('Lỗi kết nối khi gửi lời giải!');
+                if (window.smpToast) window.smpToast('Lỗi kết nối khi gửi lời giải!', 'error'); else alert('Lỗi kết nối khi gửi lời giải!');
             } finally {
                 btn.disabled = false;
             }
