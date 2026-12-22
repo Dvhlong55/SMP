@@ -1468,11 +1468,36 @@ document.addEventListener('keydown', (e) => {
     });
 })();
 const SMP_REACTION_META = [
-    { type: 'heart', label: 'Tim', color: '#e74c3c', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' },
-    { type: 'smile', label: 'Cười :)', color: '#10b981', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
-    { type: 'haha', label: 'Haha', color: '#f59e0b', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 13.5c.8 2.6 2.5 4 4.5 4s3.7-1.4 4.5-4H7.5z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
-    { type: 'wow', label: 'Wow', color: '#3b82f6', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="15" r="2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' },
-    { type: 'sad', label: 'Buồn', color: '#8b5cf6', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>' }
+    {
+        type: 'heart',
+        label: 'Tim',
+        color: '#e11d48',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f43f5e" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path fill="#fda4af" fill-opacity="0.55" d="M7.5 4.8c-1.8 0-3.2 1.2-3.5 2.9 0 .3.2.5.5.4 1.3-.3 2.5-.8 3.5-1.8.3-.3.2-.8-.2-1-.1-.3-.2-.5-.3-.5z"/></svg>'
+    },
+    {
+        type: 'smile',
+        label: 'Cười :)',
+        color: '#d97706',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><circle cx="8.5" cy="9.5" r="1.4" fill="#451a03"/><circle cx="15.5" cy="9.5" r="1.4" fill="#451a03"/><circle cx="6.2" cy="13" r="1.6" fill="#f97316" fill-opacity="0.35"/><circle cx="17.8" cy="13" r="1.6" fill="#f97316" fill-opacity="0.35"/><path d="M8 14c1.1 2.2 2.6 3.2 4 3.2s2.9-1 4-3.2" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    },
+    {
+        type: 'haha',
+        label: 'Haha',
+        color: '#ea580c',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><path d="M6.8 9.2l2.6 1.3-2.6 1.3M17.2 9.2l-2.6 1.3 2.6 1.3" fill="none" stroke="#451a03" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 13.5h9.6c-.4 3.1-2.4 5-4.8 5s-4.4-1.9-4.8-5z" fill="#7c2d12"/><path d="M8.5 16.7c1-.9 2.2-1.4 3.5-1.4s2.5.5 3.5 1.4c-.9 1.1-2.1 1.8-3.5 1.8s-2.6-.7-3.5-1.8z" fill="#fb7185"/></svg>'
+    },
+    {
+        type: 'wow',
+        label: 'Wow',
+        color: '#2563eb',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><path d="M6.8 7.5c.8-.9 2-1.2 3-.8M17.2 7.5c-.8-.9-2-1.2-3-.8" fill="none" stroke="#451a03" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="8.6" cy="10.2" rx="1.4" ry="1.8" fill="#451a03"/><ellipse cx="15.4" cy="10.2" rx="1.4" ry="1.8" fill="#451a03"/><ellipse cx="12" cy="15.8" rx="2.4" ry="3" fill="#7c2d12"/></svg>'
+    },
+    {
+        type: 'sad',
+        label: 'Buồn',
+        color: '#4f46e5',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><path d="M6.5 9.2c1-.4 2-.9 2.8-1.6M17.5 9.2c-1-.4-2-.9-2.8-1.6" fill="none" stroke="#451a03" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="10.8" r="1.35" fill="#451a03"/><circle cx="15.5" cy="10.8" r="1.35" fill="#451a03"/><path d="M8.5 16.8c1-1.6 2.2-2.3 3.5-2.3s2.5.7 3.5 2.3" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/><path d="M16.6 12.6c0 0 2 2.2 2 3.5a2 2 0 1 1-4 0c0-1.3 2-3.5 2-3.5z" fill="#38bdf8"/></svg>'
+    }
 ];
 
 function getReactionState(item) {
