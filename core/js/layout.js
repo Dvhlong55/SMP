@@ -686,8 +686,11 @@
                 </svg>
             </button>
             <a href="/pages/vetoi.html" style="color: var(--accent-cyan); font-family:'JetBrains Mono',monospace; font-size: 1.5rem; letter-spacing:2px; flex-shrink:0; text-decoration:none; transition:opacity 0.2s; margin-right: 6px;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'" title="Về Tôi">SMP</a>
-            <button id="mobile-install-app-btn" type="button" onclick="if(window.openSmpInstallModal) window.openSmpInstallModal()" title="Thêm SMP vào màn hình chính" aria-label="Tải về / Thêm vào màn hình chính" style="display:none; align-items:center; justify-content:center; width:32px; height:32px; margin-right:10px; padding:0; border:none; border-radius:8px; background:transparent; color:var(--accent-cyan); cursor:pointer; flex-shrink:0;">
+            <button id="mobile-install-app-btn" type="button" onclick="if(window.openSmpInstallModal) window.openSmpInstallModal()" title="Thêm SMP vào màn hình chính" aria-label="Tải về / Thêm vào màn hình chính" style="display:none; align-items:center; justify-content:center; width:32px; height:32px; margin-right:6px; padding:0; border:none; border-radius:8px; background:transparent; color:var(--accent-cyan); cursor:pointer; flex-shrink:0;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button id="mobile-topbar-fb-btn" type="button" onclick="var f=document.getElementById('smp-fb-fab');if(f)f.click();" title="Phản hồi & Báo lỗi" aria-label="Phản hồi & Báo lỗi">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="15" y2="15"/></svg>
             </button>
             
             <nav class="topbar-nav" style="flex: 1; justify-content: flex-start;">
