@@ -214,55 +214,56 @@
             : initial;
         const avatarExtraCls = avatarBadgeObj ? ` up-role-badge ${escapeHtml(avatarBadgeObj.cls)}` : '';
 
+        const privateNote = (data.isPrivate && data.canViewDetails)
+            ? '<p class="up-joined" style="margin-top:8px; color:var(--accent-cyan);">Đang bật chế độ riêng tư (chỉ bạn / Admin thấy chi tiết).</p>'
+            : '';
+
         const headerHtml = `
-            <div class="up-card">
-                <div class="up-header">
-                    <div class="up-avatar${avatarExtraCls}" style="${avatarBadgeObj ? 'width:68px;height:68px;border:1.5px solid currentColor;' : ''}">${avatarInner}</div>
-                    <div class="up-meta">
-                        <div class="up-name-row">
-                            <h1 class="up-name">${safeName}</h1>
-                            ${streakBadge}
-                            ${privateIcon}
-                        </div>
-                        ${data.canViewDetails && data.createdAt ? `<p class="up-joined">${escapeHtml(formatJoined(data.createdAt))}</p>` : ''}
-                        ${data.canViewDetails && data.bio ? `<p class="up-bio">${escapeHtml(data.bio)}</p>` : ''}
+            <div class="up-header">
+                <div class="up-avatar${avatarExtraCls}" style="${avatarBadgeObj ? 'width:68px;height:68px;border:1.5px solid currentColor;' : ''}">${avatarInner}</div>
+                <div class="up-meta">
+                    <div class="up-name-row">
+                        <h1 class="up-name">${safeName}</h1>
+                        ${streakBadge}
+                        ${privateIcon}
                     </div>
-                    <div class="up-actions">
-                        ${data.canViewDetails ? `<button type="button" class="up-btn up-chest-btn" title="Mở rương huy hiệu (${earnedIds.length}/${BADGE_CATALOG.length})" aria-label="Mở rương huy hiệu" onclick="var d=document.getElementById('up-chest-drawer'); if(d) d.classList.toggle('open');"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/><path d="M4 12h16"/><path d="M10 12v2a2 2 0 0 0 4 0v-2"/><path d="M8 6V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg><span class="up-chest-count">${earnedIds.length}</span></button>` : ''}
-                        ${data.isOwner ? '<a class="up-btn" href="/pages/profile.html" title="Chỉnh sửa hồ sơ" aria-label="Chỉnh sửa hồ sơ"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>' : ''}
-                        <button type="button" class="up-btn" title="Sao chép đường dẫn" aria-label="Sao chép đường dẫn" onclick="smpCopyPublicProfileLink('${safeName.replace(/'/g, "\\'")}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
-                    </div>
+                    ${data.canViewDetails && data.createdAt ? `<p class="up-joined">${escapeHtml(formatJoined(data.createdAt))}</p>` : ''}
+                    ${data.canViewDetails && data.bio ? `<p class="up-bio">${escapeHtml(data.bio)}</p>` : ''}
+                    ${privateNote}
                 </div>
-                ${data.canViewDetails ? `
-                <div class="up-chest-drawer" id="up-chest-drawer">
-                    <div class="up-section-head" style="margin-bottom:10px;">
-                        <span class="up-badge-count">Kho huy hiệu (${earnedIds.length}/${BADGE_CATALOG.length})</span>
-                        <button type="button" class="up-btn" title="Xem danh sách & cách nhận huy hiệu" aria-label="Xem danh sách huy hiệu" onclick="smpOpenBadgeGuide()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-                        </button>
-                    </div>
-                    <div class="up-badge-grid">
-                        ${earnedIds.map(id => {
-                            const b = BADGE_MAP[id];
-                            return `
-                                <div class="up-badge-chip" title="${escapeHtml(b.desc)}">
-                                    <span class="up-role-badge ${escapeHtml(b.cls)}">${b.svg}</span>
-                                    <span>${escapeHtml(b.label)}</span>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>` : ''}
+                <div class="up-actions">
+                    ${data.canViewDetails ? `<button type="button" class="up-btn up-chest-btn" title="Mở rương huy hiệu (${earnedIds.length}/${BADGE_CATALOG.length})" aria-label="Mở rương huy hiệu" onclick="var d=document.getElementById('up-chest-drawer'); if(d) d.classList.toggle('open');"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/><path d="M4 12h16"/><path d="M10 12v2a2 2 0 0 0 4 0v-2"/><path d="M8 6V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1"/></svg><span class="up-chest-count">${earnedIds.length}</span></button>` : ''}
+                    ${data.isOwner ? '<a class="up-btn" href="/pages/profile.html" title="Chỉnh sửa hồ sơ" aria-label="Chỉnh sửa hồ sơ"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>' : ''}
+                    <button type="button" class="up-btn" title="Sao chép đường dẫn" aria-label="Sao chép đường dẫn" onclick="smpCopyPublicProfileLink('${safeName.replace(/'/g, "\\'")}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+                </div>
             </div>
+            ${data.canViewDetails ? `
+            <div class="up-chest-drawer" id="up-chest-drawer">
+                <div class="up-section-head" style="margin-bottom:10px;">
+                    <span class="up-badge-count">Kho huy hiệu (${earnedIds.length}/${BADGE_CATALOG.length})</span>
+                    <button type="button" class="up-btn" title="Xem danh sách & cách nhận huy hiệu" aria-label="Xem danh sách huy hiệu" onclick="smpOpenBadgeGuide()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                    </button>
+                </div>
+                <div class="up-badge-grid">
+                    ${earnedIds.map(id => {
+                        const b = BADGE_MAP[id];
+                        return `
+                            <div class="up-badge-chip" title="${escapeHtml(b.desc)}">
+                                <span class="up-role-badge ${escapeHtml(b.cls)}">${b.svg}</span>
+                                <span>${escapeHtml(b.label)}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>` : ''}
         `;
 
         if (!data.canViewDetails) {
-            root.innerHTML = headerHtml + `
-                <div class="up-card up-empty">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px; opacity:0.7;"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <div>Trang cá nhân này đang ở chế độ riêng tư.</div>
-                </div>
-            `;
+            root.innerHTML = `<div class="up-card">${headerHtml}<div class="up-section up-empty" style="padding:24px 0 8px 0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px; opacity:0.7;"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <div>Trang cá nhân này đang ở chế độ riêng tư.</div>
+            </div></div>`;
             return;
         }
 
@@ -285,8 +286,8 @@
         }
 
         const statsHtml = statItems.length > 0 ? `
-            <div class="up-card">
-                <h2 class="up-section-title">Đóng góp</h2>
+            <div class="up-section">
+                <h2 class="up-section-title" style="border:none; padding-bottom:0; margin-bottom:14px;">Đóng góp</h2>
                 <div class="up-stats-grid">
                     ${statItems.map(item => item.href
                         ? `<a class="up-stat" href="${item.href}" style="text-decoration:none;color:inherit;display:block;" title="Xem bảng xếp hạng"><div class="up-stat-val">${escapeHtml(item.val)}</div><div class="up-stat-label">${escapeHtml(item.label)} →</div></a>`
@@ -307,14 +308,14 @@
                 : '<div class="up-empty" style="padding:12px 0;">Chưa có chủ đề diễn đàn nào.</div>';
 
             activityHtml = `
-                <div class="up-card">
-                    <h2 class="up-section-title">Chủ đề gần đây</h2>
+                <div class="up-section">
+                    <h2 class="up-section-title" style="border:none; padding-bottom:0; margin-bottom:8px;">Chủ đề gần đây</h2>
                     ${threadsHtml}
                 </div>
             `;
         }
 
-        root.innerHTML = headerHtml + badgesHtml + statsHtml + activityHtml;
+        root.innerHTML = `<div class="up-card">${headerHtml}${badgesHtml}${statsHtml}${activityHtml}</div>`;
     }
 
     async function loadPublicProfile() {
