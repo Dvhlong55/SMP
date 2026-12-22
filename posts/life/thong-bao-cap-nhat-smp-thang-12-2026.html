@@ -89,29 +89,92 @@
             margin: 18px auto 0 auto !important;
             box-sizing: border-box !important;
         }
-        /* Nút X thoát trang (xoay khi di chuột) */
-        .rn-close-btn {
-            position: fixed;
-            top: 68px;
-            right: 24px;
-            z-index: 9999;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 1px solid var(--border-light);
-            background: var(--card-bg);
+        /* Release Notes structured items */
+        .rn-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+        }
+        .rn-section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin: 30px 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-light);
             color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rn-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+        }
+        .rn-item:last-of-type {
+            border-bottom: none;
+        }
+        .rn-item-icon {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(128, 128, 128, 0.1);
+            color: var(--accent-cyan);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            margin-top: 2px;
         }
-        .rn-close-btn:hover {
-            transform: rotate(90deg) scale(1.06);
-            color: var(--accent-cyan);
+        .rn-item-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .rn-item-title {
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+        }
+        .rn-item-desc {
+            margin: 0;
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+            opacity: 0.88;
+        }
+        .rn-bg-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .rn-bg-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+        }
+        .rn-bg-btn:hover {
             border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-1px);
+        }
+        .rn-bg-btn.muted {
+            background: transparent;
+            color: var(--text-muted);
         }
         @media (max-width: 768px) {
             .main-wrapper main {
@@ -120,12 +183,6 @@
             .exam-paper {
                 font-size: 1.02rem !important;
                 line-height: 1.72 !important;
-            }
-            .rn-close-btn {
-                top: 62px;
-                right: 14px;
-                width: 36px;
-                height: 36px;
             }
         }
     </style>
@@ -140,43 +197,80 @@
     <!-- SMP SEO END -->
 </head>
 <body>
-    <button type="button" class="rn-close-btn" title="Đóng thông báo" aria-label="Đóng thông báo" onclick="if(window.history.length > 1){window.history.back();}else{window.location.href='/home.html';}">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
+            <div style="text-align: center;"><span class="rn-badge">SMP · Release Notes · 22/12/2026</span></div>
             <h1><b>$\S$ Một Chút Cập Nhật Mới Cho smp-math</b></h1>
             <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
-            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">December 22, 2026</h2>
         </div>
 
-        <p>Chào mọi người,</p>
+        <p>Chào mọi người, mình vừa hoàn tất một vài cập nhật mới cho SMP. Dưới đây là những thay đổi chính và định hướng sắp tới:</p>
 
-        <p>Mình vừa cập nhật thêm một số hiệu ứng nền mới bên cạnh 3 tông màu chủ đạo của SMP. Nếu muốn đổi sang kiểu khác hoặc tắt đi cho gọn mắt, bạn chỉ cần vào mục Hồ sơ / Cài đặt để chọn theo sở thích. Các nền này đều đã được chỉnh để hài hòa trên cả 3 tông Cổ điển, Sáng và Tối. Bạn có thể bấm thử trực tiếp 6 kiểu nền ngay bên dưới:</p>
+        <div class="rn-section-title">Tính năng &amp; Trải nghiệm mới</div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px 0;">
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'formulas')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Công thức</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'grid')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Sóng lưới</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'constellation')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Chòm sao (•─•)</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'orbit')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Quỹ đạo</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'dots')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Lưới chấm</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'horizon')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:var(--card-bg); color:var(--text-dark); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Chân trời</button>
-            <button type="button" onclick="if(window.setSmpMathBg)window.setSmpMathBg(false)" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border-light); background:transparent; color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:0.8rem; cursor:pointer;">Tắt nền</button>
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">6 hiệu ứng nền mới</p>
+                <p class="rn-item-desc">Tương thích trên cả 3 tông Cổ điển, Sáng và Tối. Bạn có thể đổi kiểu hoặc tắt đi trong mục Hồ sơ / Cài đặt, hoặc bấm thử ngay tại đây:</p>
+                <div class="rn-bg-grid">
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'formulas')">Công thức</button>
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'grid')">Sóng lưới</button>
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'constellation')">Chòm sao (•─•)</button>
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'orbit')">Quỹ đạo</button>
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'dots')">Lưới chấm</button>
+                    <button type="button" class="rn-bg-btn" onclick="if(window.setSmpMathBg)window.setSmpMathBg(true,'horizon')">Chân trời</button>
+                    <button type="button" class="rn-bg-btn muted" onclick="if(window.setSmpMathBg)window.setSmpMathBg(false)">Tắt nền</button>
+                </div>
+            </div>
         </div>
 
-        <p>Ngoài ra còn có một vài nâng cấp nhỏ khác về giao diện và trải nghiệm đọc, bình luận trên diễn đàn cũng như trên điện thoại. Mọi người cứ tải lại trang rồi tự trải nghiệm thử nhé.</p>
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Cải thiện giao diện &amp; diễn đàn</p>
+                <p class="rn-item-desc">Tối ưu lại trải nghiệm đọc, bình luận lồng nhánh trên diễn đàn và thanh điều hướng mượt hơn trên điện thoại. Mọi người tải lại trang rồi trải nghiệm thử nhé.</p>
+            </div>
+        </div>
 
-        <p>À, SMP cũng vừa lập tài khoản Instagram tại <a href="https://www.instagram.com/smp.m4th/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">@smp.m4th</a> — bên đó chủ yếu sẽ đăng mấy chiếc cheatsheet ngắn gọn và vài meme Toán học vui vui cho đỡ căng thẳng.</p>
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Instagram @smp.m4th</p>
+                <p class="rn-item-desc">SMP vừa lập kênh <a href="https://www.instagram.com/smp.m4th/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">@smp.m4th</a> — chia sẻ cheatsheet ngắn gọn và vài meme Toán học vui vui cho đỡ căng thẳng.</p>
+            </div>
+        </div>
 
-        <p>Về chặng đường sắp tới, mình dự định sẽ tuyển một số bạn có niềm đam mê Toán học để cùng SMP xây dựng WikiMath, với mong muốn tạo ra một hệ thống kiến thức uy tín, chỉn chu và là nguồn tham khảo tin cậy cho học sinh, sinh viên. Thông báo chi tiết về việc tuyển thành viên sẽ sớm được đăng trong thời gian tới.</p>
+        <div class="rn-section-title">Định hướng sắp tới</div>
 
-        <p>Song song đó, mình cũng sẽ cân nhắc chọn thêm một số bạn đồng hành trong ban chuyên môn của dự án SMP, nhằm giữ vững chất lượng bài viết, chất lượng thảo luận trên diễn đàn và hỗ trợ đánh giá lời giải.</p>
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Xây dựng WikiMath</p>
+                <p class="rn-item-desc">Dự định tuyển thêm một số bạn đam mê Toán học cùng xây dựng hệ thống kiến thức uy tín, chỉn chu cho học sinh và sinh viên. Thông báo chi tiết sẽ sớm được đăng.</p>
+            </div>
+        </div>
 
-        <p>Cùng với việc này, trang cá nhân cũng sẽ dần hỗ trợ hiển thị mức độ đóng góp và vai trò của từng thành viên đối với web.</p>
+        <div class="rn-item">
+            <div class="rn-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="rn-item-body">
+                <p class="rn-item-title">Ban chuyên môn &amp; trang cá nhân</p>
+                <p class="rn-item-desc">Cân nhắc thành lập ban chuyên môn để giữ chất lượng bài viết, thảo luận và đánh giá lời giải. Đồng thời trang cá nhân sẽ dần hiển thị mức độ đóng góp và vai trò của từng thành viên.</p>
+            </div>
+        </div>
 
-        <p>Nếu bạn có góp ý hay ý tưởng gì thêm, cứ để lại bình luận ngay bên dưới nhé.</p>
-
-        <p style="margin-top: 24px;">Trân trọng,<br>SMP</p>
+        <p style="margin-top: 28px; opacity: 0.9;">Nếu bạn có góp ý hay ý tưởng gì thêm, cứ để lại bình luận ngay bên dưới nhé.</p>
+        <p style="margin-top: 16px;">Trân trọng,<br>SMP</p>
     </div>
 </body>
 </html>
