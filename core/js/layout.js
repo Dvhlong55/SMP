@@ -503,7 +503,7 @@
             .mobile-bottom-nav {
                 display: flex;
                 position: fixed;
-                bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+                bottom: max(2px, calc(env(safe-area-inset-bottom, 0px) - 10px));
                 left: 16px;
                 right: 16px;
                 height: 54px;
