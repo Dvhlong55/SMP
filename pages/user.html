@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP — Trang Cá Nhân</title>
+    <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')!=='false')document.documentElement.classList.add('sidebar-collapsed');})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/core/css/shared.css?v=110">
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png?v=4">
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png?v=4">
+    <style>
+        .up-wrap {
+            max-width: 820px;
+            margin: 28px auto 64px auto;
+            padding: 0 20px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .up-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+        .up-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .up-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+            border: 1.5px solid var(--accent-cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .up-meta { flex: 1; min-width: 200px; }
+        .up-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .up-name {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .up-role-badge {
+            font-size: 0.7rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .up-joined {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 6px 0 0 0;
+        }
+        .up-bio {
+            margin: 10px 0 0 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+        .up-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .up-btn {
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: transparent;
+            color: var(--text-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .up-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .up-btn.primary {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+        .up-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        .up-stat {
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: rgba(128, 128, 128, 0.04);
+        }
+        .up-stat-val {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+        .up-stat-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        .up-section-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin: 0 0 14px 0;
+            color: var(--text-dark);
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        .up-thread-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+        .up-thread-item:last-child { border-bottom: none; }
+        .up-thread-item:hover .up-thread-title { color: var(--accent-cyan); }
+        .up-thread-title { font-size: 0.88rem; font-weight: 500; }
+        .up-thread-meta { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
+        .up-empty {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+        @media (max-width: 600px) {
+            .up-wrap { padding: 0 14px; margin-top: 18px; }
+            .up-card { padding: 18px; }
+            .up-avatar { width: 54px; height: 54px; font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-placeholder"></div>
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+        <main>
+            <div class="up-wrap" id="user-profile-root">
+                <div class="up-card up-empty">Đang tải hồ sơ thành viên...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/core/js/sidebar-data.js?v=105"></script>
+    <script src="/core/js/layout.js?v=127"></script>
+    <script src="/core/js/shared.js?v=71"></script>
+    <script src="/core/js/user-profile.js?v=1"></script>
+</body>
+</html>

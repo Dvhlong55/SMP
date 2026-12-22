@@ -1055,6 +1055,31 @@
                         }
                     </style>
 
+                    <!-- Hồ sơ công khai & Quyền riêng tư -->
+                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div class="prof-row-info">
+                                <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
+                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Bạn có thể tắt bất cứ lúc nào.</div>
+                            </div>
+                            <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
+                                <input type="checkbox" id="setting-is-private">
+                                <span>Chuyển trang cá nhân sang chế độ <b>Riêng tư</b> (ẩn đóng góp khỏi người khác)</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
+                                <input type="checkbox" id="setting-show-streak" checked>
+                                <span>Hiển thị <b>Chuỗi ngày (Streak)</b> trên trang cá nhân công khai</span>
+                            </label>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+                                <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
+                                <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Đổi tên người dùng -->
                     <div class="prof-setting-row">
                         <div class="prof-row-info">

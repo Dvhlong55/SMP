@@ -157,6 +157,64 @@ window.smpInitProfile = async function () {
             }
         });
     }
+
+    // Load & bind Public Profile / Privacy settings
+    const pubLink = document.getElementById('prof-public-link');
+    if (pubLink && username) {
+        pubLink.href = `/pages/user.html?u=${encodeURIComponent(username)}`;
+    }
+    try {
+        const pRes = await fetch(`${API_BASE_URL}/api/users/me/privacy`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (pRes.ok) {
+            const pData = await pRes.json();
+            const privCb = document.getElementById('setting-is-private');
+            const streakCb = document.getElementById('setting-show-streak');
+            const bioInput = document.getElementById('setting-bio');
+            if (privCb) privCb.checked = !!pData.isPrivate;
+            if (streakCb) streakCb.checked = pData.showStreak !== false;
+            if (bioInput) bioInput.value = pData.bio || '';
+            if (pubLink && pData.username) {
+                pubLink.href = `/pages/user.html?u=${encodeURIComponent(pData.username)}`;
+            }
+        }
+    } catch (e) {}
+};
+
+window.handleSavePrivacy = async function () {
+    const token = localStorage.getItem('smp_access_token');
+    if (!token) return;
+    const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
+    const privCb = document.getElementById('setting-is-private');
+    const streakCb = document.getElementById('setting-show-streak');
+    const bioInput = document.getElementById('setting-bio');
+    const btn = document.getElementById('btn-save-privacy');
+    if (btn) btn.disabled = true;
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/users/me/privacy`, {
+            method: 'PATCH',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                isPrivate: privCb ? !!privCb.checked : false,
+                showStreak: streakCb ? !!streakCb.checked : true,
+                bio: bioInput ? bioInput.value.trim() : ''
+            })
+        });
+        if (res.ok) {
+            if (window.smpToast) window.smpToast('Đã lưu cài đặt hồ sơ công khai!', 'success');
+        } else {
+            const d = await res.json().catch(() => ({}));
+            if (window.smpToast) window.smpToast(d.detail || 'Không thể lưu cài đặt.', 'error');
+        }
+    } catch (e) {
+        if (window.smpToast) window.smpToast('Lỗi kết nối khi lưu cài đặt.', 'error');
+    } finally {
+        if (btn) btn.disabled = false;
+    }
 };
 
 if (document.readyState === 'loading') {

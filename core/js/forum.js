@@ -828,7 +828,7 @@ async function openThread(threadId, skipPushState = false) {
                 ${tagsHtml}
                 <div class="post-meta" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
                     <div>
-                        <span class="post-author"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</span>
+                        <a class="post-author" href="/pages/user.html?u=${encodeURIComponent(thread.author_name || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</a>
                     </div>
                     ${(isAuthor || thread.editedAt) ? `<span class="smp-more-wrap">
                         <button type="button" class="smp-more-btn" aria-label="Tùy chọn" onclick="event.stopPropagation(); document.querySelectorAll('.smp-more-wrap.open').forEach(w=>{if(w!==this.parentElement)w.classList.remove('open');}); this.parentElement.classList.toggle('open');">
@@ -886,7 +886,7 @@ async function openThread(threadId, skipPushState = false) {
                     <div class="post-card reply${isChild ? ' reply-child' : ''}" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
                         <div class="post-meta" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
-                                <span class="post-author">${escapeHTML(r.author_name)}</span>
+                                <a class="post-author" href="/pages/user.html?u=${encodeURIComponent(r.author_name || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHTML(r.author_name)}</a>
                                 <span class="post-date" style="margin-left:10px;" title="${formatDate(r.createdAt)}">${formatRelativeTime(r.createdAt)}</span>
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                                 ${approvedBadge}

@@ -377,7 +377,7 @@ function renderCommentsSection(postId, comments, container) {
                 <div class="comment-item" ${comment.isApproved ? 'style="border-left:3px solid #2ecc71; padding-left:10px;"' : ''}>
                     <div class="comment-meta">
                         <div>
-                            <span class="comment-author">${escapeHTML(comment.username)}</span>
+                            <a class="comment-author" href="/pages/user.html?u=${encodeURIComponent(comment.username || '')}" style="color:inherit;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHTML(comment.username)}</a>
                             <span class="comment-date" style="margin-left: 8px;">(${timeStr})</span>
                             ${approvedBadge}
                             ${likeBtn}
