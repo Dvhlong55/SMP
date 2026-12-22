@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: 'Một chút cập nhật mới cho smp-math',
+        date: 'December 22, 2026',
+        url: '/posts/life/thong-bao-cap-nhat-smp-thang-12-2026.html',
+        tags: ['Thông báo'],
+        page: 'MY-LIFE'
+    },
+    {
         title: '§ Thách Thức (Số 4)',
         date: 'December 21, 2026',
         url: '/challenges/ThachThucKiNaySo42026.html',
