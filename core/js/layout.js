@@ -503,21 +503,34 @@
             .mobile-bottom-nav {
                 display: flex;
                 position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: calc(52px + env(safe-area-inset-bottom, 0px));
-                background-color: var(--topbar-bg, #111111);
-                border-top: 1px solid rgba(128, 128, 128, 0.15);
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                left: 16px;
+                right: 16px;
+                height: 54px;
+                border-radius: 999px;
+                background-color: rgba(20, 20, 24, 0.84);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
                 z-index: 9999;
                 justify-content: space-around;
                 align-items: center;
-                padding-bottom: env(safe-area-inset-bottom, 0px);
+                padding: 0 8px;
                 box-sizing: border-box;
-                box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
                 transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
                 will-change: transform;
                 transform: translateY(0);
+            }
+            html.parchment-mode .mobile-bottom-nav {
+                background-color: rgba(255, 253, 247, 0.88);
+                border-color: #e5dac4;
+                box-shadow: 0 10px 28px rgba(60, 40, 20, 0.14);
+            }
+            html:not(.dark-mode):not(.parchment-mode) .mobile-bottom-nav {
+                background-color: rgba(255, 255, 255, 0.88);
+                border-color: #e5e7eb;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
             }
 
             .mobile-bottom-nav.bottom-nav-hidden {
@@ -1840,6 +1853,7 @@ function initDockWave() {
     }
 
     attachWave('.topbar', '.topbar a, .topbar button', 'x');
+    attachWave('.mobile-bottom-nav', '.mobile-bottom-nav a', 'x');
     attachWave('.sidebar-socials', '.sidebar-social-btn', 'x');
     attachWave('.sidebar-nav', '.sidebar-nav a', 'y');
 }
