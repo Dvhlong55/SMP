@@ -1,24 +1,73 @@
 (function () {
     const API_BASE = window.API_BASE_URL || window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
 
-    const ROLE_BADGES = {
-        admin: {
-            label: 'SMP Admin',
+    const BADGE_CATALOG = [
+        // 1. Vai trò hệ thống
+        {
+            id: 'admin', group: 'Vai trò hệ thống', cls: 'admin',
+            label: 'SMP Admin', desc: 'Quản trị và vận hành hệ thống SMP.',
             svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
         },
-        specialist: {
-            label: 'Ban chuyên môn',
+        {
+            id: 'specialist', group: 'Vai trò hệ thống', cls: 'specialist',
+            label: 'Ban chuyên môn', desc: 'Duyệt lời giải và giữ chất lượng học thuật trên SMP.',
             svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
         },
-        wikimath: {
-            label: 'WikiMath',
+        {
+            id: 'wikimath', group: 'Vai trò hệ thống', cls: 'wikimath',
+            label: 'WikiMath', desc: 'Thành viên đóng góp xây dựng hệ thống kiến thức WikiMath.',
             svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
         },
-        member: {
-            label: 'Thành viên',
+        {
+            id: 'member', group: 'Vai trò hệ thống', cls: 'member',
+            label: 'Thành viên', desc: 'Thành viên chính thức đồng hành cùng SMP.',
             svg: '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>'
+        },
+        // 2. Đóng góp & Kỷ luật
+        {
+            id: 'first_thread', group: 'Đóng góp & Kỷ luật', cls: 'wikimath',
+            label: 'Người khởi xướng', desc: 'Đăng chủ đề đầu tiên trên Diễn đàn Toán học.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+        },
+        {
+            id: 'solver_10', group: 'Đóng góp & Kỷ luật', cls: 'specialist',
+            label: 'Cây bút lời giải', desc: 'Có từ 10 lời giải được Ban chuyên môn duyệt.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+        },
+        {
+            id: 'streak_30', group: 'Đóng góp & Kỷ luật', cls: 'streak',
+            label: 'Bền bỉ 30 ngày', desc: 'Duy trì chuỗi học tập liên tục 30 ngày trên SMP.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+        },
+        {
+            id: 'top_100', group: 'Đóng góp & Kỷ luật', cls: 'wikimath',
+            label: 'Trăm điểm đầu tiên', desc: 'Cán mốc 100 điểm đóng góp cộng đồng.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        },
+        // 3. Cuộc thi & Sự kiện SMP
+        {
+            id: 'champion_gold', group: 'Cuộc thi & Sự kiện SMP', cls: 'gold',
+            label: 'Quán quân SMP', desc: 'Hạng Nhất trong cuộc thi hoặc sự kiện do SMP tổ chức.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'
+        },
+        {
+            id: 'podium_silver', group: 'Cuộc thi & Sự kiện SMP', cls: 'silver',
+            label: 'Á quân SMP', desc: 'Hạng Nhì trong cuộc thi hoặc sự kiện do SMP tổ chức.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
+        },
+        {
+            id: 'podium_bronze', group: 'Cuộc thi & Sự kiện SMP', cls: 'bronze',
+            label: 'Quý quân SMP', desc: 'Hạng Ba trong cuộc thi hoặc sự kiện do SMP tổ chức.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><circle cx="12" cy="17" r="5"/></svg>'
+        },
+        {
+            id: 'challenge_master', group: 'Cuộc thi & Sự kiện SMP', cls: 'event',
+            label: 'Khai phá Thách thức', desc: 'Giải xuất sắc bộ bài Thách thức Toán học SMP.',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
         }
-    };
+    ];
+
+    const BADGE_MAP = Object.fromEntries(BADGE_CATALOG.map(b => [b.id, b]));
 
     const DEMO_PROFILE = {
         username: 'AnNguyen',
@@ -30,6 +79,7 @@
         createdAt: '2026-09-01T00:00:00Z',
         points: 120,
         streak: 12,
+        badges: ['wikimath', 'first_thread', 'top_100', 'challenge_master'],
         stats: {
             threadsCount: 6,
             repliesCount: 19,
@@ -56,11 +106,69 @@
         return `Tham gia từ ${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
-    function formatShortDate(iso) {
-        if (!iso) return '';
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return '';
-        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    function deriveEarnedBadges(data) {
+        const earned = new Set();
+        const roleKey = BADGE_MAP[data.role] ? data.role : 'member';
+        earned.add(roleKey);
+        if (Array.isArray(data.badges)) {
+            data.badges.forEach(id => { if (BADGE_MAP[id]) earned.add(id); });
+        }
+        const st = data.stats || {};
+        if ((st.threadsCount || 0) >= 1) earned.add('first_thread');
+        if ((st.approvedRepliesCount || 0) >= 10) earned.add('solver_10');
+        if ((data.streak || 0) >= 30) earned.add('streak_30');
+        if ((data.points || 0) >= 100) earned.add('top_100');
+        return Array.from(earned);
+    }
+
+    function openBadgeGuide(earnedIds) {
+        let overlay = document.getElementById('up-badge-guide-modal');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'up-badge-guide-modal';
+            overlay.className = 'up-modal-overlay';
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.remove('show');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') overlay.classList.remove('show');
+            });
+            document.body.appendChild(overlay);
+        }
+        const earnedSet = new Set(earnedIds || []);
+        const groups = ['Vai trò hệ thống', 'Đóng góp & Kỷ luật', 'Cuộc thi & Sự kiện SMP'];
+        const bodyHtml = groups.map(g => {
+            const items = BADGE_CATALOG.filter(b => b.group === g);
+            return `
+                <div class="up-cat-label">${escapeHtml(g)}</div>
+                ${items.map(b => {
+                    const has = earnedSet.has(b.id);
+                    return `
+                        <div class="up-catalog-row ${has ? '' : 'locked'}">
+                            <span class="up-role-badge ${escapeHtml(b.cls)}">${b.svg}</span>
+                            <div>
+                                <div class="up-catalog-name">${escapeHtml(b.label)}</div>
+                                <div class="up-catalog-desc">${escapeHtml(b.desc)}</div>
+                            </div>
+                            <span class="up-catalog-status">${has ? 'Đã đạt' : 'Chưa mở'}</span>
+                        </div>
+                    `;
+                }).join('')}
+            `;
+        }).join('');
+
+        overlay.innerHTML = `
+            <div class="up-modal">
+                <div class="up-modal-head">
+                    <h3>Hệ thống huy hiệu SMP (${earnedSet.size}/${BADGE_CATALOG.length})</h3>
+                    <button type="button" class="up-btn" aria-label="Đóng" onclick="document.getElementById('up-badge-guide-modal').classList.remove('show')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+                ${bodyHtml}
+            </div>
+        `;
+        overlay.classList.add('show');
     }
 
     function copyProfileLink(username) {
@@ -76,8 +184,11 @@
     function renderProfile(root, data) {
         const safeName = escapeHtml(data.username || 'Thành viên');
         const initial = escapeHtml((data.username || '?').trim().charAt(0).toUpperCase());
-        const roleKey = ROLE_BADGES[data.role] ? data.role : 'member';
-        const roleBadge = ROLE_BADGES[roleKey];
+        const roleKey = BADGE_MAP[data.role] ? data.role : 'member';
+        const roleBadge = BADGE_MAP[roleKey];
+        const earnedIds = deriveEarnedBadges(data);
+        window._smpCurrentEarnedBadges = earnedIds;
+        window.smpOpenBadgeGuide = () => openBadgeGuide(window._smpCurrentEarnedBadges);
         document.title = `SMP — ${data.username || 'Trang Cá Nhân'}`;
 
         const streakBadge = (data.canViewDetails && data.streak !== null && data.streak !== undefined)
@@ -119,6 +230,31 @@
             `;
             return;
         }
+
+        const badgesHtml = `
+            <div class="up-card">
+                <div class="up-section-head">
+                    <h2 class="up-section-title">Huy hiệu</h2>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="up-badge-count">${earnedIds.length}/${BADGE_CATALOG.length}</span>
+                        <button type="button" class="up-btn" title="Xem danh sách & cách nhận huy hiệu" aria-label="Xem danh sách huy hiệu" onclick="smpOpenBadgeGuide()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="up-badge-grid">
+                    ${earnedIds.map(id => {
+                        const b = BADGE_MAP[id];
+                        return `
+                            <div class="up-badge-chip" title="${escapeHtml(b.desc)}">
+                                <span class="up-role-badge ${escapeHtml(b.cls)}">${b.svg}</span>
+                                <span>${escapeHtml(b.label)}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        `;
 
         const st = data.stats || {};
         const statItems = [];
@@ -168,7 +304,7 @@
             `;
         }
 
-        root.innerHTML = headerHtml + statsHtml + activityHtml;
+        root.innerHTML = headerHtml + badgesHtml + statsHtml + activityHtml;
     }
 
     async function loadPublicProfile() {

@@ -179,6 +179,105 @@
             color: var(--text-muted);
             font-size: 0.86rem;
         }
+        .up-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        .up-section-head .up-section-title {
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+        .up-badge-count {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .up-badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .up-badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: rgba(128, 128, 128, 0.04);
+            font-size: 0.78rem;
+            color: var(--text-dark);
+        }
+        .up-badge-chip .up-role-badge {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        .up-role-badge.gold { color: #b45309; background: rgba(245, 158, 11, 0.16); }
+        .up-role-badge.silver { color: #64748b; background: rgba(148, 163, 184, 0.18); }
+        .up-role-badge.bronze { color: #9a3412; background: rgba(194, 65, 12, 0.14); }
+        .up-role-badge.event { color: #7c3aed; background: rgba(124, 58, 237, 0.14); }
+        .up-role-badge.streak { color: #d97706; background: rgba(217, 119, 6, 0.12); }
+
+        /* Badge guide modal */
+        .up-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100500;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .up-modal-overlay.show { display: flex; }
+        .up-modal {
+            width: 100%;
+            max-width: 620px;
+            max-height: 82vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 22px;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+        }
+        .up-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        .up-modal-head h3 { margin: 0; font-size: 1rem; }
+        .up-cat-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 16px 0 8px 0;
+        }
+        .up-catalog-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(128, 128, 128, 0.14);
+            margin-bottom: 7px;
+        }
+        .up-catalog-row.locked { opacity: 0.48; }
+        .up-catalog-name { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); }
+        .up-catalog-desc { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
+        .up-catalog-status { margin-left: auto; font-size: 0.7rem; color: var(--accent-cyan); white-space: nowrap; }
         @media (max-width: 600px) {
             .up-wrap { padding: 0 14px; margin-top: 18px; }
             .up-card { padding: 18px; }
