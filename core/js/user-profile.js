@@ -221,7 +221,6 @@
                     <div class="up-meta">
                         <div class="up-name-row">
                             <h1 class="up-name">${safeName}</h1>
-                            <span class="up-role-badge ${escapeHtml(roleKey)}" title="${escapeHtml(roleBadge.label)}" aria-label="${escapeHtml(roleBadge.label)}">${roleBadge.svg}</span>
                             ${streakBadge}
                             ${privateIcon}
                         </div>
