@@ -1198,22 +1198,34 @@
                     .pub-vis-chip:hover .pub-vis-pill {
                         border-color: var(--accent-cyan);
                     }
+                    .pub-vis-list {
+                        display: flex;
+                        flex-direction: column;
+                        border: 1px solid var(--border-light);
+                        border-radius: 10px;
+                        overflow: hidden;
+                    }
+                    .pub-vis-row {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 14px;
+                        padding: 11px 14px;
+                        border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+                        font-size: 0.85rem;
+                        color: var(--text-dark);
+                    }
+                    .pub-vis-row:last-child { border-bottom: none; }
                 </style>
                 <div class="prof-settings-container">
-                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 18px;">
+                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <div class="prof-row-info">
-                                <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
-                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Chạm để bật/tắt từng mục.</div>
-                            </div>
+                            <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
                             <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
                         </div>
 
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 14px; border-radius:10px; border:1px solid var(--border-light); background:rgba(128,128,128,0.03);">
-                            <div>
-                                <div style="font-size:0.86rem; font-weight:600; color:var(--text-dark);">Chế độ riêng tư</div>
-                                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Ẩn toàn bộ thống kê và hoạt động khỏi người khác.</div>
-                            </div>
+                            <div style="font-size:0.86rem; font-weight:600; color:var(--text-dark);">Chế độ riêng tư</div>
                             <label class="pub-switch" aria-label="Chế độ riêng tư">
                                 <input type="checkbox" id="setting-is-private">
                                 <span class="pub-switch-track"></span>
@@ -1221,44 +1233,51 @@
                         </div>
 
                         <div>
-                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Mục hiển thị công khai:</div>
-                            <div class="pub-chip-grid">
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-points" checked>
-                                    <span class="pub-vis-pill">Điểm đóng góp</span>
-                                </label>
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-threads" checked>
-                                    <span class="pub-vis-pill">Chủ đề Forum</span>
-                                </label>
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-approved" checked>
-                                    <span class="pub-vis-pill">Lời giải duyệt</span>
-                                </label>
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-comments" checked>
-                                    <span class="pub-vis-pill">Bình luận</span>
-                                </label>
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-streak" checked>
-                                    <span class="pub-vis-pill">Chuỗi ngày</span>
-                                </label>
-                                <label class="pub-vis-chip">
-                                    <input type="checkbox" id="setting-show-recent" checked>
-                                    <span class="pub-vis-pill">Chủ đề gần đây</span>
-                                </label>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Mục hiển thị công khai</div>
+                            <div class="pub-vis-list">
+                                <div class="pub-vis-row">
+                                    <span>Điểm đóng góp</span>
+                                    <label class="pub-switch" aria-label="Điểm đóng góp"><input type="checkbox" id="setting-show-points" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chủ đề Forum</span>
+                                    <label class="pub-switch" aria-label="Chủ đề Forum"><input type="checkbox" id="setting-show-threads" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Lời giải duyệt</span>
+                                    <label class="pub-switch" aria-label="Lời giải duyệt"><input type="checkbox" id="setting-show-approved" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Bình luận</span>
+                                    <label class="pub-switch" aria-label="Bình luận"><input type="checkbox" id="setting-show-comments" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chuỗi ngày</span>
+                                    <label class="pub-switch" aria-label="Chuỗi ngày"><input type="checkbox" id="setting-show-streak" checked><span class="pub-switch-track"></span></label>
+                                </div>
+                                <div class="pub-vis-row">
+                                    <span>Chủ đề gần đây</span>
+                                    <label class="pub-switch" aria-label="Chủ đề gần đây"><input type="checkbox" id="setting-show-recent" checked><span class="pub-switch-track"></span></label>
+                                </div>
                             </div>
                         </div>
 
                         <div>
-                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Ảnh đại diện</div>
                             <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
                             <input type="hidden" id="setting-avatar-badge" value="">
                         </div>
 
-                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                            <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
-                            <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
+                        <div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Giới thiệu</div>
+                            <textarea id="setting-bio" rows="2" maxlength="110" placeholder="Giới thiệu ngắn (tối đa 2 dòng)..." class="prof-input" style="width:100%; resize:none; line-height:1.5; box-sizing:border-box;"></textarea>
+                        </div>
+
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()" title="Lưu thay đổi" style="display:inline-flex; align-items:center; gap:6px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                <span>Lưu</span>
+                            </button>
                         </div>
                     </div>
                 </div>
