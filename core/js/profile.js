@@ -345,15 +345,19 @@ window.switchMainTab = function(tab) {
     });
 
     const overviewSec = document.getElementById('tab-sec-overview');
+    const publicSec = document.getElementById('tab-sec-public');
     const settingsSec = document.getElementById('tab-sec-settings');
     const adminSec = document.getElementById('admin-dashboard-section');
 
     if (overviewSec) overviewSec.style.display = 'none';
+    if (publicSec) publicSec.style.display = 'none';
     if (settingsSec) settingsSec.style.display = 'none';
     if (adminSec) adminSec.style.display = 'none';
 
     if (tab === 'overview' && overviewSec) {
         overviewSec.style.display = 'block';
+    } else if (tab === 'public' && publicSec) {
+        publicSec.style.display = 'block';
     } else if (tab === 'settings' && settingsSec) {
         settingsSec.style.display = 'block';
     } else if (tab === 'admin' && adminSec) {

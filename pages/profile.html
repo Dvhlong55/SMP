@@ -845,6 +845,7 @@
             <!-- Tabs: Mono, Underline style -->
             <div class="prof-nav-tabs">
                 <button class="prof-tab-btn active" data-tab="overview" onclick="switchMainTab('overview')">Tổng quan</button>
+                <button class="prof-tab-btn" data-tab="public" onclick="switchMainTab('public')">Trang công khai</button>
                 <button class="prof-tab-btn" data-tab="settings" onclick="switchMainTab('settings')">Cài đặt</button>
                 <button class="prof-tab-btn" id="tab-btn-admin" data-tab="admin" style="display: none;" onclick="switchMainTab('admin')">Quản trị</button>
             </div>
@@ -1058,58 +1059,6 @@
                         }
                     </style>
 
-                    <!-- Hồ sơ công khai & Quyền riêng tư -->
-                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 14px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <div class="prof-row-info">
-                                <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
-                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Bạn có thể tắt bất cứ lúc nào.</div>
-                            </div>
-                            <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
-                        </div>
-                        <div style="display:flex; flex-direction:column; gap:8px;">
-                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
-                                <input type="checkbox" id="setting-is-private">
-                                <span>Chuyển toàn bộ trang sang chế độ <b>Riêng tư</b></span>
-                            </label>
-                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px; padding:10px 12px; border:1px dashed var(--border-light); border-radius:8px; font-size:0.83rem;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-points" checked>
-                                    <span>Điểm đóng góp</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-threads" checked>
-                                    <span>Chủ đề Forum</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-approved" checked>
-                                    <span>Lời giải duyệt</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-comments" checked>
-                                    <span>Bình luận</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-streak" checked>
-                                    <span>Chuỗi ngày (Streak)</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="setting-show-recent" checked>
-                                    <span>Chủ đề gần đây</span>
-                                </label>
-                            </div>
-                            <div style="margin-top:4px;">
-                                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
-                                <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
-                                <input type="hidden" id="setting-avatar-badge" value="">
-                            </div>
-                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
-                                <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
-                                <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Đổi tên người dùng -->
                     <div class="prof-setting-row">
                         <div class="prof-row-info">
@@ -1149,6 +1098,62 @@
                         </div>
                         <div class="prof-row-ctrl">
                             <button class="prof-btn-danger" onclick="handleDeleteAccount()">Xóa</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Trang công khai -->
+            <div id="tab-sec-public" class="prof-tab-content" style="display: none;">
+                <div class="prof-settings-container">
+                    <div class="prof-setting-row" style="flex-direction: column; align-items: stretch; gap: 14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div class="prof-row-info">
+                                <div class="prof-row-title">Hồ sơ công khai &amp; Quyền riêng tư</div>
+                                <div class="prof-row-desc">Mặc định công khai điểm đóng góp và chuỗi ngày. Bạn có thể tắt từng mục bất cứ lúc nào.</div>
+                            </div>
+                            <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
+                                <input type="checkbox" id="setting-is-private">
+                                <span>Chuyển toàn bộ trang sang chế độ <b>Riêng tư</b></span>
+                            </label>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px; padding:12px; border:1px dashed var(--border-light); border-radius:8px; font-size:0.83rem;">
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-points" checked>
+                                    <span>Điểm đóng góp</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-threads" checked>
+                                    <span>Chủ đề Forum</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-approved" checked>
+                                    <span>Lời giải duyệt</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-comments" checked>
+                                    <span>Bình luận</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-streak" checked>
+                                    <span>Chuỗi ngày (Streak)</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-recent" checked>
+                                    <span>Chủ đề gần đây</span>
+                                </label>
+                            </div>
+                            <div style="margin-top:4px;">
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
+                                <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+                                <input type="hidden" id="setting-avatar-badge" value="">
+                            </div>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+                                <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
+                                <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
+                            </div>
                         </div>
                     </div>
                 </div>
