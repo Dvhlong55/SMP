@@ -2355,6 +2355,22 @@ body.embed-mode .main-content-layout {
 .smp-react-wrap.open .smp-reaction-picker {
     display: inline-flex;
 }
+/* Prevent reaction picker from overlapping/clipping near screen edges on mobile */
+@media (max-width: 768px) {
+    .smp-react-wrap:hover .smp-reaction-picker {
+        display: none;
+    }
+    .smp-react-wrap.open .smp-reaction-picker {
+        display: inline-flex;
+    }
+    .smp-reaction-picker {
+        left: auto;
+        right: -8px;
+        transform: none;
+        gap: 6px;
+        padding: 6px 10px;
+    }
+}
 .smp-reaction-opt {
     width: 32px;
     height: 32px;
