@@ -2706,6 +2706,16 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
 .smp-more-item.danger {
     color: #e74c3c;
 }
+/* Prevent overly long display names from breaking forum header layout */
+.post-author {
+    display: inline-block;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
 /* Compact Facebook-like typography & spacing for Forum while keeping LaTeX readable */
 .post-card.op h2 {
     font-size: 1.45rem !important;
