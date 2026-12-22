@@ -9,6 +9,7 @@ const LEFT_TAGS_HTML = `
                 <li><a href="/pages/khampha.html?filter=tools">Tool <span>6</span></a></li>
                 <li><a href="/pages/forum.html">Forum</a></li>
                 <li><a href="/pages/nonmath.html">Non Math <span>16</span></a></li>
+                <li><a href="/pages/ranking.html">Ranking</a></li>
             </ul>
             
             <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 32px 0 20px 0;"></div>

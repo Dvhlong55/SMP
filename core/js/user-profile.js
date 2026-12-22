@@ -271,7 +271,7 @@
         const st = data.stats || {};
         const statItems = [];
         if (data.points !== null && data.points !== undefined) {
-            statItems.push({ val: data.points, label: 'Điểm đóng góp' });
+            statItems.push({ val: data.points, label: 'Điểm đóng góp', href: '/pages/ranking.html' });
         }
         if (st.threadsCount !== null && st.threadsCount !== undefined) {
             statItems.push({ val: st.threadsCount, label: 'Chủ đề Forum' });
@@ -288,12 +288,10 @@
             <div class="up-card">
                 <h2 class="up-section-title">Đóng góp</h2>
                 <div class="up-stats-grid">
-                    ${statItems.map(item => `
-                        <div class="up-stat">
-                            <div class="up-stat-val">${escapeHtml(item.val)}</div>
-                            <div class="up-stat-label">${escapeHtml(item.label)}</div>
-                        </div>
-                    `).join('')}
+                    ${statItems.map(item => item.href
+                        ? `<a class="up-stat" href="${item.href}" style="text-decoration:none;color:inherit;display:block;" title="Xem bảng xếp hạng"><div class="up-stat-val">${escapeHtml(item.val)}</div><div class="up-stat-label">${escapeHtml(item.label)} →</div></a>`
+                        : `<div class="up-stat"><div class="up-stat-val">${escapeHtml(item.val)}</div><div class="up-stat-label">${escapeHtml(item.label)}</div></div>`
+                    ).join('')}
                 </div>
             </div>
         ` : '';
