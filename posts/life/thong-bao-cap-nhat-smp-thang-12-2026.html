@@ -60,8 +60,9 @@
             margin: 0 auto !important;
         }
         .exam-paper {
-            font-size: 1.12rem !important;
-            line-height: 1.88 !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.95rem !important;
+            line-height: 1.82 !important;
             padding: 16px 0 28px 0 !important;
             box-shadow: none !important;
             border: none !important;
@@ -69,6 +70,15 @@
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 auto !important;
+        }
+        .exam-paper h1,
+        .exam-paper h2,
+        .exam-paper h3,
+        .exam-paper p,
+        .exam-paper div,
+        .exam-paper a,
+        .exam-paper button {
+            font-family: 'JetBrains Mono', monospace !important;
         }
         .exam-paper .header-box {
             border: none !important;
@@ -78,6 +88,19 @@
             padding: 8px 0 22px 0 !important;
             margin-bottom: 28px !important;
             box-shadow: none !important;
+        }
+        .exam-paper .header-box h1 {
+            font-size: 1.55rem !important;
+            letter-spacing: -0.02em;
+            margin: 4px 0 10px 0 !important;
+            text-align: center;
+        }
+        .rn-date {
+            text-align: center;
+            color: var(--exam-text-color, var(--text-muted));
+            opacity: 0.78;
+            font-size: 0.85rem;
+            margin: 0;
         }
         .giscus-section-outer,
         #smp-comments-wrapper,
@@ -199,9 +222,9 @@
 <body>
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
-            <div style="text-align: center;"><span class="rn-badge">SMP · Release Notes · 22/12/2026</span></div>
-            <h1><b>$\S$ Một Chút Cập Nhật Mới Cho smp-math</b></h1>
-            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <div style="text-align: center;"><span class="rn-badge">SYSTEM ANNOUNCEMENT</span></div>
+            <h1><b>Một Chút Cập Nhật Mới Cho smp-math</b></h1>
+            <p class="rn-date">December 22, 2026</p>
         </div>
 
         <p>Chào mọi người, mình vừa hoàn tất một vài cập nhật mới cho SMP. Dưới đây là những thay đổi chính và định hướng sắp tới:</p>
