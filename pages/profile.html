@@ -1319,15 +1319,16 @@
     <script>
         function syncMathBgToggleUI() {
             var sw = document.getElementById('prof-math-bg-switch');
-            var on = localStorage.getItem('smp-math-bg') === 'true';
-            var cur = localStorage.getItem('smp-math-bg-style') || 'formulas';
+            var stored = localStorage.getItem('smp-math-bg');
+            var on = stored === null ? true : stored === 'true';
+            var cur = localStorage.getItem('smp-math-bg-style') || 'constellation';
             if (sw) sw.checked = on;
             document.querySelectorAll('.smp-bg-frame').forEach(function (el) {
                 el.classList.toggle('active', on && el.getAttribute('data-bg-style') === cur);
             });
         }
         window.toggleProfileMathBg = function (checked) {
-            var cur = localStorage.getItem('smp-math-bg-style') || 'formulas';
+            var cur = localStorage.getItem('smp-math-bg-style') || 'constellation';
             if (typeof window.setSmpMathBg === 'function') window.setSmpMathBg(checked, cur);
             else localStorage.setItem('smp-math-bg', checked ? 'true' : 'false');
             syncMathBgToggleUI();

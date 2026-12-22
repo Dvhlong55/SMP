@@ -2191,9 +2191,9 @@ if (document.readyState === 'loading') {
 
     window.setSmpMathBg = function (enabled, style) {
         if (style) localStorage.setItem('smp-math-bg-style', style);
-        let curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
+        let curStyle = localStorage.getItem('smp-math-bg-style') || 'constellation';
         if (curStyle === 'vortex') {
-            curStyle = 'formulas';
+            curStyle = 'constellation';
             localStorage.setItem('smp-math-bg-style', curStyle);
         }
         localStorage.setItem('smp-math-bg', enabled ? 'true' : 'false');
@@ -2202,9 +2202,11 @@ if (document.readyState === 'loading') {
     };
 
     function initMathBgFromStorage() {
-        if (localStorage.getItem('smp-math-bg') === 'true' && !document.getElementById('math-bg-canvas')) {
-            let curStyle = localStorage.getItem('smp-math-bg-style') || 'formulas';
-            if (curStyle === 'vortex') curStyle = 'formulas';
+        const stored = localStorage.getItem('smp-math-bg');
+        const isEnabled = stored === null ? true : stored === 'true';
+        if (isEnabled && !document.getElementById('math-bg-canvas')) {
+            let curStyle = localStorage.getItem('smp-math-bg-style') || 'constellation';
+            if (curStyle === 'vortex') curStyle = 'constellation';
             startCanvasBg(curStyle);
         }
     }
