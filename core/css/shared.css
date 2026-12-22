@@ -2361,6 +2361,10 @@ body.embed-mode .main-content-layout {
     width: 16px;
     height: 16px;
 }
+/* Keep reaction counts stored in backend, hide numeric badge in UI for now */
+.smp-react-trigger > span {
+    display: none !important;
+}
 .smp-reaction-opt:hover {
     transform: translateY(-3px) scale(1.18);
     background: rgba(128, 128, 128, 0.12);
