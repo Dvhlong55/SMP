@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'smp-cache-v330';
+﻿const CACHE_NAME = 'smp-cache-v331';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const urlsToCache = [
   '/pages/nonmath.html',
   '/pages/forum.html',
   '/pages/profile.html',
+  '/pages/user.html',
   '/pages/roadmap.html',
   '/pages/saved.html',
   '/pages/vetoi.html',
@@ -22,6 +23,7 @@ const urlsToCache = [
   '/core/js/sidebar-data.js',
   '/core/js/post-layout.js',
   '/core/js/comment.js',
+  '/core/js/user-profile.js',
   '/core/image/favicon.png',
   '/core/image/favicon-192.png',
   '/core/image/favicon-512.png',
