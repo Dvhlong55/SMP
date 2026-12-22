@@ -1805,7 +1805,7 @@ function initDockWave() {
                 if (rafId) cancelAnimationFrame(rafId);
                 rafId = requestAnimationFrame(() => {
                     const items = Array.from(container.querySelectorAll(itemSel));
-                    const radius = axis === 'y' ? 58 : 68;
+                    const radius = axis === 'y' ? 72 : 68;
                     items.forEach(el => {
                         const rect = el.getBoundingClientRect();
                         const center = axis === 'y' ? rect.top + rect.height / 2 : rect.left + rect.width / 2;
@@ -1814,8 +1814,8 @@ function initDockWave() {
                         if (dist < radius) {
                             const c = Math.cos((dist / radius) * (Math.PI / 2));
                             const t = c * c;
-                            const scale = 1 + 0.16 * t;
-                            const shift = (axis === 'y' ? 4 : -3) * t;
+                            const scale = 1 + (axis === 'y' ? 0.11 : 0.16) * t;
+                            const shift = (axis === 'y' ? 5 : -3) * t;
                             el.classList.add('dock-active');
                             el.style.transform = axis === 'y'
                                 ? `translateX(${shift.toFixed(2)}px) scale(${scale.toFixed(3)})`

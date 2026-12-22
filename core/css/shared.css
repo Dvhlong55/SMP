@@ -2275,35 +2275,47 @@ body.embed-mode .main-content-layout {
 }
 .comment-item a { color: var(--accent-cyan); text-decoration: underline; font-size: 0.85rem; }
 
-/* ── macOS Dock Wave Effect (desktop only) ── */
-@media (hover: hover) and (pointer: fine) {
-    .topbar a,
-    .topbar button,
-    .sidebar-socials .sidebar-social-btn.dock-active,
-    .sidebar-nav a.dock-active,
-    .topbar a.dock-active,
-    .topbar button.dock-active {
-        transition: transform 0.04s linear, color 0.15s ease, background 0.15s ease !important;
+/* ── macOS Dock Wave Effect (desktop, iPad & mobile touch) ── */
+.topbar a,
+.topbar button,
+.sidebar-socials .sidebar-social-btn,
+.sidebar-nav a {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
+    will-change: transform;
+}
+.sidebar-socials .sidebar-social-btn.dock-active,
+.sidebar-nav a.dock-active,
+.topbar a.dock-active,
+.topbar button.dock-active {
+    transition: color 0.15s ease, background 0.15s ease !important;
+}
+.sidebar-nav a {
+    transform-origin: left center;
+}
+
+/* Floating pill-shaped navigation bar on mobile */
+@media (max-width: 768px) {
+    .topbar {
+        margin: 10px 12px 0 12px !important;
+        width: calc(100% - 24px) !important;
+        border-radius: 999px !important;
+        padding: 0 14px !important;
+        border: 1px solid var(--border-light) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.10) !important;
     }
-    .sidebar .cat-item,
-    .sidebar .nav-link,
-    .sidebar .sidebar-link,
-    .sidebar a {
-        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.18s ease;
-        transform-origin: center;
-        will-change: transform;
+    html.dark-mode .topbar {
+        background: rgba(20, 20, 24, 0.82) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
     }
-    .sidebar-socials .sidebar-social-btn.dock-active,
-    .sidebar-nav a.dock-active,
-    .topbar a.dock-active,
-    .topbar button.dock-active {
-        transition: transform 0.04s linear, color 0.15s ease, background 0.15s ease !important;
+    html.parchment-mode .topbar {
+        background: rgba(255, 253, 247, 0.86) !important;
+        border-color: #e5dac4 !important;
     }
-    .sidebar .cat-item,
-    .sidebar .nav-link,
-    .sidebar .sidebar-link,
-    .sidebar a {
-        transform-origin: left center;
+    html:not(.dark-mode):not(.parchment-mode) .topbar {
+        background: rgba(255, 255, 255, 0.86) !important;
+        border-color: #e5e7eb !important;
     }
 }
 
