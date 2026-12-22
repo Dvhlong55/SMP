@@ -87,24 +87,29 @@
             flex-wrap: wrap;
         }
         .up-btn {
-            padding: 7px 13px;
+            padding: 6px;
             border-radius: 8px;
-            border: 1px solid var(--border-light);
+            border: none;
             background: transparent;
-            color: var(--text-dark);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            color: var(--text-muted);
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            transition: color 0.16s ease, background 0.16s ease;
         }
-        .up-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-        .up-btn.primary {
-            background: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-            color: #fff;
+        .up-btn:hover { color: var(--accent-cyan); background: rgba(128, 128, 128, 0.08); }
+        .up-streak-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #d97706;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(217, 119, 6, 0.1);
         }
         .up-stats-grid {
             display: grid;

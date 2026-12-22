@@ -67,6 +67,10 @@
         const roleLabel = ROLE_LABELS[data.role] || ROLE_LABELS.member;
         document.title = `SMP — ${data.username || 'Trang Cá Nhân'}`;
 
+        const streakBadge = (data.canViewDetails && data.streak !== null && data.streak !== undefined)
+            ? `<span class="up-streak-pill" title="Chuỗi ngày hoạt động"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.3 3.2-1.2 5.4-2.5 7-.6.8-1.5 1.8-1.5 3.3 0 1.4.8 2.6 2 3.2-.3-.8-.2-1.8.4-2.6.3-.4.8-.8 1.2-1.2.4 1.3 1.4 2.1 2 3.1.5.8.7 1.7.4 2.6 1.5-.7 2.5-2.2 2.5-4.1 0-2.6-1.5-4.7-2.6-6.2-.7-1-1.3-2.5-1.9-5.1zM12 22c-4.4 0-8-3.4-8-7.6 0-2.9 1.7-5.6 3.5-7.6.2-.2.6-.1.6.2 0 1 .2 1.8.6 2.5.7-2.7 2.2-5 3.2-7.3.1-.3.5-.3.7 0 1.7 2.9 5.4 6.6 5.4 12.2 0 4.2-2.6 7.6-6 7.6z"/></svg>${escapeHtml(data.streak)}</span>`
+            : '';
+
         const headerHtml = `
             <div class="up-card">
                 <div class="up-header">
@@ -75,14 +79,15 @@
                         <div class="up-name-row">
                             <h1 class="up-name">${safeName}</h1>
                             <span class="up-role-badge">${escapeHtml(roleLabel)}</span>
+                            ${streakBadge}
                             ${data.isPrivate ? '<span class="up-role-badge" style="border-color: var(--text-muted); color: var(--text-muted);">Riêng tư</span>' : ''}
                         </div>
                         ${data.canViewDetails && data.createdAt ? `<p class="up-joined">${escapeHtml(formatJoined(data.createdAt))}</p>` : ''}
                         ${data.canViewDetails && data.bio ? `<p class="up-bio">${escapeHtml(data.bio)}</p>` : ''}
                     </div>
                     <div class="up-actions">
-                        ${data.isOwner ? '<a class="up-btn primary" href="/pages/profile.html">Cài đặt hồ sơ</a>' : ''}
-                        <button type="button" class="up-btn" onclick="smpCopyPublicProfileLink('${safeName.replace(/'/g, "\\'")}')">Copy link</button>
+                        ${data.isOwner ? '<a class="up-btn" href="/pages/profile.html" title="Chỉnh sửa hồ sơ" aria-label="Chỉnh sửa hồ sơ"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>' : ''}
+                        <button type="button" class="up-btn" title="Sao chép đường dẫn" aria-label="Sao chép đường dẫn" onclick="smpCopyPublicProfileLink('${safeName.replace(/'/g, "\\'")}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
                     </div>
                 </div>
             </div>
@@ -113,9 +118,6 @@
             const totalComments = (st.repliesCount || 0) + (st.articleCommentsCount || 0);
             statItems.push({ val: totalComments, label: 'Bình luận' });
         }
-        if (data.streak !== null && data.streak !== undefined) {
-            statItems.push({ val: data.streak, label: 'Chuỗi ngày' });
-        }
 
         const statsHtml = statItems.length > 0 ? `
             <div class="up-card">
@@ -137,7 +139,6 @@
                 ? data.recentThreads.map(t => `
                     <a class="up-thread-item" href="/pages/forum.html?threadId=${encodeURIComponent(t.id)}">
                         <span class="up-thread-title">${escapeHtml(t.title || 'Chủ đề')}</span>
-                        <span class="up-thread-meta">${escapeHtml(formatShortDate(t.createdAt))} · ${escapeHtml(t.replyCount || 0)} bình luận</span>
                     </a>
                 `).join('')
                 : '<div class="up-empty" style="padding:12px 0;">Chưa có chủ đề diễn đàn nào.</div>';
