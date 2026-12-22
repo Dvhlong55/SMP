@@ -179,6 +179,41 @@
             color: var(--text-muted);
             font-size: 0.86rem;
         }
+        /* Treasure chest collapsible badge drawer */
+        .up-chest-btn {
+            position: relative;
+        }
+        .up-chest-count {
+            position: absolute;
+            top: -3px;
+            right: -4px;
+            min-width: 15px;
+            height: 15px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--accent-cyan);
+            color: #fff;
+            font-size: 0.62rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .up-chest-drawer {
+            display: none;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-light);
+            animation: upChestReveal 0.22s ease;
+        }
+        .up-chest-drawer.open {
+            display: block;
+        }
+        @keyframes upChestReveal {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .up-section-head {
             display: flex;
             align-items: center;
