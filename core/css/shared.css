@@ -2749,8 +2749,16 @@ html.parchment-mode .post-card.reply.reply-child {
     bottom: auto;
     height: 19px;
 }
-/* Mobile: use crisp .smp-longnote left accent bar on replies for effortless visual separation */
+/* Mobile: hide |_ connector to save width, keep crisp colored left accent strip with gaps */
 @media (max-width: 768px) {
+    .reply-children {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+    .post-card.reply.reply-child::before,
+    .post-card.reply.reply-child::after {
+        display: none !important;
+    }
     .post-card.reply:not(.reply-child) {
         border-left: 2.5px solid var(--accent-cyan, #ab3334) !important;
         padding-left: 12px !important;
