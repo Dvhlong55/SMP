@@ -2706,6 +2706,34 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
 .smp-more-item.danger {
     color: #e74c3c;
 }
+/* Compact Facebook-like typography & spacing for Forum while keeping LaTeX readable */
+.post-card.op h2 {
+    font-size: 1.45rem !important;
+    line-height: 1.32 !important;
+    margin-bottom: 10px !important;
+}
+.post-card .post-content {
+    font-size: 0.96rem !important;
+    line-height: 1.62 !important;
+}
+.post-card.reply {
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+}
+@media (max-width: 768px) {
+    .post-card.op h2 {
+        font-size: 1.28rem !important;
+    }
+    .post-card .post-content {
+        font-size: 0.95rem !important;
+        line-height: 1.58 !important;
+    }
+    .post-card.reply:not(.reply-child) {
+        padding: 10px 0 10px 12px !important;
+        margin-bottom: 10px !important;
+    }
+}
+
 /* Continuous | and |_ tree connectors inside parent reply block (no boxes on children) */
 .reply-children {
     margin-top: 10px;
