@@ -1859,6 +1859,64 @@ function initDockWave() {
     attachWave('.mobile-bottom-nav', '.mobile-bottom-nav a', 'x');
     attachWave('.sidebar-socials', '.sidebar-social-btn', 'x');
     attachWave('.sidebar-nav', '.sidebar-nav a', 'y');
+    initMobileNavSlider();
+}
+
+// Smooth sliding pill indicator on .mobile-bottom-nav (persists last tab across page loads)
+function initMobileNavSlider() {
+    const nav = document.querySelector('.mobile-bottom-nav');
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll('a'));
+    if (!links.length) return;
+
+    let indicator = nav.querySelector('.mobile-nav-indicator');
+    if (!indicator) {
+        indicator = document.createElement('span');
+        indicator.className = 'mobile-nav-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        nav.insertBefore(indicator, nav.firstChild);
+    }
+
+    const moveTo = (idx, animate) => {
+        const el = links[idx];
+        if (!el) return;
+        const navRect = nav.getBoundingClientRect();
+        if (!navRect.width) return;
+        const elRect = el.getBoundingClientRect();
+        const w = Math.min(48, elRect.width - 8);
+        const left = (elRect.left - navRect.left) + (elRect.width - w) / 2;
+        indicator.style.transition = animate
+            ? 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease, opacity 0.2s ease'
+            : 'none';
+        indicator.style.width = `${w}px`;
+        indicator.style.transform = `translate3d(${left.toFixed(1)}px, -50%, 0)`;
+        indicator.style.opacity = '1';
+    };
+
+    const activeIdx = links.findIndex(a => a.classList.contains('active'));
+    const lastIdx = parseInt(sessionStorage.getItem('smp_last_nav_idx') || '-1', 10);
+
+    if (activeIdx >= 0) {
+        if (lastIdx >= 0 && lastIdx !== activeIdx && links[lastIdx]) {
+            moveTo(lastIdx, false);
+            requestAnimationFrame(() => requestAnimationFrame(() => moveTo(activeIdx, true)));
+        } else {
+            moveTo(activeIdx, false);
+        }
+        sessionStorage.setItem('smp_last_nav_idx', String(activeIdx));
+    }
+
+    links.forEach((a, idx) => {
+        a.addEventListener('click', () => {
+            moveTo(idx, true);
+            sessionStorage.setItem('smp_last_nav_idx', String(idx));
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        const cur = links.findIndex(a => a.classList.contains('active'));
+        if (cur >= 0) moveTo(cur, false);
+    }, { passive: true });
 }
 
 if (document.readyState === 'loading') {

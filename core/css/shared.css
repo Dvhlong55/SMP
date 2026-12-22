@@ -2357,6 +2357,31 @@ body.embed-mode .main-content-layout {
     width: 16px;
     height: 16px;
 }
+/* Sliding active pill indicator inside .mobile-bottom-nav */
+@media (max-width: 768px) {
+    .mobile-bottom-nav .mobile-nav-indicator {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        height: 36px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+    }
+    html.parchment-mode .mobile-bottom-nav .mobile-nav-indicator {
+        background: rgba(171, 51, 52, 0.12);
+    }
+    html:not(.dark-mode):not(.parchment-mode) .mobile-bottom-nav .mobile-nav-indicator {
+        background: rgba(2, 132, 199, 0.12);
+    }
+    .mobile-bottom-nav a {
+        position: relative;
+        z-index: 1;
+    }
+}
+
 /* Keep reaction counts stored in backend, hide numeric badge in UI for now */
 .smp-react-trigger > span {
     display: none !important;
