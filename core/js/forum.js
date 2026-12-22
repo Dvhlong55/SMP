@@ -817,7 +817,7 @@ async function openThread(threadId, skipPushState = false) {
                         ${!isAuthor && token ? (() => {
                             const rs = getReactionState(thread);
                             return `<span class="smp-react-wrap" id="react-wrap-thread-${thread.id}">
-                            <button type="button" id="like-thread-btn" class="btn-like smp-react-trigger" data-thread-id="${thread.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc"
+                            <button type="button" id="like-thread-btn" class="btn-like smp-react-trigger" data-thread-id="${thread.id}" title="Thả cảm xúc" aria-label="Thả cảm xúc"
                                 style="background:none; border:none; color:${rs.activeType ? rs.meta.color : 'var(--text-muted)'}; padding:4px 6px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:color 0.2s;">
                                 ${rs.meta.svg}${rs.total > 0 ? `<span style="font-size:0.85rem;">${rs.total}</span>` : ''}
                             </button>
@@ -874,7 +874,7 @@ async function openThread(threadId, skipPushState = false) {
                                 ${canLikeReply ? (() => {
                                     const rs = getReactionState(r);
                                     return `<span class="smp-react-wrap" id="react-wrap-${r.id}">
-                                    <button type="button" class="btn-like smp-react-trigger" data-thread-id="${currentThreadId}" data-reply-id="${r.id}" title="Bấm để tim · Giữ để chọn cảm xúc" aria-label="Thả cảm xúc" style="background:none; border:1px solid ${rs.activeType ? rs.meta.color : 'var(--border-light)'}; color:${rs.activeType ? rs.meta.color : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.9rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${rs.meta.svg}${rs.total > 0 ? `<span style="font-size:0.8rem;">${rs.total}</span>` : ''}</button>
+                                    <button type="button" class="btn-like smp-react-trigger" data-thread-id="${currentThreadId}" data-reply-id="${r.id}" title="Thả cảm xúc" aria-label="Thả cảm xúc" style="background:none; border:1px solid ${rs.activeType ? rs.meta.color : 'var(--border-light)'}; color:${rs.activeType ? rs.meta.color : 'var(--text-muted)'}; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.9rem; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all 0.2s;">${rs.meta.svg}${rs.total > 0 ? `<span style="font-size:0.8rem;">${rs.total}</span>` : ''}</button>
                                     <span class="smp-reaction-picker" role="menu">
                                         ${SMP_REACTION_META.map(m => `<button type="button" class="smp-reaction-opt${m.type === rs.activeType ? ' active' : ''}" data-type="${m.type}" title="${m.label}" aria-label="${m.label}" onclick="reactForumItem('${currentThreadId}','${r.id}','${m.type}',this.closest('.smp-react-wrap'))">${m.svg}</button>`).join('')}
                                     </span>
