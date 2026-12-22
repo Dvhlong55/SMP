@@ -271,7 +271,21 @@ window.handleRegister = async function(event) {
             body: JSON.stringify({ username, email, password })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Đăng ký thất bại.');
+        if (!res.ok) {
+            let errMsg = 'Đăng ký thất bại.';
+            if (typeof data.detail === 'string') {
+                errMsg = data.detail;
+            } else if (Array.isArray(data.detail) && data.detail.length > 0) {
+                const first = data.detail[0];
+                const loc = Array.isArray(first?.loc) ? first.loc.join('.') : '';
+                if (loc.includes('username')) {
+                    errMsg = 'Tên đăng nhập không hợp lệ. Chỉ dùng chữ cái không dấu, số, dấu gạch dưới (_) hoặc dấu chấm (.), viết liền không khoảng trắng.';
+                } else {
+                    errMsg = first?.msg || errMsg;
+                }
+            }
+            throw new Error(errMsg);
+        }
 
         showMsg(successMsgId, '✅ Đăng ký thành công! Vui lòng kiểm tra email để kích hoạt.', false);
         setTimeout(() => {
