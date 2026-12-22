@@ -2365,6 +2365,21 @@ body.embed-mode .main-content-layout {
 .smp-react-trigger > span {
     display: none !important;
 }
+
+/* Stronger solid divider between forum post & comments on mobile */
+@media (max-width: 768px) {
+    .post-card {
+        border-bottom: 1.5px solid rgba(128, 128, 128, 0.38) !important;
+        padding-bottom: 18px !important;
+        margin-bottom: 18px !important;
+    }
+    html.parchment-mode .post-card {
+        border-bottom-color: #cbbba0 !important;
+    }
+    html.dark-mode .post-card {
+        border-bottom-color: rgba(255, 255, 255, 0.22) !important;
+    }
+}
 .smp-reaction-opt:hover {
     transform: translateY(-3px) scale(1.18);
     background: rgba(128, 128, 128, 0.12);
