@@ -2506,6 +2506,29 @@ html.dark-mode .smp-skel-line {
     display: none !important;
 }
 
+/* Tablet / iPad portrait polish (769px - 1024px): prevent sticky hover & improve touch targets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .topbar {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .topbar-nav {
+        gap: 14px;
+    }
+    .topbar-nav-btn,
+    #topbar-forum-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .card:hover,
+    .post-card:hover {
+        transform: none !important;
+    }
+}
+
 /* Mobile bug-report button docked inline right next to SMP / download button (zero overlap) */
 #mobile-topbar-fb-btn {
     display: none;

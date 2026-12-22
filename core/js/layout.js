@@ -1618,6 +1618,7 @@ function initLayout() {
         }
 
         async function checkForumLatest() {
+            if (document.hidden) return;
             try {
                 const now = Date.now();
                 const cachedTime = parseInt(sessionStorage.getItem(CACHE_TIME_KEY) || '0', 10);
@@ -1627,14 +1628,22 @@ function initLayout() {
                     return;
                 }
                 const backendUrl = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
-                const res = await fetch(`${backendUrl}/api/forum/threads`);
-                if (!res.ok) return;
-                const threads = await res.json();
-                if (!Array.isArray(threads) || threads.length === 0) return;
                 let latestTs = 0;
-                for (const t of threads) {
-                    const ts = Date.parse(t.createdAt || '');
-                    if (!Number.isNaN(ts) && ts > latestTs) latestTs = ts;
+                const fastRes = await fetch(`${backendUrl}/api/forum/latest-ts`);
+                if (fastRes.ok) {
+                    const data = await fastRes.json();
+                    if (data && data.latestTs) {
+                        const ts = Date.parse(data.latestTs);
+                        if (!Number.isNaN(ts)) latestTs = ts;
+                    }
+                } else {
+                    const res = await fetch(`${backendUrl}/api/forum/threads?limit=1`);
+                    if (!res.ok) return;
+                    const threads = await res.json();
+                    if (Array.isArray(threads) && threads[0] && threads[0].createdAt) {
+                        const ts = Date.parse(threads[0].createdAt);
+                        if (!Number.isNaN(ts)) latestTs = ts;
+                    }
                 }
                 if (latestTs > 0) {
                     sessionStorage.setItem(CACHE_TS_KEY, String(latestTs));
@@ -1646,6 +1655,9 @@ function initLayout() {
 
         checkForumLatest();
         setInterval(checkForumLatest, 60000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkForumLatest();
+        });
     })();
 
     // ── Header gửi kèm khi ghi lượt xem: để backend loại trừ lượt của chủ site (tài khoản SMP) ──
