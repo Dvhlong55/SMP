@@ -1,7 +1,7 @@
 {
-  "total": 297,
+  "total": 298,
   "counts": {
-    "life": 1,
+    "life": 2,
     "math": 72,
     "dethichuyen": 32,
     "phieuluu": 2,
@@ -21,6 +21,17 @@
       "subcategory": "Cuộc Sống",
       "filter": "",
       "description": ""
+    },
+    {
+      "id": "ThongBaoCapNhatSMP122026",
+      "slug": "thong-bao-cap-nhat-smp-thang-12-2026",
+      "title": "SMP — Cập nhật giao diện mới và định hướng sắp tới",
+      "url": "/posts/life/thong-bao-cap-nhat-smp-thang-12-2026.html",
+      "category": "life",
+      "categoryName": "MY-LIFE",
+      "subcategory": "Thông báo",
+      "filter": "",
+      "description": "Cập nhật mới trên SMP: tùy chọn hiệu ứng nền ngoài 3 tông màu chủ đạo, một số nâng cấp nhỏ và định hướng WikiMath cùng ban chuyên môn sắp tới."
     },
     {
       "id": "BoDeThueBieuDienPrimes",
@@ -2698,13 +2709,13 @@
     {
       "id": "SMPRoadToVMO2026",
       "slug": "smp-road-to-vmo-the-final-10-days",
-      "title": "SMP — Road to VMO: The Final 10 Days",
+      "title": "SMP: Road to VMO - 10 Ngày Cuối Trước Giờ G",
       "url": "/posts/math/vmo/smp-road-to-vmo-the-final-10-days.html",
       "category": "vmo",
       "categoryName": "MATH",
       "subcategory": "VMO",
       "filter": "vmo",
-      "description": "Chiến dịch SMP Road to VMO — The Final 10 Days: kết nối kho đề VMO Archive (2011–2026), chuỗi SMP Challenge và hệ thống thi thử Road2VMO Test."
+      "description": "10 ngày cuối trước VMO: giữ phong độ, vững tâm thế cùng kho đề VMO (2011–2026), chuỗi Thách Thức Toán học và phòng thi thử Road2VMO Test."
     },
     {
       "id": "SoDaiSoVaDaThucToiTieu",
