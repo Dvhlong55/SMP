@@ -818,10 +818,20 @@ async function openThread(threadId, skipPushState = false) {
                     ${thread.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                 </h2>
                 ${tagsHtml}
-                <div class="post-meta" style="margin-bottom:12px;">
+                <div class="post-meta" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
                     <div>
                         <span class="post-author"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 4px; margin-top: -2px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${escapeHTML(thread.author_name)}</span>
                     </div>
+                    ${(isAuthor || thread.editedAt) ? `<span class="smp-more-wrap">
+                        <button type="button" class="smp-more-btn" aria-label="Tùy chọn" onclick="event.stopPropagation(); document.querySelectorAll('.smp-more-wrap.open').forEach(w=>{if(w!==this.parentElement)w.classList.remove('open');}); this.parentElement.classList.toggle('open');">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                        </button>
+                        <div class="smp-more-menu" role="menu">
+                            ${isAuthor ? `<button type="button" class="smp-more-item" data-id="${thread.id}" data-title="${escapeHTML(thread.title)}" data-content="${escapeHTML(thread.content)}" onclick="this.closest('.smp-more-wrap').classList.remove('open'); showEditThreadForm(this.dataset.id, this.dataset.title, this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Chỉnh sửa</button>` : ''}
+                            ${thread.editedAt ? `<button type="button" class="smp-more-item" onclick="this.closest('.smp-more-wrap').classList.remove('open'); showHistory('${thread.id}','thread')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Lịch sử sửa</button>` : ''}
+                            ${isAuthor ? `<button type="button" class="smp-more-item danger" onclick="this.closest('.smp-more-wrap').classList.remove('open'); deleteThread('${thread.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Xóa</button>` : ''}
+                        </div>
+                    </span>` : ''}
                 </div>
                 <div class="post-content">${renderLatexText(displayContent)}</div>
                 <div class="post-actions post-footer-actions">
@@ -837,11 +847,12 @@ async function openThread(threadId, skipPushState = false) {
                         </span>
                     </span>`;
                     })() : ''}
-                    ${thread.editedAt ? `<button class="btn-secondary" onclick="showHistory('${thread.id}','thread')" title="Lịch sử sửa" aria-label="Lịch sử sửa" style="display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
-                    ${isAuthor ? `
-                        <button class="btn-secondary" title="Chỉnh sửa" aria-label="Chỉnh sửa" style="display:inline-flex;align-items:center;justify-content:center;" data-id="${thread.id}" data-title="${escapeHTML(thread.title)}" data-content="${escapeHTML(thread.content)}" onclick="showEditThreadForm(this.dataset.id, this.dataset.title, this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-                        <button class="btn-danger" title="Xóa" aria-label="Xóa" style="display:inline-flex;align-items:center;justify-content:center;" onclick="deleteThread('${thread.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    ` : ''}
+                    <button type="button" class="btn-secondary" title="Bình luận" aria-label="Bình luận" onclick="focusForumReplyBox()" style="display:inline-flex;align-items:center;justify-content:center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                    <button type="button" class="btn-secondary" title="Chia sẻ liên kết" aria-label="Chia sẻ liên kết" onclick="shareForumThread('${thread.id}')" style="display:inline-flex;align-items:center;justify-content:center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                    </button>
                 </div>
             </div>
         `;
@@ -849,32 +860,41 @@ async function openThread(threadId, skipPushState = false) {
         if (replies.length === 0) {
             repliesList.innerHTML = '<div style="color:var(--text-muted); font-style:italic; text-align:center; padding:20px;">Chưa có bình luận nào. Hãy là người đầu tiên!</div>';
         } else {
-            repliesList.innerHTML = replies.map(r => {
+            const renderReplyNode = (r, rootParentId) => {
                 const isCuratedReply = !!curated;
                 const isExactReplyAuthor = !!(currentUser && currentUser === r.author_name);
                 const isAdmin = !!(currentUser && currentUser.toUpperCase() === 'SMP');
                 const canEditReply = isExactReplyAuthor || (isCuratedReply && isAdmin && r.author_name === 'SMP');
                 const canDeleteReply = isExactReplyAuthor || isAdmin;
                 const canLikeReply = !isExactReplyAuthor && !!token;
+                const hasMore = canEditReply || canDeleteReply || (r.editHistory && r.editHistory.length > 0);
 
-                const canApproveReply = false; // Temporarily hidden per owner request (was: isAdmin && !isCuratedReply && !r.isApproved && !isExactReplyAuthor)
                 const approvedBadge = r.isApproved
                     ? `<span style="margin-left:8px; padding:2px 8px; border-radius:99px; font-size:0.75rem; font-weight:600; background:rgba(46,204,113,0.16); color:#2ecc71; border:1px solid rgba(46,204,113,0.35);">✓ Đã duyệt${r.approvedPoints ? ` (+${r.approvedPoints}đ)` : ''}</span>`
                     : '';
 
                 return `
                     <div class="post-card reply" id="reply-${r.id}" ${r.isApproved ? 'style="border-left:3px solid #2ecc71;"' : ''}>
-                        <div class="post-meta" style="margin-bottom:8px;">
+                        <div class="post-meta" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
                                 <span class="post-author">${escapeHTML(r.author_name)}</span>
                                 <span class="post-date" style="margin-left:10px;" title="${formatDate(r.createdAt)}">${formatRelativeTime(r.createdAt)}</span>
                                 ${r.editedAt ? '<span class="edit-badge">(đã chỉnh sửa)</span>' : ''}
                                 ${approvedBadge}
                             </div>
+                            ${hasMore ? `<span class="smp-more-wrap">
+                                <button type="button" class="smp-more-btn" aria-label="Tùy chọn" onclick="event.stopPropagation(); document.querySelectorAll('.smp-more-wrap.open').forEach(w=>{if(w!==this.parentElement)w.classList.remove('open');}); this.parentElement.classList.toggle('open');">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                                </button>
+                                <div class="smp-more-menu" role="menu">
+                                    ${canEditReply ? `<button type="button" class="smp-more-item" data-content="${escapeHTML(r.content)}" onclick="this.closest('.smp-more-wrap').classList.remove('open'); showEditReplyModal('${r.id}', this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Chỉnh sửa</button>` : ''}
+                                    ${r.editHistory && r.editHistory.length > 0 ? `<button type="button" class="smp-more-item" onclick="this.closest('.smp-more-wrap').classList.remove('open'); showReplyHistory('${r.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Lịch sử sửa</button>` : ''}
+                                    ${canDeleteReply ? `<button type="button" class="smp-more-item danger" onclick="this.closest('.smp-more-wrap').classList.remove('open'); deleteReply('${r.id}', '${currentThreadId}')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> Xóa</button>` : ''}
+                                </div>
+                            </span>` : ''}
                         </div>
                         <div class="post-content">${renderLatexText(r.content)}</div>
                         <div class="post-actions post-footer-actions">
-                            ${canApproveReply ? `<button class="btn-secondary" title="Duyệt lời giải & cộng điểm" style="font-size:0.8rem; padding:4px 10px; color:#2ecc71; border-color:rgba(46,204,113,0.4);" onclick="approveForumReply('${r.id}')">✓ Duyệt</button>` : ''}
                             ${canLikeReply ? (() => {
                                 const rs = getReactionState(r);
                                 return `<span class="smp-react-wrap" id="react-wrap-${r.id}">
@@ -884,17 +904,24 @@ async function openThread(threadId, skipPushState = false) {
                                 </span>
                             </span>`;
                             })() : ''}
-                            <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" onclick="replyToUser(this.dataset.author)" title="Trả lời" aria-label="Trả lời" style="line-height:1; display:inline-flex; align-items:center; justify-content:center;">↳</button>
-                            ${r.editHistory && r.editHistory.length > 0 ? `<button class="btn-secondary" onclick="showReplyHistory('${r.id}')" style="display:inline-flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button>` : ''}
-                            ${canEditReply ? `
-                                <button class="btn-secondary" title="Chỉnh sửa" aria-label="Chỉnh sửa" style="display:inline-flex;align-items:center;justify-content:center;" data-content="${escapeHTML(r.content)}" onclick="showEditReplyModal('${r.id}', this.dataset.content)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-                            ` : ''}
-                            ${canDeleteReply ? `
-                                <button class="btn-danger" title="Xóa" aria-label="Xóa" style="display:inline-flex;align-items:center;justify-content:center;" onclick="deleteReply('${r.id}', '${currentThreadId}')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                            ` : ''}
+                            <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" data-parent="${rootParentId}" onclick="replyToUser(this.dataset.author, this.dataset.parent)" title="Trả lời" aria-label="Trả lời" style="line-height:1; display:inline-flex; align-items:center; justify-content:center;">↳</button>
                         </div>
                     </div>
                 `;
+            };
+
+            const topLevel = replies.filter(r => !r.parentReplyId);
+            const childrenByParent = {};
+            replies.forEach(r => {
+                if (r.parentReplyId) {
+                    if (!childrenByParent[r.parentReplyId]) childrenByParent[r.parentReplyId] = [];
+                    childrenByParent[r.parentReplyId].push(r);
+                }
+            });
+            repliesList.innerHTML = topLevel.map(r => {
+                const kids = childrenByParent[r.id] || [];
+                const kidsHtml = kids.length ? `<div class="reply-children">${kids.map(k => renderReplyNode(k, r.id)).join('')}</div>` : '';
+                return renderReplyNode(r, r.id) + kidsHtml;
             }).join('');
         }
 
@@ -1003,7 +1030,8 @@ window.showEditThreadForm = showEditThreadForm;
 window.deleteThread = deleteThread;
 window.deleteReply = deleteReply;
 
-window.replyToUser = function(username) {
+window.replyToUser = function(username, parentReplyId) {
+    window._activeParentReplyId = parentReplyId || null;
     const box = document.getElementById('reply-content');
     if (!box) return;
 
@@ -1289,7 +1317,7 @@ function setupFormHandlers() {
                 const res = await fetch(`${API_BASE}/api/forum/threads/${currentThreadId}/replies`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ content })
+                    body: JSON.stringify({ content, parentReplyId: window._activeParentReplyId || null })
                 });
                 if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi gửi'); }
             }
@@ -1360,7 +1388,7 @@ function setupFormHandlers() {
             const res = await fetch(`${API_BASE}/api/forum/threads/${currentThreadId}/replies/${editingReplyId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ content })
+                body: JSON.stringify({ content, parentReplyId: window._activeParentReplyId || null })
             });
             if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Lỗi sửa'); }
             document.getElementById('edit-reply-modal').classList.remove('show');
@@ -1433,6 +1461,52 @@ window.approveForumReply = async function(replyId) {
         alert('Lỗi: ' + err.message);
     }
 };
+
+window.smpShowToast = function(msg) {
+    let el = document.getElementById('smp-toast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'smp-toast';
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+};
+
+window.shareForumThread = function(threadId) {
+    const url = `${window.location.origin}${window.location.pathname}?threadId=${encodeURIComponent(threadId)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => smpShowToast('Đã sao chép liên kết')).catch(() => smpShowToast('Không thể sao chép liên kết'));
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); smpShowToast('Đã sao chép liên kết'); } catch (_) { smpShowToast('Không thể sao chép liên kết'); }
+        ta.remove();
+    }
+};
+
+window.focusForumReplyBox = function() {
+    const form = document.getElementById('reply-form-container');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+        if (window.SMPRichEditor) {
+            const ctrl = window.SMPRichEditor.get('reply-content');
+            if (ctrl && ctrl.focus) { ctrl.focus(); return; }
+        }
+        const box = document.getElementById('reply-content');
+        if (box) box.focus();
+    }, 250);
+};
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.smp-more-wrap')) {
+        document.querySelectorAll('.smp-more-wrap.open').forEach(w => w.classList.remove('open'));
+    }
+});
 
 // Close modals or exit split-view on Escape
 document.addEventListener('keydown', (e) => {

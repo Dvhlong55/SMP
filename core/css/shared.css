@@ -2646,6 +2646,98 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     }
 }
 
+/* ── Forum ⋮ More Menu, 2-Level Nested Reply Tree & Toast ── */
+.smp-more-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.smp-more-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+.smp-more-btn:hover {
+    color: var(--text-dark);
+    background: rgba(128, 128, 128, 0.1);
+}
+.smp-more-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 148px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    display: none;
+    flex-direction: column;
+    z-index: 80;
+}
+.smp-more-wrap.open .smp-more-menu {
+    display: flex;
+}
+.smp-more-item {
+    border: none;
+    background: transparent;
+    color: var(--text-dark);
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease;
+}
+.smp-more-item:hover {
+    background: rgba(128, 128, 128, 0.1);
+}
+.smp-more-item.danger {
+    color: #e74c3c;
+}
+.reply-children {
+    margin-left: 26px;
+    padding-left: 14px;
+    border-left: 2px solid var(--border-light);
+}
+@media (max-width: 768px) {
+    .reply-children {
+        margin-left: 14px;
+        padding-left: 12px;
+    }
+}
+#smp-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(12px);
+    background: rgba(20, 20, 24, 0.92);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-family: 'JetBrains Mono', monospace;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#smp-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
 /* Borderless enlarged forum action icons (thread header & replies) */
 .post-footer-actions {
     margin-top: 12px;
