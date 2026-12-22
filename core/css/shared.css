@@ -2717,11 +2717,15 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     position: relative;
     border: none !important;
     border-bottom: none !important;
+    border-left: 2.5px solid var(--accent-cyan, #ab3334) !important;
     background: transparent !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-    padding: 8px 0 6px 0 !important;
-    margin: 0 !important;
+    padding: 8px 0 6px 12px !important;
+    margin: 0 0 10px 0 !important;
+}
+html.parchment-mode .post-card.reply.reply-child {
+    border-left-color: #ab3334 !important;
 }
 .post-card.reply.reply-child::before {
     content: '';
@@ -2729,19 +2733,21 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     left: -18px;
     top: 0;
     bottom: 0;
-    width: 2px;
-    background: var(--accent-cyan, #ab3334);
-    opacity: 0.45;
+    width: 1.5px;
+    background: var(--border-light);
 }
 .post-card.reply.reply-child::after {
     content: '';
     position: absolute;
     left: -18px;
     top: 18px;
-    width: 12px;
-    height: 2px;
-    background: var(--accent-cyan, #ab3334);
-    opacity: 0.45;
+    width: 16px;
+    height: 1.5px;
+    background: var(--border-light);
+}
+.post-card.reply.reply-child:last-child::before {
+    bottom: auto;
+    height: 19px;
 }
 /* Mobile: use crisp .smp-longnote left accent bar on replies for effortless visual separation */
 @media (max-width: 768px) {
