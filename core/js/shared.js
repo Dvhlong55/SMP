@@ -2014,7 +2014,7 @@ function addSaveButtonsToCards() {
                 const fullUrl = window.location.origin + url;
                 window.toggleSavePost(postId, title, fullUrl, saveBtn);
             } else {
-                alert('Vui lòng đăng nhập để lưu bài viết!');
+                if (window.smpToast) window.smpToast('Vui lòng đăng nhập để lưu bài viết!', 'warn'); else alert('Vui lòng đăng nhập để lưu bài viết!');
             }
         });
 
@@ -2082,7 +2082,7 @@ function initShared() {
 window.toggleSavePost = async function(postId, postTitle, postUrl, btnElement) {
     const token = localStorage.getItem('smp_access_token');
     if (!token) {
-        alert("Vui lòng đăng nhập để lưu bài viết!");
+        if (window.smpToast) window.smpToast("Vui lòng đăng nhập để lưu bài viết!", "warn"); else alert("Vui lòng đăng nhập để lưu bài viết!");
         if (window.openAuthModal) window.openAuthModal('login');
         return;
     }
@@ -2139,11 +2139,11 @@ window.toggleSavePost = async function(postId, postTitle, postUrl, btnElement) {
             }
         } else {
             btnElement.innerHTML = originalHtml;
-            alert(data.detail || "Lỗi lưu bài viết");
+            if (window.smpToast) window.smpToast(data.detail || "Lỗi lưu bài viết", "error"); else alert(data.detail || "Lỗi lưu bài viết");
         }
     } catch (err) {
         btnElement.innerHTML = originalHtml;
-        alert("Không thể kết nối đến máy chủ.");
+        if (window.smpToast) window.smpToast("Không thể kết nối đến máy chủ.", "error"); else alert("Không thể kết nối đến máy chủ.");
     } finally {
         btnElement.disabled = false;
         btnElement.style.opacity = '1';
@@ -2962,7 +2962,7 @@ function initLearningProgressTracker() {
         sendBtn.addEventListener('click', async () => {
             const desc = descEl.value.trim();
             if (!desc) {
-                alert('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.');
+                if (window.smpToast) window.smpToast('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.', 'warn'); else alert('Vui lòng nhập nội dung mô tả sự cố hoặc góp ý.');
                 descEl.focus();
                 return;
             }
@@ -2987,13 +2987,13 @@ function initLearningProgressTracker() {
                     mode: 'no-cors',
                     body: JSON.stringify(payload)
                 });
-                alert('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.');
+                if (window.smpToast) window.smpToast('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.', 'success'); else alert('Cảm ơn bạn! Phản hồi đã được gửi đến email của quản trị viên.');
                 descEl.value = '';
                 selectedFiles = [];
                 renderThumbs();
                 modal.classList.remove('show');
             } catch (err) {
-                alert('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!');
+                if (window.smpToast) window.smpToast('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!', 'error'); else alert('Không thể gửi phản hồi lúc này. Vui lòng thử lại sau!');
             } finally {
                 sendBtn.disabled = false;
                 sendBtn.textContent = 'Gửi phản hồi';
