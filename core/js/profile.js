@@ -212,36 +212,36 @@ window.toggleBadgeGuide = function () {
         {
             name: 'Vai trò hệ thống',
             items: [
-                ['SMP Admin', 'Quản trị và vận hành hệ thống SMP.', '#b91c1c', 'rgba(185,28,28,0.12)'],
-                ['Ban chuyên môn', 'Duyệt lời giải và giữ chất lượng học thuật.', '#b45309', 'rgba(180,83,9,0.12)'],
-                ['WikiMath', 'Thành viên xây dựng hệ thống kiến thức WikiMath.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)'],
-                ['Thành viên', 'Thành viên chính thức đồng hành cùng SMP.', 'var(--text-muted)', 'rgba(128,128,128,0.12)']
+                ['SMP Admin', 'Quản trị và vận hành hệ thống SMP.', '#b91c1c', 'rgba(185,28,28,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'],
+                ['Ban chuyên môn', 'Duyệt lời giải và giữ chất lượng học thuật.', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+                ['WikiMath', 'Thành viên xây dựng hệ thống kiến thức WikiMath.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'],
+                ['Thành viên', 'Thành viên chính thức đồng hành cùng SMP.', 'var(--text-muted)', 'rgba(128,128,128,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>']
             ]
         },
         {
             name: 'Đóng góp & Kỷ luật',
             items: [
-                ['Người khởi xướng', 'Đăng chủ đề đầu tiên trên Diễn đàn Toán học.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)'],
-                ['Cây bút lời giải', 'Có từ 10 lời giải được Ban chuyên môn duyệt.', '#b45309', 'rgba(180,83,9,0.12)'],
-                ['Bền bỉ 30 ngày', 'Duy trì chuỗi học tập liên tục 30 ngày trên SMP.', '#d97706', 'rgba(217,119,6,0.12)'],
-                ['Trăm điểm đầu tiên', 'Cán mốc 100 điểm đóng góp cộng đồng.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)']
+                ['Người khởi xướng', 'Đăng chủ đề đầu tiên trên Diễn đàn Toán học.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'],
+                ['Cây bút lời giải', 'Có từ 10 lời giải được Ban chuyên môn duyệt.', '#b45309', 'rgba(180,83,9,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'],
+                ['Bền bỉ 30 ngày', 'Duy trì chuỗi học tập liên tục 30 ngày trên SMP.', '#d97706', 'rgba(217,119,6,0.12)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'],
+                ['Trăm điểm đầu tiên', 'Cán mốc 100 điểm đóng góp cộng đồng.', 'var(--accent-cyan)', 'var(--accent-cyan-dim)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>']
             ]
         },
         {
             name: 'Cuộc thi & Sự kiện SMP',
             items: [
-                ['Quán quân SMP', 'Hạng Nhất trong cuộc thi / sự kiện do SMP tổ chức.', '#b45309', 'rgba(245,158,11,0.16)'],
-                ['Á quân SMP', 'Hạng Nhì trong cuộc thi / sự kiện do SMP tổ chức.', '#64748b', 'rgba(148,163,184,0.18)'],
-                ['Quý quân SMP', 'Hạng Ba trong cuộc thi / sự kiện do SMP tổ chức.', '#9a3412', 'rgba(194,65,12,0.14)'],
-                ['Khai phá Thách thức', 'Giải xuất sắc bộ bài Thách thức Toán học SMP.', '#7c3aed', 'rgba(124,58,237,0.14)']
+                ['Quán quân SMP', 'Hạng Nhất trong cuộc thi / sự kiện do SMP tổ chức.', '#b45309', 'rgba(245,158,11,0.16)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'],
+                ['Á quân SMP', 'Hạng Nhì trong cuộc thi / sự kiện do SMP tổ chức.', '#64748b', 'rgba(148,163,184,0.18)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'],
+                ['Quý quân SMP', 'Hạng Ba trong cuộc thi / sự kiện do SMP tổ chức.', '#9a3412', 'rgba(194,65,12,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><circle cx="12" cy="17" r="5"/></svg>'],
+                ['Khai phá Thách thức', 'Giải xuất sắc bộ bài Thách thức Toán học SMP.', '#7c3aed', 'rgba(124,58,237,0.14)', '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>']
             ]
         }
     ];
     body.innerHTML = groups.map(g => `
         <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin:14px 0 8px 0;">${g.name}</div>
-        ${g.items.map(([label, desc, col, bg]) => `
+        ${g.items.map(([label, desc, col, bg, svg]) => `
             <div style="display:flex; align-items:center; gap:12px; padding:9px 10px; border-radius:10px; border:1px solid rgba(128,128,128,0.14); margin-bottom:7px;">
-                <span style="width:10px; height:10px; border-radius:50%; background:${col}; box-shadow:0 0 0 5px ${bg}; flex-shrink:0; margin:0 6px;"></span>
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; color:${col}; background:${bg}; flex-shrink:0;">${svg}</span>
                 <div>
                     <div style="font-size:0.82rem; font-weight:600; color:var(--text-dark);">${label}</div>
                     <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${desc}</div>
