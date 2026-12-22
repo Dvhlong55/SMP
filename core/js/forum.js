@@ -894,7 +894,7 @@ async function openThread(threadId, skipPushState = false) {
                             </span>` : ''}
                         </div>
                         <div class="post-content">${renderLatexText(r.content)}</div>
-                        <div class="post-actions post-footer-actions">
+                        ${!isExactReplyAuthor ? `<div class="post-actions post-footer-actions">
                             ${canLikeReply ? (() => {
                                 const rs = getReactionState(r);
                                 return `<span class="smp-react-wrap" id="react-wrap-${r.id}">
@@ -905,7 +905,7 @@ async function openThread(threadId, skipPushState = false) {
                             </span>`;
                             })() : ''}
                             <button class="btn-secondary" data-author="${escapeHTML(r.author_name)}" data-parent="${rootParentId}" onclick="replyToUser(this.dataset.author, this.dataset.parent)" title="Trả lời" aria-label="Trả lời" style="line-height:1; display:inline-flex; align-items:center; justify-content:center;">↳</button>
-                        </div>
+                        </div>` : ''}
                     </div>
                 `;
             };
