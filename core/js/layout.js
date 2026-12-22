@@ -2784,41 +2784,8 @@ if (document.readyState === 'loading') {
         }
     }
 
-    // Intercept eligible same-origin clicks across topbar, sidebar, and main content
-    document.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a) return;
-        if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-pjax')) return;
-        const href = a.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
-        // Respect auth modal guard on profile links when logged out
-        if (href.toLowerCase().includes('profile.html') && !localStorage.getItem('smp_access_token')) return;
-        if (!canSoftNav(href)) return;
-        e.preventDefault();
-        smpNavigate(href);
-    });
-
-    // Warm prefetch on hover / touchstart for instant <16ms swaps
-    const warmPrefetch = (e) => {
-        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || a.target === '_blank' || a.hasAttribute('data-no-pjax')) return;
-        const href = a.getAttribute('href');
-        if (href && canSoftNav(href)) prefetchPage(href);
-    };
-    document.addEventListener('pointerenter', warmPrefetch, true);
-    document.addEventListener('touchstart', warmPrefetch, { passive: true, capture: true });
-
-    // Handle Browser Back / Forward seamlessly
-    window.addEventListener('popstate', () => {
-        if (canSoftNav(window.location.href)) {
-            smpNavigate(window.location.href, { fromPopState: true });
-        } else {
-            window.location.reload();
-        }
-    });
-
-    window.smpCanSoftNav = canSoftNav;
-    window.smpPrefetchPage = prefetchPage;
-    window.smpNavigate = smpNavigate;
+    // App Shell Soft Navigation disabled for rock-solid MPA stability (native View Transitions + topbar GPU layer remain active)
+    window.smpCanSoftNav = () => false;
+    window.smpPrefetchPage = () => null;
+    window.smpNavigate = (url) => { window.location.href = url; };
 })();

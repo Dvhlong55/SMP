@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'smp-cache-v329';
+﻿const CACHE_NAME = 'smp-cache-v330';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -35,8 +35,6 @@ self.addEventListener('install', event => {
   );
 });
 
-const STATIC_EXT_RE = /\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|ttf|json)(\?.*)?$/i;
-
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
@@ -44,27 +42,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname.includes('/api/') || url.origin !== self.location.origin) return;
   if (!event.request.url.startsWith('http')) return;
 
-  // Static assets (CSS/JS/Fonts/Images/JSON): Stale-While-Revalidate for instant loads
-  if (STATIC_EXT_RE.test(url.pathname)) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then(cache =>
-        cache.match(event.request).then(cached => {
-          const networkFetch = fetch(event.request)
-            .then(response => {
-              if (response && response.status === 200 && response.type === 'basic') {
-                cache.put(event.request, response.clone());
-              }
-              return response;
-            })
-            .catch(() => cached);
-          return cached || networkFetch;
-        })
-      )
-    );
-    return;
-  }
-
-  // HTML navigations: Network-First with cache fallback
+  // Safe Network-First with cache fallback (always fresh after deploy, offline-capable)
   event.respondWith(
     fetch(event.request)
       .then(response => {
