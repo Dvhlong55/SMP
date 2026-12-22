@@ -1009,13 +1009,35 @@ window.replyToUser = function(username) {
 
     const currentVal = window.SMPRichEditor ? window.SMPRichEditor.getValue('reply-content') : box.value;
     const appendText = (currentVal ? ' ' : '') + '@' + username + ' ';
+    const moveCaretToEnd = (el) => {
+        if (!el) return;
+        if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+            const len = el.value.length;
+            try { el.setSelectionRange(len, len); } catch (_) {}
+        } else if (el.isContentEditable) {
+            try {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                range.collapse(false);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            } catch (_) {}
+        }
+    };
     if (window.SMPRichEditor) {
         window.SMPRichEditor.setValue('reply-content', currentVal + appendText);
         const ctrl = window.SMPRichEditor.get('reply-content');
         if (ctrl && ctrl.focus) ctrl.focus();
+        setTimeout(() => {
+            const ed = (ctrl && ctrl.editor) || document.querySelector('#reply-form-container [contenteditable="true"]') || box;
+            if (ed && ed.focus) ed.focus();
+            moveCaretToEnd(ed);
+        }, 0);
     } else {
         box.value = currentVal + appendText;
         box.focus();
+        moveCaretToEnd(box);
     }
 
     document.getElementById('reply-form-container').scrollIntoView({ behavior: 'smooth', block: 'end' });
