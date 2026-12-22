@@ -14,11 +14,12 @@ function getBase64(file) {
 }
 
 // ── File input: show names ──
-document.addEventListener('DOMContentLoaded', function () {
+window.smpInitMailbox = function () {
     // We use setTimeout to ensure post-layout.js has finished replacing document.body.innerHTML
     setTimeout(() => {
         const imgInput = document.getElementById('sol-images');
-        if (imgInput) {
+        if (imgInput && !imgInput.dataset.mailboxBound) {
+            imgInput.dataset.mailboxBound = '1';
             imgInput.addEventListener('change', function () {
                 updateFileNames(Array.from(this.files));
             });
@@ -26,7 +27,8 @@ document.addEventListener('DOMContentLoaded', function () {
         
         // Gắn trình soạn thảo Live Visual cho ô lời giải
         const textarea = document.getElementById('sol-content');
-        if (textarea) {
+        if (textarea && !textarea.dataset.mailboxBound) {
+            textarea.dataset.mailboxBound = '1';
             if (window.SMPRichEditor) {
                 window.SMPRichEditor.attach('sol-content', {
                     minHeight: 130,
@@ -37,7 +39,13 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }, 100);
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitMailbox);
+} else {
+    window.smpInitMailbox();
+}
 
 // Helper: display file names with icons
 function updateFileNames(files) {

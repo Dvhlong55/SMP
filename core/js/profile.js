@@ -4,7 +4,7 @@ function escapeHtml(s) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+window.smpInitProfile = async function () {
     const token = localStorage.getItem('smp_access_token');
     const username = localStorage.getItem('smp_username');
     
@@ -157,7 +157,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitProfile);
+} else {
+    window.smpInitProfile();
+}
 
 // ============================================
 // TAB NAVIGATION

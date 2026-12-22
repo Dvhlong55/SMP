@@ -453,10 +453,12 @@ html.sidebar-collapsed .main-wrapper {
 
 /* === TOPBAR === */
 #topbar-placeholder {
+    background-color: var(--topbar-bg);
+    border-bottom: 1px solid rgba(128,128,128,0.15);
     min-height: calc(60px + env(safe-area-inset-top, 0px));
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
     contain: layout style;
 }
 
@@ -2411,12 +2413,12 @@ body.embed-mode .main-content-layout {
 /* Facebook-style instant skeleton shimmer overlay during mobile tab switch (keeps topbar & pill nav visible) */
 #smp-nav-skeleton {
     position: fixed;
-    top: calc(56px + env(safe-area-inset-top, 0px));
+    top: calc(60px + env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 900;
-    padding: 18px 16px 90px 16px;
+    padding: 24px 28px 90px 28px;
     background: #ffffff;
     display: flex;
     flex-direction: column;
@@ -2424,6 +2426,12 @@ body.embed-mode .main-content-layout {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.14s ease;
+}
+@media (max-width: 768px) {
+    #smp-nav-skeleton {
+        top: calc(56px + env(safe-area-inset-top, 0px));
+        padding: 18px 16px 90px 16px;
+    }
 }
 html.dark-mode #smp-nav-skeleton {
     background: #121212;

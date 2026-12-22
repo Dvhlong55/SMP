@@ -1,5 +1,5 @@
 
-document.addEventListener('DOMContentLoaded', () => {
+window.smpInitSaved = function () {
     const token = localStorage.getItem('smp_access_token');
     
     const authReq = document.getElementById('auth-required');
@@ -13,7 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
             loadSavedPosts(token);
         }
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitSaved);
+} else {
+    window.smpInitSaved();
+}
 
 async function loadSavedPosts(token) {
     const listContainer = document.getElementById('saved-list');

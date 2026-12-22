@@ -1961,14 +1961,45 @@ function initMobileNavSlider() {
         requestAnimationFrame(() => skel.classList.add('show'));
     };
 
+    window._smpMoveNavPill = (targetPath) => {
+        const p = (targetPath || window.location.pathname || '').toLowerCase();
+        const i = links.findIndex(a => {
+            const h = (a.getAttribute('href') || '').toLowerCase();
+            if (h.includes('home.html') && (p === '/' || p.endsWith('/index.html') || p.endsWith('home.html') || p === '')) return true;
+            if (h.includes('toanhoc.html') && p.includes('toanhoc.html')) return true;
+            if (h.includes('forum.html') && p.includes('forum.html')) return true;
+            if (h.includes('roadmap.html') && p.includes('roadmap')) return true;
+            if (h.includes('profile.html') && p.includes('profile.html')) return true;
+            return false;
+        });
+        links.forEach((el, idx) => el.classList.toggle('active', idx === i));
+        if (i >= 0) {
+            moveTo(i, true);
+            sessionStorage.setItem('smp_last_nav_idx', String(i));
+        } else {
+            indicator.style.opacity = '0';
+        }
+    };
+
     links.forEach((a, idx) => {
         const href = a.getAttribute('href');
-        a.addEventListener('touchstart', () => prefetchUrl(href), { passive: true });
+        a.addEventListener('touchstart', () => {
+            prefetchUrl(href);
+            if (window.smpPrefetchPage) window.smpPrefetchPage(href);
+        }, { passive: true });
         a.addEventListener('click', (e) => {
             if (!href || e.metaKey || e.ctrlKey || e.shiftKey) return;
-            if (idx === activeIdx) return;
             // Respect auth modal guard on profile tab when logged out
-            if (a.id === 'mobile-bottom-profile' && !localStorage.getItem('smp_access_token')) return;
+            if ((a.id === 'mobile-bottom-profile' || a.id === 'mobile-bottom-auth-btn') && !localStorage.getItem('smp_access_token')) return;
+            if (window.smpNavigate && window.smpCanSoftNav && window.smpCanSoftNav(href)) {
+                e.preventDefault();
+                links.forEach((el, i) => el.classList.toggle('active', i === idx));
+                moveTo(idx, true);
+                sessionStorage.setItem('smp_last_nav_idx', String(idx));
+                window.smpNavigate(href);
+                return;
+            }
+            if (idx === activeIdx) return;
             e.preventDefault();
             prefetchUrl(href);
             links.forEach((el, i) => el.classList.toggle('active', i === idx));
@@ -2386,4 +2417,346 @@ if (document.readyState === 'loading') {
     } else {
         initMathBgFromStorage();
     }
+})();
+
+/* === APP SHELL SOFT NAVIGATION (ZERO-RELOAD TOPBAR, SIDEBAR, PILL NAV & CANVAS) === */
+(function () {
+    const SOFT_NAV_ROUTES = [
+        '/', '/index.html', '/home.html',
+        '/pages/toanhoc.html', '/pages/forum.html',
+        '/pages/roadmap.html', '/pages/roadmap-to-hop.html', '/pages/roadmap-chuyen-toan.html',
+        '/pages/profile.html', '/pages/khampha.html', '/pages/nonmath.html',
+        '/pages/vetoi.html', '/pages/saved.html', '/pages/notifications.html'
+    ];
+
+    const CORE_SCRIPTS_SKIP = [
+        'layout.js', 'shared.js', 'sidebar-data.js', 'auth.js',
+        'notifications.js', 'post-layout.js', 'mathjax', 'tex-mml-chtml'
+    ];
+
+    const SCRIPT_REINIT_MAP = {
+        'forum.js': 'smpInitForum',
+        'profile.js': 'smpInitProfile',
+        'saved.js': 'smpInitSaved',
+        'mailbox.js': 'smpInitMailbox'
+    };
+
+    const htmlCache = new Map();
+    const loadedScriptNames = new Set();
+    let initialStylesTagged = false;
+    let navSeq = 0;
+
+    function normPath(pathname) {
+        let p = (pathname || '/').toLowerCase();
+        if (p.startsWith('/smp/')) p = p.slice(4);
+        if (p === '') p = '/';
+        return p;
+    }
+
+    function canSoftNav(rawUrl) {
+        try {
+            if (!document.querySelector('main') || !document.querySelector('.topbar')) return false;
+            if (document.body.classList.contains('is-article-page') || document.body.classList.contains('focus-mode')) return false;
+            const u = new URL(rawUrl, window.location.href);
+            if (u.origin !== window.location.origin) return false;
+            const p = normPath(u.pathname);
+            return SOFT_NAV_ROUTES.includes(p);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function recordInitialLoadedScripts() {
+        document.querySelectorAll('script[src]').forEach(s => {
+            const name = (s.getAttribute('src') || '').split('?')[0].split('/').pop().toLowerCase();
+            if (name) loadedScriptNames.add(name);
+        });
+    }
+
+    function tagInitialPageStyles() {
+        if (initialStylesTagged) return;
+        initialStylesTagged = true;
+        document.head.querySelectorAll('style').forEach(st => {
+            if (st.id) return; // keep layout.js / math-bg / mathjax / runtime styles with IDs
+            const txt = st.textContent || '';
+            if (txt.includes('topbar-sidebar-toggle') || txt.includes('smp-math-bg') || txt.includes('MJX-')) return;
+            st.setAttribute('data-pjax-style', '1');
+        });
+    }
+
+    function syncTopbarAndNavActive(urlObj) {
+        const curPath = normPath(urlObj.pathname);
+        document.querySelectorAll('.topbar-nav .topbar-nav-btn').forEach(btn => {
+            const href = (btn.getAttribute('href') || '').toLowerCase();
+            let isAct = false;
+            if (href.includes('khampha.html') && curPath.includes('khampha.html')) isAct = true;
+            else if (href.includes('toanhoc.html') && curPath.includes('toanhoc.html')) isAct = true;
+            else if (href.includes('home.html') && (curPath.endsWith('home.html') || curPath === '/' || curPath.endsWith('/index.html'))) isAct = true;
+            else if (href.includes('nonmath.html') && curPath.includes('nonmath.html')) isAct = true;
+            else if (href.includes('roadmap.html') && curPath.includes('roadmap')) isAct = true;
+            else if (href.includes('profile.html') && curPath.includes('profile.html')) isAct = true;
+            btn.classList.toggle('active', isAct);
+        });
+        const topbarForumBtn = document.getElementById('topbar-forum-btn');
+        if (topbarForumBtn) topbarForumBtn.classList.toggle('active', curPath.includes('forum.html'));
+        if (window._smpMoveNavPill) window._smpMoveNavPill(curPath);
+    }
+
+    function getSkeletonEl() {
+        let skel = document.getElementById('smp-nav-skeleton');
+        if (!skel) {
+            skel = document.createElement('div');
+            skel.id = 'smp-nav-skeleton';
+            skel.setAttribute('aria-hidden', 'true');
+            skel.innerHTML = [1, 2, 3].map(() => `
+                <div class="smp-skel-card">
+                    <div class="smp-skel-line short"></div>
+                    <div class="smp-skel-line title"></div>
+                    <div class="smp-skel-line med"></div>
+                    <div class="smp-skel-line"></div>
+                </div>
+            `).join('');
+            document.body.appendChild(skel);
+        }
+        return skel;
+    }
+
+    function prefetchPage(rawUrl) {
+        if (!canSoftNav(rawUrl)) return null;
+        const u = new URL(rawUrl, window.location.href);
+        const key = u.pathname + u.search;
+        if (htmlCache.has(key)) return htmlCache.get(key);
+        const p = fetch(u.href, { credentials: 'same-origin' })
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.text();
+            })
+            .catch(err => {
+                htmlCache.delete(key);
+                throw err;
+            });
+        htmlCache.set(key, p);
+        return p;
+    }
+
+    function ensureStylesheets(newDoc) {
+        const existingHrefs = new Set(
+            Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'))
+                .map(l => (l.getAttribute('href') || '').split('?')[0].toLowerCase())
+        );
+        const waits = [];
+        newDoc.head.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            const base = href.split('?')[0].toLowerCase();
+            if (existingHrefs.has(base)) return;
+            const el = document.createElement('link');
+            el.rel = 'stylesheet';
+            el.href = href;
+            waits.push(new Promise(resolve => {
+                el.onload = resolve;
+                el.onerror = resolve;
+                setTimeout(resolve, 350);
+            }));
+            document.head.appendChild(el);
+            existingHrefs.add(base);
+        });
+        return Promise.all(waits);
+    }
+
+    function swapInlineStyles(newDoc) {
+        tagInitialPageStyles();
+        document.head.querySelectorAll('style[data-pjax-style="1"]').forEach(s => s.remove());
+        newDoc.head.querySelectorAll('style').forEach(st => {
+            const txt = st.textContent || '';
+            if (txt.includes('#smp-splash-screen')) return;
+            const clone = document.createElement('style');
+            clone.setAttribute('data-pjax-style', '1');
+            clone.textContent = txt;
+            document.head.appendChild(clone);
+        });
+    }
+
+    function loadExternalScript(src) {
+        return new Promise(resolve => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = resolve;
+            document.body.appendChild(s);
+        });
+    }
+
+    async function runPageScripts(newDoc) {
+        const scripts = Array.from(newDoc.querySelectorAll('script'));
+        const pendingDomReady = [];
+        const origAdd = document.addEventListener.bind(document);
+        document.addEventListener = function (type, listener, options) {
+            if (type === 'DOMContentLoaded' && typeof listener === 'function') {
+                pendingDomReady.push(listener);
+                return;
+            }
+            return origAdd(type, listener, options);
+        };
+
+        try {
+            for (const s of scripts) {
+                const src = s.getAttribute('src');
+                if (src) {
+                    const lower = src.toLowerCase();
+                    if (CORE_SCRIPTS_SKIP.some(skip => lower.includes(skip))) continue;
+                    const fileName = lower.split('?')[0].split('/').pop();
+                    if (loadedScriptNames.has(fileName)) {
+                        const reinitFn = SCRIPT_REINIT_MAP[fileName];
+                        if (reinitFn && typeof window[reinitFn] === 'function') {
+                            try { window[reinitFn](); } catch (e) { console.warn('SoftNav reinit error:', reinitFn, e); }
+                        }
+                    } else {
+                        loadedScriptNames.add(fileName);
+                        await loadExternalScript(src);
+                    }
+                } else {
+                    const code = (s.textContent || '').trim();
+                    if (!code) continue;
+                    // Skip head theme/MathJax config and splash screen scripts
+                    if (code.includes('smp-splash-screen') || code.includes('window.MathJax =') || code.includes('smp-sidebar-collapsed')) continue;
+                    try {
+                        // Execute in global scope so onclick handlers defined by the page remain accessible
+                        (0, eval)(code);
+                    } catch (e) {
+                        console.warn('SoftNav inline script warning:', e);
+                    }
+                }
+            }
+        } finally {
+            document.addEventListener = origAdd;
+        }
+
+        for (const fn of pendingDomReady) {
+            try { fn(); } catch (e) { console.warn('SoftNav DOMContentLoaded hook error:', e); }
+        }
+    }
+
+    async function smpNavigate(rawUrl, opts) {
+        opts = opts || {};
+        if (!canSoftNav(rawUrl)) {
+            window.location.href = rawUrl;
+            return;
+        }
+
+        const u = new URL(rawUrl, window.location.href);
+        const curKey = window.location.pathname + window.location.search;
+        const nextKey = u.pathname + u.search;
+        if (!opts.fromPopState && curKey === nextKey && !u.hash) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const mySeq = ++navSeq;
+        recordInitialLoadedScripts();
+        syncTopbarAndNavActive(u);
+
+        // Close open popovers/drawers cleanly without touching topbar
+        const notifDrop = document.getElementById('notif-dropdown');
+        if (notifDrop) notifDrop.style.display = 'none';
+        document.querySelectorAll('.search-wrapper.mobile-active').forEach(el => el.classList.remove('mobile-active'));
+
+        // Show skeleton only if fetch takes > 55ms (cached swaps are instantaneous!)
+        const skel = getSkeletonEl();
+        let skelTimer = setTimeout(() => {
+            if (mySeq === navSeq) skel.classList.add('show');
+        }, 55);
+
+        try {
+            const html = await prefetchPage(u.href);
+            if (mySeq !== navSeq) return;
+
+            const parser = new DOMParser();
+            const newDoc = parser.parseFromString(html, 'text/html');
+            const newMain = newDoc.querySelector('main');
+            const curMain = document.querySelector('main');
+            if (!newMain || !curMain) {
+                window.location.href = u.href;
+                return;
+            }
+
+            await ensureStylesheets(newDoc);
+            if (mySeq !== navSeq) return;
+
+            swapInlineStyles(newDoc);
+
+            // Update URL & title BEFORE running page scripts so URLSearchParams / location.pathname are accurate
+            document.title = newDoc.title || document.title;
+            if (!opts.fromPopState) {
+                history.pushState({ smpPjax: true, url: u.href }, '', u.href);
+            }
+
+            // Swap ONLY <main> content — .topbar, #main-sidebar, .mobile-bottom-nav & canvas stay 100% mounted!
+            curMain.className = newMain.className;
+            curMain.innerHTML = newMain.innerHTML;
+
+            // Ensure topbar & pill nav are visible at top of new page
+            const tb = document.querySelector('.topbar');
+            const bn = document.querySelector('.mobile-bottom-nav');
+            if (tb) tb.classList.remove('topbar-hidden');
+            if (bn) bn.classList.remove('bottom-nav-hidden');
+            window.scrollTo(0, 0);
+
+            await runPageScripts(newDoc);
+
+            if (typeof window.smpRefreshShared === 'function') {
+                window.smpRefreshShared();
+            }
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise([curMain]).catch(() => {});
+            }
+        } catch (err) {
+            console.warn('SoftNav fallback to full reload:', err);
+            window.location.href = u.href;
+            return;
+        } finally {
+            clearTimeout(skelTimer);
+            if (mySeq === navSeq) {
+                skel.classList.remove('show');
+            }
+        }
+    }
+
+    // Intercept eligible same-origin clicks across topbar, sidebar, and main content
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-pjax')) return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+        // Respect auth modal guard on profile links when logged out
+        if (href.toLowerCase().includes('profile.html') && !localStorage.getItem('smp_access_token')) return;
+        if (!canSoftNav(href)) return;
+        e.preventDefault();
+        smpNavigate(href);
+    });
+
+    // Warm prefetch on hover / touchstart for instant <16ms swaps
+    const warmPrefetch = (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.target === '_blank' || a.hasAttribute('data-no-pjax')) return;
+        const href = a.getAttribute('href');
+        if (href && canSoftNav(href)) prefetchPage(href);
+    };
+    document.addEventListener('pointerenter', warmPrefetch, true);
+    document.addEventListener('touchstart', warmPrefetch, { passive: true, capture: true });
+
+    // Handle Browser Back / Forward seamlessly
+    window.addEventListener('popstate', () => {
+        if (canSoftNav(window.location.href)) {
+            smpNavigate(window.location.href, { fromPopState: true });
+        } else {
+            window.location.reload();
+        }
+    });
+
+    window.smpCanSoftNav = canSoftNav;
+    window.smpPrefetchPage = prefetchPage;
+    window.smpNavigate = smpNavigate;
 })();

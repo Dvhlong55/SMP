@@ -1426,7 +1426,8 @@ function setupFormHandlers() {
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+window.smpInitForum = function () {
+    if (!document.getElementById('thread-list')) return;
     loadTagsConfig().then(() => loadThreadList()).then(() => {
         const params = new URLSearchParams(window.location.search);
         const tId = params.get('threadId');
@@ -1448,7 +1449,13 @@ document.addEventListener('DOMContentLoaded', () => {
             SMPLatexCore.init('edit-reply-content');
         }, 100);
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.smpInitForum);
+} else {
+    window.smpInitForum();
+}
 
 // Admin: Approve a forum reply and award 1-5 points
 window.approveForumReply = async function(replyId) {

@@ -2234,6 +2234,11 @@ function initFadeUpAnimation() {
     mutObserver.observe(document.body, { childList: true, subtree: true });
 }
 
+window.smpRefreshShared = function () {
+    try { setActiveNav(); } catch (e) {}
+    try { addSaveButtonsToCards(); } catch (e) {}
+};
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initShared);
 } else {
