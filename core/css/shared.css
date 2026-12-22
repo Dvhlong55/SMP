@@ -2454,9 +2454,17 @@ html.dark-mode .smp-skel-line {
     100% { background-position: -200% 0; }
 }
 
-/* Native smooth cross-fade transitions between MPA pages */
+/* Native smooth cross-fade transitions between MPA pages, keeping topbar & bottom pill nav locked in place */
 @view-transition {
     navigation: auto;
+}
+.topbar {
+    view-transition-name: smp-topbar;
+}
+@media (max-width: 768px) {
+    .mobile-bottom-nav {
+        view-transition-name: smp-bottom-nav;
+    }
 }
 
 /* Keep reaction counts stored in backend, hide numeric badge in UI for now */
