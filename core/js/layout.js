@@ -1874,7 +1874,7 @@ function initDockWave() {
     initMobileNavSlider();
 }
 
-// Smooth sliding pill indicator on .mobile-bottom-nav (persists last tab across page loads)
+// Smooth sliding pill indicator on .mobile-bottom-nav (all 5 tabs, 150ms glide + prefetch)
 function initMobileNavSlider() {
     const nav = document.querySelector('.mobile-bottom-nav');
     if (!nav) return;
@@ -1889,26 +1889,40 @@ function initMobileNavSlider() {
         nav.insertBefore(indicator, nav.firstChild);
     }
 
+    const getActiveIdx = () => {
+        const p = (window.location.pathname || '/').toLowerCase();
+        for (let i = 0; i < links.length; i++) {
+            const href = (links[i].getAttribute('href') || '').toLowerCase();
+            if (!href) continue;
+            if ((p === '/' || p === '/index.html' || p.endsWith('/home.html')) && href.endsWith('/home.html')) return i;
+            if (p === href || (href.endsWith('/toanhoc.html') && (p.includes('/toanhoc') || p.includes('/posts/math/')))) return i;
+            if (href.endsWith('/khampha.html') && (p.includes('/khampha') || p.includes('/challenges/'))) return i;
+            if (href.endsWith('/roadmap.html') && p.includes('/roadmap')) return i;
+            if (href.endsWith('/profile.html') && p.includes('/profile')) return i;
+        }
+        return links.findIndex(a => a.classList.contains('active'));
+    };
+
     const moveTo = (idx, animate) => {
         const el = links[idx];
         if (!el) return;
         const navRect = nav.getBoundingClientRect();
         if (!navRect.width) return;
         const elRect = el.getBoundingClientRect();
-        const w = Math.min(48, elRect.width - 8);
+        const w = Math.min(50, elRect.width - 8);
         const left = (elRect.left - navRect.left) + (elRect.width - w) / 2;
         indicator.style.transition = animate
-            ? 'transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1)'
+            ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
             : 'none';
         indicator.style.width = `${w}px`;
         indicator.style.transform = `translate3d(${left.toFixed(1)}px, -50%, 0)`;
         indicator.style.opacity = '1';
     };
 
-    const activeIdx = links.findIndex(a => a.classList.contains('active'));
-    const lastIdx = parseInt(sessionStorage.getItem('smp_last_nav_idx') || '-1', 10);
-
+    const activeIdx = getActiveIdx();
     if (activeIdx >= 0) {
+        links.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+        const lastIdx = parseInt(sessionStorage.getItem('smp_last_nav_idx') || '-1', 10);
         if (lastIdx >= 0 && lastIdx !== activeIdx && links[lastIdx]) {
             moveTo(lastIdx, false);
             requestAnimationFrame(() => requestAnimationFrame(() => moveTo(activeIdx, true)));
@@ -1918,15 +1932,34 @@ function initMobileNavSlider() {
         sessionStorage.setItem('smp_last_nav_idx', String(activeIdx));
     }
 
+    const prefetched = new Set();
+    const prefetchUrl = (href) => {
+        if (!href || prefetched.has(href) || href.startsWith('#')) return;
+        prefetched.add(href);
+        const l = document.createElement('link');
+        l.rel = 'prefetch';
+        l.href = href;
+        document.head.appendChild(l);
+    };
+
     links.forEach((a, idx) => {
-        a.addEventListener('click', () => {
+        const href = a.getAttribute('href');
+        a.addEventListener('touchstart', () => prefetchUrl(href), { passive: true });
+        a.addEventListener('click', (e) => {
+            if (!href || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            if (idx === activeIdx) return;
+            // Respect auth modal guard on profile tab when logged out
+            if (a.id === 'mobile-bottom-profile' && !localStorage.getItem('smp_access_token')) return;
+            e.preventDefault();
+            links.forEach((el, i) => el.classList.toggle('active', i === idx));
             moveTo(idx, true);
             sessionStorage.setItem('smp_last_nav_idx', String(idx));
+            setTimeout(() => { window.location.href = href; }, 150);
         });
     });
 
     window.addEventListener('resize', () => {
-        const cur = links.findIndex(a => a.classList.contains('active'));
+        const cur = getActiveIdx();
         if (cur >= 0) moveTo(cur, false);
     }, { passive: true });
 }
@@ -2032,7 +2065,10 @@ if (document.readyState === 'loading') {
         function spawn() {
             particles = [];
             if (mode === 'constellation') {
-                const count = Math.max(24, Math.min(48, Math.floor((W * H) / 36000)));
+                const isMob = W < 768;
+                const count = isMob
+                    ? Math.max(10, Math.min(18, Math.floor((W * H) / 60000)))
+                    : Math.max(24, Math.min(48, Math.floor((W * H) / 36000)));
                 for (let i = 0; i < count; i++) {
                     particles.push({
                         x: Math.random() * W,
@@ -2060,7 +2096,17 @@ if (document.readyState === 'loading') {
             }
         }
 
+        let lastDraw = 0;
         function draw(ts) {
+            if (document.hidden) {
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+            if (W < 768 && ts - lastDraw < 33) {
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+            lastDraw = ts;
             ctx.clearRect(0, 0, W, H);
             const { fg, accent, soft, grid } = getThemeColors();
 
