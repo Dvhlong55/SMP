@@ -1415,19 +1415,27 @@ function setupFormHandlers() {
     });
 
     // Close history modal clicking outside
-    document.getElementById('history-modal').addEventListener('click', (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
-    });
-    document.getElementById('edit-reply-modal').addEventListener('click', (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
-    });
+    const historyModalEl = document.getElementById('history-modal');
+    if (historyModalEl && !historyModalEl.dataset.pjaxBound) {
+        historyModalEl.dataset.pjaxBound = '1';
+        historyModalEl.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+        });
+    }
+    const editReplyModalEl = document.getElementById('edit-reply-modal');
+    if (editReplyModalEl && !editReplyModalEl.dataset.pjaxBound) {
+        editReplyModalEl.dataset.pjaxBound = '1';
+        editReplyModalEl.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) e.currentTarget.classList.remove('show');
+        });
+    }
 
     // Filter Buttons logic has been replaced by selectMainFilter and selectFormFilter
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────
 window.smpInitForum = function () {
-    if (!document.getElementById('thread-list')) return;
+    if (!document.getElementById('thread-list-container')) return;
     loadTagsConfig().then(() => loadThreadList()).then(() => {
         const params = new URLSearchParams(window.location.search);
         const tId = params.get('threadId');
