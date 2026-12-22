@@ -508,36 +508,32 @@
                 right: 16px;
                 height: 54px;
                 border-radius: 999px;
-                background-color: rgba(20, 20, 24, 0.84);
+                background-color: rgba(20, 20, 24, 0.94);
                 border: 1px solid rgba(255, 255, 255, 0.14);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
                 z-index: 9999;
                 justify-content: space-around;
                 align-items: center;
                 padding: 0 8px;
                 box-sizing: border-box;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-                opacity: 1;
-                transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.2s ease;
-                will-change: transform, opacity;
-                transform: translateY(0) scale(1);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+                transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+                will-change: transform;
+                transform: translate3d(0, 0, 0);
             }
             html.parchment-mode .mobile-bottom-nav {
-                background-color: rgba(255, 253, 247, 0.88);
+                background-color: rgba(255, 253, 247, 0.96);
                 border-color: #e5dac4;
-                box-shadow: 0 10px 28px rgba(60, 40, 20, 0.14);
+                box-shadow: 0 8px 22px rgba(60, 40, 20, 0.12);
             }
             html:not(.dark-mode):not(.parchment-mode) .mobile-bottom-nav {
-                background-color: rgba(255, 255, 255, 0.88);
+                background-color: rgba(255, 255, 255, 0.96);
                 border-color: #e5e7eb;
-                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
             }
 
             .mobile-bottom-nav.bottom-nav-hidden {
-                opacity: 0 !important;
                 pointer-events: none !important;
-                transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 28px)) scale(0.96) !important;
+                transform: translate3d(0, calc(100% + env(safe-area-inset-bottom, 0px) + 20px), 0) !important;
             }
 
             .mobile-bottom-nav a {
@@ -1889,7 +1885,7 @@ function initMobileNavSlider() {
         const w = Math.min(48, elRect.width - 8);
         const left = (elRect.left - navRect.left) + (elRect.width - w) / 2;
         indicator.style.transition = animate
-            ? 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease, opacity 0.2s ease'
+            ? 'transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1)'
             : 'none';
         indicator.style.width = `${w}px`;
         indicator.style.transform = `translate3d(${left.toFixed(1)}px, -50%, 0)`;
