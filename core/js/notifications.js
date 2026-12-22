@@ -329,7 +329,7 @@ class NotificationsController {
     }
 
     async syncArticles(token) {
-        if (sessionStorage.getItem('smp_articles_synced') === 'true') return;
+        if (sessionStorage.getItem('smp_articles_synced_v2') === 'true') return;
         let user = null;
         try { user = JSON.parse(localStorage.getItem('smp_user') || 'null'); } catch (_) {}
         const isAdmin = user && (user.role === 'admin' || user.username === 'SMP');
@@ -350,7 +350,7 @@ class NotificationsController {
                 body: JSON.stringify(payload)
             });
             if (res.ok) {
-                sessionStorage.setItem('smp_articles_synced', 'true');
+                sessionStorage.setItem('smp_articles_synced_v2', 'true');
                 const data = await res.json();
                 if (data.new_count > 0) {
                     this.fetchNotifications();
