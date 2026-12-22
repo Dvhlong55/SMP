@@ -1098,6 +1098,11 @@
                                     <span>Chủ đề gần đây</span>
                                 </label>
                             </div>
+                            <div style="margin-top:4px;">
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">Ảnh đại diện (chọn chữ cái mặc định hoặc huy hiệu):</div>
+                                <div id="setting-avatar-badge-picker" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+                                <input type="hidden" id="setting-avatar-badge" value="">
+                            </div>
                             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
                                 <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
                                 <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>

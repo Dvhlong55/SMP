@@ -199,10 +199,16 @@
             ? '<span class="up-private-pill" title="Trang cá nhân riêng tư" aria-label="Trang cá nhân riêng tư"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>'
             : '';
 
+        const avatarBadgeObj = data.avatarBadge && BADGE_MAP[data.avatarBadge] ? BADGE_MAP[data.avatarBadge] : null;
+        const avatarInner = avatarBadgeObj
+            ? avatarBadgeObj.svg.replace('width="14"', 'width="28"').replace('height="14"', 'height="28"').replace('width="13"', 'width="26"').replace('height="13"', 'height="26"')
+            : initial;
+        const avatarExtraCls = avatarBadgeObj ? ` up-role-badge ${escapeHtml(avatarBadgeObj.cls)}` : '';
+
         const headerHtml = `
             <div class="up-card">
                 <div class="up-header">
-                    <div class="up-avatar">${initial}</div>
+                    <div class="up-avatar${avatarExtraCls}" style="${avatarBadgeObj ? 'width:68px;height:68px;border:1.5px solid currentColor;' : ''}">${avatarInner}</div>
                     <div class="up-meta">
                         <div class="up-name-row">
                             <h1 class="up-name">${safeName}</h1>
