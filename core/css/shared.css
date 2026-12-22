@@ -2693,10 +2693,11 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     background: transparent !important;
     box-shadow: none !important;
     padding: 4px !important;
-    font-size: 1.05rem !important;
+    font-size: 1.4rem !important;
+    line-height: 1 !important;
 }
 .card-save-btn svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 21px !important;
+    height: 21px !important;
 }
 
