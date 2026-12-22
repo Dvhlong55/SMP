@@ -2639,6 +2639,13 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
 }
 
 /* Borderless enlarged forum action icons (thread header & replies) */
+.post-footer-actions {
+    margin-top: 12px;
+    padding-top: 4px;
+    display: flex !important;
+    align-items: center;
+    gap: 14px !important;
+}
 .post-actions {
     display: inline-flex;
     align-items: center;
