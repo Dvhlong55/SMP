@@ -2729,8 +2729,9 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     left: -18px;
     top: 0;
     bottom: 0;
-    width: 1.5px;
-    background: var(--border-light);
+    width: 2px;
+    background: var(--accent-cyan, #ab3334);
+    opacity: 0.45;
 }
 .post-card.reply.reply-child::after {
     content: '';
@@ -2738,12 +2739,20 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     left: -18px;
     top: 18px;
     width: 12px;
-    height: 1.5px;
-    background: var(--border-light);
+    height: 2px;
+    background: var(--accent-cyan, #ab3334);
+    opacity: 0.45;
 }
-.post-card.reply.reply-child:last-child::before {
-    bottom: auto;
-    height: 19px;
+/* Mobile: use crisp .smp-longnote left accent bar on replies for effortless visual separation */
+@media (max-width: 768px) {
+    .post-card.reply:not(.reply-child) {
+        border-left: 2.5px solid var(--accent-cyan, #ab3334) !important;
+        padding-left: 12px !important;
+        border-bottom: none !important;
+    }
+    html.parchment-mode .post-card.reply:not(.reply-child) {
+        border-left-color: #ab3334 !important;
+    }
 }
 #smp-toast {
     position: fixed;
