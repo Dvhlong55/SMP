@@ -61,13 +61,31 @@
             color: var(--text-dark);
         }
         .up-role-badge {
-            font-size: 0.7rem;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid var(--accent-cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
             color: var(--accent-cyan);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            background: var(--accent-cyan-dim);
+            cursor: default;
+            transition: transform 0.16s ease;
+        }
+        .up-role-badge:hover { transform: scale(1.1); }
+        .up-role-badge.admin { color: #b91c1c; background: rgba(185, 28, 28, 0.12); }
+        .up-role-badge.specialist { color: #b45309; background: rgba(180, 83, 9, 0.12); }
+        .up-role-badge.wikimath { color: var(--accent-cyan); background: var(--accent-cyan-dim); }
+        .up-role-badge.member { color: var(--text-muted); background: rgba(128, 128, 128, 0.12); }
+        .up-private-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            color: var(--text-muted);
+            background: rgba(128, 128, 128, 0.1);
         }
         .up-joined {
             font-size: 0.78rem;

@@ -1,11 +1,23 @@
 (function () {
     const API_BASE = window.API_BASE_URL || window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
 
-    const ROLE_LABELS = {
-        admin: 'SMP Admin',
-        specialist: 'Ban chuyên môn',
-        wikimath: 'WikiMath',
-        member: 'Thành viên'
+    const ROLE_BADGES = {
+        admin: {
+            label: 'SMP Admin',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+        },
+        specialist: {
+            label: 'Ban chuyên môn',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
+        },
+        wikimath: {
+            label: 'WikiMath',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+        },
+        member: {
+            label: 'Thành viên',
+            svg: '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>'
+        }
     };
 
     const DEMO_PROFILE = {
@@ -64,11 +76,16 @@
     function renderProfile(root, data) {
         const safeName = escapeHtml(data.username || 'Thành viên');
         const initial = escapeHtml((data.username || '?').trim().charAt(0).toUpperCase());
-        const roleLabel = ROLE_LABELS[data.role] || ROLE_LABELS.member;
+        const roleKey = ROLE_BADGES[data.role] ? data.role : 'member';
+        const roleBadge = ROLE_BADGES[roleKey];
         document.title = `SMP — ${data.username || 'Trang Cá Nhân'}`;
 
         const streakBadge = (data.canViewDetails && data.streak !== null && data.streak !== undefined)
             ? `<span class="up-streak-pill" title="Chuỗi ngày hoạt động"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.3 3.2-1.2 5.4-2.5 7-.6.8-1.5 1.8-1.5 3.3 0 1.4.8 2.6 2 3.2-.3-.8-.2-1.8.4-2.6.3-.4.8-.8 1.2-1.2.4 1.3 1.4 2.1 2 3.1.5.8.7 1.7.4 2.6 1.5-.7 2.5-2.2 2.5-4.1 0-2.6-1.5-4.7-2.6-6.2-.7-1-1.3-2.5-1.9-5.1zM12 22c-4.4 0-8-3.4-8-7.6 0-2.9 1.7-5.6 3.5-7.6.2-.2.6-.1.6.2 0 1 .2 1.8.6 2.5.7-2.7 2.2-5 3.2-7.3.1-.3.5-.3.7 0 1.7 2.9 5.4 6.6 5.4 12.2 0 4.2-2.6 7.6-6 7.6z"/></svg>${escapeHtml(data.streak)}</span>`
+            : '';
+
+        const privateIcon = data.isPrivate
+            ? '<span class="up-private-pill" title="Trang cá nhân riêng tư" aria-label="Trang cá nhân riêng tư"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>'
             : '';
 
         const headerHtml = `
@@ -78,9 +95,9 @@
                     <div class="up-meta">
                         <div class="up-name-row">
                             <h1 class="up-name">${safeName}</h1>
-                            <span class="up-role-badge">${escapeHtml(roleLabel)}</span>
+                            <span class="up-role-badge ${escapeHtml(roleKey)}" title="${escapeHtml(roleBadge.label)}" aria-label="${escapeHtml(roleBadge.label)}">${roleBadge.svg}</span>
                             ${streakBadge}
-                            ${data.isPrivate ? '<span class="up-role-badge" style="border-color: var(--text-muted); color: var(--text-muted);">Riêng tư</span>' : ''}
+                            ${privateIcon}
                         </div>
                         ${data.canViewDetails && data.createdAt ? `<p class="up-joined">${escapeHtml(formatJoined(data.createdAt))}</p>` : ''}
                         ${data.canViewDetails && data.bio ? `<p class="up-bio">${escapeHtml(data.bio)}</p>` : ''}
