@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'smp-cache-v298';
+﻿const CACHE_NAME = 'smp-cache-v299';
 const urlsToCache = [
   '/',
   '/index.html',
