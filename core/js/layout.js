@@ -1037,11 +1037,23 @@
                     cachedProgressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
                 }
 
-                // 2. Headroom Auto-Hide on Scroll Down, Reveal on Scroll Up
+                // 2. Continuous trackpad-like scroll tracking for mobile pill nav + headroom for topbar
                 const delta = currentScrollY - lastScrollY;
+                if (cachedBottomNav && window.innerWidth <= 768) {
+                    const maxHide = 110;
+                    if (typeof cachedBottomNav._navOffset !== 'number') cachedBottomNav._navOffset = 0;
+                    if (currentScrollY <= 30) {
+                        cachedBottomNav._navOffset = 0;
+                    } else {
+                        cachedBottomNav._navOffset = Math.max(0, Math.min(maxHide, cachedBottomNav._navOffset + delta));
+                    }
+                    cachedBottomNav.style.transition = 'none';
+                    cachedBottomNav.style.transform = `translate3d(0, ${cachedBottomNav._navOffset.toFixed(1)}px, 0)`;
+                    cachedBottomNav.style.pointerEvents = cachedBottomNav._navOffset > maxHide * 0.7 ? 'none' : 'auto';
+                }
                 if (currentScrollY <= 40) {
                     if (cachedTopbar) cachedTopbar.classList.remove('topbar-hidden');
-                    if (cachedBottomNav) cachedBottomNav.classList.remove('bottom-nav-hidden');
+                    if (cachedBottomNav && window.innerWidth > 768) cachedBottomNav.classList.remove('bottom-nav-hidden');
                     if (cachedExitFocus) cachedExitFocus.classList.remove('focus-btn-hidden');
                     lastScrollY = currentScrollY;
                 } else if (delta > 7 && currentScrollY > 60) {
@@ -1049,13 +1061,13 @@
                     const notifOpen = cachedNotifDropdown && cachedNotifDropdown.style.display === 'block';
                     if (!searchOpen && !notifOpen) {
                         if (cachedTopbar) cachedTopbar.classList.add('topbar-hidden');
-                        if (cachedBottomNav) cachedBottomNav.classList.add('bottom-nav-hidden');
+                        if (cachedBottomNav && window.innerWidth > 768) cachedBottomNav.classList.add('bottom-nav-hidden');
                         if (cachedExitFocus) cachedExitFocus.classList.add('focus-btn-hidden');
                     }
                     lastScrollY = currentScrollY;
                 } else if (delta < -4) {
                     if (cachedTopbar) cachedTopbar.classList.remove('topbar-hidden');
-                    if (cachedBottomNav) cachedBottomNav.classList.remove('bottom-nav-hidden');
+                    if (cachedBottomNav && window.innerWidth > 768) cachedBottomNav.classList.remove('bottom-nav-hidden');
                     if (cachedExitFocus) cachedExitFocus.classList.remove('focus-btn-hidden');
                     lastScrollY = currentScrollY;
                 }
