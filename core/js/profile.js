@@ -543,12 +543,14 @@ async function handleUpdatePassword(e) {
 }
 
 window.handleDeleteAccount = async function() {
-    const confirmed = confirm("CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không?\n\nHành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.");
+    const confirmed = window.smpConfirm
+        ? await window.smpConfirm('Xóa tài khoản', 'CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không? Hành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.')
+        : confirm("CẢNH BÁO: Bạn có chắc chắn muốn xóa tài khoản này không?\n\nHành động này không thể hoàn tác. Mọi điểm thưởng, chuỗi ngày và thông tin cá nhân sẽ bị xóa vĩnh viễn.");
     if (!confirmed) return;
     
     const doubleConfirm = prompt("Vui lòng nhập 'XÓA' để xác nhận xóa tài khoản:");
     if (doubleConfirm !== 'XÓA') {
-        alert("Thao tác đã được hủy.");
+        if (window.smpToast) window.smpToast("Thao tác đã được hủy.", "info"); else alert("Thao tác đã được hủy.");
         return;
     }
     
@@ -561,7 +563,7 @@ window.handleDeleteAccount = async function() {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
-            alert("Tài khoản của bạn đã được xóa thành công.");
+            if (window.smpToast) window.smpToast("Tài khoản của bạn đã được xóa thành công.", "success"); else alert("Tài khoản của bạn đã được xóa thành công.");
             if (window.handleLogout) {
                 window.handleLogout();
             } else {
@@ -571,11 +573,11 @@ window.handleDeleteAccount = async function() {
             }
         } else {
             const data = await res.json().catch(() => ({}));
-            alert("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."));
+            if (window.smpToast) window.smpToast("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."), "error"); else alert("Không thể xóa tài khoản: " + (data.detail || "Vui lòng liên hệ quản trị viên."));
         }
     } catch (err) {
         console.error("Delete account error:", err);
-        alert("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.");
+        if (window.smpToast) window.smpToast("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.", "error"); else alert("Lỗi kết nối khi gửi yêu cầu xóa tài khoản.");
     }
 };
 
@@ -840,7 +842,7 @@ function renderAdminModeration(items) {
 }
 
 window.deleteAdminModerationItem = async function(kind, id) {
-    if (!confirm('Xác nhận xóa nội dung này?')) return;
+    if (window.smpConfirm ? !(await window.smpConfirm('Xóa nội dung', 'Xác nhận xóa nội dung này?')) : !confirm('Xác nhận xóa nội dung này?')) return;
     const token = localStorage.getItem('smp_access_token');
     const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
     try {
@@ -854,7 +856,7 @@ window.deleteAdminModerationItem = async function(kind, id) {
         }
         loadAdminDashboard(true);
     } catch (e) {
-        alert(e.message);
+        if (window.smpToast) window.smpToast(e.message, "error"); else alert(e.message);
     }
 };
 
@@ -976,7 +978,7 @@ window.openUserInspector = async function(userId) {
         
     } catch (e) {
         console.error("Error opening inspector", e);
-        alert("Có lỗi xảy ra khi tải dữ liệu người dùng.");
+        if (window.smpToast) window.smpToast("Có lỗi xảy ra khi tải dữ liệu người dùng.", "error"); else alert("Có lỗi xảy ra khi tải dữ liệu người dùng.");
     }
 };
 
@@ -1028,14 +1030,14 @@ async function adminPostRequest(endpoint, body) {
             body: JSON.stringify(body)
         });
         if (res.ok) {
-            alert("Thao tác thành công!");
+            if (window.smpToast) window.smpToast("Thao tác thành công!", "success"); else alert("Thao tác thành công!");
             loadAdminDashboard();
             openUserInspector(currentInspectorUserId);
         } else {
             const d = await res.json();
-            alert("Lỗi: " + (d.detail || "Không rõ nguyên nhân."));
+            if (window.smpToast) window.smpToast("Lỗi: " + (d.detail || "Không rõ nguyên nhân."), "error"); else alert("Lỗi: " + (d.detail || "Không rõ nguyên nhân."));
         }
     } catch (e) {
-        alert("Lỗi kết nối.");
+        if (window.smpToast) window.smpToast("Lỗi kết nối.", "error"); else alert("Lỗi kết nối.");
     }
 }

@@ -89,7 +89,7 @@ async function unsavePost(postId) {
             }
         }
     } catch (err) {
-        alert("Có lỗi khi bỏ lưu: " + err.message);
+        if (window.smpToast) window.smpToast("Có lỗi khi bỏ lưu: " + err.message, "error"); else alert("Có lỗi khi bỏ lưu: " + err.message);
     }
 }
 
