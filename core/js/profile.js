@@ -171,9 +171,19 @@ window.smpInitProfile = async function () {
             const pData = await pRes.json();
             const privCb = document.getElementById('setting-is-private');
             const streakCb = document.getElementById('setting-show-streak');
+            const pointsCb = document.getElementById('setting-show-points');
+            const threadsCb = document.getElementById('setting-show-threads');
+            const approvedCb = document.getElementById('setting-show-approved');
+            const commentsCb = document.getElementById('setting-show-comments');
+            const recentCb = document.getElementById('setting-show-recent');
             const bioInput = document.getElementById('setting-bio');
             if (privCb) privCb.checked = !!pData.isPrivate;
             if (streakCb) streakCb.checked = pData.showStreak !== false;
+            if (pointsCb) pointsCb.checked = pData.showPoints !== false;
+            if (threadsCb) threadsCb.checked = pData.showThreadsCount !== false;
+            if (approvedCb) approvedCb.checked = pData.showApprovedCount !== false;
+            if (commentsCb) commentsCb.checked = pData.showCommentsCount !== false;
+            if (recentCb) recentCb.checked = pData.showRecentThreads !== false;
             if (bioInput) bioInput.value = pData.bio || '';
             if (pubLink && pData.username) {
                 pubLink.href = `/pages/user.html?u=${encodeURIComponent(pData.username)}`;
@@ -188,6 +198,11 @@ window.handleSavePrivacy = async function () {
     const API_BASE_URL = window.API_BASE_URL || 'https://smp-backend-kcwn.onrender.com';
     const privCb = document.getElementById('setting-is-private');
     const streakCb = document.getElementById('setting-show-streak');
+    const pointsCb = document.getElementById('setting-show-points');
+    const threadsCb = document.getElementById('setting-show-threads');
+    const approvedCb = document.getElementById('setting-show-approved');
+    const commentsCb = document.getElementById('setting-show-comments');
+    const recentCb = document.getElementById('setting-show-recent');
     const bioInput = document.getElementById('setting-bio');
     const btn = document.getElementById('btn-save-privacy');
     if (btn) btn.disabled = true;
@@ -201,6 +216,11 @@ window.handleSavePrivacy = async function () {
             body: JSON.stringify({
                 isPrivate: privCb ? !!privCb.checked : false,
                 showStreak: streakCb ? !!streakCb.checked : true,
+                showPoints: pointsCb ? !!pointsCb.checked : true,
+                showThreadsCount: threadsCb ? !!threadsCb.checked : true,
+                showApprovedCount: approvedCb ? !!approvedCb.checked : true,
+                showCommentsCount: commentsCb ? !!commentsCb.checked : true,
+                showRecentThreads: recentCb ? !!recentCb.checked : true,
                 bio: bioInput ? bioInput.value.trim() : ''
             })
         });

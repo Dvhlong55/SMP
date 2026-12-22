@@ -1064,15 +1064,37 @@
                             </div>
                             <a id="prof-public-link" href="/pages/user.html" class="prof-btn-save" style="text-decoration:none; display:inline-flex; align-items:center;">Xem trang công khai</a>
                         </div>
-                        <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div style="display:flex; flex-direction:column; gap:8px;">
                             <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
                                 <input type="checkbox" id="setting-is-private">
-                                <span>Chuyển trang cá nhân sang chế độ <b>Riêng tư</b> (ẩn đóng góp khỏi người khác)</span>
+                                <span>Chuyển toàn bộ trang sang chế độ <b>Riêng tư</b></span>
                             </label>
-                            <label style="display:flex; align-items:center; gap:10px; font-size:0.86rem; cursor:pointer;">
-                                <input type="checkbox" id="setting-show-streak" checked>
-                                <span>Hiển thị <b>Chuỗi ngày (Streak)</b> trên trang cá nhân công khai</span>
-                            </label>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px; padding:10px 12px; border:1px dashed var(--border-light); border-radius:8px; font-size:0.83rem;">
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-points" checked>
+                                    <span>Điểm đóng góp</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-threads" checked>
+                                    <span>Chủ đề Forum</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-approved" checked>
+                                    <span>Lời giải duyệt</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-comments" checked>
+                                    <span>Bình luận</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-streak" checked>
+                                    <span>Chuỗi ngày (Streak)</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="setting-show-recent" checked>
+                                    <span>Chủ đề gần đây</span>
+                                </label>
+                            </div>
                             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
                                 <input type="text" id="setting-bio" maxlength="160" placeholder="Giới thiệu ngắn về bạn (tối đa 160 ký tự)..." class="prof-input" style="flex:1; min-width:220px;">
                                 <button type="button" class="prof-btn-save" id="btn-save-privacy" onclick="window.handleSavePrivacy && window.handleSavePrivacy()">Lưu cài đặt</button>
