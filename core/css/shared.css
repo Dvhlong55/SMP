@@ -452,6 +452,14 @@ html.sidebar-collapsed .main-wrapper {
 }
 
 /* === TOPBAR === */
+#topbar-placeholder {
+    min-height: calc(60px + env(safe-area-inset-top, 0px));
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    contain: layout style;
+}
+
 .topbar {
     background-color: var(--topbar-bg);
     height: auto;
@@ -465,6 +473,19 @@ html.sidebar-collapsed .main-wrapper {
     z-index: 100;
     border-bottom: 1px solid rgba(128,128,128,0.15);
     transition: background-color 0.4s ease;
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: layout style;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .topbar,
+    #smp-math-bg-canvas + * .topbar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
 }
 
 .topbar-nav {

@@ -2073,9 +2073,20 @@ if (document.readyState === 'loading') {
 
         let particles = [];
         let W = 0, H = 0, DPR = 1;
+        const isTouchTablet = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+            || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1366);
+        let isScrolling = false;
+        let scrollPauseTimer = 0;
+        window.addEventListener('scroll', () => {
+            if (!isTouchTablet && W >= 768) return;
+            isScrolling = true;
+            clearTimeout(scrollPauseTimer);
+            scrollPauseTimer = setTimeout(() => { isScrolling = false; }, 150);
+        }, { passive: true });
 
         function resize() {
-            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            const isLowPerf = W < 768 || isTouchTablet;
+            DPR = isLowPerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
             W = window.innerWidth;
             H = window.innerHeight;
             canvas.width = W * DPR;
@@ -2089,7 +2100,9 @@ if (document.readyState === 'loading') {
                 const isMob = W < 768;
                 const count = isMob
                     ? Math.max(10, Math.min(18, Math.floor((W * H) / 60000)))
-                    : Math.max(24, Math.min(48, Math.floor((W * H) / 36000)));
+                    : (isTouchTablet
+                        ? Math.max(14, Math.min(22, Math.floor((W * H) / 52000)))
+                        : Math.max(24, Math.min(48, Math.floor((W * H) / 36000))));
                 for (let i = 0; i < count; i++) {
                     particles.push({
                         x: Math.random() * W,
@@ -2119,11 +2132,11 @@ if (document.readyState === 'loading') {
 
         let lastDraw = 0;
         function draw(ts) {
-            if (document.hidden) {
+            if (document.hidden || isScrolling) {
                 rafId = requestAnimationFrame(draw);
                 return;
             }
-            if (W < 768 && ts - lastDraw < 33) {
+            if ((W < 768 || isTouchTablet) && ts - lastDraw < 33) {
                 rafId = requestAnimationFrame(draw);
                 return;
             }
