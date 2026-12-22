@@ -912,12 +912,27 @@ async function openThread(threadId, skipPushState = false) {
                 `;
             };
 
-            const topLevel = replies.filter(r => !r.parentReplyId);
+            const topLevel = [];
             const childrenByParent = {};
+            const lastByAuthor = {};
             replies.forEach(r => {
-                if (r.parentReplyId) {
-                    if (!childrenByParent[r.parentReplyId]) childrenByParent[r.parentReplyId] = [];
-                    childrenByParent[r.parentReplyId].push(r);
+                let pid = r.parentReplyId || null;
+                // Auto-nest legacy @mention replies created before parentReplyId existed
+                if (!pid && typeof r.content === 'string') {
+                    const m = r.content.match(/^\s*@([^\s]+)\b/);
+                    if (m && lastByAuthor[m[1].toLowerCase()]) {
+                        pid = lastByAuthor[m[1].toLowerCase()];
+                    }
+                }
+                if (pid) {
+                    if (!childrenByParent[pid]) childrenByParent[pid] = [];
+                    childrenByParent[pid].push(r);
+                } else {
+                    topLevel.push(r);
+                }
+                if (r.author_name) {
+                    const rootId = pid || r.id;
+                    lastByAuthor[String(r.author_name).toLowerCase()] = rootId;
                 }
             });
             repliesList.innerHTML = topLevel.map(r => {
