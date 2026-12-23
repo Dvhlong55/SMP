@@ -576,12 +576,29 @@ function parseLatexTextCommands(text) {
     return result;
 }
 
+function smpLinkifyCommentHtml(html) {
+    return String(html || '').split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith('<')) return part;
+        return part.replace(/(https?:\/\/[^\s<>"')]+)/gi, (url) => {
+            const clean = url.replace(/[.,;:!?]+$/, '');
+            const tail = url.slice(clean.length);
+            return `<a href="${clean}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline; word-break: break-all;">${clean}</a>${tail}`;
+        });
+    }).join('');
+}
+
 function renderLatexText(text) {
     if (!text) return '';
+    let html;
     if (window.SMPRichRenderer) {
-        return window.SMPRichRenderer.render(text);
+        html = window.SMPRichRenderer.render(text);
+    } else {
+        html = parseLatexTextCommands(escapeHTML(text));
     }
-    return parseLatexTextCommands(escapeHTML(text));
+    html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/gi, (m, label, url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">${label}</a>`;
+    });
+    return smpLinkifyCommentHtml(html);
 }
 
 // Handle like comment

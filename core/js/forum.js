@@ -77,6 +77,16 @@ function renderLatexText(text) {
         return `<div class="smp-graybox" style="margin: 12px 0 18px;">${inner.trim()}</div>`;
     });
 
+    // Safe auto-linkify bare http(s):// URLs outside HTML tags
+    parsed = parsed.split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith('<')) return part;
+        return part.replace(/(https?:\/\/[^\s<>"')]+)/gi, (url) => {
+            const clean = url.replace(/[.,;:!?]+$/, '');
+            const tail = url.slice(clean.length);
+            return `<a href="${clean}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline; word-break: break-all;">${clean}</a>${tail}`;
+        });
+    }).join('');
+
     return parsed;
 }
 
