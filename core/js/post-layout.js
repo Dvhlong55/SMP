@@ -198,6 +198,13 @@ document.addEventListener('DOMContentLoaded', function () {
                                 style="background: transparent; border: none; padding: 4px 6px; cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
                             </button>
+                            <button id="share-post-btn"
+                                onclick="(function(){ var u = window.location.href; if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ if(window.smpToast) window.smpToast('Đã sao chép đường dẫn bài viết!', 'success'); }).catch(function(){}); } })()"
+                                title="Sao chép đường dẫn bài viết"
+                                aria-label="Chia sẻ bài viết"
+                                style="background: transparent; border: none; padding: 4px 6px; cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            </button>
                         </div>
                     </div>
 
