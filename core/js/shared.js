@@ -243,6 +243,13 @@ window.DarkMode = {
 
 const ALL_POSTS = [
     {
+        title: '§ Các Bài Giải Tích "Non Tool"',
+        date: 'December 23, 2026',
+        url: '/posts/math/vmo/cac-bai-giai-tich-non-tool.html',
+        tags: ['Dãy Số', 'Giải Tích', 'VMO'],
+        page: '/pages/toanhoc.html'
+    },
+    {
         title: 'Trang cá nhân công khai',
         date: 'December 22, 2026',
         url: '/posts/life/thong-bao-trang-ca-nhan-cong-khai.html',
