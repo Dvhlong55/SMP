@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ...((!document.querySelector('meta[name="solution-submit"][content="false"]')) ? [depthPrefix + "core/js/challenge-submit.js?v=9"] : []),
         depthPrefix + "core/js/saved.js?v=35",
         depthPrefix + "core/js/smp-rich-editor.js?v=10",
-        depthPrefix + "core/js/comment.js?v=40"
+        depthPrefix + "core/js/comment.js?v=41"
     ];
 
     window.toggleFocusMode = function() {
