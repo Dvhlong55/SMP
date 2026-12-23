@@ -2853,8 +2853,8 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     margin-bottom: 10px !important;
 }
 .post-card .post-content {
-    font-size: 0.96rem !important;
-    line-height: 1.62 !important;
+    font-size: 1.03rem !important;
+    line-height: 1.85 !important;
 }
 .post-card.reply {
     padding: 12px 14px !important;
@@ -2865,8 +2865,8 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
         font-size: 1.28rem !important;
     }
     .post-card .post-content {
-        font-size: 0.95rem !important;
-        line-height: 1.58 !important;
+        font-size: 1.02rem !important;
+        line-height: 1.72 !important;
     }
     .post-card.reply:not(.reply-child) {
         padding: 10px 0 10px 12px !important;
