@@ -186,10 +186,16 @@ document.addEventListener('DOMContentLoaded', function () {
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                             </button>
                             <button id="save-post-btn"
-                                onclick="(function(btn){ if(window.toggleSavePost){ const postId = decodeURIComponent(window.location.pathname.split('/').pop().replace('.html','')); const title = document.title.replace(' - SMP','').trim(); toggleSavePost(postId, title, window.location.href, btn); } else { alert('Vui lòng đăng nhập để lưu bài viết!'); } })(this)"
+                                onclick="(function(btn){ if(window.toggleSavePost){ const postId = decodeURIComponent(window.location.pathname.split('/').pop().replace('.html','')); const title = document.title.replace(' - SMP','').trim(); toggleSavePost(postId, title, window.location.href, btn); } else { if(window.smpToast) window.smpToast('Vui lòng đăng nhập để lưu bài viết!', 'warn'); else alert('Vui lòng đăng nhập để lưu bài viết!'); } })(this)"
                                 title="Lưu bài viết"
                                 aria-label="Lưu bài viết">
                                 &#x2606;
+                            </button>
+                            <button id="print-post-btn"
+                                onclick="window.print()"
+                                title="In bài viết"
+                                aria-label="In bài viết">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
                             </button>
                         </div>
                     </div>

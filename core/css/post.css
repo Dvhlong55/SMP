@@ -687,7 +687,8 @@ body.focus-mode .exam-paper h3 {
 
 /* Button styles in normal and hover states: minimal icon buttons without box/border */
 #save-post-btn,
-#focus-mode-btn {
+#focus-mode-btn,
+#print-post-btn {
     background: transparent !important;
     border: none !important;
     outline: none !important;
@@ -700,6 +701,30 @@ body.focus-mode .exam-paper h3 {
     justify-content: center !important;
     transition: color 0.2s ease, transform 0.15s ease !important;
     border-radius: 0 !important;
+}
+
+#print-post-btn:hover,
+#focus-mode-btn:hover {
+    color: var(--accent-cyan) !important;
+}
+
+@media print {
+    .topbar, header.topbar, .sidebar, #main-sidebar, .sidebar-overlay,
+    .tags-comment-sidebar, .post-toc-sidebar, .exam-meta, .mobile-bottom-nav,
+    .giscus-section-outer, .site-footer, #exit-focus-btn, #smp-math-bg-canvas,
+    #smp-fb-fab {
+        display: none !important;
+    }
+    .main-wrapper, main, .main-content-layout, .main-articles-body, .exam-paper {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
 }
 
 #save-post-btn {
