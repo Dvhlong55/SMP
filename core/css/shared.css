@@ -2846,9 +2846,9 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     vertical-align: middle;
 }
 
-/* Compact Facebook-like typography & spacing for Forum while keeping LaTeX readable */
+/* Synced typography & spacing for Forum matching article .exam-paper */
 .post-card.op h2 {
-    font-size: 1.45rem !important;
+    font-size: 1.75rem !important;
     line-height: 1.32 !important;
     margin-bottom: 10px !important;
 }
@@ -2857,8 +2857,8 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     line-height: 1.85 !important;
 }
 .post-card.reply {
-    padding: 12px 14px !important;
-    margin-bottom: 12px !important;
+    padding: 18px 22px !important;
+    margin-bottom: 14px !important;
 }
 @media (max-width: 768px) {
     .post-card.op h2 {
