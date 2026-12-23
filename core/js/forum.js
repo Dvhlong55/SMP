@@ -675,7 +675,8 @@ function renderMainFilterLevel(level, items) {
     if (level === 1) {
         const c = document.getElementById('filter-level1');
         if (!c) return;
-        c.innerHTML = `<button class="nav-filter-btn active lvl1" data-val="all" onclick="selectMainFilter(1, 'all')"><span class="chip-icon">${getForumTagIcon('all')}</span><span class="chip-label">Tất Cả</span></button>` + 
+        c.innerHTML = `<button class="nav-filter-btn active lvl1" data-val="all" onclick="selectMainFilter(1, 'all')"><span class="chip-icon">${getForumTagIcon('all')}</span><span class="chip-label">Tất Cả</span></button>` +
+                      `<button class="nav-filter-btn lvl1" data-val="unanswered" onclick="selectMainFilter(1, 'unanswered')"><span class="chip-icon"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="chip-label">Chưa thảo luận</span></button>` +
                       items.map(i => `<button class="nav-filter-btn lvl1" data-val="${i}" onclick="selectMainFilter(1, '${i}')"><span class="chip-icon">${getForumTagIcon(i)}</span><span class="chip-label">${getDisplayName(i)}</span></button>`).join('');
         document.getElementById('filter-level2').style.display = 'none';
         document.getElementById('filter-level3').style.display = 'none';
@@ -844,7 +845,9 @@ function applyFilters() {
         );
     }
 
-    if (currentFilters.level1 && currentFilters.level1 !== 'all') {
+    if (currentFilters.level1 === 'unanswered') {
+        threads = threads.filter(t => (Number(t.replyCount) || 0) === 0);
+    } else if (currentFilters.level1 && currentFilters.level1 !== 'all') {
         threads = threads.filter(t => {
             const tags = parseTagsFromContent(t.content);
             if (!tags.includes(currentFilters.level1)) return false;
