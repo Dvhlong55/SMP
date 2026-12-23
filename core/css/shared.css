@@ -2853,7 +2853,7 @@ html:not(.dark-mode):not(.parchment-mode) .sidebar .sidebar-divider {
     margin-bottom: 10px !important;
 }
 .post-card .post-content {
-    font-size: 1.03rem !important;
+    font-size: 1.12rem !important;
     line-height: 1.85 !important;
 }
 .post-card.reply {
