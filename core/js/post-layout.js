@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 &#x2606;
                             </button>
                             <button id="print-post-btn"
-                                onclick="window.print()"
+                                onclick="(function(){ var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent); if (typeof window.print === 'function' && !isStandalone) { window.print(); } else if (window.smpToast) { window.smpToast(isMobile ? 'Mở trang bằng Safari/Chrome rồi chọn Chia sẻ → In / Lưu PDF.' : 'Trình duyệt này không hỗ trợ in trực tiếp.', 'info'); } })()"
                                 title="In bài viết"
                                 aria-label="In bài viết"
                                 style="background: transparent; border: none; padding: 4px 6px; cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center;">
