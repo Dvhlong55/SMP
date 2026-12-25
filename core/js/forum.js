@@ -131,7 +131,7 @@ function toggleForumPreview(textareaId, previewId) {
 // ─── Cascading Tags Config & State ────────────────────────────────────────
 let tagsConfig = {};
 let allPostsCache = [];
-let currentFilters = { level1: 'all', level2: null, level3: null, keyword: '' };
+let currentFilters = { level1: 'all', level2: null, level3: null, keyword: '', sort: 'newest', timeRange: 'all', replyState: 'all' };
 
 const FORUM_VIEW_OFFSET = 0;
 
@@ -656,9 +656,75 @@ async function loadThreadList() {
     }
 }
 
+window.toggleForumFilterPanel = function(e) {
+    if (e) e.stopPropagation();
+    const panel = document.getElementById('forum-filter-panel');
+    const btn = document.getElementById('btn-forum-filter-panel');
+    if (!panel || !btn) return;
+    const isOpen = panel.classList.toggle('open');
+    btn.classList.toggle('is-open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+};
+
+window.setForumPanelFilter = function(key, val) {
+    currentFilters[key] = val;
+    syncForumPanelUI();
+    applyFilters();
+};
+
+window.resetForumPanelFilters = function() {
+    currentFilters.sort = 'newest';
+    currentFilters.timeRange = 'all';
+    currentFilters.replyState = 'all';
+    syncForumPanelUI();
+    applyFilters();
+};
+
+function syncForumPanelUI() {
+    const panel = document.getElementById('forum-filter-panel');
+    const btn = document.getElementById('btn-forum-filter-panel');
+    if (panel) {
+        panel.querySelectorAll('.ffp-pills').forEach(group => {
+            const key = group.getAttribute('data-group');
+            const activeVal = currentFilters[key];
+            group.querySelectorAll('.ffp-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-val') === activeVal);
+            });
+        });
+    }
+    if (btn) {
+        const hasActive = currentFilters.sort !== 'newest' || currentFilters.timeRange !== 'all' || currentFilters.replyState !== 'all';
+        btn.classList.toggle('has-active', hasActive);
+    }
+}
+
+document.addEventListener('click', (e) => {
+    const panel = document.getElementById('forum-filter-panel');
+    const btn = document.getElementById('btn-forum-filter-panel');
+    if (!panel || !btn || !panel.classList.contains('open')) return;
+    if (!panel.contains(e.target) && !btn.contains(e.target)) {
+        panel.classList.remove('open');
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const panel = document.getElementById('forum-filter-panel');
+    const btn = document.getElementById('btn-forum-filter-panel');
+    if (panel && panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        if (btn) {
+            btn.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    }
+});
+
 function applyFilters() {
     const container = document.getElementById('thread-list-container');
-    let threads = allPostsCache;
+    let threads = [...allPostsCache];
 
     if (currentFilters.keyword) {
         const kw = currentFilters.keyword.toLowerCase();
@@ -683,6 +749,40 @@ function applyFilters() {
             return true;
         });
     }
+
+    if (currentFilters.replyState === 'unanswered') {
+        threads = threads.filter(t => (Number(t.replyCount) || 0) === 0);
+    } else if (currentFilters.replyState === 'answered') {
+        threads = threads.filter(t => (Number(t.replyCount) || 0) > 0);
+    }
+
+    const toMs = (s) => s ? new Date(String(s).endsWith('Z') ? s : s + 'Z').getTime() || 0 : 0;
+    if (currentFilters.timeRange && currentFilters.timeRange !== 'all') {
+        const days = currentFilters.timeRange === '1d' ? 1 : (currentFilters.timeRange === '7d' ? 7 : 30);
+        const cutoff = Date.now() - days * 86400000;
+        threads = threads.filter(t => toMs(t.createdAt) >= cutoff);
+    }
+
+    switch (currentFilters.sort) {
+        case 'oldest':
+            threads.sort((a, b) => toMs(a.createdAt) - toMs(b.createdAt));
+            break;
+        case 'views_desc':
+            threads.sort((a, b) => (Number(b.viewCount) || 0) - (Number(a.viewCount) || 0));
+            break;
+        case 'replies_desc':
+            threads.sort((a, b) => (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0));
+            break;
+        case 'replies_asc':
+            threads.sort((a, b) => (Number(a.replyCount) || 0) - (Number(b.replyCount) || 0));
+            break;
+        default:
+            threads.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+            break;
+    }
+
+    const countEl = document.getElementById('ffp-result-count');
+    if (countEl) countEl.textContent = `Hiển thị ${threads.length} chủ đề`;
 
     if (threads.length === 0) {
         container.innerHTML = `

@@ -468,6 +468,135 @@
             border-left-color: #9b2c2c !important;
             background: rgba(155, 44, 44, 0.08) !important;
         }
+
+        /* Forum filter/sort popover */
+        .forum-search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            position: relative;
+        }
+        .forum-search-row .form-control {
+            flex: 1;
+            min-width: 0;
+        }
+        .forum-filter-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .forum-filter-btn:hover,
+        .forum-filter-btn.is-open,
+        .forum-filter-btn.has-active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .forum-filter-dot {
+            display: none;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+        }
+        .forum-filter-btn.has-active .forum-filter-dot {
+            display: block;
+        }
+        .forum-filter-panel {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: min(360px, calc(100vw - 32px));
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 16px;
+            z-index: 200;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            box-sizing: border-box;
+        }
+        .forum-filter-panel.open {
+            display: block;
+        }
+        .ffp-section + .ffp-section {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-light);
+        }
+        .ffp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .ffp-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .ffp-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            background: transparent;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ffp-pill:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        .ffp-pill.active {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: #111;
+            font-weight: 600;
+        }
+        body.parchment-mode .ffp-pill.active,
+        body:not(.dark-mode):not(.parchment-mode) .ffp-pill.active {
+            color: #fff;
+        }
+        .ffp-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .ffp-reset {
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+        .ffp-reset:hover {
+            text-decoration: underline;
+        }
     </style>
     <!-- SMP SEO START -->
     <meta name="description" content="Diễn đàn trao đổi lời giải, cùng nhau thảo luận các bài toán khó và cùng nhau tiến bộ.">
@@ -517,8 +646,55 @@
                     </div>
 
                     <div class="forum-search-bar fade-up" style="margin-bottom:18px;">
-                        <div style="display: flex; gap: 10px;">
+                        <div class="forum-search-row">
                             <input type="text" id="forum-search-input" class="form-control" placeholder="⌕ Tìm kiếm chủ đề...">
+                            <button type="button" id="btn-forum-filter-panel" class="forum-filter-btn" title="Bộ lọc & sắp xếp" aria-label="Bộ lọc và sắp xếp" aria-expanded="false" onclick="toggleForumFilterPanel(event)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="21" x2="14" y1="4" y2="4"/>
+                                    <line x1="10" x2="3" y1="4" y2="4"/>
+                                    <line x1="21" x2="12" y1="12" y2="12"/>
+                                    <line x1="8" x2="3" y1="12" y2="12"/>
+                                    <line x1="21" x2="16" y1="20" y2="20"/>
+                                    <line x1="12" x2="3" y1="20" y2="20"/>
+                                    <line x1="14" x2="14" y1="2" y2="6"/>
+                                    <line x1="8" x2="8" y1="10" y2="14"/>
+                                    <line x1="16" x2="16" y1="18" y2="22"/>
+                                </svg>
+                                <span class="forum-filter-dot" aria-hidden="true"></span>
+                            </button>
+                            <div class="forum-filter-panel" id="forum-filter-panel" onclick="event.stopPropagation()">
+                                <div class="ffp-section">
+                                    <div class="ffp-label">Sắp xếp theo</div>
+                                    <div class="ffp-pills" data-group="sort">
+                                        <button type="button" class="ffp-pill active" data-val="newest" onclick="setForumPanelFilter('sort','newest')">Mới nhất</button>
+                                        <button type="button" class="ffp-pill" data-val="oldest" onclick="setForumPanelFilter('sort','oldest')">Cũ nhất</button>
+                                        <button type="button" class="ffp-pill" data-val="views_desc" onclick="setForumPanelFilter('sort','views_desc')">Xem nhiều</button>
+                                        <button type="button" class="ffp-pill" data-val="replies_desc" onclick="setForumPanelFilter('sort','replies_desc')">Bình luận nhiều</button>
+                                        <button type="button" class="ffp-pill" data-val="replies_asc" onclick="setForumPanelFilter('sort','replies_asc')">Ít bình luận</button>
+                                    </div>
+                                </div>
+                                <div class="ffp-section">
+                                    <div class="ffp-label">Thời gian</div>
+                                    <div class="ffp-pills" data-group="timeRange">
+                                        <button type="button" class="ffp-pill active" data-val="all" onclick="setForumPanelFilter('timeRange','all')">Tất cả</button>
+                                        <button type="button" class="ffp-pill" data-val="1d" onclick="setForumPanelFilter('timeRange','1d')">Hôm nay</button>
+                                        <button type="button" class="ffp-pill" data-val="7d" onclick="setForumPanelFilter('timeRange','7d')">7 ngày</button>
+                                        <button type="button" class="ffp-pill" data-val="30d" onclick="setForumPanelFilter('timeRange','30d')">30 ngày</button>
+                                    </div>
+                                </div>
+                                <div class="ffp-section">
+                                    <div class="ffp-label">Trạng thái</div>
+                                    <div class="ffp-pills" data-group="replyState">
+                                        <button type="button" class="ffp-pill active" data-val="all" onclick="setForumPanelFilter('replyState','all')">Tất cả</button>
+                                        <button type="button" class="ffp-pill" data-val="unanswered" onclick="setForumPanelFilter('replyState','unanswered')">Chưa trả lời</button>
+                                        <button type="button" class="ffp-pill" data-val="answered" onclick="setForumPanelFilter('replyState','answered')">Đã có thảo luận</button>
+                                    </div>
+                                </div>
+                                <div class="ffp-footer">
+                                    <span id="ffp-result-count">Đang tải...</span>
+                                    <button type="button" class="ffp-reset" onclick="resetForumPanelFilters()">Đặt lại</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -648,7 +824,7 @@
     <script src="/core/js/saved.js?v=36"></script>
     <script src="/core/js/vector-search.js?v=3"></script>
     <script src="/core/js/smp-rich-editor.js?v=11"></script>
-    <script src="/core/js/forum.js?v=35"></script>
+    <script src="/core/js/forum.js?v=36"></script>
 </body>
 </html>
 
