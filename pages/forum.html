@@ -535,12 +535,12 @@
         }
         html.dark-mode .forum-filter-panel,
         body.dark-mode .forum-filter-panel {
-            background-color: #1e1e1e;
+            background-color: var(--card-bg);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
         }
         html.parchment-mode .forum-filter-panel,
         body.parchment-mode .forum-filter-panel {
-            background-color: #fffdf7;
+            background-color: var(--card-bg);
             box-shadow: 0 12px 28px rgba(74, 59, 44, 0.18);
         }
         .forum-filter-panel.open {
@@ -705,8 +705,7 @@
                                         <button type="button" class="ffp-pill" data-val="answered" onclick="setForumPanelFilter('replyState','answered')">Đã có thảo luận</button>
                                     </div>
                                 </div>
-                                <div class="ffp-footer">
-                                    <span id="ffp-result-count">Đang tải...</span>
+                                <div class="ffp-footer" style="justify-content: flex-end;">
                                     <button type="button" class="ffp-reset" onclick="resetForumPanelFilters()">Đặt lại</button>
                                 </div>
                             </div>

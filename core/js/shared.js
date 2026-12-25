@@ -7,24 +7,21 @@ var API_BASE = 'https://smp-backend-kcwn.onrender.com';
 
 // === EARLY THEME & SIDEBAR APPLY (áp dụng ngay lập tức trước bất kì render nào) ===
 (function() {
+    var ALL_THEMES = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
     var s = localStorage.getItem('smp-theme');
     var d = localStorage.getItem('smp-dark-mode');
-    var theme = s || (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
-    if (theme === 'dark') {
-        document.documentElement.classList.add('dark-mode');
-    } else if (theme === 'parchment') {
-        document.documentElement.classList.add('parchment-mode');
+    var theme = (s && ALL_THEMES.indexOf(s) !== -1) ? s : (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
+    if (theme !== 'light') {
+        document.documentElement.classList.add(theme + '-mode');
     }
     if (document.body) {
-        if (theme === 'dark') document.body.classList.add('dark-mode');
-        else if (theme === 'parchment') document.body.classList.add('parchment-mode');
+        if (theme !== 'light') document.body.classList.add(theme + '-mode');
     } else {
         document.addEventListener('DOMContentLoaded', function() {
             var st = localStorage.getItem('smp-theme');
             var dt = localStorage.getItem('smp-dark-mode');
-            var t = st || (dt !== null ? (dt === 'true' ? 'dark' : 'light') : 'parchment');
-            if (t === 'dark') document.body.classList.add('dark-mode');
-            else if (t === 'parchment') document.body.classList.add('parchment-mode');
+            var t = (st && ALL_THEMES.indexOf(st) !== -1) ? st : (dt !== null ? (dt === 'true' ? 'dark' : 'light') : 'parchment');
+            if (t !== 'light') document.body.classList.add(t + '-mode');
         }, { once: true });
     }
     if (localStorage.getItem('smp-sidebar-collapsed') === 'true') {
@@ -32,9 +29,24 @@ var API_BASE = 'https://smp-backend-kcwn.onrender.com';
     }
 })();
 
-// === THEME MANAGER (Dark / Parchment / Light) ===
+// === THEME MANAGER (8 SMP Themes) ===
 window.ThemeManager = {
-    THEMES: ['dark', 'parchment', 'light'],
+    THEME_META: [
+        { id: 'parchment',  label: 'Hàn Lâm',           desc: 'Sách giấy kem & Đỏ son',       swatches: ['#fbf5e6', '#ab3334', '#c9933e'] },
+        { id: 'light',      label: 'Sáng (Cyan)',       desc: 'Trắng sạch & Xanh ngọc',       swatches: ['#fafaf8', '#009eb3', '#c9a96e'] },
+        { id: 'dark',       label: 'Tối (Dark)',        desc: 'Đen dịu & Cyan sáng',          swatches: ['#141414', '#5ce1e6', '#c9a96e'] },
+        { id: 'oxford',     label: 'Oxford Navy',       desc: 'Xanh hải quân & Vàng đồng',    swatches: ['#f5f7fa', '#1d4ed8', '#b48a3e'] },
+        { id: 'midnight',   label: 'Midnight Editorial',desc: 'Xanh đen & Vàng hổ phách',     swatches: ['#0f172a', '#f0c040', '#5ce1e6'] },
+        { id: 'botanical',  label: 'Botanical Ink',     desc: 'Kem ngà & Xanh rừng trầm',     swatches: ['#f6f6f0', '#1f6e52', '#b98b45'] },
+        { id: 'espresso',   label: 'Espresso Charcoal', desc: 'Cà phê đậm & Đỏ đô ấm',        swatches: ['#191411', '#d45b5c', '#d4a359'] },
+        { id: 'monochrome', label: 'Monochrome Ink',    desc: 'Đen trắng thuần khiết',        swatches: ['#fafafa', '#111111', '#8b6b3e'] }
+    ],
+    THEMES: ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'],
+    DARK_THEMES: ['dark', 'midnight', 'espresso'],
+
+    getMeta(theme) {
+        return this.THEME_META.find(m => m.id === theme) || this.THEME_META[0];
+    },
 
     get() {
         const saved = localStorage.getItem('smp-theme');
@@ -49,20 +61,18 @@ window.ThemeManager = {
         const root = document.documentElement;
         const b = document.body;
 
-        root.classList.remove('dark-mode', 'dark-mode-pre', 'parchment-mode');
-        if (b) b.classList.remove('dark-mode', 'dark-mode-pre', 'parchment-mode');
+        const allClasses = this.THEMES.filter(t => t !== 'light').map(t => `${t}-mode`).concat('dark-mode-pre');
+        root.classList.remove(...allClasses);
+        if (b) b.classList.remove(...allClasses);
 
-        if (theme === 'dark') {
-            root.classList.add('dark-mode');
-            if (b) b.classList.add('dark-mode');
-        } else if (theme === 'parchment') {
-            root.classList.add('parchment-mode');
-            if (b) b.classList.add('parchment-mode');
+        if (theme !== 'light') {
+            root.classList.add(`${theme}-mode`);
+            if (b) b.classList.add(`${theme}-mode`);
         }
 
         if (save) {
             localStorage.setItem('smp-theme', theme);
-            localStorage.setItem('smp-dark-mode', theme === 'dark' ? 'true' : 'false');
+            localStorage.setItem('smp-dark-mode', this.DARK_THEMES.includes(theme) ? 'true' : 'false');
             this.syncRemote(theme);
         }
 
@@ -74,10 +84,8 @@ window.ThemeManager = {
 
     cycle(evt) {
         const cur = this.get();
-        let next = 'parchment';
-        if (cur === 'dark') next = 'parchment';
-        else if (cur === 'parchment') next = 'light';
-        else next = 'dark';
+        const idx = this.THEMES.indexOf(cur);
+        const next = this.THEMES[(idx + 1) % this.THEMES.length];
 
         const apply = () => this.set(next, true);
         const root = document.documentElement;

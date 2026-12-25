@@ -19,6 +19,8 @@
     --text-muted: #6b6b6b;
     --text-light: #e8e8e8;
     --accent-cyan: #009eb3;
+    --accent-solid: #009eb3;
+    --accent-solid-hover: #008698;
     --accent-gold: #c9a96e;
     --accent-cyan-dim: rgba(0, 158, 179, 0.15);
     --border-color: #2e2e2e;
@@ -42,6 +44,8 @@ html.dark-mode, body.dark-mode {
     --text-dark: #e8e8e8;
     --text-muted: #9a9a9a;
     --accent-cyan: #5ce1e6;
+    --accent-solid: #0d9488;
+    --accent-solid-hover: #0f766e;
     --accent-cyan-dim: rgba(92, 225, 230, 0.15);
     --border-light: #2e2e2e;
     --shadow-soft: 0 4px 24px rgba(0,0,0,0.3);
@@ -71,6 +75,8 @@ html.parchment-mode, body.parchment-mode {
     --text-dark: #201610;
     --text-muted: #745f4d;
     --accent-cyan: #ab3334;
+    --accent-solid: #ab3334;
+    --accent-solid-hover: #8e2a2b;
     --accent-gold: #c9933e;
     --accent-cyan-dim: rgba(171, 51, 52, 0.12);
     --border-light: #e5dac4;
@@ -87,6 +93,253 @@ html.parchment-mode {
 html.parchment-mode body {
     background-color: #fbf5e6;
     color: #201610;
+}
+
+/* === OXFORD NAVY (Học viện Anh — Xanh hải quân & Vàng đồng) === */
+html.oxford-mode, body.oxford-mode {
+    --sidebar-bg: #142747;
+    --sidebar-text: #eef2f7;
+    --sidebar-title: #ffffff;
+    --sidebar-link: #a3b3c9;
+    --sidebar-link-hover: rgba(29, 78, 216, 0.14);
+    --topbar-bg: #eef2f7;
+    --main-bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-dark: #142747;
+    --text-muted: #526076;
+    --accent-cyan: #1d4ed8;
+    --accent-solid: #1d4ed8;
+    --accent-solid-hover: #1e40af;
+    --accent-gold: #b48a3e;
+    --accent-cyan-dim: rgba(29, 78, 216, 0.12);
+    --border-light: #d8e0eb;
+    --border-color: #243b61;
+    --shadow-soft: 0 4px 24px rgba(20, 39, 71, 0.06);
+    --shadow-hover: 0 12px 36px rgba(20, 39, 71, 0.12);
+}
+html.oxford-mode, html.oxford-mode body { background-color: var(--main-bg); color: var(--text-dark); }
+
+/* === MIDNIGHT EDITORIAL (Tạp chí Khoa học — Xanh đen & Vàng hổ phách) === */
+html.midnight-mode, body.midnight-mode {
+    --sidebar-bg: #0b1220;
+    --sidebar-text: #e6ecf5;
+    --sidebar-title: #ffffff;
+    --sidebar-link: #8ca0bd;
+    --sidebar-link-hover: rgba(240, 192, 64, 0.12);
+    --topbar-bg: #0b1220;
+    --main-bg: #0f172a;
+    --card-bg: #162033;
+    --text-dark: #e6ecf5;
+    --text-muted: #94a3b8;
+    --accent-cyan: #f0c040;
+    --accent-solid: #d9a520;
+    --accent-solid-hover: #b8860b;
+    --accent-gold: #5ce1e6;
+    --accent-cyan-dim: rgba(240, 192, 64, 0.15);
+    --border-light: #26334a;
+    --border-color: #26334a;
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+html.midnight-mode, html.midnight-mode body { background-color: var(--main-bg); color: var(--text-dark); }
+
+/* === BOTANICAL INK (Xanh rừng trầm & Kem ngà) === */
+html.botanical-mode, body.botanical-mode {
+    --sidebar-bg: #162820;
+    --sidebar-text: #eceee4;
+    --sidebar-title: #f8faf3;
+    --sidebar-link: #99aea3;
+    --sidebar-link-hover: rgba(31, 110, 82, 0.2);
+    --topbar-bg: #eceee4;
+    --main-bg: #f6f6f0;
+    --card-bg: #ffffff;
+    --text-dark: #162820;
+    --text-muted: #54685e;
+    --accent-cyan: #1f6e52;
+    --accent-solid: #1f6e52;
+    --accent-solid-hover: #16523d;
+    --accent-gold: #b98b45;
+    --accent-cyan-dim: rgba(31, 110, 82, 0.12);
+    --border-light: #d9ddd0;
+    --border-color: #2a4035;
+    --shadow-soft: 0 4px 24px rgba(22, 40, 32, 0.06);
+    --shadow-hover: 0 12px 36px rgba(22, 40, 32, 0.12);
+}
+html.botanical-mode, html.botanical-mode body { background-color: var(--main-bg); color: var(--text-dark); }
+
+/* === ESPRESSO CHARCOAL (Tối ấm — Cà phê đậm & Đỏ đô) === */
+html.espresso-mode, body.espresso-mode {
+    --sidebar-bg: #14100d;
+    --sidebar-text: #f0e6d8;
+    --sidebar-title: #fdf6ec;
+    --sidebar-link: #a89482;
+    --sidebar-link-hover: rgba(212, 91, 92, 0.16);
+    --topbar-bg: #14100d;
+    --main-bg: #191411;
+    --card-bg: #221b17;
+    --text-dark: #f0e6d8;
+    --text-muted: #a89482;
+    --accent-cyan: #d45b5c;
+    --accent-solid: #ab3334;
+    --accent-solid-hover: #8e2a2b;
+    --accent-gold: #d4a359;
+    --accent-cyan-dim: rgba(212, 91, 92, 0.16);
+    --border-light: #362b24;
+    --border-color: #362b24;
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+html.espresso-mode, html.espresso-mode body { background-color: var(--main-bg); color: var(--text-dark); }
+
+/* === MONOCHROME INK (Đen trắng thuần khiết kiểu NYT / LaTeX PDF) === */
+html.monochrome-mode, body.monochrome-mode {
+    --sidebar-bg: #111111;
+    --sidebar-text: #f2f2f2;
+    --sidebar-title: #ffffff;
+    --sidebar-link: #999999;
+    --sidebar-link-hover: rgba(255, 255, 255, 0.08);
+    --topbar-bg: #f2f2f2;
+    --main-bg: #fafafa;
+    --card-bg: #ffffff;
+    --text-dark: #111111;
+    --text-muted: #666666;
+    --accent-cyan: #111111;
+    --accent-solid: #111111;
+    --accent-solid-hover: #333333;
+    --accent-gold: #8b6b3e;
+    --accent-cyan-dim: rgba(17, 17, 17, 0.08);
+    --border-light: #e0e0e0;
+    --border-color: #262626;
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.10);
+}
+html.monochrome-mode, html.monochrome-mode body { background-color: var(--main-bg); color: var(--text-dark); }
+
+/* === SMP THEME DROPDOWN PICKER === */
+.smp-theme-dropdown {
+    position: relative;
+    display: inline-block;
+    min-width: 220px;
+}
+.smp-theme-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 13px;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.smp-theme-trigger:hover,
+.smp-theme-dropdown.open .smp-theme-trigger {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px var(--accent-cyan-dim);
+}
+.smp-theme-trigger-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+.smp-theme-chevron {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+.smp-theme-dropdown.open .smp-theme-chevron {
+    transform: rotate(180deg);
+}
+.smp-swatch-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+.smp-swatch-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    display: inline-block;
+}
+.smp-theme-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 276px;
+    max-width: min(276px, calc(100vw - 32px));
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: var(--shadow-hover);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+.smp-theme-dropdown.open .smp-theme-menu {
+    display: flex;
+}
+.smp-theme-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.smp-theme-option:hover {
+    background: var(--accent-cyan-dim);
+}
+.smp-theme-option.active {
+    background: var(--accent-cyan-dim);
+    border-color: var(--accent-cyan);
+}
+.smp-theme-opt-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.smp-theme-opt-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.25;
+}
+.smp-theme-opt-desc {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.25;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.smp-theme-check {
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+    opacity: 0;
+}
+.smp-theme-option.active .smp-theme-check {
+    opacity: 1;
 }
 
 html.parchment-mode .search-input,

@@ -81,9 +81,9 @@ body:not(.dark-mode):not(.parchment-mode) .smp-problem-badge {
 }
 
 body.parchment-mode .smp-problem-badge {
-    border-color: #ab3334;
-    background: rgba(171, 51, 52, 0.04);
-    color: #201610;
+    border-color: var(--accent-cyan);
+    background: var(--accent-cyan-dim);
+    color: var(--text-dark);
 }
 
 /* 5. Hộp Lý Thuyết / Định Lý / Tính Chất (\begin{graybox}) */
@@ -126,7 +126,7 @@ body:not(.dark-mode):not(.parchment-mode) .smp-longnote {
 }
 
 body.parchment-mode .smp-longnote {
-    border-left-color: #ab3334;
+    border-left-color: var(--accent-cyan);
 }
 
 /* 7. Accordion Gợi ý ẩn gọn dưới từng bài toán */

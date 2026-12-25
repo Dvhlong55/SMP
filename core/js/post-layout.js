@@ -1,12 +1,11 @@
 // Áp dụng ngay lập tức trước khi parse/render để triệt tiêu chớp nháy trắng & giật sidebar
 (function() {
+    var ALL_THEMES = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
     var s = localStorage.getItem('smp-theme');
     var d = localStorage.getItem('smp-dark-mode');
-    var t = s || (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
-    if (t === 'dark') {
-        document.documentElement.classList.add('dark-mode');
-    } else if (t === 'parchment') {
-        document.documentElement.classList.add('parchment-mode');
+    var t = (s && ALL_THEMES.indexOf(s) !== -1) ? s : (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
+    if (t !== 'light') {
+        document.documentElement.classList.add(t + '-mode');
     }
     if (localStorage.getItem('smp-sidebar-collapsed') === 'true') {
         document.documentElement.classList.add('sidebar-collapsed');
@@ -47,13 +46,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // 3. Clear body and build the full layout
     document.body.innerHTML = '';
     document.body.style.display = 'none'; // Giấu đi chờ render xong
+    var ALL_POST_THEMES = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
     var sPost = localStorage.getItem('smp-theme');
     var dPost = localStorage.getItem('smp-dark-mode');
-    var postTheme = sPost || (dPost !== null ? (dPost === 'true' ? 'dark' : 'light') : 'parchment');
-    if (postTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-    } else if (postTheme === 'parchment') {
-        document.body.classList.add('parchment-mode');
+    var postTheme = (sPost && ALL_POST_THEMES.indexOf(sPost) !== -1) ? sPost : (dPost !== null ? (dPost === 'true' ? 'dark' : 'light') : 'parchment');
+    if (postTheme !== 'light') {
+        document.body.classList.add(postTheme + '-mode');
     }
     
     // Thêm các CSS cần thiết nếu chưa có trong thẻ head
