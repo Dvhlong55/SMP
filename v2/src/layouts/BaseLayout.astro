@@ -89,6 +89,7 @@ try {
     <ClientRouter />
   </head>
   <body>
+    <div class="custom-cursor" id="smp-custom-cursor" transition:persist="smp-cursor" aria-hidden="true"></div>
     <MathBgCanvas />
 
     <!-- Exact Main Collapsible Sidebar -->
@@ -340,6 +341,31 @@ try {
           attachWave('.sidebar-nav', '.sidebar-nav a', 'y');
         }
         initDockWave();
+
+        // Exact Custom Cursor (1:1 from shared.js)
+        (function initCustomCursor() {
+          if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+          var cursor = document.getElementById('smp-custom-cursor');
+          if (!cursor) return;
+          var cx = -100, cy = -100, vis = false, raf = 0;
+          function drawCursor() {
+            raf = 0;
+            cursor.style.transform = 'translate3d(' + cx + 'px, ' + cy + 'px, 0) translate(-50%, -50%)';
+            cursor.style.opacity = vis ? '1' : '0';
+          }
+          document.addEventListener('mousemove', function (e) {
+            cx = e.clientX; cy = e.clientY;
+            vis = !(cx <= 1 || cy <= 1 || cx >= window.innerWidth - 1 || cy >= window.innerHeight - 1);
+            if (!raf) raf = requestAnimationFrame(drawCursor);
+          }, { passive: true });
+          document.addEventListener('mouseleave', function () { vis = false; if (!raf) raf = requestAnimationFrame(drawCursor); }, { passive: true });
+          document.addEventListener('mouseenter', function () { vis = true; if (!raf) raf = requestAnimationFrame(drawCursor); }, { passive: true });
+          var SEL = 'a, button, input, textarea, select, .sidebar-toggle, .post-card, .custom-cursor-hover, .thread-item, .rk-row';
+          document.addEventListener('mouseover', function (e) {
+            if (e.target && e.target.closest && e.target.closest(SEL)) cursor.classList.add('hovering');
+            else cursor.classList.remove('hovering');
+          }, { passive: true });
+        })();
 
         function syncActiveNav() {
           var p = window.location.pathname;
