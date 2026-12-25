@@ -163,17 +163,20 @@
                 align-items: center;
                 justify-content: center;
                 opacity: 0;
+                visibility: hidden;
                 pointer-events: none;
-                transition: opacity 0.2s ease;
+                transition: opacity 0.2s ease, visibility 0.2s ease;
             }
             .smp-backdrop.active {
                 opacity: 1;
+                visibility: visible;
                 pointer-events: none; /* Giữ none để trang phía sau nhận tương tác xem đề, bôi đen */
             }
 
             /* --- GIAO DIỆN HỘP THOẠI & HIỆU ỨNG CHUYỂN MƯỢT MÀ --- */
             .smp-dialog {
-                pointer-events: auto; /* Nhận tương tác chuột và bàn phím riêng cho hộp thoại */
+                pointer-events: none; /* Chỉ bật auto khi .smp-backdrop.active để không chặn bôi đen sau khi đóng! */
+                visibility: hidden;
                 position: absolute;
                 width: 860px;
                 height: 620px;
@@ -199,6 +202,8 @@
                             box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             }
             .smp-backdrop.active .smp-dialog {
+                pointer-events: auto;
+                visibility: visible;
                 transform: scale(1) translateY(0);
             }
 
@@ -1075,9 +1080,6 @@
                         <div class="smp-header-actions">
                             <button class="smp-tab-btn" id="smp-btn-tab-compose" title="Soạn Thảo (Live Editor)">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-                            </button>
-                            <button class="smp-tab-btn" id="smp-btn-toggle-symbols" title="Ẩn / Hiện bảng tra ký hiệu LaTeX">
-                                <span style="font-family:'Times New Roman',serif;font-size:15px;font-weight:700;line-height:1;">Σ</span>
                             </button>
                             <button class="smp-tab-btn smp-tab-latex" id="smp-btn-tab-translate" title="Biên Dịch & Mã \LaTeX">
                                 <span class="smp-latex-logo"><span class="tex-bs">\</span>L<span class="tex-a">a</span>T<span class="tex-e">e</span>X</span>
