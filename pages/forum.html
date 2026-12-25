@@ -470,6 +470,10 @@
         }
 
         /* Forum filter/sort popover */
+        .forum-search-bar {
+            position: relative;
+            z-index: 500;
+        }
         .forum-search-row {
             display: flex;
             gap: 10px;
@@ -520,13 +524,24 @@
             top: calc(100% + 8px);
             right: 0;
             width: min(360px, calc(100vw - 32px));
-            background: var(--card-bg);
+            background: #ffffff;
+            background-color: var(--card-bg, #ffffff);
             border: 1px solid var(--border-light);
             border-radius: 10px;
             padding: 16px;
-            z-index: 200;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            z-index: 1000;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
             box-sizing: border-box;
+        }
+        html.dark-mode .forum-filter-panel,
+        body.dark-mode .forum-filter-panel {
+            background-color: #1e1e1e;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+        html.parchment-mode .forum-filter-panel,
+        body.parchment-mode .forum-filter-panel {
+            background-color: #fffdf7;
+            box-shadow: 0 12px 28px rgba(74, 59, 44, 0.18);
         }
         .forum-filter-panel.open {
             display: block;
