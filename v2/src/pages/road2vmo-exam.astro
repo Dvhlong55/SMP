@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/road2vmo-exam.html', true);
+---
+
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+</BaseLayout>

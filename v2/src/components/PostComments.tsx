@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { renderMathAndLinks } from '../lib/mathText';
 
 interface CommentRow {
   id: number | string;
@@ -23,11 +24,8 @@ export default function PostComments({ postId }: { postId: string }) {
         const data = await res.json();
         setComments(Array.isArray(data) ? data : (data.comments || []));
       }
-    } catch {
-      // Offline/CORS local gracefully shows empty state
-    } finally {
-      setLoading(false);
-    }
+    } catch {}
+    finally { setLoading(false); }
   };
 
   useEffect(() => { load(); }, [postId]);
@@ -63,7 +61,7 @@ export default function PostComments({ postId }: { postId: string }) {
           className="comment-textarea"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Chia sẻ lời giải hoặc câu hỏi của bạn (hỗ trợ LaTeX $...$)..."
+          placeholder="Chia sẻ lời giải hoặc câu hỏi của bạn (hỗ trợ LaTeX $...$ và tự nhận diện link)..."
         />
         {msg && <div style={{ fontSize: '0.8rem', color: 'var(--accent-cyan)', margin: '8px 0' }}>{msg}</div>}
         <div style={{ marginTop: 10 }}>
@@ -83,7 +81,10 @@ export default function PostComments({ postId }: { postId: string }) {
                 </a>
                 <span className="comment-date">{c.created_at || ''}</span>
               </div>
-              <div className="comment-text">{c.content || ''}</div>
+              <div
+                className="comment-text"
+                dangerouslySetInnerHTML={{ __html: renderMathAndLinks(c.content || '') }}
+              />
             </div>
           ))}
         </div>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="SMP — Bài Viết Đã Lưu">
+  <div style="max-width: 860px; margin: 20px auto 56px;">
+    <div class="hero-header fade-up">
+      <h1>Bài Viết Đã Lưu</h1>
+      <p class="quote">"Danh sách các chuyên đề và bài toán bạn đã đánh dấu sao."</p>
+    </div>
+    <div id="smp-saved-root" style="display:flex; flex-direction:column; gap:10px;">
+      <p style="color:var(--text-muted); font-size:0.86rem;">Đang tải...</p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      function renderSaved() {
+        var root = document.getElementById('smp-saved-root');
+        if (!root) return;
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('smp_saved_posts') || '[]'); } catch (e) {}
+        if (!list.length) {
+          root.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">Chưa có bài viết nào được lưu. Bấm biểu tượng ★ trên đầu mỗi bài viết để lưu lại.</div>';
+          return;
+        }
+        root.innerHTML = list.map(function (p) {
+          return '<a href="' + p.url + '" class="card" style="display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:16px 20px;"><span style="font-family:\'Playfair Display\',serif;font-weight:600;">' + p.title + '</span><span style="color:var(--accent-cyan);font-size:0.78rem;">Đọc →</span></a>';
+        }).join('');
+      }
+      renderSaved();
+      document.addEventListener('astro:page-load', renderSaved);
+    })();
+  </script>
+</BaseLayout>

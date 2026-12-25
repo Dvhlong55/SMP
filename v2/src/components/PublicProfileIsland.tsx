@@ -2,6 +2,21 @@ import { useEffect, useState } from 'react';
 
 const API_BASE = 'https://smp-backend-kcwn.onrender.com';
 
+const ALL_BADGES = [
+  { id: 'founder', name: 'Sáng Lập' },
+  { id: 'admin', name: 'Quản Trị' },
+  { id: 'mod', name: 'Điều Hành' },
+  { id: 'contributor', name: 'Đóng Góp' },
+  { id: 'solver', name: 'Người Giải' },
+  { id: 'vmo_master', name: 'VMO Master' },
+  { id: 'streak_30', name: 'Bền Bỉ 30' },
+  { id: 'streak_100', name: 'Huyền Thoại 100' },
+  { id: 'geometry', name: 'Hình Học' },
+  { id: 'number_theory', name: 'Số Học' },
+  { id: 'combinatorics', name: 'Tổ Hợp' },
+  { id: 'event_winner', name: 'Quán Quân' },
+];
+
 interface PublicUser {
   username: string;
   joined_at?: string;
@@ -20,7 +35,7 @@ export default function PublicProfileIsland() {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [showChest, setShowChest] = useState(false);
+  const [chestOpen, setChestOpen] = useState(false);
 
   useEffect(() => {
     const u = new URLSearchParams(window.location.search).get('u') || '';
@@ -42,9 +57,12 @@ export default function PublicProfileIsland() {
   if (loading) return <div style={{ maxWidth: 780, margin: '28px auto', textAlign: 'center', color: 'var(--text-muted)' }}>Đang tải trang cá nhân...</div>;
   if (error || !user) return <div style={{ maxWidth: 780, margin: '28px auto', textAlign: 'center', color: 'var(--text-muted)' }}>{error || 'Không tìm thấy thành viên.'}</div>;
 
+  const owned = new Set(user.badges || []);
+
   return (
-    <div style={{ maxWidth: 780, margin: '20px auto 56px', background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '26px 28px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', paddingBottom: 18, borderBottom: '1px dashed var(--border-light)' }}>
+    <div style={{ maxWidth: 780, margin: '20px auto 56px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {/* Card 1: Header */}
+      <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '22px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{ width: 58, height: 58, borderRadius: '50%', border: '1.5px solid var(--accent-cyan)', background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', fontWeight: 700, fontFamily: 'Playfair Display, serif' }}>
             {user.username[0].toUpperCase()}
@@ -52,11 +70,9 @@ export default function PublicProfileIsland() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <h1 style={{ fontSize: '1.35rem', margin: 0, color: 'var(--text-dark)' }}>{user.username}</h1>
-              {typeof user.streak === 'number' && (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: '0.76rem', color: '#d97706', padding: '2px 8px', borderRadius: 999, background: 'rgba(217, 119, 6, 0.12)' }}>
-                  🔥 {user.streak}
-                </span>
-              )}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: '0.76rem', color: '#d97706', padding: '2px 8px', borderRadius: 999, background: 'rgba(217, 119, 6, 0.12)' }}>
+                🔥 {user.streak ?? 0}
+              </span>
             </div>
             {user.joined_at && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>Tham gia từ {user.joined_at}</div>}
             {user.bio && <p style={{ fontSize: '0.84rem', color: 'var(--text-dark)', marginTop: 6 }}>{user.bio}</p>}
@@ -64,62 +80,90 @@ export default function PublicProfileIsland() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button type="button" onClick={() => setShowChest((s) => !s)} title="Kho huy hiệu" style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.78rem' }}>
-            Huy hiệu ({user.badges?.length || 0})
+          <button
+            type="button"
+            onClick={() => setChestOpen((s) => !s)}
+            title="Rương huy hiệu"
+            style={{ position: 'relative', padding: '7px 12px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 12v3"/><path d="M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3"/></svg>
+            <span>{owned.size}</span>
           </button>
           <button
             type="button"
             title="Sao chép liên kết"
             onClick={() => navigator.clipboard?.writeText(window.location.href)}
-            style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.78rem' }}
+            style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.8rem' }}
           >
-            Copy link
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </button>
         </div>
       </div>
 
-      {showChest && (
-        <div style={{ padding: '14px 0', borderBottom: '1px dashed var(--border-light)', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {(user.badges && user.badges.length > 0)
-            ? user.badges.map((b) => <span key={b} style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', fontSize: '0.76rem' }}>{b}</span>)
-            : <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Chưa có huy hiệu nào.</span>}
+      {/* 12-Badge Treasure Chest Drawer */}
+      {chestOpen && (
+        <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '18px 22px' }}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 12 }}>Rương Huy Hiệu ({owned.size}/{ALL_BADGES.length})</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 10 }}>
+            {ALL_BADGES.map((b) => {
+              const has = owned.has(b.id);
+              return (
+                <div
+                  key={b.id}
+                  style={{
+                    padding: '10px 8px',
+                    borderRadius: 10,
+                    textAlign: 'center',
+                    fontSize: '0.76rem',
+                    border: has ? '1px solid var(--accent-cyan)' : '1px dashed var(--border-light)',
+                    background: has ? 'var(--accent-cyan-dim)' : 'transparent',
+                    opacity: has ? 1 : 0.45,
+                  }}
+                >
+                  {b.name}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
       {user.is_private ? (
-        <div style={{ padding: '28px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+        <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '32px 24px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
           Trang cá nhân này đang ở chế độ riêng tư.
         </div>
       ) : (
         <>
-          <div style={{ marginTop: 20 }}>
-            <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 12 }}>Đóng góp</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+          {/* Card 2: Đóng góp */}
+          <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '20px 26px' }}>
+            <div style={{ fontSize: '0.84rem', fontWeight: 700, paddingBottom: 10, marginBottom: 14, borderBottom: '1px dashed var(--border-light)' }}>Đóng góp</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
               <a href="/ranking" style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)', display: 'block' }}>
                 <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.points ?? 0}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>Điểm đóng góp →</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Điểm đóng góp →</div>
               </a>
               <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
                 <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.thread_count ?? 0}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>Chủ đề Forum</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Chủ đề Forum</div>
               </div>
               <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
                 <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.accepted_solutions ?? 0}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>Lời giải duyệt</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Lời giải duyệt</div>
               </div>
               <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
                 <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.comment_count ?? 0}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>Bình luận</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Bình luận</div>
               </div>
             </div>
           </div>
 
+          {/* Card 3: Chủ đề gần đây */}
           {user.recent_threads && user.recent_threads.length > 0 && (
-            <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px dashed var(--border-light)' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 10 }}>Chủ đề gần đây</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '20px 26px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, paddingBottom: 10, marginBottom: 10, borderBottom: '1px dashed var(--border-light)' }}>Chủ đề gần đây</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {user.recent_threads.map((t) => (
-                  <a key={t.id} href={`/forum?thread=${t.id}`} style={{ fontSize: '0.86rem', color: 'var(--text-dark)', padding: '6px 0', borderBottom: '1px solid rgba(128,128,128,0.1)' }}>
+                  <a key={t.id} href={`/forum?thread=${t.id}`} style={{ fontSize: '0.86rem', color: 'var(--text-dark)', padding: '7px 0', borderBottom: '1px solid rgba(128,128,128,0.1)' }}>
                     {t.title}
                   </a>
                 ))}
