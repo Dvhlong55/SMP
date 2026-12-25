@@ -9,18 +9,20 @@ import path from 'node:path';
 interface Props {
   title?: string;
   description?: string;
+  extraCss?: string[];
 }
 
 const {
   title = 'SMP — Secrets of Mathematical Principles',
   description = 'Diễn đàn và kho tài liệu toán chuyên sâu, đề thi thử dành cho học sinh ôn luyện thi HSGQG và Olympic Toán.',
+  extraCss = [],
 } = Astro.props;
 
 const pathNow = Astro.url.pathname;
 
 let cmdEntries: Array<{ title: string; url: string; category?: string }> = [
   { title: 'Trang chủ', url: '/', category: 'Trang' },
-  { title: 'Kho Toán Học', url: '/toanhoc', category: 'Trang' },
+  { title: 'Chuyên Mục Toán Học', url: '/toanhoc', category: 'Trang' },
   { title: 'Diễn Đàn Toán Học', url: '/forum', category: 'Trang' },
   { title: 'Bảng Xếp Hạng (Ranking)', url: '/ranking', category: 'Trang' },
 ];
@@ -54,17 +56,24 @@ try {
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" />
+    <!-- EXACT MAIN CSS FILES -->
+    <link rel="stylesheet" href="/core/css/shared.css" />
+    {extraCss.map((href) => <link rel="stylesheet" href={href} />)}
+
     <script is:inline>
       (function () {
         var ALL = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
         function syncThemeClass() {
           var s = localStorage.getItem('smp-theme');
           var t = (s && ALL.indexOf(s) !== -1) ? s : 'parchment';
-          var cl = document.documentElement.classList;
-          ALL.forEach(function (k) { if (k !== 'light') cl.remove(k + '-mode'); });
-          if (t !== 'light') cl.add(t + '-mode');
+          var targets = [document.documentElement, document.body].filter(Boolean);
+          targets.forEach(function (el) {
+            ALL.forEach(function (k) { if (k !== 'light') el.classList.remove(k + '-mode'); });
+            if (t !== 'light') el.classList.add(t + '-mode');
+          });
         }
         syncThemeClass();
+        document.addEventListener('DOMContentLoaded', syncThemeClass);
         document.addEventListener('astro:after-swap', syncThemeClass);
       })();
     </script>
@@ -78,68 +87,67 @@ try {
   <body>
     <MathBgCanvas />
 
-    <!-- Collapsible SMP Sidebar (exact v1 structure, closed by default) -->
+    <!-- Exact Main Collapsible Sidebar (NO extra clutter) -->
     <div id="smp-sidebar-backdrop" class="sidebar-backdrop" transition:persist="smp-sidebar-bg"></div>
-    <aside class="sidebar collapsed" id="main-sidebar" transition:persist="smp-sidebar" aria-label="Menu SMP">
+    <aside class="sidebar collapsed" id="main-sidebar" transition:persist="smp-sidebar">
       <div class="sidebar-inner">
-        <a href="/" title="SMP — Secrets of Mathematical Principles" data-sidebar-close>
+        <a href="/" style="display: block; cursor: pointer; border: none; outline: none; transition: transform 0.2s;" title="Secrets of Mathematical Principles" data-sidebar-close>
           <img src="/core/image/image_49b1a4.png" alt="SMP Logo" class="sidebar-logo" />
         </a>
         <div class="sidebar-divider"></div>
         <div class="sidebar-socials">
           <a href="mailto:smp.m4th@gmail.com" class="sidebar-social-btn" title="Email" aria-label="Email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </a>
           <a href="https://www.youtube.com/@secret.mathematical.principles" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="YouTube" aria-label="YouTube">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
           <a href="https://www.facebook.com/Secrets.of.Mathematical.Principles" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Facebook" aria-label="Facebook">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@secretofmath" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="TikTok" aria-label="TikTok">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          <a href="https://www.tiktok.com/@secretofmath?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="TikTok" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </a>
           <a href="https://www.instagram.com/smp.m4th/" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Instagram" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </a>
         </div>
-
         <nav class="sidebar-nav">
           <a href="/" data-sidebar-close>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             <span>Home</span>
           </a>
           <a href="/toanhoc" data-sidebar-close>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
             <span>Math</span>
           </a>
+          <a href="/toanhoc" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Tool</span>
+          </a>
           <a href="/forum" data-sidebar-close>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>Forum</span>
           </a>
+          <a href="/toanhoc" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Non Math</span>
+          </a>
           <a href="/ranking" data-sidebar-close>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             <span>Ranking</span>
           </a>
+          <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 16px 0 12px 0;"></div>
+          <a href="/toanhoc?filter=vmo" style="color: var(--accent-cyan);" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+            <span>Roadmap</span>
+          </a>
         </nav>
-
-        <div class="sidebar-bg-picker">
-          <div class="sidebar-bg-label">Hiệu ứng nền (6 chế độ)</div>
-          <div class="sidebar-bg-grid">
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="constellation" onclick="window.setSmpV2Bg && window.setSmpV2Bg('constellation')">Chòm sao</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="grid" onclick="window.setSmpV2Bg && window.setSmpV2Bg('grid')">Sóng & Lưới</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="orbit" onclick="window.setSmpV2Bg && window.setSmpV2Bg('orbit')">Quỹ đạo</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="dots" onclick="window.setSmpV2Bg && window.setSmpV2Bg('dots')">Chấm sóng</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="horizon" onclick="window.setSmpV2Bg && window.setSmpV2Bg('horizon')">Chân trời</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="formulas" onclick="window.setSmpV2Bg && window.setSmpV2Bg('formulas')">Công thức</button>
-            <button type="button" class="sidebar-bg-btn" data-bg-mode="off" style="grid-column:span 2;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('off')">Tắt hiệu ứng nền</button>
-          </div>
-        </div>
       </div>
     </aside>
 
     <div class="main-wrapper">
-      <!-- Persistent Authentic SMP Topbar -->
+      <!-- Exact Main Topbar (5 left icons + Forum, centered Search icon, Theme/Notif right) -->
       <header class="topbar" transition:persist="smp-topbar">
         <div class="topbar-desktop-inner">
           <button type="button" class="topbar-sidebar-toggle" id="smp-sidebar-toggle-btn" title="Đóng/Mở thanh bên" aria-label="Toggle sidebar">
@@ -149,30 +157,31 @@ try {
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <a href="/" class="topbar-brand" title="Secrets of Mathematical Principles">SMP</a>
+          <a href="/" style="color: var(--accent-cyan); font-family:'JetBrains Mono',monospace; font-size: 1.5rem; letter-spacing:2px; flex-shrink:0; text-decoration:none; transition:opacity 0.2s; margin-right: 6px;" title="SMP">SMP</a>
 
-          <nav class="topbar-nav" aria-label="Điều hướng chính">
+          <nav class="topbar-nav" style="flex: 1; justify-content: flex-start;">
             <a href="/" class:list={['topbar-nav-btn', { active: pathNow === '/' }]} data-nav-href="/" title="Trang chủ">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </a>
             <a href="/toanhoc" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" title="Toán học">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
             </a>
-            <a href="/ranking" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" title="Bảng xếp hạng (Ranking)">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <a href="/toanhoc?filter=vmo" class="topbar-nav-btn" title="Khám phá">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </a>
+            <a href="/ranking" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" title="Ranking">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
             </a>
           </nav>
 
-          <div class="topbar-controls">
-            <a href="/forum" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/forum') }]} data-nav-href="/forum" title="Diễn đàn Toán học" aria-label="Diễn đàn">
+          <div class="topbar-controls" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+            <a href="/forum" class:list={['topbar-nav-btn topbar-forum-btn', { active: pathNow.startsWith('/forum') }]} data-nav-href="/forum" title="Diễn đàn (Forum)" aria-label="Diễn đàn">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </a>
 
-            <!-- Centered Command Palette Search Trigger (User's Favorite!) -->
-            <button type="button" class="topbar-search-trigger" title="Tìm kiếm nhanh (Ctrl+K)" aria-label="Tìm kiếm nhanh" onclick="window.dispatchEvent(new CustomEvent('smp-open-cmdk'))">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span class="topbar-search-label">Tìm kiếm...</span>
-              <kbd class="topbar-search-kbd">Ctrl K</kbd>
+            <!-- Clean monochrome Search icon -> opens centered Ctrl+K Command Palette -->
+            <button type="button" class="topbar-nav-btn" title="Tìm kiếm bài viết (Ctrl+K)" aria-label="Tìm kiếm" onclick="window.dispatchEvent(new CustomEvent('smp-open-cmdk'))">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
 
             <button type="button" class="topbar-nav-btn" id="smp-v2-theme-btn" title="Đổi giao diện (8 tông màu SMP)" aria-label="Đổi giao diện">
@@ -187,27 +196,28 @@ try {
       <main>
         <slot />
 
-        <footer class="site-footer">
-          <div class="footer-divider"></div>
-          <p>&copy; 2026 <span class="footer-brand">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
+        <footer class="site-footer fade-up" style="margin-top: 40px; padding: 20px; text-align: center;">
+          <div class="footer-divider" style="width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold)); margin: 0 auto 15px; border-radius: 2px; opacity: 0.4;"></div>
+          <div class="footer-bottom" style="justify-content: center;">
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">&copy; 2026 <span class="footer-brand" style="color: var(--accent-cyan); font-weight: bold;">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
+          </div>
         </footer>
       </main>
     </div>
 
-    <!-- Mobile Bottom Floating Pill Nav with Sliding Indicator -->
-    <nav class="mobile-bottom-nav" transition:persist="smp-mobile-nav" aria-label="Điều hướng di động">
+    <nav class="mobile-bottom-nav" transition:persist="smp-mobile-nav">
       <span class="mobile-nav-indicator" id="smp-mobile-indicator" aria-hidden="true"></span>
-      <a href="/" class:list={[{ active: pathNow === '/' }]} data-nav-href="/" aria-label="Trang chủ">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <a href="/" class:list={[{ active: pathNow === '/' }]} data-nav-href="/" title="Trang chủ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </a>
-      <a href="/toanhoc" class:list={[{ active: pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" aria-label="Toán học">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
+      <a href="/toanhoc" class:list={[{ active: pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" title="Toán học">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
       </a>
-      <a href="/forum" class:list={[{ active: pathNow.startsWith('/forum') }]} data-nav-href="/forum" aria-label="Diễn đàn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <a href="/forum" class:list={[{ active: pathNow.startsWith('/forum') }]} data-nav-href="/forum" title="Diễn đàn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </a>
-      <a href="/ranking" class:list={[{ active: pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" aria-label="Ranking">
-        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <a href="/ranking" class:list={[{ active: pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" title="Ranking">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
       </a>
     </nav>
 
@@ -216,7 +226,6 @@ try {
         if (window.__smpV2ShellBound) return;
         window.__smpV2ShellBound = true;
 
-        // 1. Collapsible Sidebar
         function setSidebar(open) {
           var sb = document.getElementById('main-sidebar');
           var bg = document.getElementById('smp-sidebar-backdrop');
@@ -233,20 +242,12 @@ try {
         });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setSidebar(false); });
 
-        // Sync active background button
-        var curBg = localStorage.getItem('smp-math-bg') === 'false' ? 'off' : (localStorage.getItem('smp-math-bg-style') || 'constellation');
-        document.querySelectorAll('[data-bg-mode]').forEach(function (btn) {
-          btn.classList.toggle('is-active', btn.getAttribute('data-bg-mode') === curBg);
-        });
-
-        // 2. macOS Dock-Style Cosine Proximity Wave (1:1 from layout.js)
+        // macOS Dock Cosine Proximity Wave (1:1 from layout.js)
         function initDockWave() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           function attachWave(containerSel, itemSel, axis) {
             document.querySelectorAll(containerSel).forEach(function (container) {
-              var rafId = null;
-              var cachedItems = [];
-              var cachedCenters = [];
+              var rafId = null, cachedItems = [], cachedCenters = [];
               var cacheLayout = function () {
                 cachedItems = Array.from(container.querySelectorAll(itemSel));
                 cachedCenters = cachedItems.map(function (el) {
@@ -256,8 +257,7 @@ try {
               };
               var reset = function () {
                 cachedItems.forEach(function (el) { el.style.transform = ''; });
-                cachedItems = [];
-                cachedCenters = [];
+                cachedItems = []; cachedCenters = [];
               };
               var applyAt = function (cx, cy) {
                 if (!cachedItems.length) cacheLayout();
@@ -285,12 +285,6 @@ try {
               container.addEventListener('pointerenter', cacheLayout, { passive: true });
               container.addEventListener('pointermove', function (e) { applyAt(e.clientX, e.clientY); }, { passive: true });
               container.addEventListener('pointerleave', function () { if (rafId) cancelAnimationFrame(rafId); reset(); });
-              container.addEventListener('touchstart', cacheLayout, { passive: true });
-              container.addEventListener('touchmove', function (e) {
-                var t = e.touches && e.touches[0];
-                if (t) applyAt(t.clientX, t.clientY);
-              }, { passive: true });
-              container.addEventListener('touchend', function () { if (rafId) cancelAnimationFrame(rafId); reset(); }, { passive: true });
             });
           }
           attachWave('.topbar', '.topbar a, .topbar button', 'x');
@@ -300,7 +294,6 @@ try {
         }
         initDockWave();
 
-        // 3. Sync Active Nav & Mobile Pill Sliding Indicator
         function syncActiveNav() {
           var p = window.location.pathname;
           document.querySelectorAll('[data-nav-href]').forEach(function (a) {
@@ -327,11 +320,8 @@ try {
         }
         syncActiveNav();
         document.addEventListener('astro:page-load', syncActiveNav);
-        window.addEventListener('resize', syncActiveNav, { passive: true });
 
-        // 4. Auto-Hide Topbar on Scroll Down, Reveal on Scroll Up
-        var lastY = window.scrollY || 0;
-        var ticking = false;
+        var lastY = window.scrollY || 0, ticking = false;
         window.addEventListener('scroll', function () {
           if (ticking) return;
           ticking = true;
@@ -342,12 +332,10 @@ try {
               if (y <= 48 || y < lastY) tb.classList.remove('topbar-hidden');
               else if (y - lastY > 10) tb.classList.add('topbar-hidden');
             }
-            lastY = y;
-            ticking = false;
+            lastY = y; ticking = false;
           });
         }, { passive: true });
 
-        // 5. All 8 SMP Themes with Circular View Transition Ripple
         var THEMES = ['parchment', 'light', 'dark', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
         var themeBtn = document.getElementById('smp-v2-theme-btn');
         if (themeBtn) {
@@ -356,18 +344,15 @@ try {
             var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
             var apply = function () {
               localStorage.setItem('smp-theme', next);
-              var cl = document.documentElement.classList;
-              THEMES.forEach(function (k) { if (k !== 'light') cl.remove(k + '-mode'); });
-              if (next !== 'light') cl.add(next + '-mode');
+              [document.documentElement, document.body].filter(Boolean).forEach(function (el) {
+                THEMES.forEach(function (k) { if (k !== 'light') el.classList.remove(k + '-mode'); });
+                if (next !== 'light') el.classList.add(next + '-mode');
+              });
               window.dispatchEvent(new CustomEvent('smp-theme-change', { detail: next }));
               if (typeof window.runSmpManimLogo === 'function') window.runSmpManimLogo();
             };
-
             var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!document.startViewTransition || reduceMotion) {
-              apply();
-              return;
-            }
+            if (!document.startViewTransition || reduceMotion) { apply(); return; }
             var r = themeBtn.getBoundingClientRect();
             var x = evt.clientX || (r.left + r.width / 2);
             var y = evt.clientY || (r.top + r.height / 2);
@@ -384,10 +369,7 @@ try {
                 anim.addEventListener('finish', function () { root.classList.remove('theme-switching'); });
               }).catch(function () { root.classList.remove('theme-switching'); });
               tr.finished.finally(function () { root.classList.remove('theme-switching'); });
-            } catch (e) {
-              apply();
-              root.classList.remove('theme-switching');
-            }
+            } catch (e) { apply(); root.classList.remove('theme-switching'); }
           });
         }
       })();

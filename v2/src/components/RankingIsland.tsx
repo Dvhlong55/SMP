@@ -4,7 +4,7 @@ interface RankItem {
   rank: number;
   username: string;
   points: number;
-  streak: number | null;
+  streak: number;
 }
 
 const API_BASE = 'https://smp-backend-kcwn.onrender.com';
@@ -14,73 +14,80 @@ export default function RankingIsland() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const loadRanking = () => {
+  const load = async () => {
     setLoading(true);
     setError('');
-    fetch(`${API_BASE}/api/users/leaderboard?limit=50`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data.items)) setItems(data.items);
-      })
-      .catch(() => {
-        setError('Không thể tải bảng xếp hạng (kiểm tra mạng hoặc CORS local).');
-      })
-      .finally(() => setLoading(false));
+    try {
+      const res = await fetch(`${API_BASE}/api/users/leaderboard?limit=50`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      setItems(Array.isArray(data.items) ? data.items : []);
+    } catch {
+      setError('Không thể kết nối máy chủ Ranking lúc này (CORS local hoặc máy chủ đang khởi động).');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    loadRanking();
+    load();
   }, []);
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 16 }}>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', margin: 0 }}>Ranking</h1>
-        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-          {items.length > 0 ? `${items.length} thành viên cao nhất` : 'Bảng xếp hạng đóng góp'}
+    <div className="rk-wrap">
+      <div className="rk-head">
+        <h1 className="rk-title">Ranking</h1>
+        <span className="rk-sub">
+          {items.length ? `${items.length} thành viên cao nhất` : '50 thành viên cao nhất'}
         </span>
       </div>
 
-      <div className="smp-card" style={{ padding: 0, overflow: 'hidden' }}>
-        {loading ? (
-          <div style={{ padding: 24, color: 'var(--text-muted)', fontSize: '0.84rem' }}>Đang tải bảng xếp hạng...</div>
-        ) : error ? (
-          <div style={{ padding: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontSize: '0.84rem' }}>
-            <span style={{ color: 'var(--text-muted)' }}>{error}</span>
-            <button type="button" onClick={loadRanking} className="smp-nav-link is-active" style={{ border: '1px solid var(--accent)', cursor: 'pointer' }}>Thử lại</button>
-          </div>
-        ) : items.length === 0 ? (
-          <div style={{ padding: 24, color: 'var(--text-muted)', fontSize: '0.84rem' }}>Chưa có dữ liệu.</div>
-        ) : (
-          items.map((u) => (
-            <div
-              key={u.username}
+      <div className="rk-list">
+        {loading && <div className="rk-empty">Đang tải bảng xếp hạng...</div>}
+
+        {!loading && error && (
+          <div className="rk-empty">
+            <p style={{ marginBottom: 12 }}>{error}</p>
+            <button
+              type="button"
+              onClick={load}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 14,
-                padding: '12px 18px',
-                borderBottom: '1px solid var(--border-color)',
+                padding: '6px 14px',
+                borderRadius: 6,
+                border: '1px solid var(--accent-cyan)',
+                color: 'var(--accent-cyan)',
+                fontSize: '0.8rem',
               }}
             >
-              <span style={{ width: 32, fontWeight: 700, color: u.rank <= 3 ? 'var(--accent)' : 'var(--text-muted)' }}>
-                #{u.rank}
-              </span>
-              <span style={{ flex: 1, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
-                {u.username}
-                {u.streak !== null && u.streak !== undefined && (
-                  <span style={{ fontSize: '0.72rem', color: '#d97706', background: 'rgba(217,119,6,0.1)', padding: '2px 7px', borderRadius: 999 }}>
-                    🔥 {u.streak}
-                  </span>
-                )}
-              </span>
-              <span style={{ fontWeight: 700 }}>{u.points}</span>
-            </div>
-          ))
+              Thử lại
+            </button>
+          </div>
         )}
+
+        {!loading && !error && items.length === 0 && (
+          <div className="rk-empty">Chưa có dữ liệu xếp hạng.</div>
+        )}
+
+        {!loading && !error && items.map((u) => {
+          const topClass = u.rank === 1 ? 'top1' : u.rank === 2 ? 'top2' : u.rank === 3 ? 'top3' : '';
+          const initial = (u.username || '?')[0].toUpperCase();
+          return (
+            <div key={u.username} className="rk-row">
+              <div className={`rk-pos ${topClass}`}>#{u.rank}</div>
+              <div className="rk-avatar">{initial}</div>
+              <div className="rk-name-wrap">
+                <span className="rk-name">{u.username}</span>
+                <span className="rk-streak" title="Chuỗi ngày hoạt động">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2c.6 3.5-1.5 5.4-2.8 7.1-1.3 1.7-2.2 3.1-2.2 5.4a5 5 0 0 0 10 0c0-2.6-1.4-4.7-2.8-6.4-.3 1.4-1.2 2.2-2.2 2.5.7-2.2.8-5.4 0-8.6z" />
+                  </svg>
+                  {u.streak ?? 0}
+                </span>
+              </div>
+              <div className="rk-pts">{u.points} điểm</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

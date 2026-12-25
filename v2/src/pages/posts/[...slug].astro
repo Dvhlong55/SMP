@@ -18,64 +18,122 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<BaseLayout title={`${post.title} — SMP`}>
+<BaseLayout
+  title={`${post.title} — SMP`}
+  extraCss={['/core/css/post.css', '/core/css/smp-template.css']}
+>
   <div class="main-content-layout">
     <LeftCategoryRail />
 
     <div class="main-articles-body">
-      <div class="smp-exam-meta">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <a href="/toanhoc" style="color:var(--accent-cyan);">← Kho Toán Học</a>
-          <span style="opacity:0.4;">/</span>
-          <span>{post.category}</span>
-          <span style="opacity:0.4;">·</span>
-          <span>KaTeX SSR (0ms)</span>
+      <div class="exam-meta" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.82rem; color:var(--text-muted);">
+          <a href="/toanhoc" class="exam-back-btn" style="color:var(--accent-cyan);">← Toán Học</a>
+          <span class="exam-tag" style="padding:2px 8px; border-radius:4px; border:1px solid var(--border-light); font-size:0.74rem;">{post.category}</span>
         </div>
 
-        <div class="smp-exam-actions">
+        <div style="display:inline-flex; align-items:center; gap:4px;">
           <button type="button" class="topbar-nav-btn" id="smp-focus-btn" title="Chế độ đọc tập trung" aria-label="Chế độ đọc tập trung">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </button>
           <button type="button" class="topbar-nav-btn" id="smp-print-btn" title="In bài viết" aria-label="In bài viết">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
           </button>
           <button type="button" class="topbar-nav-btn" id="smp-share-btn" title="Sao chép liên kết" aria-label="Sao chép liên kết">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </button>
         </div>
       </div>
 
-      <article class="smp-exam-paper" set:html={post.html} />
+      <article class="exam-paper" set:html={post.html} />
     </div>
   </div>
 
   <script is:inline>
     (function () {
-      var focusBtn = document.getElementById('smp-focus-btn');
-      if (focusBtn && !focusBtn._bound) {
-        focusBtn._bound = true;
-        focusBtn.addEventListener('click', function () {
-          document.body.classList.toggle('smp-focus-reading');
-          focusBtn.classList.toggle('active', document.body.classList.contains('smp-focus-reading'));
+      function bootPostPage() {
+        var focusBtn = document.getElementById('smp-focus-btn');
+        if (focusBtn && !focusBtn._bound) {
+          focusBtn._bound = true;
+          focusBtn.addEventListener('click', function () {
+            document.body.classList.toggle('focus-mode');
+            focusBtn.classList.toggle('active', document.body.classList.contains('focus-mode'));
+          });
+        }
+        var printBtn = document.getElementById('smp-print-btn');
+        if (printBtn && !printBtn._bound) {
+          printBtn._bound = true;
+          printBtn.addEventListener('click', function () { window.print(); });
+        }
+        var shareBtn = document.getElementById('smp-share-btn');
+        if (shareBtn && !shareBtn._bound) {
+          shareBtn._bound = true;
+          shareBtn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                shareBtn.classList.add('active');
+                setTimeout(function () { shareBtn.classList.remove('active'); }, 1400);
+              }).catch(function () {});
+            }
+          });
+        }
+
+        // Exact auto-generated Table of Contents from layout.js
+        var paper = document.querySelector('.exam-paper');
+        if (!paper || document.getElementById('post-toc-widget')) return;
+        var headings = Array.from(paper.querySelectorAll('h2, h3, h4')).filter(function (h) {
+          return !h.closest('.header-box') && h.textContent.trim().length > 0;
         });
-      }
-      var printBtn = document.getElementById('smp-print-btn');
-      if (printBtn && !printBtn._bound) {
-        printBtn._bound = true;
-        printBtn.addEventListener('click', function () { window.print(); });
-      }
-      var shareBtn = document.getElementById('smp-share-btn');
-      if (shareBtn && !shareBtn._bound) {
-        shareBtn._bound = true;
-        shareBtn.addEventListener('click', function () {
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(window.location.href).then(function () {
-              shareBtn.classList.add('active');
-              setTimeout(function () { shareBtn.classList.remove('active'); }, 1400);
-            }).catch(function () {});
-          }
+        if (headings.length < 2) return;
+
+        var minLevel = Math.min.apply(null, headings.map(function (h) { return parseInt(h.tagName[1], 10); }));
+        var widget = document.createElement('nav');
+        widget.id = 'post-toc-widget';
+        widget.className = 'post-toc-widget fade-up';
+        widget.setAttribute('aria-label', 'Mục lục bài viết');
+
+        var toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'post-toc-toggle';
+        toggleBtn.innerHTML = '<span class="post-toc-equiv" aria-hidden="true">&equiv;</span><span class="post-toc-title-text">Mục lục</span>';
+        widget.appendChild(toggleBtn);
+
+        var listEl = document.createElement('div');
+        listEl.className = 'post-toc-list';
+        headings.forEach(function (h, idx) {
+          if (!h.id) h.id = 'smp-toc-' + (idx + 1);
+          var depth = Math.min(2, Math.max(0, parseInt(h.tagName[1], 10) - minLevel));
+          var link = document.createElement('a');
+          link.href = '#' + h.id;
+          link.className = 'post-toc-link toc-depth-' + depth;
+          link.innerHTML = h.innerHTML;
+          listEl.appendChild(link);
         });
+
+        var collapseWrap = document.createElement('div');
+        collapseWrap.className = 'post-toc-collapse';
+        var collapseInner = document.createElement('div');
+        collapseInner.className = 'post-toc-collapse-inner';
+        collapseInner.appendChild(listEl);
+        collapseWrap.appendChild(collapseInner);
+        widget.appendChild(collapseWrap);
+
+        var articleRow = document.createElement('div');
+        articleRow.className = 'post-article-row has-post-toc';
+        if (window.innerWidth <= 1100) articleRow.classList.add('toc-collapsed');
+        toggleBtn.addEventListener('click', function () { articleRow.classList.toggle('toc-collapsed'); });
+
+        var tocAside = document.createElement('aside');
+        tocAside.className = 'post-toc-sidebar';
+        tocAside.appendChild(widget);
+
+        paper.parentNode.insertBefore(articleRow, paper);
+        articleRow.appendChild(tocAside);
+        articleRow.appendChild(paper);
       }
+
+      bootPostPage();
+      document.addEventListener('astro:page-load', bootPostPage);
     })();
   </script>
 </BaseLayout>

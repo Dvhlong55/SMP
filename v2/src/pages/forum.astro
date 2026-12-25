@@ -3,7 +3,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ForumIsland from '../components/ForumIsland';
 ---
 
-<BaseLayout title="SMP v2 — Diễn Đàn Toán Học">
-  <h1 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0 0 18px 0;">Diễn Đàn Toán Học</h1>
-  <ForumIsland client:load />
+<BaseLayout title="Diễn Đàn Toán Học - SMP" extraCss={['/core/css/smp-template.css']}>
+  <style is:inline>
+    .forum-container { max-width: 1180px; margin: 12px auto 48px; padding: 0 12px; }
+    .forum-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; border-bottom: 1px solid var(--border-light); padding-bottom: 18px;
+    }
+    .forum-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-gold); margin: 0; }
+    .thread-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .thread-item {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: 8px; padding: 14px 16px; cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex; flex-direction: column; height: 100%;
+    }
+    .thread-item:hover { border-color: var(--accent-cyan); transform: translateY(-2px); }
+    .thread-item-title {
+      font-size: 1.04rem; font-family: 'Playfair Display', serif; color: var(--text-dark);
+      margin-bottom: 8px; line-height: 1.4;
+    }
+    .thread-item-meta { display: flex; gap: 14px; font-size: 0.78rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; flex-wrap: wrap; margin-top: auto; }
+    .forum-chip {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-light);
+      background: transparent; color: var(--text-muted); font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: all 0.2s;
+    }
+    .forum-chip:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .forum-chip.active { background: var(--accent-cyan); color: #fff; border-color: var(--accent-cyan); font-weight: 600; }
+    html.dark-mode .forum-chip.active { color: #111; }
+    @media (max-width: 860px) { .thread-list { grid-template-columns: 1fr; } }
+  </style>
+
+  <div class="forum-container">
+    <div class="forum-header">
+      <h1 class="forum-title">Diễn Đàn Toán Học</h1>
+    </div>
+    <ForumIsland client:load />
+  </div>
 </BaseLayout>
