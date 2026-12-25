@@ -8,10 +8,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="SMP">
-    <link class="apple-touch-icon" href="/core/image/favicon-192.png">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
     <meta charset="UTF-8">
-    <title>SMP — Số Đại Số & Đa Thức Tối Tiểu</title>
-    
+    <title>SMP — Số Đại Số &amp; Đa Thức Tối Tiểu</title>
+
     <meta name="post-id" content="SoDaiSoVaDaThucToiTieu">
     <meta name="category-name" content="MATH">
     <meta name="category-url" content="/pages/toanhoc.html">
@@ -20,260 +20,754 @@
 
     <script src="/core/js/post-layout.js?v=12"></script>
     <!-- SMP SEO START -->
-    <meta name="description" content="Chuyên đề Đa thức & Số học Olympic VMO: Số đại số, số nguyên đại số, đa thức tối tiểu, các tiêu chuẩn bất khả quy Eisenstein, Perron, Cohn và 15 bài toán rèn luyện chuyên sâu.">
-    <meta property="og:title" content="SMP — Số Đại Số & Đa Thức Tối Tiểu">
-    <meta property="og:description" content="Chuyên đề Đa thức & Số học Olympic VMO: Số đại số, số nguyên đại số, đa thức tối tiểu, các tiêu chuẩn bất khả quy Eisenstein, Perron, Cohn và 15 bài toán rèn luyện chuyên sâu.">
+    <meta name="description" content="Chuyên đề Số học &amp; Đa thức Olympic VMO: Số đại số, số nguyên đại số, đa thức tối tiểu, chứng minh Bổ đề Gauss &amp; Eisenstein, 6 ví dụ chọn lọc (VMO, Vietnam TST, KHTN) có gợi ý và lời giải sơ cấp, 10 bài tập rèn luyện và phần đọc thêm nâng cao.">
+    <meta property="og:title" content="SMP — Số Đại Số &amp; Đa Thức Tối Tiểu">
+    <meta property="og:description" content="Chuyên đề Số học &amp; Đa thức Olympic VMO: Số đại số, số nguyên đại số, đa thức tối tiểu, chứng minh Bổ đề Gauss &amp; Eisenstein, 6 ví dụ chọn lọc (VMO, Vietnam TST, KHTN) có gợi ý và lời giải sơ cấp, 10 bài tập rèn luyện và phần đọc thêm nâng cao.">
     <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
     <meta property="og:url" content="https://smp-math.com/posts/math/vmo/so-dai-so-va-da-thuc-toi-tieu.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Secrets of Mathematical Principles">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SMP — Số Đại Số & Đa Thức Tối Tiểu">
-    <meta name="twitter:description" content="Chuyên đề Đa thức & Số học Olympic VMO: Số đại số, số nguyên đại số, đa thức tối tiểu, các tiêu chuẩn bất khả quy Eisenstein, Perron, Cohn và 15 bài toán rèn luyện chuyên sâu.">
+    <meta name="twitter:title" content="SMP — Số Đại Số &amp; Đa Thức Tối Tiểu">
+    <meta name="twitter:description" content="Chuyên đề Số học &amp; Đa Thức Tối Tiểu: Số đại số, đa thức tối tiểu, 6 ví dụ VMO/TST/KHTN có lời giải sơ cấp, 10 bài rèn luyện và phần mở rộng nâng cao.">
     <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
     <!-- SMP SEO END -->
 </head>
 <body>
     <div id="smp-post-content" style="display: none;">
         <div class="header-box">
-            <h1><b>$\S$ Số Đại Số &amp; Đa Thức Tối Tiểu</b></h1>
+            <h1>$\S$ Số Đại Số &amp; Đa Thức Tối Tiểu</h1>
             <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
             <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">November 11, 2026</h2>
         </div>
 
-        <p style="font-style: italic; color: var(--text-muted); margin-bottom: 24px;"><b>Lời dẫn.</b> Lý thuyết số thường được nghiên cứu như là về các tính chất các con số, và nhiều nhất là các số nguyên, số hữu tỷ. Nhưng còn các số thực, các số phức thì sao? Chúng có liên quan gì đến các số nguyên không?</p>
+        <p style="font-style: italic; color: var(--text-muted); margin-bottom: 24px;"><b>Lời dẫn.</b> Với bất kỳ số hữu tỷ nào, ta luôn viết được một phương trình bậc nhất hệ số nguyên nhận nó làm nghiệm: số $3$ là nghiệm của $x - 3 = 0$, số $\dfrac{2}{5}$ là nghiệm của $5x - 2 = 0$, nói chung $\dfrac{p}{q}$ là nghiệm của $qx - p = 0$. Nghĩ rộng ra một chút, nhiều số vô tỷ hay số phức quen thuộc cũng vậy: $\sqrt{2}$ là nghiệm của $x^2 - 2 = 0$, $i$ là nghiệm của $x^2 + 1 = 0$, $1 + \sqrt[3]{2}$ là nghiệm của $(x - 1)^3 - 2 = 0$. Nhưng nếu thử với $\pi$ hay $e$ thì lại không dễ như thế — thực tế, không tồn tại đa thức hệ số nguyên khác không nào nhận chúng làm nghiệm. Bài viết này xoay quanh lớp những con số đầu tiên: <i>số đại số</i>, cùng công cụ gọn nhẹ nhất để làm việc với chúng là <i>đa thức tối tiểu</i>.</p>
 
         <h2 class="smp-section-title">§1 Nhắc Lại Một Số Lý Thuyết</h2>
 
         <h3 class="smp-subsection-title">§1.1 Đa thức hệ số nguyên</h3>
         <p>Đa thức với hệ số nguyên là đa thức có dạng</p>
         $$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$$
-        <p>với $a_i$ là các số nguyên. Ta ký hiệu tập hợp tất cả các đa thức với hệ số nguyên là $\mathbb{Z}[x]$.</p>
+        <p>với $a_i \in \mathbb{Z}$. Ta ký hiệu tập hợp tất cả các đa thức hệ số nguyên là $\mathbb{Z}[x]$ (tương tự, $\mathbb{Q}[x]$ là tập các đa thức hệ số hữu tỷ).</p>
 
         <div class="smp-graybox">
             <b>Một số tính chất quan trọng.</b> Cho đa thức $P(x) \in \mathbb{Z}[x]$:
-            <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.8;">
-                <li>Nếu $P(x)$ có nghiệm nguyên $x = a$ thì phân tích được $P(x) = (x - a)Q(x)$ với $Q(x)$ là đa thức với hệ số nguyên.</li>
-                <li>Nếu $a, b$ nguyên phân biệt thì $P(a) - P(b)$ chia hết cho $a - b$.</li>
-                <li>Nếu $x = \dfrac{p}{q}$, $(p, q) = 1$ là một nghiệm hữu tỷ của $P(x)$ thì $p$ là ước của $a_0$ và $q$ là ước của $a_n$. Đặc biệt nếu $a_n = 1$ thì mọi nghiệm hữu tỷ đều là nghiệm nguyên.</li>
+            <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.85;">
+                <li>Nếu $P(x)$ có nghiệm nguyên $x = a$ thì phân tích được $P(x) = (x - a)Q(x)$ với $Q(x) \in \mathbb{Z}[x]$.</li>
+                <li>Nếu $a, b$ là hai số nguyên phân biệt thì $a - b \mid P(a) - P(b)$.</li>
+                <li>Nếu $x = \dfrac{p}{q}$ với $p, q \in \mathbb{Z}$, $q &gt; 0$, $\gcd(p, q) = 1$ là một nghiệm hữu tỷ của $P(x)$ thì $p \mid a_0$ và $q \mid a_n$. Đặc biệt, nếu $a_n = 1$ (đa thức <i>monic</i> / đơn khởi) thì mọi nghiệm hữu tỷ đều là nghiệm nguyên.</li>
             </ol>
         </div>
 
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <ol style="padding-left: 20px; line-height: 1.85;">
+                    <li>Do $P(a) = 0$ nên $P(x) = P(x) - P(a) = \sum_{k=1}^{n} a_k (x^k - a^k)$. Mỗi hạng tử $x^k - a^k$ đều chia hết cho $x - a$ với thương $x^{k-1} + x^{k-2}a + \dots + a^{k-1} \in \mathbb{Z}[x]$, suy ra $P(x) = (x - a)Q(x)$ với $Q(x) \in \mathbb{Z}[x]$.</li>
+                    <li>Tương tự, $P(a) - P(b) = \sum_{k=1}^{n} a_k (a^k - b^k)$. Vì $a - b \mid a^k - b^k$ với mọi $k \ge 1$ nên $a - b \mid P(a) - P(b)$.</li>
+                    <li>Thay $x = \dfrac{p}{q}$ vào $P(x) = 0$ rồi nhân cả hai vế với $q^n$:
+                    $$a_n p^n + a_{n-1} p^{n-1} q + \dots + a_1 p q^{n-1} + a_0 q^n = 0.$$
+                    Từ đây $a_0 q^n \;\vdots\; p$ và $a_n p^n \;\vdots\; q$. Vì $\gcd(p, q) = 1$ nên $p \mid a_0$ và $q \mid a_n$. Khi $a_n = 1$ thì $q = 1$, nên nghiệm hữu tỷ $x = p$ là số nguyên.</li>
+                </ol>
+            </div>
+        </details>
+
         <div class="smp-graybox">
-            <b>Tính chất (Định lý Bézout) —</b> Cho hai đa thức hệ số nguyên $P(x)$ và $Q(x)$. Khi đó tồn tại đa thức hệ số hữu tỉ $H(x)$ và $R(x)$ sao cho $\deg R < \deg Q$ và
-            $$P(x) = Q(x) \cdot H(x) + R(x)$$
-            với mọi số thực $x$.
+            <b>Định lý (Phép chia có dư đa thức).</b> Cho hai đa thức $P(x), Q(x) \in \mathbb{Q}[x]$ với $Q(x) \not\equiv 0$. Khi đó tồn tại duy nhất hai đa thức $H(x), R(x) \in \mathbb{Q}[x]$ sao cho $\deg R &lt; \deg Q$ (hoặc $R \equiv 0$) và
+            $$P(x) = Q(x) \cdot H(x) + R(x).$$
+            Đặc biệt, nếu $P(x), Q(x) \in \mathbb{Z}[x]$ và $Q(x)$ monic thì $H(x), R(x) \in \mathbb{Z}[x]$.
         </div>
 
-        <p style="margin-top: 12px; margin-bottom: 12px;"><b>Chú ý.</b> Đặc biệt nếu $Q(x)$ monic thì $H(x)$ và $R(x)$ là hai đa thức hệ số nguyên.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $m = \deg Q(x) \ge 0$ và viết $Q(x) = b_m x^m + b_{m-1} x^{m-1} + \dots + b_0$ với $b_m \neq 0$. Ta chứng minh sự tồn tại của $H(x), R(x)$ bằng <i>quy nạp mạnh</i> theo bậc $n = \deg P(x)$.</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li><i>Trường hợp cơ sở:</i> Nếu $P(x) \equiv 0$ hoặc $\deg P(x) &lt; m$, ta chọn $H(x) \equiv 0$ và $R(x) = P(x)$. Hiển nhiên $P(x) = Q(x)H(x) + R(x)$ và $H, R \in \mathbb{Q}[x]$ (thậm chí $H, R \in \mathbb{Z}[x]$ nếu $P \in \mathbb{Z}[x]$).</li>
+                    <li><i>Bước quy nạp:</i> Giả sử $n = \deg P(x) \ge m$ và khẳng định đã đúng với mọi đa thức có bậc nhỏ hơn $n$ (hoặc đồng nhất $0$). Viết $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0$ với $a_n \neq 0$, rồi đặt
+                    $$P_1(x) = P(x) - \frac{a_n}{b_m} x^{n-m} Q(x).$$
+                    Hệ số của $x^n$ trong $P_1(x)$ là $a_n - \frac{a_n}{b_m} b_m = 0$, nên $P_1(x) \equiv 0$ hoặc $\deg P_1(x) &lt; n$. Hơn nữa, $P_1(x) \in \mathbb{Q}[x]$; đặc biệt nếu $P, Q \in \mathbb{Z}[x]$ và $Q$ monic ($b_m = 1$) thì $\frac{a_n}{b_m} = a_n \in \mathbb{Z}$ nên $P_1(x) \in \mathbb{Z}[x]$.<br>
+                    Theo giả thiết quy nạp, tồn tại $H_1(x), R(x) \in \mathbb{Q}[x]$ (và thuộc $\mathbb{Z}[x]$ nếu $P, Q \in \mathbb{Z}[x]$, $b_m = 1$) thỏa $\deg R &lt; m$ (hoặc $R \equiv 0$) sao cho $P_1(x) = Q(x)H_1(x) + R(x)$. Khi đó:
+                    $$P(x) = Q(x)\left(\frac{a_n}{b_m} x^{n-m} + H_1(x)\right) + R(x).$$
+                    Đặt $H(x) = \frac{a_n}{b_m} x^{n-m} + H_1(x)$, ta có điều phải chứng minh.</li>
+                </ul>
+                <p><i>Tính duy nhất:</i> Giả sử $P = Q H_1 + R_1 = Q H_2 + R_2$ với $\deg R_1, \deg R_2 &lt; m$. Khi đó $Q(H_1 - H_2) = R_2 - R_1$. Nếu $H_1 \not\equiv H_2$ thì $\deg\big(Q(H_1 - H_2)\big) = \deg Q + \deg(H_1 - H_2) \ge m$, trong khi $\deg(R_2 - R_1) &lt; m$ (mâu thuẫn). Vậy $H_1 \equiv H_2$ và $R_1 \equiv R_2$.</p>
+            </div>
+        </details>
 
-        <p>Đa thức với hệ số nguyên sẽ nhận giá trị nguyên với mọi giá trị $x$ nguyên. Điều ngược lại không đúng, có những đa thức nhận giá trị nguyên với mọi $x$ nguyên nhưng các hệ số của nó không nguyên.</p>
-
-        <p><b>Đa thức nguyên:</b> Đa thức với hệ số hữu tỷ nhưng nhận giá trị nguyên với mọi $x$ nguyên được gọi là đa thức nguyên.</p>
+        <p>Đa thức với hệ số nguyên luôn nhận giá trị nguyên tại mọi số nguyên $x$. Điều ngược lại không đúng — chẳng hạn $P(x) = \dfrac{x(x - 1)}{2}$ có hệ số hữu tỷ nhưng luôn nhận giá trị nguyên với mọi $x \in \mathbb{Z}$.</p>
+        <p><b>Đa thức nhận giá trị nguyên:</b> Là đa thức thuộc $\mathbb{Q}[x]$ nhận giá trị nguyên với mọi $x \in \mathbb{Z}$ (để tránh nhầm với khái niệm <i>đa thức nguyên bản</i> ở mục §1.2).</p>
 
         <h3 class="smp-subsection-title">§1.2 Đa thức bất khả quy</h3>
-        <p>Tiếp theo ta nhắc lại một số vấn đề về đa thức bất khả quy.</p>
+        <p style="font-style: italic; color: var(--text-muted);">Phần này chỉ trình bày ngắn gọn lại nhằm phục vụ bài viết, do đó khuyến khích các bạn đọc kỹ chuyên đề đa thức bất khả quy trước khi xem tiếp về đa thức tối tiểu.</p>
 
         <div class="smp-graybox">
-            <b>Định nghĩa:</b> Cho $P(x)$ là đa thức với hệ số nguyên. Ta gọi $P(x)$ là <b>bất khả quy</b> trên $\mathbb{Z}[x]$ nếu $P(x)$ không phân tích được thành tích hai đa thức thuộc $\mathbb{Z}[x]$ với bậc lớn hơn hay bằng 1. Ngược lại thì $P(x)$ gọi là <b>khả quy</b> trên $\mathbb{Z}[x]$. Tương tự ta có định nghĩa đa thức bất khả quy trên $\mathbb{Q}[x]$; $\mathbb{R}[x]$.
+            <b>Định nghĩa.</b> Đa thức $P(x) \in \mathbb{Z}[x]$ ($\deg P \ge 1$) được gọi là <i>bất khả quy trên $\mathbb{Z}[x]$</i> nếu nó không phân tích được thành tích của hai đa thức thuộc $\mathbb{Z}[x]$ có bậc $\ge 1$. Ngược lại, ta gọi $P(x)$ là <i>khả quy</i> trên $\mathbb{Z}[x]$. Tương tự ta có khái niệm bất khả quy trên $\mathbb{Q}[x]$ và $\mathbb{R}[x]$.
         </div>
 
-        <p><b>Ví dụ.</b> Đa thức $P(x) = x^2 + 1$ bất khả quy trên $\mathbb{Z}[x]$ và trên $\mathbb{Q}[x]$; $\mathbb{R}[x]$.</p>
-
-        <p>Ta gọi đa thức $P(x) \in \mathbb{Z}[x]$ là <b>nguyên bản</b> nếu các hệ số của nó nguyên tố cùng nhau.</p>
+        <p><b>Ví dụ.</b> Đa thức $P(x) = x^2 + 1$ bất khả quy trên $\mathbb{Z}[x]$, $\mathbb{Q}[x]$ và $\mathbb{R}[x]$ (vì không có nghiệm thực).</p>
+        <p>Ta gọi đa thức $P(x) \in \mathbb{Z}[x]$ là <i>nguyên bản</i> nếu ước chung lớn nhất của tất cả các hệ số của nó bằng $1$.</p>
 
         <div class="smp-graybox">
-            <b>Tính chất (Bổ đề Gauss) —</b> Tích của hai đa thức nguyên bản là một đa thức nguyên bản.<br>
-            <span style="display: block; margin-top: 6px;">Từ đó ta có: Nếu đa thức $P(x) \in \mathbb{Z}[x]$ bất khả quy trên $\mathbb{Z}[x]$ thì cũng bất khả quy trên $\mathbb{Q}[x]$.</span>
+            <b>Bổ đề Gauss.</b> Tích của hai đa thức nguyên bản là một đa thức nguyên bản.<br>
+            <span style="display: block; margin-top: 6px;"><i>Hệ quả:</i> Nếu đa thức nguyên bản $P(x) \in \mathbb{Z}[x]$ bất khả quy trên $\mathbb{Z}[x]$ thì cũng bất khả quy trên $\mathbb{Q}[x]$.</span>
         </div>
 
-        <div class="smp-graybox">
-            <b>Tính chất (Tiêu chuẩn Eisenstein) —</b> Đa thức $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$, $\deg P \ge 2$ thỏa mãn: Tồn tại số nguyên tố $p$ sao cho $p \mid a_i$ ($i = \overline{0, n - 1}$); $a_n \not\vdots p$ và $a_0 \not\vdots p^2$. Khi đó, $P(x)$ là đa thức bất khả quy trên $\mathbb{Z}[x]$.
-        </div>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử $f(x) = \sum a_i x^i$ và $g(x) = \sum b_j x^j$ là hai đa thức nguyên bản trong $\mathbb{Z}[x]$, nhưng tích $h(x) = f(x)g(x) = \sum c_k x^k$ lại không nguyên bản. Khi đó tồn tại số nguyên tố $p$ chia hết mọi hệ số $c_k$.</p>
+                <p>Do $f, g$ nguyên bản nên không phải mọi hệ số của $f$ hay $g$ đều chia hết cho $p$. Gọi $a_r$ là hệ số có chỉ số <i>nhỏ nhất</i> của $f$ không chia hết cho $p$, và $b_s$ là hệ số có chỉ số <i>nhỏ nhất</i> của $g$ không chia hết cho $p$. Xét hệ số của $x^{r+s}$ trong $h(x)$:</p>
+                $$c_{r+s} = a_r b_s + \sum_{\substack{i + j = r + s \\ i &lt; r}} a_i b_j + \sum_{\substack{i + j = r + s \\ j &lt; s}} a_i b_j.$$
+                <p>Mọi số hạng trong hai tổng sau đều chia hết cho $p$ (do cách chọn $r, s$ nhỏ nhất), và $c_{r+s} \;\vdots\; p$, nên $a_r b_s \;\vdots\; p$. Vì $p$ nguyên tố nên $p \mid a_r$ hoặc $p \mid b_s$, mâu thuẫn!</p>
+                <p><i>Suy ra hệ quả:</i> Giả sử $P(x) = A(x)B(x)$ với $A, B \in \mathbb{Q}[x]$, $\deg A, \deg B \ge 1$. Quy đồng mẫu và đưa ước chung ra ngoài, ta viết $A(x) = \frac{u_1}{v_1} A_0(x)$, $B(x) = \frac{u_2}{v_2} B_0(x)$ với $A_0, B_0 \in \mathbb{Z}[x]$ nguyên bản. Khi đó $v_1 v_2 P(x) = u_1 u_2 A_0(x) B_0(x)$. Vì cả $P$ và $A_0 B_0$ đều nguyên bản nên $|v_1 v_2| = |u_1 u_2|$, suy ra $P(x) = \pm A_0(x) B_0(x)$ khả quy trên $\mathbb{Z}[x]$.</p>
+            </div>
+        </details>
 
         <div class="smp-graybox">
-            <b>Tính chất (Tiêu chuẩn Perron) —</b> Cho đa thức $P(x) \in \mathbb{Z}[x]$ và hệ số cao nhất là 1 được viết thành $P(x) = x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$ với $a_0 \neq 0$. Nếu thỏa mãn một trong hai điều kiện sau:
+            <b>Tiêu chuẩn Eisenstein.</b> Cho $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$ với $\deg P \ge 1$. Nếu tồn tại số nguyên tố $p$ sao cho:
+            <ul style="margin-top: 6px; padding-left: 20px; line-height: 1.8;">
+                <li>$p \mid a_i$ với mọi $i = 0, 1, \dots, n - 1$,</li>
+                <li>$p \nmid a_n$ và $p^2 \nmid a_0$,</li>
+            </ul>
+            thì $P(x)$ bất khả quy trên $\mathbb{Q}[x]$ (và nếu $P$ nguyên bản thì bất khả quy trên $\mathbb{Z}[x]$).
+        </div>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p>Không mất tính tổng quát (bỏ đi ước chung của các hệ số không chia hết cho $p$), giả sử $P$ nguyên bản. Nếu $P(x)$ khả quy trên $\mathbb{Q}[x]$ thì theo Bổ đề Gauss, $P(x) = Q(x)R(x)$ với $Q(x) = \sum_{i=0}^{k} b_i x^i$, $R(x) = \sum_{j=0}^{m} c_j x^j \in \mathbb{Z}[x]$ ($k, m \ge 1$, $k + m = n$).</p>
+                <p>Ta có $b_0 c_0 = a_0$. Vì $p \mid a_0$ nhưng $p^2 \nmid a_0$ nên đúng một trong hai số $b_0, c_0$ chia hết cho $p$. Không mất tính tổng quát, giả sử $p \mid b_0$ và $p \nmid c_0$.</p>
+                <p>Mặt khác $b_k c_m = a_n$ không chia hết cho $p$, nên $p \nmid b_k$. Gọi $r \in \{1, \dots, k\}$ là chỉ số nhỏ nhất sao cho $p \nmid b_r$. Vì $r \le k &lt; n$ nên $p \mid a_r$. Xét đẳng thức:</p>
+                $$a_r = b_r c_0 + b_{r-1} c_1 + \dots + b_0 c_r.$$
+                <p>Vì $p \mid a_r$ và $p \mid b_0, b_1, \dots, b_{r-1}$ nên $p \mid b_r c_0$, mâu thuẫn với $p \nmid b_r$ và $p \nmid c_0$.</p>
+            </div>
+        </details>
+
+        <div class="smp-graybox">
+            <b>Tiêu chuẩn Perron.</b> Cho đa thức monic $P(x) = x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$ với $a_0 \neq 0$. Nếu thỏa mãn một trong hai điều kiện sau:
             <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.8;">
-                <li>$|a_{n-1}| > 1 + \displaystyle\sum_{i=0}^{n-2} |a_i|$</li>
-                <li>$|a_{n-1}| = 1 + \displaystyle\sum_{i=0}^{n-2} |a_i|$ và $P(\pm 1) \neq 0$</li>
+                <li>$|a_{n-1}| &gt; 1 + \displaystyle\sum_{i=0}^{n-2} |a_i|$, hoặc</li>
+                <li>$|a_{n-1}| = 1 + \displaystyle\sum_{i=0}^{n-2} |a_i|$ và $P(\pm 1) \neq 0$,</li>
             </ol>
-            thì $P(x)$ bất khả quy trên $\mathbb{Z}[x]$.
+            thì $P(x)$ bất khả quy trên $\mathbb{Z}[x]$ (và do đó bất khả quy trên $\mathbb{Q}[x]$ theo Bổ đề Gauss, vì đa thức monic luôn nguyên bản).
         </div>
 
         <div class="smp-graybox">
-            <b>Tính chất (Tiêu chuẩn Cohn) —</b> Cho số nguyên tố $p$ được biểu diễn dưới cơ số 10:
-            $$p = a_m 10^m + a_{m-1} 10^{m-1} + \dots + a_1 \cdot 10 + a_0$$
-            (trong đó: $0 \le a_i \le 9$, $i = \overline{0, m}$). Khi đó: $P(x) = a_m x^m + a_{m-1} x^{m-1} + \dots + a_1 x + a_0$ bất khả quy trên $\mathbb{Z}[x]$.
+            <b>Tiêu chuẩn Cohn.</b> Cho số nguyên tố $p &gt; 10$ viết trong hệ thập phân:
+            $$p = a_m 10^m + a_{m-1} 10^{m-1} + \dots + a_1 \cdot 10 + a_0 \quad (0 \le a_i \le 9).$$
+            Khi đó đa thức $P(x) = a_m x^m + a_{m-1} x^{m-1} + \dots + a_1 x + a_0$ bất khả quy trên $\mathbb{Z}[x]$.
         </div>
 
-        <h3 class="smp-subsection-title">§1.3 Căn bậc n đơn vị</h3>
+        <h3 class="smp-subsection-title">§1.3 Căn bậc $n$ đơn vị</h3>
+        <p>Với số nguyên dương $n$, các nghiệm phức của phương trình $x^n - 1 = 0$ được gọi là các <i>căn bậc $n$ của đơn vị</i>. Chúng có đúng $n$ giá trị phân biệt:</p>
+        $$\varepsilon_k = \cos\frac{2k\pi}{n} + i\sin\frac{2k\pi}{n} = e^{i\frac{2k\pi}{n}}, \qquad k = 0, 1, \dots, n - 1.$$
+        <p>Đặt $\varepsilon = \varepsilon_1 = \cos\frac{2\pi}{n} + i\sin\frac{2\pi}{n}$. Khi đó các căn bậc $n$ của đơn vị chính là $1, \varepsilon, \varepsilon^2, \dots, \varepsilon^{n-1}$, và ta có các đồng nhất thức cơ bản:</p>
+        <ul style="padding-left: 20px; line-height: 1.85;">
+            <li>$x^n - 1 = \displaystyle\prod_{k=0}^{n-1} (x - \varepsilon^k)$.</li>
+            <li>Với $n \ge 2$: $1 + \varepsilon + \varepsilon^2 + \dots + \varepsilon^{n-1} = 0$.</li>
+            <li>Với mọi $m \in \mathbb{Z}$: $\displaystyle\sum_{k=0}^{n-1} \varepsilon^{mk} = \begin{cases} n &amp; \text{nếu } n \mid m, \\ 0 &amp; \text{nếu } n \nmid m. \end{cases}$</li>
+        </ul>
 
         <h2 class="smp-section-title">§2 Số Đại Số &amp; Đa Thức Tối Tiểu</h2>
 
+        <h3 class="smp-subsection-title">§2.1 Số đại số</h3>
         <div class="smp-graybox">
-            <b>Định nghĩa 1.</b> Số $\alpha \in \mathbb{C}$ được gọi là <b>số đại số</b> nếu $\alpha$ là nghiệm của phương trình
+            <b>Định nghĩa 1 (Số đại số).</b> Số $\alpha \in \mathbb{C}$ được gọi là <i>số đại số</i> nếu $\alpha$ là nghiệm của một phương trình khác không
             $$a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 = 0$$
-            trong đó $a_i \in \mathbb{Q}$ ($\forall i = \overline{0, n}$) và $a_n \neq 0$.<br>
-            <span style="display: block; margin-top: 6px;">Tập các số đại số được kí hiệu là $\overline{\mathbb{Q}}$.</span>
+            với $a_i \in \mathbb{Q}$ ($\forall i = \overline{0, n}$) và $a_n \neq 0$. Tập hợp các số đại số được ký hiệu là $\overline{\mathbb{Q}}$.
         </div>
 
-        <p><b>Ví dụ:</b></p>
+        <p><b>Một vài ví dụ nhanh:</b></p>
         <ul style="padding-left: 20px; line-height: 1.8;">
-            <li>Mọi số hữu tỷ là số đại số.</li>
-            <li>$\sqrt{2}$ là số đại số vì $\sqrt{2}$ là nghiệm của $x^2 - 2 \in \mathbb{Q}[x]$.</li>
-            <li>$i\sqrt[3]{2}$ là số đại số vì $i\sqrt[3]{2}$ là nghiệm của $x^6 + 4 \in \mathbb{Q}[x]$.</li>
+            <li>Mọi số hữu tỷ $\dfrac{p}{q}$ đều là số đại số (nghiệm của $qx - p = 0$).</li>
+            <li>$\sqrt{2}$ là số đại số vì là nghiệm của $x^2 - 2 = 0$.</li>
+            <li>$i\sqrt[3]{2}$ là số đại số vì $(i\sqrt[3]{2})^6 = (-1)^3 \cdot 4 = -4$, nên là nghiệm của $x^6 + 4 = 0$.</li>
         </ul>
 
-        <p>$\ast$ Số không phải là số đại số được gọi là <b>số siêu việt</b> (transcendental number).</p>
-        <p>$\ast$ Một số số siêu việt đã được chứng minh:</p>
-        <ul style="padding-left: 20px; line-height: 1.8;">
-            <li>Liouville là người đầu tiên chỉ ra sự tồn tại của số siêu việt (1884), đó là số
-            $$L_b = \sum_{n=1}^\infty 10^{-n!}$$</li>
-            <li>$e = \displaystyle\lim_{n \to \infty}\left(1 + \dfrac{1}{n}\right)^n$ là số siêu việt.</li>
-            <li>$e^a$ với $a$ là số đại số khác 0.</li>
-            <li>$\pi, e^\pi, a^b, \ln a$ với $a$ là số đại số khác 0, 1 và $b$ là số vô tỉ đại số.</li>
-            <li>$\sin\alpha, \cos\alpha, \tan\alpha, \dfrac{1}{\tan\alpha}$ với $\alpha$ là số đại số khác 0.</li>
-        </ul>
+        <p>Số không phải là số đại số được gọi là <i>số siêu việt</i> (<i>transcendental number</i>). Một số số siêu việt nổi tiếng đã được chứng minh: số Liouville $L_b = \sum_{n=1}^{\infty} 10^{-n!}$ (1844), $e$, $\pi$, $e^a$ (với $a$ đại số khác $0$), $e^\pi$, $a^b$ (với $a \neq 0, 1$ đại số và $b$ vô tỷ đại số), $\ln a$ (với $a \neq 0, 1$ đại số), và $\sin\alpha, \cos\alpha, \tan\alpha$ (với $\alpha \neq 0$ đại số).</p>
 
         <div class="smp-graybox">
-            <b>Tính chất —</b> Tổng, hiệu, tích, thương của 2 số đại số là 1 số đại số, tức cho $\alpha$ và $\beta$ là số đại số:
-            <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.8;">
-                <li>$\alpha \pm \beta$; $\alpha \cdot \beta$ là số đại số.</li>
-                <li>$\dfrac{1}{\alpha}$ là số đại số ($\alpha \neq 0$).</li>
-            </ol>
+            <b>Tính chất.</b> Tập hợp các số đại số đóng dưới bốn phép tính: nếu $\alpha, \beta \in \overline{\mathbb{Q}}$ thì $\alpha \pm \beta$, $\alpha \cdot \beta$ và $\dfrac{1}{\alpha}$ ($\alpha \neq 0$) đều thuộc $\overline{\mathbb{Q}}$.
         </div>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p><i>Nghịch đảo:</i> Nếu $\alpha \neq 0$ là nghiệm của $a_n x^n + \dots + a_1 x + a_0 = 0$ ($a_0 \neq 0$) thì $\frac{1}{\alpha}$ là nghiệm của $a_0 x^n + a_1 x^{n-1} + \dots + a_n = 0$, nên $\frac{1}{\alpha} \in \overline{\mathbb{Q}}$.</p>
+                <p><i>Tổng, hiệu, tích:</i> Theo tính chất ở mục §2.2, luôn tồn tại $M, N \in \mathbb{Z}^+$ để $M\alpha, N\beta \in \overline{\mathbb{Z}}$, kéo theo $MN\alpha, MN\beta \in \overline{\mathbb{Z}}$. Dùng kết quả $\overline{\mathbb{Z}}$ đóng dưới phép cộng và nhân (chứng minh ở §4.2 bằng đa thức đối xứng), ta có $MN(\alpha \pm \beta) \in \overline{\mathbb{Z}}$ và $MN(\alpha\beta) = (M\alpha)(N\beta) \in \overline{\mathbb{Z}}$, suy ra $\alpha \pm \beta, \alpha\beta \in \overline{\mathbb{Q}}$. (Ở Ví dụ 1 bên dưới, ta cũng kiểm tra trực tiếp cho một số đại số cụ thể.)</p>
+            </div>
+        </details>
 
-        <p><i>Chứng minh.</i> Chứng minh bài toán này là một vấn đề khó, đòi hỏi kiến thức chuẩn bị về đại số tuyến tính và đại số trừu tượng — kiến thức năm nhất đại học. Hoặc nếu bạn nào chiến TST thì phải học rồi. $\square$</p>
-
-        <div class="smp-graybox">
-            <b>Định nghĩa 2.</b> Một số phức $\alpha$ được gọi là <b>số nguyên đại số</b> nếu nó là nghiệm của một đa thức $f \in \mathbb{Z}[x]$ monic (hệ số cao nhất bằng 1). Tập hợp các số nguyên đại số được ký hiệu là $\overline{\mathbb{Z}}$.
-        </div>
-
-        <div class="smp-graybox">
-            <b>Tính chất —</b> Như vậy ta có $\overline{\mathbb{Z}} \cap \mathbb{Q} = \mathbb{Z}$.
-        </div>
-
-        <div class="smp-graybox">
-            <b>Tính chất —</b> Cho $\alpha$ là số đại số. Khi đó với số nguyên $n$ đủ lớn thì $n \cdot \alpha$ là số nguyên đại số.
-        </div>
-
-        <p><b>Chú ý.</b> Ví dụ $\dfrac{1}{2}$ không phải là số nguyên đại số nhưng nó là số đại số. Hãy thử chứng minh rằng $\dfrac{1}{\sqrt{2}}$ là số đại số nhưng không phải là số nguyên đại số.</p>
-
-        <h3 class="smp-subsection-title">Định nghĩa về số đại số bậc n</h3>
-        <ol style="padding-left: 20px; line-height: 1.8;">
-            <li>$\alpha$ được gọi là số đại số bậc $n$ nếu nó là nghiệm của đa thức bậc $n$ với hệ số hữu tỷ và không tồn tại đa thức với hệ số hữu tỷ bậc $r < n$ nhận $\alpha$ làm nghiệm.</li>
-            <li>Nếu $\alpha$ là số đại số thì đa thức monic với hệ số hữu tỷ có bậc nhỏ nhất nhận $\alpha$ là nghiệm được gọi là <b>đa thức tối tiểu</b> của $\alpha$. Kí hiệu $P_\alpha(x)$.</li>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 1</span></h3>
+        <p>Cho $\alpha$ là nghiệm của đa thức $P(x) = x^3 - 3x + 5$. Chứng minh rằng:</p>
+        <ol style="padding-left: 22px; line-height: 1.85;">
+            <li>$\alpha \pm 2$; $k\alpha$ ($k \in \mathbb{Q}$); $\alpha^2$; $\alpha^2 + 2$; $\alpha^5$; $\dfrac{1}{\alpha}$; $\dfrac{1}{\alpha - 1}$; $\dfrac{1}{\alpha^2 + \alpha - 1}$ là các số đại số.</li>
+            <li>Đặt $M = \left\{ \dfrac{f(\alpha)}{g(\alpha)} \;\middle|\; f, g \in \mathbb{Q}[x];\; g(\alpha) \neq 0 \right\}$. Khi đó mọi phần tử của $M$ đều là số đại số.</li>
         </ol>
 
-        <h3 class="smp-subsection-title">Đa thức tối tiểu (Minimal Polynomial)</h3>
-        <p>Đa thức tối tiểu của số đại số $\alpha$, nói một cách đơn giản, là đa thức có bậc nhỏ nhất (khác 0) với hệ số nguyên sao cho $\alpha$ là nghiệm của đa thức đó. Nếu đa thức tối tiểu của $\alpha$ tồn tại thì nó là duy nhất. Hệ số bậc cao nhất của đa thức phải bằng 1.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $\alpha^3 = 3\alpha - 5$, mọi lũy thừa $\alpha^k$ đều hạ bậc được về dạng $a\alpha^2 + b\alpha + c$ ($a, b, c \in \mathbb{Q}$). Với biểu thức đơn giản như $\alpha \pm 2$, $k\alpha$, $\frac{1}{\alpha}$, ta biến đổi ngược để thế vào $P(x) = 0$. Với phân thức như $\frac{1}{\alpha - 1}$ hay $\frac{1}{\alpha^2 + \alpha - 1}$, hãy tìm đa thức nhân liên hợp để khử mẫu về dạng $a\alpha^2 + b\alpha + c$, rồi áp dụng định lý Viète cho $3$ nghiệm $\alpha_1, \alpha_2, \alpha_3$ của $P(x) = 0$.</p>
+            </div>
+        </details>
 
-        <p><b>Chú ý.</b> Thực tế các hệ số là số hữu tỷ thì các kết quả cũng không có mấy sự thay đổi do bổ đề Gauss.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Ta có $P(\alpha) = \alpha^3 - 3\alpha + 5 = 0$, tức $\alpha^3 = 3\alpha - 5$. Trước hết lưu ý $P(x)$ không có nghiệm hữu tỷ (các ứng viên $\pm 1, \pm 5$ đều không phải nghiệm), nên $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
+                <p><b>1. Chứng minh từng số là số đại số:</b></p>
+                <ul style="padding-left: 20px; line-height: 1.9;">
+                    <li>Với $t = \alpha \pm 2$: ta có $\alpha = t \mp 2$, nên $t$ là nghiệm của đa thức $P(x \mp 2) \in \mathbb{Q}[x]$.</li>
+                    <li>Với $t = k\alpha$ ($k \in \mathbb{Q}$): nếu $k = 0$ thì $t = 0 \in \mathbb{Q}$ là số đại số; nếu $k \neq 0$ thì $\alpha = \dfrac{t}{k}$, nên $t$ là nghiệm của $P\left(\dfrac{x}{k}\right) \in \mathbb{Q}[x]$.</li>
+                    <li>Với $t = \alpha^2$: từ $\alpha^3 - 3\alpha = -5$, bình phương hai vế được $\alpha^2(\alpha^2 - 3)^2 = 25$, tức $t$ là nghiệm của $x(x - 3)^2 - 25 = x^3 - 6x^2 + 9x - 25 \in \mathbb{Q}[x]$.</li>
+                    <li>Với $t = \alpha^2 + 2$: đặt $\alpha^2 = t - 2$ rồi thay vào đa thức của $\alpha^2$, ta được $t$ là nghiệm của $(x - 2)(x - 5)^2 - 25 \in \mathbb{Q}[x]$.</li>
+                    <li>Với $t = \alpha^5$: dùng $\alpha^3 = 3\alpha - 5$ hạ bậc:
+                    $$\alpha^5 = \alpha^2 \cdot \alpha^3 = \alpha^2(3\alpha - 5) = 3(3\alpha - 5) - 5\alpha^2 = -5\alpha^2 + 9\alpha - 15.$$
+                    (Cách dựng đa thức bậc $3$ cho mọi số dạng $a\alpha^2 + b\alpha + c$ sẽ được chứng minh chung ở ý 2 bên dưới.)</li>
+                    <li>Với $t = \dfrac{1}{\alpha}$: do $\alpha \neq 0$, chia $P(\alpha) = 0$ cho $\alpha^3$ được $5t^3 - 3t^2 + 1 = 0$, nên $t$ là nghiệm của $5x^3 - 3x^2 + 1 \in \mathbb{Q}[x]$.</li>
+                    <li>Với $t = \dfrac{1}{\alpha - 1}$: vì $P(1) = 3$, ta có $P(\alpha) - P(1) = (\alpha - 1)(\alpha^2 + \alpha - 2) = -3$, suy ra
+                    $$t = \frac{1}{\alpha - 1} = -\frac{\alpha^2 + \alpha - 2}{3}$$
+                    (hoặc trực tiếp thế $\alpha = 1 + \frac{1}{t}$ vào $P(\alpha) = 0$ rồi nhân $t^3$ được $3t^3 + 3t + 1 = 0$!).</li>
+                    <li>Với $t = \dfrac{1}{\alpha^2 + \alpha - 1}$: ta tìm ba số $u, v, w$ sao cho $(\alpha^2 + \alpha - 1)(u\alpha^2 + v\alpha + w)$ rút gọn về hằng số khác $0$ khi thay $\alpha^3 = 3\alpha - 5$ và $\alpha^4 = 3\alpha^2 - 5\alpha$. Khai triển trực tiếp:
+                    $$(\alpha^2 + \alpha - 1)(-\alpha^2 - 4\alpha + 6) = -\alpha^4 - 5\alpha^3 + 3\alpha^2 + 10\alpha - 6$$
+                    $$= -(3\alpha^2 - 5\alpha) - 5(3\alpha - 5) + 3\alpha^2 + 10\alpha - 6 = 19.$$
+                    Suy ra
+                    $$t = \frac{1}{\alpha^2 + \alpha - 1} = \frac{-\alpha^2 - 4\alpha + 6}{19}.$$
+                    Biểu thức này cũng có dạng $a\alpha^2 + b\alpha + c$ với $a, b, c \in \mathbb{Q}$, nên theo ý 2 dưới đây, $t$ là số đại số!</li>
+                </ul>
+                <p><b>2. Chứng minh mọi phần tử của $M$ đều là số đại số:</b></p>
+                <p>Trước hết ta chứng minh bổ đề nhỏ: <i>mọi biểu thức dạng $\beta = a\alpha^2 + b\alpha + c$ ($a, b, c \in \mathbb{Q}$) đều là số đại số.</i></p>
+                <p>Thật vậy, gọi $\alpha_1, \alpha_2, \alpha_3 \in \mathbb{C}$ là ba nghiệm của $x^3 - 3x + 5 = 0$ (trong đó $\alpha_1 = \alpha$). Đặt $\beta_i = a\alpha_i^2 + b\alpha_i + c$ ($i = 1, 2, 3$) và xét đa thức</p>
+                $$Q(x) = (x - \beta_1)(x - \beta_2)(x - \beta_3) = x^3 - (\beta_1 + \beta_2 + \beta_3)x^2 + (\beta_1\beta_2 + \beta_2\beta_3 + \beta_3\beta_1)x - \beta_1\beta_2\beta_3.$$
+                <p>Mỗi hệ số của $Q(x)$ đều là biểu thức đối xứng hữu tỷ của $\alpha_1, \alpha_2, \alpha_3$. Theo định lý Viète, $\alpha_1 + \alpha_2 + \alpha_3 = 0$, $\alpha_1\alpha_2 + \alpha_2\alpha_3 + \alpha_3\alpha_1 = -3$, $\alpha_1\alpha_2\alpha_3 = -5$ đều là số nguyên, nên bằng biến đổi các tổng lũy thừa $S_k = \alpha_1^k + \alpha_2^k + \alpha_3^k$ (với $S_0 = 3, S_1 = 0, S_2 = 6, S_{k+3} = 3S_{k+1} - 5S_k \in \mathbb{Z}$), ta tính được hoàn toàn các hệ số của $Q(x)$ đều nằm trong $\mathbb{Q}$. Vì $Q(\beta_1) = 0$ nên $\beta = \beta_1$ là số đại số.</p>
+                <p>Trở lại với $\dfrac{f(\alpha)}{g(\alpha)} \in M$: thực hiện phép chia đa thức $f(x)$ và $g(x)$ cho $P(x) = x^3 - 3x + 5$, ta hạ bậc được $f(\alpha) = f_1(\alpha)$ và $g(\alpha) = g_1(\alpha)$ với $f_1, g_1 \in \mathbb{Q}[x]$ có bậc $\le 2$ và $g_1(\alpha) \neq 0$.</p>
+                <p>Vì $P(x)$ bất khả quy trên $\mathbb{Q}[x]$ và $\deg g_1 &lt; \deg P$, nên $\gcd(g_1(x), P(x)) = 1$. Theo thuật toán Euclid (đẳng thức Bézout cho đa thức), tồn tại $u(x), v(x) \in \mathbb{Q}[x]$ sao cho</p>
+                $$u(x) g_1(x) + v(x) P(x) = 1.$$
+                <p>Thay $x = \alpha$ (với $P(\alpha) = 0$) được $u(\alpha) g_1(\alpha) = 1$, tức $\dfrac{1}{g(\alpha)} = u(\alpha)$. Do đó</p>
+                $$\frac{f(\alpha)}{g(\alpha)} = f_1(\alpha) u(\alpha).$$
+                <p>Hạ bậc tích $f_1(\alpha) u(\alpha)$ theo $\alpha^3 = 3\alpha - 5$, ta đưa được về dạng $a\alpha^2 + b\alpha + c$ ($a, b, c \in \mathbb{Q}$). Theo bổ đề trên, mọi phần tử của $M$ đều là số đại số.</p>
+            </div>
+        </details>
+
+        <h3 class="smp-subsection-title">§2.2 Số nguyên đại số</h3>
+        <div class="smp-graybox">
+            <b>Định nghĩa 2 (Số nguyên đại số).</b> Một số phức $\alpha$ được gọi là <i>số nguyên đại số</i> nếu nó là nghiệm của một đa thức <i>monic</i> $f \in \mathbb{Z}[x]$ (tức hệ số bậc cao nhất bằng $1$). Tập hợp các số nguyên đại số được ký hiệu là $\overline{\mathbb{Z}}$.
+        </div>
 
         <div class="smp-graybox">
-            <b>Tính chất kinh điển —</b> Cho $\alpha$ là số đại số. Khi đó:
-            <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.8;">
-                <li>Nếu $f(x) \in \mathbb{Q}[x]$ là đa thức nhận $\alpha$ làm nghiệm thì
-                $$f(x) \;\vdots\; P_\alpha(x)$$</li>
-                <li>Nếu $P(x)$ là đa thức bất khả quy trên $\mathbb{Q}[x]$ nhận $\alpha$ làm nghiệm thì
-                $$P(x) = k \cdot P_\alpha(x), \quad k \in \mathbb{Q}, \; k \neq 0$$</li>
+            <b>Tính chất.</b>
+            <ol style="margin-top: 6px; padding-left: 20px; line-height: 1.85;">
+                <li>$\overline{\mathbb{Z}} \cap \mathbb{Q} = \mathbb{Z}$.</li>
+                <li>Cho $\alpha \in \overline{\mathbb{Q}}$ là số đại số. Khi đó tồn tại số nguyên dương $N$ sao cho $N\alpha$ là số nguyên đại số.</li>
             </ol>
         </div>
 
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <ol style="padding-left: 20px; line-height: 1.85;">
+                    <li>Hiển nhiên $\mathbb{Z} \subseteq \overline{\mathbb{Z}} \cap \mathbb{Q}$ (vì mỗi $k \in \mathbb{Z}$ là nghiệm của $x - k = 0$). Ngược lại, nếu $\alpha \in \overline{\mathbb{Z}} \cap \mathbb{Q}$ thì $\alpha$ là nghiệm hữu tỷ của một đa thức monic trong $\mathbb{Z}[x]$; theo tính chất nghiệm hữu tỷ ở §1.1, $\alpha \in \mathbb{Z}$.</li>
+                    <li>Vì $\alpha \in \overline{\mathbb{Q}}$, quy đồng mẫu số các hệ số trong phương trình của $\alpha$, ta thu được
+                    $$a_n \alpha^n + a_{n-1} \alpha^{n-1} + \dots + a_1 \alpha + a_0 = 0$$
+                    với $a_i \in \mathbb{Z}$ và $a_n &gt; 0$. Nhân cả hai vế với $a_n^{n-1}$:
+                    $$(a_n \alpha)^n + a_{n-1}(a_n \alpha)^{n-1} + a_{n-2} a_n (a_n \alpha)^{n-2} + \dots + a_0 a_n^{n-1} = 0.$$
+                    Vậy chọn $N = a_n \in \mathbb{Z}^+$ thì $N\alpha$ là nghiệm của đa thức monic hệ số nguyên, tức $N\alpha \in \overline{\mathbb{Z}}$.</li>
+                </ol>
+            </div>
+        </details>
+
+        <p><b>Chú ý.</b> Số $\dfrac{1}{2}$ là số đại số nhưng không phải số nguyên đại số. Bạn hãy thử kiểm tra tương tự rằng $\dfrac{1}{\sqrt{2}}$ là số đại số nhưng không phải số nguyên đại số.</p>
+
+        <h3 class="smp-subsection-title">§2.3 Đa thức tối tiểu &amp; số liên hợp</h3>
+        <p>Giả sử ta muốn gắn cho mỗi số đại số một đa thức đại diện để tiện làm việc. Xét $\sqrt{2}$: nó là nghiệm của $x^2 - 2$, của $2x^2 - 4$, của $(x^2 - 2)(x - 1)$, của $x^4 - 4$, và nói chung là của vô số đa thức khác nhau. Cách chọn tự nhiên nhất là lấy đa thức có <i>bậc nhỏ nhất</i> — với $\sqrt{2}$, chắc chắn không có đa thức bậc nhất nào trong $\mathbb{Q}[x]$ thỏa mãn (vì $\sqrt{2} \notin \mathbb{Q}$), nên bậc nhỏ nhất là $2$.</p>
+        <p>Ở bậc $2$ vẫn còn nhiều đa thức như $x^2 - 2$, $2x^2 - 4$, $-3x^2 + 6$, $\dfrac{1}{5}x^2 - \dfrac{2}{5}, \dots$, nhưng chúng chỉ khác nhau một hằng số nhân khác $0$. Chia cho hệ số cao nhất để đưa về dạng <i>monic</i> (hệ số bậc cao nhất bằng $1$), ta thu được duy nhất một đại diện là $x^2 - 2$. Đó là lý do định nghĩa sau được đặt ra:</p>
+        <ol style="padding-left: 20px; line-height: 1.85;">
+            <li>$\alpha \in \overline{\mathbb{Q}}$ được gọi là <i>số đại số bậc $n$</i> nếu nó là nghiệm của một đa thức bậc $n$ trong $\mathbb{Q}[x]$ và không tồn tại đa thức khác không bậc $r &lt; n$ trong $\mathbb{Q}[x]$ nhận $\alpha$ làm nghiệm.</li>
+            <li>Đa thức monic trong $\mathbb{Q}[x]$ có bậc nhỏ nhất nhận $\alpha$ làm nghiệm được gọi là <i>đa thức tối tiểu</i> của $\alpha$, ký hiệu $P_\alpha(x)$.</li>
+            <li>Tất cả các nghiệm phức của đa thức tối tiểu $P_\alpha(x)$ (kể cả chính $\alpha$) được gọi là các <i>số liên hợp</i> (<i>conjugates</i>) của $\alpha$.</li>
+        </ol>
+
+        <div class="smp-graybox">
+            <b>Tính chất kinh điển.</b> Cho $\alpha \in \overline{\mathbb{Q}}$ là một số đại số với đa thức tối tiểu $P_\alpha(x)$. Khi đó:
+            <ol style="margin-top: 8px; padding-left: 20px; line-height: 1.85;">
+                <li>$P_\alpha(x)$ là <i>duy nhất</i> và bất khả quy trên $\mathbb{Q}[x]$.</li>
+                <li>Với mọi đa thức $f(x) \in \mathbb{Q}[x]$: $f(\alpha) = 0 \iff f(x) \;\vdots\; P_\alpha(x)$.</li>
+                <li>Nếu $P(x) \in \mathbb{Q}[x]$ là đa thức bất khả quy trên $\mathbb{Q}[x]$ nhận $\alpha$ làm nghiệm thì $P(x) = k \cdot P_\alpha(x)$ với một hằng số $k \in \mathbb{Q} \setminus \{0\}$.</li>
+                <li>$P_\alpha(x) \in \mathbb{Z}[x] \iff \alpha \in \overline{\mathbb{Z}}$.</li>
+            </ol>
+        </div>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <ol style="padding-left: 20px; line-height: 1.85;">
+                    <li>Nếu có hai đa thức tối tiểu $P_1, P_2$ cùng bậc nhỏ nhất $d$ và cùng monic, thì hiệu $P_1(x) - P_2(x) \in \mathbb{Q}[x]$ nhận $\alpha$ làm nghiệm và có bậc $&lt; d$; theo tính nhỏ nhất của $d$, $P_1 \equiv P_2$. Nếu $P_\alpha(x) = A(x)B(x)$ với $A, B \in \mathbb{Q}[x]$ bậc $\ge 1$, thì $A(\alpha) = 0$ hoặc $B(\alpha) = 0$, trái với tính nhỏ nhất của $\deg P_\alpha$.</li>
+                    <li>Chiều $(\Leftarrow)$ hiển nhiên. Chiều $(\Rightarrow)$: chia $f(x)$ cho $P_\alpha(x)$ trong $\mathbb{Q}[x]$, ta được $f(x) = P_\alpha(x)H(x) + R(x)$ với $\deg R &lt; \deg P_\alpha$. Thay $x = \alpha$ được $R(\alpha) = 0$. Do tính nhỏ nhất của $\deg P_\alpha$, phải có $R(x) \equiv 0$, tức $f(x) \;\vdots\; P_\alpha(x)$.</li>
+                    <li>Theo ý 2, $P(x) = k(x) P_\alpha(x)$ với $k(x) \in \mathbb{Q}[x]$. Do $P(x)$ bất khả quy trên $\mathbb{Q}[x]$ và $\deg P_\alpha \ge 1$, nên $\deg k = 0$, tức $k$ là hằng số hữu tỷ khác $0$.</li>
+                    <li>Chiều $(\Rightarrow)$ hiển nhiên vì $P_\alpha$ monic. Chiều $(\Leftarrow)$: nếu $\alpha \in \overline{\mathbb{Z}}$, tồn tại $f(x) \in \mathbb{Z}[x]$ monic nhận $\alpha$ làm nghiệm. Theo ý 2, $f(x) = P_\alpha(x) H(x)$ với $H \in \mathbb{Q}[x]$ monic. Nhân mẫu chung ra ngoài, ta viết $P_\alpha = \frac{1}{u} P_0$, $H = \frac{1}{v} H_0$ với $u, v \in \mathbb{Z}^+$ và $P_0, H_0 \in \mathbb{Z}[x]$ nguyên bản (hệ số cao nhất dương). Khi đó $uv f(x) = P_0(x) H_0(x)$. Theo Bổ đề Gauss, $P_0 H_0$ nguyên bản; còn $f$ monic nên cũng nguyên bản. Do đó $uv = 1$, kéo theo $u = v = 1$, tức $P_\alpha = P_0 \in \mathbb{Z}[x]$.</li>
+                </ol>
+            </div>
+        </details>
+
         <div class="smp-longnote">
-            <b>Chú ý.</b> Như vậy để chứng minh một đa thức $P(x)$ là đa thức tối tiểu của số đại số $\alpha \in \overline{\mathbb{Q}}$ thì ta cần chứng tỏ:
+            <b>Quy trình tìm &amp; chứng minh đa thức tối tiểu của $\alpha \in \overline{\mathbb{Q}}$:</b>
             <ul style="margin-top: 8px; padding-left: 20px; line-height: 1.8;">
-                <li>$P(\alpha) = 0$.</li>
-                <li>$P(x)$ là đa thức bất khả quy trên $\mathbb{Q}[x]$.</li>
-                <li>$P(x)$ là đa thức đơn khởi (hay là đa thức monic).</li>
+                <li>Dựng một đa thức monic $P(x) \in \mathbb{Q}[x]$ thỏa mãn $P(\alpha) = 0$ (thường dùng phép nâng lũy thừa khử căn).</li>
+                <li>Chứng minh $P(x)$ bất khả quy trên $\mathbb{Q}[x]$ (dùng nghiệm hữu tỷ với bậc $2, 3$; Eisenstein; Bổ đề Gauss; hoặc xét đồng dư).</li>
+                <li>Khi đủ 3 điều kiện (monic, $P(\alpha) = 0$, bất khả quy trên $\mathbb{Q}[x]$) thì $P(x) \equiv P_\alpha(x)$.</li>
             </ul>
         </div>
 
-        <p>Sau cùng ta sẽ vận dụng các tính chất của đa thức tối tiểu để giải quyết các bài toán:</p>
-        <ul style="padding-left: 20px; line-height: 1.8;">
-            <li>Phương trình hàm đa thức.</li>
-            <li>Chứng minh tính chất của đa thức, đặc biệt là các tính chất đa thức nguyên và phép chia đa thức,...</li>
-            <li>Ứng dụng giải quyết các bài toán số học và giải tích.</li>
-            <li>...</li>
-        </ul>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 2</span> (VMO 1994)</h3>
+        <p>Tìm đa thức tối tiểu của số đại số $\gamma = \sqrt{2} + \sqrt[3]{3}$.</p>
 
-        <p>Chúng ta tập trung một chút vào các số nguyên đại số. Chúng ta có thể nói gì về đa thức tối tiểu của một số nguyên đại số? Chúng ta biết rằng đa thức tối tiểu của một số đại số không phải là số nguyên đại số không thể chỉ có hệ số nguyên, nhưng điều ngược lại thì sao? Câu trả lời là có, như được chứng minh bởi mệnh đề sau.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chuyển $\sqrt{2}$ sang vế trái rồi lập phương, cô lập $\sqrt{2}$ và bình phương để thu được đa thức monic bậc $6$: $P(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1$. Để chứng minh $P(x)$ bất khả quy cực nhanh, hãy lấy đa thức nghịch đảo $Q(x) = x^6 P(1/x)$ rồi áp dụng <i>tiêu chuẩn Perron</i> ở §1.2!</p>
+            </div>
+        </details>
 
-        <div class="smp-graybox">
-            <b>Tính chất —</b> Cho $\alpha \in \overline{\mathbb{Q}}$ là một số đại số. Khi đó, $P_\alpha \in \mathbb{Z}[x]$ nếu và chỉ nếu $\alpha \in \overline{\mathbb{Z}}$.
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Ta có $(\gamma - \sqrt{2})^3 = 3 \iff \gamma^3 + 6\gamma - 3 = \sqrt{2}(3\gamma^2 + 2)$. Bình phương hai vế:</p>
+                $$(\gamma^3 + 6\gamma - 3)^2 - 2(3\gamma^2 + 2)^2 = 0 \implies \gamma^6 - 6\gamma^4 - 6\gamma^3 + 12\gamma^2 - 36\gamma + 1 = 0.$$
+                <p>Xét đa thức $P(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1 \in \mathbb{Z}[x]$. Ta có $P$ monic và $P(\gamma) = 0$. Chỉ còn cần chứng minh $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
+                <p><b>Cách 1 (Đa thức nghịch đảo &amp; Tiêu chuẩn Perron).</b><br>
+                Vì $P(0) = 1 \neq 0$, ta xét đa thức nghịch đảo của $P(x)$:</p>
+                $$Q(x) = x^6 P\!\left(\frac{1}{x}\right) = x^6 - 36x^5 + 12x^4 - 6x^3 - 6x^2 + 1 \in \mathbb{Z}[x].$$
+                <p>Đa thức $Q(x)$ monic, hệ số tự do $a_0 = 1 \neq 0$ và thỏa mãn</p>
+                $$|a_5| = 36 &gt; 1 + |a_4| + |a_3| + |a_2| + |a_1| + |a_0| = 1 + 12 + 6 + 6 + 0 + 1 = 26.$$
+                <p>Theo tiêu chuẩn Perron (§1.2, trong bài này ta thừa nhận không chứng minh), $Q(x)$ bất khả quy trên $\mathbb{Z}[x]$; vì $Q$ monic nên cũng bất khả quy trên $\mathbb{Q}[x]$ (theo Bổ đề Gauss).</p>
+                <p>Suy ra $P(x)$ cũng bất khả quy trên $\mathbb{Q}[x]$: thật vậy, nếu $P(x) = A(x)B(x)$ với $A, B \in \mathbb{Q}[x]$, $\deg A = d_1 \ge 1$, $\deg B = d_2 \ge 1$ ($d_1 + d_2 = 6$), thì</p>
+                $$Q(x) = \left(x^{d_1} A\!\left(\frac{1}{x}\right)\right)\!\left(x^{d_2} B\!\left(\frac{1}{x}\right)\right).$$
+                <p>Vì $A(0)B(0) = P(0) = 1 \neq 0$ nên $A(0) \neq 0$ và $B(0) \neq 0$, kéo theo hai nhân tử vế phải thuộc $\mathbb{Q}[x]$ và vẫn có bậc đúng bằng $d_1, d_2 \ge 1$, mâu thuẫn với tính bất khả quy của $Q(x)$.</p>
+                <p>Vậy đa thức tối tiểu của $\gamma = \sqrt{2} + \sqrt[3]{3}$ là</p>
+                $$P_\gamma(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1.$$
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải — Cách 2 (không dùng Perron)</summary>
+            <div class="igo-hint-content">
+                <p>Với mỗi cặp $s \in \{1, -1\}$, $k \in \{0, 1, 2\}$ và $\omega = e^{2\pi i/3} = \dfrac{-1 + i\sqrt{3}}{2}$, đặt $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$. Ta có $(r_{s,k} - s\sqrt{2})^3 = 3$, lập luận như trên (vì $s^2 = 1$) suy ra $P(r_{s, k}) = 0$. Hơn nữa, $6$ số phức này đôi một phân biệt (so sánh phần ảo suy ra $k$ bằng nhau, do $0, \frac{\sqrt{3}}{2}, -\frac{\sqrt{3}}{2}$ khác nhau; sau đó so sánh phần thực suy ra $s$ bằng nhau). Do $\deg P = 6$, chúng là toàn bộ $6$ nghiệm phức của $P(x)$.</p>
+                <p>Giả sử $Q(x) \in \mathbb{Q}[x]$ là một nhân tử khác hằng của $P(x)$ có bậc $d$ ($1 \le d \le 6$), với tập nghiệm là tập con $T$ gồm đúng $d$ phần tử của $\{r_{s, k}\}$. Gọi $a, b$ là số phần tử của $T$ ứng với $s = +1, -1$ ($a + b = d$), và $c_0, c_1, c_2$ là số phần tử của $T$ ứng với $k = 0, 1, 2$ ($c_0 + c_1 + c_2 = d$).</p>
+                <p>Theo định lý Viète, tổng các nghiệm của $Q(x)$ là số hữu tỷ:</p>
+                $$S = \sum_{r_{s, k} \in T} r_{s, k} = (a - b)\sqrt{2} + \left(c_0 - \frac{c_1 + c_2}{2}\right)\sqrt[3]{3} + i\,\frac{\sqrt{3}}{2}(c_1 - c_2)\sqrt[3]{3} \in \mathbb{Q}.$$
+                <p>Cho phần ảo bằng $0$ được $c_1 = c_2$, suy ra $(a - b)\sqrt{2} + (c_0 - c_1)\sqrt[3]{3} = S \in \mathbb{Q}$. Dễ chứng minh nếu $u, v, w \in \mathbb{Q}$ thỏa $u\sqrt{2} + v\sqrt[3]{3} = w$ thì $u = v = 0$ (nếu $v = 0$ thì hiển nhiên; nếu $v \neq 0$, lập phương $v\sqrt[3]{3} = w - u\sqrt{2}$ được $3v^3 = (w^3 + 6wu^2) - u(3w^2 + 2u^2)\sqrt{2}$: với $u \neq 0$ thì $3w^2 + 2u^2 &gt; 0$ nên $\sqrt{2} \in \mathbb{Q}$, vô lý; với $u = 0$ thì $\sqrt[3]{3} \in \mathbb{Q}$, cũng vô lý).</p>
+                <p>Do đó $a = b$ và $c_0 = c_1 = c_2$, kéo theo $2 \mid d$ và $3 \mid d$, tức $6 \mid d$. Vì $1 \le d \le 6$ nên $d = 6$, suy ra $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
+            </div>
+        </details>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 3</span> (VMO 1997)</h3>
+        <ol style="padding-left: 22px; line-height: 1.85;">
+            <li>Tìm đa thức bậc bé nhất hệ số hữu tỷ $P(x)$ sao cho $P(\sqrt[3]{3} + \sqrt[3]{9}) = \sqrt[3]{3} + 3$.</li>
+            <li>Tồn tại hay không đa thức hệ số nguyên $Q(x)$ sao cho $Q(\sqrt[3]{3} + \sqrt[3]{9}) = \sqrt[3]{3} + 3$.</li>
+        </ol>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $a = \sqrt[3]{3}$ và $x_0 = a + a^2$. Tính $x_0^2$ và $x_0^3$ để vừa tìm đa thức tối tiểu của $x_0$, vừa rút ra $a$ theo $x_0$. Ở ý 2, xét hiệu $Q(x) - P(x)$ chia hết cho $P_{x_0}(x)$ rồi khử mẫu $2$ và xét modulo $2$.</p>
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>1.</b> Đặt $a = \sqrt[3]{3}$ ($a^3 = 3$) và $x_0 = a + a^2$. Ta tính:</p>
+                $$x_0^3 = a^3 + a^6 + 3a^3(a + a^2) = 3 + 9 + 9x_0 = 9x_0 + 12.$$
+                <p>Do đó $x_0$ là nghiệm của đa thức $T(x) = x^3 - 9x - 12$. Theo tiêu chuẩn Eisenstein với $p = 3$, $T(x)$ bất khả quy trên $\mathbb{Q}[x]$, nên $T(x)$ là đa thức tối tiểu của $x_0$.</p>
+                <p>Mặt khác:</p>
+                $$x_0^2 = a^2 + 2a^3 + a^4 = a^2 + 6 + 3a = x_0 + 2a + 6 \implies a = \frac{x_0^2 - x_0 - 6}{2}.$$
+                <p>Suy ra $a + 3 = \dfrac{x_0^2 - x_0}{2}$. Đặt $P(x) = \dfrac{x^2 - x}{2} \in \mathbb{Q}[x]$, ta có $P(x_0) = a + 3$.</p>
+                <p>Ta chứng minh $P(x)$ có bậc bé nhất và duy nhất: giả sử tồn tại $P_1(x) \in \mathbb{Q}[x]$ có $\deg P_1 \le 2$ thỏa $P_1(x_0) = a + 3$. Khi đó $P_1(x) - P(x) \in \mathbb{Q}[x]$ nhận $x_0$ làm nghiệm, nên chia hết cho $T(x)$ (bậc $3$). Mà $\deg(P_1 - P) \le 2 &lt; 3$, nên $P_1(x) \equiv P(x)$. Vậy $P(x) = \dfrac{x^2 - x}{2}$.</p>
+
+                <p><b>2.</b> Giả sử tồn tại $Q(x) \in \mathbb{Z}[x]$ thỏa $Q(x_0) = a + 3$. Khi đó $Q(x) - P(x)$ nhận $x_0$ làm nghiệm nên chia hết cho $T(x)$ trong $\mathbb{Q}[x]$:</p>
+                $$Q(x) - \frac{x^2 - x}{2} = (x^3 - 9x - 12) H(x) \quad (H \in \mathbb{Q}[x]).$$
+                <p>Nhân cả hai vế với $2$:</p>
+                $$2Q(x) - x^2 + x = (x^3 - 9x - 12) \cdot 2H(x).$$
+                <p>Vì vế trái thuộc $\mathbb{Z}[x]$ và $T(x) = x^3 - 9x - 12$ là đa thức monic thuộc $\mathbb{Z}[x]$, nên theo tính chất phép chia có dư ở §1.1, đa thức $R(x) = 2H(x)$ phải thuộc $\mathbb{Z}[x]$.</p>
+                <p>Xét đồng nhất thức trên theo modulo $2$ (tức lấy dư mỗi hệ số khi chia cho $2$):</p>
+                $$x(x - 1) \equiv x(x^2 - 1) R(x) \equiv x(x - 1)^2 R(x) \pmod 2.$$
+                <p>Suy ra $1 \equiv (x - 1) R(x) \pmod 2$. Thay $x = 1$ vào được $1 \equiv 0 \pmod 2$, mâu thuẫn! Vậy <i>không tồn tại</i> đa thức $Q(x) \in \mathbb{Z}[x]$ thỏa mãn.</p>
+            </div>
+        </details>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 4</span> (Vietnam TST 2015)</h3>
+        <p>Cho $\alpha = \dfrac{\sqrt{21} - 1}{2}$, với $n \in \mathbb{Z}^+$, gọi $c_0, c_1, \dots, c_n \in \mathbb{Z}$ không âm thỏa mãn</p>
+        $$c_0 + c_1 \alpha + \dots + c_n \alpha^n = 2015.$$
+        <ol style="padding-left: 22px; line-height: 1.85;">
+            <li>Chứng minh rằng $c_0 + c_1 + \dots + c_n \equiv 2 \pmod 3$.</li>
+            <li>Tìm giá trị nhỏ nhất của $c_0 + c_1 + \dots + c_n$.</li>
+        </ol>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tìm đa thức tối tiểu của $\alpha$: $P_\alpha(x) = x^2 + x - 5$. Để làm nhỏ tổng hệ số, ta có thể thay $5\alpha^i$ bằng $\alpha^{i+1} + \alpha^{i+2}$ (tổng giảm $3$). Ngoài ra, nếu viết $f(x) - 2015 = (x^2 + x - 5)q(x)$ với $q(x) \in \mathbb{Z}[x]$ thì ở ý 1 chỉ cần thay $x = 1$, còn ở ý 2 đồng nhất hệ số được $c_i = \delta_i + q_{i-2} + q_{i-1} - 5q_i \ge 0$ (với $\delta_0 = 2015$ và $\delta_i = 0$ khi $i \ge 1$).</p>
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Ta có $\alpha = \dfrac{\sqrt{21} - 1}{2} \implies 2\alpha + 1 = \sqrt{21} \implies 4\alpha^2 + 4\alpha + 1 = 21 \implies \alpha^2 + \alpha - 5 = 0$. Vì $\sqrt{21} \notin \mathbb{Q}$ nên $P_\alpha(x) = x^2 + x - 5$ là đa thức tối tiểu của $\alpha$.</p>
+                <p>Đặt $f(x) = c_0 + c_1 x + \dots + c_n x^n \in \mathbb{Z}[x]$. Vì $f(\alpha) - 2015 = 0$ và $P_\alpha(x)$ monic trong $\mathbb{Z}[x]$, tồn tại $q(x) = q_0 + q_1 x + \dots + q_m x^m \in \mathbb{Z}[x]$ sao cho</p>
+                $$f(x) - 2015 = (x^2 + x - 5) q(x).$$
+
+                <p><b>1.</b> Thay $x = 1$ vào đẳng thức trên:</p>
+                $$f(1) - 2015 = -3 q(1) \implies c_0 + c_1 + \dots + c_n \equiv 2015 \equiv 2 \pmod 3.$$
+
+                <p><b>2. Cách 1 (đổi biểu diễn để giảm tổng hệ số).</b><br>
+                Từ $\alpha^2 + \alpha = 5$, mỗi khi có hệ số $c_i \ge 5$, ta thay $5\alpha^i$ bằng $\alpha^{i+1} + \alpha^{i+2}$. Giá trị $f(\alpha) = 2015$ không đổi, còn tổng hệ số $f(1)$ giảm đi $5 - 1 - 1 = 3$. Vì tổng hệ số luôn là số nguyên dương và giảm $3$ sau mỗi lượt thay nên quá trình bắt buộc dừng sau hữu hạn bước; khi dừng, mọi hệ số đều thuộc $\{0, 1, 2, 3, 4\}$.</p>
+                <p>Ta kiểm tra biểu diễn với mọi hệ số thuộc $\{0, 1, 2, 3, 4\}$ là <i>duy nhất</i>: giả sử có hai đa thức $f, g \in \mathbb{Z}[x]$ cùng có các hệ số thuộc $\{0, 1, 2, 3, 4\}$ và $f(\alpha) = g(\alpha) = 2015$. Đặt $h(x) = f(x) - g(x)$, khi đó mọi hệ số của $h$ nằm trong $\{-4, \dots, 4\}$. Vì $h(\alpha) = 0$ và $P_\alpha(x) = x^2 + x - 5$ là đa thức tối tiểu monic trong $\mathbb{Z}[x]$, tồn tại $q(x) \in \mathbb{Z}[x]$ sao cho $h(x) = (x^2 + x - 5)q(x)$. Nếu $q \not\equiv 0$, gọi $i$ là chỉ số nhỏ nhất sao cho $q_i \neq 0$; hệ số của $x^i$ trong $h(x)$ là $h_i = -5q_i$, suy ra $|h_i| = 5|q_i| \ge 5$, mâu thuẫn với $|h_i| \le 4$. Vậy $q \equiv 0$, tức $f \equiv g$.</p>
+                <p>Bây giờ bắt đầu từ $2015\alpha^0$ và xử lý lần lượt từng bậc $i = 0, 1, 2, \dots$: viết $c_i = 5t_i + r_i$ ($0 \le r_i \le 4$), giữ lại $r_i$ ở bậc $i$ rồi cộng $t_i$ vào bậc $i + 1$ và $i + 2$:</p>
+                <div style="overflow-x: auto; margin: 12px 0;">
+                    <table style="border-collapse: collapse; width: 100%; min-width: 520px; text-align: center; font-size: 0.92em;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$i$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$2$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$4$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$5$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$6$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$7$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$8$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$9$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$10$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$11$</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$c_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$2015$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$403$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$483$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$176$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$131$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$61$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$38$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$19$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$10$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$5$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$t_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$403$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$80$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$96$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$35$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$26$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$12$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$7$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$2$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$r_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$4$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Tổng số lượt thay là $\sum t_i = 403 + 80 + 96 + 35 + 26 + 12 + 7 + 3 + 2 + 1 = 665$, thu được biểu diễn duy nhất</p>
+                $$2015 = 3\alpha + 3\alpha^2 + \alpha^3 + \alpha^4 + \alpha^5 + 3\alpha^6 + 4\alpha^7 + 3\alpha^{10} + \alpha^{11}.$$
+                <p>Giá trị nhỏ nhất của tổng hệ số là $\sum r_i = 2015 - 3 \cdot 665 = \mathbf{20}$.</p>
+
+                <p><b>Cách 2 (chặn hệ số của $q(x)$).</b><br>
+                Từ $f(1) = 2015 - 3q(1)$, để $f(1)$ nhỏ nhất ta cần $q(1) = \sum_{k=0}^{m} q_k$ lớn nhất. Quy ước $q_k = 0$ với $k &lt; 0$ hoặc $k &gt; m$, đồng nhất hệ số của $x^i$ trong $f(x) = 2015 + (x^2 + x - 5)q(x)$:</p>
+                $$c_0 = 2015 - 5q_0 \ge 0, \qquad c_i = q_{i-2} + q_{i-1} - 5q_i \ge 0 \quad (\forall i \ge 1).$$
+                <p>Chặn trên lần lượt $5q_0 \le 2015 \implies q_0 \le 403$, $5q_1 \le q_0 \implies q_1 \le 80$, $5q_2 \le q_1 + q_0 \implies q_2 \le 96$, … ta thu được đúng dãy chặn trên trùng với hàng $t_i$ trong bảng trên: $q_3 \le 35, q_4 \le 26, q_5 \le 12, q_6 \le 7, q_7 \le 3, q_8 \le 2, q_9 \le 1$, và $q_k \le 0$ với mọi $k \ge 10$.</p>
+                <p>Suy ra $q(1) \le 665$, do đó $f(1) = 2015 - 3q(1) \ge 20$. Dấu bằng đạt được khi $q_i = t_i$ với mọi $i$, cho đúng biểu diễn ở Cách 1.</p>
+            </div>
+        </details>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 5</span> (VMO 2017)</h3>
+        <p>Tồn tại hay không đa thức $P(x)$ hệ số nguyên sao cho</p>
+        $$P(1 + \sqrt[3]{2}) = 1 + \sqrt[3]{2}; \qquad P(1 + \sqrt{5}) = 2 + 3\sqrt{5}.$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét đa thức tối tiểu của $1 + \sqrt[3]{2}$ là $(x - 1)^3 - 2$. Từ đó biểu diễn $P(x) = x + ((x - 1)^3 - 2)Q(x)$ với $Q \in \mathbb{Z}[x]$. Thay $x = 1 + \sqrt{5}$ và đặt $Q(1 + \sqrt{5}) = u + v\sqrt{5}$ ($u, v \in \mathbb{Z}$) để tìm mâu thuẫn.</p>
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử tồn tại đa thức $P(x) \in \mathbb{Z}[x]$ thỏa mãn đề bài.</p>
+                <p>Đặt $\alpha = 1 + \sqrt[3]{2}$. Ta có $(\alpha - 1)^3 - 2 = 0$, tức $\alpha$ là nghiệm của đa thức monic $T(x) = (x - 1)^3 - 2 = x^3 - 3x^2 + 3x - 3 \in \mathbb{Z}[x]$. Đa thức $T(x)$ bất khả quy trên $\mathbb{Q}[x]$ theo tiêu chuẩn Eisenstein với $p = 3$, nên $T(x)$ là đa thức tối tiểu của $\alpha$.</p>
+                <p>Do $P(x) - x \in \mathbb{Z}[x]$ nhận $\alpha$ làm nghiệm và $T(x)$ monic trong $\mathbb{Z}[x]$, tồn tại $Q(x) \in \mathbb{Z}[x]$ sao cho</p>
+                $$P(x) = x + \big((x - 1)^3 - 2\big) Q(x).$$
+                <p>Thay $x = 1 + \sqrt{5}$ vào đẳng thức trên:</p>
+                $$2 + 3\sqrt{5} = (1 + \sqrt{5}) + \big((\sqrt{5})^3 - 2\big) Q(1 + \sqrt{5})$$
+                $$\iff (5\sqrt{5} - 2) Q(1 + \sqrt{5}) = 1 + 2\sqrt{5}.$$
+                <p>Vì $Q(x) \in \mathbb{Z}[x]$ nên khi khai triển và thu gọn lũy thừa của $\sqrt{5}$, luôn tồn tại hai số nguyên $u, v \in \mathbb{Z}$ sao cho $Q(1 + \sqrt{5}) = u + v\sqrt{5}$. Thay vào ta được:</p>
+                $$(5\sqrt{5} - 2)(u + v\sqrt{5}) = (-2u + 25v) + (5u - 2v)\sqrt{5} = 1 + 2\sqrt{5}.$$
+                <p>Vì $\sqrt{5} \notin \mathbb{Q}$ nên ta đồng nhất hệ số hữu tỷ và vô tỷ:</p>
+                $$\begin{cases} -2u + 25v = 1 \\ 5u - 2v = 2. \end{cases}$$
+                <p>Nhân phương trình đầu với $5$, phương trình sau với $2$ rồi cộng vế theo vế:</p>
+                $$121v = 9 \implies v = \frac{9}{121} \notin \mathbb{Z},$$
+                <p>mâu thuẫn! Vậy <i>không tồn tại</i> đa thức $P(x) \in \mathbb{Z}[x]$ thỏa mãn yêu cầu bài toán.</p>
+            </div>
+        </details>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 6</span> (KHTN 2017)</h3>
+        <p>Xét $\mathcal{A}$ là tập hợp các đa thức $Q(x)$ có hệ số nguyên không âm thỏa mãn $Q(\sqrt[3]{3}) = 2017$. Tìm đa thức $P(x) \in \mathcal{A}$ sao cho $P(1)$ nhận giá trị nhỏ nhất có thể có.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gom các số hạng của $P(\sqrt[3]{3})$ theo số dư của số mũ khi chia cho $3$ thành $A\sqrt[3]{9} + B\sqrt[3]{3} + C = 2017$. Vì $x^3 - 3$ là đa thức tối tiểu của $\sqrt[3]{3}$ (bậc $3$), đa thức bậc $\le 2$ trong $\mathbb{Q}[x]$ nhận $\sqrt[3]{3}$ làm nghiệm phải đồng nhất $0$ — từ đó suy ra $P(x) = f(x^3)$ với $f(3) = 2017$. Sau đó dùng <i>biến đổi cục bộ</i> (nếu có hệ số $b_i \ge 3$ thì đổi $3 \cdot 3^i$ thành $1 \cdot 3^{i+1}$) để đưa $f$ về biểu diễn cơ số $3$.</p>
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>Bước 1: Chứng minh bổ đề bằng đa thức tối tiểu.</b><br>
+                <i>Bổ đề:</i> Nếu $A, B, D \in \mathbb{Q}$ thỏa mãn $A\sqrt[3]{9} + B\sqrt[3]{3} + D = 0$ thì $A = B = D = 0$.</p>
+                <p><i>Chứng minh:</i> Đa thức $T(x) = x^3 - 3$ là đa thức monic thuộc $\mathbb{Z}[x]$, nhận $\sqrt[3]{3}$ làm nghiệm và bất khả quy trên $\mathbb{Q}[x]$ theo tiêu chuẩn Eisenstein với $p = 3$, nên $T(x)$ là đa thức tối tiểu của $\sqrt[3]{3}$ (bậc $3$). Mặt khác, đa thức $R(x) = Ax^2 + Bx + D \in \mathbb{Q}[x]$ nhận $\sqrt[3]{3}$ làm nghiệm nên phải chia hết cho $T(x)$. Vì $\deg R \le 2 &lt; 3 = \deg T$, suy ra $R(x) \equiv 0$, tức $A = B = D = 0$.</p>
+
+                <p><b>Bước 2: Loại bỏ các số hạng có số mũ không chia hết cho $3$.</b><br>
+                Viết $P(x) = \sum_{i=0}^{n} a_i x^i \in \mathcal{A}$ với $a_i \in \mathbb{N}$. Khi thay $x = \sqrt[3]{3}$ và gom các số hạng theo số dư của $i$ chia cho $3$:</p>
+                $$P(\sqrt[3]{3}) = A\sqrt[3]{9} + B\sqrt[3]{3} + C,$$
+                <p>với $A = \sum_{i \equiv 2 \pmod 3} a_i$, $B = \sum_{i \equiv 1 \pmod 3} a_i$, $C = \sum_{i \equiv 0 \pmod 3} a_i$ đều là số tự nhiên. Từ $P(\sqrt[3]{3}) = 2017$ ta có $A\sqrt[3]{9} + B\sqrt[3]{3} + (C - 2017) = 0$. Theo bổ đề, $A = B = 0$ và $C = 2017$.</p>
+                <p>Vì $a_i \ge 0$, suy ra $a_i = 0$ với mọi $i$ không chia hết cho $3$. Do đó tồn tại đa thức $f(x) \in \mathbb{N}[x]$ sao cho $P(x) = f(x^3)$.</p>
+
+                <p><b>Bước 3: Tìm $f(x)$ để $P(1) = f(1)$ nhỏ nhất.</b><br>
+                Viết $f(x) = b_m x^m + \dots + b_1 x + b_0$ ($b_i \in \mathbb{N}$). Ta cần tìm $f(x)$ thỏa $f(3) = 2017$ sao cho $f(1) = \sum_{i=0}^{m} b_i$ nhỏ nhất.</p>
+                <p>Xét đa thức $f$ làm $f(1)$ đạt giá trị nhỏ nhất. Nếu tồn tại chỉ số $i$ sao cho $b_i \ge 3$, ta tạo đa thức mới $g(x)$ bằng cách giảm $b_i$ đi $3$ đơn vị và tăng $b_{i+1}$ thêm $1$ đơn vị. Khi đó:</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li>$g(x) \in \mathbb{N}[x]$ và $g(3) = f(3) - 3 \cdot 3^i + 1 \cdot 3^{i+1} = f(3) = 2017$,</li>
+                    <li>$g(1) = f(1) - 3 + 1 = f(1) - 2 &lt; f(1)$, mâu thuẫn với tính nhỏ nhất của $f(1)$.</li>
+                </ul>
+                <p>Do đó $b_i \in \{0, 1, 2\}$ với mọi $i$. Theo tính duy nhất của biểu diễn số nguyên dương trong hệ cơ số $3$:</p>
+                $$2017 = 2 \cdot 3^6 + 2 \cdot 3^5 + 0 \cdot 3^4 + 2 \cdot 3^3 + 2 \cdot 3^2 + 0 \cdot 3^1 + 1 \cdot 3^0.$$
+                <p>Suy ra $f(x) = 2x^6 + 2x^5 + 2x^3 + 2x^2 + 1$. Vậy đa thức cần tìm là</p>
+                $$P(x) = f(x^3) = 2x^{18} + 2x^{15} + 2x^9 + 2x^6 + 1,$$
+                <p>với giá trị nhỏ nhất của $P(1)$ là $2 + 2 + 2 + 2 + 1 = \mathbf{9}$.</p>
+            </div>
+        </details>
+
+        <div class="smp-longnote">
+            <b>Nhận xét.</b> Ví dụ 4 và Ví dụ 6 dùng chung một cách làm: đổi biểu diễn tại từng hệ số để giảm tổng hệ số. Ở Ví dụ 4, ta dùng $5 = \alpha + \alpha^2$ để thay $5\alpha^i \to \alpha^{i+1} + \alpha^{i+2}$ (tổng giảm $3$); ở Ví dụ 6, ta dùng $3 = (\sqrt[3]{3})^3$ để thay $3x^i \to x^{i+1}$ (tổng giảm $2$). Tổng quát hơn, với $k &gt; 1$ và $m \in \mathbb{N}$, nếu $P(x) \in \mathbb{N}[x]$ thỏa $P(k) = m$ và $P(1)$ nhỏ nhất thì mọi hệ số của $P$ đều thuộc $\{0, 1, \dots, k - 1\}$, vì hễ có $a_j \ge k$ ta thay $a_j x^j + a_{j+1} x^{j+1}$ thành $(a_j - k)x^j + (a_{j+1} + 1)x^{j+1}$ thì $P(k)$ giữ nguyên còn $P(1)$ giảm $k - 1$. Khi đó $P(x)$ chính là biểu diễn duy nhất của $m$ trong hệ cơ số $k$.
         </div>
 
         <h2 class="smp-section-title">§3 Bài Tập Rèn Luyện</h2>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.1</span></h3>
-        <p>Cho $\alpha$ là nghiệm của đa thức $x^3 - 3x + 5$. Chứng minh rằng:</p>
-        <p>1. $\alpha \pm 2$; $k\alpha$ ($k \in \mathbb{Q}$); $\alpha^2$; $\alpha^2 + 2$; $\alpha^5$; $\dfrac{1}{\alpha}$; $\dfrac{1}{\alpha - 1}$; $\dfrac{1}{\alpha^2 + \alpha - 1}$ là số đại số.</p>
-        <p>2. Đặt $M = \left\{ \dfrac{f(\alpha)}{g(\alpha)} \;\middle|\; f, g \in \mathbb{Q}[x]; \; g(\alpha) \neq 0 \right\}$. Khi đó mọi phần tử của $M$ đều là số đại số.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.2</span></h3>
-        <p>Tìm đa thức tối tiểu của:</p>
-        <p>1. $\sqrt{2} + \sqrt[4]{2}$</p>
-        <p>2. $1 + \sqrt[3]{2} + 2\sqrt[3]{4}$</p>
-        <p>3. (VMO 1994) $\sqrt{2} + \sqrt[3]{3}$</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.3</span> (VMO 1997)</h3>
-        <p>1. Tìm đa thức bậc bé nhất hệ số hữu tỉ $P(x)$ sao cho $P(\sqrt[3]{3} + \sqrt[3]{9}) = \sqrt[3]{3} + 3$.</p>
-        <p>2. Tồn tại hay không đa thức hệ số nguyên $Q(x)$ sao cho $Q(\sqrt[3]{3} + \sqrt[3]{9}) = \sqrt[3]{3} + 3$.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.4</span> (Vietnam TST 2015)</h3>
-        <p>Cho $\alpha = \dfrac{\sqrt{21} - 1}{2}$, với $n \in \mathbb{Z}^+$, gọi $c_0, c_1, \dots, c_n \in \mathbb{Z}$ không âm thỏa</p>
-        $$c_0 + c_1 \alpha + \dots + c_n \alpha^n = 2015$$
-        <p>1. Chứng minh rằng $c_0 + c_1 + \dots + c_n \equiv 2 \pmod 3$.</p>
-        <p>2. Tìm giá trị nhỏ nhất của $c_0 + c_1 + \dots + c_n$.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.5</span> (VMO 2017)</h3>
-        <p>Tồn tại hay không đa thức $P(x)$ hệ số nguyên sao cho</p>
-        $$P(1 + \sqrt[3]{2}) = 1 + \sqrt[3]{2}; \quad P(1 + \sqrt{5}) = 2 + 3\sqrt{5}$$
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.6</span></h3>
-        <p>Xét đa thức $P(x) = x^3 + ax^2 + bx + c$ có các hệ số $a, b, c$ nguyên và có trị tuyệt đối không vượt quá 10. Biết</p>
-        $$|P(2 + \sqrt{2})| < \frac{9}{2023},$$
-        <p>chứng minh rằng $P(x)$ có ba nghiệm thực phân biệt.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.7</span></h3>
-        <p>Giả sử $P(x), Q(x)$ là các đa thức monic bất khả quy với hệ số hữu tỉ. Cho $\alpha, \beta$ là các nghiệm của $P(x)$ và $Q(x)$ thỏa $\alpha + \beta \in \mathbb{Q}$. Chứng minh rằng $R(x) = P^2(x) - Q^2(x)$ có nghiệm hữu tỉ.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.8</span></h3>
-        <p>Tồn tại hay không đa thức $P(x), Q(x), T(x) \in \mathbb{Z}[x]$ không âm thỏa mãn:</p>
-        <p>i. $P\left(\dfrac{2}{3} + \dfrac{\sqrt{11}}{3}i\right) = 0$; $Q\left(\dfrac{3}{2} + \dfrac{\sqrt{3}}{2}i\right) = 0$</p>
-        <p>ii. $T(x)$ là đa thức bậc nhỏ nhất chia hết cho cả $P(x)$ và $Q(x)$.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.9</span></h3>
-        <p>Chứng minh rằng với số nguyên dương $n > 2$, số nguyên tố $p$ và các số hữu tỉ $a_0, a_1, \dots, a_{n-1}$ thỏa mãn phương trình</p>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 1</span></h3>
+        <p>Chứng minh rằng với số nguyên dương $n &gt; 2$, số nguyên tố $p$ và các số hữu tỷ $a_0, a_1, \dots, a_{n-1}$ thỏa mãn phương trình</p>
         $$a_0 + a_1 \sqrt[n]{p} + a_2 \sqrt[n]{p^2} + \dots + a_{n-1} \sqrt[n]{p^{n-1}} = 0$$
         <p>thì $a_0 = a_1 = \dots = a_{n-1} = 0$.</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.10</span></h3>
-        <p>Xét dãy $(a_n)$ với</p>
-        $$a_0 = \sqrt{5} - \sqrt{5 + 2\sqrt{5}}, \quad a_{n+1} = \frac{a_n^3 - 6a_n - 4}{3a_n^2 + 6a_n + 2}$$
-        <p>Với $n \in \mathbb{N}$, chứng minh rằng $a_n \not\in \mathbb{Q}$ và đều là số nguyên đại số trên $\mathbb{Z}$.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.11</span></h3>
-        <p>Chứng minh rằng $\sqrt{2} + \sqrt{3} + \sqrt{6}$ là số nguyên đại số trên $\mathbb{Z}$ và tìm đa thức tối tiểu của nó. Xét dãy số $(a_n)$ cho bởi</p>
-        $$a_0 = \sqrt{2} + \sqrt{3} + \sqrt{6}; \quad a_{n+1} = \frac{a_n^2 - 5}{2(a_n + 2)}$$
-        <p>với $n \in \mathbb{N}$. Chứng minh rằng $a_n \not\in \mathbb{Q}$ với mọi $n \in \mathbb{N}$.</p>
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.12</span></h3>
-        <p>Cho đa thức $P(x)$ hệ số nguyên và $a \in \mathbb{Z}^+$ sao cho $\sqrt[3]{a} \not\in \mathbb{Z}^+$. Giả sử</p>
-        $$P(\sqrt[3]{a^2} + \sqrt[3]{a}) = m + n\sqrt[3]{a} + p\sqrt[3]{a^2}$$
-        <p>Chứng minh rằng $a - 1 \mid n - p$. Từ đó tìm tất cả các số nguyên $n$ sao cho tồn tại đa thức $P(x)$ hệ số nguyên và thỏa mãn</p>
-        $$P(\sqrt[3]{n^2} + \sqrt[3]{n}) = 2022n + 20\sqrt[3]{n^2} + 22\sqrt[3]{n}.$$
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.13</span></h3>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 2</span></h3>
         <p>Cho đa thức $P(x)$ có hệ số tự nhiên thỏa mãn $P(\sqrt[3]{3}) = 2023$. Hỏi tổng các hệ số của $P(x)$ nhỏ nhất là bao nhiêu?</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.14</span></h3>
-        <p>Chứng minh rằng không tồn tại đa thức $P(x)$ hệ số hữu tỉ mà giá trị nhỏ nhất của $P(x)$ là $\sqrt{2}$.</p>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3</span></h3>
+        <p>Cho đa thức $P(x)$ hệ số nguyên, $a \in \mathbb{Z}^+$ sao cho $\sqrt[3]{a} \notin \mathbb{Z}^+$, và $m, n, p \in \mathbb{Z}$ sao cho</p>
+        $$P(\sqrt[3]{a^2} + \sqrt[3]{a}) = m + n\sqrt[3]{a} + p\sqrt[3]{a^2}.$$
+        <p>Chứng minh rằng $a - 1 \mid n - p$. Từ đó tìm tất cả các số nguyên dương $k$ không phải lập phương đúng ($\sqrt[3]{k} \notin \mathbb{Z}$) sao cho tồn tại đa thức $P(x)$ hệ số nguyên thỏa mãn</p>
+        $$P(\sqrt[3]{k^2} + \sqrt[3]{k}) = 2022k + 20\sqrt[3]{k^2} + 22\sqrt[3]{k}.$$
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3.15</span></h3>
-        <p>Cho $t \in \mathbb{R}$, $m, n \in \mathbb{Z}^+$, $(m, n) = 1$ thỏa mãn:</p>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4</span></h3>
+        <p>Chứng minh tồn tại đa thức $T(x) \in \mathbb{Z}[x]$ khác không, có tất cả các hệ số không âm, nhận cả $\dfrac{2}{3} + \dfrac{\sqrt{11}}{3}i$ và $\dfrac{3}{2} + \dfrac{\sqrt{3}}{2}i$ làm nghiệm.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 5</span></h3>
+        <p>Xét đa thức $P(x) = x^3 + ax^2 + bx + c$ có các hệ số $a, b, c$ nguyên và có trị tuyệt đối không vượt quá $10$. Biết</p>
+        $$|P(2 + \sqrt{2})| &lt; \frac{9}{2023},$$
+        <p>chứng minh rằng $P(x)$ có ba nghiệm thực phân biệt.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 6</span></h3>
+        <p>Giả sử $P(x), Q(x)$ là các đa thức monic bất khả quy với hệ số hữu tỷ. Cho $\alpha, \beta$ là các nghiệm của $P(x)$ và $Q(x)$ thỏa $\alpha + \beta \in \mathbb{Q}$. Chứng minh rằng $R(x) = P^2(x) - Q^2(x)$ có nghiệm hữu tỷ.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 7</span></h3>
+        <p>Xét dãy $(a_n)$ với</p>
+        $$a_0 = \sqrt{5} - \sqrt{5 + 2\sqrt{5}}, \qquad a_{n+1} = \frac{a_n^3 - 6a_n - 4}{3a_n^2 + 6a_n + 2}.$$
+        <p>Với $n \in \mathbb{N}$, chứng minh rằng $a_n \notin \mathbb{Q}$ và đều là số nguyên đại số trên $\mathbb{Z}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 8</span></h3>
+        <p>Chứng minh rằng $\sqrt{2} + \sqrt{3} + \sqrt{6}$ là số nguyên đại số trên $\mathbb{Z}$ và tìm đa thức tối tiểu của nó. Xét dãy số $(a_n)$ cho bởi</p>
+        $$a_0 = \sqrt{2} + \sqrt{3} + \sqrt{6}, \qquad a_{n+1} = \frac{a_n^2 - 5}{2(a_n + 2)}$$
+        <p>với $n \in \mathbb{N}$. Chứng minh rằng $a_n \notin \mathbb{Q}$ với mọi $n \in \mathbb{N}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 9</span></h3>
+        <p>Cho $t \in \mathbb{R}$, $m, n \in \mathbb{Z}^+$, $\gcd(m, n) = 1$ thỏa mãn:</p>
         $$t^m + \frac{1}{t^m}, \; t^n + \frac{1}{t^n} \in \mathbb{Z}.$$
-        <p>Chứng minh rằng: $t + \dfrac{1}{t} \in \mathbb{Z}$.</p>
+        <p>Chứng minh rằng $t + \dfrac{1}{t} \in \mathbb{Z}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 10</span></h3>
+        <p>Tồn tại hay không đa thức $P(x)$ hệ số hữu tỷ mà giá trị nhỏ nhất của $P(x)$ là $\sqrt{2}$?</p>
+
+        <h2 class="smp-section-title">§4 Khai Thác Nâng Cao (Đọc Thêm)</h2>
+
+        <p>Ở §2, ta còn để ngỏ một câu hỏi: <i>vì sao tổng và tích của hai số nguyên đại số vẫn là số nguyên đại số, từ đó tổng và tích của hai số đại số vẫn là số đại số?</i> Phần này trả lời câu hỏi đó bằng đa thức đối xứng, đồng thời giới thiệu thêm đa thức chia đường tròn và một số bài tập nâng cao (mức TST / IMO). Bạn có thể bỏ qua nếu mới học ở mức VMO.</p>
+
+        <h3 class="smp-subsection-title">§4.1 Đa thức chia đường tròn (Cyclotomic Polynomials)</h3>
+        <p>Một căn bậc $n$ của đơn vị $\varepsilon$ được gọi là <i>căn nguyên thủy bậc $n$</i> nếu $\varepsilon^k \neq 1$ với mọi $1 \le k &lt; n$. Đó chính là các số $\varepsilon_k = e^{2k\pi i/n}$ với $\gcd(k, n) = 1$.</p>
+        <div class="smp-graybox">
+            <b>Định nghĩa.</b> <i>Đa thức chia đường tròn thứ $n$</i> là
+            $$\Phi_n(x) = \prod_{\substack{1 \le k \le n \\ \gcd(k, n) = 1}} \left(x - e^{2k\pi i / n}\right).$$
+            Ta có $\deg \Phi_n = \varphi(n)$ (hàm Euler), và hệ thức phân tích:
+            $$x^n - 1 = \prod_{d \mid n} \Phi_d(x).$$
+        </div>
+        <p>Một vài đa thức chia đường tròn đầu tiên: $\Phi_1(x) = x - 1$, $\Phi_2(x) = x + 1$, $\Phi_3(x) = x^2 + x + 1$, $\Phi_4(x) = x^2 + 1$, $\Phi_5(x) = x^4 + x^3 + x^2 + x + 1$, $\Phi_6(x) = x^2 - x + 1$.</p>
+        <p>Với mọi $n \ge 1$, $\Phi_n(x) \in \mathbb{Z}[x]$ là đa thức monic và bất khả quy trên $\mathbb{Q}[x]$. Đặc biệt, khi $n = p$ là số nguyên tố, ta có $\Phi_p(x) = x^{p-1} + x^{p-2} + \dots + x + 1$; đặt $x = t + 1$ rồi áp dụng tiêu chuẩn Eisenstein với số nguyên tố $p$ là chứng minh ngay được $\Phi_p(x)$ bất khả quy.</p>
+
+        <h3 class="smp-subsection-title">§4.2 Đa thức đối xứng (Symmetric Polynomials)</h3>
+        <p>Cho một vành giao hoán $R$ (ở đây ta xét $\mathbb{Z}$ và $\mathbb{Q}$) và số nguyên $n \ge 0$. Đa thức $f \in R[X_1, \dots, X_n]$ được gọi là <i>đối xứng</i> nếu $f(X_1, \dots, X_n) = f(X_{\sigma(1)}, \dots, X_{\sigma(n)})$ với mọi hoán vị $\sigma$ của $\{1, 2, \dots, n\}$.</p>
+        <p><i>Ví dụ:</i> $f = X^2Y + XY^2 + X^2 + Y^2$ là đa thức đối xứng hai biến; $g = X^2YZ + XY^2Z + XYZ^2 + XY^2 + X^2Y + XZ^2 + X^2Z + YZ^2 + Y^2Z$ là đa thức đối xứng ba biến.</p>
+
+        <div class="smp-graybox">
+            <b>Định nghĩa (Đa thức đối xứng cơ bản).</b> Đa thức đối xứng cơ bản thứ $k$ ($k \ge 0$) trong $R[X_1, \dots, X_n]$ được định nghĩa bởi
+            $$e_k = \sum_{1 \le i_1 &lt; \dots &lt; i_k \le n} X_{i_1} \cdots X_{i_k}.$$
+            Quy ước $e_k = 0$ nếu $k &gt; n$ và $e_0 = 1$.
+        </div>
+
+        <div class="smp-graybox">
+            <b>Định lý cơ bản của đa thức đối xứng.</b> Giả sử $f \in R[X_1, \dots, X_n]$ là một đa thức đối xứng. Khi đó $f \in R[e_1, \dots, e_n]$, tức tồn tại đa thức $g \in R[X_1, \dots, X_n]$ sao cho
+            $$f(X_1, \dots, X_n) = g(e_1, \dots, e_n).$$
+        </div>
+
+        <p><i>Luyện tập.</i> Cho $\alpha \in \overline{\mathbb{Q}}$ là một số đại số với các liên hợp (tất cả nghiệm của $P_\alpha(x)$) là $\alpha_1, \dots, \alpha_n$ và $f \in \mathbb{Q}[X_1, \dots, X_n]$ là đa thức đối xứng. Chứng minh $f(\alpha_1, \dots, \alpha_n) \in \mathbb{Q}$. Hơn nữa, nếu $\alpha \in \overline{\mathbb{Z}}$ và $f \in \mathbb{Z}[X_1, \dots, X_n]$ thì $f(\alpha_1, \dots, \alpha_n) \in \mathbb{Z}$.</p>
+
+        <div class="smp-graybox">
+            <b>Tính chất.</b> Cho $\alpha, \beta \in \overline{\mathbb{Z}}$ là hai số nguyên đại số. Khi đó $\alpha + \beta$ và $\alpha\beta$ cũng là các số nguyên đại số (tức $\overline{\mathbb{Z}}$ đóng dưới phép cộng và phép nhân).
+        </div>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p>Xét các liên hợp $\alpha_1, \dots, \alpha_m$ của $\alpha$ (nghiệm của $P_\alpha(x) \in \mathbb{Z}[x]$) và $\beta_1, \dots, \beta_n$ của $\beta$ (nghiệm của $P_\beta(x) \in \mathbb{Z}[x]$). Đặt đa thức monic:</p>
+                $$f(X) = \prod_{i=1}^{m} \prod_{j=1}^{n} \big(X - (\alpha_i + \beta_j)\big) = \prod_{i=1}^{m} P_\beta(X - \alpha_i).$$
+                <p>Hiển nhiên $f(\alpha + \beta) = 0$. Đặt $g(X, X_1, \dots, X_m) = \prod_{i=1}^{m} P_\beta(X - X_i)$, là đa thức đối xứng theo $X_1, \dots, X_m$ với hệ số trong $\mathbb{Z}[X]$. Theo định lý cơ bản của đa thức đối xứng, $g = h(X, e_1, \dots, e_m)$ với một đa thức $h \in \mathbb{Z}[X, Y_1, \dots, Y_m]$. Do đó</p>
+                $$f(X) = h\big(X, e_1(\alpha_1, \dots, \alpha_m), \dots, e_m(\alpha_1, \dots, \alpha_m)\big).$$
+                <p>Theo định lý Viète, mỗi $e_k(\alpha_1, \dots, \alpha_m)$ là $\pm$ hệ số của $X^{m-k}$ trong $P_\alpha(x) \in \mathbb{Z}[x]$, nên là số nguyên. Vậy $f(X) \in \mathbb{Z}[X]$ monic, suy ra $\alpha + \beta \in \overline{\mathbb{Z}}$.</p>
+                <p><i>Với tích $\alpha\beta$:</i> Ta dùng mở rộng tự nhiên của định lý cơ bản: mọi đa thức $s \in R[A_1, \dots, A_m, B_1, \dots, B_n]$ đối xứng theo riêng $(A_i)$ và riêng $(B_j)$ đều biểu diễn được theo $e_1^A, \dots, e_m^A, e_1^B, \dots, e_n^B$ (bằng cách áp dụng định lý cơ bản hai lần liên tiếp: trước theo $B_1, \dots, B_n$ trên vành $R[A_1, \dots, A_m]$, sau đó theo $A_1, \dots, A_m$ trên vành $R[e_1^B, \dots, e_n^B]$). Áp dụng cho $s = \prod_{i, j} (X - A_i B_j)$ với $R = \mathbb{Z}[X]$ rồi thay $(\alpha_i, \beta_j)$ ta được đa thức monic trong $\mathbb{Z}[X]$ nhận $\alpha\beta$ làm nghiệm, nên $\alpha\beta \in \overline{\mathbb{Z}}$.</p>
+                <p><i>Nhận xét thêm:</i> Chứng minh trên đồng thời cho thấy các liên hợp của $\alpha + \beta$ và $\alpha\beta$ đều nằm trong tập $\{\alpha_i + \beta_j\}$ và $\{\alpha_i \beta_j\}$ tương ứng.</p>
+            </div>
+        </details>
+
+        <div class="smp-longnote">
+            <i>Hệ quả đồng dư hữu ích:</i> Cho $f(x) = a \prod_{k=1}^{n} (x - \alpha_k)$ và $g(x) = b \prod_{k=1}^{n} (x - \beta_k)$ thuộc $\mathbb{Z}[x]$, và $m \in \mathbb{Z}$ nguyên tố cùng nhau với $a, b$. Nếu $f \equiv g \pmod m$ thì
+            $$S(\alpha_1, \dots, \alpha_n) \equiv S(\beta_1, \dots, \beta_n) \pmod m$$
+            trong vành $\mathbb{Z}\!\left[\frac{1}{ab}\right]$ với mọi đa thức đối xứng $S \in \mathbb{Z}[X_1, \dots, X_n]$ (lưu ý hai vế có thể không nguyên nếu $a, b \neq \pm 1$, nhưng đồng dư vẫn hoàn toàn xác định vì $\gcd(ab, m) = 1$).
+        </div>
+
+        <p>Để tìm hiểu kỹ hơn về đa thức đối xứng, bạn đọc tham khảo tại: <a href="https://drive.google.com/file/d/1uFJ1yOgdwBQnWKzjPsIU6gZFQpP8HOru/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); word-break: break-all;">Đa thức đối xứng &amp; ứng dụng (Google Drive)</a>.</p>
+
+        <h3 class="smp-subsection-title">§4.3 Bài tập phần tiếp theo (Nâng cao)</h3>
+        <p style="color: var(--text-muted); font-style: italic;">Tuyển tập đầy đủ các bài tập mở rộng từ phần đọc thêm — dành cho bạn đọc muốn thử sức sâu hơn.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.1</span></h3>
+        <p>Tìm tất cả các số hữu tỷ khác không $a, b, c$ sao cho $\dfrac{a}{b} + \dfrac{b}{c} + \dfrac{c}{a}$ và $\dfrac{b}{a} + \dfrac{c}{b} + \dfrac{a}{c}$ đều là các số nguyên.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.2</span></h3>
+        <p>Cho $q \in \mathbb{Q}$. Chứng minh rằng $\cos(q\pi) \in \mathbb{Q}$ khi và chỉ khi $\cos(q\pi) \in \left\{0, \pm\dfrac{1}{2}, \pm 1\right\}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.3</span></h3>
+        <p>Cho $q$ là một số nguyên tố và $r$ là số nguyên dương thỏa $q \nmid r$. Giả sử $p &gt; r^{q-1}$ là số nguyên tố đồng dư $1 \pmod q$ và $a_1, \dots, a_r \in \mathbb{Z}$ sao cho</p>
+        $$p \;\Big|\; \sum_{i=1}^{r} a_i^{\frac{p-1}{q}}.$$
+        <p>Chứng minh rằng $p$ chia hết một trong các số $a_i$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.4</span></h3>
+        <p>Cho $a_1, \dots, a_m \in \mathbb{R}$ là các số thực dương sao cho $\sqrt[n]{a_1} + \dots + \sqrt[n]{a_m}$ là số hữu tỷ với mọi số nguyên $n \ge 1$. Chứng minh rằng $a_1 = \dots = a_m = 1$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.5</span></h3>
+        <p>Chứng minh rằng số</p>
+        $$\sqrt{1001^2 + 1} + \sqrt{1002^2 + 1} + \dots + \sqrt{2000^2 + 1}$$
+        <p>là số vô tỷ.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.6</span></h3>
+        <p>Cho $a, b$ là các số hữu tỷ dương. Chứng minh rằng nếu $\sqrt[n]{a} + \sqrt[n]{b}$ là số hữu tỷ (với $n \ge 2$) thì $\sqrt[n]{a}$ cũng là số hữu tỷ.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.7</span> (INMO 2020 P5)</h3>
+        <p>Một họ vô hạn các đường thẳng song song cách đều được tô màu đen trên mặt phẳng. Tìm tất cả các số nguyên $n \ge 3$ sao cho có thể vẽ một đa giác đều $n$ cạnh mà tất cả các đỉnh nằm trên các đường thẳng đen, nhưng không có hai đỉnh nào nằm trên cùng một đường thẳng đen.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.8</span> (USA TST 2007 P3)</h3>
+        <p>Cho $\theta \in (0, \pi/2)$ là một góc. Giả sử $\cos\theta$ là số vô tỷ, nhưng $\cos(k\theta)$ và $\cos[(k + 1)\theta]$ là số hữu tỷ với một số nguyên dương $k$. Chứng minh rằng $\theta = \dfrac{\pi}{6}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.9</span></h3>
+        <p>Xét $n$ căn của đơn vị $\varepsilon_1, \dots, \varepsilon_n$. Giả sử trung bình $\dfrac{1}{n}(\varepsilon_1 + \dots + \varepsilon_n)$ là số nguyên đại số. Chứng minh rằng hoặc trung bình bằng $0$ hoặc $\varepsilon_1 = \dots = \varepsilon_n$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.10</span> (USAMO 2009)</h3>
+        <p>Cho $(a_n)_{n \ge 0}$ và $(b_n)_{n \ge 0}$ là hai dãy không hằng gồm các số hữu tỷ sao cho $(a_i - a_j)(b_i - b_j) \in \mathbb{Z}$ với mọi $i, j$. Chứng minh rằng tồn tại một số hữu tỷ khác không $r$ sao cho $r(a_i - a_j)$ và $\dfrac{b_i - b_j}{r}$ đều là số nguyên với mọi $i, j$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.11</span> (AMM E 2998)</h3>
+        <p>Cho $x \neq y \in \mathbb{C}$ sao cho $\dfrac{x^n - y^n}{x - y}$ là một số nguyên với $4$ giá trị liên tiếp của $n$. Chứng minh rằng nó luôn là số nguyên với mọi $n \ge 0$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.12</span> (Irish MO 1998)</h3>
+        <p>Cho $x \in \mathbb{R}$ sao cho cả $x^2 - x$ và $x^n - x$ với một số $n \ge 3$ đều là số hữu tỷ. Chứng minh rằng $x$ là số hữu tỷ.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.13</span></h3>
+        <p>Giả sử $a_1, \dots, a_m \in \mathbb{Z}^+$ sao cho $\sum_{i=1}^{m} \sqrt[4]{a_i}$ là số nguyên. Chứng minh rằng $\sqrt[4]{a_i}$ là số nguyên với mọi $i = 1, \dots, m$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.14</span></h3>
+        <p>Tìm $n$ nhỏ nhất sao cho $\cos\left(\dfrac{\pi}{n}\right)$ không thể viết dưới dạng $a + \sqrt{b} + \sqrt[3]{c}$ với các số hữu tỷ $a, b, c$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.15</span> (Miklos Schweitzer 2015)</h3>
+        <p>Cho $f, g \in \mathbb{C}[X]$ sao cho $f \circ g = X^n + X^{n-1} + \dots + X + 2016$ với số nguyên $n \ge 4$. Chứng minh rằng một trong hai đa thức phải có bậc $1$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.16</span></h3>
+        <p>Cho $|x| &lt; 1$ là một số phức và đặt $S_n = \sum_{k=0}^{\infty} k^n x^k$. Giả sử tồn tại số nguyên $N \ge 0$ sao cho $S_N, S_{N+1}, \dots$ đều là số hữu tỷ. Chứng minh rằng $S_n$ là số hữu tỷ với mọi $n \ge 0$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.17</span></h3>
+        <p>Cho $n \ge 3$ là số nguyên. Giả sử tồn tại một đa giác đều $n$ cạnh có tất cả các đỉnh mang tọa độ nguyên. Chứng minh rằng $n = 4$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.18</span> (IZHO 2021)</h3>
+        <p>Cho $f \in \mathbb{Q}[X]$ là đa thức bất khả quy bậc $n$. Chứng minh rằng có nhiều nhất $n$ đa thức $g \in \mathbb{Q}[X]$ bậc nhỏ hơn $n$ sao cho $f \mid f \circ g$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.19</span> (IMC 2001)</h3>
+        <p>Cho $k, n$ là các số nguyên dương và $f$ là đa thức bậc $n$ với hệ số trong $\{-1, 0, 1\}$. Giả sử $(X - 1)^k \mid f$ và $\dfrac{p}{\log p} &lt; \dfrac{k}{\log(n + 1)}$ với một số nguyên tố $p$. Chứng minh rằng tất cả các căn bậc $p$ của đơn vị đều là nghiệm của $f$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.20</span> (USA TST 2014)</h3>
+        <p>Cho $N$ là một số nguyên. Chứng minh rằng tồn tại một số nguyên tố $p$ và một phần tử $\alpha \in \mathbb{F}_p^\times$ sao cho quỹ đạo $\{1, \alpha, \alpha^2, \dots\}$ có ít nhất $N$ phần tử và không có tổng, nghĩa là $\alpha^i + \alpha^j \neq \alpha^k$ với mọi $i, j, k$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.21</span></h3>
+        <p>Cho $n \ge 1$ và các số nguyên $n_1, \dots, n_k$. Chứng minh rằng $\left|\cos\dfrac{2\pi n_1}{n} + \dots + \cos\dfrac{2\pi n_k}{n}\right|$ hoặc bằng $0$ hoặc lớn hơn $\dfrac{1}{2(2k)^{n/2}}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.22</span></h3>
+        <p>Cho $\omega_1, \dots, \omega_m$ là các căn bậc $n$ của đơn vị. Chứng minh rằng $|\omega_1 + \dots + \omega_m|$ hoặc bằng $0$ hoặc không nhỏ hơn $m^{-n}$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.23</span></h3>
+        <p>Cho $\alpha \in \overline{\mathbb{Z}}$ là số nguyên đại số không hữu tỷ. Chứng minh rằng chỉ có hữu hạn số nguyên $m$ sao cho $\alpha$ đồng dư với một số nguyên theo modulo $m$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.24</span> (Định lý Kronecker)</h3>
+        <p>Cho $\alpha \in \overline{\mathbb{Z}}$ là một số nguyên đại số khác không sao cho tất cả các liên hợp của nó đều có mô-đun không vượt quá $1$. Chứng minh rằng $\alpha$ là một căn của đơn vị.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.25</span></h3>
+        <p>Xác định tất cả các số nguyên đại số khác không $\alpha \in \overline{\mathbb{Z}}$ sao cho tất cả các liên hợp của nó đều là số thực và có mô-đun không vượt quá $2$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.26</span></h3>
+        <p>Cho $\alpha \in \overline{\mathbb{Q}}$ là một số đại số với các liên hợp $\alpha_1, \dots, \alpha_n$ và $f \in \mathbb{Q}[X]$. Chứng minh rằng $m$ liên hợp của $f(\alpha)$ mỗi cái xuất hiện đúng $\dfrac{n}{m}$ lần trong bộ $f(\alpha_1), \dots, f(\alpha_n)$.</p>
+
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4.27</span></h3>
+        <p>Cho $\alpha_1, \dots, \alpha_m \in \overline{\mathbb{Q}}$ và $f \in \mathbb{Q}[X_1, \dots, X_m]$. Ký hiệu các liên hợp của $\alpha_k$ là $\alpha_k^{(1)}, \dots, \alpha_k^{(n_k)}$. Chứng minh rằng mọi liên hợp của $f(\alpha_1, \dots, \alpha_m)$ đều nằm trong tập</p>
+        $$\left\{ f\big(\alpha_1^{(i_1)}, \dots, \alpha_m^{(i_m)}\big) \;\middle|\; i_k = 1, \dots, n_k \right\}.$$
 
         <p class="exam-end"><b>─── HẾT ───</b></p>
     </div>
