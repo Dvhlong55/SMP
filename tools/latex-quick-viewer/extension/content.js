@@ -423,17 +423,20 @@
                 border-radius: 3px;
             }
 
-            /* --- THANH NHÓM KÝ HIỆU TOÁN CHUẨN SMP LATEX EDITOR --- */
+            /* --- THANH NHÓM KÝ HIỆU TOÁN (MẶC ĐỊNH ẨN — BẤM NÚT Σ ĐỂ MỞ) --- */
             .smp-snippet-toolbar {
-                display: flex;
+                display: none;
                 flex-direction: column;
                 gap: 6px;
                 padding: 8px 12px;
                 background: #141b1e;
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 8px;
-                max-height: 145px;
+                max-height: 155px;
                 overflow-y: auto;
+            }
+            .smp-snippet-toolbar.is-open {
+                display: flex;
             }
             .smp-snip-row {
                 display: flex;
@@ -1072,6 +1075,9 @@
                         <div class="smp-header-actions">
                             <button class="smp-tab-btn" id="smp-btn-tab-compose" title="Soạn Thảo (Live Editor)">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                            </button>
+                            <button class="smp-tab-btn" id="smp-btn-toggle-symbols" title="Ẩn / Hiện bảng tra ký hiệu LaTeX">
+                                <span style="font-family:'Times New Roman',serif;font-size:15px;font-weight:700;line-height:1;">Σ</span>
                             </button>
                             <button class="smp-tab-btn smp-tab-latex" id="smp-btn-tab-translate" title="Biên Dịch & Mã \LaTeX">
                                 <span class="smp-latex-logo"><span class="tex-bs">\</span>L<span class="tex-a">a</span>T<span class="tex-e">e</span>X</span>
@@ -1770,6 +1776,14 @@
      */
     function renderToolbarMath(backdrop) {
         const toolbar = backdrop.querySelector('#smp-snippet-toolbar');
+        const btnToggleSymbols = backdrop.querySelector('#smp-btn-toggle-symbols');
+
+        if (btnToggleSymbols && toolbar) {
+            btnToggleSymbols.addEventListener('click', () => {
+                const isOpen = toolbar.classList.toggle('is-open');
+                btnToggleSymbols.classList.toggle('active', isOpen);
+            });
+        }
         if (toolbar && !toolbar._mathRendered) {
             toolbar._mathRendered = true;
             if (typeof renderMathInElement === 'function') {
@@ -2251,6 +2265,14 @@
         const btnCopyImage = backdrop.querySelector('#smp-btn-copy-image');
         const btnCopyCode = backdrop.querySelector('#smp-btn-copy-code');
         const toolbar = backdrop.querySelector('#smp-snippet-toolbar');
+        const btnToggleSymbols = backdrop.querySelector('#smp-btn-toggle-symbols');
+
+        if (btnToggleSymbols && toolbar) {
+            btnToggleSymbols.addEventListener('click', () => {
+                const isOpen = toolbar.classList.toggle('is-open');
+                btnToggleSymbols.classList.toggle('active', isOpen);
+            });
+        }
 
         function closeModal() {
             backdrop.classList.remove('active');
