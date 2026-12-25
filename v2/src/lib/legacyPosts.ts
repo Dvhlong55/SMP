@@ -4,10 +4,32 @@ import katex from 'katex';
 
 export interface LegacyPost {
   slug: string;
+  postId: string;
   title: string;
   category: string;
+  categoryUrl: string;
   subcategory: string;
+  subcategoryFilter: string;
+  youtubeUrl: string;
+  extraCss: string[];
+  inlineStyle: string;
   renderedHtml: string;
+}
+
+export function rewriteLegacyUrl(url: string): string {
+  if (!url) return '/';
+  let out = url.trim();
+  out = out.replace(/^\/home\.html/i, '/');
+  out = out.replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1');
+  out = out.replace(/^\/(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
+  return out;
+}
+
+export function rewriteHtmlLinks(html: string): string {
+  return html
+    .replace(/href="\/home\.html"/gi, 'href="/"')
+    .replace(/href="\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html([^"]*)"/gi, 'href="/$1$2"')
+    .replace(/href="\/(posts|challenges)\/([^"?#]+?)\.html([^"]*)"/gi, 'href="/$1/$2$3"');
 }
 
 function walkHtml(dir: string, baseDir: string, out: string[] = []): string[] {
@@ -27,17 +49,29 @@ function walkHtml(dir: string, baseDir: string, out: string[] = []): string[] {
 
 function extractPostBody(html: string): string | null {
   const startMatch = html.match(/<div[^>]*id=["']smp-post-content["'][^>]*>/i);
-  if (!startMatch || startMatch.index === undefined) return null;
-  const startIdx = startMatch.index + startMatch[0].length;
-  const bodyEnd = html.search(/<\/body>/i);
-  let slice = bodyEnd > startIdx ? html.slice(startIdx, bodyEnd) : html.slice(startIdx);
-  const lastDiv = slice.lastIndexOf('</div>');
-  if (lastDiv !== -1) slice = slice.slice(0, lastDiv);
-  slice = slice.replace(/<script[\s\S]*?<\/script>/gi, '');
-  return slice.trim();
+  if (startMatch && startMatch.index !== undefined) {
+    const startIdx = startMatch.index + startMatch[0].length;
+    const bodyEnd = html.search(/<\/body>/i);
+    let slice = bodyEnd > startIdx ? html.slice(startIdx, bodyEnd) : html.slice(startIdx);
+    const lastDiv = slice.lastIndexOf('</div>');
+    if (lastDiv !== -1) slice = slice.slice(0, lastDiv);
+    slice = slice.replace(/<script[\s\S]*?<\/script>/gi, '');
+    return slice.trim();
+  }
+  const examMatch = html.match(/<div[^>]*class=["'][^"']*exam-paper[^"']*["'][^>]*>/i);
+  if (examMatch && examMatch.index !== undefined) {
+    const startIdx = examMatch.index + examMatch[0].length;
+    const mainEnd = html.search(/<\/main>/i);
+    let slice = mainEnd > startIdx ? html.slice(startIdx, mainEnd) : html.slice(startIdx);
+    const lastDiv = slice.lastIndexOf('</div>');
+    if (lastDiv !== -1) slice = slice.slice(0, lastDiv);
+    slice = slice.replace(/<script[\s\S]*?<\/script>/gi, '');
+    return slice.trim();
+  }
+  return null;
 }
 
-function prerenderKatex(html: string): string {
+export function prerenderKatex(html: string): string {
   const renderTex = (tex: string, displayMode: boolean) => {
     try {
       return katex.renderToString(tex.trim(), {
@@ -68,30 +102,77 @@ function prerenderKatex(html: string): string {
   return out;
 }
 
-export function loadAllLegacyPosts(): LegacyPost[] {
-  const postsRoot = path.resolve(process.cwd(), '../posts');
-  const files = walkHtml(postsRoot, postsRoot);
+function getMeta(raw: string, name: string): string {
+  const m = raw.match(new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["']([^"']*)["']`, 'i'));
+  return m ? m[1].trim() : '';
+}
+
+function extractExtraCss(raw: string): string[] {
+  const head = raw.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+  const links = Array.from(head.matchAll(/<link[^>]*href=["']([^"']*\/core\/css\/[^"'?]+)(?:\?[^"']*)?["'][^>]*>/gi));
+  const skip = new Set(['shared.css', 'post.css', 'smp-template.css', 'home.css']);
+  const out: string[] = [];
+  for (const m of links) {
+    const href = m[1];
+    const base = path.basename(href);
+    if (!skip.has(base) && !out.includes(href)) {
+      out.push(href.startsWith('/') ? href : `/core/css/${base}`);
+    }
+  }
+  return out;
+}
+
+function extractInlineStyle(raw: string): string {
+  const head = raw.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+  const styles = Array.from(head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi));
+  return styles.map((m) => m[1]).join('\n');
+}
+
+function loadFromDir(dirName: string): LegacyPost[] {
+  const root = path.resolve(process.cwd(), `../${dirName}`);
+  const files = walkHtml(root, root);
   const posts: LegacyPost[] = [];
 
   for (const rel of files) {
-    const fullPath = path.join(postsRoot, rel);
+    const fullPath = path.join(root, rel);
     const raw = fs.readFileSync(fullPath, 'utf-8');
     const body = extractPostBody(raw);
     if (!body) continue;
 
-    const titleMatch = raw.match(/<title>([\s\S]*?)<\/title>/i);
-    const catMatch = raw.match(/<meta\s+name=["']category-name["']\s+content=["']([^"']*)["']/i);
-    const subMatch = raw.match(/<meta\s+name=["']subcategory-name["']\s+content=["']([^"']*)["']/i);
+    const titleRaw = raw.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || rel;
+    const title = titleRaw.replace(/^SMP\s*[—–-]\s*/, '').replace(/\s*[—–-]\s*SMP$/, '').trim();
     const slug = rel.replace(/\.html$/i, '');
+    const postId = getMeta(raw, 'post-id') || slug.replace(/[^a-zA-Z0-9]/g, '');
+    const category = getMeta(raw, 'category-name') || (dirName === 'challenges' ? 'THÁCH THỨC' : 'MATH');
+    const categoryUrl = rewriteLegacyUrl(getMeta(raw, 'category-url') || (dirName === 'challenges' ? '/khampha?filter=phieu-luu' : '/toanhoc'));
+    const subcategory = getMeta(raw, 'subcategory-name');
+    const subcategoryFilter = getMeta(raw, 'subcategory-filter');
+    const youtubeUrl = getMeta(raw, 'youtube-url');
+    const extraCss = extractExtraCss(raw);
+    const inlineStyle = extractInlineStyle(raw);
 
     posts.push({
       slug,
-      title: titleMatch ? titleMatch[1].trim() : slug,
-      category: catMatch ? catMatch[1].trim() : 'Toán học',
-      subcategory: subMatch ? subMatch[1].trim() : '',
-      renderedHtml: prerenderKatex(body),
+      postId,
+      title,
+      category,
+      categoryUrl,
+      subcategory,
+      subcategoryFilter,
+      youtubeUrl,
+      extraCss,
+      inlineStyle,
+      renderedHtml: prerenderKatex(rewriteHtmlLinks(body)),
     });
   }
 
   return posts;
+}
+
+export function loadAllLegacyPosts(): LegacyPost[] {
+  return loadFromDir('posts');
+}
+
+export function loadAllLegacyChallenges(): LegacyPost[] {
+  return loadFromDir('challenges');
 }

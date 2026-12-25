@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeftCategoryRail from '../../components/LeftCategoryRail.astro';
+import PostComments from '../../components/PostComments';
 import { loadAllLegacyPosts, type LegacyPost } from '../../lib/legacyPosts';
 
 export async function getStaticPaths() {
@@ -16,55 +17,118 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const allCss = ['/core/css/post.css', '/core/css/smp-template.css', ...post.extraCss];
+const subHref = post.subcategoryFilter
+  ? `${post.categoryUrl}${post.categoryUrl.includes('?') ? '&' : '?'}filter=${post.subcategoryFilter}`
+  : post.categoryUrl;
 ---
 
-<BaseLayout
-  title={`${post.title} — SMP`}
-  extraCss={['/core/css/post.css', '/core/css/smp-template.css']}
->
+<BaseLayout title={`${post.title} — SMP`} extraCss={allCss}>
+  {post.inlineStyle && <style is:inline set:html={post.inlineStyle}></style>}
+
+  <!-- Exact Main Floating Exit Focus Mode Button -->
+  <button
+    type="button"
+    id="exit-focus-btn"
+    title="Thoát chế độ tập trung"
+    aria-label="Thoát tập trung"
+  >
+    Thoát tập trung ✕
+  </button>
+
   <div class="main-content-layout">
     <LeftCategoryRail />
 
     <div class="main-articles-body">
-      <div class="exam-meta" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.82rem; color:var(--text-muted);">
-          <a href="/toanhoc" class="exam-back-btn" style="color:var(--accent-cyan);">← Toán Học</a>
-          <span class="exam-tag" style="padding:2px 8px; border-radius:4px; border:1px solid var(--border-light); font-size:0.74rem;">{post.category}</span>
-        </div>
+      <div class="exam-meta fade-up" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span class="exam-tag">
+          <a href={post.categoryUrl} style="color: inherit; text-decoration: none;">{post.category}</a>
+          {post.subcategory && (
+            <>
+              {' > '}
+              <a href={subHref} style="color: inherit; text-decoration: none;">{post.subcategory}</a>
+            </>
+          )}
+          {' > '}
+          {post.title}
+        </span>
 
-        <div style="display:inline-flex; align-items:center; gap:4px;">
-          <button type="button" class="topbar-nav-btn" id="smp-focus-btn" title="Chế độ đọc tập trung" aria-label="Chế độ đọc tập trung">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <div style="display: inline-flex; align-items: center; gap: 10px;">
+          <span
+            id="post-view-count"
+            title="Lượt xem"
+            style="font-size: 0.82rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; display: inline-flex; align-items: center; gap: 4px;"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="post-view-num">--</span>
+          </span>
+
+          <button type="button" class="topbar-nav-btn" id="focus-mode-btn" title="Chế độ đọc tập trung" aria-label="Chế độ đọc tập trung" style="width:32px!important;height:32px!important;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </button>
-          <button type="button" class="topbar-nav-btn" id="smp-print-btn" title="In bài viết" aria-label="In bài viết">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+
+          <button type="button" class="topbar-nav-btn" id="save-post-btn" title="Lưu bài viết" aria-label="Lưu bài viết" style="width:32px!important;height:32px!important;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </button>
-          <button type="button" class="topbar-nav-btn" id="smp-share-btn" title="Sao chép liên kết" aria-label="Sao chép liên kết">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+
+          <button type="button" class="topbar-nav-btn" id="smp-print-btn" title="In bài viết" aria-label="In bài viết" style="width:32px!important;height:32px!important;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          </button>
+
+          <button type="button" class="topbar-nav-btn" id="smp-share-btn" title="Sao chép liên kết" aria-label="Sao chép liên kết" style="width:32px!important;height:32px!important;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </button>
         </div>
       </div>
 
-      <article class="exam-paper" set:html={post.html} />
+      <article class="exam-paper" data-post-id={post.postId} data-youtube-url={post.youtubeUrl} set:html={post.renderedHtml} />
+
+      <PostComments client:visible postId={post.postId} />
     </div>
   </div>
 
   <script is:inline>
     (function () {
       function bootPostPage() {
-        var focusBtn = document.getElementById('smp-focus-btn');
+        var focusBtn = document.getElementById('focus-mode-btn');
+        var exitBtn = document.getElementById('exit-focus-btn');
+        function setFocus(on) {
+          document.body.classList.toggle('focus-mode', on);
+          if (focusBtn) focusBtn.classList.toggle('active', on);
+        }
         if (focusBtn && !focusBtn._bound) {
           focusBtn._bound = true;
-          focusBtn.addEventListener('click', function () {
-            document.body.classList.toggle('focus-mode');
-            focusBtn.classList.toggle('active', document.body.classList.contains('focus-mode'));
+          focusBtn.addEventListener('click', function () { setFocus(!document.body.classList.contains('focus-mode')); });
+        }
+        if (exitBtn && !exitBtn._bound) {
+          exitBtn._bound = true;
+          exitBtn.addEventListener('click', function () { setFocus(false); });
+        }
+
+        var saveBtn = document.getElementById('save-post-btn');
+        var paper = document.querySelector('.exam-paper');
+        var postId = paper ? paper.getAttribute('data-post-id') : '';
+        if (saveBtn && postId && !saveBtn._bound) {
+          saveBtn._bound = true;
+          var saved = JSON.parse(localStorage.getItem('smp_saved_posts') || '[]');
+          var isSaved = saved.some(function (s) { return s.id === postId; });
+          saveBtn.classList.toggle('active', isSaved);
+          saveBtn.addEventListener('click', function () {
+            var list = JSON.parse(localStorage.getItem('smp_saved_posts') || '[]');
+            var idx = list.findIndex(function (s) { return s.id === postId; });
+            if (idx >= 0) list.splice(idx, 1);
+            else list.unshift({ id: postId, title: document.title.replace(/\s*—\s*SMP$/, ''), url: window.location.pathname });
+            localStorage.setItem('smp_saved_posts', JSON.stringify(list));
+            saveBtn.classList.toggle('active', idx < 0);
           });
         }
+
         var printBtn = document.getElementById('smp-print-btn');
         if (printBtn && !printBtn._bound) {
           printBtn._bound = true;
           printBtn.addEventListener('click', function () { window.print(); });
         }
+
         var shareBtn = document.getElementById('smp-share-btn');
         if (shareBtn && !shareBtn._bound) {
           shareBtn._bound = true;
@@ -78,8 +142,7 @@ const { post } = Astro.props;
           });
         }
 
-        // Exact auto-generated Table of Contents from layout.js
-        var paper = document.querySelector('.exam-paper');
+        // Auto-generate Table of Contents + optional YouTube Video button (exact layout.js)
         if (!paper || document.getElementById('post-toc-widget')) return;
         var headings = Array.from(paper.querySelectorAll('h2, h3, h4')).filter(function (h) {
           return !h.closest('.header-box') && h.textContent.trim().length > 0;
@@ -91,6 +154,17 @@ const { post } = Astro.props;
         widget.id = 'post-toc-widget';
         widget.className = 'post-toc-widget fade-up';
         widget.setAttribute('aria-label', 'Mục lục bài viết');
+
+        var ytUrl = (paper.getAttribute('data-youtube-url') || '').trim();
+        if (ytUrl) {
+          var videoBtn = document.createElement('a');
+          videoBtn.className = 'post-toc-video-btn';
+          videoBtn.href = ytUrl;
+          videoBtn.target = '_blank';
+          videoBtn.rel = 'noopener noreferrer';
+          videoBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ff0033" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>Video bài giảng</span>';
+          widget.appendChild(videoBtn);
+        }
 
         var toggleBtn = document.createElement('button');
         toggleBtn.type = 'button';

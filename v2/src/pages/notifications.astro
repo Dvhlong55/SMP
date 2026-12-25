@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="SMP — Thông Báo">
+  <div style="max-width: 780px; margin: 20px auto 56px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:12px; border-bottom:1px dashed var(--border-light);">
+      <h1 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin:0;">Thông Báo</h1>
+    </div>
+    <div id="smp-notif-root" style="font-size:0.86rem; color:var(--text-muted); text-align:center; padding:32px; background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px;">
+      Đang tải thông báo...
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      function loadNotifs() {
+        var root = document.getElementById('smp-notif-root');
+        if (!root) return;
+        var tk = localStorage.getItem('smp_access_token');
+        if (!tk) {
+          root.innerHTML = 'Vui lòng <a href="/profile" style="color:var(--accent-cyan);text-decoration:underline;">đăng nhập</a> để xem thông báo của bạn.';
+          return;
+        }
+        fetch('https://smp-backend-kcwn.onrender.com/api/notifications', {
+          headers: { Authorization: 'Bearer ' + tk }
+        })
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (list) {
+            var items = Array.isArray(list) ? list : (list.notifications || []);
+            if (!items.length) { root.textContent = 'Bạn chưa có thông báo nào.'; return; }
+            root.style.textAlign = 'left';
+            root.style.padding = '0';
+            root.style.background = 'transparent';
+            root.style.border = 'none';
+            root.innerHTML = items.map(function (n) {
+              return '<div class="notif-full-card ' + (n.is_read ? '' : 'unread') + '"><div class="notif-full-content"><div class="notif-full-link">' + (n.message || n.content || 'Thông báo mới') + '</div><div class="notif-full-time">' + (n.created_at || '') + '</div></div></div>';
+            }).join('');
+          })
+          .catch(function () { root.textContent = 'Không thể kết nối máy chủ thông báo lúc này.'; });
+      }
+      loadNotifs();
+      document.addEventListener('astro:page-load', loadNotifs);
+    })();
+  </script>
+</BaseLayout>

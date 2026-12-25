@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <title>SMP — LaTeX Quick Viewer</title>
+    <meta name="description" content="Tiện ích biên dịch và soạn thảo công thức LaTeX trực tiếp trên bình luận mạng xã hội">
+
+    <script>
+        (function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();
+    </script>
+
+    <!-- SMP Shared Styles -->
+    <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=99">
+    <!-- Tool Specific CSS -->
+    <link rel="stylesheet" href="/tools/latex-quick-viewer/viewer.css?v=11">
+    <link rel="icon" type="image/png" href="/core/image/favicon.png">
+</head>
+<body>
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+
+        <main>
+            <div class="main-content-layout">
+
+                <aside class="tags-comment-sidebar">
+                    <div id="left-sidebar-placeholder"></div>
+                </aside>
+
+                <div class="main-articles-body">
+
+                    <div class="exam-meta fade-up">
+                        <span class="exam-tag"><a href="/pages/toanhoc.html" style="color: inherit; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">MATH</a> &nbsp;&gt;&nbsp; <a href="/pages/toanhoc.html?filter=tools" style="color: inherit; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Công Cụ</a> &nbsp;&gt;&nbsp; LaTeX Quick Viewer</span>
+                    </div>
+
+                    <!-- Header -->
+                    <div class="latex-hero fade-up" style="margin-bottom: 16px;">
+                        <h1 style="font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--exam-title-color);margin:0;">
+                            LaTeX Quick Viewer
+                        </h1>
+                    </div>
+
+                    <!-- Khối Cài Đặt Tiện Ích -->
+                    <div class="extension-install-card fade-up">
+                        <div class="install-info">
+                            <h3 class="install-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                Cài Đặt Tiện Ích Cho Trình Duyệt
+                            </h3>
+                        </div>
+                        <div class="install-actions">
+                            <a href="/tools/latex-quick-viewer/smp-latex-quick-viewer.zip" download="smp-latex-quick-viewer.zip" class="btn-download-ext" id="btn-download-zip">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                Tải Tiện Ích (.ZIP)
+                            </a>
+                            <button type="button" class="btn-guide-ext" onclick="openGuideModal()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                                Hướng Dẫn Cài Đặt
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Khu Vực Ví Dụ Demo -->
+                    <section class="extension-showcase-section fade-up">
+                        <!-- Bộ chọn tab tinh gọn -->
+                        <div class="showcase-tabs">
+                            <button type="button" class="showcase-tab active" onclick="switchShowcaseTab(0)">Ví dụ 1</button>
+                            <button type="button" class="showcase-tab" onclick="switchShowcaseTab(1)">Ví dụ 2</button>
+                            <button type="button" class="showcase-tab" onclick="switchShowcaseTab(2)">Ví dụ 3</button>
+                        </div>
+
+                        <!-- VÍ DỤ 1 -->
+                        <div class="showcase-panel active" id="showcase-panel-0">
+                            <div class="mock-comment-card">
+                                <pre class="comment-raw-text">Còn bài 4 chưa có lời giải mình đóng góp:
+Ta có MN/(2EF) = MN/AB = NC/AC = CD/(CD+AD) = CD/(CD+EF) =&gt; ĐPCM.
+Và theo định lý Menelaus thì QM/QC = FN/FC = ME/MC = PN/PC.
+Nên MN/PQ = CM/CQ = (CQ-QM)/CQ = (FC-FN)/FC
+Và MN/EF = CN/FC = (FC+FN)/FC
+Nên MN/PQ + MN/EF = 2. Vậy CD = PQ</pre>
+                            </div>
+                            <div class="mock-extension-preview" onclick="openLightbox('/tools/latex-quick-viewer/assets/demo-1.png')">
+                                <img src="/tools/latex-quick-viewer/assets/demo-1.png" alt="Ví dụ 1" class="showcase-img">
+                            </div>
+                        </div>
+
+                        <!-- VÍ DỤ 2 -->
+                        <div class="showcase-panel" id="showcase-panel-1">
+                            <div class="mock-comment-card">
+                                <pre class="comment-raw-text">Câu 5b. Ý tưởng là khi tau^(k)(n) là số lẻ thì tau^(k-1)(n) là số chính phương. Vậy để n thỏa ta cần dãy tau(n), tau^2(n), ... đều chẵn.
+Dùng câu a: tau^(k)(n) &lt; 2\sqrt{tau^(k-1)(n)}&lt;2\sqrt{2}\sqrt[4]{tau^{k-2}(n)} &lt; ... &lt; 4
+Như vậy với mọi n thì tau^(k)(n) phải bằng 2 từ lúc nào đó, vì tau^(k)(n) chẵn.
+Gọi j là giá trị nhỏ nhất để tau^(j)(n)=2, nếu j&gt;2 thì tau^(j-1)(n) = một số nguyên tố khác 2, nên lẻ, khi đó tau^(j-2)(n) là số chính phương =&gt; vô lí. Do đó j&lt;=2 =&gt; truy ngược lại tau(n) = q nguyên tố nào đó =&gt; n = p^{q-1} với p, q nguyên tố. Thử lại thấy thỏa mãn.</pre>
+                            </div>
+                            <div class="mock-extension-preview" onclick="openLightbox('/tools/latex-quick-viewer/assets/demo-2.jpg')">
+                                <img src="/tools/latex-quick-viewer/assets/demo-2.jpg" alt="Ví dụ 2" class="showcase-img">
+                            </div>
+                        </div>
+
+                        <!-- VÍ DỤ 3 -->
+                        <div class="showcase-panel" id="showcase-panel-2">
+                            <div class="mock-comment-card">
+                                <pre class="comment-raw-text">em góp câu 2:
+Bổ đề biên của nghiệm: Nếu z là nghiệm của P(x) thì |z|&lt;1+M với M=max{|ai/an|}.
+Áp dụng vào bài trên ta có 1+căn2 là nghiệm của P nên 1+căn2&lt;1+M suy ra max{|ai|}&gt;|an|căn2&gt;1 suy ra M&gt;=2. Dấu bằng xảy ra chẳng hạn P(x)=x^4-2x^3-x^2</pre>
+                            </div>
+                            <div class="mock-extension-preview" onclick="openLightbox('/tools/latex-quick-viewer/assets/demo-3.jpg')">
+                                <img src="/tools/latex-quick-viewer/assets/demo-3.jpg" alt="Ví dụ 3" class="showcase-img">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Gõ & Chèn LaTeX Trực Tiếp Trên Bình Luận -->
+                    <section class="composer-showcase-section fade-up">
+                        <div class="composer-header">
+                            <h3 class="composer-title">Gõ &amp; Chèn LaTeX Trực Tiếp Trên Bình Luận</h3>
+                            <p class="composer-desc">
+                                Tích hợp công nghệ gõ LaTeX trực tiếp trên comment, tự động gợi ý lệnh thông minh và chèn công thức ngay lập tức mà không cần rời màn hình.
+                            </p>
+                        </div>
+                        <div class="composer-img-wrap" onclick="openLightbox('/tools/latex-quick-viewer/assets/composer-demo.png?v=2')">
+                            <img src="/tools/latex-quick-viewer/assets/composer-demo.png?v=2" alt="Gõ và chèn LaTeX trực tiếp trên comment" class="showcase-img">
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+            <!-- MODAL HƯỚNG DẪN CÀI ĐẶT EXTENSION -->
+            <div class="guide-modal-backdrop" id="guide-modal">
+                <div class="guide-modal">
+                    <div class="guide-header">
+                        <div class="guide-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5ce1e6" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Hướng Dẫn Cài Đặt Tiện Ích (Chrome / Edge / Cốc Cốc / Brave)
+                        </div>
+                        <button class="pane-btn" onclick="closeGuideModal()" style="font-size: 1rem; padding: 2px 8px;">✕</button>
+                    </div>
+
+                    <div class="guide-body">
+                        <div class="guide-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Tải file ZIP và Giải nén</h4>
+                                <p>Bấm nút tải xuống bên dưới để nhận file <span class="step-code">smp-latex-quick-viewer.zip</span>, sau đó nhấp chuột phải chọn <b>Extract All (Giải nén)</b> vào một thư mục trên máy bạn.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Mở trang quản lý Tiện ích trên trình duyệt</h4>
+                                <p>Truy cập vào trang quản lý Extensions:</p>
+                                <p><span class="step-code">chrome://extensions</span> (trên Chrome/Cốc Cốc) hoặc <span class="step-code">edge://extensions</span> (trên MS Edge).</p>
+                                <p>Bật công tắc <b>Developer mode (Chế độ dành cho nhà phát triển)</b> ở góc trên bên phải màn hình.</p>
+                            </div>
+                        </div>
+
+                        <div class="guide-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Load Unpacked (Tải tiện ích đã giải nén)</h4>
+                                <p>Bấm nút <b>Load unpacked (Tải bản mở rộng đã giải nén)</b> ở góc trái &rarr; Chọn thư mục vừa giải nén ở Bước 1.</p>
+                                <p><b>Xong!</b> Bây giờ bạn có thể mở bất kỳ bài viết nào trên Facebook, VOZ hay diễn đàn, bôi đen văn bản toán học &rarr; Bấm <span class="step-code">Alt + Shift + X</span> để mở ngay box dịch công thức!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-footer">
+                        <span style="font-size: 0.78rem; color: var(--text-secondary);">Phím tắt nhanh: <kbd style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">Alt + Shift + X</kbd></span>
+                        <a href="/tools/latex-quick-viewer/smp-latex-quick-viewer.zip" download="smp-latex-quick-viewer.zip" class="btn-download-ext" style="padding: 6px 14px; font-size: 0.8rem;">
+                            Tải File ZIP Ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL PHÓNG TO ẢNH (LIGHTBOX) -->
+            <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
+                <button type="button" class="lightbox-close-btn" onclick="closeLightbox()">&times;</button>
+                <img src="" alt="Full view" class="lightbox-img" id="lightbox-img" onclick="event.stopPropagation()">
+            </div>
+
+            <footer class="site-footer fade-up">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 <span class="footer-brand">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Core SMP Scripts -->
+    <script src="/core/js/sidebar-data.js?v=99"></script>
+    <script src="/core/js/layout.js?v=100"></script>
+    <script src="/core/js/shared.js?v=51"></script>
+
+    <!-- Tool Client Script -->
+    <script src="/tools/latex-quick-viewer/viewer.js?v=10"></script>
+</body>
+</html>

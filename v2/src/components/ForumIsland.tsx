@@ -3,28 +3,55 @@ import { useEffect, useState } from 'react';
 interface ThreadItem {
   id: number | string;
   title: string;
+  content?: string;
   author_username?: string;
   reply_count?: number;
   views?: number;
   category?: string;
+  topic?: string;
+  created_at?: string;
+}
+
+interface ReplyItem {
+  id: number | string;
+  author_username?: string;
+  content?: string;
   created_at?: string;
 }
 
 const API_BASE = 'https://smp-backend-kcwn.onrender.com';
 
-const FILTERS = [
-  { id: 'all', label: 'Tất Cả' },
+const LEVEL_FILTERS = [
+  { id: 'all', label: '∑ Tất Cả' },
   { id: 'unanswered', label: 'Chưa thảo luận' },
-  { id: 'vmo', label: 'VMO' },
-  { id: 'thcs', label: 'THCS' },
-  { id: 'thpt', label: 'THPT' },
+  { id: 'thcs', label: 'ℕ THCS' },
+  { id: 'thpt', label: '△ THPT' },
+  { id: 'vmo', label: 'ℤ VMO' },
+];
+
+const TOPIC_FILTERS = [
+  { id: 'so-hoc', label: 'ℤ Số Học' },
+  { id: 'hinh-hoc', label: '△ Hình Học' },
+  { id: 'dai-so', label: 'x² Đại Số' },
+  { id: 'to-hop', label: 'Cₙᵏ Tổ Hợp' },
+  { id: 'khac', label: 'Khác' },
 ];
 
 export default function ForumIsland() {
   const [threads, setThreads] = useState<ThreadItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [level, setLevel] = useState('all');
+  const [topic, setTopic] = useState('');
+  const [query, setQuery] = useState('');
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [activeThread, setActiveThread] = useState<ThreadItem | null>(null);
+  const [replies, setReplies] = useState<ReplyItem[]>([]);
+  const [replyText, setReplyText] = useState('');
+  const [showCreate, setShowCreate] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newContent, setNewContent] = useState('');
+  const [statusMsg, setStatusMsg] = useState('');
 
   const load = async () => {
     setLoading(true);
@@ -41,52 +68,196 @@ export default function ForumIsland() {
     }
   };
 
-  useEffect(() => {
-    load();
-  }, []);
+  useEffect(() => { load(); }, []);
+
+  const openThread = async (t: ThreadItem) => {
+    setActiveThread(t);
+    setReplies([]);
+    try {
+      const res = await fetch(`${API_BASE}/api/forum/threads/${t.id}`);
+      if (res.ok) {
+        const data = await res.json();
+        setReplies(Array.isArray(data.replies) ? data.replies : []);
+        if (data.thread) setActiveThread(data.thread);
+      }
+    } catch {}
+  };
+
+  const submitReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk) { setStatusMsg('Vui lòng đăng nhập ở trang Hồ sơ để trả lời.'); return; }
+    if (!activeThread || !replyText.trim()) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/forum/threads/${activeThread.id}/replies`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
+        body: JSON.stringify({ content: replyText.trim() }),
+      });
+      if (!res.ok) throw new Error();
+      setReplyText('');
+      openThread(activeThread);
+    } catch {
+      setStatusMsg('Không thể gửi bình luận lúc này.');
+    }
+  };
+
+  const submitThread = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk) { setStatusMsg('Vui lòng đăng nhập ở trang Hồ sơ để tạo chủ đề mới.'); return; }
+    if (!newTitle.trim() || !newContent.trim()) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/forum/threads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
+        body: JSON.stringify({ title: newTitle.trim(), content: newContent.trim(), category: level === 'all' ? 'VMO' : level.toUpperCase() }),
+      });
+      if (!res.ok) throw new Error();
+      setShowCreate(false);
+      setNewTitle('');
+      setNewContent('');
+      load();
+    } catch {
+      setStatusMsg('Không thể tạo chủ đề lúc này.');
+    }
+  };
 
   const filtered = threads.filter((t) => {
-    if (filter === 'unanswered') return (t.reply_count || 0) === 0;
-    if (filter === 'all') return true;
-    return (t.category || '').toLowerCase().includes(filter);
+    if (level === 'unanswered' && (t.reply_count || 0) > 0) return false;
+    if (level !== 'all' && level !== 'unanswered' && !(t.category || '').toLowerCase().includes(level)) return false;
+    if (topic && !(t.topic || t.category || '').toLowerCase().includes(topic)) return false;
+    if (query.trim() && !(t.title || '').toLowerCase().includes(query.trim().toLowerCase())) return false;
+    return true;
   });
+
+  if (activeThread) {
+    return (
+      <div>
+        <button type="button" onClick={() => setActiveThread(null)} style={{ color: 'var(--accent-cyan)', fontSize: '0.88rem', marginBottom: 18 }}>
+          ← Quay lại danh sách chủ đề
+        </button>
+
+        <div className="card" style={{ borderLeft: '3px solid var(--accent-gold)', marginBottom: 18 }}>
+          <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', marginBottom: 8 }}>{activeThread.title}</h2>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 14, paddingBottom: 10, borderBottom: '1px dashed var(--border-light)' }}>
+            <a href={`/user?u=${encodeURIComponent(activeThread.author_username || '')}`} style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>
+              @{activeThread.author_username || 'Ẩn danh'}
+            </a>
+            {activeThread.created_at && <span> · {activeThread.created_at}</span>}
+          </div>
+          <div style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '1.12rem', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
+            {activeThread.content || ''}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 22 }}>
+          {replies.map((r) => (
+            <div key={r.id} className="card" style={{ borderLeft: '3px solid var(--accent-cyan)' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8 }}>
+                <a href={`/user?u=${encodeURIComponent(r.author_username || '')}`} style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
+                  @{r.author_username || 'Ẩn danh'}
+                </a>
+                {r.created_at && <span> · {r.created_at}</span>}
+              </div>
+              <div style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '1.1rem', lineHeight: 1.75, whiteSpace: 'pre-wrap' }}>
+                {r.content || ''}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={submitReply} className="card">
+          <textarea
+            rows={3}
+            value={replyText}
+            onChange={(e) => setReplyText(e.target.value)}
+            placeholder="Viết lời giải hoặc bình luận của bạn (hỗ trợ LaTeX $...$)..."
+            style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.86rem', marginBottom: 10 }}
+          />
+          {statusMsg && <div style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', marginBottom: 8 }}>{statusMsg}</div>}
+          <button type="submit" style={{ padding: '8px 18px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.8rem' }}>
+            Gửi bình luận
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 20 }}>
-        {FILTERS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className={`forum-chip ${filter === f.id ? 'active' : ''}`}
-            onClick={() => setFilter(f.id)}
-          >
-            {f.label}
-          </button>
-        ))}
+      {/* 2-tier filter + Search + Create (+) button */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {LEVEL_FILTERS.map((f) => (
+            <button key={f.id} type="button" className={`forum-chip ${level === f.id ? 'active' : ''}`} onClick={() => setLevel(f.id)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowCreate((s) => !s)}
+          title="Tạo chủ đề mới"
+          style={{ width: 38, height: 38, borderRadius: 8, background: 'var(--accent-cyan)', color: '#fff', fontSize: '1.4rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          +
+        </button>
       </div>
 
-      {loading && (
-        <div style={{ padding: '28px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-          Đang tải danh sách chủ đề...
-        </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14, alignItems: 'center' }}>
+        {TOPIC_FILTERS.map((tf) => (
+          <button
+            key={tf.id}
+            type="button"
+            className={`forum-chip ${topic === tf.id ? 'active' : ''}`}
+            onClick={() => setTopic(topic === tf.id ? '' : tf.id)}
+          >
+            {tf.label}
+          </button>
+        ))}
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Tìm kiếm chủ đề..."
+          style={{ marginLeft: 'auto', minWidth: 200, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--card-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.8rem' }}
+        />
+      </div>
+
+      {showCreate && (
+        <form onSubmit={submitThread} className="card" style={{ marginBottom: 18 }}>
+          <h3 style={{ fontFamily: 'Playfair Display, serif', marginBottom: 10 }}>Tạo chủ đề mới</h3>
+          <input
+            type="text"
+            required
+            placeholder="Tiêu đề bài toán / chủ đề..."
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+            style={{ width: '100%', padding: '9px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', marginBottom: 10, fontFamily: 'inherit' }}
+          />
+          <textarea
+            rows={4}
+            required
+            placeholder="Nội dung chi tiết (hỗ trợ LaTeX $...$)..."
+            value={newContent}
+            onChange={(e) => setNewContent(e.target.value)}
+            style={{ width: '100%', padding: '9px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', marginBottom: 10, fontFamily: 'inherit' }}
+          />
+          {statusMsg && <div style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', marginBottom: 8 }}>{statusMsg}</div>}
+          <div style={{ display: 'flex', gap: 10 }}>
+            <button type="submit" style={{ padding: '8px 16px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.8rem' }}>Đăng bài</button>
+            <button type="button" onClick={() => setShowCreate(false)} style={{ padding: '8px 14px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.8rem' }}>Hủy</button>
+          </div>
+        </form>
       )}
+
+      {loading && <div style={{ padding: '28px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>Đang tải danh sách chủ đề...</div>}
 
       {!loading && error && (
         <div className="card" style={{ textAlign: 'center', padding: 28 }}>
           <p style={{ marginBottom: 14 }}>{error}</p>
-          <button
-            type="button"
-            onClick={load}
-            style={{
-              padding: '7px 16px',
-              borderRadius: 6,
-              border: '1px solid var(--accent-cyan)',
-              color: 'var(--accent-cyan)',
-              fontSize: '0.8rem',
-              margin: '0 auto',
-            }}
-          >
+          <button type="button" onClick={load} style={{ padding: '7px 16px', borderRadius: 6, border: '1px solid var(--accent-cyan)', color: 'var(--accent-cyan)', fontSize: '0.8rem', margin: '0 auto' }}>
             Thử lại
           </button>
         </div>
@@ -94,16 +265,34 @@ export default function ForumIsland() {
 
       {!loading && !error && (
         <div className="thread-list">
-          {filtered.map((t) => (
-            <div key={t.id} className="thread-item">
-              <div className="thread-item-title">{t.title}</div>
-              <div className="thread-item-meta">
-                <span>@{t.author_username || 'Ẩn danh'}</span>
-                <span>{t.reply_count ?? 0} bình luận</span>
-                {t.category && <span>{t.category}</span>}
+          {filtered.map((t) => {
+            const isCol = !!collapsed[String(t.id)];
+            return (
+              <div key={t.id} className={`thread-item ${isCol ? 'is-collapsed' : ''}`} onClick={() => openThread(t)}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <div className="thread-item-title">{t.title}</div>
+                  <button
+                    type="button"
+                    title="Thu gọn / Mở xem nhanh"
+                    onClick={(e) => { e.stopPropagation(); setCollapsed((p) => ({ ...p, [String(t.id)]: !p[String(t.id)] })); }}
+                    style={{ width: 26, height: 26, borderRadius: '50%', border: '1px solid var(--border-light)', color: 'var(--text-muted)', flexShrink: 0 }}
+                  >
+                    {isCol ? '▸' : '▾'}
+                  </button>
+                </div>
+                <div className="thread-item-meta">
+                  <span>@{t.author_username || 'Ẩn danh'}</span>
+                  <span>{t.reply_count ?? 0} bình luận</span>
+                  {t.category && <span>{t.category}</span>}
+                </div>
+                {!isCol && t.content && (
+                  <div style={{ marginTop: 10, padding: '8px 10px', borderTop: '1px dashed var(--border-light)', fontSize: '0.92rem', fontFamily: '"Times New Roman", Times, serif', color: 'var(--text-dark)', maxHeight: 110, overflow: 'hidden' }}>
+                    {t.content.slice(0, 220)}
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

@@ -72,7 +72,7 @@ export default function RankingIsland() {
           const topClass = u.rank === 1 ? 'top1' : u.rank === 2 ? 'top2' : u.rank === 3 ? 'top3' : '';
           const initial = (u.username || '?')[0].toUpperCase();
           return (
-            <div key={u.username} className="rk-row">
+            <a key={u.username} href={`/user?u=${encodeURIComponent(u.username)}`} className="rk-row">
               <div className={`rk-pos ${topClass}`}>#{u.rank}</div>
               <div className="rk-avatar">{initial}</div>
               <div className="rk-name-wrap">
@@ -85,7 +85,7 @@ export default function RankingIsland() {
                 </span>
               </div>
               <div className="rk-pts">{u.points} điểm</div>
-            </div>
+            </a>
           );
         })}
       </div>

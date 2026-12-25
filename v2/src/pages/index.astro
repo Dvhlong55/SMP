@@ -8,26 +8,24 @@ const eqRatio = katex.renderToString('\\dfrac{AD}{BC}', { displayMode: false, th
 const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false, throwOnError: false });
 ---
 
-<BaseLayout title="SMP — Trang Chủ" extraCss={['/core/css/home.css']}>
+<BaseLayout title="SMP — Trang Chủ" extraCss={['/core/css/home.css', '/core/css/mailbox.css']}>
   <div class="main-content-layout">
     <LeftCategoryRail />
 
     <div class="main-articles-body">
-      <!-- Authentic Hero Header + Manim Animated SMP Logo -->
-      <div class="hero-header">
+      <div class="hero-header fade-up" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
         <div style="flex: 1; min-width: 200px;">
-          <h1>Secrets of Mathematical Principles</h1>
+          <h1 style="margin-bottom: 12px;">Secrets of Mathematical Principles</h1>
           <p class="quote">"Pure mathematics is, in its way, the poetry of logical ideas." ~ Albert Einstein</p>
         </div>
         <div style="max-width: 100%; width: 180px; display: flex; justify-content: flex-end; flex-shrink: 0; margin-right: 60px;">
-          <div id="smp-logo-canvas">
+          <div id="smp-logo-canvas" style="position: relative; width: 100%; height: 50px; background-color: transparent; overflow: visible; display: flex; align-items: center; justify-content: center;">
             <div id="smp-logo-center" style="position: relative; width: 0; height: 0;"></div>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Exam Collections Strip -->
-      <div class="mobile-exam-collections">
+      <div class="mobile-exam-collections fade-up">
         <div class="mobile-exam-label">Tuyển tập đề thi:</div>
         <div class="mobile-exam-links">
           <a href="/posts/math/vmo/de-thi-vmo">VMO</a>
@@ -44,39 +42,36 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
         </div>
       </div>
 
-      <!-- Authentic 50/50 Home Grid -->
       <div class="home-challenge-row">
         <!-- Cột Trái: Nổi Bật & 3 Bài Đăng Mới Nhất -->
         <div class="home-posts-column">
           <div class="section-label">Bài Đăng Mới Nhất</div>
 
-          <div class="featured-hero">
+          <div class="featured-hero fade-up">
             <h2>§ SMP Road to VMO: 10 Ngày Cuối Trước Giờ G</h2>
             <p>Chỉ còn chừng 10 ngày nữa là tới VMO rồi. Cùng ôn lại kho đề 2011–2026, thử sức chuỗi Thách Thức mới (mỗi bộ 3 câu) và giữ nhịp với Road2VMO Test.</p>
             <a href="/posts/math/vmo/smp-road-to-vmo-the-final-10-days" class="featured-link">
               Đọc Bài Viết
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-left:3px;" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
 
           <div class="grid-container" style="grid-template-columns: 1fr; gap: 16px;">
-            <div class="card">
+            <div class="card fade-up">
               <div class="card-date">25/12/2026</div>
               <span class="card-tag">Số Học</span>
               <h3>§ Số Đại Số &amp; Đa Thức Tối Tiểu</h3>
               <p>Chuyên đề Số học &amp; Đa thức Olympic VMO: số đại số, số nguyên đại số, đa thức tối tiểu, 6 ví dụ VMO/TST/KHTN có lời giải sơ cấp, 10 bài rèn luyện và phần đọc thêm.</p>
               <a href="/posts/math/vmo/so-dai-so-va-da-thuc-toi-tieu" class="card-link">READ MORE</a>
             </div>
-
-            <div class="card">
+            <div class="card fade-up">
               <div class="card-date">23/12/2026</div>
               <span class="card-tag">Dãy Số</span>
               <h3>§ Các Bài Giải Tích "Non Tool"</h3>
               <p>Tuyển chọn 10 bài toán giải tích và dãy số VMO thuần tư duy (non-tool): giới hạn dãy số, hàm cộng tính, tính liên tục, điểm tụ, phần nguyên và cấp số cộng.</p>
               <a href="/posts/math/vmo/cac-bai-giai-tich-non-tool" class="card-link">READ MORE</a>
             </div>
-
-            <div class="card">
+            <div class="card fade-up">
               <div class="card-date">12/12/2026</div>
               <span class="card-tag">Dãy Số</span>
               <h3>§ Một Số Bài Dãy Chọn Lọc VMO 2026</h3>
@@ -86,14 +81,16 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
           </div>
 
           <div style="margin-top: 16px; text-align: right;">
-            <a href="/toanhoc" class="all-posts-link">Xem tất cả bài viết <span>→</span></a>
+            <a href="/toanhoc" class="all-posts-link" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-cyan); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.5px; transition: all 0.2s;">
+              Xem tất cả bài viết <span>→</span>
+            </a>
           </div>
         </div>
 
         <!-- Cột Phải: Video Giới Thiệu, Thách Thức Mới Nhất & Câu Đố Trong Ngày -->
         <div class="home-challenge-box">
           <div class="section-label">Video Giới Thiệu</div>
-          <div class="home-intro-video">
+          <div class="home-intro-video fade-up">
             <div class="home-intro-video-frame">
               <button
                 type="button"
@@ -109,36 +106,73 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
           </div>
 
           <div class="section-label">Thách Thức Mới Nhất</div>
-          <div class="card" style="margin-bottom: 24px;">
+          <div class="card fade-up" style="margin-bottom: 24px;">
             <div class="card-date">21/12/2026</div>
-            <span class="card-tag" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1);">Phiêu Lưu</span>
+            <span class="card-tag" style="color: #10b981 !important; border-color: rgba(16, 185, 129, 0.4) !important; background: rgba(16, 185, 129, 0.1) !important;">Phiêu Lưu</span>
             <h3>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 6px; margin-top: -3px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
               Thách Thức Số 4 — 2026
             </h3>
             <p>Tuyển tập 5 bài toán chọn lọc: dãy số hội tụ về 2, bài toán đặt trạm cứu hỏa tối ưu (điểm Fermat &amp; Ptolemy), số đại số, dãy số học modulo <Fragment set:html={eqInline('p')} /> và điểm tụ của dãy số.</p>
-            <a href="/forum" class="card-link">CHINH PHỤC NGAY</a>
+            <a href="/challenges/ThachThucKiNaySo42026" class="card-link">CHINH PHỤC NGAY</a>
           </div>
 
           <div class="section-label">Câu Đố Trong Ngày</div>
-          <div class="challenge-card">
-            <div style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 12px;">
+          <div class="challenge-card fade-up">
+            <div class="challenge-header" style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 12px;">
               <span class="card-date" style="margin-bottom: 0; padding-right: 0;">20/12/2026</span>
             </div>
-            <div class="challenge-problem">
+            <div class="challenge-problem" id="challenge-problem">
               <p>
                 Cho tứ giác lồi <Fragment set:html={eqInline('ABCD')} /> có <Fragment set:html={eqInline('AD \\parallel BC')} />. Hai đường chéo <Fragment set:html={eqInline('AC')} /> và <Fragment set:html={eqInline('BD')} /> cắt nhau tại <Fragment set:html={eqInline('E')} />. Điểm <Fragment set:html={eqInline('F')} /> nằm trong tam giác <Fragment set:html={eqInline('BCE')} /> sao cho các bộ bốn điểm <Fragment set:html={eqInline('A, B, E, F')} /> và <Fragment set:html={eqInline('C, D, E, F')} /> đều đồng viên. Đường thẳng qua <Fragment set:html={eqInline('A')} />, song song với <Fragment set:html={eqInline('BD')} />, cắt đường thẳng <Fragment set:html={eqInline('EF')} /> tại <Fragment set:html={eqInline('G')} />. Biết rằng
               </p>
-              <div style="margin: 10px 0; text-align: center;" set:html={eqDisplay} />
+              <div style="margin: 10px 0; text-align: center; font-size: 1.05rem;" set:html={eqDisplay} />
               <p style="margin-top: 10px; font-weight: 500;">
                 Tìm tất cả các giá trị có thể có của <Fragment set:html={eqRatio} />.
               </p>
             </div>
-            <div style="margin-top: 14px;">
-              <a href="/forum" class="challenge-btn-submit">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                <span>Gửi Lời Giải Của Bạn</span>
-              </a>
+
+            <div class="challenge-actions" style="margin-top: 14px;">
+              <button type="button" class="challenge-btn challenge-btn-submit" id="toggle-solution-btn" style="width: 100%; justify-content: center; font-weight: 600; padding: 10px 18px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><path d="M12 5v14M5 12h14"/></svg>
+                <span id="toggle-solution-text">Gửi Lời Giải Của Bạn</span>
+              </button>
+            </div>
+
+            <!-- Exact Main Solution Mailbox Form -->
+            <div id="solution-mailbox-wrap" style="display: none;">
+              <div class="solution-mailbox">
+                <div class="mailbox-header">
+                  <div class="mailbox-header-main">
+                    <div class="mailbox-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </div>
+                    <div class="mailbox-title">Gửi Lời Giải Của Bạn</div>
+                  </div>
+                  <button type="button" class="mailbox-close-btn" id="close-solution-btn" title="Đóng biểu mẫu">✕</button>
+                </div>
+
+                <div class="mailbox-form" id="solution-form">
+                  <input type="hidden" id="sol-problem" value="Câu đố trong ngày: Hình học phẳng — Tỉ số đáy AD/BC" />
+                  <div class="mailbox-field">
+                    <label class="mailbox-label" for="sol-content">Lời giải <span class="req">*</span></label>
+                    <textarea id="sol-content" class="mailbox-textarea" placeholder="Nhập lời giải của bạn... (hỗ trợ LaTeX $...$)"></textarea>
+                  </div>
+                  <div id="sol-status-msg" style="font-size:0.78rem; display:none;"></div>
+                  <div class="mailbox-bottom-bar">
+                    <div>
+                      <label class="mailbox-attach-btn" for="sol-images" title="Đính kèm ảnh / PDF" style="padding: 8px 10px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        <input type="file" id="sol-images" accept="image/*,.pdf" multiple />
+                      </label>
+                      <div class="mailbox-file-names" id="file-names"></div>
+                    </div>
+                    <button type="button" class="mailbox-send-btn" id="sol-send-btn" title="Gửi lời giải" style="padding: 8px 12px;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -146,7 +180,6 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
     </div>
   </div>
 
-  <!-- Exact Manim Animated SMP Logo (1:1 from layout.js) -->
   <script is:inline>
     function runSmpManimLogo() {
       var center = document.getElementById('smp-logo-center');
@@ -154,78 +187,34 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
       center.innerHTML = '';
 
       var UNIT = window.innerWidth < 768 ? 16 : 30;
-      var CR = 0.15;
-      var U = 0.60;
-      var GAP = U * 0.55;
-
+      var CR = 0.15, U = 0.60, GAP = U * 0.55;
       var curTheme = localStorage.getItem('smp-theme') || 'parchment';
-      var CYAN_COLOR = '#4DE8D0';
-      var SHADOW_COLOR = '#1E6B9A';
+      var CYAN_COLOR = '#4DE8D0', SHADOW_COLOR = '#1E6B9A';
       var BLOCK_SHADOW = '0 0 0 1.5px #0b0f19, 0 0 10px rgba(77, 232, 208, 0.25)';
       var dx = 0.13, dy = -0.13;
 
-      if (curTheme === 'parchment') {
-        CYAN_COLOR = '#b93838'; SHADOW_COLOR = '#4a1415';
-        BLOCK_SHADOW = '0 0 0 2px #fbf5e6, 0 3px 8px rgba(60, 20, 20, 0.16)';
-        dx = 0.09; dy = -0.09;
-      } else if (curTheme === 'oxford') {
-        CYAN_COLOR = '#1d4ed8'; SHADOW_COLOR = '#142747';
-        BLOCK_SHADOW = '0 0 0 2px #f5f7fa, 0 3px 8px rgba(20, 39, 71, 0.16)';
-        dx = 0.09; dy = -0.09;
-      } else if (curTheme === 'midnight') {
-        CYAN_COLOR = '#f0c040'; SHADOW_COLOR = '#0e4d7a';
-        BLOCK_SHADOW = '0 0 0 1.5px #0b1220, 0 0 10px rgba(240, 192, 64, 0.25)';
-        dx = 0.12; dy = -0.12;
-      } else if (curTheme === 'botanical') {
-        CYAN_COLOR = '#1f6e52'; SHADOW_COLOR = '#0e2b20';
-        BLOCK_SHADOW = '0 0 0 2px #f6f6f0, 0 3px 8px rgba(22, 40, 32, 0.16)';
-        dx = 0.09; dy = -0.09;
-      } else if (curTheme === 'espresso') {
-        CYAN_COLOR = '#d45b5c'; SHADOW_COLOR = '#571b1c';
-        BLOCK_SHADOW = '0 0 0 1.5px #14100d, 0 0 10px rgba(212, 91, 92, 0.25)';
-        dx = 0.11; dy = -0.11;
-      } else if (curTheme === 'monochrome') {
-        CYAN_COLOR = '#111111'; SHADOW_COLOR = '#555555';
-        BLOCK_SHADOW = '0 0 0 2px #fafafa, 0 2px 6px rgba(0, 0, 0, 0.12)';
-        dx = 0.09; dy = -0.09;
-      } else if (curTheme === 'light') {
-        CYAN_COLOR = '#009eb3'; SHADOW_COLOR = '#08505c';
-        BLOCK_SHADOW = '0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.1)';
-        dx = 0.10; dy = -0.10;
-      }
+      if (curTheme === 'parchment') { CYAN_COLOR = '#b93838'; SHADOW_COLOR = '#4a1415'; BLOCK_SHADOW = '0 0 0 2px #fbf5e6, 0 3px 8px rgba(60, 20, 20, 0.16)'; dx = 0.09; dy = -0.09; }
+      else if (curTheme === 'oxford') { CYAN_COLOR = '#1d4ed8'; SHADOW_COLOR = '#142747'; BLOCK_SHADOW = '0 0 0 2px #f5f7fa, 0 3px 8px rgba(20, 39, 71, 0.16)'; dx = 0.09; dy = -0.09; }
+      else if (curTheme === 'midnight') { CYAN_COLOR = '#f0c040'; SHADOW_COLOR = '#0e4d7a'; BLOCK_SHADOW = '0 0 0 1.5px #0b1220, 0 0 10px rgba(240, 192, 64, 0.25)'; dx = 0.12; dy = -0.12; }
+      else if (curTheme === 'botanical') { CYAN_COLOR = '#1f6e52'; SHADOW_COLOR = '#0e2b20'; BLOCK_SHADOW = '0 0 0 2px #f6f6f0, 0 3px 8px rgba(22, 40, 32, 0.16)'; dx = 0.09; dy = -0.09; }
+      else if (curTheme === 'espresso') { CYAN_COLOR = '#d45b5c'; SHADOW_COLOR = '#571b1c'; BLOCK_SHADOW = '0 0 0 1.5px #14100d, 0 0 10px rgba(212, 91, 92, 0.25)'; dx = 0.11; dy = -0.11; }
+      else if (curTheme === 'monochrome') { CYAN_COLOR = '#111111'; SHADOW_COLOR = '#555555'; BLOCK_SHADOW = '0 0 0 2px #fafafa, 0 2px 6px rgba(0, 0, 0, 0.12)'; dx = 0.09; dy = -0.09; }
+      else if (curTheme === 'light') { CYAN_COLOR = '#009eb3'; SHADOW_COLOR = '#08505c'; BLOCK_SHADOW = '0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.1)'; dx = 0.10; dy = -0.10; }
 
       var webX = function (x) { return x * UNIT; };
       var webY = function (y) { return -y * UNIT; };
       var col_gap = U * 1.15;
-      var c1x = -2.30 * U;
-      var c2x = c1x + col_gap;
-      var c3x = c2x + col_gap;
-      var c4x = c3x + col_gap;
-      var c5x = c4x + col_gap;
-
-      var h1t = U * 2.6, h1b = U * 1.1;
-      var h2t = U * 1.1, h2b = U * 2.6;
-      var h3 = U * 2.2, h4 = U * 4.2, h5 = U * 3.0;
+      var c1x = -2.30 * U, c2x = c1x + col_gap, c3x = c2x + col_gap, c4x = c3x + col_gap, c5x = c4x + col_gap;
+      var h1t = U * 2.6, h1b = U * 1.1, h2t = U * 1.1, h2b = U * 2.6, h3 = U * 2.2, h4 = U * 4.2, h5 = U * 3.0;
       var top_y = 1.60 * U;
-
-      var c1_top_cy = top_y - h1t / 2;
-      var c1_bot_cy = c1_top_cy - h1t / 2 - GAP - h1b / 2;
-      var c2_top_cy = top_y - h2t / 2;
-      var c2_bot_cy = c2_top_cy - h2t / 2 - GAP - h2b / 2;
-      var c3_cy = c2_bot_cy + 0.15 * U;
-      var c4_cy = top_y - h4 / 2 - h2t * 0.1 - U * 0.3;
-      var c5_cy = (c4_cy + h4 / 2) - h5 / 2;
-
+      var c1_top_cy = top_y - h1t / 2, c1_bot_cy = c1_top_cy - h1t / 2 - GAP - h1b / 2;
+      var c2_top_cy = top_y - h2t / 2, c2_bot_cy = c2_top_cy - h2t / 2 - GAP - h2b / 2;
+      var c3_cy = c2_bot_cy + 0.15 * U, c4_cy = top_y - h4 / 2 - h2t * 0.1 - U * 0.3, c5_cy = (c4_cy + h4 / 2) - h5 / 2;
       var specs = [
-        { w: U, h: h1t, cx: c1x, cy: c1_top_cy },
-        { w: U, h: h1b, cx: c1x, cy: c1_bot_cy },
-        { w: U, h: h2t, cx: c2x, cy: c2_top_cy },
-        { w: U, h: h2b, cx: c2x, cy: c2_bot_cy },
-        { w: U, h: h3, cx: c3x, cy: c3_cy },
-        { w: U, h: h4, cx: c4x, cy: c4_cy },
-        { w: U, h: h5, cx: c5x, cy: c5_cy },
+        { w: U, h: h1t, cx: c1x, cy: c1_top_cy }, { w: U, h: h1b, cx: c1x, cy: c1_bot_cy },
+        { w: U, h: h2t, cx: c2x, cy: c2_top_cy }, { w: U, h: h2b, cx: c2x, cy: c2_bot_cy },
+        { w: U, h: h3, cx: c3x, cy: c3_cy }, { w: U, h: h4, cx: c4x, cy: c4_cy }, { w: U, h: h5, cx: c5x, cy: c5_cy },
       ];
-
       var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       specs.forEach(function (s) {
         minX = Math.min(minX, s.cx - s.w / 2, s.cx + dx - s.w / 2);
@@ -233,64 +222,73 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
         minY = Math.min(minY, s.cy - s.h / 2, s.cy + dy - s.h / 2);
         maxY = Math.max(maxY, s.cy + s.h / 2, s.cy + dy + s.h / 2);
       });
-      var offsetX = (minX + maxX) / 2;
-      var offsetY = (minY + maxY) / 2;
+      var offsetX = (minX + maxX) / 2, offsetY = (minY + maxY) / 2;
+      var shadowGroup = document.createElement('div'), logoGroup = document.createElement('div');
+      shadowGroup.style.cssText = logoGroup.style.cssText = 'position:absolute;left:0;top:0;';
+      center.appendChild(shadowGroup); center.appendChild(logoGroup);
 
-      var shadowGroup = document.createElement('div');
-      var logoGroup = document.createElement('div');
-      shadowGroup.style.position = logoGroup.style.position = 'absolute';
-      shadowGroup.style.left = logoGroup.style.left = '0';
-      shadowGroup.style.top = logoGroup.style.top = '0';
-      center.appendChild(shadowGroup);
-      center.appendChild(logoGroup);
-
-      var orbit = 6.2;
-      var N = specs.length;
-      var stagger = 100, fly_time = 650;
-
+      var orbit = 6.2, N = specs.length, stagger = 100, fly_time = 650;
       specs.forEach(function (s, i) {
-        s.cx -= offsetX;
-        s.cy -= offsetY;
-        var finalLeft = webX(s.cx) - (s.w * UNIT) / 2;
-        var finalTop = webY(s.cy) - (s.h * UNIT) / 2;
-
+        s.cx -= offsetX; s.cy -= offsetY;
+        var finalLeft = webX(s.cx) - (s.w * UNIT) / 2, finalTop = webY(s.cy) - (s.h * UNIT) / 2;
         var shadow = document.createElement('div');
         shadow.style.cssText = 'position:absolute;width:' + (s.w * UNIT) + 'px;height:' + (s.h * UNIT) + 'px;background:' + SHADOW_COLOR + ';border-radius:' + (CR * UNIT) + 'px;left:' + (finalLeft + webX(dx)) + 'px;top:' + (finalTop + webY(dy)) + 'px;opacity:0;';
         shadowGroup.appendChild(shadow);
-
         var block = document.createElement('div');
         block.style.cssText = 'position:absolute;width:' + (s.w * UNIT) + 'px;height:' + (s.h * UNIT) + 'px;background:' + CYAN_COLOR + ';border-radius:' + (CR * UNIT) + 'px;box-shadow:' + BLOCK_SHADOW + ';left:' + finalLeft + 'px;top:' + finalTop + 'px;opacity:0;';
         logoGroup.appendChild(block);
-
         var angle = (i / N) * (Math.PI * 2) - Math.PI / 2;
-        var startX = webX(orbit * Math.cos(angle)) - webX(s.cx);
-        var startY = webY(orbit * Math.sin(angle)) - webY(s.cy);
-
-        block.animate(
-          [{ opacity: 0, transform: 'translate(' + startX + 'px,' + startY + 'px)' }, { opacity: 1, transform: 'translate(0,0)' }],
-          { duration: fly_time, delay: i * stagger, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)', fill: 'forwards' }
-        );
-        shadow.animate(
-          [{ opacity: 0, transform: 'translate(' + startX + 'px,' + startY + 'px)' }, { opacity: 0.75, transform: 'translate(0,0)' }],
-          { duration: fly_time, delay: i * stagger, easing: 'cubic-bezier(0.19, 1, 0.22, 1)', fill: 'forwards' }
-        );
+        var startX = webX(orbit * Math.cos(angle)) - webX(s.cx), startY = webY(orbit * Math.sin(angle)) - webY(s.cy);
+        block.animate([{ opacity: 0, transform: 'translate(' + startX + 'px,' + startY + 'px)' }, { opacity: 1, transform: 'translate(0,0)' }], { duration: fly_time, delay: i * stagger, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)', fill: 'forwards' });
+        shadow.animate([{ opacity: 0, transform: 'translate(' + startX + 'px,' + startY + 'px)' }, { opacity: 0.75, transform: 'translate(0,0)' }], { duration: fly_time, delay: i * stagger, easing: 'cubic-bezier(0.19, 1, 0.22, 1)', fill: 'forwards' });
       });
-
       var pulseDelay = (N - 1) * stagger + fly_time + 80;
       var pulseKF = [{ transform: 'scale(1)' }, { transform: 'scale(1.055)', offset: 0.5 }, { transform: 'scale(1)' }];
       logoGroup.animate(pulseKF, { duration: 420, delay: pulseDelay, easing: 'ease-in-out', fill: 'forwards' });
       shadowGroup.animate(pulseKF, { duration: 420, delay: pulseDelay, easing: 'ease-in-out', fill: 'forwards' });
-
       var glow = document.createElement('div');
       glow.style.cssText = 'position:absolute;width:' + (1.6 * UNIT) + 'px;height:' + (1.6 * UNIT) + 'px;left:' + (-0.8 * UNIT) + 'px;top:' + (-0.8 * UNIT) + 'px;border-radius:50%;border:4px solid ' + CYAN_COLOR + ';opacity:0;';
       center.appendChild(glow);
-      glow.animate(
-        [{ transform: 'scale(1)', opacity: 0 }, { transform: 'scale(2.2)', opacity: 0.35, offset: 0.35 }, { transform: 'scale(3.2)', opacity: 0 }],
-        { duration: 650, delay: pulseDelay + 420, easing: 'ease-out', fill: 'forwards' }
-      );
+      glow.animate([{ transform: 'scale(1)', opacity: 0 }, { transform: 'scale(2.2)', opacity: 0.35, offset: 0.35 }, { transform: 'scale(3.2)', opacity: 0 }], { duration: 650, delay: pulseDelay + 420, easing: 'ease-out', fill: 'forwards' });
     }
+
+    function bootHomeMailbox() {
+      var toggleBtn = document.getElementById('toggle-solution-btn');
+      var closeBtn = document.getElementById('close-solution-btn');
+      var box = document.getElementById('solution-mailbox-wrap');
+      var txt = document.getElementById('toggle-solution-text');
+      var fileInp = document.getElementById('sol-images');
+      var fileNames = document.getElementById('file-names');
+      var sendBtn = document.getElementById('sol-send-btn');
+      var statusMsg = document.getElementById('sol-status-msg');
+      if (!toggleBtn || toggleBtn._bound) return;
+      toggleBtn._bound = true;
+
+      function toggle() {
+        if (!box) return;
+        var open = box.style.display === 'none';
+        box.style.display = open ? 'block' : 'none';
+        if (txt) txt.textContent = open ? 'Đóng Biểu Mẫu' : 'Gửi Lời Giải Của Bạn';
+        toggleBtn.classList.toggle('active', open);
+      }
+      toggleBtn.addEventListener('click', toggle);
+      closeBtn?.addEventListener('click', toggle);
+      fileInp?.addEventListener('change', function () {
+        if (fileNames) fileNames.textContent = Array.from(fileInp.files || []).map(function (f) { return f.name; }).join(', ');
+      });
+      sendBtn?.addEventListener('click', function () {
+        var content = (document.getElementById('sol-content')?.value || '').trim();
+        if (!content) {
+          if (statusMsg) { statusMsg.style.display = 'block'; statusMsg.style.color = '#e74c3c'; statusMsg.textContent = 'Vui lòng nhập lời giải trước khi gửi.'; }
+          return;
+        }
+        if (statusMsg) { statusMsg.style.display = 'block'; statusMsg.style.color = 'var(--accent-cyan)'; statusMsg.textContent = 'Đã ghi nhận bản nháp lời giải (đăng nhập tài khoản để gửi trực tiếp về SMP).'; }
+      });
+    }
+
     window.runSmpManimLogo = runSmpManimLogo;
     runSmpManimLogo();
-    document.addEventListener('astro:page-load', runSmpManimLogo);
+    bootHomeMailbox();
+    document.addEventListener('astro:page-load', function () { runSmpManimLogo(); bootHomeMailbox(); });
   </script>
 </BaseLayout>
