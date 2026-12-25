@@ -162,7 +162,7 @@ function loadFromDir(dirName: string): LegacyPost[] {
       youtubeUrl,
       extraCss,
       inlineStyle,
-      renderedHtml: prerenderKatex(rewriteHtmlLinks(body)),
+      renderedHtml: rewriteHtmlLinks(body),
     });
   }
 

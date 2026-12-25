@@ -22,21 +22,23 @@ interface ReplyItem {
   likes?: number;
 }
 
-const API_BASE = 'https://smp-backend-kcwn.onrender.com';
+const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+  ? ''
+  : 'https://smp-backend-kcwn.onrender.com';
 
 const LEVEL_FILTERS = [
-  { id: 'all', label: '∑ Tất Cả' },
+  { id: 'all', label: 'Tất Cả' },
   { id: 'unanswered', label: 'Chưa thảo luận' },
-  { id: 'thcs', label: 'ℕ THCS' },
-  { id: 'thpt', label: '△ THPT' },
-  { id: 'vmo', label: 'ℤ VMO' },
+  { id: 'thcs', label: 'THCS' },
+  { id: 'thpt', label: 'THPT' },
+  { id: 'vmo', label: 'VMO' },
 ];
 
 const TOPIC_FILTERS = [
-  { id: 'so-hoc', label: 'ℤ' },
-  { id: 'hinh-hoc', label: '△' },
-  { id: 'dai-so', label: 'x²' },
-  { id: 'to-hop', label: 'Cₙᵏ' },
+  { id: 'so-hoc', label: 'Số Học' },
+  { id: 'hinh-hoc', label: 'Hình Học' },
+  { id: 'dai-so', label: 'Đại Số' },
+  { id: 'to-hop', label: 'Tổ Hợp' },
   { id: 'khac', label: 'Khác' },
 ];
 

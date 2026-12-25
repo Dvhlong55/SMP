@@ -8,7 +8,9 @@ interface CommentRow {
   created_at?: string;
 }
 
-const API_BASE = 'https://smp-backend-kcwn.onrender.com';
+const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+  ? ''
+  : 'https://smp-backend-kcwn.onrender.com';
 
 export default function PostComments({ postId }: { postId: string }) {
   const [comments, setComments] = useState<CommentRow[]>([]);

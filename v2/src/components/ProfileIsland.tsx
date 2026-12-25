@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 
-const API_BASE = 'https://smp-backend-kcwn.onrender.com';
+const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+  ? ''
+  : 'https://smp-backend-kcwn.onrender.com';
 
 const THEMES = [
   { id: 'parchment', label: 'Hàn Lâm', desc: 'Sách giấy kem & Đỏ son', swatches: ['#fbf5e6', '#ab3334', '#c9933e'] },
@@ -134,6 +136,41 @@ export default function ProfileIsland() {
       setPubMsg('Không thể đồng bộ lên máy chủ lúc này.');
     }
   };
+
+  if (!token) {
+    return (
+      <div style={{ maxWidth: 440, margin: '48px auto 64px', background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 12, padding: '28px 30px' }}>
+        <div style={{ display: 'flex', gap: 18, borderBottom: '1px solid var(--border-light)', marginBottom: 20 }}>
+          <button
+            type="button"
+            onClick={() => { setAuthMode('login'); setAuthMsg(''); }}
+            style={{ padding: '10px 4px', fontSize: '0.86rem', fontWeight: authMode === 'login' ? 700 : 400, color: authMode === 'login' ? 'var(--accent-cyan)' : 'var(--text-muted)', borderBottom: authMode === 'login' ? '2px solid var(--accent-cyan)' : '2px solid transparent', marginBottom: -1 }}
+          >
+            ĐĂNG NHẬP
+          </button>
+          <button
+            type="button"
+            onClick={() => { setAuthMode('register'); setAuthMsg(''); }}
+            style={{ padding: '10px 4px', fontSize: '0.86rem', fontWeight: authMode === 'register' ? 700 : 400, color: authMode === 'register' ? 'var(--accent-cyan)' : 'var(--text-muted)', borderBottom: authMode === 'register' ? '2px solid var(--accent-cyan)' : '2px solid transparent', marginBottom: -1 }}
+          >
+            ĐĂNG KÝ
+          </button>
+        </div>
+
+        <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <input type="text" required placeholder="Tên đăng nhập" value={uInput} onChange={(e) => setUInput(e.target.value)} style={{ padding: '10px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.86rem' }} />
+          {authMode === 'register' && (
+            <input type="email" required placeholder="Email" value={eInput} onChange={(e) => setEInput(e.target.value)} style={{ padding: '10px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.86rem' }} />
+          )}
+          <input type="password" required placeholder="Mật khẩu" value={pInput} onChange={(e) => setPInput(e.target.value)} style={{ padding: '10px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.86rem' }} />
+          {authMsg && <div style={{ fontSize: '0.8rem', color: 'var(--accent-cyan)' }}>{authMsg}</div>}
+          <button type="submit" disabled={authBusy} style={{ marginTop: 4, padding: '10px 16px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.84rem' }}>
+            {authBusy ? 'Đang xử lý...' : (authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản')}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: 860, margin: '0 auto', background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 12, padding: '28px 32px' }}>

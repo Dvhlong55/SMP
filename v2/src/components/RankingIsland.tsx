@@ -7,7 +7,9 @@ interface RankItem {
   streak: number;
 }
 
-const API_BASE = 'https://smp-backend-kcwn.onrender.com';
+const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+  ? ''
+  : 'https://smp-backend-kcwn.onrender.com';
 
 export default function RankingIsland() {
   const [items, setItems] = useState<RankItem[]>([]);

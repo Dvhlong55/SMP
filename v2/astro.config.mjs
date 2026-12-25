@@ -1,18 +1,32 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import remarkMath from 'remark-math';
-import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://smp-math.com',
   integrations: [react()],
-  markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
-  },
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'hover',
+  },
+  vite: {
+    server: {
+      proxy: {
+        '/api': {
+          target: 'https://smp-backend-kcwn.onrender.com',
+          changeOrigin: true,
+          secure: true,
+        },
+      },
+    },
+    preview: {
+      proxy: {
+        '/api': {
+          target: 'https://smp-backend-kcwn.onrender.com',
+          changeOrigin: true,
+          secure: true,
+        },
+      },
+    },
   },
   build: {
     inlineStylesheets: 'auto',
