@@ -103,8 +103,11 @@ html, body {
   gap: 7px;
   padding: 7px 11px;
   border-radius: 10px;
+  background: transparent;
+  border: none;
   color: var(--text-muted);
   text-decoration: none;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -201,7 +204,7 @@ html, body {
     display: none;
   }
   .smp-main {
-    padding: 20px 16px 96px;
+    padding: 20px 16px 128px;
   }
   .smp-mobile-nav {
     position: fixed;

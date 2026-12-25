@@ -4,9 +4,10 @@ title: "SMP v2 — Demo Bài VMO Pre-Rendered Math (0ms)"
 ---
 
 <article class="smp-card smp-prose">
-<p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-top: 0;">
-BUILD-TIME PRE-RENDERED KATEX · 0MS RUNTIME MATHJS
-</p>
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; font-family: var(--font-mono); font-size: 0.75rem;">
+  <a href="/toanhoc" style="color: var(--text-muted); text-decoration: none;">← Kho Toán học</a>
+  <span style="color: var(--accent);">BUILD-TIME PRE-RENDERED KATEX · 0MS MATHJAX RUNTIME</span>
+</div>
 
 # Một Số Bài Toán Dãy Số & Số Học Chọn Lọc
 

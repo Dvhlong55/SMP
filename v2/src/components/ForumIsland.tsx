@@ -14,21 +14,29 @@ const API_BASE = 'https://smp-backend-kcwn.onrender.com';
 export default function ForumIsland() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [filter, setFilter] = useState<'all' | 'unanswered'>('all');
   const [query, setQuery] = useState('');
 
-  useEffect(() => {
-    let alive = true;
+  const loadThreads = () => {
+    setLoading(true);
+    setError('');
     fetch(`${API_BASE}/api/forum/threads?limit=40`)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (alive && Array.isArray(data)) setThreads(data);
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
       })
-      .catch(() => {})
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => { alive = false; };
+      .then((data) => {
+        if (Array.isArray(data)) setThreads(data);
+      })
+      .catch(() => {
+        setError('Không thể kết nối máy chủ Diễn đàn (kiểm tra mạng hoặc CORS local).');
+      })
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadThreads();
   }, []);
 
   const visible = useMemo(() => {
@@ -81,6 +89,11 @@ export default function ForumIsland() {
       {loading ? (
         <div className="smp-card" style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
           Đang tải danh sách chủ đề từ smp-backend...
+        </div>
+      ) : error ? (
+        <div className="smp-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontSize: '0.84rem' }}>
+          <span style={{ color: 'var(--text-muted)' }}>{error}</span>
+          <button type="button" onClick={loadThreads} className="smp-nav-link is-active" style={{ border: '1px solid var(--accent)', cursor: 'pointer' }}>Thử lại</button>
         </div>
       ) : visible.length === 0 ? (
         <div className="smp-card" style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>

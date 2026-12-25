@@ -7,30 +7,70 @@ interface PostItem {
   date?: string;
 }
 
+const CATS = [
+  { id: 'all', label: 'Tất Cả' },
+  { id: 'vmo', label: 'VMO' },
+  { id: 'thcs', label: 'THCS' },
+  { id: 'thpt', label: 'THPT' },
+  { id: 'uni', label: 'Đại Học' },
+];
+
+function detectBucket(p: PostItem): string {
+  const u = (p.url || '').toLowerCase();
+  const c = (p.category || '').toLowerCase();
+  if (u.includes('/vmo/') || c.includes('vmo')) return 'vmo';
+  if (u.includes('/thcs/') || u.includes('chuyen') || c.includes('thcs')) return 'thcs';
+  if (u.includes('/thpt/') || c.includes('thpt')) return 'thpt';
+  if (u.includes('/uni/') || u.includes('/dai-hoc/') || c.includes('đại học') || c.includes('uni')) return 'uni';
+  if (u.includes('/life/') || c.includes('life')) return 'life';
+  return 'other';
+}
+
+function toV2Href(url: string): string {
+  if (!url) return '/toanhoc';
+  return url.replace(/\.html$/i, '');
+}
+
 export default function MathCatalog({ posts }: { posts: PostItem[] }) {
   const [query, setQuery] = useState('');
+  const [cat, setCat] = useState('all');
   const [pageSize, setPageSize] = useState(24);
+
+  const mathPosts = useMemo(() => posts.filter((p) => detectBucket(p) !== 'life'), [posts]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return posts;
-    return posts.filter(
-      (p) =>
-        (p.title || '').toLowerCase().includes(q) ||
-        (p.category || '').toLowerCase().includes(q)
-    );
-  }, [posts, query]);
+    return mathPosts.filter((p) => {
+      if (cat !== 'all' && detectBucket(p) !== cat) return false;
+      if (q && !(p.title || '').toLowerCase().includes(q) && !(p.category || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [mathPosts, cat, query]);
 
   const shown = filtered.slice(0, pageSize);
 
   return (
     <div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+        {CATS.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => { setCat(c.id); setPageSize(24); }}
+            className={`smp-nav-link ${cat === c.id ? 'is-active' : ''}`}
+            style={{ border: '1px solid var(--border-color)', cursor: 'pointer' }}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
       <div style={{ display: 'flex', gap: 10, marginBottom: 18, alignItems: 'center', flexWrap: 'wrap' }}>
         <input
           type="search"
           value={query}
           onChange={(e) => { setQuery(e.target.value); setPageSize(24); }}
-          placeholder={`Tìm trong ${posts.length} bài viết Toán học...`}
+          placeholder={`Tìm trong ${mathPosts.length} bài viết Toán học...`}
           style={{
             flex: 1,
             minWidth: 220,
@@ -52,9 +92,7 @@ export default function MathCatalog({ posts }: { posts: PostItem[] }) {
         {shown.map((p) => (
           <a
             key={p.url}
-            href={`https://smp-math.com${p.url}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={toV2Href(p.url)}
             className="smp-card is-interactive"
             style={{ textDecoration: 'none', color: 'inherit', display: 'block', padding: '16px 18px' }}
           >

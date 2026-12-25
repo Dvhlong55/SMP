@@ -1,7 +1,25 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import MathBgCanvas from '../components/MathBgCanvas.astro';
+import CommandPalette from '../components/CommandPalette';
 import '../styles/tokens.css';
+import fs from 'node:fs';
+import path from 'node:path';
+
+let cmdEntries: Array<{ title: string; url: string; category?: string }> = [
+  { title: 'Trang chủ', url: '/', category: 'Trang' },
+  { title: 'Kho Toán Học', url: '/toanhoc', category: 'Trang' },
+  { title: 'Diễn Đàn Toán Học', url: '/forum', category: 'Trang' },
+  { title: 'Bảng Xếp Hạng (Ranking)', url: '/ranking', category: 'Trang' },
+];
+try {
+  const indexPath = path.resolve(process.cwd(), '../core/data/posts-index.json');
+  const raw = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+  const list = Array.isArray(raw) ? raw : (raw.posts || []);
+  cmdEntries = cmdEntries.concat(
+    list.map((p: any) => ({ title: p.title, url: p.url, category: p.category || 'Toán học' }))
+  );
+} catch {}
 
 interface Props {
   title?: string;
@@ -74,12 +92,16 @@ const navItems = [
         </nav>
       </div>
       <div class="smp-topbar-right">
+        <button type="button" class="smp-icon-btn" title="Tìm kiếm nhanh (Ctrl+K)" aria-label="Tìm kiếm nhanh" onclick="window.dispatchEvent(new CustomEvent('smp-open-cmdk'))">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
         <button type="button" class="smp-icon-btn" id="smp-v2-theme-btn" title="Đổi tông màu (Cổ điển / Sáng / Tối)" aria-label="Đổi tông màu">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
       </div>
     </header>
 
+    <CommandPalette client:idle entries={cmdEntries} />
     <main class="smp-main">
       <slot />
     </main>

@@ -12,19 +12,27 @@ const API_BASE = 'https://smp-backend-kcwn.onrender.com';
 export default function RankingIsland() {
   const [items, setItems] = useState<RankItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const loadRanking = () => {
+    setLoading(true);
+    setError('');
+    fetch(`${API_BASE}/api/users/leaderboard?limit=50`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data.items)) setItems(data.items);
+      })
+      .catch(() => {
+        setError('Không thể tải bảng xếp hạng (kiểm tra mạng hoặc CORS local).');
+      })
+      .finally(() => setLoading(false));
+  };
 
   useEffect(() => {
-    let alive = true;
-    fetch(`${API_BASE}/api/users/leaderboard?limit=50`)
-      .then((r) => (r.ok ? r.json() : { items: [] }))
-      .then((data) => {
-        if (alive && Array.isArray(data.items)) setItems(data.items);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => { alive = false; };
+    loadRanking();
   }, []);
 
   return (
@@ -39,6 +47,11 @@ export default function RankingIsland() {
       <div className="smp-card" style={{ padding: 0, overflow: 'hidden' }}>
         {loading ? (
           <div style={{ padding: 24, color: 'var(--text-muted)', fontSize: '0.84rem' }}>Đang tải bảng xếp hạng...</div>
+        ) : error ? (
+          <div style={{ padding: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontSize: '0.84rem' }}>
+            <span style={{ color: 'var(--text-muted)' }}>{error}</span>
+            <button type="button" onClick={loadRanking} className="smp-nav-link is-active" style={{ border: '1px solid var(--accent)', cursor: 'pointer' }}>Thử lại</button>
+          </div>
         ) : items.length === 0 ? (
           <div style={{ padding: 24, color: 'var(--text-muted)', fontSize: '0.84rem' }}>Chưa có dữ liệu.</div>
         ) : (
