@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-12-25T18:26:54.495Z",
+  "engine": "normalizer.js (v4.0 JS baseline)",
+  "summary": {
+    "totalCases": 60,
+    "totalMathBlocks": 187,
+    "katexParseRate": 100,
+    "katexBlockErrors": 0,
+    "idempotencyRate": 91.67,
+    "zeroDoubleBackslashRate": 100,
+    "patternMatchRate": 83.33,
+    "latencyP50Ms": 0.867,
+    "latencyP95Ms": 2.1
+  },
+  "domainStats": {
+    "geometry": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 9,
+      "patOk": 10
+    },
+    "number_theory": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 8
+    },
+    "algebra": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 9,
+      "patOk": 9
+    },
+    "combinatorics": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 9
+    },
+    "calculus": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 8,
+      "patOk": 6
+    },
+    "edge_cases": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 9,
+      "patOk": 8
+    }
+  },
+  "failures": [
+    {
+      "id": "geo-06",
+      "domain": "geometry",
+      "katexErrors": [],
+      "idempotent": false,
+      "doubleBackslash": null,
+      "missing": [],
+      "forbidden": [],
+      "out1": "Dùng phương tích $\\mathcal{P}_{H/(O)} = R^{2} - OH^{2}$ suy ra $HA \\cdot HD = HB \\cdot HE = HC \\cdot HF$."
+    },
+    {
+      "id": "nt-08",
+      "domain": "number_theory",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\pmod{p}"
+      ],
+      "forbidden": [],
+      "out1": "Theo định lý Wilson: $(p-1)! == -1$ ($mod$ p) khi và chỉ khi $p$ là số nguyên tố."
+    },
+    {
+      "id": "nt-10",
+      "domain": "number_theory",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\neq"
+      ],
+      "forbidden": [],
+      "out1": "Chú ý $2^{2^{n}} + 1$ và $2^{2^{m}} + 1$ nguyên tố cùng nhau với mọi $m \\ne n$ (số Fermat)."
+    },
+    {
+      "id": "alg-03",
+      "domain": "algebra",
+      "katexErrors": [],
+      "idempotent": false,
+      "doubleBackslash": null,
+      "missing": [],
+      "forbidden": [],
+      "out1": "Áp dụng AM-GM cho 3 số dương $a, b, c: \\frac{a+b+c}{3} \\ge \\sqrt{b}ậc$ 3 (abc). Dấu $=$ xảy ra $\\Leftrightarrow a = b = c$."
+    },
+    {
+      "id": "alg-09",
+      "domain": "algebra",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\frac{(a-b)^{2}}{ab}"
+      ],
+      "forbidden": [],
+      "out1": "Biến đổi tương đương: $(a-b)\\frac{^{2}}{ab} + (b-c)\\frac{^{2}}{bc} + (c-a)\\frac{^{2}}{ca} \\ge 0$ (luôn đúng)."
+    },
+    {
+      "id": "comb-07",
+      "domain": "combinatorics",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "(2n)!"
+      ],
+      "forbidden": [],
+      "out1": "Số Catalan thứ $n$ là $C_{n} = (\\frac{1}{n+1}) \\cdot C(2n, n) = (2n)\\frac{!}{(n+1)!n!}$."
+    },
+    {
+      "id": "calc-02",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\int"
+      ],
+      "forbidden": [],
+      "out1": "Tính tích phân $I = int_{0}^{1} (\\frac{x^{2}}{x^{2} + 1}) dx = 1 - \\frac{\\pi}{4}$."
+    },
+    {
+      "id": "calc-03",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": false,
+      "doubleBackslash": null,
+      "missing": [],
+      "forbidden": [],
+      "out1": "Xét dãy số:\n\\begin{cases}$\n$x_{1} = 1 \\\\$\n$x_{n+1} = \\frac{x_{n} + \\frac{2}{x_{n}}}{2} \\\\$\nTa chứng minh được $x_{n} \\ge \\sqrt{2}$ với mọi $n \\ge 2$ và dãy giảm nên hội tụ về $\\sqr"
+    },
+    {
+      "id": "calc-05",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\pi^{2}"
+      ],
+      "forbidden": [],
+      "out1": "Chuỗi điều hòa $\\sum_{n = 1}^\\infty \\frac{1}{n}$ phân kỳ nhưng $\\sum_{n = 1}^\\infty \\frac{1}{n^{2}} = \\frac{p_{i}^{2}}{6}$ hội tụ."
+    },
+    {
+      "id": "calc-07",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\ln"
+      ],
+      "forbidden": [],
+      "out1": "Đạo hàm của hàm hợp: $(f(g(x)))' = f'(g(x)) \\cdot g'(x)$. Đặc biệt $(ln(u))' = \\frac{u'}{u}$."
+    },
+    {
+      "id": "calc-08",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\int"
+      ],
+      "forbidden": [],
+      "out1": "Ta có tích phân Gauss: $int_{-\\infty}^{+\\infty} e^{-x^{2}} dx = \\sqrt{\\pi}$."
+    },
+    {
+      "id": "calc-10",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": false,
+      "doubleBackslash": null,
+      "missing": [],
+      "forbidden": [],
+      "out1": "Hệ phương trình:\n\\begin{cases}$\n$x + y = 5 \\\\$\n$x^{2} + y^{2} = 13 \\\\$\nGiải ra $(x, y) = (2, 3)$ hoặc $(3, 2)$.\n$\\end{cases}"
+    },
+    {
+      "id": "edge-04",
+      "domain": "edge_cases",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\sqrt{a^2 + b^2}"
+      ],
+      "forbidden": [],
+      "out1": "Ta có $\\sqrt{a^{2} + b^{2}} \\ge \\frac{a+b}{\\sqrt{2}}$ với mọi $a, b \\in \\mathbb{R}$."
+    },
+    {
+      "id": "edge-08",
+      "domain": "edge_cases",
+      "katexErrors": [],
+      "idempotent": false,
+      "doubleBackslash": null,
+      "missing": [
+        "https://smp-math.com/posts/math/vmo/test.html"
+      ],
+      "forbidden": [],
+      "out1": "Mình gửi link đề ở $https://smp-math \\cdot \\frac{\\frac{\\frac{\\frac{com}{posts}}{math}}{vmo}}{test} \\cdot html$ nhé, xem câu 3a với $\\frac{x}{y} = \\frac{2}{3}$."
+    }
+  ]
+}

@@ -1827,18 +1827,34 @@
         const backdrop = createModalDom();
 
         currentTranslateRawText = rawText || '';
-        const normalized = window.SMPNormalizer ? 
-            window.SMPNormalizer.normalizeMathText(currentTranslateRawText) : 
-            { cleanLatex: currentTranslateRawText, mathCount: 1 };
-
         const translateView = root.querySelector('#smp-translate-view');
         const rawTextarea = root.querySelector('#smp-raw-textarea');
 
-        if (rawTextarea) {
-            rawTextarea.value = normalized.cleanLatex;
-        }
-        if (translateView) {
-            renderLatexContent(translateView, normalized.cleanLatex);
+        const applyNormalized = (cleanLatex) => {
+            if (rawTextarea) rawTextarea.value = cleanLatex;
+            if (translateView) renderLatexContent(translateView, cleanLatex);
+        };
+
+        // Ưu tiên gọi Rust/WASM Engine chạy trong MV3 Offscreen Document (0 ms lag main thread)
+        if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+            chrome.runtime.sendMessage(
+                { action: 'SMP_NORMALIZE_WASM', text: currentTranslateRawText },
+                (resp) => {
+                    if (!chrome.runtime.lastError && resp && resp.ok && resp.result && typeof resp.result.cleanLatex === 'string') {
+                        applyNormalized(resp.result.cleanLatex);
+                    } else {
+                        const fallback = window.SMPNormalizer
+                            ? window.SMPNormalizer.normalizeMathText(currentTranslateRawText)
+                            : { cleanLatex: currentTranslateRawText };
+                        applyNormalized(fallback.cleanLatex);
+                    }
+                }
+            );
+        } else {
+            const fallback = window.SMPNormalizer
+                ? window.SMPNormalizer.normalizeMathText(currentTranslateRawText)
+                : { cleanLatex: currentTranslateRawText };
+            applyNormalized(fallback.cleanLatex);
         }
 
         switchTab(root, 'translate');
