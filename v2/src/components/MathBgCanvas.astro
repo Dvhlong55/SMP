@@ -1,7 +1,7 @@
 ---
 ---
 <canvas
-  id="smp-v2-bg-canvas"
+  id="smp-math-bg-canvas"
   aria-hidden="true"
   transition:persist="smp-math-bg"
   style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;"
@@ -12,13 +12,15 @@
     if (window.__smpV2BgBooted) return;
     window.__smpV2BgBooted = true;
 
-    const canvas = document.getElementById('smp-v2-bg-canvas');
+    const canvas = document.getElementById('smp-math-bg-canvas');
     if (!canvas || typeof Worker === 'undefined' || !canvas.transferControlToOffscreen) return;
 
+    const ALL_THEMES = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
     const getTheme = () => {
       const cl = document.documentElement.classList;
-      if (cl.contains('dark-mode')) return 'dark';
-      if (cl.contains('parchment-mode')) return 'parchment';
+      for (const t of ALL_THEMES) {
+        if (t !== 'light' && cl.contains(t + '-mode')) return t;
+      }
       return 'light';
     };
 
@@ -32,6 +34,10 @@
     const savedMode = localStorage.getItem('smp-math-bg') === 'false'
       ? 'off'
       : (localStorage.getItem('smp-math-bg-style') || 'constellation');
+
+    if (savedMode !== 'off') {
+      document.documentElement.classList.add('smp-math-bg-on');
+    }
 
     worker.postMessage(
       {
@@ -74,7 +80,11 @@
     window.setSmpV2Bg = (mode) => {
       localStorage.setItem('smp-math-bg', mode === 'off' ? 'false' : 'true');
       if (mode !== 'off') localStorage.setItem('smp-math-bg-style', mode);
+      document.documentElement.classList.toggle('smp-math-bg-on', mode !== 'off');
       worker.postMessage({ type: 'config', mode });
+      document.querySelectorAll('[data-bg-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-bg-mode') === mode);
+      });
     };
   })();
 </script>
