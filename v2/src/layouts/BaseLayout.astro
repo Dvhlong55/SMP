@@ -6,6 +6,18 @@ import '../styles/tokens.css';
 import fs from 'node:fs';
 import path from 'node:path';
 
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SMP — Secrets of Mathematical Principles',
+  description = 'Không gian Toán học Olympic, Diễn đàn thảo luận và WikiMath siêu mượt.',
+} = Astro.props;
+
+const pathNow = Astro.url.pathname;
+
 let cmdEntries: Array<{ title: string; url: string; category?: string }> = [
   { title: 'Trang chủ', url: '/', category: 'Trang' },
   { title: 'Kho Toán Học', url: '/toanhoc', category: 'Trang' },
@@ -20,24 +32,6 @@ try {
     list.map((p: any) => ({ title: p.title, url: p.url, category: p.category || 'Toán học' }))
   );
 } catch {}
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = 'SMP — Secrets of Mathematical Principles',
-  description = 'Không gian Toán học Olympic, Diễn đàn thảo luận và WikiMath siêu mượt.',
-} = Astro.props;
-
-const path = Astro.url.pathname;
-const navItems = [
-  { href: '/', label: 'Trang chủ', match: (p: string) => p === '/' },
-  { href: '/toanhoc', label: 'Toán học', match: (p: string) => p.startsWith('/toanhoc') || p.startsWith('/posts') },
-  { href: '/forum', label: 'Diễn đàn', match: (p: string) => p.startsWith('/forum') },
-  { href: '/ranking', label: 'Ranking', match: (p: string) => p.startsWith('/ranking') },
-];
 ---
 
 <!DOCTYPE html>
@@ -80,43 +74,78 @@ const navItems = [
   <body>
     <MathBgCanvas />
 
+    <!-- Persistent Slide-out Drawer Sidebar (Closed by default) -->
+    <div id="smp-drawer-backdrop" class="smp-drawer-backdrop" transition:persist="smp-drawer-bg"></div>
+    <aside id="smp-drawer" class="smp-drawer" transition:persist="smp-drawer" aria-label="Menu SMP">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <span class="smp-brand" style="margin:0;">SMP</span>
+        <button type="button" class="smp-icon-btn" id="smp-drawer-close" aria-label="Đóng menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <a href="/" class="smp-nav-link" data-drawer-link>Trang chủ</a>
+      <a href="/toanhoc" class="smp-nav-link" data-drawer-link>Kho Toán Học</a>
+      <a href="/forum" class="smp-nav-link" data-drawer-link>Diễn Đàn Toán Học</a>
+      <a href="/ranking" class="smp-nav-link" data-drawer-link>Ranking</a>
+      <div class="smp-rail-divider"></div>
+      <div style="font-size:0.74rem; color:var(--text-muted); padding:0 10px 6px;">Hiệu ứng nền (Web Worker)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; padding:0 6px;">
+        <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);font-size:0.75rem;cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('constellation')">Chòm sao</button>
+        <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);font-size:0.75rem;cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('grid')">Lưới</button>
+        <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);font-size:0.75rem;cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('off')">Tắt</button>
+      </div>
+    </aside>
+
+    <!-- Persistent SMP Iconic Topbar -->
     <header class="smp-topbar" transition:persist="smp-topbar">
       <div class="smp-topbar-left">
+        <button type="button" class="smp-icon-btn" id="smp-drawer-open" title="Mở thanh điều hướng" aria-label="Mở menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
         <a href="/" class="smp-brand">SMP</a>
         <nav class="smp-desktop-nav" aria-label="Điều hướng chính">
-          {navItems.map((item) => (
-            <a href={item.href} class:list={['smp-nav-link', { 'is-active': item.match(path) }]} data-nav-href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          <a href="/" class:list={['smp-icon-btn', { 'is-active': pathNow === '/' }]} data-nav-href="/" title="Trang chủ" aria-label="Trang chủ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </a>
+          <a href="/toanhoc" class:list={['smp-icon-btn', { 'is-active': pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" title="Toán học" aria-label="Toán học">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>
+          </a>
+          <a href="/ranking" class:list={['smp-icon-btn', { 'is-active': pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" title="Bảng xếp hạng (Ranking)" aria-label="Ranking">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </a>
         </nav>
       </div>
+
       <div class="smp-topbar-right">
+        <a href="/forum" class:list={['smp-icon-btn', { 'is-active': pathNow.startsWith('/forum') }]} data-nav-href="/forum" title="Diễn đàn Toán học" aria-label="Diễn đàn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
         <button type="button" class="smp-icon-btn" title="Tìm kiếm nhanh (Ctrl+K)" aria-label="Tìm kiếm nhanh" onclick="window.dispatchEvent(new CustomEvent('smp-open-cmdk'))">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <button type="button" class="smp-icon-btn" id="smp-v2-theme-btn" title="Đổi tông màu (Cổ điển / Sáng / Tối)" aria-label="Đổi tông màu">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
       </div>
     </header>
 
     <CommandPalette client:idle entries={cmdEntries} />
+
     <main class="smp-main">
       <slot />
     </main>
 
     <nav class="smp-mobile-nav" transition:persist="smp-mobile-nav" aria-label="Điều hướng di động">
-      <a href="/" class:list={[{ 'is-active': path === '/' }]} data-nav-href="/" aria-label="Trang chủ">
+      <a href="/" class:list={[{ 'is-active': pathNow === '/' }]} data-nav-href="/" aria-label="Trang chủ">
         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       </a>
-      <a href="/toanhoc" class:list={[{ 'is-active': path.startsWith('/toanhoc') }]} data-nav-href="/toanhoc" aria-label="Toán học">
+      <a href="/toanhoc" class:list={[{ 'is-active': pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" aria-label="Toán học">
         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>
       </a>
-      <a href="/forum" class:list={[{ 'is-active': path.startsWith('/forum') }]} data-nav-href="/forum" aria-label="Diễn đàn">
+      <a href="/forum" class:list={[{ 'is-active': pathNow.startsWith('/forum') }]} data-nav-href="/forum" aria-label="Diễn đàn">
         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </a>
-      <a href="/ranking" class:list={[{ 'is-active': path.startsWith('/ranking') }]} data-nav-href="/ranking" aria-label="Ranking">
+      <a href="/ranking" class:list={[{ 'is-active': pathNow.startsWith('/ranking') }]} data-nav-href="/ranking" aria-label="Ranking">
         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
       </a>
     </nav>
@@ -126,6 +155,19 @@ const navItems = [
         if (window.__smpV2ShellBound) return;
         window.__smpV2ShellBound = true;
 
+        function setDrawer(open) {
+          const d = document.getElementById('smp-drawer');
+          const bg = document.getElementById('smp-drawer-backdrop');
+          if (d) d.classList.toggle('is-open', open);
+          if (bg) bg.classList.toggle('is-open', open);
+        }
+
+        document.getElementById('smp-drawer-open')?.addEventListener('click', () => setDrawer(true));
+        document.getElementById('smp-drawer-close')?.addEventListener('click', () => setDrawer(false));
+        document.getElementById('smp-drawer-backdrop')?.addEventListener('click', () => setDrawer(false));
+        document.querySelectorAll('[data-drawer-link]').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+
         function syncActiveNav() {
           const p = window.location.pathname;
           document.querySelectorAll('[data-nav-href]').forEach((a) => {
@@ -134,7 +176,6 @@ const navItems = [
             a.classList.toggle('is-active', active);
           });
         }
-
         document.addEventListener('astro:page-load', syncActiveNav);
 
         const themeBtn = document.getElementById('smp-v2-theme-btn');
