@@ -1477,9 +1477,6 @@ const AUTH_MODAL_HTML = `
                 <a href="/pages/saved.html" style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--border-light,#2e2e2e); border-radius:6px; color:var(--text-dark,#eee); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:0.82rem;">
                     <span>★</span> Bài Viết Đã Lưu
                 </a>
-                <a href="/pages/nonmath.html" style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--border-light,#2e2e2e); border-radius:6px; color:var(--text-dark,#eee); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:0.82rem;">
-                    <span>✦</span> Chuyên Mục Non Math
-                </a>
             </div>
 
             <button onclick="window.handleLogout()" class="modal-logout-btn">ĐĂNG XUẤT</button>
