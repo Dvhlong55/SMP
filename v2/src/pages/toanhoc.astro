@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import fs from 'node:fs';
 import path from 'node:path';
-import katex from 'katex';
 
 // Read exact main pages/toanhoc.html so every card, tag, date, excerpt, and CSS rule is 100% identical
 const rawHtml = fs.readFileSync(path.resolve(process.cwd(), '../pages/toanhoc.html'), 'utf-8');
@@ -19,7 +18,7 @@ if (gridStart !== -1 && mainEnd !== -1) {
   gridHtml = gridHtml.replace(/href="(\/posts\/[^"]+?)\.html"/gi, 'href="$1"');
 }
 
-const tex = (s: string) => katex.renderToString(s, { displayMode: false, throwOnError: false });
+const tex = (s: string) => `<span class="chip-latex">\\(${s}\\)</span>`;
 
 const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2.5px; margin-right: 4px; display: inline-block;"><circle cx="10" cy="10" r="7.5" stroke="currentColor"/><polygon points="8,2.8 3.8,14.3 16.5,13.8" stroke="currentColor" fill="none"/></svg>`;
 const EXAM_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px; display: inline-block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
@@ -159,6 +158,9 @@ const subtopicsConfig = {
             var iconHtml = item.icon ? '<span class="chip-icon">' + item.icon + '</span>' : '';
             return '<button type="button" class="math-subnav-btn ' + (item.id === currentSubFilter ? 'active' : '') + '" data-subfilter="' + item.id + '">' + iconHtml + '<span class="chip-label">' + item.name + '</span></button>';
           }).join('');
+          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise([subnavBar]).catch(function () {});
+          }
           subnavBar.querySelectorAll('.math-subnav-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
               var newSub = btn.getAttribute('data-subfilter');

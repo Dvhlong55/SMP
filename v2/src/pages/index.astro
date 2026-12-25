@@ -1,11 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeftCategoryRail from '../components/LeftCategoryRail.astro';
-import katex from 'katex';
-
-const eqDisplay = katex.renderToString('AE^2 = EF \\cdot EG.', { displayMode: true, throwOnError: false });
-const eqRatio = katex.renderToString('\\dfrac{AD}{BC}', { displayMode: false, throwOnError: false });
-const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false, throwOnError: false });
 ---
 
 <BaseLayout title="SMP — Trang Chủ" extraCss={['/core/css/home.css', '/core/css/mailbox.css']}>
@@ -108,12 +103,12 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
           <div class="section-label">Thách Thức Mới Nhất</div>
           <div class="card fade-up" style="margin-bottom: 24px;">
             <div class="card-date">21/12/2026</div>
-            <span class="card-tag" style="color: #10b981 !important; border-color: rgba(16, 185, 129, 0.4) !important; background: rgba(16, 185, 129, 0.1) !important;">Phiêu Lưu</span>
+            <span class="card-tag" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1);">Phiêu Lưu</span>
             <h3>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 6px; margin-top: -3px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
               Thách Thức Số 4 — 2026
             </h3>
-            <p>Tuyển tập 5 bài toán chọn lọc: dãy số hội tụ về 2, bài toán đặt trạm cứu hỏa tối ưu (điểm Fermat &amp; Ptolemy), số đại số, dãy số học modulo <Fragment set:html={eqInline('p')} /> và điểm tụ của dãy số.</p>
+            <p>Tuyển tập 5 bài toán chọn lọc: dãy số hội tụ về 2, bài toán đặt trạm cứu hỏa tối ưu (điểm Fermat &amp; Ptolemy), số đại số, dãy số học modulo $p$ và điểm tụ của dãy số.</p>
             <a href="/challenges/ThachThucKiNaySo42026" class="card-link">CHINH PHỤC NGAY</a>
           </div>
 
@@ -123,13 +118,9 @@ const eqInline = (tex: string) => katex.renderToString(tex, { displayMode: false
               <span class="card-date" style="margin-bottom: 0; padding-right: 0;">20/12/2026</span>
             </div>
             <div class="challenge-problem" id="challenge-problem">
-              <p>
-                Cho tứ giác lồi <Fragment set:html={eqInline('ABCD')} /> có <Fragment set:html={eqInline('AD \\parallel BC')} />. Hai đường chéo <Fragment set:html={eqInline('AC')} /> và <Fragment set:html={eqInline('BD')} /> cắt nhau tại <Fragment set:html={eqInline('E')} />. Điểm <Fragment set:html={eqInline('F')} /> nằm trong tam giác <Fragment set:html={eqInline('BCE')} /> sao cho các bộ bốn điểm <Fragment set:html={eqInline('A, B, E, F')} /> và <Fragment set:html={eqInline('C, D, E, F')} /> đều đồng viên. Đường thẳng qua <Fragment set:html={eqInline('A')} />, song song với <Fragment set:html={eqInline('BD')} />, cắt đường thẳng <Fragment set:html={eqInline('EF')} /> tại <Fragment set:html={eqInline('G')} />. Biết rằng
-              </p>
-              <div style="margin: 10px 0; text-align: center; font-size: 1.05rem;" set:html={eqDisplay} />
-              <p style="margin-top: 10px; font-weight: 500;">
-                Tìm tất cả các giá trị có thể có của <Fragment set:html={eqRatio} />.
-              </p>
+              <p>Cho tứ giác lồi $ABCD$ có $AD \parallel BC$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $E$. Điểm $F$ nằm trong tam giác $BCE$ sao cho các bộ bốn điểm $A, B, E, F$ và $C, D, E, F$ đều đồng viên. Đường thẳng qua $A$, song song với $BD$, cắt đường thẳng $EF$ tại $G$. Biết rằng</p>
+              <p style="margin: 10px 0; text-align: center; font-size: 1.05rem;">$$AE^2 = EF \cdot EG.$$</p>
+              <p style="margin-top: 10px; font-weight: 500;">Tìm tất cả các giá trị có thể có của {'$\\dfrac{AD}{BC}$'}.</p>
             </div>
 
             <div class="challenge-actions" style="margin-top: 14px;">

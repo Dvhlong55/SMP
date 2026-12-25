@@ -32,6 +32,12 @@ export default function PostComments({ postId }: { postId: string }) {
 
   useEffect(() => { load(); }, [postId]);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).smpTypesetMath) {
+      setTimeout(() => (window as any).smpTypesetMath(), 30);
+    }
+  }, [comments]);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const tk = localStorage.getItem('smp_access_token');

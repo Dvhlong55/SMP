@@ -32,7 +32,6 @@ export function loadLegacyPage(relPathFromRepoRoot: string, renderMath = true): 
   let mainHtml = mainMatch ? mainMatch[1].trim() : '';
   mainHtml = mainHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
   mainHtml = rewriteHtmlLinks(mainHtml);
-  if (renderMath) mainHtml = prerenderKatex(mainHtml);
 
   return {
     title: titleRaw,

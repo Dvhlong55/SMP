@@ -83,6 +83,12 @@ export default function ForumIsland() {
 
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).smpTypesetMath) {
+      setTimeout(() => (window as any).smpTypesetMath(), 30);
+    }
+  }, [activeThread, replies]);
+
   const openThread = async (t: ThreadItem) => {
     setActiveThread(t);
     setReplies([]);
