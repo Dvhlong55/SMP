@@ -458,6 +458,58 @@
             </div>
         </details>
 
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 6</span> (KHTN 2017)</h3>
+        <p>Xét $\mathcal{A}$ là tập hợp các đa thức $Q(x)$ có hệ số nguyên không âm thỏa mãn $Q(\sqrt[3]{3}) = 2017$. Tìm đa thức $P(x) \in \mathcal{A}$ sao cho $P(1)$ nhận giá trị nhỏ nhất có thể có.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gom các số hạng của $P(\sqrt[3]{3})$ theo số dư của số mũ khi chia cho $3$ thành $A\sqrt[3]{9} + B\sqrt[3]{3} + C = 2017$. Chứng minh bổ đề $A\sqrt[3]{9} + B\sqrt[3]{3} + D = 0$ ($A, B, D \in \mathbb{Q}$) $\implies A = B = D = 0$ để suy ra $P(x) = f(x^3)$ với $f(3) = 2017$. Sau đó dùng <b>biến đổi cục bộ</b> (nếu có hệ số $b_i \ge 3$ thì đổi $3 \cdot 3^i$ thành $1 \cdot 3^{i+1}$) để đưa $f$ về biểu diễn cơ số $3$.</p>
+            </div>
+        </details>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
+            <div class="igo-hint-content">
+                <p><b>Bước 1: Chứng minh bổ đề.</b><br>
+                <i>Bổ đề:</i> Nếu $A, B, D \in \mathbb{Q}$ thỏa mãn $A\sqrt[3]{9} + B\sqrt[3]{3} + D = 0$ thì $A = B = D = 0$.</p>
+                <p><i>Chứng minh:</i> Đặt $t = \sqrt[3]{3}$ ($t^3 = 3$, $\sqrt[3]{9} = t^2$). Giả thiết trở thành $At^2 + Bt + D = 0$. Giả sử phản chứng $(A, B, D) \neq (0, 0, 0)$.</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li><b>Trường hợp 1 ($A = 0$):</b> Ta có $Bt + D = 0$. Nếu $B \neq 0$ thì $\sqrt[3]{3} = -\frac{D}{B} \in \mathbb{Q}$, vô lý vì $x^3 - 3 = 0$ không có nghiệm hữu tỷ. Vậy $B = 0$, kéo theo $D = 0$ (mâu thuẫn).</li>
+                    <li><b>Trường hợp 2 ($A \neq 0$):</b> Chia cả hai vế cho $A$, ta được $t^2 + bt + d = 0$ với $b = \frac{B}{A}, d = \frac{D}{A} \in \mathbb{Q}$. Nhân hai vế với $t$ và thay $t^3 = 3$:
+                    $$bt^2 + dt + 3 = 0.$$
+                    Lấy phương trình này trừ đi $b$ lần phương trình $t^2 + bt + d = 0$ để khử $t^2$:
+                    $$(d - b^2)t + (3 - bd) = 0.$$
+                    Theo Trường hợp 1, suy ra $d = b^2$ và $3 - bd = 0 \implies b^3 = 3$, vô lý vì $b \in \mathbb{Q}$.</li>
+                </ul>
+                <p>Vậy bổ đề được chứng minh.</p>
+
+                <p><b>Bước 2: Loại bỏ các số hạng có số mũ không chia hết cho $3$.</b><br>
+                Viết $P(x) = \sum_{i=0}^{n} a_i x^i \in \mathcal{A}$ với $a_i \in \mathbb{N}$. Khi thay $x = \sqrt[3]{3}$ và gom các số hạng theo số dư của $i$ chia cho $3$:</p>
+                $$P(\sqrt[3]{3}) = A\sqrt[3]{9} + B\sqrt[3]{3} + C,$$
+                <p>với $A = \sum_{i \equiv 2 \pmod 3} a_i$, $B = \sum_{i \equiv 1 \pmod 3} a_i$, $C = \sum_{i \equiv 0 \pmod 3} a_i$ đều là số tự nhiên. Từ $P(\sqrt[3]{3}) = 2017$ ta có $A\sqrt[3]{9} + B\sqrt[3]{3} + (C - 2017) = 0$. Theo bổ đề, $A = B = 0$ và $C = 2017$.</p>
+                <p>Vì $a_i \ge 0$, suy ra $a_i = 0$ với mọi $i$ không chia hết cho $3$. Do đó tồn tại đa thức $f(x) \in \mathbb{N}[x]$ sao cho $P(x) = f(x^3)$.</p>
+
+                <p><b>Bước 3: Tìm $f(x)$ để $P(1) = f(1)$ nhỏ nhất.</b><br>
+                Viết $f(x) = b_m x^m + \dots + b_1 x + b_0$ ($b_i \in \mathbb{N}$). Ta cần tìm $f(x)$ thỏa $f(3) = 2017$ sao cho $f(1) = \sum_{i=0}^{m} b_i$ nhỏ nhất.</p>
+                <p>Xét đa thức $f$ làm $f(1)$ đạt giá trị nhỏ nhất. Nếu tồn tại chỉ số $i$ sao cho $b_i \ge 3$, ta tạo đa thức mới $g(x)$ bằng cách giảm $b_i$ đi $3$ đơn vị và tăng $b_{i+1}$ thêm $1$ đơn vị. Khi đó:</p>
+                <ul style="padding-left: 20px; line-height: 1.85;">
+                    <li>$g(x) \in \mathbb{N}[x]$ và $g(3) = f(3) - 3 \cdot 3^i + 1 \cdot 3^{i+1} = f(3) = 2017$,</li>
+                    <li>$g(1) = f(1) - 3 + 1 = f(1) - 2 &lt; f(1)$, mâu thuẫn với tính nhỏ nhất của $f(1)$.</li>
+                </ul>
+                <p>Do đó $b_i \in \{0, 1, 2\}$ với mọi $i$. Theo tính duy nhất của biểu diễn số nguyên dương trong hệ cơ số $3$:</p>
+                $$2017 = 2 \cdot 3^6 + 2 \cdot 3^5 + 0 \cdot 3^4 + 2 \cdot 3^3 + 2 \cdot 3^2 + 0 \cdot 3^1 + 1 \cdot 3^0.$$
+                <p>Suy ra $f(x) = 2x^6 + 2x^5 + 2x^3 + 2x^2 + 1$. Vậy đa thức cần tìm là</p>
+                $$P(x) = f(x^3) = 2x^{18} + 2x^{15} + 2x^9 + 2x^6 + 1,$$
+                <p>với giá trị nhỏ nhất của $P(1)$ là $2 + 2 + 2 + 2 + 1 = \mathbf{9}$.</p>
+            </div>
+        </details>
+
+        <div class="smp-longnote">
+            <b>Góc thú vị — Local Method (Phương pháp biến đổi cục bộ):</b><br>
+            Ý tưởng ở Bước 3 chính là một ứng dụng kinh điển của <i>Local Method</i> (biến đổi cục bộ tại từng hệ số để tối ưu đại lượng cần tìm). Tổng quát hơn, với mọi số nguyên $k &gt; 1$ và $m \in \mathbb{N}$, nếu $P(x) \in \mathbb{N}[x]$ thỏa $P(k) = m$ và $P(1)$ nhỏ nhất thì mọi hệ số của $P$ đều nằm trong $\{0, 1, \dots, k - 1\}$ — bởi hễ có $a_j \ge k$, ta chỉ cần thay $a_j x^j + a_{j+1} x^{j+1}$ thành $(a_j - k)x^j + (a_{j+1} + 1)x^{j+1}$: giá trị $P(k)$ giữ nguyên nhưng tổng hệ số $P(1)$ giảm ngay $k - 1 &gt; 0$ đơn vị! Khi đó $P(x)$ chính là biểu diễn duy nhất của $m$ trong hệ cơ số $k$.
+        </div>
+
         <h2 class="smp-section-title">§3 Bài Tập Rèn Luyện</h2>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 1</span></h3>
