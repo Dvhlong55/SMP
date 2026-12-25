@@ -96,11 +96,23 @@
             const safeAlt = (altVal || 'Hình minh họa').trim();
             return `<figure class="smp-rich-img-wrap"><img src="${safeUrl}" alt="${safeAlt}" loading="lazy" onclick="window.SMPImageLightbox && window.SMPImageLightbox.open(this.src, this.alt)" title="Bấm để phóng to"></figure>`;
         });
+        const LINK_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:3px;display:inline-block;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
         parsed = parsed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, textVal, urlVal) => {
             const safeUrl = urlVal.trim();
             if (!/^(https?:\/\/|\/)/i.test(safeUrl)) return escapeHTML(textVal);
-            return `<a href="${safeUrl}" target="_blank" rel="noopener" style="color:var(--accent-cyan);text-decoration:underline;font-weight:500;">${textVal.trim()}</a>`;
+            const label = textVal.trim() || 'Link';
+            return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" title="${safeUrl}" style="color:var(--accent-cyan);text-decoration:underline;font-weight:500;">${LINK_ICON_SVG}${label}</a>`;
         });
+
+        // 8.5 Tự động chuyển URL dán trần (http://, https://) thành nhãn gọn "Link" (hover hiện URL gốc)
+        parsed = parsed.split(/(<[^>]+>)/g).map(part => {
+            if (part.startsWith('<')) return part;
+            return part.replace(/(https?:\/\/[^\s<>"')]+)/gi, (rawUrl) => {
+                const cleanUrl = rawUrl.replace(/[.,;:!?]+$/, '');
+                const tail = rawUrl.slice(cleanUrl.length);
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" title="${cleanUrl}" style="color:var(--accent-cyan);text-decoration:underline;font-weight:500;">${LINK_ICON_SVG}Link</a>${tail}`;
+            });
+        }).join('');
 
         // 9. [smp-box]...[/smp-box]
         parsed = parsed.replace(/\[smp-box\]([\s\S]*?)\[\/smp-box\]/g, '<div class="smp-graybox" style="margin: 12px 0 18px;">$1</div>');
@@ -223,7 +235,8 @@
         { icon: 'I', label: 'Chữ in nghiêng (*...*)', keywords: 'italic nghieng', insert: '**', cursorBack: 1 },
         { icon: '>', label: 'Trích dẫn (> )', keywords: 'quote trich dan', insert: '> ', cursorBack: 0 },
         { icon: '•', label: 'Danh sách (- )', keywords: 'list danh sach', insert: '- ', cursorBack: 0 },
-        { icon: '🖼', label: 'Chèn ảnh (tải lên / dán)', keywords: 'anh image hinh photo pic upload', action: 'upload-image' }
+        { icon: '🖼', label: 'Chèn ảnh (tải lên / dán)', keywords: 'anh image hinh photo pic upload', action: 'upload-image' },
+        { icon: '🔗', label: 'Chèn liên kết (Link)', keywords: 'link url lien ket web', action: 'insert-link' }
     ];
 
     // --------------------------------------------------------------------------
@@ -417,6 +430,7 @@
                 <button type="button" class="smp-ft-btn" data-act="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
                 <button type="button" class="smp-ft-btn" data-act="code" title="Mã / Monospace"><span style="font-family:monospace;font-size:0.78rem;">&lt;/&gt;</span></button>
                 <button type="button" class="smp-ft-btn" data-act="math" title="Biến thành công thức LaTeX"><i>$x$</i></button>
+                <button type="button" class="smp-ft-btn" data-act="link" title="Chèn / đặt tên liên kết"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
                 <span class="smp-ft-sep"></span>
                 <button type="button" class="smp-ft-btn" data-act="color-red" title="Màu đỏ nhấn"><span class="smp-ft-color-dot" style="background:#b93838;"></span></button>
                 <button type="button" class="smp-ft-btn" data-act="color-gold" title="Màu vàng đồng"><span class="smp-ft-color-dot" style="background:#c9933e;"></span></button>
@@ -548,12 +562,86 @@
             if (controller.pickImage) controller.pickImage();
             return;
         }
+        if (item.action === 'insert-link') {
+            hideSlashMenu();
+            openSmartLinkModal(controller, { from: fromPos, to: toPos, text: '' });
+            return;
+        }
         controller.replaceRange(fromPos, toPos, item.insert, item.cursorBack);
         hideSlashMenu();
     }
 
+    function openSmartLinkModal(controller, selInfo) {
+        const info = selInfo || (controller.getSelectionInfo ? controller.getSelectionInfo() : { from: 0, to: 0, text: '' });
+        const rawText = (info.text || '').trim();
+        const isRawUrl = /^(https?:\/\/|\/)/i.test(rawText);
+        const initUrl = isRawUrl ? rawText : '';
+        const initLabel = isRawUrl ? 'Link' : (rawText || 'Link');
+
+        const overlay = document.createElement('div');
+        overlay.className = 'smp-confirm-overlay show';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:100700;background:rgba(0,0,0,0.48);display:flex;align-items:center;justify-content:center;padding:18px;';
+        overlay.innerHTML = `
+            <div class="smp-confirm-box" style="width:100%;max-width:400px;background:var(--card-bg,#fff);color:var(--text-dark,#1a1a1a);border:1px solid var(--border-light,#ddd);border-radius:12px;padding:18px;font-family:'JetBrains Mono',monospace;box-shadow:0 16px 40px rgba(0,0,0,0.24);">
+                <h4 style="margin:0 0 12px 0;font-size:0.95rem;">Chèn liên kết</h4>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                        <label style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">Đường dẫn (URL)</label>
+                        <input type="url" id="smp-link-url-input" placeholder="https://..." value="${escapeHTML(initUrl)}" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-light,#ccc);background:transparent;color:inherit;font-family:inherit;font-size:0.82rem;box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">Tên hiển thị (mặc định: Link)</label>
+                        <input type="text" id="smp-link-label-input" placeholder="Link" value="${escapeHTML(initLabel)}" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border-light,#ccc);background:transparent;color:inherit;font-family:inherit;font-size:0.82rem;box-sizing:border-box;">
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                    <button type="button" id="smp-link-cancel" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border-light,#ccc);background:transparent;color:var(--text-muted);font-family:inherit;font-size:0.8rem;cursor:pointer;">Hủy</button>
+                    <button type="button" id="smp-link-ok" style="padding:7px 14px;border-radius:8px;border:1px solid var(--accent-cyan);background:var(--accent-cyan);color:#fff;font-family:inherit;font-size:0.8rem;cursor:pointer;">Chèn</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        const urlIn = overlay.querySelector('#smp-link-url-input');
+        const labelIn = overlay.querySelector('#smp-link-label-input');
+        const close = () => {
+            document.removeEventListener('keydown', onKey);
+            overlay.remove();
+            if (controller.focus) controller.focus();
+        };
+        const submit = () => {
+            let u = (urlIn.value || '').trim();
+            if (!u) {
+                if (window.smpToast) window.smpToast('Vui lòng nhập đường dẫn URL.', 'warn');
+                urlIn.focus();
+                return;
+            }
+            if (!/^(https?:\/\/|\/)/i.test(u)) u = 'https://' + u;
+            const lbl = (labelIn.value || '').trim() || 'Link';
+            const md = `[${lbl}](${u})`;
+            controller.replaceRange(info.from, info.to, md, 0);
+            close();
+        };
+        const onKey = (e) => {
+            if (e.key === 'Escape') close();
+            else if (e.key === 'Enter' && (document.activeElement === urlIn || document.activeElement === labelIn)) {
+                e.preventDefault();
+                submit();
+            }
+        };
+        overlay.querySelector('#smp-link-cancel').addEventListener('click', close);
+        overlay.querySelector('#smp-link-ok').addEventListener('click', submit);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', onKey);
+        setTimeout(() => { (initUrl ? labelIn : urlIn).focus(); (initUrl ? labelIn : urlIn).select(); }, 20);
+    }
+
     function applyFormatAction(controller, act) {
         if (!act) return;
+        if (act === 'link') {
+            hideFloatToolbar();
+            openSmartLinkModal(controller);
+            return;
+        }
         const wrapMap = {
             bold: ['**', '**'],
             italic: ['*', '*'],
@@ -668,6 +756,15 @@
                     cmView.requestMeasure();
                     cmView.focus();
                 } else textarea.focus();
+            },
+            getSelectionInfo() {
+                if (cmView) {
+                    const sel = cmView.state.selection.main;
+                    return { from: sel.from, to: sel.to, text: cmView.state.sliceDoc(sel.from, sel.to) };
+                }
+                const from = textarea.selectionStart || 0;
+                const to = textarea.selectionEnd || 0;
+                return { from, to, text: textarea.value.slice(from, to) };
             },
             wrapSelection(before, after) {
                 if (cmView) {
