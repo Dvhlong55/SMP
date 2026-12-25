@@ -10,4 +10,16 @@ const page = loadLegacyPage('pages/roadmap.html', false);
   <Fragment set:html={page.mainHtml} />
   <script is:inline src="/core/data/roadmap-so-hoc.js?v=12"></script>
   <script is:inline src="/core/js/roadmap.js?v=15"></script>
+  <script is:inline>
+    (function () {
+      function initRoadmap() {
+        var el = document.getElementById('sohoc-roadmap');
+        if (el && window.SMPRoadmap && window.SMP_ROADMAP_SOHOC) {
+          window.SMPRoadmap.render(el, window.SMP_ROADMAP_SOHOC);
+        }
+      }
+      initRoadmap();
+      document.addEventListener('astro:page-load', initRoadmap);
+    })();
+  </script>
 </BaseLayout>
