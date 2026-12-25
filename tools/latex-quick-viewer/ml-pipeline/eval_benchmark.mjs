@@ -34,7 +34,7 @@ const USE_WASM = args.includes('--engine=wasm');
 const WASM_PKG_PATH = path.join(ROOT_DIR, 'engine-rs', 'pkg-node', 'smp_math_engine.js');
 
 const Engine = USE_WASM ? require(WASM_PKG_PATH) : require(NORMALIZER_PATH);
-const ENGINE_LABEL = USE_WASM ? 'smp-math-engine (Rust/WASM v5.0)' : 'normalizer.js (v4.0 JS baseline)';
+const ENGINE_LABEL = USE_WASM ? 'smp-math-engine (Rust/WASM v2.0)' : 'normalizer.js (v1.x JS baseline)';
 const katex = require(KATEX_PATH);
 
 // Extract all math expressions ($...$, $$...$$, \[...\]) from normalized LaTeX
