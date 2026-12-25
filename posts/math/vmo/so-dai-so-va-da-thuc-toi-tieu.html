@@ -190,7 +190,13 @@
         <div class="smp-graybox">
             <b>Tính chất.</b> Tập hợp các số đại số đóng dưới bốn phép tính: nếu $\alpha, \beta \in \overline{\mathbb{Q}}$ thì $\alpha \pm \beta$, $\alpha \cdot \beta$ và $\dfrac{1}{\alpha}$ ($\alpha \neq 0$) đều thuộc $\overline{\mathbb{Q}}$.
         </div>
-        <p style="font-style: italic; color: var(--text-muted); margin-top: -6px;">Ghi chú: Với nghịch đảo, nếu $\alpha \neq 0$ là nghiệm của $a_n x^n + \dots + a_1 x + a_0 = 0$ ($a_0 \neq 0$) thì $\frac{1}{\alpha}$ là nghiệm của đa thức đảo ngược hệ số $a_0 x^n + a_1 x^{n-1} + \dots + a_n = 0$, nên $\frac{1}{\alpha} \in \overline{\mathbb{Q}}$. Còn với tổng, hiệu và tích: từ tính chất ở mục §2.2, luôn tồn tại $M, N \in \mathbb{Z}^+$ sao cho $M\alpha, N\beta \in \overline{\mathbb{Z}}$, kéo theo $MN\alpha, MN\beta \in \overline{\mathbb{Z}}$. Một khi đã chứng minh $\overline{\mathbb{Z}}$ đóng dưới phép cộng và nhân (xem §4.2, dùng định lý cơ bản của đa thức đối xứng), ta có ngay $MN(\alpha \pm \beta) \in \overline{\mathbb{Z}}$ và $MN(\alpha\beta) = (M\alpha)(N\beta) \in \overline{\mathbb{Z}}$, nên $\alpha \pm \beta, \alpha\beta \in \overline{\mathbb{Q}}$! Ngay ở Ví dụ 1 dưới đây, ta sẽ thực hành chứng minh trực tiếp cho một số đại số cụ thể bằng biến đổi sơ cấp.</p>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Chứng minh</summary>
+            <div class="igo-hint-content">
+                <p><i>Nghịch đảo:</i> Nếu $\alpha \neq 0$ là nghiệm của $a_n x^n + \dots + a_1 x + a_0 = 0$ ($a_0 \neq 0$) thì $\frac{1}{\alpha}$ là nghiệm của $a_0 x^n + a_1 x^{n-1} + \dots + a_n = 0$, nên $\frac{1}{\alpha} \in \overline{\mathbb{Q}}$.</p>
+                <p><i>Tổng, hiệu, tích:</i> Theo tính chất ở mục §2.2, luôn tồn tại $M, N \in \mathbb{Z}^+$ để $M\alpha, N\beta \in \overline{\mathbb{Z}}$, kéo theo $MN\alpha, MN\beta \in \overline{\mathbb{Z}}$. Dùng kết quả $\overline{\mathbb{Z}}$ đóng dưới phép cộng và nhân (chứng minh ở §4.2 bằng đa thức đối xứng), ta có $MN(\alpha \pm \beta) \in \overline{\mathbb{Z}}$ và $MN(\alpha\beta) = (M\alpha)(N\beta) \in \overline{\mathbb{Z}}$, suy ra $\alpha \pm \beta, \alpha\beta \in \overline{\mathbb{Q}}$. (Ở Ví dụ 1 bên dưới, ta cũng kiểm tra trực tiếp cho một số đại số cụ thể.)</p>
+            </div>
+        </details>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Ví dụ 1</span></h3>
         <p>Cho $\alpha$ là nghiệm của đa thức $P(x) = x^3 - 3x + 5$. Chứng minh rằng:</p>
@@ -334,24 +340,24 @@
                 $$Q(x) = x^6 P\!\left(\frac{1}{x}\right) = x^6 - 36x^5 + 12x^4 - 6x^3 - 6x^2 + 1 \in \mathbb{Z}[x].$$
                 <p>Đa thức $Q(x)$ monic, hệ số tự do $a_0 = 1 \neq 0$ và thỏa mãn</p>
                 $$|a_5| = 36 &gt; 1 + |a_4| + |a_3| + |a_2| + |a_1| + |a_0| = 1 + 12 + 6 + 6 + 0 + 1 = 26.$$
-                <p>Theo tiêu chuẩn Perron (§1.2), $Q(x)$ bất khả quy trên $\mathbb{Z}[x]$, và do $Q$ monic nên cũng bất khả quy trên $\mathbb{Q}[x]$ (theo Bổ đề Gauss).</p>
+                <p>Theo tiêu chuẩn Perron (§1.2, trong bài này ta thừa nhận không chứng minh), $Q(x)$ bất khả quy trên $\mathbb{Z}[x]$; vì $Q$ monic nên cũng bất khả quy trên $\mathbb{Q}[x]$ (theo Bổ đề Gauss).</p>
                 <p>Suy ra $P(x)$ cũng bất khả quy trên $\mathbb{Q}[x]$: thật vậy, nếu $P(x) = A(x)B(x)$ với $A, B \in \mathbb{Q}[x]$, $\deg A = d_1 \ge 1$, $\deg B = d_2 \ge 1$ ($d_1 + d_2 = 6$), thì</p>
                 $$Q(x) = \left(x^{d_1} A\!\left(\frac{1}{x}\right)\right)\!\left(x^{d_2} B\!\left(\frac{1}{x}\right)\right).$$
                 <p>Vì $A(0)B(0) = P(0) = 1 \neq 0$ nên $A(0) \neq 0$ và $B(0) \neq 0$, kéo theo hai nhân tử vế phải thuộc $\mathbb{Q}[x]$ và vẫn có bậc đúng bằng $d_1, d_2 \ge 1$, mâu thuẫn với tính bất khả quy của $Q(x)$.</p>
                 <p>Vậy đa thức tối tiểu của $\gamma = \sqrt{2} + \sqrt[3]{3}$ là</p>
                 $$P_\gamma(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1.$$
+            </div>
+        </details>
 
-                <details class="igo-hint-clean" style="margin-top: 12px;">
-                    <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Cách 2 (Sơ cấp, không dùng Perron)</summary>
-                    <div class="igo-hint-content">
-                        <p>Với mỗi cặp $s \in \{1, -1\}$, $k \in \{0, 1, 2\}$ và $\omega = e^{2\pi i/3} = \dfrac{-1 + i\sqrt{3}}{2}$, đặt $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$. Ta có $(r_{s,k} - s\sqrt{2})^3 = 3$, lập luận y hệt trên (vì $s^2 = 1$) suy ra $P(r_{s, k}) = 0$. Hơn nữa, $6$ số phức này đôi một phân biệt (so sánh phần ảo suy ra $k$ bằng nhau, do $0, \frac{\sqrt{3}}{2}, -\frac{\sqrt{3}}{2}$ khác nhau; sau đó so sánh phần thực suy ra $s$ bằng nhau). Do $\deg P = 6$, chúng là toàn bộ $6$ nghiệm phức (cũng là các ứng viên liên hợp) của $P(x)$.</p>
-                        <p>Giả sử $Q(x) \in \mathbb{Q}[x]$ là một nhân tử khác hằng của $P(x)$ có bậc $d$ ($1 \le d \le 6$), với tập nghiệm là tập con $T$ gồm đúng $d$ phần tử của $\{r_{s, k}\}$. Gọi $a, b$ là số phần tử của $T$ ứng với $s = +1, -1$ ($a + b = d$), và $c_0, c_1, c_2$ là số phần tử của $T$ ứng với $k = 0, 1, 2$ ($c_0 + c_1 + c_2 = d$).</p>
-                        <p>Theo định lý Viète, tổng các nghiệm của $Q(x)$ là số hữu tỷ:</p>
-                        $$S = \sum_{r_{s, k} \in T} r_{s, k} = (a - b)\sqrt{2} + \left(c_0 - \frac{c_1 + c_2}{2}\right)\sqrt[3]{3} + i\,\frac{\sqrt{3}}{2}(c_1 - c_2)\sqrt[3]{3} \in \mathbb{Q}.$$
-                        <p>Cho phần ảo bằng $0$ được $c_1 = c_2$, suy ra $(a - b)\sqrt{2} + (c_0 - c_1)\sqrt[3]{3} = S \in \mathbb{Q}$. Dễ chứng minh nếu $u, v, w \in \mathbb{Q}$ thỏa $u\sqrt{2} + v\sqrt[3]{3} = w$ thì $u = v = 0$ (nếu $v = 0$ thì hiển nhiên; nếu $v \neq 0$, lập phương $v\sqrt[3]{3} = w - u\sqrt{2}$ được $3v^3 = (w^3 + 6wu^2) - u(3w^2 + 2u^2)\sqrt{2}$: với $u \neq 0$ thì $3w^2 + 2u^2 &gt; 0$ nên $\sqrt{2} \in \mathbb{Q}$, vô lý; với $u = 0$ thì $\sqrt[3]{3} \in \mathbb{Q}$, cũng vô lý).</p>
-                        <p>Do đó $a = b$ và $c_0 = c_1 = c_2$, kéo theo $2 \mid d$ và $3 \mid d$, tức $6 \mid d$. Vì $1 \le d \le 6$ nên $d = 6$, suy ra $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
-                    </div>
-                </details>
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải — Cách 2 (không dùng Perron)</summary>
+            <div class="igo-hint-content">
+                <p>Với mỗi cặp $s \in \{1, -1\}$, $k \in \{0, 1, 2\}$ và $\omega = e^{2\pi i/3} = \dfrac{-1 + i\sqrt{3}}{2}$, đặt $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$. Ta có $(r_{s,k} - s\sqrt{2})^3 = 3$, lập luận như trên (vì $s^2 = 1$) suy ra $P(r_{s, k}) = 0$. Hơn nữa, $6$ số phức này đôi một phân biệt (so sánh phần ảo suy ra $k$ bằng nhau, do $0, \frac{\sqrt{3}}{2}, -\frac{\sqrt{3}}{2}$ khác nhau; sau đó so sánh phần thực suy ra $s$ bằng nhau). Do $\deg P = 6$, chúng là toàn bộ $6$ nghiệm phức của $P(x)$.</p>
+                <p>Giả sử $Q(x) \in \mathbb{Q}[x]$ là một nhân tử khác hằng của $P(x)$ có bậc $d$ ($1 \le d \le 6$), với tập nghiệm là tập con $T$ gồm đúng $d$ phần tử của $\{r_{s, k}\}$. Gọi $a, b$ là số phần tử của $T$ ứng với $s = +1, -1$ ($a + b = d$), và $c_0, c_1, c_2$ là số phần tử của $T$ ứng với $k = 0, 1, 2$ ($c_0 + c_1 + c_2 = d$).</p>
+                <p>Theo định lý Viète, tổng các nghiệm của $Q(x)$ là số hữu tỷ:</p>
+                $$S = \sum_{r_{s, k} \in T} r_{s, k} = (a - b)\sqrt{2} + \left(c_0 - \frac{c_1 + c_2}{2}\right)\sqrt[3]{3} + i\,\frac{\sqrt{3}}{2}(c_1 - c_2)\sqrt[3]{3} \in \mathbb{Q}.$$
+                <p>Cho phần ảo bằng $0$ được $c_1 = c_2$, suy ra $(a - b)\sqrt{2} + (c_0 - c_1)\sqrt[3]{3} = S \in \mathbb{Q}$. Dễ chứng minh nếu $u, v, w \in \mathbb{Q}$ thỏa $u\sqrt{2} + v\sqrt[3]{3} = w$ thì $u = v = 0$ (nếu $v = 0$ thì hiển nhiên; nếu $v \neq 0$, lập phương $v\sqrt[3]{3} = w - u\sqrt{2}$ được $3v^3 = (w^3 + 6wu^2) - u(3w^2 + 2u^2)\sqrt{2}$: với $u \neq 0$ thì $3w^2 + 2u^2 &gt; 0$ nên $\sqrt{2} \in \mathbb{Q}$, vô lý; với $u = 0$ thì $\sqrt[3]{3} \in \mathbb{Q}$, cũng vô lý).</p>
+                <p>Do đó $a = b$ và $c_0 = c_1 = c_2$, kéo theo $2 \mid d$ và $3 \mid d$, tức $6 \mid d$. Vì $1 \le d \le 6$ nên $d = 6$, suy ra $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
             </div>
         </details>
 
@@ -401,7 +407,7 @@
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
-                <p>Tìm đa thức tối tiểu của $\alpha$: $P_\alpha(x) = x^2 + x - 5$. Viết $f(x) - 2015 = (x^2 + x - 5)q(x)$ với $q(x) \in \mathbb{Z}[x]$. Ở ý 1 thay $x = 1$. Ở ý 2, để cực tiểu hóa $f(1) = 2015 - 3q(1)$, ta cần cực đại hóa $q(1)$ từ điều kiện $c_i = \delta_i + q_{i-2} + q_{i-1} - 5q_i \ge 0$.</p>
+                <p>Tìm đa thức tối tiểu của $\alpha$: $P_\alpha(x) = x^2 + x - 5$. Để làm nhỏ tổng hệ số, ta có thể thay $5\alpha^i$ bằng $\alpha^{i+1} + \alpha^{i+2}$ (tổng giảm $3$). Ngoài ra, nếu viết $f(x) - 2015 = (x^2 + x - 5)q(x)$ với $q(x) \in \mathbb{Z}[x]$ thì ở ý 1 chỉ cần thay $x = 1$, còn ở ý 2 đồng nhất hệ số được $c_i = \delta_i + q_{i-2} + q_{i-1} - 5q_i \ge 0$ (với $\delta_0 = 2015$ và $\delta_i = 0$ khi $i \ge 1$).</p>
             </div>
         </details>
 
@@ -415,35 +421,87 @@
                 <p><b>1.</b> Thay $x = 1$ vào đẳng thức trên:</p>
                 $$f(1) - 2015 = -3 q(1) \implies c_0 + c_1 + \dots + c_n \equiv 2015 \equiv 2 \pmod 3.$$
 
-                <p><b>2.</b> Từ $f(1) = 2015 - 3q(1)$, để $f(1)$ nhỏ nhất ta cần $q(1) = \sum_{k=0}^{m} q_k$ lớn nhất. Quy ước $q_k = 0$ với $k &lt; 0$ hoặc $k &gt; m$, đồng nhất hệ số của $x^i$ trong $f(x) = 2015 + (x^2 + x - 5)q(x)$:</p>
-                $$c_0 = 2015 - 5q_0 \ge 0, \qquad c_i = q_{i-2} + q_{i-1} - 5q_i \ge 0 \quad (\forall i \ge 1).$$
-                <p>Từ đó ta chặn trên lần lượt từng hệ số $q_i$:</p>
-                <ul style="padding-left: 20px; line-height: 1.85;">
-                    <li>$5q_0 \le 2015 \implies q_0 \le 403$,</li>
-                    <li>$5q_1 \le q_0 \le 403 \implies q_1 \le 80$,</li>
-                    <li>$5q_2 \le q_1 + q_0 \le 483 \implies q_2 \le 96$,</li>
-                    <li>$5q_3 \le q_2 + q_1 \le 176 \implies q_3 \le 35$,</li>
-                    <li>$5q_4 \le q_3 + q_2 \le 131 \implies q_4 \le 26$,</li>
-                    <li>$5q_5 \le q_4 + q_3 \le 61 \implies q_5 \le 12$,</li>
-                    <li>$5q_6 \le q_5 + q_4 \le 38 \implies q_6 \le 7$,</li>
-                    <li>$5q_7 \le q_6 + q_5 \le 19 \implies q_7 \le 3$,</li>
-                    <li>$5q_8 \le q_7 + q_6 \le 10 \implies q_8 \le 2$,</li>
-                    <li>$5q_9 \le q_8 + q_7 \le 5 \implies q_9 \le 1$,</li>
-                    <li>$5q_{10} \le q_9 + q_8 \le 3 \implies q_{10} \le 0$,</li>
-                    <li>$5q_{11} \le q_{10} + q_9 \le 1 \implies q_{11} \le 0$, và bằng quy nạp $q_k \le 0$ với mọi $k \ge 10$.</li>
-                </ul>
-                <p>Cộng tất cả lại:</p>
-                $$q(1) = \sum_{k=0}^{m} q_k \le 403 + 80 + 96 + 35 + 26 + 12 + 7 + 3 + 2 + 1 = 665.$$
-                <p>Do đó</p>
-                $$c_0 + c_1 + \dots + c_n = 2015 - 3q(1) \ge 2015 - 3 \cdot 665 = 20.$$
-                <p>Dấu bằng đạt được khi chọn đúng các giá trị $q_0 = 403, q_1 = 80, q_2 = 96, q_3 = 35, q_4 = 26, q_5 = 12, q_6 = 7, q_7 = 3, q_8 = 2, q_9 = 1$ (và $q_k = 0$ với $k \ge 10$), cho ta biểu diễn:</p>
-                $$2015 = 3\alpha + 3\alpha^2 + \alpha^3 + \alpha^4 + \alpha^5 + 3\alpha^6 + 4\alpha^7 + 3\alpha^{10} + \alpha^{11},$$
-                <p>có tổng hệ số đúng bằng $3 + 3 + 1 + 1 + 1 + 3 + 4 + 3 + 1 = 20$. Vậy giá trị nhỏ nhất cần tìm là $\mathbf{20}$.</p>
+                <p><b>2. Cách 1 (đổi biểu diễn để giảm tổng hệ số).</b><br>
+                Từ $\alpha^2 + \alpha = 5$, mỗi khi có hệ số $c_i \ge 5$, ta thay $5\alpha^i$ bằng $\alpha^{i+1} + \alpha^{i+2}$. Giá trị $f(\alpha) = 2015$ không đổi, còn tổng hệ số $f(1)$ giảm đi $5 - 1 - 1 = 3$. Vì tổng hệ số luôn là số nguyên dương và giảm $3$ sau mỗi lượt thay nên quá trình bắt buộc dừng sau hữu hạn bước; khi dừng, mọi hệ số đều thuộc $\{0, 1, 2, 3, 4\}$.</p>
+                <p>Ta kiểm tra biểu diễn với mọi hệ số thuộc $\{0, 1, 2, 3, 4\}$ là <i>duy nhất</i>: giả sử có hai đa thức $f, g \in \mathbb{Z}[x]$ cùng có các hệ số thuộc $\{0, 1, 2, 3, 4\}$ và $f(\alpha) = g(\alpha) = 2015$. Đặt $h(x) = f(x) - g(x)$, khi đó mọi hệ số của $h$ nằm trong $\{-4, \dots, 4\}$. Vì $h(\alpha) = 0$ và $P_\alpha(x) = x^2 + x - 5$ là đa thức tối tiểu monic trong $\mathbb{Z}[x]$, tồn tại $q(x) \in \mathbb{Z}[x]$ sao cho $h(x) = (x^2 + x - 5)q(x)$. Nếu $q \not\equiv 0$, gọi $i$ là chỉ số nhỏ nhất sao cho $q_i \neq 0$; hệ số của $x^i$ trong $h(x)$ là $h_i = -5q_i$, suy ra $|h_i| = 5|q_i| \ge 5$, mâu thuẫn với $|h_i| \le 4$. Vậy $q \equiv 0$, tức $f \equiv g$.</p>
+                <p>Bây giờ bắt đầu từ $2015\alpha^0$ và xử lý lần lượt từng bậc $i = 0, 1, 2, \dots$: viết $c_i = 5t_i + r_i$ ($0 \le r_i \le 4$), giữ lại $r_i$ ở bậc $i$ rồi cộng $t_i$ vào bậc $i + 1$ và $i + 2$:</p>
+                <div style="overflow-x: auto; margin: 12px 0;">
+                    <table style="border-collapse: collapse; width: 100%; min-width: 520px; text-align: center; font-size: 0.92em;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$i$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$2$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$4$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$5$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$6$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$7$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$8$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$9$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$10$</th>
+                                <th style="border: 1px solid var(--border-color); padding: 6px 8px;">$11$</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$c_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$2015$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$403$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$483$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$176$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$131$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$61$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$38$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$19$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$10$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$5$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$t_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$403$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$80$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$96$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$35$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$26$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$12$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$7$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$2$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$r_i$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$4$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$0$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$3$</td>
+                                <td style="border: 1px solid var(--border-color); padding: 6px 8px;">$1$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Tổng số lượt thay là $\sum t_i = 403 + 80 + 96 + 35 + 26 + 12 + 7 + 3 + 2 + 1 = 665$, thu được biểu diễn duy nhất</p>
+                $$2015 = 3\alpha + 3\alpha^2 + \alpha^3 + \alpha^4 + \alpha^5 + 3\alpha^6 + 4\alpha^7 + 3\alpha^{10} + \alpha^{11}.$$
+                <p>Giá trị nhỏ nhất của tổng hệ số là $\sum r_i = 2015 - 3 \cdot 665 = \mathbf{20}$.</p>
 
-                <p><b>Cách 2 (Local Method — biến đổi cục bộ, cực nhanh).</b><br>
-                Từ $\alpha^2 + \alpha = 5$, mỗi khi tồn tại hệ số $c_i \ge 5$, ta thay $5\alpha^i$ bởi $\alpha^{i+1} + \alpha^{i+2}$. Khi đó giá trị $f(\alpha) = 2015$ giữ nguyên, còn tổng hệ số $f(1)$ giảm đi $5 - 1 - 1 = 3 &gt; 0$. Do đó, ở biểu diễn có tổng hệ số nhỏ nhất, bắt buộc mọi hệ số đều thỏa $c_i \in \{0, 1, 2, 3, 4\}$.</p>
-                <p>Ta chứng minh biểu diễn với $c_i \in \{0, 1, 2, 3, 4\}$ là <i>duy nhất</i>: giả sử có hai đa thức $f, g \in \mathbb{Z}[x]$ cùng có các hệ số thuộc $\{0, 1, 2, 3, 4\}$ và $f(\alpha) = g(\alpha) = 2015$. Đặt $h(x) = f(x) - g(x)$, khi đó mọi hệ số của $h$ nằm trong $\{-4, \dots, 4\}$. Vì $h(\alpha) = 0$ và $P_\alpha(x) = x^2 + x - 5$ là đa thức tối tiểu monic trong $\mathbb{Z}[x]$, tồn tại $q(x) \in \mathbb{Z}[x]$ sao cho $h(x) = (x^2 + x - 5)q(x)$. Nếu $q \not\equiv 0$, gọi $i$ là chỉ số <i>nhỏ nhất</i> sao cho $q_i \neq 0$; khi đó hệ số của $x^i$ trong $h(x)$ là $h_i = -5q_i$, suy ra $|h_i| = 5|q_i| \ge 5$, mâu thuẫn với $|h_i| \le 4$. Vậy $q \equiv 0$, tức $f \equiv g$.</p>
-                <p>Bây giờ ta chỉ việc xuất phát từ $2015\alpha^0$ và liên tục áp dụng phép thay $5\alpha^i \to \alpha^{i+1} + \alpha^{i+2}$ cho tới khi mọi hệ số đều nhỏ hơn $5$ (thu gọn nhanh: thay $c_i = 5t + r$ thành $r$ và cộng thêm $t$ vào $c_{i+1}, c_{i+2}$). Quá trình dừng lại sau đúng $665$ lượt thay, thu được biểu diễn duy nhất $3\alpha + 3\alpha^2 + \alpha^3 + \alpha^4 + \alpha^5 + 3\alpha^6 + 4\alpha^7 + 3\alpha^{10} + \alpha^{11}$, cho giá trị nhỏ nhất $2015 - 3 \cdot 665 = \mathbf{20}$! (Ý tưởng này tương tự hệt Ví dụ 6 bên dưới.)</p>
+                <p><b>Cách 2 (chặn hệ số của $q(x)$).</b><br>
+                Từ $f(1) = 2015 - 3q(1)$, để $f(1)$ nhỏ nhất ta cần $q(1) = \sum_{k=0}^{m} q_k$ lớn nhất. Quy ước $q_k = 0$ với $k &lt; 0$ hoặc $k &gt; m$, đồng nhất hệ số của $x^i$ trong $f(x) = 2015 + (x^2 + x - 5)q(x)$:</p>
+                $$c_0 = 2015 - 5q_0 \ge 0, \qquad c_i = q_{i-2} + q_{i-1} - 5q_i \ge 0 \quad (\forall i \ge 1).$$
+                <p>Chặn trên lần lượt $5q_0 \le 2015 \implies q_0 \le 403$, $5q_1 \le q_0 \implies q_1 \le 80$, $5q_2 \le q_1 + q_0 \implies q_2 \le 96$, … ta thu được đúng dãy chặn trên trùng với hàng $t_i$ trong bảng trên: $q_3 \le 35, q_4 \le 26, q_5 \le 12, q_6 \le 7, q_7 \le 3, q_8 \le 2, q_9 \le 1$, và $q_k \le 0$ với mọi $k \ge 10$.</p>
+                <p>Suy ra $q(1) \le 665$, do đó $f(1) = 2015 - 3q(1) \ge 20$. Dấu bằng đạt được khi $q_i = t_i$ với mọi $i$, cho đúng biểu diễn ở Cách 1.</p>
             </div>
         </details>
 
@@ -517,8 +575,7 @@
         </details>
 
         <div class="smp-longnote">
-            <b>Góc thú vị — Local Method (Phương pháp biến đổi cục bộ):</b><br>
-            Cả <i>Ví dụ 4</i> và <i>Ví dụ 6</i> thực ra cùng dùng chung một ý tưởng đẹp là <i>đổi biểu diễn cục bộ tại từng hệ số để giảm tổng hệ số</i>: ở Ví dụ 4 ta dùng $5 = \alpha + \alpha^2$ để thay $5\alpha^i \to \alpha^{i+1} + \alpha^{i+2}$ (tổng giảm $3$), còn ở Ví dụ 6 ta dùng $3 = (\sqrt[3]{3})^3$ để thay $3x^i \to x^{i+1}$ (tổng giảm $2$). Tổng quát hơn, với mọi số nguyên $k &gt; 1$ và $m \in \mathbb{N}$, nếu $P(x) \in \mathbb{N}[x]$ thỏa $P(k) = m$ và $P(1)$ nhỏ nhất thì mọi hệ số của $P$ đều nằm trong $\{0, 1, \dots, k - 1\}$ — bởi hễ có $a_j \ge k$, ta chỉ cần thay $a_j x^j + a_{j+1} x^{j+1}$ thành $(a_j - k)x^j + (a_{j+1} + 1)x^{j+1}$: giá trị $P(k)$ giữ nguyên nhưng tổng hệ số $P(1)$ giảm ngay $k - 1 &gt; 0$ đơn vị! Khi đó $P(x)$ chính là biểu diễn duy nhất của $m$ trong hệ cơ số $k$.
+            <b>Nhận xét.</b> Ví dụ 4 và Ví dụ 6 dùng chung một cách làm: đổi biểu diễn tại từng hệ số để giảm tổng hệ số. Ở Ví dụ 4, ta dùng $5 = \alpha + \alpha^2$ để thay $5\alpha^i \to \alpha^{i+1} + \alpha^{i+2}$ (tổng giảm $3$); ở Ví dụ 6, ta dùng $3 = (\sqrt[3]{3})^3$ để thay $3x^i \to x^{i+1}$ (tổng giảm $2$). Tổng quát hơn, với $k &gt; 1$ và $m \in \mathbb{N}$, nếu $P(x) \in \mathbb{N}[x]$ thỏa $P(k) = m$ và $P(1)$ nhỏ nhất thì mọi hệ số của $P$ đều thuộc $\{0, 1, \dots, k - 1\}$, vì hễ có $a_j \ge k$ ta thay $a_j x^j + a_{j+1} x^{j+1}$ thành $(a_j - k)x^j + (a_{j+1} + 1)x^{j+1}$ thì $P(k)$ giữ nguyên còn $P(1)$ giảm $k - 1$. Khi đó $P(x)$ chính là biểu diễn duy nhất của $m$ trong hệ cơ số $k$.
         </div>
 
         <h2 class="smp-section-title">§3 Bài Tập Rèn Luyện</h2>
@@ -532,44 +589,43 @@
         <p>Cho đa thức $P(x)$ có hệ số tự nhiên thỏa mãn $P(\sqrt[3]{3}) = 2023$. Hỏi tổng các hệ số của $P(x)$ nhỏ nhất là bao nhiêu?</p>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 3</span></h3>
-        <p>Tồn tại hay không đa thức $P(x)$ hệ số hữu tỷ mà giá trị nhỏ nhất của $P(x)$ là $\sqrt{2}$?</p>
+        <p>Cho đa thức $P(x)$ hệ số nguyên, $a \in \mathbb{Z}^+$ sao cho $\sqrt[3]{a} \notin \mathbb{Z}^+$, và $m, n, p \in \mathbb{Z}$ sao cho</p>
+        $$P(\sqrt[3]{a^2} + \sqrt[3]{a}) = m + n\sqrt[3]{a} + p\sqrt[3]{a^2}.$$
+        <p>Chứng minh rằng $a - 1 \mid n - p$. Từ đó tìm tất cả các số nguyên dương $k$ không phải lập phương đúng ($\sqrt[3]{k} \notin \mathbb{Z}$) sao cho tồn tại đa thức $P(x)$ hệ số nguyên thỏa mãn</p>
+        $$P(\sqrt[3]{k^2} + \sqrt[3]{k}) = 2022k + 20\sqrt[3]{k^2} + 22\sqrt[3]{k}.$$
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 4</span></h3>
-        <p>Cho đa thức $P(x)$ hệ số nguyên và $a \in \mathbb{Z}^+$ sao cho $\sqrt[3]{a} \notin \mathbb{Z}^+$. Giả sử</p>
-        $$P(\sqrt[3]{a^2} + \sqrt[3]{a}) = m + n\sqrt[3]{a} + p\sqrt[3]{a^2}.$$
-        <p>Chứng minh rằng $a - 1 \mid n - p$. Từ đó tìm tất cả các số nguyên dương $n$ không phải lập phương đúng ($\sqrt[3]{n} \notin \mathbb{Z}$) sao cho tồn tại đa thức $P(x)$ hệ số nguyên thỏa mãn</p>
-        $$P(\sqrt[3]{n^2} + \sqrt[3]{n}) = 2022n + 20\sqrt[3]{n^2} + 22\sqrt[3]{n}.$$
+        <p>Chứng minh tồn tại đa thức $T(x) \in \mathbb{Z}[x]$ khác không, có tất cả các hệ số không âm, nhận cả $\dfrac{2}{3} + \dfrac{\sqrt{11}}{3}i$ và $\dfrac{3}{2} + \dfrac{\sqrt{3}}{2}i$ làm nghiệm.</p>
 
         <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 5</span></h3>
-        <p>Tìm đa thức $T(x) \in \mathbb{Z}[x]$ có tất cả các hệ số không âm, bậc nhỏ nhất, sao cho</p>
-        $$T\!\left(\frac{2}{3} + \frac{\sqrt{11}}{3}i\right) = 0 \qquad \text{và} \qquad T\!\left(\frac{3}{2} + \frac{\sqrt{3}}{2}i\right) = 0.$$
-
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 6</span></h3>
         <p>Xét đa thức $P(x) = x^3 + ax^2 + bx + c$ có các hệ số $a, b, c$ nguyên và có trị tuyệt đối không vượt quá $10$. Biết</p>
         $$|P(2 + \sqrt{2})| &lt; \frac{9}{2023},$$
         <p>chứng minh rằng $P(x)$ có ba nghiệm thực phân biệt.</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 7</span></h3>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 6</span></h3>
         <p>Giả sử $P(x), Q(x)$ là các đa thức monic bất khả quy với hệ số hữu tỷ. Cho $\alpha, \beta$ là các nghiệm của $P(x)$ và $Q(x)$ thỏa $\alpha + \beta \in \mathbb{Q}$. Chứng minh rằng $R(x) = P^2(x) - Q^2(x)$ có nghiệm hữu tỷ.</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 8</span></h3>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 7</span></h3>
         <p>Xét dãy $(a_n)$ với</p>
         $$a_0 = \sqrt{5} - \sqrt{5 + 2\sqrt{5}}, \qquad a_{n+1} = \frac{a_n^3 - 6a_n - 4}{3a_n^2 + 6a_n + 2}.$$
         <p>Với $n \in \mathbb{N}$, chứng minh rằng $a_n \notin \mathbb{Q}$ và đều là số nguyên đại số trên $\mathbb{Z}$.</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 9</span></h3>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 8</span></h3>
         <p>Chứng minh rằng $\sqrt{2} + \sqrt{3} + \sqrt{6}$ là số nguyên đại số trên $\mathbb{Z}$ và tìm đa thức tối tiểu của nó. Xét dãy số $(a_n)$ cho bởi</p>
         $$a_0 = \sqrt{2} + \sqrt{3} + \sqrt{6}, \qquad a_{n+1} = \frac{a_n^2 - 5}{2(a_n + 2)}$$
         <p>với $n \in \mathbb{N}$. Chứng minh rằng $a_n \notin \mathbb{Q}$ với mọi $n \in \mathbb{N}$.</p>
 
-        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 10</span></h3>
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 9</span></h3>
         <p>Cho $t \in \mathbb{R}$, $m, n \in \mathbb{Z}^+$, $\gcd(m, n) = 1$ thỏa mãn:</p>
         $$t^m + \frac{1}{t^m}, \; t^n + \frac{1}{t^n} \in \mathbb{Z}.$$
         <p>Chứng minh rằng $t + \dfrac{1}{t} \in \mathbb{Z}$.</p>
 
+        <h3 class="smp-problem-header"><span class="smp-problem-badge">Bài 10</span></h3>
+        <p>Tồn tại hay không đa thức $P(x)$ hệ số hữu tỷ mà giá trị nhỏ nhất của $P(x)$ là $\sqrt{2}$?</p>
+
         <h2 class="smp-section-title">§4 Khai Thác Nâng Cao (Đọc Thêm)</h2>
 
-        <p>Ở §2, ta còn nợ một câu hỏi lớn: <i>vì sao tổng và tích của hai số nguyên đại số (và do đó hai số đại số bất kỳ) vẫn là số nguyên đại số?</i> Phần mở rộng này trả lời trọn vẹn câu hỏi đó bằng đa thức đối xứng, đồng thời giới thiệu thêm đa thức chia đường tròn cùng các bài toán chuyên sâu cho TST / IMO. Bạn có thể bỏ qua nếu mới tiếp cận chuyên đề ở mức VMO cơ bản.</p>
+        <p>Ở §2, ta còn để ngỏ một câu hỏi: <i>vì sao tổng và tích của hai số nguyên đại số vẫn là số nguyên đại số, từ đó tổng và tích của hai số đại số vẫn là số đại số?</i> Phần này trả lời câu hỏi đó bằng đa thức đối xứng, đồng thời giới thiệu thêm đa thức chia đường tròn và một số bài tập nâng cao (mức TST / IMO). Bạn có thể bỏ qua nếu mới học ở mức VMO.</p>
 
         <h3 class="smp-subsection-title">§4.1 Đa thức chia đường tròn (Cyclotomic Polynomials)</h3>
         <p>Một căn bậc $n$ của đơn vị $\varepsilon$ được gọi là <i>căn nguyên thủy bậc $n$</i> nếu $\varepsilon^k \neq 1$ với mọi $1 \le k &lt; n$. Đó chính là các số $\varepsilon_k = e^{2k\pi i/n}$ với $\gcd(k, n) = 1$.</p>
