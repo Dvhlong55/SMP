@@ -54,6 +54,18 @@ async function checkBuiltinAIAvailable() {
     return false;
 }
 
+function verifyTokenPreservation(rawText, candidateLatex) {
+    // Guardrail: ensure the LLM did not hallucinate or drop numbers from the original comment
+    const rawNums = (rawText.match(/\d+/g) || []).sort().join(',');
+    const candNums = (candidateLatex.match(/\d+/g) || []).sort().join(',');
+    if (rawNums !== candNums) return false;
+    // Reject wildly truncated or expanded outputs
+    if (candidateLatex.length < rawText.length * 0.5 || candidateLatex.length > rawText.length * 3.5 + 80) {
+        return false;
+    }
+    return true;
+}
+
 async function refineWithBuiltinAI(rawText, wasmDraft) {
     try {
         let session = null;
@@ -73,8 +85,10 @@ async function refineWithBuiltinAI(rawText, wasmDraft) {
         const reply = await session.prompt(prompt);
         if (session.destroy) session.destroy();
         if (typeof reply === 'string' && reply.trim().length > 0) {
+            const candidate = reply.trim();
+            if (!verifyTokenPreservation(rawText, candidate)) return null;
             // Guardrail: pass through Rust/WASM again to guarantee 100% KaTeX syntax & idempotency
-            const verified = normalizeMathText(reply.trim());
+            const verified = normalizeMathText(candidate);
             return verified && verified.cleanLatex ? verified : null;
         }
     } catch (_) {}
