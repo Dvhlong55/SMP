@@ -41,7 +41,7 @@
             <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">November 11, 2026</h2>
         </div>
 
-        <p style="font-style: italic; color: var(--text-muted); margin-bottom: 24px;"><b>Lời dẫn.</b> Lý thuyết số thường được nghiên cứu qua tính chất của các số nguyên và số hữu tỷ. Nhưng còn các số thực, số phức như $\sqrt{2}$, $\sqrt[3]{3} + \sqrt[3]{9}$, hay $\dfrac{\sqrt{21} - 1}{2}$ thì sao? Chúng có mối liên hệ gì với các số nguyên? Chuyên đề này sẽ giúp bạn nhìn rõ sợi dây liên kết đó chỉ bằng những biến đổi đại số quen thuộc ở bậc THPT.</p>
+        <p style="font-style: italic; color: var(--text-muted); margin-bottom: 24px;"><b>Lời dẫn.</b> Hãy thử một trò chơi nhỏ: lấy bất kỳ số hữu tỷ nào bạn thích và tìm một đa thức hệ số nguyên nhận nó làm nghiệm. Số $3$? Dễ quá, $x - 3 = 0$. Số $\dfrac{2}{5}$? Có ngay $5x - 2 = 0$. Tổng quát hơn, mọi số hữu tỷ $\dfrac{p}{q}$ đều nằm gọn trong một phương trình bậc nhất $qx - p = 0$.<br><br>Đủ tò mò chưa? Vậy còn những con số <i>không</i> hữu tỷ thì sao? Thử với $\sqrt{2}$: bình phương lên là thấy $x^2 - 2 = 0$. Thử sang số ảo $i$: cũng xong, $x^2 + 1 = 0$. Phức tạp hơn chút, $1 + \sqrt[3]{2}$ vẫn chịu thua trước $(x - 1)^3 - 2 = 0$, và ngay cả $\sqrt{2} + \sqrt[3]{3}$ cũng khó lòng thoát khỏi một đa thức bậc $6$. Đến đây hẳn bạn sẽ bật ra một câu hỏi rất tự nhiên: <i>phải chăng mọi con số trên đời đều làm được như vậy?</i><br><br>Thử tiếp với $\pi$ hay $e$ xem... ồ, loay hoay mãi mà chẳng nghĩ ra được đa thức hệ số nguyên nào nhận chúng làm nghiệm cả! (Về sau, toán học chứng minh được rằng quả thực không hề có đa thức nào như thế.) Chính ranh giới giữa những con số "ngoan ngoãn" làm nghiệm cho đa thức hệ số nguyên và những con số "bướng bỉnh" kiểu $\pi, e$ đã khai sinh ra câu chuyện về <i>số đại số</i> và <i>số siêu việt</i> mà chúng ta sẽ khám phá dưới đây.</p>
 
         <h2 class="smp-section-title">§1 Nhắc Lại Một Số Lý Thuyết</h2>
 
@@ -272,6 +272,8 @@
         <p><b>Chú ý.</b> Số $\dfrac{1}{2}$ là số đại số nhưng không phải số nguyên đại số. Bạn hãy thử kiểm tra tương tự rằng $\dfrac{1}{\sqrt{2}}$ là số đại số nhưng không phải số nguyên đại số.</p>
 
         <h3 class="smp-subsection-title">Đa thức tối tiểu (Minimal Polynomial)</h3>
+        <p>Giả sử ta muốn gắn cho mỗi số đại số một đa thức "đại diện" thật gọn gàng để dễ làm việc. Thử nhìn vào $\sqrt{2}$: nó là nghiệm của $x^2 - 2$, nhưng cũng là nghiệm của $(x^2 - 2)(x - 1)$, của $x^4 - 4$, hay của $(x^2 - 2)H(x)$ với bất kỳ đa thức $H(x) \in \mathbb{Q}[x]$ nào — vô số lựa chọn! Phản xạ tự nhiên nhất là chọn cái <i>bậc nhỏ nhất</i>: với $\sqrt{2}$, chắc chắn không có đa thức bậc nhất nào trong $\mathbb{Q}[x]$ làm được (vì $\sqrt{2} \notin \mathbb{Q}$), nên bậc nhỏ nhất phải là $2$.</p>
+        <p>Ấy nhưng vẫn còn một vướng mắc nhỏ: ở bậc $2$ vẫn có cả "đoàn" đa thức như $x^2 - 2$, $2x^2 - 4$, $-3x^2 + 6$, $\dfrac{1}{5}x^2 - \dfrac{2}{5}, \dots$ Tất cả chúng thực ra chỉ khác nhau một hằng số nhân khác $0$. Để khỏi phải đắn đo chọn cái nào làm đại diện, ta chuẩn hóa bằng cách chia cho hệ số cao nhất để đưa hệ số bậc cao nhất về đúng bằng $1$ (tức đa thức <i>monic</i>). Khi đó, giữa vô vàn đa thức nhận $\sqrt{2}$ làm nghiệm, chỉ còn lại <i>duy nhất một</i> đa thức gọn đẹp là $x^2 - 2$. Đó chính là ý tưởng dẫn đến định nghĩa sau:</p>
         <ol style="padding-left: 20px; line-height: 1.85;">
             <li>$\alpha \in \overline{\mathbb{Q}}$ được gọi là <i>số đại số bậc $n$</i> nếu nó là nghiệm của một đa thức bậc $n$ trong $\mathbb{Q}[x]$ và không tồn tại đa thức khác không bậc $r &lt; n$ trong $\mathbb{Q}[x]$ nhận $\alpha$ làm nghiệm.</li>
             <li>Đa thức monic trong $\mathbb{Q}[x]$ có bậc nhỏ nhất nhận $\alpha$ làm nghiệm được gọi là <i>đa thức tối tiểu</i> của $\alpha$, ký hiệu $P_\alpha(x)$.</li>
@@ -314,7 +316,7 @@
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
-                <p>Chuyển $\sqrt{2}$ sang vế trái rồi lập phương, sau đó cô lập $\sqrt{2}$ và bình phương để thu được đa thức bậc $6$. Để chứng minh bất khả quy trên $\mathbb{Q}[x]$, hãy xét $6$ nghiệm phức $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$ ($s \in \{1, -1\}$, $k \in \{0, 1, 2\}$, $\omega = e^{2\pi i/3}$).</p>
+                <p>Chuyển $\sqrt{2}$ sang vế trái rồi lập phương, sau đó cô lập $\sqrt{2}$ và bình phương để thu được đa thức bậc $6$. Để chứng minh bất khả quy trên $\mathbb{Q}[x]$, hãy quan sát $6$ nghiệm phức $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$ ($s \in \{1, -1\}$, $k \in \{0, 1, 2\}$, $\omega = e^{2\pi i/3}$), rồi xét <i>tổng các nghiệm</i> của một nhân tử $Q(x) \in \mathbb{Q}[x]$ bất kỳ theo định lý Viète — tách phần thực, phần ảo là bậc của $Q$ tự bị ép phải chia hết cho cả $2$ lẫn $3$!</p>
             </div>
         </details>
 
@@ -323,13 +325,31 @@
             <div class="igo-hint-content">
                 <p>Ta có $(\gamma - \sqrt{2})^3 = 3 \iff \gamma^3 + 6\gamma - 3 = \sqrt{2}(3\gamma^2 + 2)$. Bình phương hai vế:</p>
                 $$(\gamma^3 + 6\gamma - 3)^2 - 2(3\gamma^2 + 2)^2 = 0 \iff \gamma^6 - 6\gamma^4 - 6\gamma^3 + 12\gamma^2 - 36\gamma + 1 = 0.$$
-                <p>Xét đa thức $P(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1$. Ta thấy $P(x)$ monic và nhận $6$ số phức phân biệt $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$ ($s \in \{1, -1\}$, $k \in \{0, 1, 2\}$, $\omega = e^{2\pi i/3}$) làm nghiệm.</p>
-                <p>Giả sử $Q(x) \in \mathbb{Q}[x]$ là đa thức monic khác hằng chia hết $P(x)$ và nhận $\gamma = \sqrt{2} + \sqrt[3]{3}$ làm nghiệm, với $d = \deg Q &lt; 6$. Khi đó tập nghiệm của $Q(x)$ là một tập con thực sự khác rỗng của $\{r_{s, k}\}$.</p>
-                <ul style="padding-left: 20px; line-height: 1.85;">
-                    <li>Nếu $Q(x)$ chỉ chứa nghiệm dạng $\sqrt{2} + \omega^k\sqrt[3]{3}$ thì tổng các nghiệm có dạng $m\sqrt{2} + (\text{tổng các }\omega^k)\sqrt[3]{3} \in \mathbb{Q}$, điều này chỉ có thể xảy ra khi $m = 3$ và tổng $\omega^k = 0$. Khi đó $Q(x) = (x - \sqrt{2})^3 - 3 = x^3 - 3\sqrt{2}x^2 + 6x - 3 - 2\sqrt{2} \notin \mathbb{Q}[x]$ (vô lý).</li>
-                    <li>Tương tự, với mọi tập con thực sự khác rỗng gồm $d \in \{1, 2, 3, 4, 5\}$ nghiệm trong $\{r_{s, k}\}$, theo định lý Viète thì tổng các nghiệm hoặc hệ số của $Q(x)$ đều không thể cùng thuộc $\mathbb{Q}$.</li>
+                <p>Xét đa thức $P(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1$. Với mỗi cặp $s \in \{1, -1\}$, $k \in \{0, 1, 2\}$ và $\omega = e^{2\pi i/3} = \dfrac{-1 + i\sqrt{3}}{2}$, đặt $r_{s, k} = s\sqrt{2} + \omega^k \sqrt[3]{3}$. Ta có $(r_{s,k} - s\sqrt{2})^3 = 3$, lập luận y hệt trên (vì $s^2 = 1$) suy ra $P(r_{s, k}) = 0$. Hơn nữa, $6$ số phức này đôi một phân biệt (so sánh phần ảo suy ra $k$ bằng nhau, do $0, \frac{\sqrt{3}}{2}, -\frac{\sqrt{3}}{2}$ khác nhau; khi đó so sánh phần thực suy ra $s$ bằng nhau). Do $\deg P = 6$, chúng là toàn bộ $6$ nghiệm phức của $P(x)$.</p>
+                <p>Bây giờ ta chứng minh $P(x)$ bất khả quy trên $\mathbb{Q}[x]$. Giả sử $Q(x) \in \mathbb{Q}[x]$ là một nhân tử khác hằng của $P(x)$ có bậc $d$ ($1 \le d \le 6$). Khi đó tập nghiệm của $Q(x)$ là một tập con $T$ gồm đúng $d$ phần tử của $\{r_{s, k}\}$. Gọi:</p>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li>$a, b$ lần lượt là số phần tử của $T$ ứng với $s = +1$ và $s = -1$ ($a + b = d$);</li>
+                    <li>$c_0, c_1, c_2$ lần lượt là số phần tử của $T$ ứng với $k = 0, 1, 2$ ($c_0 + c_1 + c_2 = d$).</li>
                 </ul>
-                <p>Vậy $d = 6$, tức $P(x)$ bất khả quy trên $\mathbb{Q}[x]$, do đó đa thức tối tiểu của $\gamma = \sqrt{2} + \sqrt[3]{3}$ là</p>
+                <p>Theo định lý Viète, tổng các nghiệm của $Q(x)$ phải là một số hữu tỷ:</p>
+                $$S = \sum_{r_{s, k} \in T} r_{s, k} = (a - b)\sqrt{2} + (c_0 + c_1\omega + c_2\omega^2)\sqrt[3]{3} \in \mathbb{Q}.$$
+                <p>Thay $\omega = \dfrac{-1 + i\sqrt{3}}{2}$ và $\omega^2 = \dfrac{-1 - i\sqrt{3}}{2}$, ta tách được phần thực và phần ảo:</p>
+                $$S = (a - b)\sqrt{2} + \left(c_0 - \frac{c_1 + c_2}{2}\right)\sqrt[3]{3} + i\,\frac{\sqrt{3}}{2}(c_1 - c_2)\sqrt[3]{3}.$$
+                <p>Vì $S \in \mathbb{Q} \subset \mathbb{R}$ nên phần ảo phải bằng $0$, tức $c_1 = c_2$. Thay ngược lại vào phần thực, ta thu được:</p>
+                $$(a - b)\sqrt{2} + (c_0 - c_1)\sqrt[3]{3} = S \in \mathbb{Q}.$$
+                <p><i>Nhận xét.</i> Nếu $u, v, w \in \mathbb{Q}$ thỏa mãn $u\sqrt{2} + v\sqrt[3]{3} = w$ thì $u = v = 0$. Thật vậy:</p>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li>Nếu $v = 0$ thì $u\sqrt{2} = w$; nếu $u \neq 0$ suy ra $\sqrt{2} = \dfrac{w}{u} \in \mathbb{Q}$ (vô lý), nên $u = 0$.</li>
+                    <li>Nếu $v \neq 0$, viết $v\sqrt[3]{3} = w - u\sqrt{2}$ rồi lập phương hai vế:
+                    $$3v^3 = (w^3 + 6wu^2) - u(3w^2 + 2u^2)\sqrt{2}.$$
+                    Nếu $u \neq 0$ thì $3w^2 + 2u^2 &gt; 0$, nên $\sqrt{2} = \dfrac{w^3 + 6wu^2 - 3v^3}{u(3w^2 + 2u^2)} \in \mathbb{Q}$ (vô lý). Còn nếu $u = 0$ thì $\sqrt[3]{3} = \dfrac{w}{v} \in \mathbb{Q}$ (cũng vô lý vì $x^3 - 3 = 0$ không có nghiệm hữu tỷ).</li>
+                </ul>
+                <p>Áp dụng nhận xét trên với $u = a - b$, $v = c_0 - c_1$, $w = S$, ta được $a = b$ và $c_0 = c_1 = c_2$. Từ đó:</p>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li>$d = a + b = 2a$ nên $2 \mid d$;</li>
+                    <li>$d = c_0 + c_1 + c_2 = 3c_0$ nên $3 \mid d$.</li>
+                </ul>
+                <p>Suy ra $6 \mid d$, mà $1 \le d \le 6$ nên bắt buộc $d = 6$. Vậy $P(x)$ bất khả quy trên $\mathbb{Q}[x]$. Do $P(x)$ monic và $P(\gamma) = 0$, đa thức tối tiểu của $\gamma = \sqrt{2} + \sqrt[3]{3}$ là</p>
                 $$P_\gamma(x) = x^6 - 6x^4 - 6x^3 + 12x^2 - 36x + 1.$$
             </div>
         </details>
