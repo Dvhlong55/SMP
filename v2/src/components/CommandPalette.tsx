@@ -39,7 +39,7 @@ export default function CommandPalette({ entries }: { entries: SearchEntry[] }) 
   const results = useMemo(() => {
     const kw = q.trim().toLowerCase();
     if (!kw) return entries.slice(0, 8);
-    return entries.filter((it) => it.title.toLowerCase().includes(kw)).slice(0, 10);
+    return entries.filter((it) => it.title.toLowerCase().includes(kw)).slice(0, 12);
   }, [entries, q]);
 
   if (!open) return null;
@@ -50,8 +50,8 @@ export default function CommandPalette({ entries }: { entries: SearchEntry[] }) 
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 9999,
-        background: 'rgba(0, 0, 0, 0.45)',
+        zIndex: 99999,
+        background: 'rgba(0, 0, 0, 0.55)',
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'center',
@@ -59,8 +59,16 @@ export default function CommandPalette({ entries }: { entries: SearchEntry[] }) 
       }}
     >
       <div
-        className="smp-card"
-        style={{ width: '100%', maxWidth: 560, padding: 16, boxShadow: '0 20px 50px rgba(0,0,0,0.28)' }}
+        style={{
+          width: '100%',
+          maxWidth: 580,
+          padding: 18,
+          borderRadius: 12,
+          background: 'var(--card-bg)',
+          border: '1px solid var(--border-light)',
+          boxShadow: '0 24px 60px rgba(0,0,0,0.38)',
+          opacity: 1,
+        }}
       >
         <input
           ref={inputRef}
@@ -70,29 +78,47 @@ export default function CommandPalette({ entries }: { entries: SearchEntry[] }) 
           placeholder="Tìm nhanh bài viết Toán học, Diễn đàn, Ranking... (Esc để đóng)"
           style={{
             width: '100%',
-            padding: '10px 12px',
-            borderRadius: 10,
-            border: '1px solid var(--border-color)',
-            background: 'var(--bg-page)',
-            color: 'var(--text-primary)',
-            fontFamily: 'var(--font-mono)',
+            padding: '11px 14px',
+            borderRadius: 8,
+            border: '1px solid var(--border-light)',
+            background: 'var(--main-bg)',
+            color: 'var(--text-dark)',
+            fontFamily: "'JetBrains Mono', monospace",
             fontSize: '0.86rem',
-            marginBottom: 10,
+            outline: 'none',
+            marginBottom: 12,
+            boxSizing: 'border-box',
           }}
         />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: '52vh', overflowY: 'auto' }}>
-          {results.map((it) => (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, maxHeight: '52vh', overflowY: 'auto' }}>
+          {results.length === 0 ? (
+            <div style={{ padding: '18px 10px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.84rem' }}>
+              Không tìm thấy kết quả phù hợp.
+            </div>
+          ) : results.map((it) => (
             <a
               key={it.url}
               href={it.url.replace(/\.html$/i, '')}
               onClick={() => setOpen(false)}
-              className="smp-nav-link"
-              style={{ justifyContent: 'space-between', padding: '9px 10px' }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                padding: '10px 12px',
+                borderRadius: 8,
+                color: 'var(--text-dark)',
+                textDecoration: 'none',
+                fontSize: '0.85rem',
+                fontFamily: "'JetBrains Mono', monospace",
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent-cyan-dim)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
             >
-              <span style={{ color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {it.title}
               </span>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', flexShrink: 0 }}>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', flexShrink: 0 }}>
                 {it.category || 'SMP'}
               </span>
             </a>
