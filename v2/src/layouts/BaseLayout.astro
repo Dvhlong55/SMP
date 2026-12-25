@@ -1,0 +1,135 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import MathBgCanvas from '../components/MathBgCanvas.astro';
+import '../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SMP — Secrets of Mathematical Principles',
+  description = 'Không gian Toán học Olympic, Diễn đàn thảo luận và WikiMath siêu mượt.',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const navItems = [
+  { href: '/', label: 'Trang chủ', match: (p: string) => p === '/' },
+  { href: '/toanhoc', label: 'Toán học', match: (p: string) => p.startsWith('/toanhoc') || p.startsWith('/posts') },
+  { href: '/forum', label: 'Diễn đàn', match: (p: string) => p.startsWith('/forum') },
+  { href: '/ranking', label: 'Ranking', match: (p: string) => p.startsWith('/ranking') },
+];
+---
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" />
+    <script is:inline>
+      (function applyTheme() {
+        const t = localStorage.getItem('smp-theme') || 'parchment';
+        const cl = document.documentElement.classList;
+        cl.remove('dark-mode', 'parchment-mode');
+        if (t === 'dark') cl.add('dark-mode');
+        else if (t === 'parchment') cl.add('parchment-mode');
+      })();
+      document.addEventListener('astro:after-swap', () => {
+        const t = localStorage.getItem('smp-theme') || 'parchment';
+        const cl = document.documentElement.classList;
+        cl.remove('dark-mode', 'parchment-mode');
+        if (t === 'dark') cl.add('dark-mode');
+        else if (t === 'parchment') cl.add('parchment-mode');
+      });
+    </script>
+    <script type="speculationrules" is:inline>
+      {
+        "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+      }
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <MathBgCanvas />
+
+    <header class="smp-topbar" transition:persist="smp-topbar">
+      <div class="smp-topbar-left">
+        <a href="/" class="smp-brand">SMP</a>
+        <nav class="smp-desktop-nav" aria-label="Điều hướng chính">
+          {navItems.map((item) => (
+            <a href={item.href} class:list={['smp-nav-link', { 'is-active': item.match(path) }]} data-nav-href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div class="smp-topbar-right">
+        <button type="button" class="smp-icon-btn" id="smp-v2-theme-btn" title="Đổi tông màu (Cổ điển / Sáng / Tối)" aria-label="Đổi tông màu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="smp-main">
+      <slot />
+    </main>
+
+    <nav class="smp-mobile-nav" transition:persist="smp-mobile-nav" aria-label="Điều hướng di động">
+      <a href="/" class:list={[{ 'is-active': path === '/' }]} data-nav-href="/" aria-label="Trang chủ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </a>
+      <a href="/toanhoc" class:list={[{ 'is-active': path.startsWith('/toanhoc') }]} data-nav-href="/toanhoc" aria-label="Toán học">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>
+      </a>
+      <a href="/forum" class:list={[{ 'is-active': path.startsWith('/forum') }]} data-nav-href="/forum" aria-label="Diễn đàn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </a>
+      <a href="/ranking" class:list={[{ 'is-active': path.startsWith('/ranking') }]} data-nav-href="/ranking" aria-label="Ranking">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      </a>
+    </nav>
+
+    <script is:inline>
+      (function () {
+        if (window.__smpV2ShellBound) return;
+        window.__smpV2ShellBound = true;
+
+        function syncActiveNav() {
+          const p = window.location.pathname;
+          document.querySelectorAll('[data-nav-href]').forEach((a) => {
+            const href = a.getAttribute('data-nav-href') || '/';
+            const active = href === '/' ? p === '/' : p.startsWith(href) || (href === '/toanhoc' && p.startsWith('/posts'));
+            a.classList.toggle('is-active', active);
+          });
+        }
+
+        document.addEventListener('astro:page-load', syncActiveNav);
+
+        const themeBtn = document.getElementById('smp-v2-theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const order = ['parchment', 'light', 'dark'];
+            const cur = localStorage.getItem('smp-theme') || 'parchment';
+            const next = order[(order.indexOf(cur) + 1) % order.length];
+            localStorage.setItem('smp-theme', next);
+            const cl = document.documentElement.classList;
+            cl.remove('dark-mode', 'parchment-mode');
+            if (next === 'dark') cl.add('dark-mode');
+            else if (next === 'parchment') cl.add('parchment-mode');
+            window.dispatchEvent(new CustomEvent('smp-theme-change', { detail: next }));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

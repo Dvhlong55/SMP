@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="SMP v2 — Trang Chủ">
+  <section style="margin-bottom: 28px;">
+    <p style="font-size: 0.76rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px 0;">
+      SMP v2 · Astro 5 + React 19 + OffscreenCanvas Worker
+    </p>
+    <h1 style="font-family: var(--font-serif); font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 0 0 10px 0; line-height: 1.2;">
+      Secrets of Mathematical Principles
+    </h1>
+    <p style="font-family: var(--font-math); font-style: italic; font-size: 1.12rem; color: var(--text-muted); margin: 0;">
+      "Pure mathematics is, in its way, the poetry of logical ideas." — Albert Einstein
+    </p>
+  </section>
+
+  <div class="smp-card" style="margin-bottom: 18px;">
+    <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;">Thử nền OffscreenCanvas (chạy trên Web Worker riêng — 0ms main thread)</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('constellation')">Chòm sao (•─•)</button>
+      <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('grid')">Lưới tọa độ</button>
+      <button type="button" class="smp-nav-link" style="border:1px solid var(--border-color);cursor:pointer;" onclick="window.setSmpV2Bg && window.setSmpV2Bg('off')">Tắt nền</button>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+    <a href="/posts/demo-vmo-math" class="smp-card is-interactive" style="text-decoration: none; color: inherit; display: block;">
+      <div style="font-size: 0.72rem; color: var(--accent); margin-bottom: 6px;">0MS PRE-RENDERED MATH</div>
+      <div style="font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; margin-bottom: 8px;">
+        Thử mở bài VMO dịch sẵn LaTeX lúc Build
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
+        Công thức hiển thị tức thì ngay frame 0, không nhấp nháy, không giật topbar.
+      </div>
+    </a>
+
+    <a href="/toanhoc" class="smp-card is-interactive" style="text-decoration: none; color: inherit; display: block;">
+      <div style="font-size: 0.72rem; color: var(--accent); margin-bottom: 6px;">REACT ISLAND · PHÂN TRANG</div>
+      <div style="font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; margin-bottom: 8px;">
+        Kho Toán Học (300+ bài)
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
+        Lọc tức thì không tải 195 KB HTML cứng, cuộn nhẹ 120fps trên iPad &amp; mobile.
+      </div>
+    </a>
+
+    <a href="/forum" class="smp-card is-interactive" style="text-decoration: none; color: inherit; display: block;">
+      <div style="font-size: 0.72rem; color: var(--accent); margin-bottom: 6px;">LIVE API · FASTAPI</div>
+      <div style="font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; margin-bottom: 8px;">
+        Diễn Đàn Toán Học
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
+        Kết nối thẳng backend Render thật, có bộ lọc Tất Cả / Chưa thảo luận.
+      </div>
+    </a>
+
+    <a href="/ranking" class="smp-card is-interactive" style="text-decoration: none; color: inherit; display: block;">
+      <div style="font-size: 0.72rem; color: var(--accent); margin-bottom: 6px;">LEADERBOARD</div>
+      <div style="font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; margin-bottom: 8px;">
+        Bảng Xếp Hạng SMP
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
+        Hiển thị 50 thành viên cao nhất, đồng điểm phân hạng theo chuỗi ngày thật.
+      </div>
+    </a>
+  </div>
+</BaseLayout>
