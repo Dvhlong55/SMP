@@ -549,28 +549,31 @@
         <details class="igo-hint-clean">
             <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Lời giải</summary>
             <div class="igo-hint-content">
-                <p><b>Bước 1: Chứng minh bổ đề bằng đa thức tối tiểu.</b><br>
-                <i>Bổ đề:</i> Nếu $A, B, D \in \mathbb{Q}$ thỏa mãn $A\sqrt[3]{9} + B\sqrt[3]{3} + D = 0$ thì $A = B = D = 0$.</p>
-                <p><i>Chứng minh:</i> Đa thức $T(x) = x^3 - 3$ là đa thức monic thuộc $\mathbb{Z}[x]$, nhận $\sqrt[3]{3}$ làm nghiệm và bất khả quy trên $\mathbb{Q}[x]$ theo tiêu chuẩn Eisenstein với $p = 3$, nên $T(x)$ là đa thức tối tiểu của $\sqrt[3]{3}$ (bậc $3$). Mặt khác, đa thức $R(x) = Ax^2 + Bx + D \in \mathbb{Q}[x]$ nhận $\sqrt[3]{3}$ làm nghiệm nên phải chia hết cho $T(x)$. Vì $\deg R \le 2 &lt; 3 = \deg T$, suy ra $R(x) \equiv 0$, tức $A = B = D = 0$.</p>
-
-                <p><b>Bước 2: Loại bỏ các số hạng có số mũ không chia hết cho $3$.</b><br>
-                Viết $P(x) = \sum_{i=0}^{n} a_i x^i \in \mathcal{A}$ với $a_i \in \mathbb{N}$. Khi thay $x = \sqrt[3]{3}$ và gom các số hạng theo số dư của $i$ chia cho $3$:</p>
-                $$P(\sqrt[3]{3}) = A\sqrt[3]{9} + B\sqrt[3]{3} + C,$$
-                <p>với $A = \sum_{i \equiv 2 \pmod 3} a_i$, $B = \sum_{i \equiv 1 \pmod 3} a_i$, $C = \sum_{i \equiv 0 \pmod 3} a_i$ đều là số tự nhiên. Từ $P(\sqrt[3]{3}) = 2017$ ta có $A\sqrt[3]{9} + B\sqrt[3]{3} + (C - 2017) = 0$. Theo bổ đề, $A = B = 0$ và $C = 2017$.</p>
-                <p>Vì $a_i \ge 0$, suy ra $a_i = 0$ với mọi $i$ không chia hết cho $3$. Do đó tồn tại đa thức $f(x) \in \mathbb{N}[x]$ sao cho $P(x) = f(x^3)$.</p>
-
-                <p><b>Bước 3: Tìm $f(x)$ để $P(1) = f(1)$ nhỏ nhất.</b><br>
-                Viết $f(x) = b_m x^m + \dots + b_1 x + b_0$ ($b_i \in \mathbb{N}$). Ta cần tìm $f(x)$ thỏa $f(3) = 2017$ sao cho $f(1) = \sum_{i=0}^{m} b_i$ nhỏ nhất.</p>
-                <p>Xét đa thức $f$ làm $f(1)$ đạt giá trị nhỏ nhất. Nếu tồn tại chỉ số $i$ sao cho $b_i \ge 3$, ta tạo đa thức mới $g(x)$ bằng cách giảm $b_i$ đi $3$ đơn vị và tăng $b_{i+1}$ thêm $1$ đơn vị. Khi đó:</p>
-                <ul style="padding-left: 20px; line-height: 1.85;">
-                    <li>$g(x) \in \mathbb{N}[x]$ và $g(3) = f(3) - 3 \cdot 3^i + 1 \cdot 3^{i+1} = f(3) = 2017$,</li>
-                    <li>$g(1) = f(1) - 3 + 1 = f(1) - 2 &lt; f(1)$, mâu thuẫn với tính nhỏ nhất của $f(1)$.</li>
-                </ul>
-                <p>Do đó $b_i \in \{0, 1, 2\}$ với mọi $i$. Theo tính duy nhất của biểu diễn số nguyên dương trong hệ cơ số $3$:</p>
-                $$2017 = 2 \cdot 3^6 + 2 \cdot 3^5 + 0 \cdot 3^4 + 2 \cdot 3^3 + 2 \cdot 3^2 + 0 \cdot 3^1 + 1 \cdot 3^0.$$
-                <p>Suy ra $f(x) = 2x^6 + 2x^5 + 2x^3 + 2x^2 + 1$. Vậy đa thức cần tìm là</p>
-                $$P(x) = f(x^3) = 2x^{18} + 2x^{15} + 2x^9 + 2x^6 + 1,$$
-                <p>với giá trị nhỏ nhất của $P(1)$ là $2 + 2 + 2 + 2 + 1 = \mathbf{9}$.</p>
+                <ol style="padding-left: 20px; line-height: 1.85;">
+                    <li>
+                        <p>Trước hết, ta cần một nhận xét nhỏ: nếu $A, B, D \in \mathbb{Q}$ thỏa mãn $A\sqrt[3]{9} + B\sqrt[3]{3} + D = 0$ thì $A = B = D = 0$.</p>
+                        <p>Thật vậy, đa thức $T(x) = x^3 - 3$ là đa thức monic thuộc $\mathbb{Z}[x]$, nhận $\sqrt[3]{3}$ làm nghiệm và bất khả quy trên $\mathbb{Q}[x]$ theo tiêu chuẩn Eisenstein với $p = 3$, nên $T(x)$ là đa thức tối tiểu của $\sqrt[3]{3}$ (bậc $3$). Mặt khác, đa thức $R(x) = Ax^2 + Bx + D \in \mathbb{Q}[x]$ cũng nhận $\sqrt[3]{3}$ làm nghiệm nên phải chia hết cho $T(x)$. Vì $\deg R \le 2 &lt; 3 = \deg T$, suy ra $R(x) \equiv 0$, tức $A = B = D = 0$.</p>
+                    </li>
+                    <li>
+                        <p>Viết $P(x) = \sum_{i=0}^{n} a_i x^i \in \mathcal{A}$ với $a_i \in \mathbb{N}$. Khi thay $x = \sqrt[3]{3}$ và gom các số hạng theo số dư của $i$ chia cho $3$, ta được</p>
+                        $$P(\sqrt[3]{3}) = A\sqrt[3]{9} + B\sqrt[3]{3} + C,$$
+                        <p>trong đó $A = \sum_{i \equiv 2 \pmod 3} a_i$, $B = \sum_{i \equiv 1 \pmod 3} a_i$, $C = \sum_{i \equiv 0 \pmod 3} a_i$ đều là số tự nhiên. Từ $P(\sqrt[3]{3}) = 2017$, ta có $A\sqrt[3]{9} + B\sqrt[3]{3} + (C - 2017) = 0$. Theo nhận xét trên, $A = B = 0$ và $C = 2017$.</p>
+                        <p>Vì $a_i \ge 0$, suy ra $a_i = 0$ với mọi $i$ không chia hết cho $3$. Nói cách khác, tồn tại đa thức $f(x) \in \mathbb{N}[x]$ sao cho $P(x) = f(x^3)$.</p>
+                    </li>
+                    <li>
+                        <p>Viết $f(x) = b_m x^m + \dots + b_1 x + b_0$ ($b_i \in \mathbb{N}$). Bài toán quy về tìm $f(x)$ thỏa $f(3) = 2017$ sao cho $f(1) = \sum_{i=0}^{m} b_i$ nhỏ nhất.</p>
+                        <p>Xét đa thức $f$ làm $f(1)$ đạt giá trị nhỏ nhất. Nếu có chỉ số $i$ sao cho $b_i \ge 3$, ta thay $b_i x^i + b_{i+1} x^{i+1}$ bằng $(b_i - 3)x^i + (b_{i+1} + 1)x^{i+1}$ để được đa thức mới $g(x) \in \mathbb{N}[x]$. Khi đó:</p>
+                        <ul style="padding-left: 20px; line-height: 1.85;">
+                            <li>$g(3) = f(3) - 3 \cdot 3^i + 1 \cdot 3^{i+1} = f(3) = 2017$,</li>
+                            <li>$g(1) = f(1) - 3 + 1 = f(1) - 2 &lt; f(1)$, trái với tính nhỏ nhất của $f(1)$.</li>
+                        </ul>
+                        <p>Do đó $b_i \in \{0, 1, 2\}$ với mọi $i$. Theo tính duy nhất của biểu diễn số nguyên dương trong hệ cơ số $3$:</p>
+                        $$2017 = 2 \cdot 3^6 + 2 \cdot 3^5 + 0 \cdot 3^4 + 2 \cdot 3^3 + 2 \cdot 3^2 + 0 \cdot 3^1 + 1 \cdot 3^0.$$
+                        <p>Suy ra $f(x) = 2x^6 + 2x^5 + 2x^3 + 2x^2 + 1$. Vậy đa thức cần tìm là</p>
+                        $$P(x) = f(x^3) = 2x^{18} + 2x^{15} + 2x^9 + 2x^6 + 1,$$
+                        <p>với giá trị nhỏ nhất của $P(1)$ là $2 + 2 + 2 + 2 + 1 = \mathbf{9}$.</p>
+                    </li>
+                </ol>
             </div>
         </details>
 
