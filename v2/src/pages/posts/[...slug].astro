@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeftCategoryRail from '../../components/LeftCategoryRail.astro';
-import PostComments from '../../components/PostComments';
 import { loadAllLegacyPosts, type LegacyPost } from '../../lib/legacyPosts';
 
 export async function getStaticPaths() {
@@ -17,7 +16,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const allCss = ['/core/css/post.css', '/core/css/smp-template.css', ...post.extraCss];
+const allCss = ['/core/css/post.css', '/core/css/smp-template.css', '/core/css/smp-rich-editor.css', ...post.extraCss];
 const subHref = post.subcategoryFilter
   ? `${post.categoryUrl}${post.categoryUrl.includes('?') ? '&' : '?'}filter=${post.subcategoryFilter}`
   : post.categoryUrl;
@@ -83,7 +82,9 @@ const subHref = post.subcategoryFilter
 
       <article class="exam-paper" data-post-id={post.postId} data-youtube-url={post.youtubeUrl} set:html={post.renderedHtml} />
 
-      <PostComments client:visible postId={post.postId} />
+      <div class="giscus-section-outer fade-up" style="max-width: 900px; margin: 48px auto; padding: 48px 24px 0 24px; border-top: 1px solid var(--border-light);">
+        <div id="smp-comments-container" data-post-id={post.postId}></div>
+      </div>
     </div>
   </div>
 
@@ -266,5 +267,35 @@ const subHref = post.subcategoryFilter
       document.addEventListener('astro:page-load', bootPostPage);
     })();
   </script>
-  <script is:inline src="/core/js/mailbox.js"></script>
+  <script is:inline>
+    (function () {
+      function loadOnce(src) {
+        return new Promise(function (resolve) {
+          if (document.querySelector('script[data-smp-src="' + src + '"]')) return resolve();
+          var s = document.createElement('script');
+          s.src = src;
+          s.setAttribute('data-smp-src', src);
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+      function bootPostExtras() {
+        loadOnce('/core/js/mailbox.js');
+        if (!document.getElementById('smp-comments-container') && !document.getElementById('smp-comments-wrapper')) return;
+        if (typeof window.initSmpComments === 'function') {
+          window.initSmpComments();
+          return;
+        }
+        loadOnce('/core/js/smp-latex-core.js')
+          .then(function () { return loadOnce('/core/js/smp-rich-editor.js'); })
+          .then(function () { return loadOnce('/core/js/comment.js'); });
+      }
+      bootPostExtras();
+      if (!window.__smpPostExtrasHook) {
+        window.__smpPostExtrasHook = true;
+        document.addEventListener('astro:page-load', bootPostExtras);
+      }
+    })();
+  </script>
 </BaseLayout>

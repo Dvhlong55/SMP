@@ -302,6 +302,10 @@ try {
         if (window.__smpV2ShellBound) return;
         window.__smpV2ShellBound = true;
 
+        window.openAuthModal = function () {
+          window.location.href = '/profile';
+        };
+
         window.smpToast = function (msg, type) {
           var id = 'smp-v2-toast-box';
           var box = document.getElementById(id);

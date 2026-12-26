@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeftCategoryRail from '../../components/LeftCategoryRail.astro';
-import PostComments from '../../components/PostComments';
 import { loadAllLegacyChallenges, type LegacyPost } from '../../lib/legacyPosts';
 
 export async function getStaticPaths() {
@@ -49,12 +48,44 @@ const allCss = ['/core/css/post.css', '/core/css/smp-template.css', '/core/css/m
         </div>
       </div>
       <article class="exam-paper" data-post-id={post.postId} set:html={post.renderedHtml} />
-      <PostComments client:visible postId={post.postId} />
+      <div class="giscus-section-outer fade-up" style="max-width: 900px; margin: 48px auto; padding: 48px 24px 0 24px; border-top: 1px solid var(--border-light);">
+        <div id="smp-comments-container" data-post-id={post.postId}></div>
+      </div>
     </div>
   </div>
 
-  <script is:inline src="/core/js/mailbox.js"></script>
-  <script is:inline src="/core/js/challenge-submit.js"></script>
+  <script is:inline>
+    (function () {
+      function loadOnce(src) {
+        return new Promise(function (resolve) {
+          if (document.querySelector('script[data-smp-src="' + src + '"]')) return resolve();
+          var s = document.createElement('script');
+          s.src = src;
+          s.setAttribute('data-smp-src', src);
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+      function bootChallengeExtras() {
+        loadOnce('/core/js/mailbox.js');
+        loadOnce('/core/js/smp-latex-core.js')
+          .then(function () { return loadOnce('/core/js/smp-rich-editor.js'); })
+          .then(function () { return loadOnce('/core/js/challenge-submit.js'); })
+          .then(function () { return loadOnce('/core/js/comment.js'); })
+          .then(function () {
+            if (typeof window.initSmpComments === 'function' && (document.getElementById('smp-comments-container') || document.getElementById('smp-comments-wrapper'))) {
+              window.initSmpComments();
+            }
+          });
+      }
+      bootChallengeExtras();
+      if (!window.__smpChallengeExtrasHook) {
+        window.__smpChallengeExtrasHook = true;
+        document.addEventListener('astro:page-load', bootChallengeExtras);
+      }
+    })();
+  </script>
   <script is:inline>
     (function () {
       function bootChallengeToolbar() {
