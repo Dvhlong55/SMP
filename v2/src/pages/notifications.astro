@@ -77,7 +77,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               if (card) card.classList.remove('unread');
               if (id && tk) {
                 fetch(API_BASE + '/api/notifications/' + encodeURIComponent(id) + '/read', {
-                  method: 'PUT',
+                  method: 'POST',
                   headers: { Authorization: 'Bearer ' + tk },
                   keepalive: true
                 }).catch(function () {});
@@ -87,7 +87,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           root.querySelectorAll('[data-mark-read]').forEach(function (btn) {
             btn.addEventListener('click', async function () {
               var id = btn.getAttribute('data-mark-read');
-              await fetch(API_BASE + '/api/notifications/' + id + '/read', { method: 'PUT', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+              await fetch(API_BASE + '/api/notifications/' + id + '/read', { method: 'POST', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
               loadNotifs();
             });
           });
@@ -109,7 +109,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         markAllBtn.addEventListener('click', async function () {
           var tk = localStorage.getItem('smp_access_token');
           if (!tk) return;
-          await fetch(API_BASE + '/api/notifications/read-all', { method: 'PUT', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+          await fetch(API_BASE + '/api/notifications/read-all', { method: 'POST', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
           loadNotifs();
         });
       }
