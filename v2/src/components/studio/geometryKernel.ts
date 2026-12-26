@@ -454,15 +454,19 @@ export function renderGeoScene(
   labelOffsets?: Map<string, { dx: number; dy: number }>
 ) {
   ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
   const EXTENT = 3000;
 
-  // 1. Draw lines, segments, circles first
+  // 1. Draw lines, segments, circles first (4-tier textbook black/gray hierarchy)
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind === 'point') continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
-    ctx.strokeStyle = isSel ? '#0ea5e9' : geo.color;
-    ctx.lineWidth = isSel ? 2.6 : 1.85;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = isSel ? '#0ea5e9' : geo.dashed ? 'rgba(17, 24, 39, 0.7)' : '#111827';
+    ctx.lineWidth = isSel ? 2.6 : geo.dashed ? 1.55 : 1.9;
     if (geo.dashed) ctx.setLineDash([6, 5]);
 
     if (geo.kind === 'segment') {
@@ -487,6 +491,7 @@ export function renderGeoScene(
         const dot = (geo.rightAngleFrom.x - geo.foot.x) * ux + (geo.rightAngleFrom.y - geo.foot.y) * uy;
         const dir = dot >= 0 ? 1 : -1;
         ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(17, 24, 39, 0.65)';
         ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(geo.foot.x + vx * s, geo.foot.y + vy * s);
@@ -516,14 +521,20 @@ export function renderGeoScene(
     ctx.strokeStyle = isSel ? '#0284c7' : '#111827';
     ctx.stroke();
 
-    // Smart label offset (supports user drag repositioning!)
+    // Smart label offset with clean white halo (lblw) so labels never collide with lines!
     if (geo.label) {
       const off = labelOffsets?.get(id);
+      const lx = geo.x + (off?.dx ?? 8);
+      const ly = geo.y + (off?.dy ?? -6);
       ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
-      ctx.fillStyle = geo.color;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(geo.label, geo.x + (off?.dx ?? 8), geo.y + (off?.dy ?? -6));
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeText(geo.label, lx, ly);
+      ctx.fillStyle = '#111827';
+      ctx.fillText(geo.label, lx, ly);
     }
     ctx.restore();
   }
