@@ -171,6 +171,19 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
           if (ic) pt = { x: ic.cx, y: ic.cy };
         } else if (obj.special === 'orthocenter') {
           pt = computeOrthocenter(a, b, c);
+        } else if (obj.special === 'lemoine') {
+          const a2 = Math.pow(b.x - c.x, 2) + Math.pow(b.y - c.y, 2);
+          const b2 = Math.pow(c.x - a.x, 2) + Math.pow(c.y - a.y, 2);
+          const c2 = Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2);
+          const s = a2 + b2 + c2;
+          if (s > EPS) pt = { x: (a2 * a.x + b2 * b.x + c2 * c.x) / s, y: (a2 * a.y + b2 * b.y + c2 * c.y) / s };
+        } else if (obj.special === 'ninepointcenter') {
+          const cc = computeCircumcircle(a, b, c);
+          if (cc) {
+            const hx = a.x + b.x + c.x - 2 * cc.cx;
+            const hy = a.y + b.y + c.y - 2 * cc.cy;
+            pt = { x: (cc.cx + hx) / 2, y: (cc.cy + hy) / 2 };
+          }
         }
         if (pt) {
           map.set(obj.id, { kind: 'point', x: pt.x, y: pt.y, label: obj.label, isFree: false, color });

@@ -1259,8 +1259,8 @@ export default function SmpStudio() {
         return;
       }
 
-      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid, ninepoint, eulerline
-      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
+      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline
+      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -1283,6 +1283,10 @@ export default function SmpStudio() {
             extras.push({ id: uid('eu'), kind: 'eulerLine', aId, bId, cId, dashed: true });
           } else if (geoTool === 'geo-orthocenter') {
             extras.push({ id: uid('H'), kind: 'specialPoint', special: 'orthocenter', aId, bId, cId, label: 'H' });
+          } else if (geoTool === 'geo-lemoine') {
+            extras.push({ id: uid('K'), kind: 'specialPoint', special: 'lemoine', aId, bId, cId, label: 'K' });
+          } else if (geoTool === 'geo-ninepointcenter') {
+            extras.push({ id: uid('N'), kind: 'specialPoint', special: 'ninepointcenter', aId, bId, cId, label: 'N' });
           } else {
             extras.push({ id: uid('G'), kind: 'specialPoint', special: 'centroid', aId, bId, cId, label: 'G' });
           }
@@ -2894,6 +2898,8 @@ export default function SmpStudio() {
                       items: [
                         { t: 'geo-orthocenter', label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
                         { t: 'geo-centroid', label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-lemoine', label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
+                        { t: 'geo-ninepointcenter', label: 'Tâm 9 điểm N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
                         { t: 'geo-eulerline', label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },
