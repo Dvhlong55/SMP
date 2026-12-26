@@ -290,6 +290,7 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [splitView, setSplitView] = useState(false);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
@@ -2491,12 +2492,27 @@ export default function SmpStudio() {
         )}
       </div>
 
-      {/* 3. MAIN VIEWPORT: DUAL CANVAS + LAYER 4 MATH OVERLAY */}
+      {/* 3. MAIN VIEWPORT: OPTIONAL SPLIT VIEW + DUAL CANVAS + LAYER 4 MATH OVERLAY */}
       <div
         ref={stageRef}
         className={`studio-stage tool-${tool}`}
         onWheel={handleWheel}
+        style={splitView ? { display: 'grid', gridTemplateColumns: '42% 58%' } : undefined}
       >
+        {splitView && (
+          <div style={{ height: '100%', overflowY: 'auto', background: '#f8fafc', borderRight: '1px solid rgba(128,128,128,0.2)', padding: 12, zIndex: 10 }}>
+            <div style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace', opacity: 0.7, marginBottom: 8 }}>
+              ĐỀ BÀI (SONG SONG)
+            </div>
+            {doc.bgImageDataUrl ? (
+              <img src={doc.bgImageDataUrl} alt="Đề PDF" style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }} />
+            ) : (
+              <div style={{ fontSize: '0.78rem', opacity: 0.6, padding: 16, textAlign: 'center' }}>
+                Nhập file PDF trong menu ☰ để ghim đề bài bên trái.
+              </div>
+            )}
+          </div>
+        )}
         {/* Static Scene Canvas (Layer 0–3) */}
         <canvas ref={staticCanvasRef} className="studio-canvas" />
 
@@ -2675,6 +2691,20 @@ export default function SmpStudio() {
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
             </div>
+          </div>
+          <div className="studio-set-row">
+            <span>Xem song song</span>
+            <button
+              type="button"
+              className={`studio-btn ${splitView ? 'active' : ''}`}
+              style={{ height: 24, padding: '0 10px' }}
+              onClick={() => {
+                setSplitView((v) => !v);
+                window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+              }}
+            >
+              {splitView ? 'Bật' : 'Tắt'}
+            </button>
           </div>
           <div className="studio-set-row">
             <span>Giao diện</span>
