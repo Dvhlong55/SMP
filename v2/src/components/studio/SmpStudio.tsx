@@ -2783,7 +2783,7 @@ export default function SmpStudio() {
           >
             {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
             {modeTab === 'diagram' && <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />}
-            {modeTab === 'geo' && <Icon d="M12 2 2 20h20L12 2z" size={15} />}
+            {modeTab === 'geo' && <Icon d="M12 12m-8.5 0a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M8 4.5l12 6.5-15.5 5z" size={15} />}
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
           </button>
           {showDiPillars && !islandDragPos && (
