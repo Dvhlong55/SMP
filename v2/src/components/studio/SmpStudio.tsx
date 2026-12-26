@@ -293,6 +293,8 @@ export default function SmpStudio() {
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [splitView, setSplitView] = useState(false);
+  const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
+  const [splitDocId, setSplitDocId] = useState<string>('');
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
@@ -2637,14 +2639,27 @@ export default function SmpStudio() {
       >
         {splitView && (
           <div style={{ height: '100%', overflowY: 'auto', background: '#f8fafc', borderRight: '1px solid rgba(128,128,128,0.2)', padding: 12, zIndex: 10 }}>
-            <div style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace', opacity: 0.7, marginBottom: 8 }}>
-              ĐỀ BÀI (SONG SONG)
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginBottom: 8 }}>
+              <select
+                value={splitDocId || doc.id}
+                onChange={async (e) => {
+                  const id = e.target.value;
+                  setSplitDocId(id);
+                  const loaded = await loadDocument(id);
+                  setSplitDocBg(loaded?.bgImageDataUrl || null);
+                }}
+                style={{ flex: 1, height: 26, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
+              >
+                {notebooks.map((nb) => (
+                  <option key={nb.id} value={nb.id}>{nb.title}</option>
+                ))}
+              </select>
             </div>
-            {doc.bgImageDataUrl ? (
-              <img src={doc.bgImageDataUrl} alt="Đề PDF" style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }} />
+            {(splitDocBg || (!splitDocId && doc.bgImageDataUrl)) ? (
+              <img src={splitDocBg || doc.bgImageDataUrl} alt="Đề PDF" style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }} />
             ) : (
               <div style={{ fontSize: '0.78rem', opacity: 0.6, padding: 16, textAlign: 'center' }}>
-                Nhập file PDF trong menu ☰ để ghim đề bài bên trái.
+                Chọn 1 sổ PDF ở menu phía trên để ghim đề bài bên trái.
               </div>
             )}
           </div>
