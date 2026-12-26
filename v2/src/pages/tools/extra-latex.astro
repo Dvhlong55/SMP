@@ -11,5 +11,19 @@ import SmpStudio from '../../components/studio/SmpStudio';
 >
   <SmpStudio client:only="react" />
 
+  <style is:global>
+    body { overflow: hidden !important; margin: 0 !important; }
+    .smp-studio-shell {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 9000 !important;
+    }
+  </style>
+
   <script is:inline src="https://unpkg.com/mathlive"></script>
 </ToolLayout>
