@@ -295,6 +295,8 @@ export default function SmpStudio() {
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
+  const [splitDocPages, setSplitDocPages] = useState<string[]>([]);
+  const [splitRatio, setSplitRatio] = useState<number>(42);
   const [snapPreviewSide, setSnapPreviewSide] = useState<'left' | null>(null);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
@@ -2667,7 +2669,7 @@ export default function SmpStudio() {
           window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
           window.smpToast?.('Đã ghim tab sang chế độ chia đôi!', 'success');
         }}
-        style={splitView ? { display: 'grid', gridTemplateColumns: '42% 58%' } : undefined}
+        style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
       >
         {snapPreviewSide === 'left' && (
           <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #0ea5e9', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#0284c7', fontWeight: 600 }}>
@@ -2675,31 +2677,68 @@ export default function SmpStudio() {
           </div>
         )}
         {splitView && (
-          <div style={{ height: '100%', overflowY: 'auto', background: '#f8fafc', borderRight: '1px solid rgba(128,128,128,0.2)', padding: 12, zIndex: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginBottom: 8 }}>
+          <>
+          <div style={{ height: '100%', overflowY: 'auto', background: '#f1f5f9', padding: 12, zIndex: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10, position: 'sticky', top: 0, background: '#f1f5f9', paddingBottom: 6, zIndex: 2 }}>
               <select
                 value={splitDocId || doc.id}
                 onChange={async (e) => {
                   const id = e.target.value;
                   setSplitDocId(id);
                   const loaded = await loadDocument(id);
-                  setSplitDocBg(loaded?.bgImageDataUrl || null);
+                  const imgs = (loaded?.pages || []).map((p) => p.bgImageDataUrl).filter(Boolean) as string[];
+                  setSplitDocPages(imgs);
+                  setSplitDocBg(loaded?.bgImageDataUrl || imgs[0] || null);
                 }}
-                style={{ flex: 1, height: 26, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
+                style={{ flex: 1, height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
               >
                 {notebooks.map((nb) => (
                   <option key={nb.id} value={nb.id}>{nb.title}</option>
                 ))}
               </select>
+              <button
+                type="button"
+                className="studio-btn studio-icon-btn"
+                style={{ width: 28, height: 28, flexShrink: 0 }}
+                title="Đóng chế độ chia đôi"
+                onClick={() => { setSplitView(false); window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40); }}
+              >
+                ×
+              </button>
             </div>
-            {(splitDocBg || (!splitDocId && doc.bgImageDataUrl)) ? (
-              <img src={splitDocBg || doc.bgImageDataUrl} alt="Đề PDF" style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }} />
+            {(splitDocPages.length > 0 ? splitDocPages : (splitDocBg || (!splitDocId && doc.bgImageDataUrl) ? [splitDocBg || doc.bgImageDataUrl!] : [])).length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {(splitDocPages.length > 0 ? splitDocPages : [splitDocBg || doc.bgImageDataUrl!]).map((src, idx) => (
+                  <img key={idx} src={src} alt={`Trang ${idx + 1}`} style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.1)', background: '#fff' }} />
+                ))}
+              </div>
             ) : (
               <div style={{ fontSize: '0.78rem', opacity: 0.6, padding: 16, textAlign: 'center' }}>
-                Chọn 1 sổ PDF ở menu phía trên để ghim đề bài bên trái.
+                Chọn 1 sổ PDF ở menu phía trên để cuộn liên tục đề bài bên trái.
               </div>
             )}
           </div>
+          <div
+            title="Kéo để chỉnh tỉ lệ chia đôi"
+            style={{ cursor: 'col-resize', background: 'rgba(128,128,128,0.2)', height: '100%', zIndex: 20 }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              const rect = stageRef.current?.getBoundingClientRect();
+              if (!rect) return;
+              const onMove = (ev: PointerEvent) => {
+                const pct = ((ev.clientX - rect.left) / rect.width) * 100;
+                setSplitRatio(Math.max(25, Math.min(72, pct)));
+              };
+              const onUp = () => {
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.dispatchEvent(new Event('resize'));
+              };
+              window.addEventListener('pointermove', onMove);
+              window.addEventListener('pointerup', onUp);
+            }}
+          />
+          </>
         )}
         {/* Static Scene Canvas (Layer 0–3) */}
         <canvas ref={staticCanvasRef} className="studio-canvas" />
