@@ -64,7 +64,7 @@ function updateFileNames(files) {
 }
 
 // ── Preview toggle ──
-let previewOpen = false;
+var previewOpen = false;
 function togglePreview() {
     previewOpen = !previewOpen;
     const box = document.getElementById('latex-preview');
