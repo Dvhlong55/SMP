@@ -143,6 +143,12 @@ html.smp-math-bg-on main {
   flex-shrink: 0 !important;
 }
 
+/* Mobile-only topbar icons (Hòm góp ý & Tải App) */
+.mobile-only-topbar-btn { display: none !important; }
+@media (max-width: 768px) {
+  .mobile-only-topbar-btn { display: inline-flex !important; }
+}
+
 /* Exact mobile bottom nav rules from layout.js */
 .mobile-bottom-nav { display: none; }
 @media (max-width: 768px) {
