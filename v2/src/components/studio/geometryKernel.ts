@@ -327,6 +327,28 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'invertPoint': {
+        const pt = getPoint(map, obj.pointId);
+        const cir = map.get(obj.circleId);
+        if (pt && cir?.kind === 'circle') {
+          const dx = pt.x - cir.cx;
+          const dy = pt.y - cir.cy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > EPS) {
+            const k = (cir.r * cir.r) / d2;
+            map.set(obj.id, {
+              kind: 'point',
+              x: cir.cx + dx * k,
+              y: cir.cy + dy * k,
+              label: obj.label,
+              isFree: false,
+              color: obj.color || '#7c3aed',
+            });
+          }
+        }
+        break;
+      }
+
       case 'intersection': {
         const g1 = map.get(obj.obj1Id);
         const g2 = map.get(obj.obj2Id);

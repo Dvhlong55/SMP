@@ -1041,6 +1041,38 @@ export default function SmpStudio() {
         return;
       }
 
+      // Circle inversion of a point across a circle
+      if (geoTool === 'geo-invert') {
+        if (geoPendingIds.length === 0) {
+          if (!hitPtId) {
+            window.smpToast?.('Chạm chọn 1 điểm cần nghịch đảo.', 'info');
+            return;
+          }
+          setGeoPendingIds([hitPtId]);
+        } else {
+          if (!hitCurveId) {
+            window.smpToast?.('Chạm chọn đường tròn nghịch đảo.', 'info');
+            return;
+          }
+          const g = evaluatedGeo.get(hitCurveId);
+          if (!g || g.kind !== 'circle') {
+            window.smpToast?.('Cần chọn 1 đường tròn.', 'info');
+            return;
+          }
+          const srcPt = evaluatedGeo.get(geoPendingIds[0]);
+          const baseLbl = srcPt && srcPt.kind === 'point' ? `${srcPt.label}'` : nextPointLabel(doc.geoObjects);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('inv'), kind: 'invertPoint', pointId: geoPendingIds[0], circleId: hitCurveId, label: baseLbl },
+            ],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
       // Radical axis of 2 circles
       if (geoTool === 'geo-radicalaxis') {
         if (!hitCurveId) {
@@ -2590,6 +2622,7 @@ export default function SmpStudio() {
                         { t: 'geo-incircle', label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
                         { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 4v16M4 12h16' },
                         { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M8 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M16 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 3v18' },
+                        { t: 'geo-invert', label: 'Nghịch đảo điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M6 12h12M15 9l3 3-3 3' },
                       ],
                     },
                     {

@@ -48,6 +48,7 @@ export type GeoTool =
   | 'geo-ninepoint'
   | 'geo-eulerline'
   | 'geo-radicalaxis'
+  | 'geo-invert'
   | 'geo-orthocenter'
   | 'geo-centroid'
   | 'geo-delete';
@@ -126,7 +127,8 @@ export type GeoObject =
   | { id: string; kind: 'incircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'ninePointCircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'eulerLine'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
-  | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string };
+  | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'invertPoint'; pointId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string };
 
 // ── Layer 4: Superior Math & Document Blocks ────────────
 export interface MathBlock {
