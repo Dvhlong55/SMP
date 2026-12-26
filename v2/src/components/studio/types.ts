@@ -45,6 +45,9 @@ export type GeoTool =
   | 'geo-intersect'
   | 'geo-circumcircle'
   | 'geo-incircle'
+  | 'geo-ninepoint'
+  | 'geo-eulerline'
+  | 'geo-radicalaxis'
   | 'geo-orthocenter'
   | 'geo-centroid'
   | 'geo-delete';
@@ -120,7 +123,10 @@ export type GeoObject =
   | { id: string; kind: 'perpBisector'; aId: string; bId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'circleCenterPoint'; centerId: string; throughId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'circumcircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
-  | { id: string; kind: 'incircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string };
+  | { id: string; kind: 'incircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'ninePointCircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'eulerLine'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string };
 
 // ── Layer 4: Superior Math & Document Blocks ────────────
 export interface MathBlock {

@@ -280,6 +280,53 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'ninePointCircle': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const m1 = { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 };
+          const m2 = { x: (c.x + a.x) / 2, y: (c.y + a.y) / 2 };
+          const m3 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const nc = computeCircumcircle(m1, m2, m3);
+          if (nc) map.set(obj.id, { kind: 'circle', cx: nc.cx, cy: nc.cy, r: nc.r, dashed: obj.dashed ?? true, color: obj.color || '#7c3aed' });
+        }
+        break;
+      }
+
+      case 'eulerLine': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const cc = computeCircumcircle(a, b, c);
+          const g = { x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 };
+          if (cc) {
+            const u = norm(g.x - cc.cx, g.y - cc.cy);
+            if (u) map.set(obj.id, { kind: 'line', p: g, dx: u.dx, dy: u.dy, dashed: obj.dashed ?? true, color: obj.color || '#0ea5e9' });
+          }
+        }
+        break;
+      }
+
+      case 'radicalAxis': {
+        const c1 = map.get(obj.c1Id);
+        const c2 = map.get(obj.c2Id);
+        if (c1?.kind === 'circle' && c2?.kind === 'circle') {
+          const dx = c2.cx - c1.cx;
+          const dy = c2.cy - c1.cy;
+          const d = Math.hypot(dx, dy);
+          if (d > EPS) {
+            const a = (c1.r * c1.r - c2.r * c2.r + d * d) / (2 * d);
+            const ux = dx / d;
+            const uy = dy / d;
+            const p = { x: c1.cx + ux * a, y: c1.cy + uy * a };
+            map.set(obj.id, { kind: 'line', p, dx: -uy, dy: ux, dashed: obj.dashed ?? true, color: obj.color || '#dc2626' });
+          }
+        }
+        break;
+      }
+
       case 'intersection': {
         const g1 = map.get(obj.obj1Id);
         const g2 = map.get(obj.obj2Id);
