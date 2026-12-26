@@ -1736,7 +1736,29 @@ export default function SmpStudio() {
       </div>
 
       {/* 2. CONTEXTUAL SUB-TOOLBAR PER LAYER */}
-      <div className="studio-subbar" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
+      <div
+        className="studio-subbar"
+        style={islandDock !== 'top' ? { display: 'none' } : { cursor: 'grab' }}
+        title="Kéo thanh này xuống để biến thành Dynamic Island"
+        onPointerDown={(e) => {
+          if ((e.target as HTMLElement).closest('button, input, select, label')) return;
+          const startY = e.clientY;
+          const onMove = (ev: PointerEvent) => {
+            if (ev.clientY - startY > 24) {
+              cleanup();
+              const rect = shellRef.current?.getBoundingClientRect();
+              setIslandDock(rect && ev.clientX - rect.left < rect.width / 2 ? 'left' : 'right');
+              setIslandExpanded(false);
+            }
+          };
+          const cleanup = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', cleanup);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', cleanup);
+        }}
+      >
         {modeTab === 'ink' && (
           <>
             <button
