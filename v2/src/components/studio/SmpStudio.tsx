@@ -2083,13 +2083,13 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* Optional Dynamic Island Floating Pillar Switcher */}
+      {/* Dynamic Island Floating Pillar + Real Tool Dock */}
       {useDynamicIsland && (
-        <div className={`studio-dynamic-island ${islandExpanded ? 'expanded' : ''}`}>
+        <div className={`studio-dynamic-island ${islandExpanded ? 'expanded' : ''}`} role="toolbar" aria-label="Dynamic Island">
           <button
             type="button"
             className="studio-btn studio-icon-btn active"
-            title="Chuyển / thu gọn Dynamic Island"
+            title={islandExpanded ? 'Thu gọn Dynamic Island' : 'Mở Dynamic Island'}
             onClick={() => setIslandExpanded((v) => !v)}
           >
             {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
@@ -2097,12 +2097,63 @@ export default function SmpStudio() {
             {modeTab === 'geo' && <Icon d="M12 2 2 20h20L12 2z" size={15} />}
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
           </button>
+
           {islandExpanded && (
             <>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); }}><span style={{ fontWeight: 700 }}>∑</span></button>
+              <span className="studio-di-divider" />
+              {/* Pillar Switchers (tap active pillar again to collapse) */}
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { if (modeTab === 'ink') setIslandExpanded(false); else { setModeTab('ink'); setTool('fountain'); } }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { if (modeTab === 'diagram') setIslandExpanded(false); else { setModeTab('diagram'); setTool('rect'); } }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { if (modeTab === 'geo') setIslandExpanded(false); else { setModeTab('geo'); setTool('geo-point'); } }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { if (modeTab === 'math') setIslandExpanded(false); else { setModeTab('math'); setTool('math'); } }}><span style={{ fontWeight: 700 }}>∑</span></button>
+
+              <span className="studio-di-divider" />
+
+              {/* Context-Sensitive Real Tools */}
+              {modeTab === 'ink' && (
+                <>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'fountain' ? 'active' : ''}`} title="Bút máy (P)" onClick={() => setTool('fountain')}><Icon d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'ballpoint' ? 'active' : ''}`} title="Bút bi" onClick={() => setTool('ballpoint')}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'highlighter' ? 'active' : ''}`} title="Bút dạ quang" onClick={() => setTool('highlighter')}><Icon d="m9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy nét (E)" onClick={() => setTool('eraser')}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso (L)" onClick={() => setTool('lasso')}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' ? 'active' : ''}`} title="Bàn tay kéo trang (H)" onClick={() => setTool('pan')}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
+                </>
+              )}
+
+              {modeTab === 'diagram' && (
+                <>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'rect' ? 'active' : ''}`} title="Hình chữ nhật" onClick={() => setTool('rect')}><Icon d="M3 5h18v14H3z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'ellipse' ? 'active' : ''}`} title="Hình tròn / Ellipse" onClick={() => setTool('ellipse')}><Icon d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'diamond' ? 'active' : ''}`} title="Hình thoi" onClick={() => setTool('diamond')}><Icon d="M12 2 22 12 12 22 2 12z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'arrow' ? 'active' : ''}`} title="Mũi tên" onClick={() => setTool('arrow')}><Icon d="M5 12h14M13 6l6 6-6 6" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'node' ? 'active' : ''}`} title="Đỉnh đồ thị" onClick={() => setTool('node')}><Icon d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Di chuyển (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
+                </>
+              )}
+
+              {modeTab === 'geo' && (
+                <>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-point' ? 'active' : ''}`} title="Điểm" onClick={() => setTool('geo-point')}><Icon d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-segment' ? 'active' : ''}`} title="Đoạn thẳng" onClick={() => setTool('geo-segment')}><Icon d="M4 20 20 4" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-line' ? 'active' : ''}`} title="Đường thẳng" onClick={() => setTool('geo-line')}><Icon d="M2 22 22 2" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-circle' ? 'active' : ''}`} title="Đường tròn" onClick={() => setTool('geo-circle')}><Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-midpoint' ? 'active' : ''}`} title="Trung điểm" onClick={() => setTool('geo-midpoint')}><Icon d="M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-perp' ? 'active' : ''}`} title="Vuông góc" onClick={() => setTool('geo-perp')}><Icon d="M12 3v18M4 18h16M12 14h4v4" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-parallel' ? 'active' : ''}`} title="Song song" onClick={() => setTool('geo-parallel')}><Icon d="M4 17 18 3M6 21 20 7" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-intersect' ? 'active' : ''}`} title="Giao điểm" onClick={() => setTool('geo-intersect')}><Icon d="M4 20 20 4M4 4l16 16" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-delete' ? 'active' : ''}`} title="Xóa đối tượng" onClick={() => setTool('geo-delete')}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={15} /></button>
+                </>
+              )}
+
+              {modeTab === 'math' && (
+                <>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức LaTeX" onClick={() => setTool('math')}><span style={{ fontWeight: 700 }}>fx</span></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'theorem' ? 'active' : ''}`} title="Hộp Định lý / Bài toán" onClick={() => setTool('theorem')}><Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo khối (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
+                </>
+              )}
             </>
           )}
         </div>
