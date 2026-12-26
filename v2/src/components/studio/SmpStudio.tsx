@@ -300,7 +300,7 @@ export default function SmpStudio() {
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
   const [diFlyout, setDiFlyout] = useState<string | null>(null);
-  const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top'>('right');
+  const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top' | 'bottom'>('right');
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
 
@@ -2317,6 +2317,7 @@ export default function SmpStudio() {
                   const rx = e.clientX - rect.left;
                   const ry = e.clientY - rect.top;
                   if (ry < 110) setIslandDock('top');
+                  else if (ry > rect.height - 90) setIslandDock('bottom');
                   else if (rx < rect.width / 2) setIslandDock('left');
                   else setIslandDock('right');
                 }
@@ -2491,9 +2492,14 @@ export default function SmpStudio() {
                 <>
                   <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức LaTeX" onClick={() => setTool('math')}><span style={{ fontWeight: 700 }}>fx</span></button>
                   <button type="button" className={`studio-btn studio-icon-btn ${tool === 'theorem' ? 'active' : ''}`} title="Hộp Định lý / Bài toán" onClick={() => setTool('theorem')}><Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo khối (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
                 </>
               )}
+
+              <span className="studio-di-divider" />
+              {/* Tier 3: Shared Tools (always available in every pillar!) */}
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy (nét / hình / sơ đồ)" onClick={() => { setTool('eraser'); setDiFlyout(null); }}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' || tool === 'select' ? 'active' : ''}`} title="Bàn tay (Kéo trang, điểm & nhãn)" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
             </>
           )}
         </div>
