@@ -223,6 +223,7 @@ const MathBlockCard: React.FC<{
 export default function SmpStudio() {
   const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ tay SMP Studio'));
   const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
+  const [openTabs, setOpenTabs] = useState<{ id: string; title: string }[]>([]);
   const [trashNotebooks, setTrashNotebooks] = useState<StudioMeta[]>([]);
   const [showTrashTab, setShowTrashTab] = useState(false);
   const [nbSearch, setNbSearch] = useState('');
@@ -384,6 +385,20 @@ export default function SmpStudio() {
       mounted = false;
     };
   }, []);
+
+  // Keep active document registered inside the topbar tabs list
+  useEffect(() => {
+    setOpenTabs((prev) => {
+      const idx = prev.findIndex((t) => t.id === doc.id);
+      if (idx >= 0) {
+        if (prev[idx].title === doc.title) return prev;
+        const copy = [...prev];
+        copy[idx] = { id: doc.id, title: doc.title };
+        return copy;
+      }
+      return [...prev, { id: doc.id, title: doc.title }];
+    });
+  }, [doc.id, doc.title]);
 
   // ── Debounced Local-First Auto-Save + Error Toast + Pagehide Flush ──
   useEffect(() => {
@@ -2088,7 +2103,7 @@ export default function SmpStudio() {
     <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
       {/* 1. TOP COMPACT TOOLBAR */}
       <div className="studio-topbar">
-        <div className="studio-group">
+        <div className="studio-group" style={{ flex: 1, minWidth: 0, overflow: 'hidden', gap: 4 }}>
           <button
             type="button"
             className="studio-btn studio-icon-btn"
@@ -2098,6 +2113,67 @@ export default function SmpStudio() {
           >
             <Icon d="M4 6h16M4 12h16M4 18h16" size={16} />
           </button>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, overflowX: 'auto', scrollbarWidth: 'none', flex: 1, minWidth: 0 }}>
+            {openTabs.map((tab) => {
+              const active = tab.id === doc.id;
+              return (
+                <div
+                  key={tab.id}
+                  onClick={async () => {
+                    if (active) return;
+                    const loaded = await loadDocument(tab.id);
+                    if (loaded) {
+                      invalidateStrokeCache();
+                      historyRef.current.clear();
+                      setDoc(loaded);
+                    }
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    height: 28,
+                    padding: '0 8px 0 10px',
+                    borderRadius: 7,
+                    fontSize: '0.74rem',
+                    fontFamily: 'JetBrains Mono, monospace',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    maxWidth: 180,
+                    background: active ? 'rgba(14,165,233,0.14)' : 'transparent',
+                    color: active ? '#0284c7' : 'var(--text-muted, #64748b)',
+                    border: active ? '1px solid rgba(14,165,233,0.35)' : '1px solid transparent',
+                    fontWeight: active ? 600 : 400,
+                    flexShrink: 0,
+                  }}
+                >
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{tab.title}</span>
+                  {openTabs.length > 1 && (
+                    <button
+                      type="button"
+                      title="Đóng tab"
+                      style={{ border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', padding: 0, fontSize: '0.78rem', lineHeight: 1, opacity: 0.7 }}
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        const nextTabs = openTabs.filter((t) => t.id !== tab.id);
+                        setOpenTabs(nextTabs);
+                        if (active && nextTabs[0]) {
+                          const loaded = await loadDocument(nextTabs[nextTabs.length - 1].id);
+                          if (loaded) {
+                            invalidateStrokeCache();
+                            historyRef.current.clear();
+                            setDoc(loaded);
+                          }
+                        }
+                      }}
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* 4-Layer Mode Switcher (icon-only, matching Dynamic Island) */}
