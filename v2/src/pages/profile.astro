@@ -12,8 +12,9 @@ const startIdx = rawHtml.indexOf('<div class="profile-container fade-up">');
 const scriptsIdx = rawHtml.indexOf('<script src="/core/js/layout.js');
 let bodyHtml = (startIdx !== -1 && scriptsIdx !== -1) ? rawHtml.slice(startIdx, scriptsIdx).trim() : '';
 
-// Remove the closing </div> of .main-wrapper if present right before modals, and normalize /pages/*.html links
+// Remove the stray closing </div> of .main-wrapper right before the Heatmap tooltip, and normalize /pages/*.html links
 bodyHtml = bodyHtml
+  .replace(/<\/div>\s*(?=<!-- Floating Tooltip cho Heatmap -->)/i, '')
   .replace(/href="\/pages\/(ranking|saved|nonmath|user|forum|toanhoc|khampha|roadmap|profile)\.html([^"]*)"/gi, 'href="/$1$2"');
 ---
 

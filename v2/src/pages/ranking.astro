@@ -12,7 +12,7 @@ const page = loadLegacyPage('pages/ranking.html', false);
   <script is:inline>
     (function () {
       function boot() {
-        if (!document.getElementById('rk-list')) return;
+        if (!document.getElementById('ranking-root')) return;
         if (typeof window.smpLoadLeaderboard === 'function') {
           window.smpLoadLeaderboard();
           return;

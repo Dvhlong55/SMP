@@ -583,12 +583,21 @@ try {
               listEl.innerHTML = items.slice(0, 8).map(function (n) {
                 var isRead = !!(n.read || n.is_read);
                 var href = String(n.link || n.url || '/notifications').replace(/\.html/gi, '').replace(/^\/pages\//, '/');
+                var sName = n.senderName || n.sender || '';
+                var rawTime = n.createdAt || n.created_at || '';
+                var tStr = rawTime;
+                if (rawTime) {
+                  var iso = String(rawTime);
+                  if (!iso.endsWith('Z') && iso.indexOf('T') !== -1) iso += 'Z';
+                  var dt = new Date(iso);
+                  if (!isNaN(dt.getTime())) tStr = dt.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                }
                 return '<div class="notif-dropdown-item ' + (isRead ? '' : 'unread') + '">'
                   + (isRead ? '<span class="notif-dot-placeholder"></span>' : '<span class="notif-unread-dot"></span>')
                   + '<div class="notif-item-body"><a href="' + href + '" class="notif-item-link">'
-                  + (n.sender ? '<span class="notif-item-sender">' + n.sender + '</span> ' : '')
+                  + (sName ? '<span class="notif-item-sender">' + sName + '</span> ' : '')
                   + (n.message || n.content || 'Thông báo mới')
-                  + '</a><div class="notif-item-time">' + (n.created_at || '') + '</div></div></div>';
+                  + '</a><div class="notif-item-time">' + tStr + '</div></div></div>';
               }).join('');
             } catch (e) {
               listEl.innerHTML = '<div class="notif-empty-state">Không thể tải thông báo.</div>';
