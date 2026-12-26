@@ -1698,23 +1698,6 @@ export default function SmpStudio() {
         <div className="studio-group">
           <button
             type="button"
-            className={`studio-btn ${tool === 'select' ? 'active' : ''}`}
-            title="Chọn & Kéo điểm động (V)"
-            onClick={() => setTool('select')}
-          >
-            <Icon d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
-          </button>
-          <button
-            type="button"
-            className={`studio-btn ${tool === 'pan' ? 'active' : ''}`}
-            title="Di chuyển khung nhìn (Hand)"
-            onClick={() => setTool('pan')}
-          >
-            <Icon d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-          </button>
-          <span className="studio-divider" />
-          <button
-            type="button"
             className="studio-btn"
             disabled={!historyRef.current.canUndo()}
             title="Hoàn tác (Ctrl+Z)"
