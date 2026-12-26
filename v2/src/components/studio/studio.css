@@ -750,10 +750,16 @@ body.dark-mode .studio-di-flyout {
   transform: translateX(-50%);
   flex-direction: row;
   max-height: none;
-  max-width: 92%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  max-width: 94%;
+  overflow: visible;
   padding: 5px 8px;
+}
+.studio-dynamic-island.dock-bottom .studio-di-flyout {
+  bottom: calc(100% + 10px);
+  top: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
 }
 .studio-dynamic-island.dock-bottom .studio-di-divider {
   width: 1px;
