@@ -2309,11 +2309,12 @@ export default function SmpStudio() {
           aria-label="Dynamic Island"
           style={islandDragPos ? { left: islandDragPos.x, top: islandDragPos.y, right: 'auto', transform: 'translate(-50%, -50%)' } : undefined}
         >
+          <div className="studio-di-anchor">
           <button
             type="button"
             className="studio-btn studio-icon-btn active"
             style={{ cursor: islandDragPos ? 'grabbing' : 'grab', touchAction: 'none' }}
-            title={islandExpanded ? 'Kéo để di chuyển · Chạm để thu gọn' : 'Kéo để di chuyển · Chạm để mở'}
+            title={showDiPillars ? 'Ẩn 4 công cụ lớn' : 'Chọn 4 công cụ lớn · Kéo để di chuyển'}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
               islandDragRef.current = { startX: e.clientX, startY: e.clientY, moved: false };
@@ -2348,6 +2349,7 @@ export default function SmpStudio() {
                 setIslandExpanded(true);
               } else {
                 setShowDiPillars((v) => !v);
+                setDiFlyout(null);
                 setIslandExpanded(true);
               }
             }}
@@ -2357,20 +2359,18 @@ export default function SmpStudio() {
             {modeTab === 'geo' && <Icon d="M12 2 2 20h20L12 2z" size={15} />}
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
           </button>
+          {showDiPillars && !islandDragPos && (
+            <div className="studio-di-flyout" style={{ flexDirection: 'row', minWidth: 'auto', gap: 6, padding: '6px 8px' }} onClick={(e) => e.stopPropagation()}>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}><span style={{ fontWeight: 700 }}>∑</span></button>
+            </div>
+          )}
+          </div>
 
           {islandExpanded && !islandDragPos && (
             <>
-              {showDiPillars && (
-                <>
-                  <span className="studio-di-divider" />
-                  {/* 4 Pillar Switchers — shown ONLY after tapping top button */}
-                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}><span style={{ fontWeight: 700 }}>∑</span></button>
-                </>
-              )}
-
               <span className="studio-di-divider" />
 
               {/* Context-Sensitive Real Tools */}
