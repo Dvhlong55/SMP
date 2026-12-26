@@ -279,6 +279,7 @@ export default function SmpStudio() {
 
   const activeStrokeRef = useRef<InkStroke | null>(null);
   const predictedPtRef = useRef<Point2D | null>(null);
+  const geoHoverPtRef = useRef<Point2D | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const lassoPolyRef = useRef<Point2D[]>([]);
   const activeDiagramRef = useRef<DiagramElement | null>(null);
@@ -793,8 +794,71 @@ export default function SmpStudio() {
       ctx.restore();
     }
 
+    // Live Ghost Geometry Preview (follows finger / mouse smoothly)
+    const hover = geoHoverPtRef.current;
+    if (tool.startsWith('geo-') && geoPendingIds.length > 0 && hover) {
+      const pendingPts = geoPendingIds
+        .map((id) => evaluatedGeo.get(id))
+        .filter((g): g is { kind: 'point'; x: number; y: number; label: string } => !!g && g.kind === 'point');
+      if (pendingPts.length > 0) {
+        const a = pendingPts[0];
+        ctx.save();
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.62)';
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+        ctx.lineWidth = 1.8 / camera.zoom;
+        ctx.setLineDash([6 / camera.zoom, 5 / camera.zoom]);
+
+        if (tool === 'geo-circle') {
+          const r = Math.hypot(hover.x - a.x, hover.y - a.y);
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(hover.x, hover.y);
+          ctx.stroke();
+        } else if (tool === 'geo-midpoint') {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(hover.x, hover.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.arc((a.x + hover.x) / 2, (a.y + hover.y) / 2, 4 / camera.zoom, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (tool === 'geo-line') {
+          const dx = hover.x - a.x;
+          const dy = hover.y - a.y;
+          const len = Math.hypot(dx, dy);
+          if (len > 2) {
+            const ux = dx / len;
+            const uy = dy / len;
+            const span = 1200;
+            ctx.beginPath();
+            ctx.moveTo(a.x - ux * span, a.y - uy * span);
+            ctx.lineTo(a.x + ux * span, a.y + uy * span);
+            ctx.stroke();
+          }
+        } else {
+          // Segment, bisector, perp/parallel guide, or 3-point triangle preview
+          ctx.beginPath();
+          ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+          for (let i = 1; i < pendingPts.length; i++) ctx.lineTo(pendingPts[i].x, pendingPts[i].y);
+          ctx.lineTo(hover.x, hover.y);
+          ctx.stroke();
+        }
+
+        // Ghost point at cursor/finger tip
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(hover.x, hover.y, 4.2 / camera.zoom, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     ctx.restore();
-  }, [camera, doc.diagrams]);
+  }, [camera, doc.diagrams, tool, geoPendingIds, evaluatedGeo]);
 
   // ── GeoGebra Dynamic Construction Handler ──
   const handleGeoClick = useCallback(
@@ -1156,6 +1220,13 @@ export default function SmpStudio() {
         }));
         return;
       }
+    }
+
+    // Live ghost preview for geometry tools while moving mouse/finger
+    if (tool.startsWith('geo-') && geoPendingIds.length > 0 && !activeStrokeRef.current) {
+      geoHoverPtRef.current = screenToWorld(e.clientX, e.clientY);
+      requestAnimationFrame(() => renderActiveLayer());
+      return;
     }
 
     // Continuous Eraser sweep
