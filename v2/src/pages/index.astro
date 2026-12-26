@@ -13,8 +13,8 @@ import LeftCategoryRail from '../components/LeftCategoryRail.astro';
           <h1 style="margin-bottom: 12px;">Secrets of Mathematical Principles</h1>
           <p class="quote">"Pure mathematics is, in its way, the poetry of logical ideas." ~ Albert Einstein</p>
         </div>
-        <div style="max-width: 100%; width: 180px; display: flex; justify-content: flex-end; flex-shrink: 0; margin-right: 60px;">
-          <div id="smp-logo-canvas" style="position: relative; width: 100%; height: 50px; background-color: transparent; overflow: visible; display: flex; align-items: center; justify-content: center;">
+        <div style="max-width: 100%; width: 240px; display: flex; justify-content: flex-end; flex-shrink: 0; margin-right: 40px;">
+          <div id="smp-logo-canvas" style="position: relative; width: 100%; height: 92px; background-color: transparent; overflow: visible; display: flex; align-items: center; justify-content: center;">
             <div id="smp-logo-center" style="position: relative; width: 0; height: 0;"></div>
           </div>
         </div>
@@ -177,7 +177,7 @@ import LeftCategoryRail from '../components/LeftCategoryRail.astro';
       if (!center) return;
       center.innerHTML = '';
 
-      var UNIT = window.innerWidth < 768 ? 16 : 30;
+      var UNIT = window.innerWidth < 768 ? 22 : 38;
       var CR = 0.15, U = 0.60, GAP = U * 0.55;
       var curTheme = localStorage.getItem('smp-theme') || 'parchment';
       var CYAN_COLOR = '#4DE8D0', SHADOW_COLOR = '#1E6B9A';

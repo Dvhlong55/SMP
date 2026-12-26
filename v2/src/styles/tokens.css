@@ -212,3 +212,17 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
+
+/* Theme-aware SMP monogram logo (Light group vs Dark group) */
+.smp-brand-logo-dark { display: none; }
+.smp-brand-logo-light { display: block; }
+html.dark-mode .smp-brand-logo-dark,
+html.midnight-mode .smp-brand-logo-dark,
+html.espresso-mode .smp-brand-logo-dark { display: block; }
+html.dark-mode .smp-brand-logo-light,
+html.midnight-mode .smp-brand-logo-light,
+html.espresso-mode .smp-brand-logo-light { display: none; }
+
+@media (max-width: 768px) {
+  #smp-fb-fab { display: none !important; }
+}
