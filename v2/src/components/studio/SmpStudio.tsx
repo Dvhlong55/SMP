@@ -906,6 +906,33 @@ export default function SmpStudio() {
         }
       }
 
+      // Live cursor-tracking parallel / perpendicular line preview (when line is selected first!)
+      if (geoPendingIds.length === 1 && (tool === 'geo-parallel' || tool === 'geo-perp')) {
+        const fg = evaluatedGeo.get(geoPendingIds[0]);
+        let ux = 0;
+        let uy = 0;
+        if (fg?.kind === 'segment') {
+          const d = Math.hypot(fg.b.x - fg.a.x, fg.b.y - fg.a.y);
+          if (d > 1) { ux = (fg.b.x - fg.a.x) / d; uy = (fg.b.y - fg.a.y) / d; }
+        } else if (fg?.kind === 'line') {
+          ux = fg.dx; uy = fg.dy;
+        }
+        if (ux !== 0 || uy !== 0) {
+          const dx = tool === 'geo-perp' ? -uy : ux;
+          const dy = tool === 'geo-perp' ? ux : uy;
+          const span = 2000;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(14, 165, 233, 0.65)';
+          ctx.lineWidth = 1.9 / camera.zoom;
+          ctx.setLineDash([6 / camera.zoom, 5 / camera.zoom]);
+          ctx.beginPath();
+          ctx.moveTo(hover.x - dx * span, hover.y - dy * span);
+          ctx.lineTo(hover.x + dx * span, hover.y + dy * span);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
       if (geoPendingIds.length > 0 && tool !== 'geo-perp' && tool !== 'geo-parallel' && tool !== 'geo-intersect' && tool !== 'geo-radicalaxis' && tool !== 'geo-invert') {
         const pendingPts = geoPendingIds
           .map((id) => evaluatedGeo.get(id))
