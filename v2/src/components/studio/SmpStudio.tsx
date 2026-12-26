@@ -233,6 +233,8 @@ export default function SmpStudio() {
   const [strokeSize, setStrokeSize] = useState(4);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
+  const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
+  const [hideDraft, setHideDraft] = useState(false);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
@@ -1427,46 +1429,77 @@ export default function SmpStudio() {
           <>
             <button
               type="button"
-              className={`studio-btn ${tool === 'fountain' ? 'active' : ''}`}
+              className={`studio-btn studio-icon-btn ${tool === 'fountain' ? 'active' : ''}`}
               title="Bút máy (Áp lực & tốc độ 120Hz)"
+              aria-label="Bút máy"
               onClick={() => setTool('fountain')}
             >
-              Bút máy
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
             </button>
             <button
               type="button"
-              className={`studio-btn ${tool === 'ballpoint' ? 'active' : ''}`}
+              className={`studio-btn studio-icon-btn ${tool === 'ballpoint' ? 'active' : ''}`}
               title="Bút bi sắc nét"
+              aria-label="Bút bi"
               onClick={() => setTool('ballpoint')}
             >
-              Bút bi
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
             </button>
             <button
               type="button"
-              className={`studio-btn ${tool === 'highlighter' ? 'active' : ''}`}
-              title="Bút dạ quang (không che công thức)"
+              className={`studio-btn studio-icon-btn ${tool === 'highlighter' ? 'active' : ''}`}
+              title="Bút dạ quang"
+              aria-label="Bút dạ quang"
               onClick={() => {
                 setTool('highlighter');
                 if (!HIGHLIGHT_SWATCHES.includes(color)) setColor('#fde047');
               }}
             >
-              Dạ quang
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
             </button>
             <button
               type="button"
-              className={`studio-btn ${tool === 'eraser' ? 'active' : ''}`}
+              className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`}
               title="Tẩy nguyên nét"
+              aria-label="Tẩy"
               onClick={() => setTool('eraser')}
             >
-              Tẩy
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
             </button>
             <button
               type="button"
-              className={`studio-btn ${tool === 'lasso' ? 'active' : ''}`}
+              className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`}
               title="Khoanh Lasso (Chuyển sang LaTeX-OCR / Xóa)"
+              aria-label="Lasso OCR"
               onClick={() => setTool('lasso')}
             >
-              Lasso OCR
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </button>
+            <span className="studio-divider" />
+            <button
+              type="button"
+              className={`studio-btn ${activeLayer === 'clean' ? 'active-soft' : ''}`}
+              title="Đang viết trên lớp Trình bày"
+              onClick={() => setActiveLayer('clean')}
+            >
+              Chính
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${activeLayer === 'draft' ? 'active-soft' : ''}`}
+              title="Đang viết trên lớp Nháp (có thể ẩn khi xuất)"
+              onClick={() => setActiveLayer('draft')}
+            >
+              Nháp
+            </button>
+            <button
+              type="button"
+              className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`}
+              title={hideDraft ? 'Hiện lớp Nháp' : 'Ẩn lớp Nháp'}
+              aria-label="Ẩn/Hiện lớp Nháp"
+              onClick={() => setHideDraft((v) => !v)}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{hideDraft ? <><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></> : <><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></>}</svg>
             </button>
             <span className="studio-divider" />
             {(tool === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
