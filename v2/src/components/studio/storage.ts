@@ -24,13 +24,19 @@ function getDB(): Promise<IDBPDatabase> {
   return dbPromise;
 }
 
-export function createEmptyDocument(title = 'Sổ tay Toán học mới'): StudioDocument {
+export function createEmptyDocument(
+  title = 'Sổ tay Toán học mới',
+  sourcePost?: { title: string; url: string }
+): StudioDocument {
   return {
     id: 'doc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
     title,
     updatedAt: Date.now(),
     pageMode: 'a4',
     paperStyle: 'dot',
+    status: 'thinking',
+    tags: [],
+    sourcePost,
     strokes: [],
     diagrams: [],
     geoObjects: [],
@@ -62,7 +68,14 @@ export async function listDocuments(): Promise<StudioMeta[]> {
     const db = await getDB();
     const all = (await db.getAll(STORE_NAME)) as StudioDocument[];
     return all
-      .map((d) => ({ id: d.id, title: d.title, updatedAt: d.updatedAt }))
+      .map((d) => ({
+        id: d.id,
+        title: d.title,
+        updatedAt: d.updatedAt,
+        status: d.status || 'thinking',
+        tags: d.tags || [],
+        sourcePost: d.sourcePost,
+      }))
       .sort((a, b) => b.updatedAt - a.updatedAt);
   } catch {
     return [];

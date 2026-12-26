@@ -26,6 +26,8 @@ export type PaperStyle = 'blank' | 'ruled' | 'grid' | 'dot' | 'oxy';
 export type PageMode = 'infinite' | 'a4' | 'beamer';
 
 export type PenTool = 'fountain' | 'ballpoint' | 'highlighter';
+export type InkLayer = 'clean' | 'draft';
+export type StudyStatus = 'thinking' | 'solved' | 'review';
 
 export type DiagramKind = 'rect' | 'ellipse' | 'diamond' | 'arrow' | 'line' | 'node';
 export type DiagramStyle = 'sketchy' | 'academic';
@@ -81,6 +83,7 @@ export interface InkStroke {
   opacity: number;
   points: InkPoint[];
   snapped?: SnappedShape;
+  layer?: InkLayer;
 }
 
 // ── Layer 2: Excalidraw Diagrams ────────────────────────
@@ -138,6 +141,9 @@ export interface StudioDocument {
   updatedAt: number;
   pageMode: PageMode;
   paperStyle: PaperStyle;
+  status?: StudyStatus;
+  tags?: string[];
+  sourcePost?: { title: string; url: string };
   strokes: InkStroke[];
   diagrams: DiagramElement[];
   geoObjects: GeoObject[];
@@ -155,4 +161,7 @@ export interface StudioMeta {
   id: string;
   title: string;
   updatedAt: number;
+  status?: StudyStatus;
+  tags?: string[];
+  sourcePost?: { title: string; url: string };
 }
