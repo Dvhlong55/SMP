@@ -2752,6 +2752,8 @@ export default function SmpStudio() {
           />
           </>
         )}
+        {/* Right Interactive Canvas Pane (strictly contained in grid column 3!) */}
+        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
         {/* Static Scene Canvas (Layer 0–3) */}
         <canvas ref={staticCanvasRef} className="studio-canvas" />
 
@@ -2893,7 +2895,7 @@ export default function SmpStudio() {
             </button>
           </div>
         )}
-
+        </div>
       </div>
 
       {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
