@@ -1573,31 +1573,6 @@ export default function SmpStudio() {
           >
             <Icon d="M4 6h16M4 12h16M4 18h16" size={16} />
           </button>
-          <button
-            type="button"
-            className="studio-btn studio-icon-btn"
-            title="Tạo trang mới"
-            aria-label="Tạo trang mới"
-            onClick={() => {
-              const fresh = createEmptyDocument('Trang mới');
-              setDoc(fresh);
-              historyRef.current.clear();
-              setCamera({ x: 40, y: 24, zoom: 1 });
-            }}
-          >
-            <Icon d="M12 5v14M5 12h14" size={16} />
-          </button>
-          <span
-            title={saveIndicator === 'saving' ? 'Đang lưu...' : 'Đã lưu tự động'}
-            style={{
-              fontSize: '0.68rem',
-              fontFamily: 'JetBrains Mono, monospace',
-              color: 'var(--text-muted)',
-              opacity: 0.75,
-            }}
-          >
-            {saveIndicator === 'saving' ? '•' : '✓'}
-          </span>
         </div>
 
         {/* 4-Layer Mode Switcher */}
