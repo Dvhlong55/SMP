@@ -135,21 +135,7 @@ const MathBlockCard: React.FC<{
   onDelete: () => void;
   onDragStart: (e: React.PointerEvent) => void;
 }> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
-  const mfRef = useRef<HTMLElement | null>(null);
   const [editing, setEditing] = useState(!block.latex.trim());
-
-  useEffect(() => {
-    const el = mfRef.current as (HTMLElement & { value?: string }) | null;
-    if (!el || rawMode) return;
-    if (el.value !== block.latex) {
-      el.value = block.latex;
-    }
-    const handleInput = () => {
-      onChange({ latex: el.value || '' });
-    };
-    el.addEventListener('input', handleInput);
-    return () => el.removeEventListener('input', handleInput);
-  }, [rawMode, block.id, block.latex]);
 
   const boxLabel: Record<MathBlock['boxKind'], string> = {
     none: 'LaTeX',
@@ -176,10 +162,10 @@ const MathBlockCard: React.FC<{
           <button
             type="button"
             className="studio-math-mini-btn"
-            title="Chuyển WYSIWYG / Mã LaTeX"
-            onClick={() => setRawMode((v) => !v)}
+            title="Sửa / Xem trước"
+            onClick={() => setEditing((v) => !v)}
           >
-            {rawMode ? 'fx' : '{}'}
+            {editing ? '✓' : '✎'}
           </button>
           <button
             type="button"
