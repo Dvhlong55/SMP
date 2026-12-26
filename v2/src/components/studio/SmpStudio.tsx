@@ -295,6 +295,7 @@ export default function SmpStudio() {
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
+  const [snapPreviewSide, setSnapPreviewSide] = useState<'left' | null>(null);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
@@ -2122,6 +2123,12 @@ export default function SmpStudio() {
               return (
                 <div
                   key={tab.id}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData('text/smp-tab-id', tab.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                  }}
+                  onDragEnd={() => setSnapPreviewSide(null)}
                   onClick={async () => {
                     if (active) return;
                     const loaded = await loadDocument(tab.id);
@@ -2636,8 +2643,37 @@ export default function SmpStudio() {
         ref={stageRef}
         className={`studio-stage tool-${tool}`}
         onWheel={handleWheel}
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes('text/smp-tab-id')) {
+            e.preventDefault();
+            const rect = stageRef.current?.getBoundingClientRect();
+            if (rect && e.clientX - rect.left < rect.width * 0.45) {
+              setSnapPreviewSide('left');
+            } else {
+              setSnapPreviewSide(null);
+            }
+          }
+        }}
+        onDragLeave={() => setSnapPreviewSide(null)}
+        onDrop={async (e) => {
+          const tabId = e.dataTransfer.getData('text/smp-tab-id');
+          setSnapPreviewSide(null);
+          if (!tabId) return;
+          e.preventDefault();
+          const loaded = await loadDocument(tabId);
+          setSplitDocId(tabId);
+          setSplitDocBg(loaded?.bgImageDataUrl || null);
+          setSplitView(true);
+          window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+          window.smpToast?.('Đã ghim tab sang chế độ chia đôi!', 'success');
+        }}
         style={splitView ? { display: 'grid', gridTemplateColumns: '42% 58%' } : undefined}
       >
+        {snapPreviewSide === 'left' && (
+          <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #0ea5e9', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#0284c7', fontWeight: 600 }}>
+            Thả để chia đôi bên trái
+          </div>
+        )}
         {splitView && (
           <div style={{ height: '100%', overflowY: 'auto', background: '#f8fafc', borderRight: '1px solid rgba(128,128,128,0.2)', padding: 12, zIndex: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginBottom: 8 }}>
