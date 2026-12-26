@@ -852,19 +852,33 @@ export default function SmpStudio() {
         ctx.stroke();
         ctx.restore();
       } else {
-        const snapCurveId = hitTestGeoCurve(hoverRaw, evaluatedGeo, 12 / camera.zoom);
+        const snapCurveId = hitTestGeoCurve(hoverRaw, evaluatedGeo, 14 / camera.zoom);
         if (snapCurveId) {
+          const cg = evaluatedGeo.get(snapCurveId);
           ctx.save();
-          ctx.strokeStyle = '#0ea5e9';
-          ctx.lineWidth = 2 / camera.zoom;
-          ctx.beginPath();
-          ctx.arc(hoverRaw.x, hoverRaw.y, 8 / camera.zoom, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.strokeStyle = 'rgba(14, 165, 233, 0.55)';
+          ctx.lineWidth = 4.5 / camera.zoom;
+          ctx.lineCap = 'round';
+          if (cg?.kind === 'segment') {
+            ctx.beginPath();
+            ctx.moveTo(cg.a.x, cg.a.y);
+            ctx.lineTo(cg.b.x, cg.b.y);
+            ctx.stroke();
+          } else if (cg?.kind === 'line') {
+            ctx.beginPath();
+            ctx.moveTo(cg.p.x - cg.dx * 2000, cg.p.y - cg.dy * 2000);
+            ctx.lineTo(cg.p.x + cg.dx * 2000, cg.p.y + cg.dy * 2000);
+            ctx.stroke();
+          } else if (cg?.kind === 'circle') {
+            ctx.beginPath();
+            ctx.arc(cg.cx, cg.cy, cg.r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
           ctx.restore();
         }
       }
 
-      if (geoPendingIds.length > 0) {
+      if (geoPendingIds.length > 0 && tool !== 'geo-perp' && tool !== 'geo-parallel' && tool !== 'geo-intersect' && tool !== 'geo-radicalaxis' && tool !== 'geo-invert') {
         const pendingPts = geoPendingIds
           .map((id) => evaluatedGeo.get(id))
           .filter((g): g is { kind: 'point'; x: number; y: number; label: string } => !!g && g.kind === 'point');
@@ -1013,23 +1027,32 @@ export default function SmpStudio() {
         return;
       }
 
-      // Point + Line tools: perp, parallel
+      // Point + Line tools: perp, parallel (supports BOTH orders: point→line OR line→point!)
       if (geoTool === 'geo-perp' || geoTool === 'geo-parallel') {
         if (geoPendingIds.length === 0) {
-          if (!hitPtId) {
-            window.smpToast?.('Hãy chạm chọn 1 điểm trước.', 'info');
+          const picked = hitPtId || hitCurveId;
+          if (!picked) {
+            window.smpToast?.('Hãy chạm chọn 1 điểm hoặc 1 đường/đoạn thẳng.', 'info');
             return;
           }
-          setGeoPendingIds([hitPtId]);
+          setGeoPendingIds([picked]);
         } else {
-          if (!hitCurveId) {
-            window.smpToast?.('Hãy chạm chọn 1 đoạn thẳng hoặc đường thẳng.', 'info');
+          const firstId = geoPendingIds[0];
+          const firstGeo = evaluatedGeo.get(firstId);
+          const firstIsPoint = firstGeo?.kind === 'point';
+          const pointId = firstIsPoint ? firstId : hitPtId;
+          const lineId = firstIsPoint ? hitCurveId : firstId;
+          if (!pointId || !lineId) {
+            window.smpToast?.(
+              firstIsPoint ? 'Hãy chạm chọn 1 đoạn thẳng hoặc đường thẳng.' : 'Hãy chạm chọn 1 điểm.',
+              'info'
+            );
             return;
           }
           const created: GeoObject =
             geoTool === 'geo-perp'
-              ? { id: uid('perp'), kind: 'perpLine', pointId: geoPendingIds[0], lineId: hitCurveId, rightAngle: true, dashed: true }
-              : { id: uid('par'), kind: 'parallelLine', pointId: geoPendingIds[0], lineId: hitCurveId, dashed: true };
+              ? { id: uid('perp'), kind: 'perpLine', pointId, lineId, rightAngle: true, dashed: true }
+              : { id: uid('par'), kind: 'parallelLine', pointId, lineId, dashed: true };
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
           setGeoPendingIds([]);
         }
