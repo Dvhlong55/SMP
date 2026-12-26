@@ -231,6 +231,21 @@ export default function SmpStudio() {
   const [showTrashTab, setShowTrashTab] = useState(false);
   const [nbSearch, setNbSearch] = useState('');
   const [nbFolderFilter, setNbFolderFilter] = useState<string>('ALL');
+  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_open_folders');
+      return raw ? JSON.parse(raw) : { 'Số học': true, 'Hình học': true };
+    } catch {
+      return { 'Số học': true, 'Hình học': true };
+    }
+  });
+  const toggleFolder = (name: string) => {
+    setOpenFolders((prev) => {
+      const next = { ...prev, [name]: !prev[name] };
+      try { localStorage.setItem('smp_studio_open_folders', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
@@ -2372,227 +2387,212 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* 5. ONE-NOTE / SMP STYLE 2-COLUMN SLIDE-OUT SIDEBAR */}
+      {/* 5. VS CODE STYLE SINGLE-COLUMN FOLDER TREE EXPLORER */}
       {showNotebooksModal && (
         <div className="studio-sidebar-backdrop" onClick={() => setShowNotebooksModal(false)}>
-          <div className="studio-sidebar-drawer" onClick={(e) => e.stopPropagation()}>
-            {/* Column 1: Sections / Folders */}
-            <aside className="studio-sidebar-sections">
-              <div style={{ fontSize: '0.7rem', fontWeight: 700, opacity: 0.6, padding: '2px 8px 6px', letterSpacing: '0.06em' }}>
-                SMP STUDIO
-              </div>
-              {[
-                { key: 'ALL', label: 'Tất cả', color: '#0ea5e9' },
-                { key: 'Hình học', label: 'Hình học', color: '#14b8a6' },
-                { key: 'Số học', label: 'Số học', color: '#f97316' },
-                { key: 'Đại số', label: 'Đại số', color: '#8b5cf6' },
-                { key: 'Tổ hợp', label: 'Tổ hợp', color: '#ec4899' },
-              ].map((sec) => (
+          <aside className="studio-tree-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="studio-tree-header">
+              <span>SMP STUDIO</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <button
-                  key={sec.key}
                   type="button"
-                  className={`studio-sec-item ${!showTrashTab && nbFolderFilter === sec.key ? 'active' : ''}`}
-                  onClick={() => {
+                  className="studio-btn studio-icon-btn"
+                  title="Tạo trang mới"
+                  onClick={async () => {
+                    const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
+                    const res = await saveDocument(fresh);
+                    if (!res.ok) {
+                      window.smpToast?.(res.error || 'Lỗi tạo trang.', 'error');
+                      return;
+                    }
+                    invalidateStrokeCache();
+                    historyRef.current.clear();
+                    setDoc(fresh);
+                    setNotebooks(await listDocuments());
                     setShowTrashTab(false);
-                    setNbFolderFilter(sec.key);
+                    setShowNotebooksModal(false);
                   }}
                 >
-                  <span className="studio-sec-pill" style={{ background: sec.color }} />
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sec.label}</span>
+                  <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" size={14} />
                 </button>
-              ))}
-              <div style={{ flex: 1 }} />
-              <button
-                type="button"
-                className={`studio-sec-item ${showTrashTab ? 'active' : ''}`}
-                onClick={() => setShowTrashTab(true)}
-              >
-                <span className="studio-sec-pill" style={{ background: '#ef4444' }} />
-                <span>Thùng rác ({trashNotebooks.length})</span>
-              </button>
-            </aside>
-
-            {/* Column 2: Pages in selected section */}
-            <section className="studio-sidebar-pages">
-              <div className="studio-sidebar-pages-header">
-                <span>{showTrashTab ? 'Thùng rác' : nbFolderFilter === 'ALL' ? 'Tất cả trang' : nbFolderFilter}</span>
+                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập .smpnote">
+                  <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" size={14} />
+                  <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
+                </label>
                 <button
                   type="button"
-                  className="studio-btn spin-close"
+                  className="studio-btn studio-icon-btn spin-close"
                   onClick={() => setShowNotebooksModal(false)}
                   aria-label="Đóng"
                 >
-                  <Icon d="M18 6 6 18M6 6l12 12" />
+                  <Icon d="M18 6 6 18M6 6l12 12" size={14} />
                 </button>
               </div>
-              <div className="studio-sidebar-pages-body">
-                <div style={{ display: 'flex', gap: 6, width: '100%' }}>
-                  <button
-                    type="button"
-                    className="studio-btn active-soft"
-                    style={{ flex: 1, justifyContent: 'center' }}
-                    onClick={async () => {
-                      const fresh = createEmptyDocument(`Sổ tay #${notebooks.length + 1}`);
-                      if (!showTrashTab && nbFolderFilter !== 'ALL') {
-                        fresh.folder = nbFolderFilter;
-                      }
-                      const res = await saveDocument(fresh);
-                      if (!res.ok) {
-                        window.smpToast?.(res.error || 'Lỗi tạo sổ tay.', 'error');
-                        return;
-                      }
-                      invalidateStrokeCache();
-                      historyRef.current.clear();
-                      setDoc(fresh);
-                      setNotebooks(await listDocuments());
-                      setShowTrashTab(false);
-                      setShowNotebooksModal(false);
-                    }}
-                  >
-                    + Thêm trang
-                  </button>
-                  <label className="studio-btn" style={{ cursor: 'pointer' }} title="Nhập file .smpnote">
-                    Nhập
-                    <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
-                  </label>
-                </div>
+            </div>
 
-              {!showTrashTab ? (
-                <>
-                  {/* Quick Search & Folder Filter (P1: find any note in < 10s) */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%' }}>
-                    <input
-                      type="text"
-                      className="studio-math-raw"
-                      style={{ minHeight: 32, height: 32, padding: '4px 10px', fontSize: '0.8rem' }}
-                      placeholder="Tìm theo tên, thư mục hoặc #thẻ..."
-                      value={nbSearch}
-                      onChange={(e) => setNbSearch(e.target.value)}
-                    />
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                      {['ALL', 'Hình học', 'Số học', 'Đại số', 'Tổ hợp'].map((f) => (
+            {!showTrashTab ? (
+              <div className="studio-tree-body">
+                <input
+                  type="text"
+                  className="studio-math-raw"
+                  style={{ minHeight: 30, height: 30, padding: '4px 10px', fontSize: '0.78rem', marginBottom: 6 }}
+                  placeholder="⌕ Tìm tên, #thẻ..."
+                  value={nbSearch}
+                  onChange={(e) => setNbSearch(e.target.value)}
+                />
+
+                {(['Số học', 'Hình học', 'Đại số', 'Tổ hợp'] as const).map((folderName) => {
+                  const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
+                  const items = notebooks.filter((nb) => {
+                    if ((nb.folder || '') !== folderName) return false;
+                    if (!q) return true;
+                    return nb.title.toLowerCase().includes(q) || (nb.tags || []).some((t) => t.toLowerCase().includes(q));
+                  });
+                  const isOpen = !!openFolders[folderName] || !!q;
+                  return (
+                    <div key={folderName}>
+                      <div className="studio-tree-row" onClick={() => toggleFolder(folderName)}>
+                        <span style={{ width: 12, fontSize: '0.7rem', opacity: 0.7 }}>{isOpen ? '▾' : '▸'}</span>
+                        <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" size={14} />
+                        <span style={{ flex: 1 }}>{folderName}</span>
                         <button
-                          key={f}
                           type="button"
-                          className={`studio-btn ${nbFolderFilter === f ? 'active' : ''}`}
-                          style={{ height: 24, padding: '0 8px', fontSize: '0.72rem' }}
-                          onClick={() => setNbFolderFilter(f)}
+                          className="studio-btn studio-icon-btn"
+                          style={{ width: 22, height: 22 }}
+                          title={`Tạo trang trong ${folderName}`}
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
+                            fresh.folder = folderName;
+                            const res = await saveDocument(fresh);
+                            if (!res.ok) return;
+                            invalidateStrokeCache();
+                            historyRef.current.clear();
+                            setDoc(fresh);
+                            setNotebooks(await listDocuments());
+                            setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
+                            setShowNotebooksModal(false);
+                          }}
                         >
-                          {f === 'ALL' ? 'Tất cả' : f}
+                          +
                         </button>
-                      ))}
+                      </div>
+                      {isOpen && (
+                        <div style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 1 }}>
+                          {items.length === 0 ? (
+                            <div style={{ padding: '4px 8px', fontSize: '0.72rem', opacity: 0.45 }}>Trống</div>
+                          ) : (
+                            items.map((nb) => (
+                              <div
+                                key={nb.id}
+                                className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
+                                onClick={async () => {
+                                  const loaded = await loadDocument(nb.id);
+                                  if (loaded) {
+                                    invalidateStrokeCache();
+                                    historyRef.current.clear();
+                                    setDoc(loaded);
+                                    setShowNotebooksModal(false);
+                                  }
+                                }}
+                              >
+                                <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={13} />
+                                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
+                                {notebooks.length > 1 && (
+                                  <button
+                                    type="button"
+                                    className="studio-btn studio-icon-btn"
+                                    style={{ width: 20, height: 20, fontSize: '0.68rem' }}
+                                    title="Chuyển vào thùng rác"
+                                    onClick={async (e) => {
+                                      e.stopPropagation();
+                                      await softDeleteDocument(nb.id);
+                                      const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+                                      setNotebooks(rest);
+                                      setTrashNotebooks(trash);
+                                      if (nb.id === doc.id && rest[0]) {
+                                        const loaded = await loadDocument(rest[0].id);
+                                        if (loaded) setDoc(loaded);
+                                      }
+                                    }}
+                                  >
+                                    ✕
+                                  </button>
+                                )}
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  );
+                })}
 
-                  {/* Active notebook folder & tag quick-edit */}
-                  <div style={{ display: 'flex', gap: 6, width: '100%', alignItems: 'center', fontSize: '0.74rem' }}>
-                    <select
-                      value={doc.folder || ''}
-                      onChange={(e) => setDoc((prev) => ({ ...prev, folder: e.target.value }))}
-                      style={{ height: 26, borderRadius: 6, border: '1px solid var(--border-color)', background: 'var(--bg-main)', color: 'var(--text-main)', padding: '0 6px', fontSize: '0.74rem' }}
-                      title="Chọn thư mục cho sổ hiện tại"
-                    >
-                      <option value="">Không thư mục</option>
-                      <option value="Hình học">Hình học</option>
-                      <option value="Số học">Số học</option>
-                      <option value="Đại số">Đại số</option>
-                      <option value="Tổ hợp">Tổ hợp</option>
-                    </select>
-                    <input
-                      type="text"
-                      placeholder="Thẻ: LTE, method (cách dấu phẩy)"
-                      value={(doc.tags || []).join(', ')}
-                      onChange={(e) => {
-                        const tags = e.target.value
-                          .split(',')
-                          .map((t) => t.trim().replace(/^#/, ''))
-                          .filter(Boolean);
-                        setDoc((prev) => ({ ...prev, tags }));
+                {/* Root pages (no folder) */}
+                {notebooks
+                  .filter((nb) => {
+                    if (nb.folder) return false;
+                    const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
+                    if (!q) return true;
+                    return nb.title.toLowerCase().includes(q) || (nb.tags || []).some((t) => t.toLowerCase().includes(q));
+                  })
+                  .map((nb) => (
+                    <div
+                      key={nb.id}
+                      className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
+                      onClick={async () => {
+                        const loaded = await loadDocument(nb.id);
+                        if (loaded) {
+                          invalidateStrokeCache();
+                          historyRef.current.clear();
+                          setDoc(loaded);
+                          setShowNotebooksModal(false);
+                        }
                       }}
-                      style={{ flex: 1, height: 26, borderRadius: 6, border: '1px solid var(--border-color)', background: 'var(--bg-main)', color: 'var(--text-main)', padding: '0 8px', fontSize: '0.74rem' }}
-                    />
-                  </div>
-
-                  {notebooks
-                    .filter((nb) => {
-                      if (nbFolderFilter !== 'ALL' && (nb.folder || '') !== nbFolderFilter) return false;
-                      const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
-                      if (!q) return true;
-                      return (
-                        nb.title.toLowerCase().includes(q) ||
-                        (nb.folder || '').toLowerCase().includes(q) ||
-                        (nb.tags || []).some((t) => t.toLowerCase().includes(q))
-                      );
-                    })
-                    .map((nb) => (
-                  <div
-                    key={nb.id}
-                    className={`studio-notebook-row ${nb.id === doc.id ? 'active' : ''}`}
-                    onClick={async () => {
-                      const loaded = await loadDocument(nb.id);
-                      if (loaded) {
-                        invalidateStrokeCache();
-                        historyRef.current.clear();
-                        setDoc(loaded);
-                        setShowNotebooksModal(false);
-                      }
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                        {nb.folder ? `${nb.folder} · ` : ''}
-                        {(nb.tags || []).length > 0 ? `${(nb.tags || []).map((t) => `#${t}`).join(' ')} · ` : ''}
-                        {new Date(nb.updatedAt).toLocaleString('vi-VN')}
-                      </div>
+                    >
+                      <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={13} />
+                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
+                      {notebooks.length > 1 && (
+                        <button
+                          type="button"
+                          className="studio-btn studio-icon-btn"
+                          style={{ width: 20, height: 20, fontSize: '0.68rem' }}
+                          title="Chuyển vào thùng rác"
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            await softDeleteDocument(nb.id);
+                            const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+                            setNotebooks(rest);
+                            setTrashNotebooks(trash);
+                            if (nb.id === doc.id && rest[0]) {
+                              const loaded = await loadDocument(rest[0].id);
+                              if (loaded) setDoc(loaded);
+                            }
+                          }}
+                        >
+                          ✕
+                        </button>
+                      )}
                     </div>
-                    {notebooks.length > 1 && (
-                      <button
-                        type="button"
-                        className="studio-btn"
-                        title="Chuyển vào thùng rác"
-                        onClick={async (e) => {
-                          e.stopPropagation();
-                          await softDeleteDocument(nb.id);
-                          const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
-                          setNotebooks(rest);
-                          setTrashNotebooks(trash);
-                          if (nb.id === doc.id && rest[0]) {
-                            const loaded = await loadDocument(rest[0].id);
-                            if (loaded) setDoc(loaded);
-                          }
-                          window.smpToast?.('Đã chuyển sổ tay vào Thùng rác.', 'info');
-                        }}
-                      >
-                        ✕
-                      </button>
-                    )}
-                  </div>
-                ))}
-                </>
-              ) : trashNotebooks.length === 0 ? (
-                <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                  Thùng rác đang trống.
-                </div>
-              ) : (
-                trashNotebooks.map((nb) => (
-                  <div key={nb.id} className="studio-notebook-row">
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                        Đã xóa: {nb.deletedAt ? new Date(nb.deletedAt).toLocaleString('vi-VN') : '—'}
-                      </div>
-                    </div>
-                    <div style={{ display: 'inline-flex', gap: 6 }}>
+                  ))}
+              </div>
+            ) : (
+              <div className="studio-tree-body">
+                {trashNotebooks.length === 0 ? (
+                  <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: '0.78rem', opacity: 0.6 }}>Thùng rác trống.</div>
+                ) : (
+                  trashNotebooks.map((nb) => (
+                    <div key={nb.id} className="studio-tree-row" style={{ flexWrap: 'wrap' }}>
+                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
                       <button
                         type="button"
                         className="studio-btn active-soft"
+                        style={{ height: 22, padding: '0 6px', fontSize: '0.68rem' }}
                         onClick={async () => {
                           await restoreDocument(nb.id);
                           const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
                           setNotebooks(rest);
                           setTrashNotebooks(trash);
-                          window.smpToast?.('Đã khôi phục sổ tay!', 'success');
                         }}
                       >
                         Khôi phục
@@ -2600,22 +2600,34 @@ export default function SmpStudio() {
                       <button
                         type="button"
                         className="studio-btn"
-                        title="Xóa vĩnh viễn"
+                        style={{ height: 22, padding: '0 6px', fontSize: '0.68rem' }}
                         onClick={async () => {
                           await deleteDocument(nb.id);
                           setTrashNotebooks(await listTrashDocuments());
-                          window.smpToast?.('Đã xóa vĩnh viễn.', 'info');
                         }}
                       >
                         Xóa hẳn
                       </button>
                     </div>
-                  </div>
-                ))
-              )}
+                  ))
+                )}
               </div>
-            </section>
-          </div>
+            )}
+
+            <div className="studio-tree-footer">
+              <button
+                type="button"
+                className={`studio-tree-row ${showTrashTab ? 'active' : ''}`}
+                style={{ width: '100%', border: 'none', background: showTrashTab ? undefined : 'transparent' }}
+                onClick={() => setShowTrashTab((v) => !v)}
+              >
+                <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={14} />
+                <span style={{ flex: 1, textAlign: 'left' }}>
+                  {showTrashTab ? 'Quay lại cây thư mục' : `Thùng rác (${trashNotebooks.length})`}
+                </span>
+              </button>
+            </div>
+          </aside>
         </div>
       )}
     </div>
