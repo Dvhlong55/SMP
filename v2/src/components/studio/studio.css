@@ -222,13 +222,56 @@ body.smp-studio-zen-active main {
   cursor: pointer;
 }
 
+/* ── Force Crisp Native Mouse Cursors (override shared.css cursor:none) ── */
+.smp-studio-shell,
+.smp-studio-shell * {
+  cursor: default !important;
+}
+.smp-studio-shell button,
+.smp-studio-shell select,
+.smp-studio-shell label,
+.smp-studio-shell .studio-swatch,
+.smp-studio-shell .studio-notebook-row {
+  cursor: pointer !important;
+}
+.smp-studio-shell input[type="text"],
+.smp-studio-shell textarea,
+.smp-studio-shell math-field {
+  cursor: text !important;
+}
+.smp-studio-shell .studio-math-header {
+  cursor: move !important;
+}
+.smp-studio-shell .studio-stage,
+.smp-studio-shell .studio-stage canvas {
+  cursor: crosshair !important;
+}
+.smp-studio-shell .studio-stage.tool-pan,
+.smp-studio-shell .studio-stage.tool-pan canvas {
+  cursor: grab !important;
+}
+.smp-studio-shell .studio-stage.tool-pan:active,
+.smp-studio-shell .studio-stage.tool-pan:active canvas {
+  cursor: grabbing !important;
+}
+.smp-studio-shell .studio-stage.tool-select,
+.smp-studio-shell .studio-stage.tool-select canvas {
+  cursor: default !important;
+}
+body.smp-studio-zen-active #custom-cursor,
+body.smp-studio-zen-active .custom-cursor,
+body.smp-studio-zen-active .cursor-dot,
+body.smp-studio-zen-active .cursor-outline {
+  display: none !important;
+}
+
 /* ── Main Viewport & Dual Canvas Stage ── */
 .studio-stage {
   position: relative;
   flex: 1;
   width: 100%;
   overflow: hidden;
-  cursor: crosshair;
+  cursor: crosshair !important;
   touch-action: none;
   background: var(--bg-body, #ece8dd);
 }

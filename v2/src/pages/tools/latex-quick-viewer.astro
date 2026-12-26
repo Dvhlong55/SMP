@@ -12,6 +12,20 @@ let innerHtml = '';
 if (bodyStart !== -1 && modalStart !== -1) {
   innerHtml = raw.slice(bodyStart, modalStart).trim();
   innerHtml = innerHtml.replace(/<\/div>\s*<\/div>\s*$/i, '').trim();
+  // Replace text action buttons on translator bars with familiar SMP monochrome icons
+  innerHtml = innerHtml
+    .replace(
+      /<button type="button" class="lqv-mini-btn" onclick="loadSampleComment\(\)">Thử mẫu<\/button>/g,
+      '<button type="button" class="lqv-mini-btn lqv-icon-btn" onclick="loadSampleComment()" title="Thử mẫu" aria-label="Thử mẫu"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg></button>'
+    )
+    .replace(
+      /<button type="button" class="lqv-mini-btn" onclick="clearTranslator\(\)">Xóa<\/button>/g,
+      '<button type="button" class="lqv-mini-btn lqv-icon-btn lqv-icon-danger" onclick="clearTranslator()" title="Xóa" aria-label="Xóa"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>'
+    )
+    .replace(
+      /<button type="button" class="lqv-mini-btn" id="lqv-copy-btn" onclick="copyTranslatedLatex\(\)">Sao chép TeX<\/button>/g,
+      '<button type="button" class="lqv-mini-btn lqv-icon-btn" id="lqv-copy-btn" onclick="copyTranslatedLatex()" title="Sao chép TeX" aria-label="Sao chép TeX"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>'
+    );
 }
 let modalsHtml = '';
 if (modalStart !== -1 && footerIdx !== -1) {
@@ -23,10 +37,30 @@ if (modalStart !== -1 && footerIdx !== -1) {
   title="SMP — LaTeX Quick Viewer"
   toolId="latex-quick-viewer"
   breadcrumbLabel="LaTeX Quick Viewer"
-  extraCss={['/tools/latex-quick-viewer/viewer.css?v=11']}
+  extraCss={[
+    '/tools/latex-quick-viewer/extension/katex/katex.min.css',
+    '/tools/latex-quick-viewer/viewer.css?v=12',
+  ]}
 >
+  <style is:inline>
+    .lqv-icon-btn {
+      padding: 5px 7px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 30px;
+      height: 28px;
+    }
+    .lqv-icon-danger:hover {
+      color: #ef4444 !important;
+      border-color: rgba(239, 68, 68, 0.45) !important;
+    }
+  </style>
   <Fragment set:html={innerHtml} />
   {modalsHtml && <Fragment set:html={modalsHtml} />}
 
-  <script is:inline src="/tools/latex-quick-viewer/viewer.js?v=10"></script>
+  <script is:inline src="/tools/latex-quick-viewer/extension/katex/katex.min.js"></script>
+  <script is:inline src="/tools/latex-quick-viewer/extension/katex/contrib/auto-render.min.js"></script>
+  <script is:inline src="/tools/latex-quick-viewer/normalizer.js?v=2"></script>
+  <script is:inline src="/tools/latex-quick-viewer/viewer.js?v=13"></script>
 </ToolLayout>

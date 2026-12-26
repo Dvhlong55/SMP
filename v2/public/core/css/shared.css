@@ -886,7 +886,7 @@ body.dark-mode .dark-toggle:hover {
 
 /* === MAIN CONTENT === */
 main {
-    padding: 48px 56px;
+    padding: 20px 56px 48px;
     flex-grow: 1;
     max-width: 1500px;
     margin: 0 auto;
@@ -1667,7 +1667,7 @@ body.dark-mode .modal-expand-btn {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 60px;
-    margin-top: 20px;
+    margin-top: 6px;
 }
 
 .main-content-layout > * {
