@@ -2751,8 +2751,15 @@ export default function SmpStudio() {
                         <button
                           type="button"
                           className={`studio-btn studio-icon-btn ${isGroupActive ? 'active' : ''}`}
-                          title={grp.title}
-                          onClick={() => setDiFlyout((f) => (f === grp.gid ? null : grp.gid))}
+                          title={`${grp.title} (bấm lần 1: ${grp.items[0].label} · bấm lại: mở danh sách)`}
+                          onClick={() => {
+                            if (isGroupActive) {
+                              setDiFlyout((f) => (f === grp.gid ? null : grp.gid));
+                            } else {
+                              setTool(grp.items[0].t);
+                              setDiFlyout(null);
+                            }
+                          }}
                         >
                           <Icon d={grp.icon} size={15} />
                         </button>
