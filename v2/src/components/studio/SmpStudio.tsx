@@ -474,6 +474,13 @@ export default function SmpStudio() {
     });
   }, []);
 
+  // Clear any stuck geometry ghost preview whenever switching tools
+  useEffect(() => {
+    setGeoPendingIds([]);
+    geoHoverPtRef.current = null;
+    requestAnimationFrame(() => renderActiveLayer());
+  }, [tool]);
+
   // Keyboard shortcuts (Ctrl+Z, Ctrl+Y, Delete, Escape)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
