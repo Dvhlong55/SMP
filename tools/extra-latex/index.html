@@ -61,10 +61,10 @@
                     <!-- 1. TOP HORIZONTAL RIBBON TOOLBAR (Mathcha Style) -->
                     <div class="mathcha-top-ribbon fade-up">
                         
-                        <!-- Mode Tabs: Bảng Vẽ | A4 | Beamer -->
+                        <!-- Mode Tabs: Hình Học | A4 | Beamer -->
                         <div class="ribbon-section">
                             <div class="mode-tabs">
-                                <button type="button" class="mode-tab-btn" data-mode="canvas" onclick="setCanvasMode('canvas')" title="Bảng vẽ vô hạn">Bảng Vẽ</button>
+                                <button type="button" class="mode-tab-btn" data-mode="canvas" onclick="setCanvasMode('canvas')" title="Bảng vẽ Hình học Olympiad">Hình Học</button>
                                 <button type="button" class="mode-tab-btn active" data-mode="a4" onclick="setCanvasMode('a4')" title="Khổ giấy A4 (210 x 297 mm)">Giấy A4</button>
                                 <button type="button" class="mode-tab-btn" data-mode="beamer" onclick="setCanvasMode('beamer')" title="Slide thuyết trình Beamer (16:9)">Slide Beamer</button>
                             </div>
@@ -153,6 +153,11 @@
 
                     </div>
 
+                    <!-- 1B. TOP DROPDOWN GEOMETRY TOOLBAR (SMP Olympiad Style, 2-Tone) -->
+                    <div class="smp-geo-toolbar" id="smp-geo-toolbar" role="toolbar" aria-label="Công cụ vẽ hình học">
+                        <!-- Rendered dynamically by geo-studio.js -->
+                    </div>
+
                     <!-- Page Navigation Strip -->
                     <div class="mathcha-page-strip fade-up">
                         <div class="page-nav-controls">
@@ -194,6 +199,10 @@
 
                         <!-- Canvas Viewport (The Document Center Stage) -->
                         <div class="mathcha-canvas-viewport grid-dots" id="canvas-viewport">
+                            <div class="smp-geo-stage" id="smp-geo-stage" style="display: none;">
+                                <svg id="smp-geo-svg" class="smp-geo-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                                <div class="smp-geo-status" id="smp-geo-status">Chọn công cụ trên thanh xổ xuống để vẽ hình (phím tắt: V, P, S, L, C, M, H, K, B, I, O)</div>
+                            </div>
                             <div class="artboard mode-a4" id="artboard">
                                 <!-- Movable blocks injected by JS -->
                             </div>
@@ -288,5 +297,6 @@
     <script src="/core/js/layout.js"></script>
     <!-- Extra LaTeX Main Script -->
     <script src="/tools/extra-latex/extra-latex.js?v=12"></script>
+    <script src="/tools/extra-latex/geo-studio.js?v=1"></script>
 </body>
 </html>
