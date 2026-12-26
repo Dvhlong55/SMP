@@ -408,11 +408,18 @@ try {
                 });
               };
               container.addEventListener('pointerenter', cacheLayout, { passive: true });
-              container.addEventListener('pointermove', function (e) { applyAt(e.clientX, e.clientY); }, { passive: true });
+              container.addEventListener('pointermove', function (e) {
+                if (e.target && e.target.closest && e.target.closest('#notif-dropdown')) {
+                  if (rafId) cancelAnimationFrame(rafId);
+                  reset();
+                  return;
+                }
+                applyAt(e.clientX, e.clientY);
+              }, { passive: true });
               container.addEventListener('pointerleave', function () { if (rafId) cancelAnimationFrame(rafId); reset(); });
             });
           }
-          attachWave('.topbar', '.topbar a, .topbar button', 'x');
+          attachWave('.topbar', '.topbar-desktop-inner > a, .topbar-desktop-inner > button, .topbar-nav > a, .topbar-controls > a, .topbar-controls > button, #notif-toggle-btn', 'x');
           attachWave('.mobile-bottom-nav', '.mobile-bottom-nav a', 'x');
           attachWave('.sidebar-socials', '.sidebar-social-btn', 'x');
           attachWave('.sidebar-nav', '.sidebar-nav a', 'y');
@@ -477,16 +484,14 @@ try {
             }
           }
         }
-        function typesetMathNow() {
+        function typesetMathNow(customTarget) {
           var run = function () {
-            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-              var ready = (window.MathJax.startup && window.MathJax.startup.promise)
-                ? window.MathJax.startup.promise
-                : Promise.resolve();
-              ready.then(function () {
-                requestAnimationFrame(function () {
-                  var mainEl = document.querySelector('main');
-                  // Ensure MathJax's LIVE CHTML stylesheet is connected to document.head after View Transition swap
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && window.MathJax.startup) {
+              window.MathJax.startup.promise = (window.MathJax.startup.promise || Promise.resolve())
+                .catch(function () {})
+                .then(function () {
+                  var target = customTarget || document.querySelector('main');
+                  if (!target || !document.body.contains(target)) return;
                   try {
                     if (typeof window.MathJax.chtmlStylesheet === 'function') {
                       var sheet = window.MathJax.chtmlStylesheet();
@@ -498,19 +503,18 @@ try {
                     }
                   } catch (e) {}
                   if (typeof window.MathJax.texReset === 'function') window.MathJax.texReset();
-                  if (typeof window.MathJax.typesetClear === 'function') {
-                    window.MathJax.typesetClear(mainEl ? [mainEl] : undefined);
-                  }
-                  window.MathJax.typesetPromise(mainEl ? [mainEl] : undefined).then(function () {
-                    try {
-                      if (typeof window.MathJax.chtmlStylesheet === 'function') {
-                        var s2 = window.MathJax.chtmlStylesheet();
-                        if (s2 && !s2.isConnected) document.head.appendChild(s2);
-                      }
-                    } catch (e) {}
-                  }).catch(function () {});
-                });
-              }).catch(function () {});
+                  if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear([target]);
+                  return window.MathJax.typesetPromise([target]);
+                })
+                .then(function () {
+                  try {
+                    if (typeof window.MathJax.chtmlStylesheet === 'function') {
+                      var s2 = window.MathJax.chtmlStylesheet();
+                      if (s2 && !s2.isConnected) document.head.appendChild(s2);
+                    }
+                  } catch (e) {}
+                })
+                .catch(function () {});
               return true;
             }
             return false;
@@ -519,7 +523,7 @@ try {
             var tries = 0;
             var iv = setInterval(function () {
               tries++;
-              if (run() || tries > 50) clearInterval(iv);
+              if (run() || tries > 60) clearInterval(iv);
             }, 100);
           }
         }
@@ -527,14 +531,9 @@ try {
 
         syncActiveNav();
         typesetMathNow();
-        document.addEventListener('astro:after-swap', function () {
-          syncActiveNav();
-          typesetMathNow();
-        });
         document.addEventListener('astro:page-load', function () {
           syncActiveNav();
           typesetMathNow();
-          setTimeout(typesetMathNow, 150);
         });
 
         var lastY = window.scrollY || 0, ticking = false;
