@@ -239,6 +239,31 @@ export default function SmpStudio() {
       return { 'Số học': true, 'Hình học': true };
     }
   });
+  const [folders, setFolders] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_folders');
+      return raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp'];
+    } catch {
+      return ['Số học', 'Hình học', 'Đại số', 'Tổ hợp'];
+    }
+  });
+  const [folderColors, setFolderColors] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_folder_colors');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [treeMenu, setTreeMenu] = useState<{ kind: 'folder' | 'page'; id: string } | null>(null);
+  const saveFolders = (next: string[]) => {
+    setFolders(next);
+    try { localStorage.setItem('smp_studio_folders', JSON.stringify(next)); } catch {}
+  };
+  const saveFolderColors = (next: Record<string, string>) => {
+    setFolderColors(next);
+    try { localStorage.setItem('smp_studio_folder_colors', JSON.stringify(next)); } catch {}
+  };
   const toggleFolder = (name: string) => {
     setOpenFolders((prev) => {
       const next = { ...prev, [name]: !prev[name] };
@@ -2416,6 +2441,21 @@ export default function SmpStudio() {
                 <button
                   type="button"
                   className="studio-btn studio-icon-btn"
+                  title="Tạo thư mục mới"
+                  onClick={() => {
+                    const name = window.prompt('Tên thư mục mới:');
+                    if (!name || !name.trim()) return;
+                    const clean = name.trim();
+                    if (folders.includes(clean)) return;
+                    saveFolders([...folders, clean]);
+                    setOpenFolders((prev) => ({ ...prev, [clean]: true }));
+                  }}
+                >
+                  <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn studio-icon-btn"
                   title="Tạo trang mới"
                   onClick={async () => {
                     const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
@@ -2475,7 +2515,7 @@ export default function SmpStudio() {
                   onChange={(e) => setNbSearch(e.target.value)}
                 />
 
-                {(['Số học', 'Hình học', 'Đại số', 'Tổ hợp'] as const).map((folderName) => {
+                {folders.map((folderName) => {
                   const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
                   const items = notebooks.filter((nb) => {
                     if ((nb.folder || '') !== folderName) return false;
@@ -2483,8 +2523,10 @@ export default function SmpStudio() {
                     return nb.title.toLowerCase().includes(q) || (nb.tags || []).some((t) => t.toLowerCase().includes(q));
                   });
                   const isOpen = !!openFolders[folderName] || !!q;
+                  const fColor = folderColors[folderName] || 'currentColor';
+                  const isMenuOpen = treeMenu?.kind === 'folder' && treeMenu.id === folderName;
                   return (
-                    <div key={folderName}>
+                    <div key={folderName} style={{ position: 'relative' }}>
                       <div
                         className="studio-tree-row"
                         onClick={() => toggleFolder(folderName)}
@@ -2504,31 +2546,92 @@ export default function SmpStudio() {
                           window.smpToast?.(`Đã chuyển vào ${folderName}`, 'success');
                         }}
                       >
-                        <span style={{ width: 12, fontSize: '0.7rem', opacity: 0.7 }}>{isOpen ? '▾' : '▸'}</span>
-                        <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" size={14} />
-                        <span style={{ flex: 1 }}>{folderName}</span>
+                        <span style={{ width: 16, fontSize: '0.95rem', lineHeight: 1, opacity: 0.75, textAlign: 'center' }}>{isOpen ? '▾' : '▸'}</span>
+                        <span style={{ color: fColor, display: 'inline-flex' }}>
+                          <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" size={15} />
+                        </span>
+                        <span style={{ flex: 1, color: folderColors[folderName] || 'inherit' }}>{folderName}</span>
                         <button
                           type="button"
                           className="studio-btn studio-icon-btn"
-                          style={{ width: 22, height: 22 }}
-                          title={`Tạo trang trong ${folderName}`}
-                          onClick={async (e) => {
+                          style={{ width: 22, height: 22, fontSize: '0.9rem' }}
+                          title="Tùy chọn thư mục"
+                          onClick={(e) => {
                             e.stopPropagation();
-                            const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
-                            fresh.folder = folderName;
-                            const res = await saveDocument(fresh);
-                            if (!res.ok) return;
-                            invalidateStrokeCache();
-                            historyRef.current.clear();
-                            setDoc(fresh);
-                            setNotebooks(await listDocuments());
-                            setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
-                            setShowNotebooksModal(false);
+                            setTreeMenu(isMenuOpen ? null : { kind: 'folder', id: folderName });
                           }}
                         >
-                          +
+                          ⋮
                         </button>
                       </div>
+                      {isMenuOpen && (
+                        <div
+                          className="studio-geo-dd-menu"
+                          style={{ right: 6, left: 'auto', top: 30, minWidth: 160, zIndex: 99 }}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            className="studio-geo-dd-item"
+                            onClick={async () => {
+                              setTreeMenu(null);
+                              const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
+                              fresh.folder = folderName;
+                              const res = await saveDocument(fresh);
+                              if (!res.ok) return;
+                              invalidateStrokeCache();
+                              historyRef.current.clear();
+                              setDoc(fresh);
+                              setNotebooks(await listDocuments());
+                              setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
+                              setShowNotebooksModal(false);
+                            }}
+                          >
+                            + Tạo trang mới
+                          </button>
+                          <button
+                            type="button"
+                            className="studio-geo-dd-item"
+                            onClick={() => {
+                              setTreeMenu(null);
+                              const nextName = window.prompt('Đổi tên thư mục:', folderName)?.trim();
+                              if (!nextName || nextName === folderName || folders.includes(nextName)) return;
+                              saveFolders(folders.map((f) => (f === folderName ? nextName : f)));
+                              if (folderColors[folderName]) {
+                                const nc = { ...folderColors, [nextName]: folderColors[folderName] };
+                                delete nc[folderName];
+                                saveFolderColors(nc);
+                              }
+                            }}
+                          >
+                            Đổi tên
+                          </button>
+                          <div style={{ display: 'flex', gap: 5, padding: '5px 10px' }}>
+                            {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
+                              <button
+                                key={c}
+                                type="button"
+                                style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }}
+                                onClick={() => {
+                                  saveFolderColors({ ...folderColors, [folderName]: c });
+                                  setTreeMenu(null);
+                                }}
+                              />
+                            ))}
+                          </div>
+                          <button
+                            type="button"
+                            className="studio-geo-dd-item"
+                            style={{ color: '#ef4444' }}
+                            onClick={() => {
+                              setTreeMenu(null);
+                              saveFolders(folders.filter((f) => f !== folderName));
+                            }}
+                          >
+                            Xóa thư mục
+                          </button>
+                        </div>
+                      )}
                       {isOpen && (
                         <div style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 1 }}>
                           {items.length === 0 ? (
@@ -2674,7 +2777,7 @@ export default function SmpStudio() {
               <button
                 type="button"
                 className={`studio-tree-row ${showTrashTab ? 'active' : ''}`}
-                style={{ width: '100%', border: 'none', background: showTrashTab ? undefined : 'transparent' }}
+                style={{ width: '100%', border: 'none', fontFamily: 'inherit', background: showTrashTab ? undefined : 'transparent' }}
                 onClick={() => setShowTrashTab((v) => !v)}
               >
                 <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={14} />
