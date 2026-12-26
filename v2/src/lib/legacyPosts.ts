@@ -26,7 +26,7 @@ export function rewriteLegacyUrl(url: string): string {
 }
 
 export function rewriteHtmlLinks(html: string, baseDir = '/'): string {
-  return html.replace(/href=(["'])([^"'#?]+\.html)([^"']*)\1/gi, (match, quote: string, rawHref: string, suffix: string) => {
+  let out = html.replace(/href=(["'])([^"'#?]+\.html)([^"']*)\1/gi, (match, quote: string, rawHref: string, suffix: string) => {
     if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(rawHref)) return match;
     if (rawHref === '/demo.html' || rawHref.startsWith('/tools/')) return match;
     let resolved = rawHref;
@@ -37,6 +37,13 @@ export function rewriteHtmlLinks(html: string, baseDir = '/'): string {
     const rewritten = rewriteLegacyUrl(resolved);
     return `href=${quote}${rewritten}${suffix}${quote}`;
   });
+  out = out.replace(/src=(["'])([^"']+)\1/gi, (match, quote: string, rawSrc: string) => {
+    if (/^(?:https?:|data:|blob:|\/\/)/i.test(rawSrc) || rawSrc.startsWith('/')) return match;
+    let resolved = path.posix.normalize(path.posix.join(baseDir, rawSrc));
+    if (!resolved.startsWith('/')) resolved = '/' + resolved;
+    return `src=${quote}${resolved}${quote}`;
+  });
+  return out;
 }
 
 function walkHtml(dir: string, baseDir: string, out: string[] = []): string[] {

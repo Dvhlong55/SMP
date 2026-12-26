@@ -70,6 +70,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               + '</div></div>';
           }).join('');
 
+          root.querySelectorAll('a.notif-full-link').forEach(function (lnk) {
+            lnk.addEventListener('click', function () {
+              var card = lnk.closest('.notif-full-card');
+              var id = card ? card.getAttribute('data-nid') : '';
+              if (card) card.classList.remove('unread');
+              if (id && tk) {
+                fetch(API_BASE + '/api/notifications/' + encodeURIComponent(id) + '/read', {
+                  method: 'PUT',
+                  headers: { Authorization: 'Bearer ' + tk },
+                  keepalive: true
+                }).catch(function () {});
+              }
+            });
+          });
           root.querySelectorAll('[data-mark-read]').forEach(function (btn) {
             btn.addEventListener('click', async function () {
               var id = btn.getAttribute('data-mark-read');
