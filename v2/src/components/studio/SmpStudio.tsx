@@ -1095,9 +1095,14 @@ export default function SmpStudio() {
     [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene]
   );
 
-  // ── Pointer Events (120Hz Coalesced + Palm Rejection + Pinch Zoom) ──
+  // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
+    // Auto-enable Apple Pencil Only (palm rejection) the moment a real pen touches the screen
+    if (e.pointerType === 'pen' && !applePencilOnly) {
+      setApplePencilOnly(true);
+    }
     activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     // 2-finger pinch zoom start
@@ -1110,7 +1115,7 @@ export default function SmpStudio() {
       return;
     }
 
-    // Palm Rejection: if Apple Pencil Only is enabled, touch gestures pan instead of drawing
+    // Palm Rejection: if Apple Pencil is active, touch gestures pan instead of drawing
     const isInkTool = tool === 'fountain' || tool === 'ballpoint' || tool === 'highlighter';
     if (applePencilOnly && isInkTool && e.pointerType === 'touch') {
       dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
