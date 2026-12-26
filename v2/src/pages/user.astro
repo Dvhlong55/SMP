@@ -1,8 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PublicProfileIsland from '../components/PublicProfileIsland';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/user.html', false);
 ---
 
-<BaseLayout title="SMP — Trang Cá Nhân">
-  <PublicProfileIsland client:load />
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+
+  <script is:inline>
+    (function () {
+      function boot() {
+        if (!document.getElementById('up-root')) return;
+        if (typeof window.smpLoadPublicProfile === 'function') {
+          window.smpLoadPublicProfile();
+          return;
+        }
+        if (document.querySelector('script[data-smp-src="/core/js/user-profile.js"]')) return;
+        var s = document.createElement('script');
+        s.src = '/core/js/user-profile.js';
+        s.setAttribute('data-smp-src', '/core/js/user-profile.js');
+        document.head.appendChild(s);
+      }
+      boot();
+      if (!window.__smpUserAstroHook) {
+        window.__smpUserAstroHook = true;
+        document.addEventListener('astro:page-load', boot);
+      }
+    })();
+  </script>
 </BaseLayout>

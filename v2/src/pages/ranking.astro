@@ -1,119 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RankingIsland from '../components/RankingIsland';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/ranking.html', false);
 ---
 
-<BaseLayout title="SMP — Ranking">
-  <style is:inline>
-    .rk-wrap {
-      max-width: 780px;
-      margin: 28px auto 64px auto;
-      padding: 0 20px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .rk-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed var(--border-light);
-    }
-    .rk-title {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-    .rk-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .rk-list {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .rk-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.14);
-      text-decoration: none;
-      color: var(--text-dark);
-      transition: background 0.16s ease;
-    }
-    .rk-row:last-child { border-bottom: none; }
-    .rk-row:hover { background: rgba(128, 128, 128, 0.05); }
-    .rk-pos {
-      width: 30px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .rk-pos.top1 { color: #b45309; }
-    .rk-pos.top2 { color: #64748b; }
-    .rk-pos.top3 { color: #9a3412; }
-    .rk-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--accent-cyan);
-      background: var(--accent-cyan-dim);
-      flex-shrink: 0;
-    }
-    .rk-name-wrap {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .rk-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .rk-streak {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.72rem;
-      color: #d97706;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(217, 119, 6, 0.1);
-      flex-shrink: 0;
-    }
-    .rk-pts {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      white-space: nowrap;
-    }
-    .rk-empty {
-      text-align: center;
-      padding: 30px 18px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-    @media (max-width: 600px) {
-      .rk-wrap { padding: 0 14px; margin-top: 18px; }
-      .rk-row { padding: 11px 14px; gap: 10px; }
-    }
-  </style>
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
 
-  <RankingIsland client:load />
+  <script is:inline>
+    (function () {
+      function boot() {
+        if (!document.getElementById('rk-list')) return;
+        if (typeof window.smpLoadLeaderboard === 'function') {
+          window.smpLoadLeaderboard();
+          return;
+        }
+        if (document.querySelector('script[data-smp-src="/core/js/ranking.js"]')) return;
+        var s = document.createElement('script');
+        s.src = '/core/js/ranking.js';
+        s.setAttribute('data-smp-src', '/core/js/ranking.js');
+        document.head.appendChild(s);
+      }
+      boot();
+      if (!window.__smpRankAstroHook) {
+        window.__smpRankAstroHook = true;
+        document.addEventListener('astro:page-load', boot);
+      }
+    })();
+  </script>
 </BaseLayout>
