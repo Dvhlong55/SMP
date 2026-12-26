@@ -203,7 +203,17 @@ const subHref = post.subcategoryFilter
         collapseWrap.className = 'post-toc-collapse';
         var collapseInner = document.createElement('div');
         collapseInner.className = 'post-toc-collapse-inner';
-        collapseInner.appendChild(listEl);
+
+        var tocTrackWrap = document.createElement('div');
+        tocTrackWrap.style.cssText = 'position:relative; width:100%;';
+        var tocProg = document.createElement('span');
+        tocProg.id = 'toc-reading-progress';
+        tocProg.setAttribute('aria-hidden', 'true');
+        tocProg.style.cssText = 'position:absolute; left:0; top:0; width:2px; height:0%; background:var(--accent-cyan); border-radius:2px; pointer-events:none; z-index:2; transition:height 0.08s linear;';
+        tocTrackWrap.appendChild(tocProg);
+        tocTrackWrap.appendChild(listEl);
+
+        collapseInner.appendChild(tocTrackWrap);
         collapseWrap.appendChild(collapseInner);
         widget.appendChild(collapseWrap);
 
@@ -219,6 +229,37 @@ const subHref = post.subcategoryFilter
         paper.parentNode.insertBefore(articleRow, paper);
         articleRow.appendChild(tocAside);
         articleRow.appendChild(paper);
+
+        var tocLinks = Array.from(listEl.querySelectorAll('.post-toc-link'));
+        var tocTicking = false;
+        function updateTocProgress() {
+          tocTicking = false;
+          if (!document.body.contains(paper)) return;
+          var rect = paper.getBoundingClientRect();
+          var total = Math.max(1, paper.offsetHeight - window.innerHeight * 0.72);
+          var scrolled = Math.max(0, -rect.top + window.innerHeight * 0.14);
+          var pct = Math.min(100, Math.max(0, (scrolled / total) * 100));
+          tocProg.style.height = pct.toFixed(1) + '%';
+
+          var activeIdx = 0;
+          for (var i = 0; i < headings.length; i++) {
+            if (headings[i].getBoundingClientRect().top <= 130) activeIdx = i;
+          }
+          tocLinks.forEach(function (lnk, idx) {
+            lnk.classList.toggle('active', idx === activeIdx);
+          });
+        }
+        function onTocScroll() {
+          if (tocTicking) return;
+          tocTicking = true;
+          requestAnimationFrame(updateTocProgress);
+        }
+        if (window.__smpTocScrollHandler) {
+          window.removeEventListener('scroll', window.__smpTocScrollHandler);
+        }
+        window.__smpTocScrollHandler = onTocScroll;
+        window.addEventListener('scroll', onTocScroll, { passive: true });
+        updateTocProgress();
       }
 
       bootPostPage();
