@@ -718,8 +718,9 @@ body.dark-mode .studio-geo-dd-item.active {
 .studio-dynamic-island.dragging {
   transition: none !important;
   cursor: grabbing;
-  opacity: 0.92;
-  transform: none;
+  opacity: 0.94;
+  border-radius: 50%;
+  padding: 6px;
 }
 html.dark-mode .studio-di-divider,
 body.dark-mode .studio-di-divider {

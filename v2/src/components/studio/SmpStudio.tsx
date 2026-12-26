@@ -708,8 +708,9 @@ export default function SmpStudio() {
       ctx.stroke();
     }
 
-    // Layer 1: GoodNotes Ink Strokes
+    // Layer 1: GoodNotes Ink Strokes (respects hideDraft toggle!)
     for (const stroke of doc.strokes) {
+      if (hideDraft && stroke.layer === 'draft') continue;
       renderInkStroke(ctx, stroke, isDark);
     }
 
@@ -738,7 +739,7 @@ export default function SmpStudio() {
     renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -1416,7 +1417,7 @@ export default function SmpStudio() {
 
     // Commit Ink Stroke
     if (activeStrokeRef.current) {
-      const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink') };
+      const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink'), layer: activeLayer };
       activeStrokeRef.current = null;
       predictedPtRef.current = null;
       setIsActivelyDrawing(false);
