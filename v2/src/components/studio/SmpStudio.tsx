@@ -1036,7 +1036,7 @@ export default function SmpStudio() {
         return;
       }
 
-      // Intersection of 2 curves
+      // Intersection of 2 curves (creates BOTH intersection points for circle-line / circle-circle!)
       if (geoTool === 'geo-intersect') {
         if (!hitCurveId) {
           window.smpToast?.('Chạm vào đường thẳng, đoạn thẳng hoặc đường tròn.', 'info');
@@ -1047,13 +1047,20 @@ export default function SmpStudio() {
         } else {
           const obj1Id = geoPendingIds[0];
           if (obj1Id === hitCurveId) return;
-          const label = nextPointLabel(doc.geoObjects);
+          const g1 = evaluatedGeo.get(obj1Id);
+          const g2 = evaluatedGeo.get(hitCurveId);
+          const isTwoBranch = g1?.kind === 'circle' || g2?.kind === 'circle';
+          const lbl1 = nextPointLabel(doc.geoObjects);
+          const newObjs: GeoObject[] = [
+            { id: uid('int'), kind: 'intersection', obj1Id, obj2Id: hitCurveId, branch: 0, label: lbl1 },
+          ];
+          if (isTwoBranch) {
+            const lbl2 = nextPointLabel([...doc.geoObjects, newObjs[0]]);
+            newObjs.push({ id: uid('int'), kind: 'intersection', obj1Id, obj2Id: hitCurveId, branch: 1, label: lbl2 });
+          }
           commitScene((prev) => ({
             ...prev,
-            geoObjects: [
-              ...prev.geoObjects,
-              { id: uid('int'), kind: 'intersection', obj1Id, obj2Id: hitCurveId, branch: 0, label },
-            ],
+            geoObjects: [...prev.geoObjects, ...newObjs],
           }));
           setGeoPendingIds([]);
         }
