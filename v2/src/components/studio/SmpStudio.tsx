@@ -1631,7 +1631,14 @@ export default function SmpStudio() {
     if (tool === 'eraser' && e.buttons > 0) {
       const worldPt = screenToWorld(e.clientX, e.clientY);
       if (eraserMode === 'laser') {
-        laserTrailRef.current.push({ x: worldPt.x, y: worldPt.y, t: performance.now() });
+        const nativeEv = e.nativeEvent;
+        const list =
+          typeof nativeEv.getCoalescedEvents === 'function' ? nativeEv.getCoalescedEvents() : [nativeEv];
+        const t = performance.now();
+        for (const ev of list.length > 0 ? list : [nativeEv]) {
+          const wp = screenToWorld(ev.clientX, ev.clientY);
+          laserTrailRef.current.push({ x: wp.x, y: wp.y, t });
+        }
         requestAnimationFrame(() => renderActiveLayer());
         return;
       }
