@@ -2588,6 +2588,7 @@ export default function SmpStudio() {
                           <button
                             type="button"
                             className="studio-geo-dd-item"
+                            style={{ justifyContent: 'flex-start', gap: 8 }}
                             onClick={async () => {
                               setTreeMenu(null);
                               const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
@@ -2602,11 +2603,14 @@ export default function SmpStudio() {
                               setShowNotebooksModal(false);
                             }}
                           >
-                            + Tạo trang mới
+                            <Icon d="M12 5v14M5 12h14" size={13} />
+                            <span>Tạo trang mới</span>
                           </button>
+                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                           <button
                             type="button"
                             className="studio-geo-dd-item"
+                            style={{ justifyContent: 'flex-start', gap: 8 }}
                             onClick={() => {
                               setTreeMenu(null);
                               const nextName = window.prompt('Đổi tên thư mục:', folderName)?.trim();
@@ -2619,9 +2623,33 @@ export default function SmpStudio() {
                               }
                             }}
                           >
-                            Đổi tên
+                            <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={13} />
+                            <span>Đổi tên</span>
                           </button>
-                          <div style={{ display: 'flex', gap: 5, padding: '5px 10px' }}>
+                          <button
+                            type="button"
+                            className="studio-geo-dd-item"
+                            style={{ justifyContent: 'flex-start', gap: 8 }}
+                            onClick={async () => {
+                              setTreeMenu(null);
+                              const fullDocs: StudioDocument[] = [];
+                              for (const m of items) {
+                                const loaded = await loadDocument(m.id);
+                                if (loaded) fullDocs.push(loaded);
+                              }
+                              downloadTextFile(
+                                JSON.stringify({ folder: folderName, count: fullDocs.length, documents: fullDocs }, null, 2),
+                                `${folderName}.smpfolder.json`,
+                                'application/json'
+                              );
+                              window.smpToast?.(`Đã tải thư mục ${folderName} (${fullDocs.length} trang)`, 'success');
+                            }}
+                          >
+                            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} />
+                            <span>Tải xuống</span>
+                          </button>
+                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
+                          <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
                             {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
                               <button
                                 key={c}
@@ -2634,16 +2662,18 @@ export default function SmpStudio() {
                               />
                             ))}
                           </div>
+                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                           <button
                             type="button"
                             className="studio-geo-dd-item"
-                            style={{ color: '#ef4444' }}
+                            style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }}
                             onClick={() => {
                               setTreeMenu(null);
                               saveFolders(folders.filter((f) => f !== folderName));
                             }}
                           >
-                            Xóa thư mục
+                            <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={13} />
+                            <span>Xóa thư mục</span>
                           </button>
                         </div>
                       )}
