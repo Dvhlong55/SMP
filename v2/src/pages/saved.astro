@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/saved.html', false);
+---
+
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+
+  <script is:inline>
+    (function () {
+      function boot() {
+        if (!document.getElementById('saved-content') && !document.getElementById('auth-required')) return;
+        if (typeof window.smpInitSaved === 'function') {
+          window.smpInitSaved();
+          return;
+        }
+        if (document.querySelector('script[data-smp-src="/core/js/saved.js"]')) return;
+        var s = document.createElement('script');
+        s.src = '/core/js/saved.js';
+        s.setAttribute('data-smp-src', '/core/js/saved.js');
+        document.head.appendChild(s);
+      }
+      boot();
+      if (!window.__smpSavedAstroHook) {
+        window.__smpSavedAstroHook = true;
+        document.addEventListener('astro:page-load', boot);
+      }
+    })();
+  </script>
+</BaseLayout>

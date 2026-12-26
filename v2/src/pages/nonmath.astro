@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/nonmath.html', true);
+---
+
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+
+  <script is:inline>
+    function bootNonMath() {
+      var btns = document.querySelectorAll('.nav-filter-btn');
+      var grid = document.getElementById('doc-grid-container');
+      var label = document.getElementById('dynamic-section-label');
+      if (!btns.length || !grid) return;
+      var cards = grid.querySelectorAll('.card');
+
+      function applyFilter(filter) {
+        btns.forEach(function (b) {
+          var active = b.getAttribute('data-filter') === filter;
+          b.classList.toggle('active', active);
+          if (active && label) label.textContent = filter === 'all' ? 'Tất Cả Tài Liệu' : b.textContent.trim();
+        });
+        cards.forEach(function (c) {
+          var cat = (c.getAttribute('data-category') || '').toLowerCase();
+          c.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      }
+
+      btns.forEach(function (btn) {
+        if (btn._bound) return;
+        btn._bound = true;
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+    }
+    bootNonMath();
+    document.addEventListener('astro:page-load', bootNonMath);
+  </script>
+</BaseLayout>

@@ -133,3 +133,31 @@ Always hide **Gợi ý** and **Lời giải** by default using `<details class="
   - Do **NOT** add a separate `<h3>` title above the problem statement.
   - Render `.challenge-problem` using the standard scientific serif font (`"Times New Roman", Times, serif`, matching SMP comments/hints).
   - Use a subtle border matching SMP Gợi ý (`border-left: 3px solid var(--border-light)`), not a harsh red bar.
+
+## 7. Hệ thống Biến Màu & Theme (Single Source of Truth)
+
+Toàn bộ màu của SMP **bắt buộc** khai báo tập trung tại **`core/css/shared.css`** (`:root`, `html.dark-mode`, `html.parchment-mode`). Mọi file CSS/HTML con chỉ được kế thừa qua `var(...)` — **tuyệt đối không hardcode mã màu brand/nền** (`#5ce1e6`, `#009eb3`, `#ab3334`, `#141414`, `#1e1e1e`, `#fbf5e6`, `#fffdf7`, ...).
+
+| Biến | Light (`:root`) | Dark (`html.dark-mode`) | Parchment (`html.parchment-mode`) | Công dụng |
+| :--- | :--- | :--- | :--- | :--- |
+| `--main-bg` | `#fafaf8` | `#141414` | `#fbf5e6` | Nền trang chính |
+| `--card-bg` | `#ffffff` | `#1e1e1e` | `#fffdf7` | Nền card / popup / panel |
+| `--topbar-bg` | `#ffffff` | `#111111` | `#f4ecdc` | Nền thanh header |
+| `--text-dark` | `#1a1a1a` | `#e8e8e8` | `#201610` | Chữ chính |
+| `--text-muted` | `#6b6b6b` | `#9a9a9a` | `#745f4d` | Chữ phụ |
+| `--accent-cyan` | `#009eb3` | `#5ce1e6` | `#ab3334` | Màu nhấn chính (chữ, viền, icon, stroke) |
+| `--accent-cyan-dim` | `rgba(0,158,179,.15)` | `rgba(92,225,230,.15)` | `rgba(171,51,52,.12)` | Nền nhấn nhạt / hover / active soft |
+| `--accent-solid` | `#009eb3` | `#0d9488` | `#ab3334` | Nền nút / pill active có chữ trắng |
+| `--accent-solid-hover` | `#008698` | `#0f766e` | `#8e2a2b` | Trạng thái hover của `--accent-solid` |
+| `--accent-gold` | `#c9a96e` | `#c9a96e` | `#c9933e` | Màu nhấn phụ (badge, viền đặc biệt) |
+| `--border-light` | `#e8e4dc` | `#2e2e2e` | `#e5dac4` | Đường viền mảnh |
+
+**Quy tắc khi thêm theme mới** (ví dụ `html.sepia-mode` hoặc `html.navy-mode`):
+1. Chỉ thêm **1 block** `html.<ten-theme>-mode, body.<ten-theme>-mode { ... }` ngay dưới `parchment-mode` trong `core/css/shared.css` và gán lại các biến trong bảng trên.
+2. **Không** viết thêm rule `html.<ten-theme>-mode .foo { color: #... }` rải rác trong `pages/*.html` hoặc `core/css/*.css`.
+3. Khi viết component mới, luôn dùng:
+   - Nền card/panel: `var(--card-bg)`
+   - Nền active có chữ trắng: `var(--accent-solid)` (hover: `var(--accent-solid-hover)`)
+   - Chữ/viền/icon nhấn: `var(--accent-cyan)`
+   - Nền nhấn mờ / focus ring: `var(--accent-cyan-dim)`
+4. Sau khi chỉnh `shared.css` hoặc file CSS lõi, nhớ bump `CACHE_NAME` trong `service-worker.js` và query `?v=` nếu cần bust cache.

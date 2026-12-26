@@ -170,15 +170,31 @@
 
         <div class="preview-header">
             <span>Kết quả hiển thị:</span>
+            <span id="stat-info" style="color: #5ce1e6; font-family: monospace; font-size: 10px;">Rust/WASM v2.0</span>
         </div>
         <div class="preview-box" id="preview-box">
             <span style="color: #64748b; font-style: italic;">Nhập hoặc dán văn bản phía trên để xem kết quả biên dịch...</span>
         </div>
+
+        <div style="background: #161c1f; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span style="font-size: 11px; color: #94a3b8;">Chế độ AI cục bộ:</span>
+                <select id="ai-tier-select" style="background: #0d1113; color: #e2e8f0; border: 1px solid rgba(92,225,230,0.3); border-radius: 5px; padding: 3px 6px; font-size: 11px; outline: none;">
+                    <option value="auto">Auto (WASM + Chrome AI)</option>
+                    <option value="wasm">Chỉ Rust/WASM (&lt;0.5ms)</option>
+                    <option value="onnx">ONNX WebGPU (~20MB OPFS)</option>
+                </select>
+            </div>
+            <div id="opfs-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10px; color: #64748b;">
+                <span id="ai-hw-status">Đang kiểm tra WebGPU / Chrome AI...</span>
+                <button class="btn btn-outline" id="btn-opfs-toggle" style="padding: 3px 8px; font-size: 10px;">Tải Model ONNX</button>
+            </div>
+        </div>
     </div>
 
     <div class="footer">
-        <span>Bôi đen chuột phải: <b>SMP — Dịch LaTeX</b></span>
-        <a href="https://smp.edu.vn" target="_blank">Web Tool ↗</a>
+        <span>Bôi đen chuột phải: <b>SMP — Biên Dịch</b></span>
+        <a href="https://smp-math.com/tools/latex-quick-viewer/" target="_blank">Web Tool ↗</a>
     </div>
 
     <script src="katex/katex.min.js"></script>

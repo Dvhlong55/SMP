@@ -61,15 +61,9 @@
 }
 
 .r2v-pill-btn.active {
-    background: rgba(92, 225, 230, 0.14);
+    background: var(--accent-cyan-dim, rgba(92, 225, 230, 0.14));
     border-color: var(--accent-cyan, #5ce1e6);
     color: var(--accent-cyan, #5ce1e6);
-}
-
-body.parchment-mode .r2v-pill-btn.active {
-    background: rgba(171, 51, 52, 0.12);
-    border-color: #ab3334;
-    color: #ab3334;
 }
 
 /* ── CARD & LOBBY ── */
@@ -162,14 +156,8 @@ body:not(.dark-mode) .r2v-badge-gold {
 
 .r2v-choice-card.selected {
     border-color: var(--accent-cyan, #5ce1e6);
-    background: rgba(92, 225, 230, 0.1);
-    box-shadow: 0 0 0 1px rgba(92, 225, 230, 0.25);
-}
-
-body.parchment-mode .r2v-choice-card.selected {
-    border-color: #ab3334;
-    background: rgba(171, 51, 52, 0.08);
-    box-shadow: 0 0 0 1px rgba(171, 51, 52, 0.2);
+    background: var(--accent-cyan-dim, rgba(92, 225, 230, 0.1));
+    box-shadow: 0 0 0 1px var(--accent-cyan-dim, rgba(92, 225, 230, 0.25));
 }
 
 .r2v-choice-title {
@@ -207,8 +195,8 @@ body.parchment-mode .r2v-choice-card.selected {
     font-weight: 700;
     cursor: pointer;
     border: none;
-    background: linear-gradient(135deg, #5ce1e6, #0284c7);
-    color: #071018;
+    background: var(--accent-solid, var(--accent-cyan));
+    color: #ffffff;
     text-decoration: none;
     transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
@@ -374,11 +362,7 @@ body:not(.dark-mode) .r2v-timer-box {
     text-align: center;
     letter-spacing: 2px;
     padding: 8px 4px 4px;
-    color: #5ce1e6;
-}
-
-body:not(.dark-mode) .r2v-timer-display {
-    color: #0284c7;
+    color: var(--accent-cyan);
 }
 
 .r2v-timer-display.warning {

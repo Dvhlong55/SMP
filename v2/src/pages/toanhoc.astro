@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Read exact main pages/toanhoc.html so every card, tag, date, excerpt, and CSS rule is 100% identical
+const rawHtml = fs.readFileSync(path.resolve(process.cwd(), '../pages/toanhoc.html'), 'utf-8');
+
+const styleMatch = rawHtml.match(/<style>([\s\S]*?)<\/style>/i);
+const pageStyle = styleMatch ? styleMatch[1] : '';
+
+const gridStart = rawHtml.indexOf('<div class="grid-container" id="math-grid-container">');
+const mainEnd = rawHtml.indexOf('</main>', gridStart);
+let gridHtml = '';
+if (gridStart !== -1 && mainEnd !== -1) {
+  gridHtml = rawHtml.slice(gridStart, mainEnd).trim();
+  // Rewrite .html post links to native SMP v2 routes
+  gridHtml = gridHtml.replace(/href="(\/posts\/[^"]+?)\.html"/gi, 'href="$1"');
+}
+
+const tex = (s: string) => `<span class="chip-latex">\\(${s}\\)</span>`;
+
+const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2.5px; margin-right: 4px; display: inline-block;"><circle cx="10" cy="10" r="7.5" stroke="currentColor"/><polygon points="8,2.8 3.8,14.3 16.5,13.8" stroke="currentColor" fill="none"/></svg>`;
+const EXAM_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px; display: inline-block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+
+const subtopicsConfig = {
+  vmo: [
+    { id: 'all', name: 'Tất Cả', icon: tex('\\sum') },
+    { id: 'giai-tich', name: 'Giải Tích', icon: tex('\\int') },
+    { id: 'day-so', name: 'Dãy Số', icon: tex('(a_n)') },
+    { id: 'phuong-trinh-ham', name: 'Phương Trình Hàm', icon: tex('f(x)') },
+    { id: 'da-thuc', name: 'Đa Thức', icon: tex('P(x)') },
+    { id: 'bat-dang-thuc', name: 'Bất Đẳng Thức', icon: tex('\\ge') },
+    { id: 'hinh-hoc', name: 'Hình Học', icon: GEOMETRY_SVG },
+    { id: 'to-hop', name: 'Tổ Hợp', icon: tex('C_n^k') },
+    { id: 'so-hoc', name: 'Số Học', icon: tex('\\varphi(n)') },
+    { isDivider: true },
+    { id: 'de-thi', name: 'Đề Thi', icon: EXAM_SVG },
+    { id: 'khac', name: 'Khác', icon: tex('\\dots') },
+  ],
+  thcs: [
+    { id: 'all', name: 'Tất Cả', icon: tex('\\sum') },
+    { id: 'dai-so', name: 'Đại Số', icon: tex('P(x)') },
+    { id: 'so-hoc', name: 'Số Học', icon: tex('\\mathbb{Z}') },
+    { id: 'hinh-hoc', name: 'Hình Học', icon: GEOMETRY_SVG },
+    { id: 'to-hop', name: 'Tổ Hợp', icon: tex('C_n^k') },
+    { isDivider: true },
+    { id: 'de-thi', name: 'Đề Thi', icon: EXAM_SVG },
+    { id: 'khac', name: 'Khác', icon: tex('\\dots') },
+  ],
+  uni: [
+    { id: 'all', name: 'Tất Cả', icon: tex('\\sum') },
+    { id: 'calculus', name: 'Calculus', icon: tex('\\int') },
+    { id: 'linear-algebra', name: 'Linear Algebra', icon: tex('A^T') },
+    { id: 'discrete-mathematics', name: 'Discrete Mathematics', icon: tex('\\binom{n}{k}') },
+    { id: 'number-theory', name: 'Number Theory', icon: tex('\\mathbb{Z}') },
+    { isDivider: true },
+    { id: 'olympic-sv', name: 'Olympic SV', icon: EXAM_SVG },
+  ],
+};
+---
+
+<BaseLayout title="SMP — Toán Học">
+  <style is:inline set:html={pageStyle}></style>
+
+  <div class="hero-header fade-up">
+    <h1>Chuyên Mục Toán Học</h1>
+    <p class="quote">"Nơi chia sẻ các bài toán hình học, đại số, số học chuyên sâu và các bộ đề thi thử chất lượng."</p>
+  </div>
+
+  <div class="math-nav-bar fade-up">
+    <button type="button" class="math-nav-btn active" data-filter="all">Tất Cả</button>
+    <button type="button" class="math-nav-btn" data-filter="vmo">VMO</button>
+    <button type="button" class="math-nav-btn" data-filter="thcs">THCS</button>
+    <button type="button" class="math-nav-btn" data-filter="thpt">THPT</button>
+    <button type="button" class="math-nav-btn" data-filter="uni">Đại Học</button>
+  </div>
+
+  <div class="math-subnav-wrapper fade-up" id="math-subnav-wrapper" style="display: none;">
+    <div class="math-subnav-bar" id="math-subnav-bar"></div>
+  </div>
+
+  <div class="current-topic-label fade-up" id="current-topic-label" style="display: none;">
+    <span class="topic-prefix">Chuyên Mục:</span> <span class="topic-name" id="current-topic-name">Dãy Số</span>
+  </div>
+
+  <Fragment set:html={gridHtml} />
+
+  <script is:inline define:vars={{ subtopicsConfig }}>
+    function bootToanHocFilters() {
+      var navBtns = document.querySelectorAll('.math-nav-btn');
+      var subnavWrapper = document.getElementById('math-subnav-wrapper');
+      var subnavBar = document.getElementById('math-subnav-bar');
+      var currentTopicLabel = document.getElementById('current-topic-label');
+      var currentTopicName = document.getElementById('current-topic-name');
+      var gridContainer = document.getElementById('math-grid-container');
+      if (!gridContainer || !navBtns.length) return;
+      var cards = gridContainer.querySelectorAll('.card');
+
+      var currentFilter = 'all';
+      var currentSubFilter = 'all';
+
+      function updateTopicLabel() {
+        if (!currentTopicLabel || !currentTopicName) return;
+        if (currentFilter === 'all') {
+          currentTopicLabel.style.display = 'none';
+          return;
+        }
+        currentTopicLabel.style.display = 'flex';
+        var mainBtn = Array.from(navBtns).find(function (b) { return b.getAttribute('data-filter') === currentFilter; });
+        var mainName = mainBtn ? mainBtn.textContent.trim() : 'Toán Học';
+        if (currentSubFilter === 'all') {
+          currentTopicName.textContent = mainName;
+        } else {
+          var subList = subtopicsConfig[currentFilter] || [];
+          var subItem = subList.find(function (s) { return s.id === currentSubFilter; });
+          currentTopicName.textContent = subItem ? subItem.name : currentSubFilter;
+        }
+      }
+
+      function updateCards() {
+        updateTopicLabel();
+        gridContainer.classList.toggle('filtering-topic', currentSubFilter !== 'all');
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-category') || '').toLowerCase().split(/\s+/).filter(Boolean);
+          var topics = (card.getAttribute('data-topic') || '').toLowerCase().split(/\s+/).filter(Boolean);
+          var matchCat = (currentFilter === 'all') || cats.includes(currentFilter);
+          var matchSub = true;
+          if (matchCat && currentFilter !== 'all' && currentSubFilter !== 'all') {
+            matchSub = topics.includes(currentSubFilter);
+          }
+          card.classList.toggle('hidden', !(matchCat && matchSub));
+        });
+      }
+
+      function triggerFilterTransition(cb) {
+        gridContainer.classList.add('is-filtering');
+        setTimeout(function () {
+          if (cb) cb();
+          updateCards();
+          setTimeout(function () { gridContainer.classList.remove('is-filtering'); }, 40);
+        }, 90);
+      }
+
+      function renderSubnav(filter, activeSub) {
+        var subList = subtopicsConfig[filter];
+        if (!subList || !subList.length) {
+          if (subnavWrapper) subnavWrapper.style.display = 'none';
+          if (subnavBar) subnavBar.innerHTML = '';
+          currentSubFilter = 'all';
+          return;
+        }
+        currentSubFilter = activeSub || 'all';
+        if (subnavWrapper) subnavWrapper.style.display = 'block';
+        if (subnavBar) {
+          subnavBar.innerHTML = subList.map(function (item) {
+            if (item.isDivider) return '<span class="subnav-divider" aria-hidden="true"></span>';
+            var iconHtml = item.icon ? '<span class="chip-icon">' + item.icon + '</span>' : '';
+            return '<button type="button" class="math-subnav-btn ' + (item.id === currentSubFilter ? 'active' : '') + '" data-subfilter="' + item.id + '">' + iconHtml + '<span class="chip-label">' + item.name + '</span></button>';
+          }).join('');
+          if (window.smpTypesetMath) {
+            window.smpTypesetMath();
+          } else if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise([subnavBar]).catch(function () {});
+          }
+          subnavBar.querySelectorAll('.math-subnav-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var newSub = btn.getAttribute('data-subfilter');
+              if (newSub === currentSubFilter) return;
+              subnavBar.querySelectorAll('.math-subnav-btn').forEach(function (b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+              currentSubFilter = newSub;
+              var newUrl = new URL(window.location.href);
+              if (currentSubFilter === 'all') newUrl.searchParams.delete('sub');
+              else newUrl.searchParams.set('sub', currentSubFilter);
+              window.history.replaceState(null, '', newUrl);
+              triggerFilterTransition();
+            });
+          });
+        }
+      }
+
+      function selectMainFilter(filter, subFilter, animate) {
+        currentFilter = filter || 'all';
+        navBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === currentFilter);
+        });
+        renderSubnav(currentFilter, subFilter || 'all');
+        if (animate) triggerFilterTransition();
+        else updateCards();
+      }
+
+      navBtns.forEach(function (btn) {
+        if (btn._bound) return;
+        btn._bound = true;
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter') || 'all';
+          var newUrl = new URL(window.location.href);
+          if (f === 'all') { newUrl.searchParams.delete('filter'); newUrl.searchParams.delete('sub'); }
+          else { newUrl.searchParams.set('filter', f); newUrl.searchParams.delete('sub'); }
+          window.history.replaceState(null, '', newUrl);
+          selectMainFilter(f, 'all', true);
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      selectMainFilter(params.get('filter') || 'all', params.get('sub') || 'all', false);
+    }
+
+    bootToanHocFilters();
+    document.addEventListener('astro:page-load', bootToanHocFilters);
+  </script>
+</BaseLayout>

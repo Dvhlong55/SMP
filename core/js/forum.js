@@ -781,9 +781,6 @@ function applyFilters() {
             break;
     }
 
-    const countEl = document.getElementById('ffp-result-count');
-    if (countEl) countEl.textContent = `Hiển thị ${threads.length} chủ đề`;
-
     if (threads.length === 0) {
         container.innerHTML = `
             <div style="text-align:center; padding:60px; border:1px dashed var(--border-light); border-radius:8px;">

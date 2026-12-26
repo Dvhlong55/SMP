@@ -104,28 +104,14 @@ body:not(.dark-mode) .rm-nav-btn {
 .rm-nav-btn:hover {
     color: var(--accent-cyan);
     border-color: var(--accent-cyan);
-    background: rgba(92, 225, 230, 0.08);
+    background: var(--accent-cyan-dim);
 }
 
 .rm-nav-btn.active {
-    background: #009eb3 !important;
+    background: var(--accent-solid, var(--accent-cyan)) !important;
     color: #ffffff !important;
-    border-color: #009eb3 !important;
+    border-color: var(--accent-solid, var(--accent-cyan)) !important;
     font-weight: 600;
-}
-
-html.dark-mode .rm-nav-btn.active,
-body.dark-mode .rm-nav-btn.active {
-    background: #0d9488 !important;
-    color: #ffffff !important;
-    border-color: #0d9488 !important;
-}
-
-html.parchment-mode .rm-nav-btn.active,
-body.parchment-mode .rm-nav-btn.active {
-    background: #ab3334 !important;
-    color: #ffffff !important;
-    border-color: #ab3334 !important;
 }
 
 .rm-nav-btn.active .chip-icon,
@@ -725,7 +711,7 @@ body.dark-mode .rm-card.is-ready:hover {
 }
 
 body.dark-mode .rm-trunk-path {
-    stroke: #5ce1e6;
+    stroke: var(--accent-cyan);
 }
 
 /* Nhánh nét đứt rẽ sang bài học */
@@ -740,7 +726,7 @@ body.dark-mode .rm-trunk-path {
 }
 
 body.dark-mode .rm-branch-path {
-    stroke: #5ce1e6;
+    stroke: var(--accent-cyan);
     opacity: 0.8;
 }
 
@@ -787,8 +773,8 @@ body.dark-mode .rm-branch-path.is-hovered {
 }
 
 body.dark-mode .rm-tree-root-node {
-    border-color: #5ce1e6;
-    box-shadow: 0 4px 14px rgba(92, 225, 230, 0.2);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 4px 14px var(--accent-cyan-dim);
 }
 
 .rm-tree-legend-box {
@@ -961,8 +947,8 @@ body.dark-mode .rm-tree-root-node {
 }
 
 body.dark-mode .rm-st-card.is-ready {
-    background: rgba(92, 225, 230, 0.08);
-    border-color: #5ce1e6;
+    background: var(--accent-cyan-dim);
+    border-color: var(--accent-cyan);
 }
 
 .rm-st-card.is-ready:hover {

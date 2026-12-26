@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/khampha.html', false);
+---
+
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+
+  <script is:inline>
+    function bootKhamPha() {
+      var navBtns = document.querySelectorAll('.math-nav-btn');
+      var grid = document.getElementById('math-grid-container');
+      if (!navBtns.length || !grid) return;
+      var cards = grid.querySelectorAll('.card');
+
+      function applyFilter(filter) {
+        if (filter === 'phieu-luu') filter = 'all';
+        navBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+        });
+        cards.forEach(function (c) {
+          var cats = (c.getAttribute('data-category') || '').toLowerCase().split(/\s+/).filter(Boolean);
+          var topics = (c.getAttribute('data-topic') || '').toLowerCase().split(/\s+/).filter(Boolean);
+          var match = filter === 'all' || cats.includes(filter) || topics.includes(filter);
+          c.classList.toggle('hidden', !match);
+        });
+      }
+
+      navBtns.forEach(function (btn) {
+        if (btn._bound) return;
+        btn._bound = true;
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter') || 'all';
+          var u = new URL(window.location.href);
+          if (f === 'all') u.searchParams.delete('filter');
+          else u.searchParams.set('filter', f);
+          window.history.replaceState(null, '', u);
+          applyFilter(f);
+        });
+      });
+
+      var initF = new URLSearchParams(window.location.search).get('filter') || 'all';
+      applyFilter(initF);
+    }
+    bootKhamPha();
+    document.addEventListener('astro:page-load', bootKhamPha);
+  </script>
+</BaseLayout>

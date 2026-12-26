@@ -1,0 +1,646 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import MathBgCanvas from '../components/MathBgCanvas.astro';
+import CommandPalette from '../components/CommandPalette';
+import '../styles/tokens.css';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  title?: string;
+  description?: string;
+  extraCss?: string[];
+}
+
+const {
+  title = 'SMP — Secrets of Mathematical Principles',
+  description = 'Diễn đàn và kho tài liệu toán chuyên sâu, đề thi thử dành cho học sinh ôn luyện thi HSGQG và Olympic Toán.',
+  extraCss = [],
+} = Astro.props;
+
+const pathNow = Astro.url.pathname;
+
+let cmdEntries: Array<{ title: string; url: string; category?: string }> = [
+  { title: 'Trang chủ', url: '/', category: 'Trang' },
+  { title: 'Chuyên Mục Toán Học', url: '/toanhoc', category: 'Trang' },
+  { title: 'Khám Phá & Công Cụ', url: '/khampha', category: 'Trang' },
+  { title: 'Lộ Trình Số Học Olympic (VMO)', url: '/roadmap', category: 'Lộ trình' },
+  { title: 'Lộ Trình Tổ Hợp Olympic (VMO)', url: '/roadmap-to-hop', category: 'Lộ trình' },
+  { title: 'Lộ Trình Chuyên Toán (THCS)', url: '/roadmap-chuyen-toan', category: 'Lộ trình' },
+  { title: 'Ngoài Toán (Non Math)', url: '/nonmath', category: 'Trang' },
+  { title: 'Diễn Đàn Toán Học', url: '/forum', category: 'Trang' },
+  { title: 'Bảng Xếp Hạng (Ranking)', url: '/ranking', category: 'Trang' },
+  { title: 'Hồ Sơ Cá Nhân', url: '/profile', category: 'Tài khoản' },
+];
+try {
+  const indexPath = path.resolve(process.cwd(), '../core/data/posts-index.json');
+  const raw = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+  const list = Array.isArray(raw) ? raw : (raw.posts || []);
+  cmdEntries = cmdEntries.concat(
+    list.map((p: any) => ({
+      title: p.title,
+      url: String(p.url || '').replace(/\.html$/i, ''),
+      category: p.category || 'Toán học',
+    }))
+  );
+} catch {}
+---
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png" />
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+    <script is:inline>
+      if (!window.MathJax) {
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          chtml: { scale: 1, matchFontHeight: false, adaptiveCSS: false },
+          options: { enableMenu: false }
+        };
+      }
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" transition:persist="smp-mathjax-script"></script>
+    <link rel="stylesheet" href="/core/css/shared.css" />
+    {extraCss.map((href) => <link rel="stylesheet" href={href} />)}
+
+    <script is:inline>
+      (function () {
+        var ALL = ['dark', 'parchment', 'light', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
+        function syncThemeClass() {
+          var s = localStorage.getItem('smp-theme');
+          var t = (s && ALL.indexOf(s) !== -1) ? s : 'parchment';
+          [document.documentElement, document.body].filter(Boolean).forEach(function (el) {
+            ALL.forEach(function (k) { if (k !== 'light') el.classList.remove(k + '-mode'); });
+            if (t !== 'light') el.classList.add(t + '-mode');
+          });
+        }
+        syncThemeClass();
+        document.addEventListener('DOMContentLoaded', syncThemeClass);
+        document.addEventListener('astro:before-swap', function (ev) {
+          var s = localStorage.getItem('smp-theme');
+          var t = (s && ALL.indexOf(s) !== -1) ? s : 'parchment';
+          if (ev && ev.newDocument) {
+            [ev.newDocument.documentElement, ev.newDocument.body].filter(Boolean).forEach(function (el) {
+              ALL.forEach(function (k) { if (k !== 'light') el.classList.remove(k + '-mode'); });
+              if (t !== 'light') el.classList.add(t + '-mode');
+            });
+            // Preserve MathJax dynamically injected stylesheet across Astro ClientRouter swaps!
+            document.head.querySelectorAll('style[id^="MJX-"], style[id*="MathJax"]').forEach(function (st) {
+              if (!ev.newDocument.getElementById(st.id)) {
+                ev.newDocument.head.appendChild(st.cloneNode(true));
+              }
+            });
+          }
+        });
+        document.addEventListener('astro:after-swap', syncThemeClass);
+      })();
+    </script>
+    <script type="speculationrules" is:inline>
+      {
+        "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+      }
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="custom-cursor" id="smp-custom-cursor" transition:persist="smp-cursor" aria-hidden="true"></div>
+    <MathBgCanvas />
+
+    <!-- Exact Main Collapsible Sidebar -->
+    <div id="smp-sidebar-backdrop" class="sidebar-backdrop" transition:persist="smp-sidebar-bg"></div>
+    <aside class="sidebar collapsed" id="main-sidebar" transition:persist="smp-sidebar">
+      <div class="sidebar-inner">
+        <a href="/demo.html" style="display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; outline: none; transition: transform 0.2s; padding: 8px 0 4px;" title="Xem tính năng hệ sinh thái" data-sidebar-close>
+          <img src="/core/image/smp-logo-light.png" alt="SMP Logo" class="smp-brand-logo-light" style="width: 56px; height: auto; object-fit: contain;" />
+          <img src="/core/image/smp-logo-dark.png" alt="SMP Logo" class="smp-brand-logo-dark" style="width: 56px; height: auto; object-fit: contain;" />
+        </a>
+        <div class="sidebar-socials" style="width: 100%; border-top: 1px solid rgba(128,128,128,0.28); border-bottom: 1px solid rgba(128,128,128,0.28); padding: 14px 0; margin: 16px 0 18px 0;">
+          <a href="mailto:smp.m4th@gmail.com" class="sidebar-social-btn" title="Email" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@secret.mathematical.principles" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="YouTube" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Secrets.of.Mathematical.Principles" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Facebook" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@secretofmath?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="TikTok" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/smp.m4th/" target="_blank" rel="noopener noreferrer" class="sidebar-social-btn" title="Instagram" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="/toanhoc" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
+            <span>Math</span>
+          </a>
+          <a href="/khampha?filter=tools" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Tool</span>
+          </a>
+          <a href="/forum" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Forum</span>
+          </a>
+          <a href="/nonmath" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Non Math</span>
+          </a>
+          <a href="/roadmap" style="color: var(--accent-cyan);" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+            <span>Roadmap</span>
+          </a>
+          <div style="height: 1px; background: rgba(128,128,128,0.28); margin: 14px 0 12px 0; width: 100%;"></div>
+          <a href="/ranking" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Ranking</span>
+          </a>
+          <a href="/profile" id="sidebar-auth-btn" data-sidebar-close>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="sidebar-auth-label">Profile</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <!-- Exact Main Topbar: 5 left icons (Home, Math, Khám phá, Roadmap, Profile) + 3 right icons (Forum, Search CmdK, Bell) -->
+      <header class="topbar" transition:persist="smp-topbar">
+        <div class="topbar-desktop-inner">
+          <button type="button" class="topbar-sidebar-toggle" id="smp-sidebar-toggle-btn" title="Đóng/Mở thanh bên" aria-label="Toggle sidebar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <a href="/vetoi" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; transition: opacity 0.2s, transform 0.2s; margin-right: 12px;" title="Về Tôi" aria-label="SMP — Về Tôi">
+            <img src="/core/image/smp-logo-light.png" alt="SMP" class="smp-brand-logo-light" style="height: 30px; width: auto; object-fit: contain;" />
+            <img src="/core/image/smp-logo-dark.png" alt="SMP" class="smp-brand-logo-dark" style="height: 30px; width: auto; object-fit: contain;" />
+          </a>
+
+          <nav class="topbar-nav" style="flex: 1; justify-content: flex-start;">
+            <a href="/" class:list={['topbar-nav-btn', { active: pathNow === '/' }]} data-nav-href="/" title="Trang chủ">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z"/></svg>
+            </a>
+            <a href="/toanhoc" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" title="Toán học">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
+            </a>
+            <a href="/khampha" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/khampha') || pathNow.startsWith('/challenges') }]} data-nav-href="/khampha" title="Khám phá">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg>
+            </a>
+            <a href="/roadmap" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/roadmap') }]} data-nav-href="/roadmap" title="Lộ trình">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h7a3.25 3.25 0 0 0 0-6.5H9a3.25 3.25 0 0 1 0-6.5h7"/></svg>
+            </a>
+            <a href="/profile" id="topbar-auth-btn" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/profile') }]} data-nav-href="/profile" title="Hồ sơ cá nhân">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+            </a>
+          </nav>
+
+          <div class="topbar-controls" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+            <a href="/forum" class:list={['topbar-nav-btn topbar-forum-btn', { active: pathNow.startsWith('/forum') }]} data-nav-href="/forum" title="Diễn đàn (Forum)" aria-label="Diễn đàn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </a>
+
+            <!-- Centered Ctrl+K Command Palette Trigger -->
+            <button type="button" class="topbar-nav-btn" title="Tìm kiếm bài viết (Ctrl+K)" aria-label="Tìm kiếm" onclick="window.dispatchEvent(new CustomEvent('smp-open-cmdk'))">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+
+            <div class="notif-wrapper" style="position: relative;">
+              <button type="button" id="notif-toggle-btn" class:list={['topbar-nav-btn', { active: pathNow.startsWith('/notifications') }]} title="Thông báo" aria-label="Thông báo" style="position: relative;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span id="top-notif-badge" style="display:none; position:absolute; top:7px; right:7px; background:#e74c3c; width:6px; height:6px; border-radius:50%; box-shadow:0 0 0 2px var(--topbar-bg,#fff);"></span>
+              </button>
+              <div id="notif-dropdown" style="display:none;">
+                <div class="notif-dropdown-header">
+                  <h4>Thông báo</h4>
+                  <button type="button" id="notif-drop-mark-all" class="notif-mark-all-btn" title="Đánh dấu tất cả đã đọc" aria-label="Đánh dấu tất cả đã đọc" style="display:inline-flex;align-items:center;justify-content:center;padding:4px 6px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+                  </button>
+                </div>
+                <div id="notif-drop-list" class="notif-dropdown-list">
+                  <div class="notif-empty-state">Đang tải...</div>
+                </div>
+                <a href="/notifications" class="notif-dropdown-footer" id="notif-drop-all-link">Xem tất cả thông báo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <CommandPalette client:idle entries={cmdEntries} />
+
+      <main>
+        <slot />
+
+        <footer class="site-footer fade-up" style="margin-top: 40px; padding: 20px; text-align: center;">
+          <div class="footer-divider" style="width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold)); margin: 0 auto 15px; border-radius: 2px; opacity: 0.4;"></div>
+          <div class="footer-bottom">
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">&copy; 2026 <span class="footer-brand" style="color: var(--accent-cyan); font-weight: bold;">SMP</span> — Secrets of Mathematical Principles. All rights reserved.</p>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Exact Main 5-Tab Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav" transition:persist="smp-mobile-nav">
+      <span class="mobile-nav-indicator" id="smp-mobile-indicator" aria-hidden="true"></span>
+      <a href="/" class:list={[{ active: pathNow === '/' }]} data-nav-href="/" title="Trang chủ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z"/></svg>
+      </a>
+      <a href="/toanhoc" class:list={[{ active: pathNow.startsWith('/toanhoc') || pathNow.startsWith('/posts') }]} data-nav-href="/toanhoc" title="Toán học">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 3.5H5.2c-.3 0-.5.3-.3.6l6.7 7.9-6.9 8.1c-.2.3 0 .7.4.7h13.7l.7-4.3h-.7c-.4 1.6-1.2 2.4-3.1 2.4H7.6l5.9-7a.5.5 0 0 0 0-.7L7.9 5h7.6c1.8 0 2.5.7 2.9 2.2h.7l-.5-3.7z"/></svg>
+      </a>
+      <a href="/khampha" class:list={[{ active: pathNow.startsWith('/khampha') || pathNow.startsWith('/challenges') }]} data-nav-href="/khampha" title="Khám phá">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg>
+      </a>
+      <a href="/roadmap" class:list={[{ active: pathNow.startsWith('/roadmap') }]} data-nav-href="/roadmap" title="Lộ trình">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h7a3.25 3.25 0 0 0 0-6.5H9a3.25 3.25 0 0 1 0-6.5h7"/></svg>
+      </a>
+      <a href="/profile" class:list={[{ active: pathNow.startsWith('/profile') }]} data-nav-href="/profile" title="Hồ sơ cá nhân">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+      </a>
+    </nav>
+
+    <!-- Minimal Monochrome Feedback / Bug Report FAB (matches main) -->
+    <a
+      href="mailto:smp.m4th@gmail.com?subject=SMP%20Feedback%20%2F%20Bug%20Report"
+      id="smp-fb-fab"
+      transition:persist="smp-fb-fab"
+      title="Phản hồi & Báo lỗi"
+      aria-label="Phản hồi & Báo lỗi"
+      style="position:fixed; right:22px; bottom:24px; width:40px; height:40px; border-radius:50%; background:var(--card-bg); border:1px solid var(--border-light); color:var(--text-muted); display:inline-flex; align-items:center; justify-content:center; box-shadow:var(--shadow-soft); z-index:900; transition:color 0.2s, border-color 0.2s, transform 0.2s;"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="15" y2="15"/></svg>
+    </a>
+
+    <script is:inline>
+      (function () {
+        if (window.__smpV2ShellBound) return;
+        window.__smpV2ShellBound = true;
+
+        window.openAuthModal = function () {
+          window.location.href = '/profile';
+        };
+
+        window.smpToast = function (msg, type) {
+          var id = 'smp-v2-toast-box';
+          var box = document.getElementById(id);
+          if (!box) {
+            box = document.createElement('div');
+            box.id = id;
+            box.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:92vw;';
+            document.body.appendChild(box);
+          }
+          var item = document.createElement('div');
+          var accent = type === 'error' ? '#e74c3c' : (type === 'warn' ? '#d97706' : 'var(--accent-cyan)');
+          item.style.cssText = 'background:var(--card-bg);color:var(--text-dark);border:1px solid ' + accent + ';border-left:3px solid ' + accent + ';padding:10px 16px;border-radius:8px;font-family:"JetBrains Mono",monospace;font-size:0.8rem;box-shadow:0 8px 24px rgba(0,0,0,0.18);pointer-events:auto;';
+          item.textContent = msg;
+          box.appendChild(item);
+          setTimeout(function () { item.style.opacity = '0'; item.style.transition = 'opacity 0.25s'; setTimeout(function () { item.remove(); }, 260); }, 2800);
+        };
+
+        var THEMES = ['parchment', 'light', 'dark', 'oxford', 'midnight', 'botanical', 'espresso', 'monochrome'];
+        window.setSmpV2Theme = function (theme, evt) {
+          if (THEMES.indexOf(theme) === -1) theme = 'parchment';
+          var apply = function () {
+            localStorage.setItem('smp-theme', theme);
+            [document.documentElement, document.body].filter(Boolean).forEach(function (el) {
+              THEMES.forEach(function (k) { if (k !== 'light') el.classList.remove(k + '-mode'); });
+              if (theme !== 'light') el.classList.add(theme + '-mode');
+            });
+            window.dispatchEvent(new CustomEvent('smp-theme-change', { detail: theme }));
+            if (typeof window.runSmpManimLogo === 'function') window.runSmpManimLogo();
+          };
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!document.startViewTransition || reduceMotion || !evt) { apply(); return; }
+          var x = evt.clientX || window.innerWidth / 2;
+          var y = evt.clientY || window.innerHeight / 2;
+          var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+          var root = document.documentElement;
+          root.classList.add('theme-switching');
+          try {
+            var tr = document.startViewTransition(apply);
+            tr.ready.then(function () {
+              var anim = root.animate(
+                { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+                { duration: 520, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+              );
+              anim.addEventListener('finish', function () { root.classList.remove('theme-switching'); });
+            }).catch(function () { root.classList.remove('theme-switching'); });
+            tr.finished.finally(function () { root.classList.remove('theme-switching'); });
+          } catch (e) { apply(); root.classList.remove('theme-switching'); }
+        };
+
+        function setSidebar(open) {
+          var sb = document.getElementById('main-sidebar');
+          var bg = document.getElementById('smp-sidebar-backdrop');
+          if (sb) sb.classList.toggle('collapsed', !open);
+          if (bg) bg.classList.toggle('is-open', open);
+        }
+        document.getElementById('smp-sidebar-toggle-btn')?.addEventListener('click', function () {
+          var sb = document.getElementById('main-sidebar');
+          setSidebar(sb ? sb.classList.contains('collapsed') : true);
+        });
+        document.getElementById('smp-sidebar-backdrop')?.addEventListener('click', function () { setSidebar(false); });
+        document.querySelectorAll('[data-sidebar-close]').forEach(function (el) {
+          el.addEventListener('click', function () { setSidebar(false); });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setSidebar(false); });
+
+        // macOS Dock Cosine Proximity Wave (1:1 from layout.js)
+        function initDockWave() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          function attachWave(containerSel, itemSel, axis) {
+            document.querySelectorAll(containerSel).forEach(function (container) {
+              var rafId = null, cachedItems = [], cachedCenters = [];
+              var cacheLayout = function () {
+                cachedItems = Array.from(container.querySelectorAll(itemSel));
+                cachedCenters = cachedItems.map(function (el) {
+                  var r = el.getBoundingClientRect();
+                  return axis === 'y' ? r.top + r.height / 2 : r.left + r.width / 2;
+                });
+              };
+              var reset = function () {
+                cachedItems.forEach(function (el) { el.style.transform = ''; });
+                cachedItems = []; cachedCenters = [];
+              };
+              var applyAt = function (cx, cy) {
+                if (!cachedItems.length) cacheLayout();
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(function () {
+                  var radius = axis === 'y' ? 72 : 68;
+                  var cursor = axis === 'y' ? cy : cx;
+                  for (var i = 0; i < cachedItems.length; i++) {
+                    var el = cachedItems[i];
+                    var dist = Math.abs(cursor - cachedCenters[i]);
+                    if (dist < radius) {
+                      var c = Math.cos((dist / radius) * (Math.PI / 2));
+                      var t = c * c;
+                      var scale = 1 + (axis === 'y' ? 0.11 : 0.16) * t;
+                      var shift = (axis === 'y' ? 5 : -3) * t;
+                      el.style.transform = axis === 'y'
+                        ? 'translateX(' + shift.toFixed(2) + 'px) scale(' + scale.toFixed(3) + ')'
+                        : 'translateY(' + shift.toFixed(2) + 'px) scale(' + scale.toFixed(3) + ')';
+                    } else {
+                      el.style.transform = '';
+                    }
+                  }
+                });
+              };
+              container.addEventListener('pointerenter', cacheLayout, { passive: true });
+              container.addEventListener('pointermove', function (e) {
+                if (e.target && e.target.closest && e.target.closest('#notif-dropdown')) {
+                  if (rafId) cancelAnimationFrame(rafId);
+                  reset();
+                  return;
+                }
+                applyAt(e.clientX, e.clientY);
+              }, { passive: true });
+              container.addEventListener('pointerleave', function () { if (rafId) cancelAnimationFrame(rafId); reset(); });
+            });
+          }
+          attachWave('.topbar', '.topbar-desktop-inner > a, .topbar-desktop-inner > button, .topbar-nav > a, .topbar-controls > a, .topbar-controls > button, #notif-toggle-btn', 'x');
+          attachWave('.mobile-bottom-nav', '.mobile-bottom-nav a', 'x');
+          attachWave('.sidebar-socials', '.sidebar-social-btn', 'x');
+          attachWave('.sidebar-nav', '.sidebar-nav a', 'y');
+        }
+        initDockWave();
+
+        // Exact Custom Cursor (1:1 from shared.js)
+        (function initCustomCursor() {
+          if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+          var cursor = document.getElementById('smp-custom-cursor');
+          if (!cursor) return;
+          var cx = -100, cy = -100, vis = false, raf = 0;
+          function drawCursor() {
+            raf = 0;
+            cursor.style.transform = 'translate3d(' + cx + 'px, ' + cy + 'px, 0) translate(-50%, -50%)';
+            cursor.style.opacity = vis ? '1' : '0';
+          }
+          document.addEventListener('mousemove', function (e) {
+            cx = e.clientX; cy = e.clientY;
+            vis = !(cx <= 1 || cy <= 1 || cx >= window.innerWidth - 1 || cy >= window.innerHeight - 1);
+            if (!raf) raf = requestAnimationFrame(drawCursor);
+          }, { passive: true });
+          document.addEventListener('mouseleave', function () { vis = false; if (!raf) raf = requestAnimationFrame(drawCursor); }, { passive: true });
+          document.addEventListener('mouseenter', function () { vis = true; if (!raf) raf = requestAnimationFrame(drawCursor); }, { passive: true });
+          var SEL = 'a, button, input, textarea, select, .sidebar-toggle, .post-card, .custom-cursor-hover, .thread-item, .rk-row';
+          document.addEventListener('mouseover', function (e) {
+            if (e.target && e.target.closest && e.target.closest(SEL)) cursor.classList.add('hovering');
+            else cursor.classList.remove('hovering');
+          }, { passive: true });
+        })();
+
+        function syncActiveNav() {
+          var p = window.location.pathname;
+          var authLbl = document.getElementById('sidebar-auth-label');
+          if (authLbl) {
+            var uName = localStorage.getItem('smp_username');
+            authLbl.textContent = (localStorage.getItem('smp_access_token') && uName) ? uName : 'Login';
+          }
+          document.querySelectorAll('[data-nav-href]').forEach(function (a) {
+            var href = a.getAttribute('data-nav-href') || '/';
+            var active = href === '/'
+              ? p === '/'
+              : p.startsWith(href)
+                || (href === '/toanhoc' && p.startsWith('/posts'))
+                || (href === '/khampha' && p.startsWith('/challenges'));
+            a.classList.toggle('active', active);
+          });
+          var nav = document.querySelector('.mobile-bottom-nav');
+          var ind = document.getElementById('smp-mobile-indicator');
+          if (nav && ind) {
+            var activeLink = nav.querySelector('a.active');
+            var navRect = nav.getBoundingClientRect();
+            if (activeLink && navRect.width > 0) {
+              var r = activeLink.getBoundingClientRect();
+              var w = Math.min(50, r.width - 8);
+              var left = (r.left - navRect.left) + (r.width - w) / 2;
+              ind.style.width = w + 'px';
+              ind.style.transform = 'translate3d(' + left.toFixed(1) + 'px, -50%, 0)';
+              ind.style.opacity = '1';
+            } else {
+              ind.style.opacity = '0';
+            }
+          }
+        }
+        function typesetMathNow(customTarget) {
+          var run = function () {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && window.MathJax.startup) {
+              window.MathJax.startup.promise = (window.MathJax.startup.promise || Promise.resolve())
+                .catch(function () {})
+                .then(function () {
+                  var target = customTarget || document.querySelector('main');
+                  if (!target || !document.body.contains(target)) return;
+                  try {
+                    if (typeof window.MathJax.chtmlStylesheet === 'function') {
+                      var sheet = window.MathJax.chtmlStylesheet();
+                      if (sheet && !sheet.isConnected) {
+                        var oldClone = document.head.querySelector('style#MJX-CHTML-styles');
+                        if (oldClone && oldClone !== sheet) oldClone.remove();
+                        document.head.appendChild(sheet);
+                      }
+                    }
+                  } catch (e) {}
+                  if (typeof window.MathJax.texReset === 'function') window.MathJax.texReset();
+                  if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear([target]);
+                  return window.MathJax.typesetPromise([target]);
+                })
+                .then(function () {
+                  try {
+                    if (typeof window.MathJax.chtmlStylesheet === 'function') {
+                      var s2 = window.MathJax.chtmlStylesheet();
+                      if (s2 && !s2.isConnected) document.head.appendChild(s2);
+                    }
+                  } catch (e) {}
+                })
+                .catch(function () {});
+              return true;
+            }
+            return false;
+          };
+          if (!run()) {
+            var tries = 0;
+            var iv = setInterval(function () {
+              tries++;
+              if (run() || tries > 60) clearInterval(iv);
+            }, 100);
+          }
+        }
+        window.smpTypesetMath = typesetMathNow;
+
+        syncActiveNav();
+        typesetMathNow();
+        document.addEventListener('astro:page-load', function () {
+          syncActiveNav();
+          typesetMathNow();
+        });
+
+        var lastY = window.scrollY || 0, ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var y = window.scrollY || 0;
+            var tb = document.querySelector('.topbar');
+            if (tb) {
+              if (y <= 48 || y < lastY) tb.classList.remove('topbar-hidden');
+              else if (y - lastY > 10) tb.classList.add('topbar-hidden');
+            }
+            lastY = y; ticking = false;
+          });
+        }, { passive: true });
+
+        // Topbar Notification Bell Dropdown
+        (function initNotifBell() {
+          var btn = document.getElementById('notif-toggle-btn');
+          var drop = document.getElementById('notif-dropdown');
+          var listEl = document.getElementById('notif-drop-list');
+          var badge = document.getElementById('top-notif-badge');
+          var markAll = document.getElementById('notif-drop-mark-all');
+          if (!btn || !drop || !listEl) return;
+          var API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : 'https://smp-backend-kcwn.onrender.com';
+
+          async function refreshNotifDrop() {
+            var tk = localStorage.getItem('smp_access_token');
+            if (!tk) {
+              listEl.innerHTML = '<div class="notif-empty-state">Vui lòng <a href="/profile" style="color:var(--accent-cyan);text-decoration:underline;">đăng nhập</a> để xem thông báo.</div>';
+              if (badge) badge.style.display = 'none';
+              return;
+            }
+            try {
+              var res = await fetch(API + '/api/notifications', { headers: { Authorization: 'Bearer ' + tk } });
+              if (!res.ok) throw new Error();
+              var data = await res.json();
+              var items = Array.isArray(data) ? data : (data.notifications || []);
+              var unread = items.filter(function (n) { return !(n.read || n.is_read); }).length;
+              if (badge) badge.style.display = unread > 0 ? 'block' : 'none';
+              if (!items.length) {
+                listEl.innerHTML = '<div class="notif-empty-state">Chưa có thông báo nào.</div>';
+                return;
+              }
+              listEl.innerHTML = items.slice(0, 8).map(function (n) {
+                var isRead = !!(n.read || n.is_read);
+                var href = String(n.link || n.url || '/notifications').replace(/\.html/gi, '').replace(/^\/pages\//, '/');
+                var sName = n.senderName || n.sender || '';
+                var rawTime = n.createdAt || n.created_at || '';
+                var tStr = rawTime;
+                if (rawTime) {
+                  var iso = String(rawTime);
+                  if (!iso.endsWith('Z') && iso.indexOf('T') !== -1) iso += 'Z';
+                  var dt = new Date(iso);
+                  if (!isNaN(dt.getTime())) tStr = dt.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                }
+                return '<div class="notif-dropdown-item ' + (isRead ? '' : 'unread') + '" data-drop-nid="' + (n.id || '') + '">'
+                  + (isRead ? '<span class="notif-dot-placeholder"></span>' : '<span class="notif-unread-dot"></span>')
+                  + '<div class="notif-item-body"><a href="' + href + '" class="notif-item-link" data-nid="' + (n.id || '') + '">'
+                  + (sName ? '<span class="notif-item-sender">' + sName + '</span> ' : '')
+                  + (n.message || n.content || 'Thông báo mới')
+                  + '</a><div class="notif-item-time">' + tStr + '</div></div></div>';
+              }).join('');
+              listEl.querySelectorAll('a.notif-item-link[data-nid]').forEach(function (lnk) {
+                lnk.addEventListener('click', function () {
+                  var nid = lnk.getAttribute('data-nid');
+                  var row = lnk.closest('.notif-dropdown-item');
+                  if (row) row.classList.remove('unread');
+                  drop.style.display = 'none';
+                  if (nid && tk) {
+                    fetch(API + '/api/notifications/' + encodeURIComponent(nid) + '/read', {
+                      method: 'POST',
+                      headers: { Authorization: 'Bearer ' + tk },
+                      keepalive: true
+                    }).then(function () { refreshNotifDrop(); }).catch(function () {});
+                  }
+                });
+              });
+            } catch (e) {
+              listEl.innerHTML = '<div class="notif-empty-state">Không thể tải thông báo.</div>';
+            }
+          }
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = drop.style.display !== 'block';
+            drop.style.display = open ? 'block' : 'none';
+            if (open) refreshNotifDrop();
+          });
+          markAll?.addEventListener('click', async function () {
+            var tk = localStorage.getItem('smp_access_token');
+            if (!tk) return;
+            await fetch(API + '/api/notifications/read-all', { method: 'POST', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+            refreshNotifDrop();
+          });
+          document.addEventListener('click', function (e) {
+            if (drop.style.display === 'block' && !drop.contains(e.target) && !btn.contains(e.target)) {
+              drop.style.display = 'none';
+            }
+          });
+          document.getElementById('notif-drop-all-link')?.addEventListener('click', function () { drop.style.display = 'none'; });
+          if (localStorage.getItem('smp_access_token')) refreshNotifDrop();
+        })();
+      })();
+    </script>
+  </body>
+</html>

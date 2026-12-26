@@ -1196,13 +1196,43 @@ function runManimLogic() {
     let BLOCK_SHADOW = "0 0 0 1.5px #0b0f19, 0 0 10px rgba(77, 232, 208, 0.25)";
     let dx = 0.13;
     let dy = -0.13;
-    if (curTheme === 'parchment' || document.documentElement.classList.contains('parchment-mode')) {
-        CYAN_COLOR   = "#b93838"; // Đỏ Học Thuật sắc nét, tương phản cao trên giấy kem
-        SHADOW_COLOR = "#4a1415"; // Đỏ Rượu Trầm / Bóng 3D sâu
-        BLOCK_SHADOW = "0 0 0 2px #fbf5e6, 0 3px 8px rgba(60, 20, 20, 0.16)"; // Cắt rãnh giấy kem tách bạch từng nét chữ SMP
+    if (curTheme === 'parchment') {
+        CYAN_COLOR   = "#b93838";
+        SHADOW_COLOR = "#4a1415";
+        BLOCK_SHADOW = "0 0 0 2px #fbf5e6, 0 3px 8px rgba(60, 20, 20, 0.16)";
         dx = 0.09;
         dy = -0.09;
-    } else if (curTheme === 'light' || (!document.documentElement.classList.contains('dark-mode') && !document.documentElement.classList.contains('parchment-mode'))) {
+    } else if (curTheme === 'oxford') {
+        CYAN_COLOR   = "#1d4ed8";
+        SHADOW_COLOR = "#142747";
+        BLOCK_SHADOW = "0 0 0 2px #f5f7fa, 0 3px 8px rgba(20, 39, 71, 0.16)";
+        dx = 0.09;
+        dy = -0.09;
+    } else if (curTheme === 'midnight') {
+        CYAN_COLOR   = "#f0c040";
+        SHADOW_COLOR = "#0e4d7a";
+        BLOCK_SHADOW = "0 0 0 1.5px #0b1220, 0 0 10px rgba(240, 192, 64, 0.25)";
+        dx = 0.12;
+        dy = -0.12;
+    } else if (curTheme === 'botanical') {
+        CYAN_COLOR   = "#1f6e52";
+        SHADOW_COLOR = "#0e2b20";
+        BLOCK_SHADOW = "0 0 0 2px #f6f6f0, 0 3px 8px rgba(22, 40, 32, 0.16)";
+        dx = 0.09;
+        dy = -0.09;
+    } else if (curTheme === 'espresso') {
+        CYAN_COLOR   = "#d45b5c";
+        SHADOW_COLOR = "#571b1c";
+        BLOCK_SHADOW = "0 0 0 1.5px #14100d, 0 0 10px rgba(212, 91, 92, 0.25)";
+        dx = 0.11;
+        dy = -0.11;
+    } else if (curTheme === 'monochrome') {
+        CYAN_COLOR   = "#111111";
+        SHADOW_COLOR = "#555555";
+        BLOCK_SHADOW = "0 0 0 2px #fafafa, 0 2px 6px rgba(0, 0, 0, 0.12)";
+        dx = 0.09;
+        dy = -0.09;
+    } else if (curTheme === 'light') {
         CYAN_COLOR   = "#009eb3";
         SHADOW_COLOR = "#08505c";
         BLOCK_SHADOW = "0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.1)";

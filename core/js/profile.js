@@ -572,6 +572,47 @@ window.toggleStreakGuide = function() {
 // ============================================
 // SETTINGS: THEME, USERNAME, PASSWORD, DELETE
 // ============================================
+window.renderProfileThemeMenu = function() {
+    const menu = document.getElementById('prof-theme-menu');
+    if (!menu || !window.ThemeManager || !window.ThemeManager.THEME_META) return;
+    if (menu.dataset.rendered === '1') return;
+
+    menu.innerHTML = window.ThemeManager.THEME_META.map(item => `
+        <button type="button" class="smp-theme-option" role="option" data-theme="${item.id}" onclick="selectProfileTheme('${item.id}')">
+            <span class="smp-swatch-group">
+                ${item.swatches.map(c => `<span class="smp-swatch-dot" style="background:${c};"></span>`).join('')}
+            </span>
+            <span class="smp-theme-opt-text">
+                <span class="smp-theme-opt-name">${item.label}</span>
+                <span class="smp-theme-opt-desc">${item.desc}</span>
+            </span>
+            <svg class="smp-theme-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+    `).join('');
+    menu.dataset.rendered = '1';
+};
+
+window.toggleProfileThemeMenu = function(evt) {
+    if (evt) evt.stopPropagation();
+    window.renderProfileThemeMenu();
+    const dd = document.getElementById('prof-theme-dropdown');
+    const trigger = document.getElementById('prof-theme-trigger');
+    if (!dd) return;
+    const isOpen = dd.classList.toggle('open');
+    if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) window.syncProfileThemeButtons();
+};
+
+document.addEventListener('click', function(e) {
+    const dd = document.getElementById('prof-theme-dropdown');
+    if (!dd || !dd.classList.contains('open')) return;
+    if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        const trigger = document.getElementById('prof-theme-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+});
+
 window.selectProfileTheme = function(theme) {
     if (window.ThemeManager) {
         window.ThemeManager.set(theme);
@@ -579,6 +620,10 @@ window.selectProfileTheme = function(theme) {
         if (theme === 'dark') window.DarkMode.enable();
         else window.DarkMode.disable();
     }
+    const dd = document.getElementById('prof-theme-dropdown');
+    const trigger = document.getElementById('prof-theme-trigger');
+    if (dd) dd.classList.remove('open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
     window.syncProfileThemeButtons(theme);
     updateThemePreference(theme);
 };
@@ -591,11 +636,23 @@ window.syncProfileThemeButtons = function(theme) {
             return s || (d !== null ? (d === 'true' ? 'dark' : 'light') : 'parchment');
         })();
     }
-    document.querySelectorAll('.prof-theme-btn').forEach(btn => {
+    window.renderProfileThemeMenu();
+    if (window.ThemeManager && window.ThemeManager.getMeta) {
+        const meta = window.ThemeManager.getMeta(theme);
+        const labelEl = document.getElementById('prof-theme-trigger-label');
+        const swatchEl = document.getElementById('prof-theme-trigger-swatches');
+        if (labelEl) labelEl.textContent = meta.label;
+        if (swatchEl) {
+            swatchEl.innerHTML = meta.swatches.map(c => `<span class="smp-swatch-dot" style="background:${c};"></span>`).join('');
+        }
+    }
+    document.querySelectorAll('.prof-theme-btn, .smp-theme-option').forEach(btn => {
         if (btn.getAttribute('data-theme') === theme) {
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
         } else {
             btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
         }
     });
 };

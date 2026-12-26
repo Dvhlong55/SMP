@@ -1768,8 +1768,7 @@
                     }
                 }
                 if (casesLines.length >= 2 || (casesLines.length === 1 && /[=<>≤≥]|<=|>=/.test(casesLines[0]))) {
-                    const inner = casesLines.map(l => formatMathSegment(preSanitize(l))).join(' \\\\
-  ');
+                    const inner = casesLines.map(l => formatMathSegment(preSanitize(l))).join(' \\\\\n  ');
                     outputLines.push(`$\\begin{cases}
   ${inner}
 \\end{cases}$`);
@@ -1796,8 +1795,7 @@
                     }
                 }
                 if (arrayLines.length >= 2 || (arrayLines.length === 1 && /[=<>≤≥]|<=|>=/.test(arrayLines[0]))) {
-                    const inner = arrayLines.map(l => formatMathSegment(preSanitize(l))).join(' \\\\
-  ');
+                    const inner = arrayLines.map(l => formatMathSegment(preSanitize(l))).join(' \\\\\n  ');
                     outputLines.push(`$\\left[\\begin{array}{l}
   ${inner}
 \\end{array}\\right.$`);

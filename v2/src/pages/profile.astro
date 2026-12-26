@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rawHtml = fs.readFileSync(path.resolve(process.cwd(), '../pages/profile.html'), 'utf-8');
+const styleMatch = rawHtml.match(/<style>([\s\S]*?)<\/style>/i);
+const pageStyle = styleMatch ? styleMatch[1] : '';
+
+// Extract everything from <div class="profile-container fade-up"> up to <script src="/core/js/layout.js
+const startIdx = rawHtml.indexOf('<div class="profile-container fade-up">');
+const scriptsIdx = rawHtml.indexOf('<script src="/core/js/layout.js');
+let bodyHtml = (startIdx !== -1 && scriptsIdx !== -1) ? rawHtml.slice(startIdx, scriptsIdx).trim() : '';
+
+// Remove the stray closing </div> of .main-wrapper right before the Heatmap tooltip, and normalize /pages/*.html links
+bodyHtml = bodyHtml
+  .replace(/<\/div>\s*(?=<!-- Floating Tooltip cho Heatmap -->)/i, '')
+  .replace(/<button class="prof-btn-logout" onclick="window\.handleLogout\(\)">Đăng xuất<\/button>/i, '<button class="prof-btn-logout" onclick="window.handleLogout()" title="Đăng xuất" aria-label="Đăng xuất" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:8px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>')
+  .replace(/href="\/pages\/(ranking|saved|nonmath|user|forum|toanhoc|khampha|roadmap|profile)\.html([^"]*)"/gi, 'href="/$1$2"');
+---
+
+<BaseLayout title="Hồ Sơ Của Tôi — SMP" extraCss={['/core/css/post.css']}>
+  {pageStyle && <style is:inline set:html={pageStyle}></style>}
+
+  <!-- Logged-out Auth Card (strictly JetBrains Mono, Login/Register ONLY) -->
+  <div id="smp-v2-auth-gate" style="display: none; max-width: 440px; margin: 56px auto 72px; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 10px; padding: 28px 30px; font-family: 'JetBrains Mono', monospace;">
+    <div style="display: flex; gap: 20px; border-bottom: 1px solid var(--border-light); margin-bottom: 20px;">
+      <button type="button" id="v2-tab-login" style="padding: 10px 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; letter-spacing: 0.5px; font-weight: 700; color: var(--accent-cyan); border-bottom: 2px solid var(--accent-cyan); margin-bottom: -1px; background: transparent; border-top: none; border-left: none; border-right: none; cursor: pointer;">ĐĂNG NHẬP</button>
+      <button type="button" id="v2-tab-reg" style="padding: 10px 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; letter-spacing: 0.5px; font-weight: 400; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; border-top: none; border-left: none; border-right: none; cursor: pointer;">ĐĂNG KÝ</button>
+    </div>
+    <form id="v2-auth-form" style="display: flex; flex-direction: column; gap: 12px;">
+      <input type="text" id="v2-auth-user" required placeholder="Tên đăng nhập" style="padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-light); background: var(--main-bg); color: var(--text-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;" />
+      <input type="email" id="v2-auth-email" placeholder="Email" style="display: none; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-light); background: var(--main-bg); color: var(--text-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;" />
+      <input type="password" id="v2-auth-pass" required placeholder="Mật khẩu" style="padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-light); background: var(--main-bg); color: var(--text-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;" />
+      <div id="v2-auth-msg" style="font-size: 0.8rem; color: var(--accent-cyan); min-height: 18px;"></div>
+      <button type="submit" id="v2-auth-submit" style="margin-top: 4px; padding: 10px 16px; border-radius: 6px; background: var(--accent-cyan); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.84rem; letter-spacing: 0.5px; border: none; cursor: pointer;">ĐĂNG NHẬP</button>
+    </form>
+  </div>
+
+  <!-- Exact Main Profile Container (hidden when logged out) -->
+  <div id="smp-v2-profile-shell" style="display: none;">
+    <Fragment set:html={bodyHtml} />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var THEME_META = [
+        { id: 'parchment', label: 'Hàn Lâm', desc: 'Sách giấy kem & Đỏ son', swatches: ['#fbf5e6', '#ab3334', '#c9933e'] },
+        { id: 'light', label: 'Sáng (Cyan)', desc: 'Trắng sạch & Xanh ngọc', swatches: ['#fafaf8', '#009eb3', '#c9a96e'] },
+        { id: 'dark', label: 'Tối (Dark)', desc: 'Đen dịu & Cyan sáng', swatches: ['#141414', '#5ce1e6', '#c9a96e'] },
+        { id: 'oxford', label: 'Oxford Navy', desc: 'Xanh hải quân & Vàng đồng', swatches: ['#f5f7fa', '#1d4ed8', '#b48a3e'] },
+        { id: 'midnight', label: 'Midnight Editorial', desc: 'Xanh đen & Vàng hổ phách', swatches: ['#0f172a', '#f0c040', '#5ce1e6'] },
+        { id: 'botanical', label: 'Botanical Ink', desc: 'Kem ngà & Xanh rừng trầm', swatches: ['#f6f6f0', '#1f6e52', '#b98b45'] },
+        { id: 'espresso', label: 'Espresso Charcoal', desc: 'Cà phê đậm & Đỏ đô ấm', swatches: ['#191411', '#d45b5c', '#d4a359'] },
+        { id: 'monochrome', label: 'Monochrome Ink', desc: 'Đen trắng thuần khiết', swatches: ['#fafafa', '#111111', '#8b6b3e'] },
+      ];
+
+      window.ThemeManager = {
+        THEME_META: THEME_META,
+        get: function () { return localStorage.getItem('smp-theme') || 'parchment'; },
+        getMeta: function (id) { return THEME_META.find(function (t) { return t.id === id; }) || THEME_META[0]; },
+        set: function (id) { if (window.setSmpV2Theme) window.setSmpV2Theme(id); }
+      };
+
+      window.handleLogout = function () {
+        localStorage.removeItem('smp_access_token');
+        localStorage.removeItem('smp_username');
+        window.location.reload();
+      };
+
+      function syncBgPickerUI() {
+        var on = localStorage.getItem('smp-math-bg') !== 'false';
+        var cur = localStorage.getItem('smp-math-bg-style') || 'constellation';
+        var sw = document.getElementById('prof-math-bg-switch');
+        if (sw) sw.checked = on;
+        document.querySelectorAll('.smp-bg-frame[data-bg-style]').forEach(function (el) {
+          el.classList.toggle('active', on && el.getAttribute('data-bg-style') === cur);
+        });
+      }
+
+      window.toggleProfileMathBg = function (checked) {
+        var cur = localStorage.getItem('smp-math-bg-style') || 'constellation';
+        if (window.setSmpV2Bg) window.setSmpV2Bg(checked ? cur : 'off');
+        else localStorage.setItem('smp-math-bg', checked ? 'true' : 'false');
+        syncBgPickerUI();
+      };
+
+      window.selectMathBgStyle = function (style) {
+        localStorage.setItem('smp-math-bg-style', style);
+        if (window.setSmpV2Bg) window.setSmpV2Bg(style);
+        else localStorage.setItem('smp-math-bg', 'true');
+        syncBgPickerUI();
+      };
+
+      function loadOnce(src) {
+        return new Promise(function (resolve) {
+          if (document.querySelector('script[data-smp-src="' + src + '"]')) return resolve();
+          var s = document.createElement('script');
+          s.src = src;
+          s.setAttribute('data-smp-src', src);
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+
+      function bootProfilePage() {
+        var gate = document.getElementById('smp-v2-auth-gate');
+        var shell = document.getElementById('smp-v2-profile-shell');
+        if (!gate || !shell) return;
+
+        var tk = localStorage.getItem('smp_access_token');
+        if (!tk) {
+          gate.style.display = 'block';
+          shell.style.display = 'none';
+          var mode = 'login';
+          var tabLogin = document.getElementById('v2-tab-login');
+          var tabReg = document.getElementById('v2-tab-reg');
+          var emailEl = document.getElementById('v2-auth-email');
+          var subBtn = document.getElementById('v2-auth-submit');
+          var msgEl = document.getElementById('v2-auth-msg');
+          var form = document.getElementById('v2-auth-form');
+
+          function setMode(m) {
+            mode = m;
+            if (tabLogin) { tabLogin.style.color = m === 'login' ? 'var(--accent-cyan)' : 'var(--text-muted)'; tabLogin.style.borderBottomColor = m === 'login' ? 'var(--accent-cyan)' : 'transparent'; tabLogin.style.fontWeight = m === 'login' ? '700' : '400'; }
+            if (tabReg) { tabReg.style.color = m === 'register' ? 'var(--accent-cyan)' : 'var(--text-muted)'; tabReg.style.borderBottomColor = m === 'register' ? 'var(--accent-cyan)' : 'transparent'; tabReg.style.fontWeight = m === 'register' ? '700' : '400'; }
+            if (emailEl) { emailEl.style.display = m === 'register' ? 'block' : 'none'; emailEl.required = m === 'register'; }
+            if (subBtn) subBtn.textContent = m === 'login' ? 'ĐĂNG NHẬP' : 'TẠO TÀI KHOẢN';
+            if (msgEl) msgEl.textContent = '';
+          }
+          if (tabLogin && !tabLogin._b) { tabLogin._b = true; tabLogin.addEventListener('click', function () { setMode('login'); }); }
+          if (tabReg && !tabReg._b) { tabReg._b = true; tabReg.addEventListener('click', function () { setMode('register'); }); }
+
+          if (form && !form._b) {
+            form._b = true;
+            form.addEventListener('submit', async function (e) {
+              e.preventDefault();
+              var API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : 'https://smp-backend-kcwn.onrender.com';
+              var u = document.getElementById('v2-auth-user').value.trim();
+              var p = document.getElementById('v2-auth-pass').value;
+              var em = emailEl ? emailEl.value.trim() : '';
+              if (subBtn) subBtn.disabled = true;
+              if (msgEl) msgEl.textContent = 'Đang xử lý...';
+              try {
+                var ep = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
+                var body = mode === 'login' ? { username: u, password: p } : { username: u, email: em, password: p };
+                var res = await fetch(API + ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                var data = await res.json().catch(function () { return {}; });
+                if (!res.ok) throw new Error(data.detail || ('HTTP ' + res.status));
+                if (data.access_token) {
+                  localStorage.setItem('smp_access_token', data.access_token);
+                  localStorage.setItem('smp_username', data.username || u);
+                  window.location.reload();
+                } else {
+                  setMode('login');
+                  if (msgEl) msgEl.textContent = 'Đăng ký thành công! Vui lòng đăng nhập.';
+                }
+              } catch (err) {
+                if (msgEl) msgEl.textContent = (err && err.message) || 'Đăng nhập thất bại.';
+              } finally {
+                if (subBtn) subBtn.disabled = false;
+              }
+            });
+          }
+          return;
+        }
+
+        gate.style.display = 'none';
+        shell.style.display = 'block';
+        syncBgPickerUI();
+
+        loadOnce('/core/js/profile.js').then(function () {
+          if (typeof window.smpInitProfile === 'function') window.smpInitProfile();
+        });
+      }
+
+      bootProfilePage();
+      if (!window.__smpProfileAstroHook) {
+        window.__smpProfileAstroHook = true;
+        document.addEventListener('astro:page-load', bootProfilePage);
+      }
+    })();
+  </script>
+</BaseLayout>

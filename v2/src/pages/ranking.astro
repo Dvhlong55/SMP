@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadLegacyPage } from '../lib/legacyPage';
+
+const page = loadLegacyPage('pages/ranking.html', false);
+---
+
+<BaseLayout title={page.title} extraCss={page.extraCss}>
+  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
+  <Fragment set:html={page.mainHtml} />
+
+  <script is:inline>
+    (function () {
+      function boot() {
+        if (!document.getElementById('ranking-root')) return;
+        if (typeof window.smpLoadLeaderboard === 'function') {
+          window.smpLoadLeaderboard();
+          return;
+        }
+        if (document.querySelector('script[data-smp-src="/core/js/ranking.js"]')) return;
+        var s = document.createElement('script');
+        s.src = '/core/js/ranking.js';
+        s.setAttribute('data-smp-src', '/core/js/ranking.js');
+        document.head.appendChild(s);
+      }
+      boot();
+      if (!window.__smpRankAstroHook) {
+        window.__smpRankAstroHook = true;
+        document.addEventListener('astro:page-load', boot);
+      }
+    })();
+  </script>
+</BaseLayout>

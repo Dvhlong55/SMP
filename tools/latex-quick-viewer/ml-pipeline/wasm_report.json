@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-12-25T18:39:29.551Z",
+  "engine": "smp-math-engine (Rust/WASM v5.0)",
+  "summary": {
+    "totalCases": 60,
+    "totalMathBlocks": 190,
+    "katexParseRate": 100,
+    "katexBlockErrors": 0,
+    "idempotencyRate": 100,
+    "zeroDoubleBackslashRate": 100,
+    "patternMatchRate": 96.67,
+    "latencyP50Ms": 0.529,
+    "latencyP95Ms": 11.103
+  },
+  "domainStats": {
+    "geometry": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 10
+    },
+    "number_theory": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 10
+    },
+    "algebra": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 9
+    },
+    "combinatorics": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 10
+    },
+    "calculus": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 9
+    },
+    "edge_cases": {
+      "total": 10,
+      "katexOk": 10,
+      "idemOk": 10,
+      "patOk": 10
+    }
+  },
+  "failures": [
+    {
+      "id": "alg-06",
+      "domain": "algebra",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "f(x + f(y))"
+      ],
+      "forbidden": [],
+      "out1": "Phương trình hàm: $f(x+f(y)) = f(x)+y$ với mọi $x, y$ thuộc $R$. Thay $x = 0$ ta được $f(f(y)) = f(0)+y$ nên $f$ song ánh."
+    },
+    {
+      "id": "calc-06",
+      "domain": "calculus",
+      "katexErrors": [],
+      "idempotent": true,
+      "doubleBackslash": null,
+      "missing": [
+        "\\frac{f(b) - f(a)}{b - a}"
+      ],
+      "forbidden": [],
+      "out1": "Theo định lý Lagrange, tồn tại $c$ thuộc $(a, b)$ sao cho $f'(c) = \\frac{f(b)-f(a)}{b-a}$."
+    }
+  ]
+}

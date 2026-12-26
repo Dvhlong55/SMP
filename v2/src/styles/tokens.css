@@ -1,0 +1,228 @@
+/* ==========================================================================
+   SMP v2 Minimal Bridge CSS (on top of exact main /core/css/shared.css)
+   Only adds: KaTeX display overflow, sidebar slide drawer, topbar nav button rules from layout.js,
+   and ethereal math canvas transparency. ZERO overrides to main cards/colors!
+   ========================================================================== */
+
+#smp-math-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+html.smp-math-bg-on .main-wrapper,
+html.smp-math-bg-on main {
+  background: transparent !important;
+  background-color: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Exact sidebar toggle + drawer rules from layout.js */
+.sidebar {
+  overflow: visible !important;
+  z-index: 1200;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.35s ease;
+  transform: translateX(0);
+}
+.sidebar.collapsed {
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.sidebar-inner {
+  width: 280px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: calc(60px + env(safe-area-inset-top, 0px) + 20px) 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sidebar-inner::-webkit-scrollbar { display: none; }
+.sidebar-socials {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  justify-content: center;
+  width: 100%;
+}
+.sidebar-social-btn {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 0.7rem !important;
+  padding: 5px 7px !important;
+  gap: 4px !important;
+}
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Exact topbar rules from layout.js */
+.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+.topbar.topbar-hidden { transform: translateY(-100%) !important; }
+.topbar-desktop-inner { display: flex; align-items: center; width: 100%; }
+.topbar-sidebar-toggle {
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: var(--accent-cyan, #009eb3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  margin-right: 12px;
+  padding: 0;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.topbar-sidebar-toggle:hover {
+  background: var(--accent-cyan-dim);
+  transform: scale(1.06);
+}
+.topbar-nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.topbar-nav-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 8px !important;
+  color: var(--text-dark, #a0a0a0) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  border: 1px solid transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+.topbar-nav-btn:hover {
+  color: var(--accent-cyan) !important;
+  background-color: var(--accent-cyan-dim) !important;
+  border-color: color-mix(in srgb, var(--accent-cyan) 24%, transparent) !important;
+}
+.topbar-nav-btn.active {
+  color: var(--accent-cyan) !important;
+  background-color: var(--accent-cyan-dim) !important;
+  border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent) !important;
+}
+.topbar-nav-btn svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Exact mobile bottom nav rules from layout.js */
+.mobile-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  .topbar-sidebar-toggle, .sidebar, #smp-fb-fab { display: none !important; }
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: max(4px, env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    right: 16px;
+    height: 54px;
+    border-radius: 999px;
+    background-color: rgba(20, 20, 24, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    z-index: 9999;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  }
+  html.parchment-mode .mobile-bottom-nav {
+    background-color: rgba(255, 253, 247, 0.96);
+    border-color: #e5dac4;
+    box-shadow: 0 8px 22px rgba(60, 40, 20, 0.12);
+  }
+  html:not(.dark-mode):not(.parchment-mode):not(.midnight-mode):not(.espresso-mode) .mobile-bottom-nav {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: #e5e7eb;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  }
+  .mobile-bottom-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted, #9a9a9a);
+    text-decoration: none;
+    flex: 1;
+    height: 52px;
+    position: relative;
+    z-index: 1;
+  }
+  .mobile-bottom-nav a.active { color: var(--accent-cyan) !important; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35em 0;
+  max-width: 100%;
+}
+
+/* View Transition Ripple */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 9999; }
+::view-transition-old(root) { z-index: 1; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+/* Compat CSS variables for CommandPalette / Forum / Ranking React Islands */
+:root {
+  --bg-surface: var(--card-bg);
+  --bg-page: var(--main-bg);
+  --text-primary: var(--text-dark);
+  --accent: var(--accent-cyan);
+  --accent-soft: var(--accent-cyan-dim);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Theme-aware SMP monogram logo (Light group vs Dark group) */
+.smp-brand-logo-dark { display: none; }
+.smp-brand-logo-light { display: block; }
+html.dark-mode .smp-brand-logo-dark,
+html.midnight-mode .smp-brand-logo-dark,
+html.espresso-mode .smp-brand-logo-dark { display: block; }
+html.dark-mode .smp-brand-logo-light,
+html.midnight-mode .smp-brand-logo-light,
+html.espresso-mode .smp-brand-logo-light { display: none; }
+
+@media (max-width: 768px) {
+  #smp-fb-fab { display: none !important; }
+}

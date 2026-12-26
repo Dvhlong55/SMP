@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rawHtml = fs.readFileSync(path.resolve(process.cwd(), '../pages/forum.html'), 'utf-8');
+const styleMatch = rawHtml.match(/<style>([\s\S]*?)<\/style>/i);
+const pageStyle = styleMatch ? styleMatch[1] : '';
+
+const mainMatch = rawHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+const mainHtml = mainMatch ? mainMatch[1].trim() : '';
+
+// Extract the 2 modals (edit-reply-modal & history-modal) outside <main>
+const modalsStart = rawHtml.indexOf('<!-- Edit reply modal -->');
+const scriptsStart = rawHtml.indexOf('<script src="/core/js/layout.js');
+const modalsHtml = (modalsStart !== -1 && scriptsStart !== -1)
+  ? rawHtml.slice(modalsStart, scriptsStart).trim()
+  : '';
+---
+
+<BaseLayout title="Diễn Đàn Toán Học - SMP" extraCss={['/core/css/smp-template.css', '/core/css/smp-rich-editor.css']}>
+  {pageStyle && <style is:inline set:html={pageStyle}></style>}
+  <Fragment set:html={mainHtml} />
+  <Fragment set:html={modalsHtml} />
+
+  <script is:inline>
+    (function () {
+      function loadOnce(src) {
+        return new Promise(function (resolve) {
+          if (document.querySelector('script[data-smp-src="' + src + '"]')) return resolve();
+          var s = document.createElement('script');
+          s.src = src;
+          s.setAttribute('data-smp-src', src);
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+      function boot() {
+        if (!document.getElementById('forum-container')) return;
+        if (typeof window.smpInitForum === 'function') {
+          window.smpInitForum();
+          return;
+        }
+        loadOnce('/core/js/smp-latex-core.js')
+          .then(function () { return loadOnce('/core/js/smp-rich-editor.js'); })
+          .then(function () { return loadOnce('/core/js/forum.js'); })
+          .then(function () {
+            if (typeof window.smpInitForum === 'function' && document.getElementById('forum-container')) {
+              window.smpInitForum();
+            }
+          });
+      }
+      boot();
+      if (!window.__smpForumAstroHook) {
+        window.__smpForumAstroHook = true;
+        document.addEventListener('astro:page-load', boot);
+      }
+    })();
+  </script>
+</BaseLayout>

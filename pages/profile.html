@@ -23,7 +23,7 @@
     <!-- SMP SEO END -->
 
     <!-- Early Dark Mode Apply -->
-    <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
+    <script>(function(){var A=['dark','parchment','light','oxford','midnight','botanical','espresso','monochrome'],s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=(s&&A.indexOf(s)!==-1)?s:(d!==null?(d==='true'?'dark':'light'):'parchment');if(t!=='light')document.documentElement.classList.add(t+'-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
     <!-- CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -945,23 +945,28 @@
             <!-- Tab 2: Cài đặt (Dạng hàng, không dạng thẻ) -->
             <div id="tab-sec-settings" class="prof-tab-content" style="display: none;">
                 <div class="prof-settings-container">
-                    <!-- Giao diện hiển thị (3 Chế độ) -->
+                    <!-- Giao diện hiển thị (Dropdown Bảng Màu SMP) -->
                     <div class="prof-setting-row">
                         <div class="prof-row-info">
                             <div class="prof-row-title">Giao diện hiển thị</div>
-                            <div class="prof-row-desc">Chọn phong cách hiển thị khi đọc tài liệu và làm bài.</div>
+                            <div class="prof-row-desc">Chọn bộ màu hiển thị khi đọc tài liệu và làm bài.</div>
                         </div>
                         <div class="prof-row-ctrl">
-                            <div class="prof-theme-selector" id="prof-theme-group">
-                                <button type="button" class="prof-theme-btn" data-theme="dark" onclick="selectProfileTheme('dark')" title="Tối (Dark Mode)" aria-label="Tối">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                            <div class="smp-theme-dropdown" id="prof-theme-dropdown">
+                                <button type="button" class="smp-theme-trigger" id="prof-theme-trigger" onclick="toggleProfileThemeMenu(event)" aria-haspopup="listbox" aria-expanded="false">
+                                    <span class="smp-theme-trigger-left">
+                                        <span class="smp-swatch-group" id="prof-theme-trigger-swatches">
+                                            <span class="smp-swatch-dot" style="background:#fbf5e6;"></span>
+                                            <span class="smp-swatch-dot" style="background:#ab3334;"></span>
+                                            <span class="smp-swatch-dot" style="background:#c9933e;"></span>
+                                        </span>
+                                        <span id="prof-theme-trigger-label">Hàn Lâm</span>
+                                    </span>
+                                    <svg class="smp-theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
-                                <button type="button" class="prof-theme-btn" data-theme="parchment" onclick="selectProfileTheme('parchment')" title="Hàn Lâm (Sách Giấy)" aria-label="Hàn Lâm">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-                                </button>
-                                <button type="button" class="prof-theme-btn" data-theme="light" onclick="selectProfileTheme('light')" title="Sáng (Light Mode)" aria-label="Sáng">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                                </button>
+                                <div class="smp-theme-menu" id="prof-theme-menu" role="listbox" aria-label="Chọn bộ màu">
+                                    <!-- Render tự động từ ThemeManager.THEME_META -->
+                                </div>
                             </div>
                         </div>
                     </div>

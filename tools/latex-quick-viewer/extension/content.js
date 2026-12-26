@@ -163,17 +163,20 @@
                 align-items: center;
                 justify-content: center;
                 opacity: 0;
+                visibility: hidden;
                 pointer-events: none;
-                transition: opacity 0.2s ease;
+                transition: opacity 0.2s ease, visibility 0.2s ease;
             }
             .smp-backdrop.active {
                 opacity: 1;
+                visibility: visible;
                 pointer-events: none; /* Giữ none để trang phía sau nhận tương tác xem đề, bôi đen */
             }
 
             /* --- GIAO DIỆN HỘP THOẠI & HIỆU ỨNG CHUYỂN MƯỢT MÀ --- */
             .smp-dialog {
-                pointer-events: auto; /* Nhận tương tác chuột và bàn phím riêng cho hộp thoại */
+                pointer-events: none; /* Chỉ bật auto khi .smp-backdrop.active để không chặn bôi đen sau khi đóng! */
+                visibility: hidden;
                 position: absolute;
                 width: 860px;
                 height: 620px;
@@ -199,6 +202,8 @@
                             box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             }
             .smp-backdrop.active .smp-dialog {
+                pointer-events: auto;
+                visibility: visible;
                 transform: scale(1) translateY(0);
             }
 
@@ -423,17 +428,20 @@
                 border-radius: 3px;
             }
 
-            /* --- THANH NHÓM KÝ HIỆU TOÁN CHUẨN SMP LATEX EDITOR --- */
+            /* --- THANH NHÓM KÝ HIỆU TOÁN (MẶC ĐỊNH ẨN — BẤM NÚT Σ ĐỂ MỞ) --- */
             .smp-snippet-toolbar {
-                display: flex;
+                display: none;
                 flex-direction: column;
                 gap: 6px;
                 padding: 8px 12px;
                 background: #141b1e;
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 8px;
-                max-height: 145px;
+                max-height: 155px;
                 overflow-y: auto;
+            }
+            .smp-snippet-toolbar.is-open {
+                display: flex;
             }
             .smp-snip-row {
                 display: flex;
@@ -1770,6 +1778,14 @@
      */
     function renderToolbarMath(backdrop) {
         const toolbar = backdrop.querySelector('#smp-snippet-toolbar');
+        const btnToggleSymbols = backdrop.querySelector('#smp-btn-toggle-symbols');
+
+        if (btnToggleSymbols && toolbar) {
+            btnToggleSymbols.addEventListener('click', () => {
+                const isOpen = toolbar.classList.toggle('is-open');
+                btnToggleSymbols.classList.toggle('active', isOpen);
+            });
+        }
         if (toolbar && !toolbar._mathRendered) {
             toolbar._mathRendered = true;
             if (typeof renderMathInElement === 'function') {
@@ -1827,18 +1843,34 @@
         const backdrop = createModalDom();
 
         currentTranslateRawText = rawText || '';
-        const normalized = window.SMPNormalizer ? 
-            window.SMPNormalizer.normalizeMathText(currentTranslateRawText) : 
-            { cleanLatex: currentTranslateRawText, mathCount: 1 };
-
         const translateView = root.querySelector('#smp-translate-view');
         const rawTextarea = root.querySelector('#smp-raw-textarea');
 
-        if (rawTextarea) {
-            rawTextarea.value = normalized.cleanLatex;
-        }
-        if (translateView) {
-            renderLatexContent(translateView, normalized.cleanLatex);
+        const applyNormalized = (cleanLatex) => {
+            if (rawTextarea) rawTextarea.value = cleanLatex;
+            if (translateView) renderLatexContent(translateView, cleanLatex);
+        };
+
+        // Ưu tiên gọi Rust/WASM Engine chạy trong MV3 Offscreen Document (0 ms lag main thread)
+        if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+            chrome.runtime.sendMessage(
+                { action: 'SMP_NORMALIZE_WASM', text: currentTranslateRawText },
+                (resp) => {
+                    if (!chrome.runtime.lastError && resp && resp.ok && resp.result && typeof resp.result.cleanLatex === 'string') {
+                        applyNormalized(resp.result.cleanLatex);
+                    } else {
+                        const fallback = window.SMPNormalizer
+                            ? window.SMPNormalizer.normalizeMathText(currentTranslateRawText)
+                            : { cleanLatex: currentTranslateRawText };
+                        applyNormalized(fallback.cleanLatex);
+                    }
+                }
+            );
+        } else {
+            const fallback = window.SMPNormalizer
+                ? window.SMPNormalizer.normalizeMathText(currentTranslateRawText)
+                : { cleanLatex: currentTranslateRawText };
+            applyNormalized(fallback.cleanLatex);
         }
 
         switchTab(root, 'translate');
@@ -2235,6 +2267,14 @@
         const btnCopyImage = backdrop.querySelector('#smp-btn-copy-image');
         const btnCopyCode = backdrop.querySelector('#smp-btn-copy-code');
         const toolbar = backdrop.querySelector('#smp-snippet-toolbar');
+        const btnToggleSymbols = backdrop.querySelector('#smp-btn-toggle-symbols');
+
+        if (btnToggleSymbols && toolbar) {
+            btnToggleSymbols.addEventListener('click', () => {
+                const isOpen = toolbar.classList.toggle('is-open');
+                btnToggleSymbols.classList.toggle('active', isOpen);
+            });
+        }
 
         function closeModal() {
             backdrop.classList.remove('active');
