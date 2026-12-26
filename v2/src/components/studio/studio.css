@@ -1,0 +1,514 @@
+/* ========================================================
+   SMP Studio — Academic Minimalist Canvas & GoodNotes UI
+   ======================================================== */
+
+.smp-studio-shell {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 155px);
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-paper, #f6f3ea);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.smp-studio-shell.is-zen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  z-index: 99990 !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+body.smp-studio-zen-active .topbar,
+body.smp-studio-zen-active .sidebar,
+body.smp-studio-zen-active .mobile-bottom-nav,
+body.smp-studio-zen-active .exam-meta,
+body.smp-studio-zen-active #smp-feedback-btn,
+body.smp-studio-zen-active #exit-focus-btn {
+  display: none !important;
+}
+
+body.smp-studio-zen-active .main-content-layout,
+body.smp-studio-zen-active .main-articles-body,
+body.smp-studio-zen-active main {
+  transform: none !important;
+  animation: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* ── Top Compact Floating Ribbon ── */
+.studio-topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-card, #ffffff);
+  border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.09));
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: opacity 0.25s ease;
+}
+.studio-topbar::-webkit-scrollbar { display: none; }
+
+.smp-studio-shell.is-drawing .studio-topbar,
+.smp-studio-shell.is-drawing .studio-dock,
+.smp-studio-shell.is-drawing .studio-subbar {
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.studio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.studio-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-color, rgba(0, 0, 0, 0.14));
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.studio-title-input {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+  width: 170px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.studio-title-input:focus {
+  border-color: var(--accent-cyan, #0ea5e9);
+  background: var(--bg-paper, rgba(0, 0, 0, 0.03));
+}
+
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary, #4b5563);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+  white-space: nowrap;
+}
+.studio-btn:hover {
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--text-primary, #111827);
+}
+.studio-btn.active {
+  background: var(--accent-cyan, #0ea5e9);
+  color: #ffffff;
+  border-color: transparent;
+}
+.studio-btn.active-soft {
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--accent-cyan, #0284c7);
+  border-color: rgba(14, 165, 233, 0.35);
+}
+.studio-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.studio-btn.spin-close svg {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.studio-btn.spin-close:hover svg {
+  transform: rotate(180deg);
+}
+
+/* ── Mode Switch Tabs (Ink · Diagram · Geo · Math) ── */
+.studio-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(127, 127, 127, 0.1);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.studio-mode-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #4b5563);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+.studio-mode-pill.active {
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #111827);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Contextual Sub-Toolbar (Pen colors, Geo tools, Diagram style) ── */
+.studio-subbar {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-paper, #f6f3ea);
+  border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: opacity 0.25s ease;
+}
+.studio-subbar::-webkit-scrollbar { display: none; }
+
+.studio-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.studio-swatch:hover { transform: scale(1.14); }
+.studio-swatch.active {
+  border-color: var(--accent-cyan, #0ea5e9);
+  box-shadow: 0 0 0 2px var(--bg-card, #fff) inset;
+  transform: scale(1.16);
+}
+
+.studio-size-slider {
+  width: 72px;
+  accent-color: var(--accent-cyan, #0ea5e9);
+  cursor: pointer;
+}
+
+/* ── Main Viewport & Dual Canvas Stage ── */
+.studio-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  background: var(--bg-body, #ece8dd);
+}
+.studio-stage.tool-pan { cursor: grab; }
+.studio-stage.tool-pan:active { cursor: grabbing; }
+.studio-stage.tool-select { cursor: default; }
+
+.studio-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.studio-canvas-active {
+  pointer-events: auto;
+}
+
+/* ── Layer 4: World-Synced Math & Theorem Overlay ── */
+.studio-world-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.studio-math-block {
+  position: absolute;
+  pointer-events: auto;
+  min-width: 140px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.studio-math-block:hover,
+.studio-math-block.selected {
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.12);
+}
+
+.studio-math-block.box-problem {
+  background: rgba(14, 165, 233, 0.06);
+  border-left: 3.5px solid #0284c7;
+  border-color: rgba(2, 132, 199, 0.25);
+  border-left-color: #0284c7;
+}
+.studio-math-block.box-lemma {
+  background: rgba(217, 119, 6, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  border-left: 3.5px solid #d97706;
+}
+.studio-math-block.box-theorem {
+  background: rgba(185, 28, 28, 0.06);
+  border: 1px solid rgba(185, 28, 28, 0.28);
+  border-left: 3.5px solid #b91c1c;
+}
+.studio-math-block.box-solution {
+  background: rgba(22, 163, 74, 0.06);
+  border: 1px solid rgba(22, 163, 74, 0.26);
+  border-left: 3.5px solid #16a34a;
+}
+
+.studio-math-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  cursor: move;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+}
+
+.studio-math-actions {
+  display: inline-flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.studio-math-block:hover .studio-math-actions,
+.studio-math-block.selected .studio-math-actions {
+  opacity: 1;
+}
+
+.studio-math-mini-btn {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(127, 127, 127, 0.14);
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.studio-math-mini-btn:hover { background: rgba(14, 165, 233, 0.22); }
+
+.studio-math-field {
+  display: block;
+  width: 100%;
+  min-width: 120px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary, #111827);
+  font-size: 1.15rem;
+}
+
+.studio-math-raw {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.15));
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #111827);
+  resize: vertical;
+}
+
+/* ── Bottom Floating Status & Zoom Dock ── */
+.studio-dock {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-secondary, #4b5563);
+  transition: opacity 0.25s ease;
+}
+
+/* ── Lasso Floating Action Pill ── */
+.studio-lasso-pill {
+  position: absolute;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #111827;
+  color: #f9fafb;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+}
+.studio-lasso-pill button {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  transition: background 0.15s;
+}
+.studio-lasso-pill button:hover { background: rgba(14, 165, 233, 0.75); }
+.studio-lasso-pill button.danger:hover { background: #dc2626; }
+
+/* ── Geo Hint Banner ── */
+.studio-hint-badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.86);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Modals (Export TikZ / Notebooks Drawer) ── */
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.studio-modal {
+  width: min(680px, 96vw);
+  max-height: 84vh;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #1f2937);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.14));
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.studio-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.studio-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-code-preview {
+  width: 100%;
+  min-height: 220px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+  background: var(--bg-paper, #f6f3ea);
+  color: var(--text-primary, #111827);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.studio-notebook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+  background: var(--bg-paper, #f6f3ea);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.studio-notebook-row:hover,
+.studio-notebook-row.active {
+  border-color: var(--accent-cyan, #0ea5e9);
+}
+
+@media (max-width: 768px) {
+  .smp-studio-shell {
+    height: calc(100dvh - 115px);
+    min-height: 500px;
+    border-radius: 10px;
+  }
+  .studio-title-input { width: 110px; }
+}

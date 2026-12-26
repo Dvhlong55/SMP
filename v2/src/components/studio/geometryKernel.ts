@@ -1,0 +1,445 @@
+// ========================================================
+//   SMP Studio — Dynamic Euclidean Geometry Kernel
+//   Constraint Dependency DAG · 60fps Drag · Smart Labels
+// ========================================================
+import type { GeoObject, Point2D } from './types';
+
+export type EvaluatedGeo =
+  | { kind: 'point'; x: number; y: number; label: string; isFree: boolean; color: string }
+  | { kind: 'segment'; a: Point2D; b: Point2D; dashed: boolean; color: string }
+  | {
+      kind: 'line';
+      p: Point2D;
+      dx: number; // unit direction vector
+      dy: number;
+      dashed: boolean;
+      color: string;
+      foot?: Point2D;
+      rightAngleFrom?: Point2D;
+    }
+  | { kind: 'circle'; cx: number; cy: number; r: number; dashed: boolean; color: string };
+
+const EPS = 1e-7;
+
+function norm(dx: number, dy: number): { dx: number; dy: number } | null {
+  const len = Math.hypot(dx, dy);
+  if (len < EPS) return null;
+  return { dx: dx / len, dy: dy / len };
+}
+
+function getPoint(map: Map<string, EvaluatedGeo>, id: string): Point2D | null {
+  const item = map.get(id);
+  if (item && item.kind === 'point') return { x: item.x, y: item.y };
+  return null;
+}
+
+function getLine(map: Map<string, EvaluatedGeo>, id: string): { p: Point2D; dx: number; dy: number } | null {
+  const item = map.get(id);
+  if (!item) return null;
+  if (item.kind === 'line') return { p: item.p, dx: item.dx, dy: item.dy };
+  if (item.kind === 'segment') {
+    const u = norm(item.b.x - item.a.x, item.b.y - item.a.y);
+    if (!u) return null;
+    return { p: item.a, dx: u.dx, dy: u.dy };
+  }
+  return null;
+}
+
+function intersectLineLine(
+  l1: { p: Point2D; dx: number; dy: number },
+  l2: { p: Point2D; dx: number; dy: number }
+): Point2D | null {
+  const det = l1.dx * l2.dy - l1.dy * l2.dx;
+  if (Math.abs(det) < EPS) return null;
+  const rx = l2.p.x - l1.p.x;
+  const ry = l2.p.y - l1.p.y;
+  const t = (rx * l2.dy - ry * l2.dx) / det;
+  return { x: l1.p.x + t * l1.dx, y: l1.p.y + t * l1.dy };
+}
+
+function intersectLineCircle(
+  line: { p: Point2D; dx: number; dy: number },
+  circle: { cx: number; cy: number; r: number }
+): Point2D[] {
+  const fx = line.p.x - circle.cx;
+  const fy = line.p.y - circle.cy;
+  const b = 2 * (fx * line.dx + fy * line.dy);
+  const c = fx * fx + fy * fy - circle.r * circle.r;
+  const disc = b * b - 4 * c;
+  if (disc < -EPS) return [];
+  const sqrtD = Math.sqrt(Math.max(0, disc));
+  const t1 = (-b - sqrtD) / 2;
+  const t2 = (-b + sqrtD) / 2;
+  const pts: Point2D[] = [{ x: line.p.x + t1 * line.dx, y: line.p.y + t1 * line.dy }];
+  if (sqrtD > EPS) pts.push({ x: line.p.x + t2 * line.dx, y: line.p.y + t2 * line.dy });
+  return pts;
+}
+
+function intersectCircleCircle(
+  c1: { cx: number; cy: number; r: number },
+  c2: { cx: number; cy: number; r: number }
+): Point2D[] {
+  const dx = c2.cx - c1.cx;
+  const dy = c2.cy - c1.cy;
+  const d = Math.hypot(dx, dy);
+  if (d < EPS || d > c1.r + c2.r + EPS || d < Math.abs(c1.r - c2.r) - EPS) return [];
+  const a = (c1.r * c1.r - c2.r * c2.r + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, c1.r * c1.r - a * a));
+  const xm = c1.cx + (a * dx) / d;
+  const ym = c1.cy + (a * dy) / d;
+  const rx = (-dy * h) / d;
+  const ry = (dx * h) / d;
+  const pts: Point2D[] = [{ x: xm + rx, y: ym + ry }];
+  if (h > EPS) pts.push({ x: xm - rx, y: ym - ry });
+  return pts;
+}
+
+function computeCircumcircle(a: Point2D, b: Point2D, c: Point2D): { cx: number; cy: number; r: number } | null {
+  const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+  if (Math.abs(d) < EPS) return null;
+  const a2 = a.x * a.x + a.y * a.y;
+  const b2 = b.x * b.x + b.y * b.y;
+  const c2 = c.x * c.x + c.y * c.y;
+  const cx = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d;
+  const cy = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d;
+  return { cx, cy, r: Math.hypot(cx - a.x, cy - a.y) };
+}
+
+function computeIncircle(a: Point2D, b: Point2D, c: Point2D): { cx: number; cy: number; r: number } | null {
+  const la = Math.hypot(b.x - c.x, b.y - c.y);
+  const lb = Math.hypot(a.x - c.x, a.y - c.y);
+  const lc = Math.hypot(a.x - b.x, a.y - b.y);
+  const peri = la + lb + lc;
+  if (peri < EPS) return null;
+  const cx = (la * a.x + lb * b.x + lc * c.x) / peri;
+  const cy = (la * a.y + lb * b.y + lc * c.y) / peri;
+  const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y));
+  const r = area2 / peri;
+  if (r < EPS) return null;
+  return { cx, cy, r };
+}
+
+function computeOrthocenter(a: Point2D, b: Point2D, c: Point2D): Point2D | null {
+  const uBC = norm(c.x - b.x, c.y - b.y);
+  const uAC = norm(c.x - a.x, c.y - a.y);
+  if (!uBC || !uAC) return null;
+  return intersectLineLine(
+    { p: a, dx: -uBC.dy, dy: uBC.dx },
+    { p: b, dx: -uAC.dy, dy: uAC.dx }
+  );
+}
+
+export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a'): Map<string, EvaluatedGeo> {
+  const map = new Map<string, EvaluatedGeo>();
+
+  for (const obj of objects) {
+    const color = obj.color || defaultColor;
+    switch (obj.kind) {
+      case 'freePoint':
+        map.set(obj.id, { kind: 'point', x: obj.x, y: obj.y, label: obj.label, isFree: true, color });
+        break;
+
+      case 'midpoint': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          map.set(obj.id, {
+            kind: 'point',
+            x: (a.x + b.x) / 2,
+            y: (a.y + b.y) / 2,
+            label: obj.label,
+            isFree: false,
+            color,
+          });
+        }
+        break;
+      }
+
+      case 'specialPoint': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (!a || !b || !c) break;
+        let pt: Point2D | null = null;
+        if (obj.special === 'centroid') {
+          pt = { x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 };
+        } else if (obj.special === 'circumcenter') {
+          const cc = computeCircumcircle(a, b, c);
+          if (cc) pt = { x: cc.cx, y: cc.cy };
+        } else if (obj.special === 'incenter') {
+          const ic = computeIncircle(a, b, c);
+          if (ic) pt = { x: ic.cx, y: ic.cy };
+        } else if (obj.special === 'orthocenter') {
+          pt = computeOrthocenter(a, b, c);
+        }
+        if (pt) {
+          map.set(obj.id, { kind: 'point', x: pt.x, y: pt.y, label: obj.label, isFree: false, color });
+        }
+        break;
+      }
+
+      case 'segment': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          map.set(obj.id, { kind: 'segment', a, b, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'line': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          const u = norm(b.x - a.x, b.y - a.y);
+          if (u) map.set(obj.id, { kind: 'line', p: a, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'perpLine': {
+        const pt = getPoint(map, obj.pointId);
+        const line = getLine(map, obj.lineId);
+        if (pt && line) {
+          const perpDx = -line.dy;
+          const perpDy = line.dx;
+          const foot = intersectLineLine(line, { p: pt, dx: perpDx, dy: perpDy }) || undefined;
+          map.set(obj.id, {
+            kind: 'line',
+            p: pt,
+            dx: perpDx,
+            dy: perpDy,
+            dashed: !!obj.dashed,
+            color,
+            foot,
+            rightAngleFrom: obj.rightAngle !== false ? pt : undefined,
+          });
+        }
+        break;
+      }
+
+      case 'parallelLine': {
+        const pt = getPoint(map, obj.pointId);
+        const line = getLine(map, obj.lineId);
+        if (pt && line) {
+          map.set(obj.id, { kind: 'line', p: pt, dx: line.dx, dy: line.dy, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'perpBisector': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          const u = norm(b.x - a.x, b.y - a.y);
+          if (u) {
+            const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+            map.set(obj.id, {
+              kind: 'line',
+              p: mid,
+              dx: -u.dy,
+              dy: u.dx,
+              dashed: obj.dashed ?? true,
+              color,
+              foot: mid,
+            });
+          }
+        }
+        break;
+      }
+
+      case 'circleCenterPoint': {
+        const c = getPoint(map, obj.centerId);
+        const t = getPoint(map, obj.throughId);
+        if (c && t) {
+          const r = Math.hypot(t.x - c.x, t.y - c.y);
+          if (r > EPS) map.set(obj.id, { kind: 'circle', cx: c.x, cy: c.y, r, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'circumcircle': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const cc = computeCircumcircle(a, b, c);
+          if (cc) map.set(obj.id, { kind: 'circle', cx: cc.cx, cy: cc.cy, r: cc.r, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'incircle': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const ic = computeIncircle(a, b, c);
+          if (ic) map.set(obj.id, { kind: 'circle', cx: ic.cx, cy: ic.cy, r: ic.r, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'intersection': {
+        const g1 = map.get(obj.obj1Id);
+        const g2 = map.get(obj.obj2Id);
+        if (!g1 || !g2) break;
+        const l1 = getLine(map, obj.obj1Id);
+        const l2 = getLine(map, obj.obj2Id);
+        let pt: Point2D | null = null;
+        if (l1 && l2) {
+          pt = intersectLineLine(l1, l2);
+        } else if (l1 && g2.kind === 'circle') {
+          const pts = intersectLineCircle(l1, g2);
+          pt = pts[obj.branch] || pts[0] || null;
+        } else if (g1.kind === 'circle' && l2) {
+          const pts = intersectLineCircle(l2, g1);
+          pt = pts[obj.branch] || pts[0] || null;
+        } else if (g1.kind === 'circle' && g2.kind === 'circle') {
+          const pts = intersectCircleCircle(g1, g2);
+          pt = pts[obj.branch] || pts[0] || null;
+        }
+        if (pt) {
+          map.set(obj.id, { kind: 'point', x: pt.x, y: pt.y, label: obj.label, isFree: false, color });
+        }
+        break;
+      }
+    }
+  }
+
+  return map;
+}
+
+export function nextPointLabel(objects: GeoObject[]): string {
+  const used = new Set<string>();
+  for (const o of objects) {
+    if ('label' in o && o.label) used.add(o.label);
+  }
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (const ch of letters) {
+    if (!used.has(ch)) return ch;
+  }
+  for (let i = 1; i < 99; i++) {
+    const lbl = `P_${i}`;
+    if (!used.has(lbl)) return lbl;
+  }
+  return 'P';
+}
+
+export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 14): string | null {
+  let bestId: string | null = null;
+  let bestDist = radius;
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind !== 'point') continue;
+    const d = Math.hypot(pt.x - geo.x, pt.y - geo.y);
+    if (d < bestDist) {
+      bestDist = d;
+      bestId = id;
+    }
+  }
+  return bestId;
+}
+
+export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 11): string | null {
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind === 'segment') {
+      const dx = geo.b.x - geo.a.x;
+      const dy = geo.b.y - geo.a.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 1) continue;
+      let t = ((pt.x - geo.a.x) * dx + (pt.y - geo.a.y) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      if (Math.hypot(pt.x - (geo.a.x + t * dx), pt.y - (geo.a.y + t * dy)) <= radius) return id;
+    } else if (geo.kind === 'line') {
+      const d = Math.abs((pt.x - geo.p.x) * -geo.dy + (pt.y - geo.p.y) * geo.dx);
+      if (d <= radius) return id;
+    } else if (geo.kind === 'circle') {
+      const d = Math.abs(Math.hypot(pt.x - geo.cx, pt.y - geo.cy) - geo.r);
+      if (d <= radius) return id;
+    }
+  }
+  return null;
+}
+
+export function renderGeoScene(
+  ctx: CanvasRenderingContext2D,
+  evaluated: Map<string, EvaluatedGeo>,
+  selectedIds: string[],
+  pendingIds: string[]
+) {
+  ctx.save();
+  const EXTENT = 3000;
+
+  // 1. Draw lines, segments, circles first
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind === 'point') continue;
+    const isSel = selectedIds.includes(id) || pendingIds.includes(id);
+    ctx.save();
+    ctx.strokeStyle = isSel ? '#0ea5e9' : geo.color;
+    ctx.lineWidth = isSel ? 2.6 : 1.85;
+    if (geo.dashed) ctx.setLineDash([6, 5]);
+
+    if (geo.kind === 'segment') {
+      ctx.beginPath();
+      ctx.moveTo(geo.a.x, geo.a.y);
+      ctx.lineTo(geo.b.x, geo.b.y);
+      ctx.stroke();
+    } else if (geo.kind === 'line') {
+      ctx.beginPath();
+      ctx.moveTo(geo.p.x - geo.dx * EXTENT, geo.p.y - geo.dy * EXTENT);
+      ctx.lineTo(geo.p.x + geo.dx * EXTENT, geo.p.y + geo.dy * EXTENT);
+      ctx.stroke();
+
+      // Right-angle square marker at foot
+      if (geo.foot && geo.rightAngleFrom) {
+        const s = 11;
+        const ux = geo.dx;
+        const uy = geo.dy;
+        const vx = -uy;
+        const vy = ux;
+        // Orient toward the point
+        const dot = (geo.rightAngleFrom.x - geo.foot.x) * ux + (geo.rightAngleFrom.y - geo.foot.y) * uy;
+        const dir = dot >= 0 ? 1 : -1;
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(geo.foot.x + vx * s, geo.foot.y + vy * s);
+        ctx.lineTo(geo.foot.x + vx * s + ux * dir * s, geo.foot.y + vy * s + uy * dir * s);
+        ctx.lineTo(geo.foot.x + ux * dir * s, geo.foot.y + uy * dir * s);
+        ctx.stroke();
+      }
+    } else if (geo.kind === 'circle') {
+      ctx.beginPath();
+      ctx.arc(geo.cx, geo.cy, geo.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 2. Draw points & Smart Labels on top
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind !== 'point') continue;
+    const isSel = selectedIds.includes(id) || pendingIds.includes(id);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(geo.x, geo.y, isSel ? 6 : 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = isSel ? '#0ea5e9' : geo.isFree ? '#0284c7' : '#dc2626';
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    // Smart label offset
+    if (geo.label) {
+      ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = geo.color;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(geo.label, geo.x + 8, geo.y - 6);
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
+}

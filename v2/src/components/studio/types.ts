@@ -1,0 +1,158 @@
+// ========================================================
+//   SMP Studio — 4-Layer Unified Scene Graph Types
+// ========================================================
+
+export interface Point2D {
+  x: number;
+  y: number;
+}
+
+export interface InkPoint {
+  x: number;
+  y: number;
+  pressure: number;
+  tiltX?: number;
+  tiltY?: number;
+  t?: number;
+}
+
+export interface CameraState {
+  x: number;
+  y: number;
+  zoom: number; // 0.25 to 5.0
+}
+
+export type PaperStyle = 'blank' | 'ruled' | 'grid' | 'dot' | 'oxy';
+export type PageMode = 'infinite' | 'a4' | 'beamer';
+
+export type PenTool = 'fountain' | 'ballpoint' | 'highlighter';
+
+export type DiagramKind = 'rect' | 'ellipse' | 'diamond' | 'arrow' | 'line' | 'node';
+export type DiagramStyle = 'sketchy' | 'academic';
+export type TheoremKind = 'problem' | 'lemma' | 'theorem' | 'solution';
+
+export type GeoTool =
+  | 'geo-point'
+  | 'geo-segment'
+  | 'geo-line'
+  | 'geo-circle'
+  | 'geo-midpoint'
+  | 'geo-perp'
+  | 'geo-parallel'
+  | 'geo-bisector'
+  | 'geo-intersect'
+  | 'geo-circumcircle'
+  | 'geo-incircle'
+  | 'geo-orthocenter'
+  | 'geo-centroid';
+
+export type StudioTool =
+  | 'select'
+  | 'pan'
+  | 'fountain'
+  | 'ballpoint'
+  | 'highlighter'
+  | 'eraser'
+  | 'lasso'
+  | 'rect'
+  | 'ellipse'
+  | 'diamond'
+  | 'arrow'
+  | 'line'
+  | 'node'
+  | 'math'
+  | 'theorem'
+  | GeoTool;
+
+// ── Layer 1: GoodNotes Ink ──────────────────────────────
+export interface SnappedShape {
+  kind: 'line' | 'circle' | 'polygon';
+  points?: Point2D[];
+  cx?: number;
+  cy?: number;
+  r?: number;
+}
+
+export interface InkStroke {
+  id: string;
+  tool: PenTool;
+  color: string;
+  size: number;
+  opacity: number;
+  points: InkPoint[];
+  snapped?: SnappedShape;
+}
+
+// ── Layer 2: Excalidraw Diagrams ────────────────────────
+export interface DiagramElement {
+  id: string;
+  kind: DiagramKind;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  strokeColor: string;
+  fillColor: string;
+  strokeWidth: number;
+  style: DiagramStyle;
+  seed: number;
+  label?: string;
+  dashed?: boolean;
+  // Smart Arrow Binding (Excalidraw-style)
+  startBindId?: string;
+  endBindId?: string;
+}
+
+// ── Layer 3: GeoGebra Dynamic Euclidean Geometry ────────
+export type GeoObject =
+  | { id: string; kind: 'freePoint'; x: number; y: number; label: string; color?: string }
+  | { id: string; kind: 'midpoint'; aId: string; bId: string; label: string; color?: string }
+  | { id: string; kind: 'specialPoint'; special: 'circumcenter' | 'incenter' | 'orthocenter' | 'centroid'; aId: string; bId: string; cId: string; label: string; color?: string }
+  | { id: string; kind: 'intersection'; obj1Id: string; obj2Id: string; branch: 0 | 1; label: string; color?: string }
+  | { id: string; kind: 'segment'; aId: string; bId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'line'; aId: string; bId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'perpLine'; pointId: string; lineId: string; dashed?: boolean; rightAngle?: boolean; color?: string }
+  | { id: string; kind: 'parallelLine'; pointId: string; lineId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'perpBisector'; aId: string; bId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'circleCenterPoint'; centerId: string; throughId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'circumcircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'incircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string };
+
+// ── Layer 4: Superior Math & Document Blocks ────────────
+export interface MathBlock {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  latex: string;
+  fontSize: number;
+  color: string;
+  boxKind: 'none' | TheoremKind;
+  title?: string;
+}
+
+// ── Unified Document & Persistence ──────────────────────
+export interface StudioDocument {
+  id: string;
+  title: string;
+  updatedAt: number;
+  pageMode: PageMode;
+  paperStyle: PaperStyle;
+  strokes: InkStroke[];
+  diagrams: DiagramElement[];
+  geoObjects: GeoObject[];
+  mathBlocks: MathBlock[];
+}
+
+export interface SceneSnapshot {
+  strokes: InkStroke[];
+  diagrams: DiagramElement[];
+  geoObjects: GeoObject[];
+  mathBlocks: MathBlock[];
+}
+
+export interface StudioMeta {
+  id: string;
+  title: string;
+  updatedAt: number;
+}

@@ -11,11 +11,15 @@
   "dependencies": {
     "@astrojs/react": "^4.2.1",
     "astro": "^5.5.0",
+    "idb": "^8.0.4",
+    "jspdf": "^4.2.1",
     "katex": "^0.16.21",
+    "perfect-freehand": "^1.2.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0"
+    "remark-math": "^6.0.0",
+    "roughjs": "^4.6.6"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

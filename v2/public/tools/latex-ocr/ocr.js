@@ -259,9 +259,9 @@
             renderLatexPreview(latex);
 
             // Bật các nút hành động
-            btnCopy.disabled = false;
-            btnSendLatex.disabled = false;
-            btnSendMathType.disabled = false;
+            if (btnCopy) btnCopy.disabled = false;
+            if (btnSendLatex) btnSendLatex.disabled = false;
+            if (btnSendMathType) btnSendMathType.disabled = false;
 
             ocrStatus.innerHTML = '<span class="status-dot green"></span>✓ Hoàn thành';
             showToast('✓ Hoàn thành!');

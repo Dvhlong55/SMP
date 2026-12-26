@@ -27,7 +27,16 @@ const {
     .smp-spin-close svg { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
     #exit-focus-btn:hover svg,
     .smp-spin-close:hover svg { transform: rotate(180deg); }
-    .tool-no-rail .main-content-layout { grid-template-columns: 1fr !important; }
+    .main-content-layout.tool-no-rail {
+      display: block !important;
+      grid-template-columns: 1fr !important;
+      max-width: 100% !important;
+    }
+    .main-content-layout.tool-no-rail > .main-articles-body {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
   </style>
 
   <button type="button" id="exit-focus-btn" title="Thoát chế độ tập trung" aria-label="Thoát tập trung">

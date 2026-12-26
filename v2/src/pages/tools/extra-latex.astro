@@ -1,30 +1,15 @@
 ---
 import ToolLayout from '../../components/ToolLayout.astro';
-import fs from 'node:fs';
-import path from 'node:path';
-
-const raw = fs.readFileSync(path.resolve(process.cwd(), '../tools/extra-latex/index.html'), 'utf-8');
-const bodyStart = raw.indexOf('<!-- 1. TOP HORIZONTAL RIBBON TOOLBAR');
-const scriptsStart = raw.indexOf('<!-- SMP Shared Scripts -->');
-
-let innerHtml = '';
-if (bodyStart !== -1 && scriptsStart !== -1) {
-  innerHtml = raw.slice(bodyStart, scriptsStart).trim();
-  // Strip closing </main> and wrapper divs inside the slice
-  innerHtml = innerHtml.replace(/<\/div>\s*<\/div>\s*<\/main>\s*<\/div>/gi, '');
-}
+import SmpStudio from '../../components/studio/SmpStudio';
 ---
 
 <ToolLayout
-  title="SMP — Extra LaTeX Studio"
+  title="SMP — SMP Studio (Viết tay · Sơ đồ · Hình học · LaTeX)"
   toolId="extra-latex"
-  breadcrumbLabel="Extra LaTeX Studio"
-  extraCss={['/tools/extra-latex/extra-latex.css?v=12']}
+  breadcrumbLabel="SMP Studio"
   showLeftRail={false}
 >
-  <Fragment set:html={innerHtml} />
+  <SmpStudio client:only="react" />
 
   <script is:inline src="https://unpkg.com/mathlive"></script>
-  <script is:inline src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script is:inline src="/tools/extra-latex/extra-latex.js?v=12"></script>
 </ToolLayout>

@@ -1,0 +1,1951 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  findBindableDiagram,
+  hitTestDiagram,
+  renderDiagramElement,
+} from './diagramEngine';
+import {
+  downloadTextFile,
+  exportCanvasToPDF,
+  exportCanvasToPNG,
+  exportToFullTex,
+  exportToTikZ,
+} from './exporters';
+import {
+  evaluateGeoScene,
+  hitTestGeoCurve,
+  hitTestGeoPoint,
+  nextPointLabel,
+  renderGeoScene,
+} from './geometryKernel';
+import {
+  detectHoldToShape,
+  getStrokesBounds,
+  invalidateStrokeCache,
+  pointInPolygon,
+  rasterizeStrokesForOCR,
+  renderInkStroke,
+  strokeHitsPoint,
+} from './inkEngine';
+import {
+  createEmptyDocument,
+  deleteDocument,
+  listDocuments,
+  loadDocument,
+  saveDocument,
+  StudioHistory,
+} from './storage';
+import type {
+  CameraState,
+  DiagramElement,
+  DiagramKind,
+  DiagramStyle,
+  GeoObject,
+  GeoTool,
+  InkPoint,
+  InkStroke,
+  MathBlock,
+  PageMode,
+  PaperStyle,
+  PenTool,
+  Point2D,
+  SceneSnapshot,
+  StudioDocument,
+  StudioMeta,
+  StudioTool,
+  TheoremKind,
+} from './types';
+import './studio.css';
+
+declare global {
+  interface Window {
+    smpToast?: (msg: string, type?: string) => void;
+    MathJax?: { typesetPromise?: (els?: HTMLElement[]) => Promise<void> };
+    toggleZenMode?: () => void;
+  }
+}
+
+type ModeTab = 'ink' | 'diagram' | 'geo' | 'math';
+
+const INK_SWATCHES = ['#1e293b', '#0284c7', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#f8fafc'];
+const HIGHLIGHT_SWATCHES = ['#fde047', '#67e8f9', '#86efac', '#fda4af', '#d8b4fe'];
+
+const OLYMPIAD_SNIPPETS: { label: string; insert: string }[] = [
+  { label: 'a/b', insert: '\\frac{#?}{#?}' },
+  { label: '√x', insert: '\\sqrt{#?}' },
+  { label: '∑', insert: '\\sum_{i=1}^{n} ' },
+  { label: '∫', insert: '\\int_{a}^{b} ' },
+  { label: '⇒', insert: '\\Rightarrow ' },
+  { label: '⇔', insert: '\\Leftrightarrow ' },
+  { label: 'mod', insert: '\\equiv #? \\pmod{m}' },
+  { label: 'C(n,k)', insert: '\\binom{n}{k}' },
+  { label: 'Hệ', insert: '\\begin{cases} #? \\\\ #? \\end{cases}' },
+  { label: '∀', insert: '\\forall ' },
+  { label: '∃', insert: '\\exists ' },
+  { label: '∈', insert: '\\in \\mathbb{R}' },
+];
+
+const GEO_HINTS: Partial<Record<GeoTool, string>> = {
+  'geo-point': 'Chạm để đặt điểm tự do A, B, C...',
+  'geo-segment': 'Chọn 2 điểm để dựng đoạn thẳng',
+  'geo-line': 'Chọn 2 điểm để dựng đường thẳng',
+  'geo-circle': 'Chọn tâm, rồi chọn 1 điểm trên đường tròn',
+  'geo-midpoint': 'Chọn 2 điểm để dựng trung điểm',
+  'geo-perp': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường vuông góc',
+  'geo-parallel': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường song song',
+  'geo-bisector': 'Chọn 2 điểm để dựng đường trung trực',
+  'geo-intersect': 'Chọn 2 đối tượng (đường/đoạn/đường tròn) để lấy giao điểm',
+  'geo-circumcircle': 'Chọn 3 đỉnh tam giác để dựng đường tròn ngoại tiếp (O)',
+  'geo-incircle': 'Chọn 3 đỉnh tam giác để dựng đường tròn nội tiếp (I)',
+  'geo-orthocenter': 'Chọn 3 đỉnh tam giác để dựng trực tâm H',
+  'geo-centroid': 'Chọn 3 đỉnh tam giác để dựng trọng tâm G',
+};
+
+function uid(prefix: string): string {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+}
+
+// ── Lightweight Monochrome SVG Icons ────────────────────
+const Icon = ({ d, size = 16 }: { d: string; size?: number }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.85"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d={d} />
+  </svg>
+);
+
+// ── MathLive / Fallback Editable Block ──────────────────
+const MathBlockCard: React.FC<{
+  block: MathBlock;
+  selected: boolean;
+  onSelect: () => void;
+  onChange: (patch: Partial<MathBlock>) => void;
+  onDelete: () => void;
+  onDragStart: (e: React.PointerEvent) => void;
+}> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
+  const mfRef = useRef<HTMLElement | null>(null);
+  const [rawMode, setRawMode] = useState(false);
+  const hasMathLive = typeof window !== 'undefined' && !!window.customElements?.get('math-field');
+
+  useEffect(() => {
+    const el = mfRef.current as (HTMLElement & { value?: string }) | null;
+    if (!el || rawMode) return;
+    if (el.value !== block.latex) {
+      el.value = block.latex;
+    }
+    const handleInput = () => {
+      onChange({ latex: el.value || '' });
+    };
+    el.addEventListener('input', handleInput);
+    return () => el.removeEventListener('input', handleInput);
+  }, [rawMode, block.id, block.latex]);
+
+  const boxLabel: Record<MathBlock['boxKind'], string> = {
+    none: 'LaTeX',
+    problem: 'Bài toán',
+    lemma: 'Bổ đề',
+    theorem: 'Định lý',
+    solution: 'Lời giải',
+  };
+
+  return (
+    <div
+      className={`studio-math-block ${block.boxKind !== 'none' ? `box-${block.boxKind}` : ''} ${
+        selected ? 'selected' : ''
+      }`}
+      style={{ left: block.x, top: block.y, width: block.width }}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        onSelect();
+      }}
+    >
+      <div className="studio-math-header" onPointerDown={onDragStart}>
+        <span>{block.title || boxLabel[block.boxKind]}</span>
+        <div className="studio-math-actions">
+          <button
+            type="button"
+            className="studio-math-mini-btn"
+            title="Chuyển WYSIWYG / Mã LaTeX"
+            onClick={() => setRawMode((v) => !v)}
+          >
+            {rawMode ? 'fx' : '{}'}
+          </button>
+          <button
+            type="button"
+            className="studio-math-mini-btn"
+            title="Sao chép LaTeX"
+            onClick={() => {
+              navigator.clipboard?.writeText(block.latex);
+              window.smpToast?.('Đã sao chép LaTeX!', 'success');
+            }}
+          >
+            ⧉
+          </button>
+          <button
+            type="button"
+            className="studio-math-mini-btn"
+            title="Xóa khối"
+            onClick={onDelete}
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      {rawMode || !hasMathLive ? (
+        <textarea
+          className="studio-math-raw"
+          value={block.latex}
+          onChange={(e) => onChange({ latex: e.target.value })}
+          placeholder="Nhập công thức LaTeX... (vd: \int_0^1 x^2 dx)"
+        />
+      ) : (
+        React.createElement('math-field', {
+          ref: mfRef,
+          className: 'studio-math-field',
+          style: { fontSize: `${block.fontSize}px`, color: block.color },
+        })
+      )}
+    </div>
+  );
+};
+
+// ========================================================
+//   MAIN SMP STUDIO COMPONENT
+// ========================================================
+export default function SmpStudio() {
+  const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ tay SMP Studio'));
+  const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
+  const [modeTab, setModeTab] = useState<ModeTab>('ink');
+  const [tool, setTool] = useState<StudioTool>('fountain');
+
+  // Ink / Diagram styling
+  const [color, setColor] = useState('#1e293b');
+  const [strokeSize, setStrokeSize] = useState(4);
+  const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
+  const [applePencilOnly, setApplePencilOnly] = useState(false);
+
+  // Viewport & Fullscreen Zen
+  const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
+  const [isZen, setIsZen] = useState(false);
+  const [isActivelyDrawing, setIsActivelyDrawing] = useState(false);
+
+  // Selection / Lasso / Geo construction state
+  const [selectedDiagramId, setSelectedDiagramId] = useState<string | null>(null);
+  const [selectedMathId, setSelectedMathId] = useState<string | null>(null);
+  const [selectedGeoIds, setSelectedGeoIds] = useState<string[]>([]);
+  const [geoPendingIds, setGeoPendingIds] = useState<string[]>([]);
+  const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
+  const [lassoPillPos, setLassoPillPos] = useState<Point2D | null>(null);
+  const [isOcrLoading, setIsOcrLoading] = useState(false);
+
+  // Modals
+  const [showExportModal, setShowExportModal] = useState(false);
+  const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
+  const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving'>('saved');
+
+  // Refs for 120Hz zero-re-render active drawing & multi-touch camera
+  const shellRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const staticCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const activeCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const historyRef = useRef(new StudioHistory(80));
+  const [historyTick, setHistoryTick] = useState(0);
+
+  const activeStrokeRef = useRef<InkStroke | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const lassoPolyRef = useRef<Point2D[]>([]);
+  const activeDiagramRef = useRef<DiagramElement | null>(null);
+  const dragStateRef = useRef<
+    | { kind: 'pan'; startScreen: Point2D; startCam: CameraState }
+    | { kind: 'diagram'; id: string; startWorld: Point2D; origX: number; origY: number }
+    | { kind: 'geoPoint'; id: string }
+    | { kind: 'math'; id: string; startScreen: Point2D; origX: number; origY: number }
+    | null
+  >(null);
+
+  // Multi-touch pinch-zoom tracker
+  const activePointersRef = useRef<Map<number, Point2D>>(new Map());
+  const pinchStartRef = useRef<{ dist: number; mid: Point2D; cam: CameraState } | null>(null);
+
+  const evaluatedGeo = useMemo(() => evaluateGeoScene(doc.geoObjects), [doc.geoObjects]);
+
+  // ── Load initial notebook from IndexedDB ──
+  useEffect(() => {
+    let mounted = true;
+    listDocuments().then(async (list) => {
+      if (!mounted) return;
+      setNotebooks(list);
+      if (list.length > 0) {
+        const latest = await loadDocument(list[0].id);
+        if (latest && mounted) {
+          invalidateStrokeCache();
+          setDoc(latest);
+        }
+      } else {
+        await saveDocument(doc);
+        const refreshed = await listDocuments();
+        if (mounted) setNotebooks(refreshed);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  // ── Debounced Local-First Auto-Save to IndexedDB ──
+  useEffect(() => {
+    setSaveIndicator('saving');
+    const timer = window.setTimeout(async () => {
+      await saveDocument(doc);
+      setSaveIndicator('saved');
+      const list = await listDocuments();
+      setNotebooks(list);
+    }, 380);
+    return () => window.clearTimeout(timer);
+  }, [doc]);
+
+  // ── Sync SMP ToolLayout Focus Button & Body Zen Class ──
+  useEffect(() => {
+    window.toggleZenMode = () => setIsZen((z) => !z);
+    return () => {
+      delete window.toggleZenMode;
+      document.body.classList.remove('smp-studio-zen-active');
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle('smp-studio-zen-active', isZen);
+    const t = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+    return () => window.clearTimeout(t);
+  }, [isZen]);
+
+  const toggleFullscreenZen = useCallback(() => {
+    setIsZen((prev) => {
+      const next = !prev;
+      if (next && shellRef.current?.requestFullscreen) {
+        shellRef.current.requestFullscreen().catch(() => {});
+      } else if (!next && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      return next;
+    });
+  }, []);
+
+  // ── History Helpers ──
+  const snapshotOf = (d: StudioDocument): SceneSnapshot => ({
+    strokes: d.strokes,
+    diagrams: d.diagrams,
+    geoObjects: d.geoObjects,
+    mathBlocks: d.mathBlocks,
+  });
+
+  const commitScene = useCallback((updater: (prev: StudioDocument) => StudioDocument) => {
+    setDoc((prev) => {
+      historyRef.current.push(snapshotOf(prev));
+      setHistoryTick((t) => t + 1);
+      return updater(prev);
+    });
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    setDoc((prev) => {
+      const restored = historyRef.current.undo(snapshotOf(prev));
+      if (!restored) return prev;
+      setHistoryTick((t) => t + 1);
+      return { ...prev, ...restored };
+    });
+  }, []);
+
+  const handleRedo = useCallback(() => {
+    setDoc((prev) => {
+      const restored = historyRef.current.redo(snapshotOf(prev));
+      if (!restored) return prev;
+      setHistoryTick((t) => t + 1);
+      return { ...prev, ...restored };
+    });
+  }, []);
+
+  // Keyboard shortcuts (Ctrl+Z, Ctrl+Y, Delete, Escape)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'math-field') return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) handleRedo();
+        else handleUndo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        handleRedo();
+      } else if (e.key === 'Escape') {
+        setGeoPendingIds([]);
+        setLassoStrokeIds([]);
+        setLassoPillPos(null);
+        setSelectedDiagramId(null);
+        setSelectedMathId(null);
+        if (isZen) toggleFullscreenZen();
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (selectedDiagramId) {
+          commitScene((prev) => ({
+            ...prev,
+            diagrams: prev.diagrams.filter((d) => d.id !== selectedDiagramId),
+          }));
+          setSelectedDiagramId(null);
+        } else if (lassoStrokeIds.length > 0) {
+          const setIds = new Set(lassoStrokeIds);
+          commitScene((prev) => ({
+            ...prev,
+            strokes: prev.strokes.filter((s) => !setIds.has(s.id)),
+          }));
+          setLassoStrokeIds([]);
+          setLassoPillPos(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleUndo, handleRedo, isZen, toggleFullscreenZen, selectedDiagramId, lassoStrokeIds, commitScene]);
+
+  // ── Coordinate Transforms ──
+  const screenToWorld = useCallback(
+    (clientX: number, clientY: number): Point2D => {
+      const rect = stageRef.current?.getBoundingClientRect();
+      if (!rect) return { x: 0, y: 0 };
+      return {
+        x: (clientX - rect.left - camera.x) / camera.zoom,
+        y: (clientY - rect.top - camera.y) / camera.zoom,
+      };
+    },
+    [camera]
+  );
+
+  // ── Layer 0–3 Static Canvas Renderer ──
+  const renderStaticCanvas = useCallback(() => {
+    const canvas = staticCanvasRef.current;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const act = activeCanvasRef.current;
+      if (act) {
+        act.width = canvas.width;
+        act.height = canvas.height;
+      }
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const isDark = document.body.classList.contains('dark-mode');
+    const bgStage = isDark ? '#14171c' : '#e7e2d5';
+    const bgPaper = isDark ? '#1d222a' : '#fdfbf7';
+    const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+    const axisColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.34)';
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = doc.pageMode === 'infinite' ? bgPaper : bgStage;
+    ctx.fillRect(0, 0, w, h);
+
+    // Apply Camera Transform
+    ctx.translate(camera.x, camera.y);
+    ctx.scale(camera.zoom, camera.zoom);
+
+    // Paper sheet bounds for A4 / Beamer
+    let sheetW = 0;
+    let sheetH = 0;
+    if (doc.pageMode === 'a4') {
+      sheetW = 840;
+      sheetH = 1188;
+    } else if (doc.pageMode === 'beamer') {
+      sheetW = 1120;
+      sheetH = 630;
+    }
+
+    if (doc.pageMode !== 'infinite') {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.16)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = bgPaper;
+      ctx.fillRect(0, 0, sheetW, sheetH);
+      ctx.restore();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+      ctx.lineWidth = 1 / camera.zoom;
+      ctx.strokeRect(0, 0, sheetW, sheetH);
+    }
+
+    // Layer 0: Paper Grid / Ruled / Dot / Oxy
+    const step = 32;
+    const minX = doc.pageMode === 'infinite' ? Math.floor(-camera.x / camera.zoom / step) * step - step : 0;
+    const maxX = doc.pageMode === 'infinite' ? Math.ceil((w - camera.x) / camera.zoom / step) * step + step : sheetW;
+    const minY = doc.pageMode === 'infinite' ? Math.floor(-camera.y / camera.zoom / step) * step - step : 0;
+    const maxY = doc.pageMode === 'infinite' ? Math.ceil((h - camera.y) / camera.zoom / step) * step + step : sheetH;
+
+    if (doc.paperStyle === 'dot') {
+      ctx.fillStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.18)';
+      for (let gx = minX; gx <= maxX; gx += step) {
+        for (let gy = minY; gy <= maxY; gy += step) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (doc.paperStyle === 'grid' || doc.paperStyle === 'oxy') {
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1 / camera.zoom;
+      ctx.beginPath();
+      for (let gx = minX; gx <= maxX; gx += step) {
+        ctx.moveTo(gx, minY);
+        ctx.lineTo(gx, maxY);
+      }
+      for (let gy = minY; gy <= maxY; gy += step) {
+        ctx.moveTo(minX, gy);
+        ctx.lineTo(maxX, gy);
+      }
+      ctx.stroke();
+
+      if (doc.paperStyle === 'oxy') {
+        const ox = doc.pageMode === 'infinite' ? 0 : Math.round(sheetW / 2 / step) * step;
+        const oy = doc.pageMode === 'infinite' ? 0 : Math.round(sheetH / 2 / step) * step;
+        ctx.strokeStyle = axisColor;
+        ctx.lineWidth = 1.6 / camera.zoom;
+        ctx.beginPath();
+        ctx.moveTo(minX, oy);
+        ctx.lineTo(maxX, oy);
+        ctx.moveTo(ox, minY);
+        ctx.lineTo(ox, maxY);
+        ctx.stroke();
+      }
+    } else if (doc.paperStyle === 'ruled') {
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1 / camera.zoom;
+      ctx.beginPath();
+      for (let gy = minY + step * 2; gy <= maxY; gy += step) {
+        ctx.moveTo(minX, gy);
+        ctx.lineTo(maxX, gy);
+      }
+      ctx.stroke();
+    }
+
+    // Layer 1: GoodNotes Ink Strokes
+    for (const stroke of doc.strokes) {
+      renderInkStroke(ctx, stroke, isDark);
+    }
+
+    // Lasso selection highlight box
+    if (lassoStrokeIds.length > 0) {
+      const selectedStrokes = doc.strokes.filter((s) => lassoStrokeIds.includes(s.id));
+      const b = getStrokesBounds(selectedStrokes);
+      if (b) {
+        ctx.save();
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
+        ctx.lineWidth = 1.5 / camera.zoom;
+        ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
+        ctx.fillRect(b.minX - 6, b.minY - 6, b.maxX - b.minX + 12, b.maxY - b.minY + 12);
+        ctx.strokeRect(b.minX - 6, b.minY - 6, b.maxX - b.minX + 12, b.maxY - b.minY + 12);
+        ctx.restore();
+      }
+    }
+
+    // Layer 2: Excalidraw Rough.js Diagrams
+    for (const el of doc.diagrams) {
+      renderDiagramElement(ctx, el, doc.diagrams, el.id === selectedDiagramId);
+    }
+
+    // Layer 3: GeoGebra Dynamic Geometry
+    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds);
+
+    ctx.restore();
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds]);
+
+  useEffect(() => {
+    renderStaticCanvas();
+  }, [renderStaticCanvas]);
+
+  useEffect(() => {
+    const onResize = () => renderStaticCanvas();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [renderStaticCanvas]);
+
+  // ── Active Stroke Canvas Renderer (120Hz Low-Latency) ──
+  const renderActiveLayer = useCallback(() => {
+    const canvas = activeCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(camera.x, camera.y);
+    ctx.scale(camera.zoom, camera.zoom);
+
+    const isDark = document.body.classList.contains('dark-mode');
+    if (activeStrokeRef.current) {
+      renderInkStroke(ctx, activeStrokeRef.current, isDark);
+    }
+
+    if (activeDiagramRef.current) {
+      renderDiagramElement(ctx, activeDiagramRef.current, doc.diagrams, true);
+    }
+
+    if (lassoPolyRef.current.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.1)';
+      ctx.lineWidth = 1.6 / camera.zoom;
+      ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
+      ctx.beginPath();
+      ctx.moveTo(lassoPolyRef.current[0].x, lassoPolyRef.current[0].y);
+      for (let i = 1; i < lassoPolyRef.current.length; i++) {
+        ctx.lineTo(lassoPolyRef.current[i].x, lassoPolyRef.current[i].y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }, [camera, doc.diagrams]);
+
+  // ── GeoGebra Dynamic Construction Handler ──
+  const handleGeoClick = useCallback(
+    (worldPt: Point2D) => {
+      const geoTool = tool as GeoTool;
+      const hitPtId = hitTestGeoPoint(worldPt, evaluatedGeo, 16 / camera.zoom);
+      const hitCurveId = hitTestGeoCurve(worldPt, evaluatedGeo, 12 / camera.zoom);
+
+      if (geoTool === 'geo-point') {
+        const label = nextPointLabel(doc.geoObjects);
+        commitScene((prev) => ({
+          ...prev,
+          geoObjects: [...prev.geoObjects, { id: uid('pt'), kind: 'freePoint', x: worldPt.x, y: worldPt.y, label }],
+        }));
+        return;
+      }
+
+      // Helper: ensure clicked location has a point (either existing or auto-create free point)
+      const ensurePoint = (): { ptId: string; newObj?: GeoObject } => {
+        if (hitPtId) return { ptId: hitPtId };
+        const label = nextPointLabel(doc.geoObjects);
+        const newPt: GeoObject = { id: uid('pt'), kind: 'freePoint', x: worldPt.x, y: worldPt.y, label };
+        return { ptId: newPt.id, newObj: newPt };
+      };
+
+      // Two-point tools: segment, line, circle, midpoint, perpBisector
+      if (['geo-segment', 'geo-line', 'geo-circle', 'geo-midpoint', 'geo-bisector'].includes(geoTool)) {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) {
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        }
+        if (geoPendingIds.length === 0) {
+          setGeoPendingIds([ptId]);
+        } else {
+          const aId = geoPendingIds[0];
+          if (aId === ptId) return;
+          let created: GeoObject;
+          if (geoTool === 'geo-segment') created = { id: uid('seg'), kind: 'segment', aId, bId: ptId };
+          else if (geoTool === 'geo-line') created = { id: uid('ln'), kind: 'line', aId, bId: ptId };
+          else if (geoTool === 'geo-circle') created = { id: uid('cir'), kind: 'circleCenterPoint', centerId: aId, throughId: ptId };
+          else if (geoTool === 'geo-bisector') created = { id: uid('pb'), kind: 'perpBisector', aId, bId: ptId, dashed: true };
+          else created = { id: uid('mid'), kind: 'midpoint', aId, bId: ptId, label: nextPointLabel(doc.geoObjects) };
+
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Point + Line tools: perp, parallel
+      if (geoTool === 'geo-perp' || geoTool === 'geo-parallel') {
+        if (geoPendingIds.length === 0) {
+          if (!hitPtId) {
+            window.smpToast?.('Hãy chạm chọn 1 điểm trước.', 'info');
+            return;
+          }
+          setGeoPendingIds([hitPtId]);
+        } else {
+          if (!hitCurveId) {
+            window.smpToast?.('Hãy chạm chọn 1 đoạn thẳng hoặc đường thẳng.', 'info');
+            return;
+          }
+          const created: GeoObject =
+            geoTool === 'geo-perp'
+              ? { id: uid('perp'), kind: 'perpLine', pointId: geoPendingIds[0], lineId: hitCurveId, rightAngle: true, dashed: true }
+              : { id: uid('par'), kind: 'parallelLine', pointId: geoPendingIds[0], lineId: hitCurveId, dashed: true };
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Intersection of 2 curves
+      if (geoTool === 'geo-intersect') {
+        if (!hitCurveId) {
+          window.smpToast?.('Chạm vào đường thẳng, đoạn thẳng hoặc đường tròn.', 'info');
+          return;
+        }
+        if (geoPendingIds.length === 0) {
+          setGeoPendingIds([hitCurveId]);
+        } else {
+          const obj1Id = geoPendingIds[0];
+          if (obj1Id === hitCurveId) return;
+          const label = nextPointLabel(doc.geoObjects);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('int'), kind: 'intersection', obj1Id, obj2Id: hitCurveId, branch: 0, label },
+            ],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid
+      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid'].includes(geoTool)) {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) {
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        }
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 3) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [aId, bId, cId] = nextPending;
+          const extras: GeoObject[] = [];
+          if (geoTool === 'geo-circumcircle') {
+            extras.push({ id: uid('cc'), kind: 'circumcircle', aId, bId, cId });
+            extras.push({ id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId, bId, cId, label: 'O' });
+          } else if (geoTool === 'geo-incircle') {
+            extras.push({ id: uid('ic'), kind: 'incircle', aId, bId, cId, dashed: true });
+            extras.push({ id: uid('I'), kind: 'specialPoint', special: 'incenter', aId, bId, cId, label: 'I' });
+          } else if (geoTool === 'geo-orthocenter') {
+            extras.push({ id: uid('H'), kind: 'specialPoint', special: 'orthocenter', aId, bId, cId, label: 'H' });
+          } else {
+            extras.push({ id: uid('G'), kind: 'specialPoint', special: 'centroid', aId, bId, cId, label: 'G' });
+          }
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
+          setGeoPendingIds([]);
+        }
+      }
+    },
+    [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene]
+  );
+
+  // ── Pointer Events (120Hz Coalesced + Palm Rejection + Pinch Zoom) ──
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // 2-finger pinch zoom start
+    if (activePointersRef.current.size === 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      pinchStartRef.current = { dist, mid, cam: { ...camera } };
+      activeStrokeRef.current = null;
+      return;
+    }
+
+    // Palm Rejection: if Apple Pencil Only is enabled, touch gestures pan instead of drawing
+    const isInkTool = tool === 'fountain' || tool === 'ballpoint' || tool === 'highlighter';
+    if (applePencilOnly && isInkTool && e.pointerType === 'touch') {
+      dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
+      return;
+    }
+
+    const worldPt = screenToWorld(e.clientX, e.clientY);
+
+    // Pan tool or middle mouse button
+    if (tool === 'pan' || e.button === 1) {
+      dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
+      return;
+    }
+
+    // Math or Theorem placement
+    if (tool === 'math' || tool === 'theorem') {
+      const id = uid('math');
+      const block: MathBlock = {
+        id,
+        x: worldPt.x,
+        y: worldPt.y,
+        width: tool === 'theorem' ? 340 : 240,
+        latex: tool === 'theorem' ? 'a^2 + b^2 \\ge 2ab' : 'x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}',
+        fontSize: 19,
+        color,
+        boxKind: tool === 'theorem' ? 'theorem' : 'none',
+      };
+      commitScene((prev) => ({ ...prev, mathBlocks: [...prev.mathBlocks, block] }));
+      setSelectedMathId(id);
+      setTool('select');
+      return;
+    }
+
+    // GeoGebra tools
+    if (tool.startsWith('geo-')) {
+      handleGeoClick(worldPt);
+      return;
+    }
+
+    // Select & Drag (GeoGebra 60fps point dragging OR Excalidraw shape dragging)
+    if (tool === 'select') {
+      setLassoStrokeIds([]);
+      setLassoPillPos(null);
+
+      // 1. Check GeoGebra free point first (highest priority for 60fps geometry drag)
+      const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 15 / camera.zoom);
+      if (hitGeoPt) {
+        const obj = doc.geoObjects.find((o) => o.id === hitGeoPt);
+        setSelectedGeoIds([hitGeoPt]);
+        if (obj && obj.kind === 'freePoint') {
+          historyRef.current.push(snapshotOf(doc));
+          dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
+          return;
+        }
+      }
+
+      // 2. Check Excalidraw diagram
+      for (let i = doc.diagrams.length - 1; i >= 0; i--) {
+        if (hitTestDiagram(worldPt, doc.diagrams[i], doc.diagrams)) {
+          const el = doc.diagrams[i];
+          setSelectedDiagramId(el.id);
+          historyRef.current.push(snapshotOf(doc));
+          dragStateRef.current = {
+            kind: 'diagram',
+            id: el.id,
+            startWorld: worldPt,
+            origX: el.x,
+            origY: el.y,
+          };
+          return;
+        }
+      }
+
+      setSelectedDiagramId(null);
+      setSelectedMathId(null);
+      setSelectedGeoIds([]);
+      return;
+    }
+
+    // Eraser (stroke-level erase)
+    if (tool === 'eraser') {
+      const hit = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
+      if (hit) {
+        commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hit.id) }));
+      }
+      return;
+    }
+
+    // Lasso selection
+    if (tool === 'lasso') {
+      lassoPolyRef.current = [worldPt];
+      setLassoStrokeIds([]);
+      setLassoPillPos(null);
+      renderActiveLayer();
+      return;
+    }
+
+    // Diagram creation (rect, ellipse, diamond, arrow, line, node)
+    if (['rect', 'ellipse', 'diamond', 'arrow', 'line', 'node'].includes(tool)) {
+      const kind = tool as DiagramKind;
+      const startBind = (kind === 'arrow' || kind === 'line') ? findBindableDiagram(worldPt, doc.diagrams) : null;
+      const nodeCount = doc.diagrams.filter((d) => d.kind === 'node').length + 1;
+      activeDiagramRef.current = {
+        id: uid('dg'),
+        kind,
+        x: kind === 'node' ? worldPt.x - 24 : worldPt.x,
+        y: kind === 'node' ? worldPt.y - 24 : worldPt.y,
+        w: kind === 'node' ? 48 : 2,
+        h: kind === 'node' ? 48 : 2,
+        strokeColor: color,
+        fillColor: kind === 'node' ? 'rgba(14,165,233,0.12)' : 'transparent',
+        strokeWidth: Math.max(1.8, strokeSize * 0.55),
+        style: diagramStyle,
+        seed: Math.floor(Math.random() * 100000),
+        label: kind === 'node' ? `v${nodeCount}` : undefined,
+        startBindId: startBind?.id,
+      };
+      renderActiveLayer();
+      return;
+    }
+
+    // GoodNotes 120Hz Ink Start
+    if (isInkTool) {
+      setIsActivelyDrawing(true);
+      const pt: InkPoint = {
+        x: worldPt.x,
+        y: worldPt.y,
+        pressure: e.pressure || 0.5,
+        tiltX: e.tiltX,
+        tiltY: e.tiltY,
+        t: e.timeStamp,
+      };
+      activeStrokeRef.current = {
+        id: '__active__',
+        tool: tool as PenTool,
+        color,
+        size: strokeSize,
+        opacity: tool === 'highlighter' ? 0.36 : 1,
+        points: [pt],
+      };
+      renderActiveLayer();
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    // 2-finger Pinch Zoom & Pan
+    if (activePointersRef.current.size === 2 && pinchStartRef.current) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      const { dist: startDist, mid: startMid, cam: startCam } = pinchStartRef.current;
+      const scaleFactor = dist / Math.max(1, startDist);
+      const nextZoom = Math.max(0.25, Math.min(5, startCam.zoom * scaleFactor));
+      const rect = stageRef.current?.getBoundingClientRect();
+      if (rect) {
+        const worldMidX = (startMid.x - rect.left - startCam.x) / startCam.zoom;
+        const worldMidY = (startMid.y - rect.top - startCam.y) / startCam.zoom;
+        setCamera({
+          zoom: nextZoom,
+          x: mid.x - rect.left - worldMidX * nextZoom,
+          y: mid.y - rect.top - worldMidY * nextZoom,
+        });
+      }
+      return;
+    }
+
+    const drag = dragStateRef.current;
+    if (drag) {
+      if (drag.kind === 'pan') {
+        setCamera({
+          ...drag.startCam,
+          x: drag.startCam.x + (e.clientX - drag.startScreen.x),
+          y: drag.startCam.y + (e.clientY - drag.startScreen.y),
+        });
+        return;
+      }
+      const worldPt = screenToWorld(e.clientX, e.clientY);
+      if (drag.kind === 'geoPoint') {
+        setDoc((prev) => ({
+          ...prev,
+          geoObjects: prev.geoObjects.map((o) =>
+            o.id === drag.id && o.kind === 'freePoint' ? { ...o, x: worldPt.x, y: worldPt.y } : o
+          ),
+        }));
+        return;
+      }
+      if (drag.kind === 'diagram') {
+        const dx = worldPt.x - drag.startWorld.x;
+        const dy = worldPt.y - drag.startWorld.y;
+        setDoc((prev) => ({
+          ...prev,
+          diagrams: prev.diagrams.map((d) =>
+            d.id === drag.id ? { ...d, x: drag.origX + dx, y: drag.origY + dy } : d
+          ),
+        }));
+        return;
+      }
+    }
+
+    // Continuous Eraser sweep
+    if (tool === 'eraser' && e.buttons > 0) {
+      const worldPt = screenToWorld(e.clientX, e.clientY);
+      const hit = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
+      if (hit) {
+        commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hit.id) }));
+      }
+      return;
+    }
+
+    // Lasso polygon trace
+    if (tool === 'lasso' && lassoPolyRef.current.length > 0) {
+      lassoPolyRef.current.push(screenToWorld(e.clientX, e.clientY));
+      renderActiveLayer();
+      return;
+    }
+
+    // Diagram rubber-band preview
+    if (activeDiagramRef.current && activeDiagramRef.current.kind !== 'node') {
+      const worldPt = screenToWorld(e.clientX, e.clientY);
+      activeDiagramRef.current.w = worldPt.x - activeDiagramRef.current.x;
+      activeDiagramRef.current.h = worldPt.y - activeDiagramRef.current.y;
+      if (activeDiagramRef.current.kind === 'arrow' || activeDiagramRef.current.kind === 'line') {
+        const endBind = findBindableDiagram(worldPt, doc.diagrams, activeDiagramRef.current.startBindId);
+        activeDiagramRef.current.endBindId = endBind?.id;
+      }
+      renderActiveLayer();
+      return;
+    }
+
+    // 120Hz Coalesced Ink Capture + Hold-to-Shape Timer
+    if (activeStrokeRef.current) {
+      const nativeEv = e.nativeEvent;
+      const coalesced =
+        typeof nativeEv.getCoalescedEvents === 'function' ? nativeEv.getCoalescedEvents() : [nativeEv];
+      const list = coalesced.length > 0 ? coalesced : [nativeEv];
+
+      for (const ev of list) {
+        const wp = screenToWorld(ev.clientX, ev.clientY);
+        const pts = activeStrokeRef.current.points;
+        const last = pts[pts.length - 1];
+        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 1.2) {
+          pts.push({
+            x: wp.x,
+            y: wp.y,
+            pressure: ev.pressure || 0.5,
+            tiltX: ev.tiltX,
+            tiltY: ev.tiltY,
+            t: ev.timeStamp,
+          });
+        }
+      }
+
+      // Reset Hold-to-Shape timer (420ms stillness snaps freehand line/circle/polygon)
+      if (activeStrokeRef.current.snapped) {
+        activeStrokeRef.current.snapped = undefined;
+      }
+      if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = window.setTimeout(() => {
+        if (!activeStrokeRef.current) return;
+        const snapped = detectHoldToShape(activeStrokeRef.current.points);
+        if (snapped) {
+          activeStrokeRef.current.snapped = snapped;
+          renderActiveLayer();
+        }
+      }, 420);
+
+      renderActiveLayer();
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    activePointersRef.current.delete(e.pointerId);
+    if (activePointersRef.current.size < 2) {
+      pinchStartRef.current = null;
+    }
+
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+
+    if (dragStateRef.current) {
+      dragStateRef.current = null;
+    }
+
+    // Commit Lasso selection
+    if (tool === 'lasso' && lassoPolyRef.current.length > 2) {
+      const poly = lassoPolyRef.current;
+      const selectedIds = doc.strokes
+        .filter((s) => s.points.some((p) => pointInPolygon(p, poly)))
+        .map((s) => s.id);
+      lassoPolyRef.current = [];
+      renderActiveLayer();
+      if (selectedIds.length > 0) {
+        setLassoStrokeIds(selectedIds);
+        const rect = stageRef.current?.getBoundingClientRect();
+        const b = getStrokesBounds(doc.strokes.filter((s) => selectedIds.includes(s.id)));
+        if (b && rect) {
+          setLassoPillPos({
+            x: Math.max(16, Math.min(rect.width - 260, b.minX * camera.zoom + camera.x)),
+            y: Math.max(12, b.minY * camera.zoom + camera.y - 48),
+          });
+        }
+      }
+      return;
+    }
+
+    // Commit Diagram
+    if (activeDiagramRef.current) {
+      const el = activeDiagramRef.current;
+      activeDiagramRef.current = null;
+      renderActiveLayer();
+      if (el.kind === 'node' || Math.hypot(el.w, el.h) > 8) {
+        commitScene((prev) => ({ ...prev, diagrams: [...prev.diagrams, el] }));
+        setSelectedDiagramId(el.id);
+      }
+      return;
+    }
+
+    // Commit Ink Stroke
+    if (activeStrokeRef.current) {
+      const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink') };
+      activeStrokeRef.current = null;
+      setIsActivelyDrawing(false);
+      renderActiveLayer();
+      commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, finalStroke] }));
+    }
+  };
+
+  // Mouse wheel zoom (Ctrl+Wheel) & pan
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const rect = stageRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const factor = e.deltaY < 0 ? 1.1 : 0.9;
+      const nextZoom = Math.max(0.25, Math.min(5, camera.zoom * factor));
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const wx = (mx - camera.x) / camera.zoom;
+      const wy = (my - camera.y) / camera.zoom;
+      setCamera({
+        zoom: nextZoom,
+        x: mx - wx * nextZoom,
+        y: my - wy * nextZoom,
+      });
+    } else {
+      setCamera((c) => ({ ...c, x: c.x - e.deltaX, y: c.y - e.deltaY }));
+    }
+  };
+
+  // ── Lasso Ink → SMP LaTeX-OCR Bridge ──
+  const handleLassoToLatex = async () => {
+    if (lassoStrokeIds.length === 0 || isOcrLoading) return;
+    const selectedStrokes = doc.strokes.filter((s) => lassoStrokeIds.includes(s.id));
+    const raster = rasterizeStrokesForOCR(selectedStrokes);
+    if (!raster) return;
+
+    setIsOcrLoading(true);
+    try {
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const apiBase = isLocal ? '' : 'https://smp-backend-kcwn.onrender.com';
+      const res = await fetch(`${apiBase}/api/tools/ocr`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: raster.dataUrl, mime_type: 'image/png' }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const latex = (data.latex || '').trim();
+      if (!latex) throw new Error('Không nhận diện được công thức.');
+
+      const idSet = new Set(lassoStrokeIds);
+      const newMath: MathBlock = {
+        id: uid('math'),
+        x: raster.bounds.minX,
+        y: raster.bounds.minY,
+        width: Math.max(220, raster.bounds.maxX - raster.bounds.minX + 40),
+        latex,
+        fontSize: 20,
+        color,
+        boxKind: 'none',
+      };
+      commitScene((prev) => ({
+        ...prev,
+        strokes: prev.strokes.filter((s) => !idSet.has(s.id)),
+        mathBlocks: [...prev.mathBlocks, newMath],
+      }));
+      setLassoStrokeIds([]);
+      setLassoPillPos(null);
+      setSelectedMathId(newMath.id);
+      window.smpToast?.('✓ Đã chuyển nét viết tay sang công thức LaTeX!', 'success');
+    } catch (err) {
+      console.error('[SMP Studio OCR]', err);
+      window.smpToast?.('Không thể nhận diện lúc này — hãy thử lại sau giây lát.', 'error');
+    } finally {
+      setIsOcrLoading(false);
+    }
+  };
+
+  // ── Insert Olympiad Demo Triangle (Dynamic GeoGebra Showcase) ──
+  const insertOlympiadTriangle = () => {
+    const aId = uid('pt');
+    const bId = uid('pt');
+    const cId = uid('pt');
+    const abId = uid('seg');
+    const bcId = uid('seg');
+    const caId = uid('seg');
+    const demo: GeoObject[] = [
+      { id: aId, kind: 'freePoint', x: 340, y: 140, label: 'A' },
+      { id: bId, kind: 'freePoint', x: 180, y: 420, label: 'B' },
+      { id: cId, kind: 'freePoint', x: 560, y: 420, label: 'C' },
+      { id: abId, kind: 'segment', aId, bId },
+      { id: bcId, kind: 'segment', aId: bId, bId: cId },
+      { id: caId, kind: 'segment', aId: cId, bId: aId },
+      { id: uid('cc'), kind: 'circumcircle', aId, bId, cId },
+      { id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId, bId, cId, label: 'O' },
+      { id: uid('altA'), kind: 'perpLine', pointId: aId, lineId: bcId, dashed: true, rightAngle: true },
+      { id: uid('H'), kind: 'specialPoint', special: 'orthocenter', aId, bId, cId, label: 'H' },
+    ];
+    commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...demo] }));
+    setTool('select');
+    window.smpToast?.('Đã dựng ΔABC động — kéo đỉnh A, B, C để xem (O) và H cập nhật 60fps!', 'info');
+  };
+
+  // ── Insert Olympiad Math Snippet into selected MathBlock ──
+  const insertSnippet = (snippet: string) => {
+    const clean = snippet.replace(/#\?/g, 'x');
+    if (selectedMathId) {
+      commitScene((prev) => ({
+        ...prev,
+        mathBlocks: prev.mathBlocks.map((m) =>
+          m.id === selectedMathId ? { ...m, latex: (m.latex ? m.latex + ' ' : '') + clean } : m
+        ),
+      }));
+    } else {
+      const id = uid('math');
+      commitScene((prev) => ({
+        ...prev,
+        mathBlocks: [
+          ...prev.mathBlocks,
+          { id, x: 120, y: 120, width: 260, latex: clean, fontSize: 19, color, boxKind: 'none' },
+        ],
+      }));
+      setSelectedMathId(id);
+    }
+  };
+
+  // ── MathBlock Dragging ──
+  const startMathDrag = (id: string, e: React.PointerEvent) => {
+    e.stopPropagation();
+    const block = doc.mathBlocks.find((m) => m.id === id);
+    if (!block) return;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origX = block.x;
+    const origY = block.y;
+
+    const onMove = (ev: PointerEvent) => {
+      const dx = (ev.clientX - startX) / camera.zoom;
+      const dy = (ev.clientY - startY) / camera.zoom;
+      setDoc((prev) => ({
+        ...prev,
+        mathBlocks: prev.mathBlocks.map((m) => (m.id === id ? { ...m, x: origX + dx, y: origY + dy } : m)),
+      }));
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  // ── Export / Backup Helpers ──
+  const exportCode = useMemo(() => {
+    if (!showExportModal) return '';
+    return exportTab === 'tikz' ? exportToTikZ(doc) : exportToFullTex(doc);
+  }, [showExportModal, exportTab, doc]);
+
+  const handleImportSmpNote = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as StudioDocument;
+        if (parsed && Array.isArray(parsed.strokes)) {
+          invalidateStrokeCache();
+          historyRef.current.clear();
+          setDoc({ ...parsed, id: uid('doc'), updatedAt: Date.now() });
+          setShowNotebooksModal(false);
+          window.smpToast?.('✓ Đã nhập sổ tay .smpnote thành công!', 'success');
+        }
+      } catch {
+        window.smpToast?.('File .smpnote không hợp lệ.', 'error');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  return (
+    <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
+      {/* 1. TOP COMPACT TOOLBAR */}
+      <div className="studio-topbar">
+        <div className="studio-group">
+          <button
+            type="button"
+            className="studio-btn"
+            title="Danh sách sổ tay (IndexedDB)"
+            onClick={() => setShowNotebooksModal(true)}
+          >
+            <Icon d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          </button>
+          <input
+            type="text"
+            className="studio-title-input"
+            value={doc.title}
+            onChange={(e) => setDoc((prev) => ({ ...prev, title: e.target.value }))}
+            aria-label="Tên sổ tay"
+          />
+          <span
+            style={{
+              fontSize: '0.68rem',
+              fontFamily: 'JetBrains Mono, monospace',
+              color: 'var(--text-muted)',
+              opacity: 0.75,
+            }}
+          >
+            {saveIndicator === 'saving' ? '•' : '✓'}
+          </span>
+        </div>
+
+        {/* 4-Layer Mode Switcher */}
+        <div className="studio-mode-pills">
+          <button
+            type="button"
+            className={`studio-mode-pill ${modeTab === 'ink' ? 'active' : ''}`}
+            onClick={() => {
+              setModeTab('ink');
+              setTool('fountain');
+            }}
+          >
+            <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={14} />
+            Viết tay
+          </button>
+          <button
+            type="button"
+            className={`studio-mode-pill ${modeTab === 'diagram' ? 'active' : ''}`}
+            onClick={() => {
+              setModeTab('diagram');
+              setTool('rect');
+            }}
+          >
+            <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
+            Sơ đồ
+          </button>
+          <button
+            type="button"
+            className={`studio-mode-pill ${modeTab === 'geo' ? 'active' : ''}`}
+            onClick={() => {
+              setModeTab('geo');
+              setTool('geo-point');
+            }}
+          >
+            <Icon d="M12 2 2 20h20L12 2z" size={14} />
+            Hình học
+          </button>
+          <button
+            type="button"
+            className={`studio-mode-pill ${modeTab === 'math' ? 'active' : ''}`}
+            onClick={() => {
+              setModeTab('math');
+              setTool('math');
+            }}
+          >
+            <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>∑</span>
+            LaTeX
+          </button>
+        </div>
+
+        {/* Right Actions: Undo/Redo, Paper, Export, Fullscreen Zen */}
+        <div className="studio-group">
+          <button
+            type="button"
+            className={`studio-btn ${tool === 'select' ? 'active' : ''}`}
+            title="Chọn & Kéo điểm động (V)"
+            onClick={() => setTool('select')}
+          >
+            <Icon d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+          </button>
+          <button
+            type="button"
+            className={`studio-btn ${tool === 'pan' ? 'active' : ''}`}
+            title="Di chuyển khung nhìn (Hand)"
+            onClick={() => setTool('pan')}
+          >
+            <Icon d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+          </button>
+          <span className="studio-divider" />
+          <button
+            type="button"
+            className="studio-btn"
+            disabled={!historyRef.current.canUndo()}
+            title="Hoàn tác (Ctrl+Z)"
+            onClick={handleUndo}
+            data-tick={historyTick}
+          >
+            <Icon d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+          </button>
+          <button
+            type="button"
+            className="studio-btn"
+            disabled={!historyRef.current.canRedo()}
+            title="Làm lại (Ctrl+Y)"
+            onClick={handleRedo}
+          >
+            <Icon d="M21 7v6h-6M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />
+          </button>
+          <span className="studio-divider" />
+          <button
+            type="button"
+            className="studio-btn"
+            title="Xuất TikZ / .tex / PDF / PNG"
+            onClick={() => setShowExportModal(true)}
+          >
+            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </button>
+          <button
+            type="button"
+            className={`studio-btn ${isZen ? 'active spin-close' : ''}`}
+            title={isZen ? 'Thoát Toàn màn hình (Esc)' : 'Phóng to Toàn màn hình (Zen)'}
+            onClick={toggleFullscreenZen}
+          >
+            {isZen ? (
+              <Icon d="M18 6 6 18M6 6l12 12" />
+            ) : (
+              <Icon d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* 2. CONTEXTUAL SUB-TOOLBAR PER LAYER */}
+      <div className="studio-subbar">
+        {modeTab === 'ink' && (
+          <>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'fountain' ? 'active' : ''}`}
+              title="Bút máy (Áp lực & tốc độ 120Hz)"
+              onClick={() => setTool('fountain')}
+            >
+              Bút máy
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'ballpoint' ? 'active' : ''}`}
+              title="Bút bi sắc nét"
+              onClick={() => setTool('ballpoint')}
+            >
+              Bút bi
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'highlighter' ? 'active' : ''}`}
+              title="Bút dạ quang (không che công thức)"
+              onClick={() => {
+                setTool('highlighter');
+                if (!HIGHLIGHT_SWATCHES.includes(color)) setColor('#fde047');
+              }}
+            >
+              Dạ quang
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'eraser' ? 'active' : ''}`}
+              title="Tẩy nguyên nét"
+              onClick={() => setTool('eraser')}
+            >
+              Tẩy
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'lasso' ? 'active' : ''}`}
+              title="Khoanh Lasso (Chuyển sang LaTeX-OCR / Xóa)"
+              onClick={() => setTool('lasso')}
+            >
+              Lasso OCR
+            </button>
+            <span className="studio-divider" />
+            {(tool === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
+              <button
+                key={sw}
+                type="button"
+                className={`studio-swatch ${color === sw ? 'active' : ''}`}
+                style={{ backgroundColor: sw, borderColor: sw === '#f8fafc' ? '#cbd5e1' : undefined }}
+                onClick={() => setColor(sw)}
+                aria-label={`Màu ${sw}`}
+              />
+            ))}
+            <input
+              type="range"
+              className="studio-size-slider"
+              min={2}
+              max={16}
+              value={strokeSize}
+              onChange={(e) => setStrokeSize(Number(e.target.value))}
+              title={`Cỡ nét: ${strokeSize}px`}
+            />
+            <span className="studio-divider" />
+            <button
+              type="button"
+              className={`studio-btn ${applePencilOnly ? 'active-soft' : ''}`}
+              title="Chống tì tay (Apple Pencil Only — ngón tay chỉ dùng để cuộn/zoom)"
+              onClick={() => setApplePencilOnly((v) => !v)}
+            >
+              {applePencilOnly ? '✎ Chỉ Apple Pencil' : '✎ Bút & Tay'}
+            </button>
+          </>
+        )}
+
+        {modeTab === 'diagram' && (
+          <>
+            {(
+              [
+                ['rect', 'Hình chữ nhật'],
+                ['ellipse', 'Elip'],
+                ['diamond', 'Hình thoi'],
+                ['node', 'Đỉnh đồ thị'],
+                ['arrow', 'Mũi tên bám mép'],
+                ['line', 'Đoạn nối'],
+              ] as [DiagramKind, string][]
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                className={`studio-btn ${tool === k ? 'active' : ''}`}
+                onClick={() => setTool(k)}
+              >
+                {lbl}
+              </button>
+            ))}
+            <span className="studio-divider" />
+            <button
+              type="button"
+              className={`studio-btn ${diagramStyle === 'sketchy' ? 'active-soft' : ''}`}
+              title="Chuyển nét Excalidraw vẽ tay / Học thuật sắc nét"
+              onClick={() => setDiagramStyle((s) => (s === 'sketchy' ? 'academic' : 'sketchy'))}
+            >
+              {diagramStyle === 'sketchy' ? '✎ Sketchy (Excalidraw)' : '📐 Academic Clean'}
+            </button>
+          </>
+        )}
+
+        {modeTab === 'geo' && (
+          <>
+            {(
+              [
+                ['geo-point', 'Điểm'],
+                ['geo-segment', 'Đoạn'],
+                ['geo-line', 'Đường'],
+                ['geo-circle', 'Đường tròn'],
+                ['geo-midpoint', 'Trung điểm'],
+                ['geo-perp', 'Vuông góc'],
+                ['geo-parallel', 'Song song'],
+                ['geo-bisector', 'Trung trực'],
+                ['geo-intersect', 'Giao điểm'],
+                ['geo-circumcircle', 'Ngoại tiếp (O)'],
+                ['geo-incircle', 'Nội tiếp (I)'],
+                ['geo-orthocenter', 'Trực tâm H'],
+                ['geo-centroid', 'Trọng tâm G'],
+              ] as [GeoTool, string][]
+            ).map(([gt, lbl]) => (
+              <button
+                key={gt}
+                type="button"
+                className={`studio-btn ${tool === gt ? 'active' : ''}`}
+                onClick={() => {
+                  setTool(gt);
+                  setGeoPendingIds([]);
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+            <span className="studio-divider" />
+            <button
+              type="button"
+              className="studio-btn active-soft"
+              title="Dựng nhanh tam giác Olympic (O) + H để kéo thử 60fps"
+              onClick={insertOlympiadTriangle}
+            >
+              ✦ Mẫu ΔABC
+            </button>
+          </>
+        )}
+
+        {modeTab === 'math' && (
+          <>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'math' ? 'active' : ''}`}
+              onClick={() => setTool('math')}
+            >
+              + Khối LaTeX
+            </button>
+            <button
+              type="button"
+              className={`studio-btn ${tool === 'theorem' ? 'active' : ''}`}
+              onClick={() => setTool('theorem')}
+            >
+              + Hộp Định lý
+            </button>
+            {(['problem', 'lemma', 'theorem', 'solution'] as TheoremKind[]).map((tk) => (
+              <button
+                key={tk}
+                type="button"
+                className="studio-btn"
+                onClick={() => {
+                  const id = uid('math');
+                  commitScene((prev) => ({
+                    ...prev,
+                    mathBlocks: [
+                      ...prev.mathBlocks,
+                      {
+                        id,
+                        x: 110,
+                        y: 110 + prev.mathBlocks.length * 36,
+                        width: 340,
+                        latex: '',
+                        fontSize: 18,
+                        color,
+                        boxKind: tk,
+                      },
+                    ],
+                  }));
+                  setSelectedMathId(id);
+                }}
+              >
+                {tk === 'problem' ? 'Bài toán' : tk === 'lemma' ? 'Bổ đề' : tk === 'theorem' ? 'Định lý' : 'Lời giải'}
+              </button>
+            ))}
+            <span className="studio-divider" />
+            {OLYMPIAD_SNIPPETS.map((sn) => (
+              <button
+                key={sn.label}
+                type="button"
+                className="studio-btn"
+                onClick={() => insertSnippet(sn.insert)}
+              >
+                {sn.label}
+              </button>
+            ))}
+          </>
+        )}
+      </div>
+
+      {/* 3. MAIN VIEWPORT: DUAL CANVAS + LAYER 4 MATH OVERLAY */}
+      <div
+        ref={stageRef}
+        className={`studio-stage tool-${tool}`}
+        onWheel={handleWheel}
+      >
+        {/* GeoGebra construction hint */}
+        {tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
+          <div className="studio-hint-badge">
+            {GEO_HINTS[tool as GeoTool]}
+            {geoPendingIds.length > 0 ? ` (Đã chọn ${geoPendingIds.length})` : ''}
+          </div>
+        )}
+
+        {/* Static Scene Canvas (Layer 0–3) */}
+        <canvas ref={staticCanvasRef} className="studio-canvas" />
+
+        {/* Active 120Hz Stroke & Rubber-Band Canvas */}
+        <canvas
+          ref={activeCanvasRef}
+          className="studio-canvas studio-canvas-active"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+        />
+
+        {/* Layer 4: World-Synced MathLive & Theorem Blocks */}
+        <div
+          className="studio-world-overlay"
+          style={{
+            transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.zoom})`,
+          }}
+        >
+          {doc.mathBlocks.map((block) => (
+            <MathBlockCard
+              key={block.id}
+              block={block}
+              selected={block.id === selectedMathId}
+              onSelect={() => setSelectedMathId(block.id)}
+              onChange={(patch) =>
+                setDoc((prev) => ({
+                  ...prev,
+                  mathBlocks: prev.mathBlocks.map((m) => (m.id === block.id ? { ...m, ...patch } : m)),
+                }))
+              }
+              onDelete={() => {
+                commitScene((prev) => ({
+                  ...prev,
+                  mathBlocks: prev.mathBlocks.filter((m) => m.id !== block.id),
+                }));
+                setSelectedMathId(null);
+              }}
+              onDragStart={(e) => startMathDrag(block.id, e)}
+            />
+          ))}
+        </div>
+
+        {/* Lasso Floating Action Pill (Ink → LaTeX-OCR Bridge!) */}
+        {lassoStrokeIds.length > 0 && lassoPillPos && (
+          <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y }}>
+            <span>{lassoStrokeIds.length} nét</span>
+            <button type="button" onClick={handleLassoToLatex} disabled={isOcrLoading}>
+              {isOcrLoading ? 'Đang quét...' : '✦ Chuyển sang LaTeX'}
+            </button>
+            <button
+              type="button"
+              className="danger"
+              onClick={() => {
+                const idSet = new Set(lassoStrokeIds);
+                commitScene((prev) => ({
+                  ...prev,
+                  strokes: prev.strokes.filter((s) => !idSet.has(s.id)),
+                }));
+                setLassoStrokeIds([]);
+                setLassoPillPos(null);
+              }}
+            >
+              Xóa
+            </button>
+          </div>
+        )}
+
+        {/* Bottom Floating Dock: Paper Style, Page Mode & Zoom */}
+        <div className="studio-dock">
+          <select
+            aria-label="Chế độ trang"
+            value={doc.pageMode}
+            onChange={(e) => setDoc((prev) => ({ ...prev, pageMode: e.target.value as PageMode }))}
+            style={{ background: 'transparent', border: 'none', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', cursor: 'pointer' }}
+          >
+            <option value="a4">A4</option>
+            <option value="infinite">Vô hạn</option>
+            <option value="beamer">Beamer 16:9</option>
+          </select>
+          <span className="studio-divider" />
+          <select
+            aria-label="Kiểu giấy"
+            value={doc.paperStyle}
+            onChange={(e) => setDoc((prev) => ({ ...prev, paperStyle: e.target.value as PaperStyle }))}
+            style={{ background: 'transparent', border: 'none', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', cursor: 'pointer' }}
+          >
+            <option value="dot">Chấm bi</option>
+            <option value="grid">Ô ly</option>
+            <option value="ruled">Kẻ ngang</option>
+            <option value="oxy">Hệ trục Oxy</option>
+            <option value="blank">Giấy trắng</option>
+          </select>
+          <span className="studio-divider" />
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 24, minWidth: 24, padding: '0 4px' }}
+            onClick={() => setCamera((c) => ({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 24, padding: '0 6px' }}
+            title="Đặt lại 100%"
+            onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}
+          >
+            {Math.round(camera.zoom * 100)}%
+          </button>
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 24, minWidth: 24, padding: '0 4px' }}
+            onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      {/* 4. EXPORT MODAL (TikZ · .tex · PDF · PNG · .smpnote) */}
+      {showExportModal && (
+        <div className="studio-modal-backdrop" onClick={() => setShowExportModal(false)}>
+          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="studio-modal-header">
+              <span>Xuất Bản Chuyên Nghiệp — {doc.title}</span>
+              <button
+                type="button"
+                className="studio-btn spin-close"
+                onClick={() => setShowExportModal(false)}
+                aria-label="Đóng"
+              >
+                <Icon d="M18 6 6 18M6 6l12 12" />
+              </button>
+            </div>
+            <div className="studio-modal-body">
+              <div className="studio-group" style={{ flexWrap: 'wrap', gap: 8 }}>
+                <button
+                  type="button"
+                  className={`studio-btn ${exportTab === 'tikz' ? 'active' : ''}`}
+                  onClick={() => setExportTab('tikz')}
+                >
+                  Mã TikZ (Overleaf)
+                </button>
+                <button
+                  type="button"
+                  className={`studio-btn ${exportTab === 'tex' ? 'active' : ''}`}
+                  onClick={() => setExportTab('tex')}
+                >
+                  Tài liệu .tex đầy đủ
+                </button>
+                <span className="studio-divider" />
+                <button
+                  type="button"
+                  className="studio-btn active-soft"
+                  onClick={() => {
+                    if (staticCanvasRef.current) exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`);
+                  }}
+                >
+                  Tải PNG nét cao
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn active-soft"
+                  onClick={() => {
+                    if (staticCanvasRef.current)
+                      exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
+                  }}
+                >
+                  Xuất PDF (jsPDF)
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  onClick={() => downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json')}
+                >
+                  Sao lưu .smpnote
+                </button>
+              </div>
+
+              <textarea className="studio-code-preview" readOnly value={exportCode} />
+
+              <div className="studio-group" style={{ justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(exportCode);
+                    window.smpToast?.('✓ Đã sao chép mã vào Clipboard!', 'success');
+                  }}
+                >
+                  Sao chép mã
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn active"
+                  onClick={() =>
+                    downloadTextFile(
+                      exportCode,
+                      `${doc.title || 'smp-studio'}.${exportTab === 'tikz' ? 'tikz.tex' : 'tex'}`
+                    )
+                  }
+                >
+                  Tải xuống .tex
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5. LOCAL-FIRST NOTEBOOKS DRAWER (IndexedDB) */}
+      {showNotebooksModal && (
+        <div className="studio-modal-backdrop" onClick={() => setShowNotebooksModal(false)}>
+          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="studio-modal-header">
+              <span>Sổ Tay Local-First (IndexedDB)</span>
+              <button
+                type="button"
+                className="studio-btn spin-close"
+                onClick={() => setShowNotebooksModal(false)}
+                aria-label="Đóng"
+              >
+                <Icon d="M18 6 6 18M6 6l12 12" />
+              </button>
+            </div>
+            <div className="studio-modal-body">
+              <div className="studio-group" style={{ justifyContent: 'space-between', width: '100%' }}>
+                <button
+                  type="button"
+                  className="studio-btn active"
+                  onClick={async () => {
+                    const fresh = createEmptyDocument(`Sổ tay #${notebooks.length + 1}`);
+                    await saveDocument(fresh);
+                    invalidateStrokeCache();
+                    historyRef.current.clear();
+                    setDoc(fresh);
+                    setNotebooks(await listDocuments());
+                    setShowNotebooksModal(false);
+                  }}
+                >
+                  + Tạo sổ tay mới
+                </button>
+                <label className="studio-btn active-soft" style={{ cursor: 'pointer' }}>
+                  Nhập file .smpnote
+                  <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
+                </label>
+              </div>
+
+              {notebooks.map((nb) => (
+                <div
+                  key={nb.id}
+                  className={`studio-notebook-row ${nb.id === doc.id ? 'active' : ''}`}
+                  onClick={async () => {
+                    const loaded = await loadDocument(nb.id);
+                    if (loaded) {
+                      invalidateStrokeCache();
+                      historyRef.current.clear();
+                      setDoc(loaded);
+                      setShowNotebooksModal(false);
+                    }
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      Cập nhật: {new Date(nb.updatedAt).toLocaleString('vi-VN')}
+                    </div>
+                  </div>
+                  {notebooks.length > 1 && (
+                    <button
+                      type="button"
+                      className="studio-btn"
+                      title="Xóa sổ tay"
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        await deleteDocument(nb.id);
+                        const rest = await listDocuments();
+                        setNotebooks(rest);
+                        if (nb.id === doc.id && rest[0]) {
+                          const loaded = await loadDocument(rest[0].id);
+                          if (loaded) setDoc(loaded);
+                        }
+                      }}
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
