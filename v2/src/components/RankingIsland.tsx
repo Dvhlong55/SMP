@@ -25,7 +25,11 @@ export default function RankingIsland() {
       const res = await fetch(`${API_BASE}/api/users/leaderboard?limit=50`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setItems(Array.isArray(data.items) ? data.items : []);
+      const raw: RankItem[] = Array.isArray(data.items) ? data.items : [];
+      const sorted = [...raw]
+        .sort((a, b) => (b.points - a.points) || ((b.streak ?? 0) - (a.streak ?? 0)))
+        .map((item, idx) => ({ ...item, rank: idx + 1 }));
+      setItems(sorted);
     } catch {
       setError('Không thể kết nối máy chủ Ranking lúc này (CORS local hoặc máy chủ đang khởi động).');
     } finally {

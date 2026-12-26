@@ -27,11 +27,17 @@ const BG_MODES = [
 ];
 
 export default function ProfileIsland() {
-  const [tab, setTab] = useState<'overview' | 'public' | 'settings'>('overview');
+  const [tab, setTab] = useState<'overview' | 'public' | 'settings' | 'admin'>('overview');
   const [theme, setTheme] = useState('parchment');
   const [bgMode, setBgMode] = useState('constellation');
   const [token, setToken] = useState('');
   const [username, setUsername] = useState('');
+  const [joinedAt, setJoinedAt] = useState('');
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminStats, setAdminStats] = useState<any>(null);
+  const [adminTraffic, setAdminTraffic] = useState<any>(null);
+  const [adminUsers, setAdminUsers] = useState<any[]>([]);
+  const [adminQuery, setAdminQuery] = useState('');
   const [savedPosts, setSavedPosts] = useState<Array<{ id: string; title: string; url: string }>>([]);
 
   // Auth form state
@@ -69,6 +75,26 @@ export default function ProfileIsland() {
       setSavedPosts([]);
     }
     if (tk) {
+      fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${tk}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((me) => {
+          if (!me) return;
+          if (me.created_at) setJoinedAt(String(me.created_at).slice(0, 7));
+          const adm = !!(me.is_admin || me.role === 'admin' || me.role === 'owner');
+          setIsAdmin(adm);
+          if (adm) {
+            Promise.all([
+              fetch(`${API_BASE}/api/admin/stats`, { headers: { Authorization: `Bearer ${tk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+              fetch(`${API_BASE}/api/admin/traffic`, { headers: { Authorization: `Bearer ${tk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+              fetch(`${API_BASE}/api/admin/users`, { headers: { Authorization: `Bearer ${tk}` } }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+            ]).then(([st, tr, us]) => {
+              if (st) setAdminStats(st);
+              if (tr) setAdminTraffic(tr);
+              if (us) setAdminUsers(Array.isArray(us) ? us : (us.users || []));
+            });
+          }
+        })
+        .catch(() => {});
       fetch(`${API_BASE}/api/activity/summary`, { headers: { Authorization: `Bearer ${tk}` } })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
@@ -221,7 +247,7 @@ export default function ProfileIsland() {
               {username || 'Khách SMP'}
             </h1>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>
-              {username ? `@${username}` : 'Chưa đăng nhập · Cài đặt giao diện vẫn được lưu cục bộ'}
+              {username ? `@${username}${joinedAt ? ` · tham gia ${joinedAt}` : ''}` : 'Chưa đăng nhập · Cài đặt giao diện vẫn được lưu cục bộ'}
             </div>
           </div>
         </div>
@@ -243,6 +269,7 @@ export default function ProfileIsland() {
           { id: 'overview', label: 'Tổng quan' },
           { id: 'public', label: 'Trang công khai' },
           { id: 'settings', label: 'Cài đặt' },
+          ...(isAdmin ? [{ id: 'admin', label: 'Quản trị' }] : []),
         ].map((t) => (
           <button
             key={t.id}
@@ -516,6 +543,57 @@ export default function ProfileIsland() {
                   {m.label}
                 </button>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* TAB 4: ADMIN DASHBOARD (visible only for admins) */}
+      {tab === 'admin' && isAdmin && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Tổng Người Dùng</div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: 6 }}>{adminStats?.total_users ?? '—'}</div>
+            </div>
+            <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Tổng Bình Luận</div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: 6 }}>{adminStats?.total_comments ?? '—'}</div>
+            </div>
+            <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Tài Khoản Cảnh Báo</div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: 6, color: '#d97706' }}>{adminStats?.flagged_users ?? 0}</div>
+            </div>
+            <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Đang Online</div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: 6, color: 'var(--accent-cyan)' }}>{adminTraffic?.online_now ?? adminTraffic?.online ?? '—'}</div>
+            </div>
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 10, flexWrap: 'wrap' }}>
+              <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.05rem', margin: 0 }}>Danh Sách Thành Viên ({adminUsers.length})</h3>
+              <input
+                type="search"
+                value={adminQuery}
+                onChange={(e) => setAdminQuery(e.target.value)}
+                placeholder="Lọc thành viên..."
+                style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontSize: '0.8rem' }}
+              />
+            </div>
+            <div style={{ maxHeight: 340, overflowY: 'auto', border: '1px solid var(--border-light)', borderRadius: 8 }}>
+              {adminUsers
+                .filter((u) => !adminQuery.trim() || String(u.username || '').toLowerCase().includes(adminQuery.trim().toLowerCase()))
+                .slice(0, 80)
+                .map((u) => (
+                  <a
+                    key={u.id || u.username}
+                    href={`/user?u=${encodeURIComponent(u.username || '')}`}
+                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid rgba(128,128,128,0.1)', fontSize: '0.82rem', color: 'var(--text-dark)' }}
+                  >
+                    <span><strong>@{u.username}</strong> {u.role ? <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>({u.role})</span> : null}</span>
+                    <span style={{ color: 'var(--accent-cyan)', fontSize: '0.76rem' }}>{u.points ?? 0} điểm · 🔥 {u.streak ?? 0}</span>
+                  </a>
+                ))}
             </div>
           </div>
         </div>
