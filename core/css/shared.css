@@ -3259,6 +3259,16 @@ html.parchment-mode .post-card.reply.reply-child {
     padding: 4px !important;
     font-size: 1.4rem !important;
     line-height: 1 !important;
+    color: var(--text-muted);
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+.card-save-btn:hover,
+.card-save-btn.saved-active {
+    color: #eab308 !important;
+}
+.card-save-btn.saved-active svg {
+    fill: #eab308 !important;
+    stroke: #eab308 !important;
 }
 .card-save-btn svg {
     width: 21px !important;
