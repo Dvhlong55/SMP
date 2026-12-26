@@ -2704,9 +2704,12 @@ export default function SmpStudio() {
                           {items.length === 0 ? (
                             <div style={{ padding: '4px 8px', fontSize: '0.72rem', opacity: 0.45 }}>Trống</div>
                           ) : (
-                            items.map((nb) => (
+                            items.map((nb) => {
+                              const pColor = pageColors[nb.id] || '';
+                              const isPMenuOpen = treeMenu?.kind === 'page' && treeMenu.id === nb.id;
+                              return (
+                              <div key={nb.id} style={{ position: 'relative' }}>
                               <div
-                                key={nb.id}
                                 draggable
                                 onDragStart={(e) => e.dataTransfer.setData('text/smp-page-id', nb.id)}
                                 className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
@@ -2720,31 +2723,69 @@ export default function SmpStudio() {
                                   }
                                 }}
                               >
-                                <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={13} />
+                                <span style={{ display: 'inline-flex', color: pColor || 'currentColor' }}>
+                                  <svg width="13" height="13" viewBox="0 0 24 24" fill={pColor || 'none'} stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                  </svg>
+                                </span>
                                 <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
-                                {notebooks.length > 1 && (
-                                  <button
-                                    type="button"
-                                    className="studio-btn studio-icon-btn"
-                                    style={{ width: 20, height: 20, fontSize: '0.68rem' }}
-                                    title="Chuyển vào thùng rác"
-                                    onClick={async (e) => {
-                                      e.stopPropagation();
-                                      await softDeleteDocument(nb.id);
-                                      const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
-                                      setNotebooks(rest);
-                                      setTrashNotebooks(trash);
-                                      if (nb.id === doc.id && rest[0]) {
-                                        const loaded = await loadDocument(rest[0].id);
-                                        if (loaded) setDoc(loaded);
-                                      }
-                                    }}
-                                  >
-                                    ✕
-                                  </button>
-                                )}
+                                <button
+                                  type="button"
+                                  className="studio-btn studio-icon-btn"
+                                  style={{ width: 22, height: 22, fontSize: '0.9rem' }}
+                                  title="Tùy chọn trang"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setTreeMenu(isPMenuOpen ? null : { kind: 'page', id: nb.id });
+                                  }}
+                                >
+                                  ⋮
+                                </button>
                               </div>
-                            ))
+                              {isPMenuOpen && (
+                                <div className="studio-geo-dd-menu" style={{ right: 6, left: 'auto', top: 30, minWidth: 160, zIndex: 99 }} onClick={(e) => e.stopPropagation()}>
+                                  <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
+                                    setTreeMenu(null);
+                                    const nextTitle = window.prompt('Đổi tên trang:', nb.title)?.trim();
+                                    if (!nextTitle || nextTitle === nb.title) return;
+                                    const full = await loadDocument(nb.id);
+                                    if (!full) return;
+                                    full.title = nextTitle;
+                                    await saveDocument(full);
+                                    if (nb.id === doc.id) setDoc((prev) => ({ ...prev, title: nextTitle }));
+                                    setNotebooks(await listDocuments());
+                                  }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={13} /><span>Đổi tên</span></button>
+                                  <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
+                                    setTreeMenu(null);
+                                    const full = await loadDocument(nb.id);
+                                    if (!full) return;
+                                    downloadTextFile(JSON.stringify(full, null, 2), `${full.title || 'smp-note'}.smpnote`, 'application/json');
+                                    window.smpToast?.('Đã tải xuống file .smpnote', 'success');
+                                  }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
+                                  <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
+                                  <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
+                                    {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
+                                      <button key={c} type="button" style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => { savePageColors({ ...pageColors, [nb.id]: c }); setTreeMenu(null); }} />
+                                    ))}
+                                  </div>
+                                  {notebooks.length > 1 && (
+                                    <>
+                                      <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
+                                      <button type="button" className="studio-geo-dd-item" style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
+                                        setTreeMenu(null);
+                                        await softDeleteDocument(nb.id);
+                                        const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+                                        setNotebooks(rest);
+                                        setTrashNotebooks(trash);
+                                        if (nb.id === doc.id && rest[0]) { const loaded = await loadDocument(rest[0].id); if (loaded) setDoc(loaded); }
+                                      }}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={13} /><span>Xóa trang</span></button>
+                                    </>
+                                  )}
+                                </div>
+                              )}
+                              </div>
+                              );
+                            })
                           )}
                         </div>
                       )}
