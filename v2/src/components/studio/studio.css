@@ -811,7 +811,7 @@ body.dark-mode .studio-dynamic-island {
 .studio-sidebar-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 99995;
+  z-index: 999999;
   background: rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(2px);
   display: flex;
