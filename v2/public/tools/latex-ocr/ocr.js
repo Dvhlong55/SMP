@@ -231,16 +231,26 @@
         ocrStatus.innerHTML = '<span class="status-dot"></span>Đang xử lý...';
 
         try {
-            const response = await fetch(`${API_BASE}/api/tools/ocr`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    image: currentBase64,
-                    mime_type: currentMimeType
-                })
+            const payload = JSON.stringify({
+                image: currentBase64,
+                mime_type: currentMimeType
             });
+            let response = await fetch(`${API_BASE}/api/tools/ocr`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: payload
+            });
+
+            // Auto-retry once if Render backend is waking from cold start (502/503/504)
+            if ([502, 503, 504].includes(response.status)) {
+                ocrStatus.innerHTML = '<span class="status-dot"></span>Đang đánh thức máy chủ OCR...';
+                await new Promise(r => setTimeout(r, 2500));
+                response = await fetch(`${API_BASE}/api/tools/ocr`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: payload
+                });
+            }
 
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
@@ -268,7 +278,8 @@
 
         } catch (error) {
             console.error('OCR Error:', error);
-            ocrStatus.innerHTML = `<span class="status-dot red"></span>Hệ thống bận`;
+            const errMsg = (error && error.message) ? error.message : 'Vui lòng thử lại sau giây lát.';
+            ocrStatus.innerHTML = `<span class="status-dot red"></span>Lỗi OCR`;
             mathPreview.className = 'error-state';
             mathPreview.innerHTML = `
                 <div class="ocr-error-box">
@@ -276,10 +287,10 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
                     </div>
                     <p class="ocr-error-title">Không thể nhận diện ảnh</p>
-                    <p class="ocr-error-desc">Lỗi hệ thống: Vui lòng thử lại sau giây lát.</p>
+                    <p class="ocr-error-desc">${errMsg}</p>
                 </div>
             `;
-            showToast('⚠️ Hệ thống đang bận, vui lòng thử lại sau.');
+            showToast(`⚠️ ${errMsg}`);
         } finally {
             isProcessing = false;
             scanBtn.disabled = !currentBase64;

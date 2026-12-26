@@ -296,3 +296,16 @@ html.espresso-mode .smp-brand-logo-light { display: none; }
 @media (max-width: 768px) {
   #smp-fb-fab { display: none !important; }
 }
+
+/* Saved bookmark star — unmistakable bright gold across all themes */
+#save-post-btn.saved-active,
+#save-post-btn.saved-active:hover,
+.card-save-btn.saved-active,
+.card-save-btn.saved-active:hover {
+  color: #eab308 !important;
+}
+#save-post-btn.saved-active svg,
+.card-save-btn.saved-active svg {
+  fill: #eab308 !important;
+  stroke: #eab308 !important;
+}
