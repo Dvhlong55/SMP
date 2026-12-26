@@ -59,8 +59,9 @@ window.addEventListener('beforeinstallprompt', (e) => {
     function syncButton() {
         const btn = document.getElementById('mobile-install-app-btn');
         if (!btn) return;
-        const show = window.innerWidth <= 768 && !isStandalone();
-        btn.style.display = show ? 'inline-flex' : 'none';
+        const dismissed = localStorage.getItem('smp_app_installed_dismissed') === '1';
+        const show = window.innerWidth <= 768 && !isStandalone() && !dismissed;
+        btn.style.setProperty('display', show ? 'inline-flex' : 'none', 'important');
     }
 
     window.addEventListener('appinstalled', () => {
@@ -173,8 +174,66 @@ window.addEventListener('beforeinstallprompt', (e) => {
                             <li>Bấm <strong>Xem thêm / View More</strong> (nếu chưa thấy) → chọn <span class="smp-inst-ico" aria-label="Thêm vào MH chính"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span> <strong>Thêm vào MH chính</strong> → <strong>Thêm</strong>.</li>
                         </ol>
                     </div>
+                    <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-light); text-align: center;">
+                        <button type="button" id="smp-inst-dismiss-btn" style="background: transparent; border: none; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; cursor: pointer; text-decoration: underline;">
+                            Tôi đã tải ứng dụng (ẩn nút này vĩnh viễn)
+                        </button>
+                    </div>
                 </div>
             `;
+            document.body.appendChild(modal);
+
+            modal.querySelector('#smp-inst-dismiss-btn')?.addEventListener('click', () => {
+                localStorage.setItem('smp_app_installed_dismissed', '1');
+                modal.classList.remove('show');
+                syncButton();
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target.closest('.smp-inst-close')) {
+                    modal.classList.remove('show');
+                }
+            });
+            modal.querySelectorAll('.smp-inst-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const os = tab.dataset.os;
+                    modal.querySelectorAll('.smp-inst-tab').forEach(t => t.classList.toggle('active', t.dataset.os === os));
+                    modal.querySelectorAll('.smp-inst-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === os));
+                });
+            });
+            modal.querySelector('#smp-inst-android-btn').addEventListener('click', async () => {
+                if (typeof deferredPrompt !== 'undefined' && deferredPrompt) {
+                    deferredPrompt.prompt();
+                    try {
+                        const { outcome } = await deferredPrompt.userChoice;
+                        if (outcome === 'accepted') {
+                            modal.classList.remove('show');
+                            syncButton();
+                        }
+                    } catch (e) {}
+                    deferredPrompt = null;
+                }
+            });
+        }
+
+        const defaultOs = isIOS() ? 'ios' : 'android';
+        modal.querySelectorAll('.smp-inst-tab').forEach(t => t.classList.toggle('active', t.dataset.os === defaultOs));
+        modal.querySelectorAll('.smp-inst-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === defaultOs));
+        const androidBtn = modal.querySelector('#smp-inst-android-btn');
+        if (androidBtn) {
+            androidBtn.style.display = (typeof deferredPrompt !== 'undefined' && deferredPrompt) ? 'inline-flex' : 'none';
+        }
+        modal.classList.add('show');
+    };
+
+    window.syncSmpInstallButton = syncButton;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(syncButton, 150));
+    } else {
+        setTimeout(syncButton, 150);
+    }
+    document.addEventListener('astro:page-load', () => setTimeout(syncButton, 100));
+})();
 
 (function initSmpFeedbackWidget() {
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwdOWHrWq0fSP9gW8UMk-MjH2pWwlipoZHFDDiI6u2Qx7k8NM7bt6Pe5KYylU1CunOqAA/exec';
