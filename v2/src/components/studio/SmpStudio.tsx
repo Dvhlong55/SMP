@@ -339,6 +339,7 @@ export default function SmpStudio() {
   const activeStrokeRef = useRef<InkStroke | null>(null);
   const predictedPtRef = useRef<Point2D | null>(null);
   const geoHoverPtRef = useRef<Point2D | null>(null);
+  const laserTrailRef = useRef<{ x: number; y: number; t: number }[]>([]);
   const holdTimerRef = useRef<number | null>(null);
   const lassoPolyRef = useRef<Point2D[]>([]);
   const activeDiagramRef = useRef<DiagramElement | null>(null);
@@ -903,6 +904,29 @@ export default function SmpStudio() {
       }
     }
 
+    // Real glowing red Laser Pointer trail (fades out after 1.1s!)
+    const now = performance.now();
+    laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.t < 1100);
+    const lPts = laserTrailRef.current;
+    if (lPts.length > 1) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = '#ef4444';
+      ctx.shadowBlur = 12;
+      for (let i = 1; i < lPts.length; i++) {
+        const alpha = Math.max(0, 1 - (now - lPts[i].t) / 1100);
+        ctx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = (2 + alpha * 4) / camera.zoom;
+        ctx.beginPath();
+        ctx.moveTo(lPts[i - 1].x, lPts[i - 1].y);
+        ctx.lineTo(lPts[i].x, lPts[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+      requestAnimationFrame(() => renderActiveLayer());
+    }
+
     ctx.restore();
   }, [camera, doc.diagrams, tool, geoPendingIds, evaluatedGeo]);
 
@@ -1332,9 +1356,41 @@ export default function SmpStudio() {
       return;
     }
 
-    // Continuous Eraser sweep
+    // Continuous Eraser sweep (supports stroke, pixel split, & laser pointer!)
     if (tool === 'eraser' && e.buttons > 0) {
       const worldPt = screenToWorld(e.clientX, e.clientY);
+      if (eraserMode === 'laser') {
+        laserTrailRef.current.push({ x: worldPt.x, y: worldPt.y, t: performance.now() });
+        requestAnimationFrame(() => renderActiveLayer());
+        return;
+      }
+      if (eraserMode === 'pixel') {
+        const r = 16 / camera.zoom;
+        let changed = false;
+        const nextStrokes: InkStroke[] = [];
+        for (const s of doc.strokes) {
+          if (s.snapped || !strokeHitsPoint(s, worldPt, r)) {
+            nextStrokes.push(s);
+            continue;
+          }
+          changed = true;
+          let chunk: InkPoint[] = [];
+          for (const p of s.points) {
+            if (Math.hypot(p.x - worldPt.x, p.y - worldPt.y) <= r) {
+              if (chunk.length >= 2) nextStrokes.push({ ...s, id: uid('ink'), points: chunk });
+              chunk = [];
+            } else {
+              chunk.push(p);
+            }
+          }
+          if (chunk.length >= 2) nextStrokes.push({ ...s, id: uid('ink'), points: chunk });
+        }
+        if (changed) {
+          invalidateStrokeCache();
+          setDoc((prev) => ({ ...prev, strokes: nextStrokes }));
+        }
+        return;
+      }
       const hit = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
       if (hit) {
         commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hit.id) }));
