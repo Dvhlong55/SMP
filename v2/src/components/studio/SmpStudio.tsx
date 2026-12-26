@@ -300,6 +300,7 @@ export default function SmpStudio() {
   const [showDiPillars, setShowDiPillars] = useState(false);
   const [diFlyout, setDiFlyout] = useState<string | null>(null);
   const [tikzInput, setTikzInput] = useState('');
+  const [importTab, setImportTab] = useState<'tikz' | 'json'>('tikz');
   const [eraserMode, setEraserMode] = useState<'stroke' | 'pixel' | 'laser'>('stroke');
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top' | 'bottom'>('right');
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
@@ -3212,29 +3213,46 @@ export default function SmpStudio() {
                       <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} />
                     </button>
                     {diFlyout === 'tikz-in' && (
-                      <div className="studio-di-flyout" style={{ minWidth: 260 }} onClick={(e) => e.stopPropagation()}>
-                        <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.75 }}>Dán mã TikZ → Hình động</div>
+                      <div className="studio-di-flyout" style={{ minWidth: 270 }} onClick={(e) => e.stopPropagation()}>
+                        <div style={{ display: 'flex', gap: 4, marginBottom: 2 }}>
+                          <button type="button" className={`studio-btn ${importTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('tikz')}>TikZ</button>
+                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>JSON / Ảnh</button>
+                        </div>
                         <textarea
                           className="studio-math-raw"
-                          style={{ minHeight: 110, fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
+                          style={{ minHeight: 106, fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
                           value={tikzInput}
                           onChange={(e) => setTikzInput(e.target.value)}
-                          placeholder={'\\coordinate (A) at (0,3);\n\\coordinate (B) at (-2,0);\n\\coordinate (C) at (3,0);\n\\draw (A) -- (B) -- (C) -- cycle;'}
+                          placeholder={importTab === 'tikz'
+                            ? '\\coordinate (A) at (0,3);\n\\coordinate (B) at (-2,0);\n\\coordinate (C) at (3,0);\n\\draw (A) -- (B) -- (C) -- cycle;'
+                            : '[{"id":"A","kind":"freePoint","x":420,"y":300,"label":"A"}]'}
                         />
                         <button
                           type="button"
                           className="studio-btn active"
                           style={{ justifyContent: 'center', height: 28 }}
                           onClick={() => {
-                            const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
-                            if (parsed.length === 0) {
-                              window.smpToast?.('Chưa đọc được tọa độ \\coordinate trong mã TikZ.', 'error');
-                              return;
+                            if (importTab === 'tikz') {
+                              const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
+                              if (parsed.length === 0) {
+                                window.smpToast?.('Chưa đọc được tọa độ \\coordinate trong mã TikZ.', 'error');
+                                return;
+                              }
+                              commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
+                              window.smpToast?.(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
+                            } else {
+                              try {
+                                const arr = JSON.parse(tikzInput);
+                                if (!Array.isArray(arr) || arr.length === 0) throw new Error('empty');
+                                commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...arr] }));
+                                window.smpToast?.(`Đã dựng ${arr.length} đối tượng từ JSON!`, 'success');
+                              } catch {
+                                window.smpToast?.('JSON không hợp lệ.', 'error');
+                                return;
+                              }
                             }
-                            commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
                             setDiFlyout(null);
                             setTikzInput('');
-                            window.smpToast?.(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
                           }}
                         >
                           Dựng hình động
