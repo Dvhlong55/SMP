@@ -35,6 +35,8 @@ const LEFT_TAGS_HTML = `
                 <a href="/posts/math/dethichuyen/de-thi-chuyen-toan-thcs.html" style="color: var(--widget-link-color); text-decoration: none;">Chuyên Toán</a>
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" style="color: var(--widget-link-color); text-decoration: none;">TST Tỉnh</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/tap-chi-pi.html" style="color: var(--widget-link-color); text-decoration: none;">Tạp chí Pi</a>
             </div>
         </div>
 `;
