@@ -2882,9 +2882,9 @@ export default function SmpStudio() {
                         { t: 'geo-circle', label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
                         { t: 'geo-circumcircle', label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
                         { t: 'geo-incircle', label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
-                        { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 4v16M4 12h16' },
-                        { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M8 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M16 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 3v18' },
-                        { t: 'geo-invert', label: 'Nghịch đảo điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M6 12h12M15 9l3 3-3 3' },
+                        { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0' },
+                        { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
+                        { t: 'geo-invert', label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
                       ],
                     },
                     {
@@ -2894,7 +2894,7 @@ export default function SmpStudio() {
                       items: [
                         { t: 'geo-orthocenter', label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
                         { t: 'geo-centroid', label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-                        { t: 'geo-eulerline', label: 'Đường Euler', icon: 'M4 20 20 4M8 16m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 8m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-eulerline', label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },
                   ] as const).map((grp) => {
