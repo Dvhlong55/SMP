@@ -204,19 +204,23 @@ const MathBlockCard: React.FC<{
         </div>
       </div>
 
-      {rawMode || !hasMathLive ? (
-        <textarea
-          className="studio-math-raw"
-          value={block.latex}
-          onChange={(e) => onChange({ latex: e.target.value })}
-          placeholder="Nhập công thức LaTeX... (vd: \int_0^1 x^2 dx)"
+      <textarea
+        className="studio-math-raw"
+        value={block.latex}
+        onChange={(e) => onChange({ latex: e.target.value })}
+        placeholder="Nhập lời giải tiếng Việt kèm $LaTeX$... (vd: Ta có $\\int_0^1 x^2 dx = \\frac{1}{3}$)"
+      />
+      {block.latex.trim() && (
+        <div
+          className="studio-math-preview"
+          style={{ padding: '6px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, borderTop: '1px solid rgba(128,128,128,0.16)', lineHeight: 1.5 }}
+          ref={(el) => {
+            if (el) {
+              el.textContent = block.latex;
+              window.MathJax?.typesetPromise?.([el]).catch(() => {});
+            }
+          }}
         />
-      ) : (
-        React.createElement('math-field', {
-          ref: mfRef,
-          className: 'studio-math-field',
-          style: { fontSize: `${block.fontSize}px`, color: block.color },
-        })
       )}
     </div>
   );
