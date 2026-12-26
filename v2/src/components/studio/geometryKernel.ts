@@ -361,11 +361,22 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
   return null;
 }
 
+export function hitTestGeoLabel(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 16): string | null {
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind !== 'point' || !geo.label) continue;
+    const lx = geo.x + 8;
+    const ly = geo.y - 6;
+    if (Math.hypot(pt.x - (lx + 6), pt.y - (ly - 7)) <= radius) return id;
+  }
+  return null;
+}
+
 export function renderGeoScene(
   ctx: CanvasRenderingContext2D,
   evaluated: Map<string, EvaluatedGeo>,
   selectedIds: string[],
-  pendingIds: string[]
+  pendingIds: string[],
+  labelOffsets?: Map<string, { dx: number; dy: number }>
 ) {
   ctx.save();
   const EXTENT = 3000;
@@ -430,13 +441,14 @@ export function renderGeoScene(
     ctx.strokeStyle = '#ffffff';
     ctx.stroke();
 
-    // Smart label offset
+    // Smart label offset (supports user drag repositioning!)
     if (geo.label) {
+      const off = labelOffsets?.get(id);
       ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
       ctx.fillStyle = geo.color;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(geo.label, geo.x + 8, geo.y - 6);
+      ctx.fillText(geo.label, geo.x + (off?.dx ?? 8), geo.y + (off?.dy ?? -6));
     }
     ctx.restore();
   }

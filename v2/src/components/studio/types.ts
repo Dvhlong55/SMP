@@ -109,10 +109,10 @@ export interface DiagramElement {
 
 // ── Layer 3: GeoGebra Dynamic Euclidean Geometry ────────
 export type GeoObject =
-  | { id: string; kind: 'freePoint'; x: number; y: number; label: string; color?: string }
-  | { id: string; kind: 'midpoint'; aId: string; bId: string; label: string; color?: string }
-  | { id: string; kind: 'specialPoint'; special: 'circumcenter' | 'incenter' | 'orthocenter' | 'centroid'; aId: string; bId: string; cId: string; label: string; color?: string }
-  | { id: string; kind: 'intersection'; obj1Id: string; obj2Id: string; branch: 0 | 1; label: string; color?: string }
+  | { id: string; kind: 'freePoint'; x: number; y: number; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'midpoint'; aId: string; bId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'specialPoint'; special: 'circumcenter' | 'incenter' | 'orthocenter' | 'centroid'; aId: string; bId: string; cId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'intersection'; obj1Id: string; obj2Id: string; branch: 0 | 1; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'segment'; aId: string; bId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'line'; aId: string; bId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'perpLine'; pointId: string; lineId: string; dashed?: boolean; rightAngle?: boolean; color?: string }
