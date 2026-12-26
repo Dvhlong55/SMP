@@ -243,7 +243,7 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [useDynamicIsland, setUseDynamicIsland] = useState(false);
+  const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
 
   // Viewport & Fullscreen Zen
@@ -2199,45 +2199,70 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* 5. LOCAL-FIRST NOTEBOOKS DRAWER (IndexedDB) */}
+      {/* 5. ONE-NOTE / SMP STYLE 2-COLUMN SLIDE-OUT SIDEBAR */}
       {showNotebooksModal && (
-        <div className="studio-modal-backdrop" onClick={() => setShowNotebooksModal(false)}>
-          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="studio-modal-header">
-              <span>Sổ Tay Local-First (IndexedDB)</span>
+        <div className="studio-sidebar-backdrop" onClick={() => setShowNotebooksModal(false)}>
+          <div className="studio-sidebar-drawer" onClick={(e) => e.stopPropagation()}>
+            {/* Column 1: Sections / Folders */}
+            <aside className="studio-sidebar-sections">
+              <div style={{ fontSize: '0.7rem', fontWeight: 700, opacity: 0.6, padding: '2px 8px 6px', letterSpacing: '0.06em' }}>
+                SMP STUDIO
+              </div>
+              {[
+                { key: 'ALL', label: 'Tất cả', color: '#0ea5e9' },
+                { key: 'Hình học', label: 'Hình học', color: '#14b8a6' },
+                { key: 'Số học', label: 'Số học', color: '#f97316' },
+                { key: 'Đại số', label: 'Đại số', color: '#8b5cf6' },
+                { key: 'Tổ hợp', label: 'Tổ hợp', color: '#ec4899' },
+              ].map((sec) => (
+                <button
+                  key={sec.key}
+                  type="button"
+                  className={`studio-sec-item ${!showTrashTab && nbFolderFilter === sec.key ? 'active' : ''}`}
+                  onClick={() => {
+                    setShowTrashTab(false);
+                    setNbFolderFilter(sec.key);
+                  }}
+                >
+                  <span className="studio-sec-pill" style={{ background: sec.color }} />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sec.label}</span>
+                </button>
+              ))}
+              <div style={{ flex: 1 }} />
               <button
                 type="button"
-                className="studio-btn spin-close"
-                onClick={() => setShowNotebooksModal(false)}
-                aria-label="Đóng"
+                className={`studio-sec-item ${showTrashTab ? 'active' : ''}`}
+                onClick={() => setShowTrashTab(true)}
               >
-                <Icon d="M18 6 6 18M6 6l12 12" />
+                <span className="studio-sec-pill" style={{ background: '#ef4444' }} />
+                <span>Thùng rác ({trashNotebooks.length})</span>
               </button>
-            </div>
-            <div className="studio-modal-body">
-              <div className="studio-group" style={{ justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: 6 }}>
-                <div style={{ display: 'inline-flex', gap: 6 }}>
-                  <button
-                    type="button"
-                    className={`studio-btn ${!showTrashTab ? 'active' : ''}`}
-                    onClick={() => setShowTrashTab(false)}
-                  >
-                    Sổ tay ({notebooks.length})
-                  </button>
-                  <button
-                    type="button"
-                    className={`studio-btn ${showTrashTab ? 'active' : ''}`}
-                    onClick={() => setShowTrashTab(true)}
-                  >
-                    Thùng rác ({trashNotebooks.length})
-                  </button>
-                </div>
-                <div style={{ display: 'inline-flex', gap: 6 }}>
+            </aside>
+
+            {/* Column 2: Pages in selected section */}
+            <section className="studio-sidebar-pages">
+              <div className="studio-sidebar-pages-header">
+                <span>{showTrashTab ? 'Thùng rác' : nbFolderFilter === 'ALL' ? 'Tất cả trang' : nbFolderFilter}</span>
+                <button
+                  type="button"
+                  className="studio-btn spin-close"
+                  onClick={() => setShowNotebooksModal(false)}
+                  aria-label="Đóng"
+                >
+                  <Icon d="M18 6 6 18M6 6l12 12" />
+                </button>
+              </div>
+              <div className="studio-sidebar-pages-body">
+                <div style={{ display: 'flex', gap: 6, width: '100%' }}>
                   <button
                     type="button"
                     className="studio-btn active-soft"
+                    style={{ flex: 1, justifyContent: 'center' }}
                     onClick={async () => {
                       const fresh = createEmptyDocument(`Sổ tay #${notebooks.length + 1}`);
+                      if (!showTrashTab && nbFolderFilter !== 'ALL') {
+                        fresh.folder = nbFolderFilter;
+                      }
                       const res = await saveDocument(fresh);
                       if (!res.ok) {
                         window.smpToast?.(res.error || 'Lỗi tạo sổ tay.', 'error');
@@ -2251,14 +2276,13 @@ export default function SmpStudio() {
                       setShowNotebooksModal(false);
                     }}
                   >
-                    + Tạo mới
+                    + Thêm trang
                   </button>
-                  <label className="studio-btn" style={{ cursor: 'pointer' }}>
-                    Nhập .smpnote
+                  <label className="studio-btn" style={{ cursor: 'pointer' }} title="Nhập file .smpnote">
+                    Nhập
                     <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
                   </label>
                 </div>
-              </div>
 
               {!showTrashTab ? (
                 <>
@@ -2416,7 +2440,8 @@ export default function SmpStudio() {
                   </div>
                 ))
               )}
-            </div>
+              </div>
+            </section>
           </div>
         </div>
       )}
