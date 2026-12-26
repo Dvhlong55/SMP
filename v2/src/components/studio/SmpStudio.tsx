@@ -255,6 +255,14 @@ export default function SmpStudio() {
       return {};
     }
   });
+  const [pageColors, setPageColors] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_page_colors');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
   const [treeMenu, setTreeMenu] = useState<{ kind: 'folder' | 'page'; id: string } | null>(null);
   const saveFolders = (next: string[]) => {
     setFolders(next);
@@ -263,6 +271,10 @@ export default function SmpStudio() {
   const saveFolderColors = (next: Record<string, string>) => {
     setFolderColors(next);
     try { localStorage.setItem('smp_studio_folder_colors', JSON.stringify(next)); } catch {}
+  };
+  const savePageColors = (next: Record<string, string>) => {
+    setPageColors(next);
+    try { localStorage.setItem('smp_studio_page_colors', JSON.stringify(next)); } catch {}
   };
   const toggleFolder = (name: string) => {
     setOpenFolders((prev) => {
@@ -2547,10 +2559,12 @@ export default function SmpStudio() {
                         }}
                       >
                         <span style={{ width: 16, fontSize: '0.95rem', lineHeight: 1, opacity: 0.75, textAlign: 'center' }}>{isOpen ? '▾' : '▸'}</span>
-                        <span style={{ color: fColor, display: 'inline-flex' }}>
-                          <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" size={15} />
+                        <span style={{ display: 'inline-flex', color: folderColors[folderName] || 'currentColor' }}>
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill={folderColors[folderName] || 'none'} stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                          </svg>
                         </span>
-                        <span style={{ flex: 1, color: folderColors[folderName] || 'inherit' }}>{folderName}</span>
+                        <span style={{ flex: 1 }}>{folderName}</span>
                         <button
                           type="button"
                           className="studio-btn studio-icon-btn"
