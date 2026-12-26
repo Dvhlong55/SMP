@@ -900,7 +900,7 @@ export default function SmpStudio() {
       const pt: InkPoint = {
         x: worldPt.x,
         y: worldPt.y,
-        pressure: e.pressure || 0.5,
+        pressure: e.pointerType === 'pen' ? Math.max(0.05, e.pressure) : (e.pressure || 0.5),
         tiltX: e.tiltX,
         tiltY: e.tiltY,
         t: e.timeStamp,
@@ -1021,7 +1021,7 @@ export default function SmpStudio() {
           pts.push({
             x: wp.x,
             y: wp.y,
-            pressure: ev.pressure || 0.5,
+            pressure: ev.pointerType === 'pen' ? Math.max(0.05, ev.pressure) : (ev.pressure || 0.5),
             tiltX: ev.tiltX,
             tiltY: ev.tiltY,
             t: ev.timeStamp,
