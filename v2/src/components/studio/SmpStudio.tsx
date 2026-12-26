@@ -1041,8 +1041,36 @@ export default function SmpStudio() {
         return;
       }
 
-      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid
-      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid'].includes(geoTool)) {
+      // Radical axis of 2 circles
+      if (geoTool === 'geo-radicalaxis') {
+        if (!hitCurveId) {
+          window.smpToast?.('Chạm chọn 1 đường tròn.', 'info');
+          return;
+        }
+        const g = evaluatedGeo.get(hitCurveId);
+        if (!g || g.kind !== 'circle') {
+          window.smpToast?.('Trục đẳng phương cần chọn 2 đường tròn.', 'info');
+          return;
+        }
+        if (geoPendingIds.length === 0) {
+          setGeoPendingIds([hitCurveId]);
+        } else {
+          const c1Id = geoPendingIds[0];
+          if (c1Id === hitCurveId) return;
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('rad'), kind: 'radicalAxis', c1Id, c2Id: hitCurveId, dashed: true },
+            ],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid, ninepoint, eulerline
+      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -1059,6 +1087,10 @@ export default function SmpStudio() {
           } else if (geoTool === 'geo-incircle') {
             extras.push({ id: uid('ic'), kind: 'incircle', aId, bId, cId, dashed: true });
             extras.push({ id: uid('I'), kind: 'specialPoint', special: 'incenter', aId, bId, cId, label: 'I' });
+          } else if (geoTool === 'geo-ninepoint') {
+            extras.push({ id: uid('np'), kind: 'ninePointCircle', aId, bId, cId, dashed: true });
+          } else if (geoTool === 'geo-eulerline') {
+            extras.push({ id: uid('eu'), kind: 'eulerLine', aId, bId, cId, dashed: true });
           } else if (geoTool === 'geo-orthocenter') {
             extras.push({ id: uid('H'), kind: 'specialPoint', special: 'orthocenter', aId, bId, cId, label: 'H' });
           } else {
@@ -2556,6 +2588,8 @@ export default function SmpStudio() {
                         { t: 'geo-circle', label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
                         { t: 'geo-circumcircle', label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
                         { t: 'geo-incircle', label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                        { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 4v16M4 12h16' },
+                        { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M8 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M16 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 3v18' },
                       ],
                     },
                     {
@@ -2565,6 +2599,7 @@ export default function SmpStudio() {
                       items: [
                         { t: 'geo-orthocenter', label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
                         { t: 'geo-centroid', label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-eulerline', label: 'Đường Euler', icon: 'M4 20 20 4M8 16m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 8m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
                       ],
                     },
                   ] as const).map((grp) => {
