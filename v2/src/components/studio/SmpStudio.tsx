@@ -3221,13 +3221,22 @@ export default function SmpStudio() {
                 >
                   <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" size={14} />
                 </button>
-                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập PDF làm nền giấy">
-                  <span style={{ fontSize: '0.62rem', fontWeight: 700 }}>PDF</span>
-                  <input type="file" accept=".pdf,application/pdf" style={{ display: 'none' }} onChange={handleImportPdf} />
-                </label>
-                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập .smpnote">
+                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập file (PDF hoặc .smpnote)">
                   <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" size={14} />
-                  <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
+                  <input
+                    type="file"
+                    accept=".pdf,.smpnote,.json,application/pdf,application/json"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+                        void handleImportPdf(e);
+                      } else {
+                        handleImportSmpNote(e);
+                      }
+                    }}
+                  />
                 </label>
                 <button
                   type="button"
@@ -3257,14 +3266,28 @@ export default function SmpStudio() {
                   window.smpToast?.('Đã chuyển trang ra ngoài gốc', 'success');
                 }}
               >
-                <input
-                  type="text"
-                  className="studio-math-raw"
-                  style={{ minHeight: 30, height: 30, padding: '4px 10px', fontSize: '0.78rem', marginBottom: 6 }}
-                  placeholder="⌕ Tìm tên, #thẻ..."
-                  value={nbSearch}
-                  onChange={(e) => setNbSearch(e.target.value)}
-                />
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center', marginBottom: 6 }}>
+                  <input
+                    type="text"
+                    className="studio-math-raw"
+                    style={{ flex: 1, minHeight: 30, height: 30, padding: '4px 10px', fontSize: '0.78rem' }}
+                    placeholder="⌕ Tìm tên, #thẻ..."
+                    value={nbSearch}
+                    onChange={(e) => setNbSearch(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="studio-btn studio-icon-btn"
+                    style={{ width: 30, height: 30, flexShrink: 0 }}
+                    title="Thu gọn tất cả thư mục"
+                    onClick={() => {
+                      setOpenFolders({});
+                      try { localStorage.setItem('smp_studio_open_folders', '{}'); } catch {}
+                    }}
+                  >
+                    <Icon d="m7 15 5-5 5 5M7 9l5-5 5 5" size={14} />
+                  </button>
+                </div>
 
                 {folders.map((folderName) => {
                   const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
