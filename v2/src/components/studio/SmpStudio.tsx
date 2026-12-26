@@ -1047,12 +1047,20 @@ export default function SmpStudio() {
       ctx.shadowColor = '#ef4444';
       ctx.shadowBlur = 12;
       for (let i = 1; i < lPts.length; i++) {
-        const alpha = Math.max(0, 1 - (now - lPts[i].t) / 1100);
+        const p0 = lPts[i - 1];
+        const p1 = lPts[i];
+        const alpha = Math.max(0, 1 - (now - p1.t) / 1100);
         ctx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
         ctx.lineWidth = (2 + alpha * 4) / camera.zoom;
         ctx.beginPath();
-        ctx.moveTo(lPts[i - 1].x, lPts[i - 1].y);
-        ctx.lineTo(lPts[i].x, lPts[i].y);
+        if (i === 1) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        } else {
+          const pm = lPts[i - 2];
+          ctx.moveTo((pm.x + p0.x) * 0.5, (pm.y + p0.y) * 0.5);
+          ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5);
+        }
         ctx.stroke();
       }
       ctx.restore();
