@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BadgeAvatar } from '../lib/badgeIcons';
 
 const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
   ? ''
@@ -24,12 +25,16 @@ interface PublicUser {
   joined_at?: string;
   bio?: string;
   is_private?: boolean;
+  show_stats?: boolean;
+  show_streak?: boolean;
+  show_threads?: boolean;
   points?: number;
   streak?: number;
   thread_count?: number;
   accepted_solutions?: number;
   comment_count?: number;
   badges?: string[];
+  avatar_badge?: string | null;
   recent_threads?: Array<{ id: number; title: string }>;
 }
 
@@ -67,37 +72,43 @@ export default function PublicProfileIsland() {
       <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '22px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{ width: 58, height: 58, borderRadius: '50%', border: '1.5px solid var(--accent-cyan)', background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', fontWeight: 700, fontFamily: 'Playfair Display, serif' }}>
-            {user.username[0].toUpperCase()}
+            <BadgeAvatar badgeId={user.avatar_badge} username={user.username} size={58} />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <h1 style={{ fontSize: '1.35rem', margin: 0, color: 'var(--text-dark)' }}>{user.username}</h1>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: '0.76rem', color: '#d97706', padding: '2px 8px', borderRadius: 999, background: 'rgba(217, 119, 6, 0.12)' }}>
-                🔥 {user.streak ?? 0}
-              </span>
+              {user.show_streak !== false && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: '0.76rem', color: '#d97706', padding: '2px 8px', borderRadius: 999, background: 'rgba(217, 119, 6, 0.12)' }}>
+                  🔥 {user.streak ?? 0}
+                </span>
+              )}
             </div>
             {user.joined_at && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>Tham gia từ {user.joined_at}</div>}
             {user.bio && <p style={{ fontSize: '0.84rem', color: 'var(--text-dark)', marginTop: 6 }}>{user.bio}</p>}
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button
             type="button"
             onClick={() => setChestOpen((s) => !s)}
             title="Rương huy hiệu"
-            style={{ position: 'relative', padding: '7px 12px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            style={{ position: 'relative', width: 34, height: 34, borderRadius: 8, color: 'var(--text-dark)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 12v3"/><path d="M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3"/></svg>
-            <span>{owned.size}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 12v3"/><path d="M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3"/></svg>
+            {owned.size > 0 && (
+              <span style={{ position: 'absolute', top: -2, right: -4, minWidth: 16, height: 16, padding: '0 4px', borderRadius: 999, background: 'var(--accent-cyan)', color: '#fff', fontSize: '0.64rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                {owned.size}
+              </span>
+            )}
           </button>
           <button
             type="button"
             title="Sao chép liên kết"
             onClick={() => navigator.clipboard?.writeText(window.location.href)}
-            style={{ padding: '7px 10px', borderRadius: 8, border: '1px solid var(--border-light)', color: 'var(--text-dark)', fontSize: '0.8rem' }}
+            style={{ width: 34, height: 34, borderRadius: 8, color: 'var(--text-dark)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </button>
         </div>
       </div>
@@ -137,30 +148,32 @@ export default function PublicProfileIsland() {
       ) : (
         <>
           {/* Card 2: Đóng góp */}
-          <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '20px 26px' }}>
-            <div style={{ fontSize: '0.84rem', fontWeight: 700, paddingBottom: 10, marginBottom: 14, borderBottom: '1px dashed var(--border-light)' }}>Đóng góp</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
-              <a href="/ranking" style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)', display: 'block' }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.points ?? 0}</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Điểm đóng góp →</div>
-              </a>
-              <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.thread_count ?? 0}</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Chủ đề Forum</div>
-              </div>
-              <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.accepted_solutions ?? 0}</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Lời giải duyệt</div>
-              </div>
-              <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.comment_count ?? 0}</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Bình luận</div>
+          {user.show_stats !== false && (
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '20px 26px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, paddingBottom: 10, marginBottom: 14, borderBottom: '1px dashed var(--border-light)' }}>Đóng góp</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
+                <a href="/ranking" style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)', display: 'block' }}>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.points ?? 0}</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Điểm đóng góp →</div>
+                </a>
+                <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.thread_count ?? 0}</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Chủ đề Forum</div>
+                </div>
+                <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.accepted_solutions ?? 0}</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Lời giải duyệt</div>
+                </div>
+                <div style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 700 }}>{user.comment_count ?? 0}</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Bình luận</div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Card 3: Chủ đề gần đây */}
-          {user.recent_threads && user.recent_threads.length > 0 && (
+          {user.show_threads !== false && user.recent_threads && user.recent_threads.length > 0 && (
             <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 14, padding: '20px 26px' }}>
               <div style={{ fontSize: '0.84rem', fontWeight: 700, paddingBottom: 10, marginBottom: 10, borderBottom: '1px dashed var(--border-light)' }}>Chủ đề gần đây</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

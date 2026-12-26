@@ -146,7 +146,7 @@ html.smp-math-bg-on main {
 /* Exact mobile bottom nav rules from layout.js */
 .mobile-bottom-nav { display: none; }
 @media (max-width: 768px) {
-  .topbar-sidebar-toggle, .sidebar { display: none !important; }
+  .topbar-sidebar-toggle, .sidebar, #smp-fb-fab { display: none !important; }
   .mobile-bottom-nav {
     display: flex;
     position: fixed;

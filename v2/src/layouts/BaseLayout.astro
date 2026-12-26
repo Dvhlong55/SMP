@@ -427,6 +427,11 @@ try {
 
         function syncActiveNav() {
           var p = window.location.pathname;
+          var authLbl = document.getElementById('sidebar-auth-label');
+          if (authLbl) {
+            var uName = localStorage.getItem('smp_username');
+            authLbl.textContent = (localStorage.getItem('smp_access_token') && uName) ? uName : 'Login';
+          }
           document.querySelectorAll('[data-nav-href]').forEach(function (a) {
             var href = a.getAttribute('data-nav-href') || '/';
             var active = href === '/'

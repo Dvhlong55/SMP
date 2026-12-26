@@ -301,7 +301,23 @@ export default function ForumIsland() {
         <div style={{ minWidth: 0 }}>
           <div className="card" style={{ borderLeft: '3px solid var(--accent-gold)', marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
-              <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.38rem', margin: 0 }}>{activeThread.title}</h2>
+              <div>
+                <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.38rem', margin: 0 }}>{activeThread.title}</h2>
+                {(activeThread.category || activeThread.topic) && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                    {activeThread.category && (
+                      <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
+                        {activeThread.category}
+                      </span>
+                    )}
+                    {activeThread.topic && activeThread.topic !== activeThread.category && (
+                      <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
+                        {activeThread.topic}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
               <div style={{ display: 'inline-flex', gap: 6, flexShrink: 0 }}>
                 <button type="button" onClick={likeThread} title="Thích chủ đề" style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                   ♥ {activeThread.likes ?? 0}

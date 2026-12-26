@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BadgeAvatar } from '../lib/badgeIcons';
 
 const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
   ? ''
@@ -212,8 +213,8 @@ export default function ProfileIsland() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ width: 56, height: 56, borderRadius: '50%', border: '1.5px solid var(--accent-cyan)', background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', fontWeight: 700 }}>
-            {(username || 'S')[0].toUpperCase()}
+          <div style={{ width: 56, height: 56, borderRadius: '50%', border: '1.5px solid var(--accent-cyan)', background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', fontWeight: 700, overflow: 'hidden' }}>
+            <BadgeAvatar badgeId={avatarBadge || null} username={username || 'S'} size={56} />
           </div>
           <div>
             <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', margin: 0, color: 'var(--text-dark)' }}>
@@ -318,28 +319,56 @@ export default function ProfileIsland() {
                 </div>
               </div>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(52, minmax(8px, 1fr))', gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column', gap: 3, overflowX: 'auto', paddingBottom: 4 }}>
-              {Array.from({ length: 364 }).map((_, idx) => {
-                const d = new Date();
-                d.setDate(d.getDate() - (363 - idx));
-                const key = d.toISOString().slice(0, 10);
-                const cnt = stats.days[key] || 0;
-                const op = cnt === 0 ? 0.1 : cnt === 1 ? 0.35 : cnt <= 3 ? 0.65 : 1;
-                return (
-                  <span
-                    key={key}
-                    title={`${key}: ${cnt} hoạt động`}
-                    style={{ width: '100%', height: 10, borderRadius: 2, background: 'var(--accent-cyan)', opacity: op }}
-                  />
-                );
-              })}
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--text-muted)', paddingLeft: 24, marginBottom: 4 }}>
+              {['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'].map((m) => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'stretch' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', fontSize: '0.66rem', color: 'var(--text-muted)', padding: '2px 0', width: 18, flexShrink: 0 }}>
+                <span>T2</span>
+                <span>T4</span>
+                <span>T6</span>
+              </div>
+              <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(52, minmax(8px, 1fr))', gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column', gap: 3, overflowX: 'auto', paddingBottom: 4 }}>
+                {Array.from({ length: 364 }).map((_, idx) => {
+                  const d = new Date();
+                  d.setDate(d.getDate() - (363 - idx));
+                  const key = d.toISOString().slice(0, 10);
+                  const cnt = stats.days[key] || 0;
+                  const op = cnt === 0 ? 0.1 : cnt === 1 ? 0.35 : cnt <= 3 ? 0.65 : 1;
+                  return (
+                    <span
+                      key={key}
+                      title={`${key}: ${cnt} hoạt động`}
+                      style={{ width: '100%', height: 10, borderRadius: 2, background: 'var(--accent-cyan)', opacity: op }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 5, marginTop: 8, fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+              <span>Ít</span>
+              {[0.1, 0.3, 0.55, 0.8, 1].map((op) => (
+                <span key={op} style={{ width: 10, height: 10, borderRadius: 2, background: 'var(--accent-cyan)', opacity: op, display: 'inline-block' }} />
+              ))}
+              <span>Nhiều</span>
             </div>
           </div>
 
-          <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', marginBottom: 12 }}>Bài Viết Đã Lưu ({savedPosts.length})</h3>
-          {savedPosts.length === 0 ? (
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>Chưa có bài viết nào được lưu. Bấm biểu tượng ★ trên đầu mỗi bài viết để lưu lại.</p>
-          ) : (
+          <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.05rem', marginBottom: 12 }}>Lưu Trữ &amp; Khám Phá</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 22 }}>
+            <a href="/saved" style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)', display: 'block' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-dark)' }}>★ Bài Viết Đã Lưu ({savedPosts.length})</div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Xem lại các bài toán bạn đã đánh dấu</div>
+            </a>
+            <a href="/nonmath" style={{ padding: '14px 16px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)', display: 'block' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-dark)' }}>✦ Chuyên Mục Non Math</div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>Góc chia sẻ ngoài toán học của SMP</div>
+            </a>
+          </div>
+
+          {savedPosts.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {savedPosts.map((p) => (
                 <a key={p.id} href={p.url} style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.86rem' }}>

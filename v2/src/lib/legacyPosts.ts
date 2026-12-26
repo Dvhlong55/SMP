@@ -19,17 +19,24 @@ export interface LegacyPost {
 export function rewriteLegacyUrl(url: string): string {
   if (!url) return '/';
   let out = url.trim();
-  out = out.replace(/^\/home\.html/i, '/');
-  out = out.replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1');
-  out = out.replace(/^\/(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
+  out = out.replace(/^(?:\.\.\/|\.\/|\/)*home\.html/i, '/');
+  out = out.replace(/^(?:\.\.\/|\.\/|\/)*pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1');
+  out = out.replace(/^(?:\.\.\/|\.\/|\/)*(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
   return out;
 }
 
-export function rewriteHtmlLinks(html: string): string {
-  return html
-    .replace(/href="\/home\.html"/gi, 'href="/"')
-    .replace(/href="\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html([^"]*)"/gi, 'href="/$1$2"')
-    .replace(/href="\/(posts|challenges)\/([^"?#]+?)\.html([^"]*)"/gi, 'href="/$1/$2$3"');
+export function rewriteHtmlLinks(html: string, baseDir = '/'): string {
+  return html.replace(/href=(["'])([^"'#?]+\.html)([^"']*)\1/gi, (match, quote: string, rawHref: string, suffix: string) => {
+    if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(rawHref)) return match;
+    if (rawHref === '/demo.html' || rawHref.startsWith('/tools/')) return match;
+    let resolved = rawHref;
+    if (!rawHref.startsWith('/')) {
+      resolved = path.posix.normalize(path.posix.join(baseDir, rawHref));
+      if (!resolved.startsWith('/')) resolved = '/' + resolved;
+    }
+    const rewritten = rewriteLegacyUrl(resolved);
+    return `href=${quote}${rewritten}${suffix}${quote}`;
+  });
 }
 
 function walkHtml(dir: string, baseDir: string, out: string[] = []): string[] {
@@ -162,7 +169,7 @@ function loadFromDir(dirName: string): LegacyPost[] {
       youtubeUrl,
       extraCss,
       inlineStyle,
-      renderedHtml: rewriteHtmlLinks(body),
+      renderedHtml: rewriteHtmlLinks(body, path.posix.dirname(`/${dirName}/${slug}`)),
     });
   }
 
