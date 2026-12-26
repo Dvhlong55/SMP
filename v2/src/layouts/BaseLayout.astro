@@ -545,9 +545,13 @@ try {
           requestAnimationFrame(function () {
             var y = window.scrollY || 0;
             var tb = document.querySelector('.topbar');
-            if (tb) {
-              if (y <= 48 || y < lastY) tb.classList.remove('topbar-hidden');
-              else if (y - lastY > 10) tb.classList.add('topbar-hidden');
+            var mb = document.querySelector('.mobile-bottom-nav');
+            if (y <= 48 || y < lastY) {
+              if (tb) tb.classList.remove('topbar-hidden');
+              if (mb) mb.classList.remove('mobile-nav-hidden');
+            } else if (y - lastY > 10) {
+              if (tb) tb.classList.add('topbar-hidden');
+              if (mb) mb.classList.add('mobile-nav-hidden');
             }
             lastY = y; ticking = false;
           });
