@@ -260,6 +260,9 @@ export default function SmpStudio() {
   const [showSettings, setShowSettings] = useState(false);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
+  const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top'>('right');
+  const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
+  const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
@@ -2195,14 +2198,55 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* Dynamic Island Floating Pillar + Real Tool Dock */}
+      {/* Dynamic Island Floating Pillar + Real Tool Dock (Draggable + Morphs Top/Left/Right) */}
       {useDynamicIsland && (
-        <div className={`studio-dynamic-island ${islandExpanded ? 'expanded' : ''}`} role="toolbar" aria-label="Dynamic Island">
+        <div
+          className={`studio-dynamic-island dock-${islandDock} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
+          role="toolbar"
+          aria-label="Dynamic Island"
+          style={islandDragPos ? { left: islandDragPos.x, top: islandDragPos.y, right: 'auto', transform: 'translate(-50%, -50%)' } : undefined}
+        >
           <button
             type="button"
             className="studio-btn studio-icon-btn active"
-            title={islandExpanded ? 'Thu gọn Dynamic Island' : 'Mở Dynamic Island'}
-            onClick={() => setIslandExpanded((v) => !v)}
+            style={{ cursor: islandDragPos ? 'grabbing' : 'grab', touchAction: 'none' }}
+            title={islandExpanded ? 'Kéo để di chuyển · Chạm để thu gọn' : 'Kéo để di chuyển · Chạm để mở'}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              islandDragRef.current = { startX: e.clientX, startY: e.clientY, moved: false };
+            }}
+            onPointerMove={(e) => {
+              const st = islandDragRef.current;
+              if (!st) return;
+              if (!st.moved && Math.hypot(e.clientX - st.startX, e.clientY - st.startY) > 6) {
+                st.moved = true;
+              }
+              if (st.moved) {
+                const rect = shellRef.current?.getBoundingClientRect();
+                if (rect) {
+                  setIslandDragPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+                }
+              }
+            }}
+            onPointerUp={(e) => {
+              const st = islandDragRef.current;
+              islandDragRef.current = null;
+              if (!st) return;
+              if (st.moved) {
+                const rect = shellRef.current?.getBoundingClientRect();
+                if (rect) {
+                  const rx = e.clientX - rect.left;
+                  const ry = e.clientY - rect.top;
+                  if (ry < 110) setIslandDock('top');
+                  else if (rx < rect.width / 2) setIslandDock('left');
+                  else setIslandDock('right');
+                }
+                setIslandDragPos(null);
+                setIslandExpanded(true);
+              } else {
+                setIslandExpanded((v) => !v);
+              }
+            }}
           >
             {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
             {modeTab === 'diagram' && <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />}
@@ -2210,7 +2254,7 @@ export default function SmpStudio() {
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
           </button>
 
-          {islandExpanded && (
+          {islandExpanded && !islandDragPos && (
             <>
               <span className="studio-di-divider" />
               {/* Pillar Switchers (tap active pillar again to collapse) */}

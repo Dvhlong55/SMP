@@ -691,6 +691,36 @@ body.dark-mode .studio-geo-dd-item.active {
   margin: 2px 0;
   flex-shrink: 0;
 }
+.studio-dynamic-island.dock-top {
+  top: 12px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  flex-direction: row;
+  max-height: none;
+  max-width: 92%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 8px;
+}
+.studio-dynamic-island.dock-left {
+  left: 14px;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.studio-dynamic-island.dock-top .studio-di-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+}
+.studio-dynamic-island.dragging {
+  transition: none !important;
+  cursor: grabbing;
+  opacity: 0.92;
+  transform: none;
+}
 html.dark-mode .studio-di-divider,
 body.dark-mode .studio-di-divider {
   background: rgba(255, 255, 255, 0.18);
