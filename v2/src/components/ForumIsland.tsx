@@ -57,6 +57,9 @@ export default function ForumIsland() {
   const [newContent, setNewContent] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [copied, setCopied] = useState(false);
+  const [editingReplyId, setEditingReplyId] = useState<string | number | null>(null);
+  const [editingReplyText, setEditingReplyText] = useState('');
+  const currentUsername = typeof window !== 'undefined' ? (localStorage.getItem('smp_username') || '') : '';
 
   const load = async () => {
     setLoading(true);
@@ -151,6 +154,51 @@ export default function ForumIsland() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1400);
     }).catch(() => {});
+  };
+
+  const likeThread = async () => {
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk || !activeThread) { setStatusMsg('Vui lòng đăng nhập tại Hồ sơ để thích bài viết.'); return; }
+    const res = await fetch(`${API_BASE}/api/forum/threads/${activeThread.id}/like`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${tk}` },
+    }).catch(() => null);
+    if (res && res.ok) openThread(activeThread);
+  };
+
+  const likeReply = async (rid: string | number) => {
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk || !activeThread) { setStatusMsg('Vui lòng đăng nhập tại Hồ sơ để thích bình luận.'); return; }
+    const res = await fetch(`${API_BASE}/api/forum/threads/${activeThread.id}/replies/${rid}/like`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${tk}` },
+    }).catch(() => null);
+    if (res && res.ok) openThread(activeThread);
+  };
+
+  const saveEditReply = async (rid: string | number) => {
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk || !activeThread || !editingReplyText.trim()) return;
+    const res = await fetch(`${API_BASE}/api/forum/threads/${activeThread.id}/replies/${rid}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
+      body: JSON.stringify({ content: editingReplyText.trim() }),
+    }).catch(() => null);
+    if (res && res.ok) {
+      setEditingReplyId(null);
+      setEditingReplyText('');
+      openThread(activeThread);
+    }
+  };
+
+  const deleteReply = async (rid: string | number) => {
+    const tk = localStorage.getItem('smp_access_token');
+    if (!tk || !activeThread) return;
+    const res = await fetch(`${API_BASE}/api/forum/threads/${activeThread.id}/replies/${rid}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${tk}` },
+    }).catch(() => null);
+    if (res && res.ok) openThread(activeThread);
   };
 
   const filtered = threads.filter((t) => {
@@ -254,9 +302,14 @@ export default function ForumIsland() {
           <div className="card" style={{ borderLeft: '3px solid var(--accent-gold)', marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
               <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.38rem', margin: 0 }}>{activeThread.title}</h2>
-              <button type="button" onClick={copyShare} style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', fontSize: '0.74rem', color: 'var(--text-muted)', flexShrink: 0 }}>
-                {copied ? 'Đã copy' : 'Chia sẻ'}
-              </button>
+              <div style={{ display: 'inline-flex', gap: 6, flexShrink: 0 }}>
+                <button type="button" onClick={likeThread} title="Thích chủ đề" style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  ♥ {activeThread.likes ?? 0}
+                </button>
+                <button type="button" onClick={copyShare} style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  {copied ? 'Đã copy' : 'Chia sẻ'}
+                </button>
+              </div>
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 14, paddingBottom: 10, borderBottom: '1px dashed var(--border-light)' }}>
               <a href={`/user?u=${encodeURIComponent(activeThread.author_username || '')}`} style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>
@@ -283,6 +336,9 @@ export default function ForumIsland() {
                     {r.created_at && <span> · {r.created_at}</span>}
                   </div>
                   <div style={{ display: 'inline-flex', gap: 10, alignItems: 'center' }}>
+                    <button type="button" title="Thích" onClick={() => likeReply(r.id)} style={{ color: 'var(--text-muted)', fontSize: '0.76rem' }}>
+                      ♥ {r.likes ?? 0}
+                    </button>
                     <button
                       type="button"
                       title="Trả lời"
@@ -291,13 +347,33 @@ export default function ForumIsland() {
                     >
                       ↳ Trả lời
                     </button>
+                    {currentUsername && r.author_username === currentUsername && (
+                      <>
+                        <button type="button" onClick={() => { setEditingReplyId(r.id); setEditingReplyText(r.content || ''); }} style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>
+                          Sửa
+                        </button>
+                        <button type="button" onClick={() => deleteReply(r.id)} style={{ color: '#e74c3c', fontSize: '0.74rem' }}>
+                          Xóa
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
-                <div
-                  className="post-content"
-                  style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '1.1rem', lineHeight: 1.8 }}
-                  dangerouslySetInnerHTML={{ __html: renderMathAndLinks(r.content || '') }}
-                />
+                {editingReplyId === r.id ? (
+                  <div>
+                    <textarea rows={3} value={editingReplyText} onChange={(e) => setEditingReplyText(e.target.value)} style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem', marginBottom: 8 }} />
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button type="button" onClick={() => saveEditReply(r.id)} style={{ padding: '5px 12px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontSize: '0.76rem', fontWeight: 700 }}>Lưu</button>
+                      <button type="button" onClick={() => setEditingReplyId(null)} style={{ padding: '5px 10px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.76rem' }}>Hủy</button>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className="post-content"
+                    style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '1.1rem', lineHeight: 1.8 }}
+                    dangerouslySetInnerHTML={{ __html: renderMathAndLinks(r.content || '') }}
+                  />
+                )}
               </div>
             ))}
           </div>

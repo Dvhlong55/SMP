@@ -41,13 +41,16 @@ export default function ProfileIsland() {
   const [authMsg, setAuthMsg] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
 
-  // Public profile toggles
+  // Public profile toggles & badge avatar
   const [isPrivate, setIsPrivate] = useState(false);
   const [showStats, setShowStats] = useState(true);
   const [showStreak, setShowStreak] = useState(true);
   const [showThreads, setShowThreads] = useState(true);
   const [bio, setBio] = useState('');
+  const [avatarBadge, setAvatarBadge] = useState<string>('');
+  const [ownedBadges, setOwnedBadges] = useState<string[]>([]);
   const [pubMsg, setPubMsg] = useState('');
+  const [showPointsModal, setShowPointsModal] = useState(false);
 
   // Activity stats & 12-month heatmap
   const [stats, setStats] = useState({ points: 0, streak: 0, longest: 0, visits: 0, days: {} as Record<string, number> });
@@ -87,6 +90,8 @@ export default function ProfileIsland() {
           if (typeof d.show_streak === 'boolean') setShowStreak(d.show_streak);
           if (typeof d.show_threads === 'boolean') setShowThreads(d.show_threads);
           if (typeof d.bio === 'string') setBio(d.bio);
+          if (typeof d.avatar_badge === 'string') setAvatarBadge(d.avatar_badge);
+          if (Array.isArray(d.badges)) setOwnedBadges(d.badges);
         })
         .catch(() => {});
     }
@@ -157,6 +162,7 @@ export default function ProfileIsland() {
           show_streak: showStreak,
           show_threads: showThreads,
           bio: bio.slice(0, 140),
+          avatar_badge: avatarBadge || null,
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -284,10 +290,34 @@ export default function ProfileIsland() {
 
           {/* 12-Month Activity Heatmap */}
           <div style={{ marginBottom: 28, paddingBottom: 22, borderBottom: '1px solid var(--border-light)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
               <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{stats.visits} lượt truy cập trong 12 tháng qua</span>
-              <a href="/ranking" style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)' }}>Bảng xếp hạng →</a>
+              <div style={{ display: 'inline-flex', gap: 14, alignItems: 'center' }}>
+                <button type="button" onClick={() => setShowPointsModal(true)} style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)' }}>
+                  Hệ thống điểm ?
+                </button>
+                <a href="/ranking" style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)' }}>Bảng xếp hạng →</a>
+              </div>
             </div>
+            {showPointsModal && (
+              <div
+                onClick={(e) => { if (e.target === e.currentTarget) setShowPointsModal(false); }}
+                style={{ position: 'fixed', inset: 0, zIndex: 99999, background: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+              >
+                <div style={{ width: '100%', maxWidth: 460, background: 'var(--card-bg)', border: '1px solid var(--border-light)', borderRadius: 12, padding: '22px 24px', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                    <strong style={{ fontSize: '0.96rem' }}>Hệ thống điểm đóng góp SMP</strong>
+                    <button type="button" onClick={() => setShowPointsModal(false)} style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>✕</button>
+                  </div>
+                  <ul style={{ paddingLeft: 18, fontSize: '0.82rem', lineHeight: 1.85, color: 'var(--text-dark)' }}>
+                    <li>Đăng chủ đề mới trên Diễn đàn Toán học: <b>+5 điểm</b></li>
+                    <li>Lời giải được duyệt chính thức: <b>+10 điểm</b> (tối thiểu, tùy độ khó bài)</li>
+                    <li>Bình luận thảo luận &amp; duy trì chuỗi ngày hoạt động liên tục</li>
+                    <li>Xếp hạng Ranking ưu tiên <b>Điểm cao hơn</b>, bằng điểm sẽ xét <b>Chuỗi ngày dài hơn</b>.</li>
+                  </ul>
+                </div>
+              </div>
+            )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(52, minmax(8px, 1fr))', gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column', gap: 3, overflowX: 'auto', paddingBottom: 4 }}>
               {Array.from({ length: 364 }).map((_, idx) => {
                 const d = new Date();
@@ -325,6 +355,31 @@ export default function ProfileIsland() {
       {/* TAB 2: PUBLIC PROFILE SETTINGS */}
       {tab === 'public' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 520 }}>
+          {ownedBadges.length > 0 && (
+            <div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 8 }}>Ảnh đại diện huy hiệu</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => setAvatarBadge('')}
+                  style={{ padding: '6px 12px', borderRadius: 8, fontSize: '0.78rem', border: !avatarBadge ? '1.5px solid var(--accent-cyan)' : '1px solid var(--border-light)', color: !avatarBadge ? 'var(--accent-cyan)' : 'var(--text-dark)' }}
+                >
+                  Chữ cái mặc định
+                </button>
+                {ownedBadges.map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => setAvatarBadge(b)}
+                    style={{ padding: '6px 12px', borderRadius: 8, fontSize: '0.78rem', border: avatarBadge === b ? '1.5px solid var(--accent-cyan)' : '1px solid var(--border-light)', color: avatarBadge === b ? 'var(--accent-cyan)' : 'var(--text-dark)' }}
+                  >
+                    {b}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div>
             <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 6 }}>Giới thiệu ngắn (tối đa 2 dòng)</label>
             <textarea

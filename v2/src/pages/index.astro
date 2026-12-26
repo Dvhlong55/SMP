@@ -158,7 +158,7 @@ import LeftCategoryRail from '../components/LeftCategoryRail.astro';
                       </label>
                       <div class="mailbox-file-names" id="file-names"></div>
                     </div>
-                    <button type="button" class="mailbox-send-btn" id="sol-send-btn" title="Gửi lời giải" style="padding: 8px 12px;">
+                    <button type="button" class="mailbox-send-btn" id="sol-send-btn" onclick="window.sendSolution && window.sendSolution()" title="Gửi lời giải" style="padding: 8px 12px;">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
                     </button>
                   </div>
@@ -267,14 +267,6 @@ import LeftCategoryRail from '../components/LeftCategoryRail.astro';
       fileInp?.addEventListener('change', function () {
         if (fileNames) fileNames.textContent = Array.from(fileInp.files || []).map(function (f) { return f.name; }).join(', ');
       });
-      sendBtn?.addEventListener('click', function () {
-        var content = (document.getElementById('sol-content')?.value || '').trim();
-        if (!content) {
-          if (statusMsg) { statusMsg.style.display = 'block'; statusMsg.style.color = '#e74c3c'; statusMsg.textContent = 'Vui lòng nhập lời giải trước khi gửi.'; }
-          return;
-        }
-        if (statusMsg) { statusMsg.style.display = 'block'; statusMsg.style.color = 'var(--accent-cyan)'; statusMsg.textContent = 'Đã ghi nhận bản nháp lời giải (đăng nhập tài khoản để gửi trực tiếp về SMP).'; }
-      });
     }
 
     window.runSmpManimLogo = runSmpManimLogo;
@@ -282,4 +274,5 @@ import LeftCategoryRail from '../components/LeftCategoryRail.astro';
     bootHomeMailbox();
     document.addEventListener('astro:page-load', function () { runSmpManimLogo(); bootHomeMailbox(); });
   </script>
+  <script is:inline src="/core/js/mailbox.js?v=2"></script>
 </BaseLayout>
