@@ -25,13 +25,18 @@ const subHref = post.subcategoryFilter
 <BaseLayout title={`${post.title} — SMP`} extraCss={allCss}>
   {post.inlineStyle && <style is:inline set:html={post.inlineStyle}></style>}
 
-  <!-- Exact Main Floating Exit Focus Mode Button -->
+  <!-- Exact Main Floating Exit Focus Mode Button (hidden unless body.focus-mode) -->
+  <style is:inline>
+    #exit-focus-btn { display: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; align-items: center; justify-content: center; }
+    body.focus-mode #exit-focus-btn { display: inline-flex !important; }
+    #exit-focus-btn svg { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    #exit-focus-btn:hover svg { transform: rotate(180deg); }
+  </style>
   <button
     type="button"
     id="exit-focus-btn"
     title="Thoát chế độ tập trung"
     aria-label="Thoát tập trung"
-    style="width:38px;height:38px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;"
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
   </button>
@@ -283,6 +288,10 @@ const subHref = post.subcategoryFilter
       }
       function bootPostExtras() {
         loadOnce('/core/js/mailbox.js');
+        if (document.getElementById('vmo-kpi-box')) {
+          if (typeof window.smpBootVmoAnalytics === 'function') window.smpBootVmoAnalytics();
+          else loadOnce('/core/js/vmo-analytics.js');
+        }
         if (!document.getElementById('smp-comments-container') && !document.getElementById('smp-comments-wrapper')) return;
         if (typeof window.initSmpComments === 'function') {
           window.initSmpComments();
