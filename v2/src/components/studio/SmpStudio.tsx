@@ -817,7 +817,7 @@ export default function SmpStudio() {
     // Live Ghost Geometry Preview + Magnetic Snap Halo (GeoGebra-style feedback!)
     const hoverRaw = geoHoverPtRef.current;
     if (tool.startsWith('geo-') && hoverRaw) {
-      const snapPtId = hitTestGeoPoint(hoverRaw, evaluatedGeo, 18 / camera.zoom);
+      const snapPtId = hitTestGeoPoint(hoverRaw, evaluatedGeo, 20 / camera.zoom);
       const snapPt = snapPtId ? evaluatedGeo.get(snapPtId) : null;
       const hover = snapPt && snapPt.kind === 'point' ? { x: snapPt.x, y: snapPt.y } : hoverRaw;
 
@@ -935,8 +935,8 @@ export default function SmpStudio() {
   const handleGeoClick = useCallback(
     (worldPt: Point2D) => {
       const geoTool = tool as GeoTool;
-      const hitPtId = hitTestGeoPoint(worldPt, evaluatedGeo, 16 / camera.zoom);
-      const hitCurveId = hitTestGeoCurve(worldPt, evaluatedGeo, 12 / camera.zoom);
+      const hitPtId = hitTestGeoPoint(worldPt, evaluatedGeo, 20 / camera.zoom);
+      const hitCurveId = hitTestGeoCurve(worldPt, evaluatedGeo, 14 / camera.zoom);
 
       if (geoTool === 'geo-delete') {
         const targetId = hitPtId || hitCurveId;
