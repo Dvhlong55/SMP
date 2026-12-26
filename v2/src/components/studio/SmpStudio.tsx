@@ -298,6 +298,7 @@ export default function SmpStudio() {
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
+  const [diFlyout, setDiFlyout] = useState<string | null>(null);
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top'>('right');
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
@@ -2347,13 +2348,47 @@ export default function SmpStudio() {
               {/* Context-Sensitive Real Tools */}
               {modeTab === 'ink' && (
                 <>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'fountain' ? 'active' : ''}`} title="Bút máy (P)" onClick={() => setTool('fountain')}><Icon d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'ballpoint' ? 'active' : ''}`} title="Bút bi" onClick={() => setTool('ballpoint')}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'highlighter' ? 'active' : ''}`} title="Bút dạ quang" onClick={() => setTool('highlighter')}><Icon d="m9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy nét (E)" onClick={() => setTool('eraser')}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso (L)" onClick={() => setTool('lasso')}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' ? 'active' : ''}`} title="Bàn tay kéo trang (H)" onClick={() => setTool('pan')}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
+                  {([
+                    { id: 'fountain', title: 'Bút máy', icon: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' },
+                    { id: 'ballpoint', title: 'Bút bi', icon: 'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' },
+                    { id: 'highlighter', title: 'Dạ quang', icon: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4' },
+                  ] as const).map((pen) => (
+                    <div key={pen.id} className="studio-di-anchor">
+                      <button
+                        type="button"
+                        className={`studio-btn studio-icon-btn ${tool === pen.id ? 'active' : ''}`}
+                        title={`${pen.title} (bấm lại để chỉnh nét & màu)`}
+                        onClick={() => {
+                          if (tool === pen.id) setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
+                          else { setTool(pen.id); setDiFlyout(null); }
+                        }}
+                      >
+                        <Icon d={pen.icon} size={15} />
+                      </button>
+                      {diFlyout === `pen-${pen.id}` && (
+                        <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
+                          <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7 }}>{pen.title}</div>
+                          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', padding: '2px 0' }}>
+                            {(pen.id === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
+                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 18, height: 18, borderRadius: '50%', background: sw, border: color === sw ? '2px solid #0ea5e9' : '1px solid rgba(128,128,128,0.35)', cursor: 'pointer', padding: 0 }} />
+                            ))}
+                          </div>
+                          <input type="range" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
+                          <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                            <button type="button" className={`studio-btn ${activeLayer === 'clean' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('clean')}>Chính</button>
+                            <button type="button" className={`studio-btn ${activeLayer === 'draft' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('draft')}>Nháp</button>
+                            <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
+                              <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy nét" onClick={() => { setTool('eraser'); setDiFlyout(null); }}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' ? 'active' : ''}`} title="Bàn tay kéo trang" onClick={() => { setTool('pan'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
                 </>
               )}
 
@@ -2370,15 +2405,82 @@ export default function SmpStudio() {
 
               {modeTab === 'geo' && (
                 <>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-point' ? 'active' : ''}`} title="Điểm" onClick={() => setTool('geo-point')}><Icon d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-segment' ? 'active' : ''}`} title="Đoạn thẳng" onClick={() => setTool('geo-segment')}><Icon d="M4 20 20 4" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-line' ? 'active' : ''}`} title="Đường thẳng" onClick={() => setTool('geo-line')}><Icon d="M2 22 22 2" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-circle' ? 'active' : ''}`} title="Đường tròn" onClick={() => setTool('geo-circle')}><Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-midpoint' ? 'active' : ''}`} title="Trung điểm" onClick={() => setTool('geo-midpoint')}><Icon d="M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-perp' ? 'active' : ''}`} title="Vuông góc" onClick={() => setTool('geo-perp')}><Icon d="M12 3v18M4 18h16M12 14h4v4" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-parallel' ? 'active' : ''}`} title="Song song" onClick={() => setTool('geo-parallel')}><Icon d="M4 17 18 3M6 21 20 7" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-intersect' ? 'active' : ''}`} title="Giao điểm" onClick={() => setTool('geo-intersect')}><Icon d="M4 20 20 4M4 4l16 16" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-delete' ? 'active' : ''}`} title="Xóa đối tượng" onClick={() => setTool('geo-delete')}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={15} /></button>
+                  {([
+                    {
+                      gid: 'pts',
+                      title: 'Điểm',
+                      icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+                      items: [
+                        { t: 'geo-point', label: 'Điểm tự do', icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+                        { t: 'geo-midpoint', label: 'Trung điểm', icon: 'M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+                        { t: 'geo-intersect', label: 'Giao điểm', icon: 'M4 20 20 4M4 4l16 16' },
+                      ],
+                    },
+                    {
+                      gid: 'lines',
+                      title: 'Đường thẳng',
+                      icon: 'M4 20 20 4',
+                      items: [
+                        { t: 'geo-segment', label: 'Đoạn thẳng', icon: 'M4 20 20 4' },
+                        { t: 'geo-line', label: 'Đường thẳng', icon: 'M2 22 22 2' },
+                        { t: 'geo-perp', label: 'Vuông góc', icon: 'M12 3v18M4 18h16M12 14h4v4' },
+                        { t: 'geo-parallel', label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
+                        { t: 'geo-bisector', label: 'Trung trực', icon: 'M4 18h16M12 3v15' },
+                      ],
+                    },
+                    {
+                      gid: 'circles',
+                      title: 'Đường tròn',
+                      icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0',
+                      items: [
+                        { t: 'geo-circle', label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
+                        { t: 'geo-circumcircle', label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
+                        { t: 'geo-incircle', label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                      ],
+                    },
+                    {
+                      gid: 'centers',
+                      title: 'Tâm tam giác',
+                      icon: 'M12 3l9 16H3z',
+                      items: [
+                        { t: 'geo-orthocenter', label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
+                        { t: 'geo-centroid', label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                      ],
+                    },
+                  ] as const).map((grp) => {
+                    const isGroupActive = grp.items.some((i) => i.t === tool);
+                    return (
+                      <div key={grp.gid} className="studio-di-anchor">
+                        <button
+                          type="button"
+                          className={`studio-btn studio-icon-btn ${isGroupActive ? 'active' : ''}`}
+                          title={grp.title}
+                          onClick={() => setDiFlyout((f) => (f === grp.gid ? null : grp.gid))}
+                        >
+                          <Icon d={grp.icon} size={15} />
+                        </button>
+                        {diFlyout === grp.gid && (
+                          <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
+                            <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>{grp.title}</div>
+                            {grp.items.map((it) => (
+                              <button
+                                key={it.t}
+                                type="button"
+                                className={`studio-geo-dd-item ${tool === it.t ? 'active' : ''}`}
+                                style={{ justifyContent: 'flex-start', gap: 8 }}
+                                onClick={() => { setTool(it.t); setDiFlyout(null); }}
+                              >
+                                <Icon d={it.icon} size={14} />
+                                <span>{it.label}</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-delete' ? 'active' : ''}`} title="Xóa đối tượng" onClick={() => { setTool('geo-delete'); setDiFlyout(null); }}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo điểm" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
                 </>
               )}
 

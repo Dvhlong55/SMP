@@ -672,9 +672,7 @@ body.dark-mode .studio-geo-dd-item.active {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  max-height: 84%;
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow: visible;
   padding: 7px 6px;
   border-radius: 999px;
   background: var(--card-bg, rgba(255, 255, 255, 0.95));
@@ -682,6 +680,44 @@ body.dark-mode .studio-geo-dd-item.active {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(10px);
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.studio-di-flyout {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 196px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+}
+.studio-dynamic-island.dock-right .studio-di-flyout {
+  right: calc(100% + 10px);
+  left: auto;
+}
+.studio-dynamic-island.dock-left .studio-di-flyout {
+  left: calc(100% + 10px);
+  right: auto;
+}
+html.dark-mode .studio-di-flyout,
+body.dark-mode .studio-di-flyout {
+  background: #14181a;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  color: #e2e8f0;
+}
+.studio-di-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .studio-dynamic-island .studio-icon-btn {
   border-radius: 50% !important;
