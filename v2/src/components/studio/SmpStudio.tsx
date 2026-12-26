@@ -352,9 +352,10 @@ export default function SmpStudio() {
     | null
   >(null);
 
-  // Multi-touch pinch-zoom tracker
+  // Multi-touch pinch-zoom & 2/3-finger tap Undo/Redo tracker
   const activePointersRef = useRef<Map<number, Point2D>>(new Map());
   const pinchStartRef = useRef<{ dist: number; mid: Point2D; cam: CameraState } | null>(null);
+  const touchTapRef = useRef<{ startTime: number; maxTouches: number } | null>(null);
 
   const evaluatedGeo = useMemo(() => evaluateGeoScene(doc.geoObjects), [doc.geoObjects]);
 
@@ -1083,9 +1084,12 @@ export default function SmpStudio() {
     if (showDiPillars) setShowDiPillars(false);
     if (diFlyout) setDiFlyout(null);
 
-    // Track ONLY touch pointers for pinch-zoom so palm touch NEVER cancels an active Apple Pencil stroke!
+    // Track ONLY touch pointers for pinch-zoom & 2/3-finger tap Undo/Redo
     if (e.pointerType === 'touch') {
       activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const sz = activePointersRef.current.size;
+      if (sz === 1) touchTapRef.current = { startTime: performance.now(), maxTouches: 1 };
+      else if (touchTapRef.current && sz > touchTapRef.current.maxTouches) touchTapRef.current.maxTouches = sz;
     }
 
     // 2-finger pinch zoom start (ONLY when NOT actively writing with Apple Pencil)
@@ -1471,6 +1475,19 @@ export default function SmpStudio() {
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     activePointersRef.current.delete(e.pointerId);
+    if (e.pointerType === 'touch' && activePointersRef.current.size === 0 && touchTapRef.current) {
+      const { startTime, maxTouches } = touchTapRef.current;
+      touchTapRef.current = null;
+      if (performance.now() - startTime < 260) {
+        if (maxTouches === 2) {
+          handleUndo();
+          window.smpToast?.('↶ Hoàn tác', 'info');
+        } else if (maxTouches === 3) {
+          handleRedo();
+          window.smpToast?.('↷ Làm lại', 'info');
+        }
+      }
+    }
     if (activePointersRef.current.size < 2) {
       pinchStartRef.current = null;
     }
