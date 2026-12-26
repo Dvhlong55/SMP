@@ -14,6 +14,7 @@ import {
 import {
   evaluateGeoScene,
   hitTestGeoCurve,
+  hitTestGeoLabel,
   hitTestGeoPoint,
   nextPointLabel,
   renderGeoScene,
@@ -344,6 +345,7 @@ export default function SmpStudio() {
     | { kind: 'pan'; startScreen: Point2D; startCam: CameraState }
     | { kind: 'diagram'; id: string; startWorld: Point2D; origX: number; origY: number }
     | { kind: 'geoPoint'; id: string }
+    | { kind: 'geoLabel'; id: string; ptX: number; ptY: number }
     | { kind: 'math'; id: string; startScreen: Point2D; origX: number; origY: number }
     | null
   >(null);
@@ -737,8 +739,14 @@ export default function SmpStudio() {
       renderDiagramElement(ctx, el, doc.diagrams, el.id === selectedDiagramId);
     }
 
-    // Layer 3: GeoGebra Dynamic Geometry
-    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds);
+    // Layer 3: GeoGebra Dynamic Geometry (with draggable label offsets)
+    const labelOffsets = new Map<string, { dx: number; dy: number }>();
+    for (const o of doc.geoObjects) {
+      if ('labelDx' in o || 'labelDy' in o) {
+        labelOffsets.set(o.id, { dx: o.labelDx ?? 8, dy: o.labelDy ?? -6 });
+      }
+    }
+    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets);
 
     ctx.restore();
   }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft]);
@@ -1147,6 +1155,17 @@ export default function SmpStudio() {
       setLassoStrokeIds([]);
       setLassoPillPos(null);
 
+      // 0. Check geometry point label first (allow dragging A, B, C labels around the point!)
+      const hitLbl = hitTestGeoLabel(worldPt, evaluatedGeo, 16 / camera.zoom);
+      if (hitLbl) {
+        const g = evaluatedGeo.get(hitLbl);
+        if (g && g.kind === 'point') {
+          historyRef.current.push(snapshotOf(doc));
+          dragStateRef.current = { kind: 'geoLabel', id: hitLbl, ptX: g.x, ptY: g.y };
+          return;
+        }
+      }
+
       // 1. Check GeoGebra free point first (highest priority for 60fps geometry drag)
       const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 15 / camera.zoom);
       if (hitGeoPt) {
@@ -1291,6 +1310,17 @@ export default function SmpStudio() {
           ...prev,
           geoObjects: prev.geoObjects.map((o) =>
             o.id === drag.id && o.kind === 'freePoint' ? { ...o, x: worldPt.x, y: worldPt.y } : o
+          ),
+        }));
+        return;
+      }
+      if (drag.kind === 'geoLabel') {
+        const dx = worldPt.x - drag.ptX;
+        const dy = worldPt.y - drag.ptY;
+        setDoc((prev) => ({
+          ...prev,
+          geoObjects: prev.geoObjects.map((o) =>
+            o.id === drag.id ? { ...o, labelDx: dx, labelDy: dy } : o
           ),
         }));
         return;
