@@ -278,6 +278,7 @@ export default function SmpStudio() {
   const [historyTick, setHistoryTick] = useState(0);
 
   const activeStrokeRef = useRef<InkStroke | null>(null);
+  const predictedPtRef = useRef<Point2D | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const lassoPolyRef = useRef<Point2D[]>([]);
   const activeDiagramRef = useRef<DiagramElement | null>(null);
@@ -718,7 +719,57 @@ export default function SmpStudio() {
 
     const isDark = document.body.classList.contains('dark-mode');
     if (activeStrokeRef.current) {
-      renderInkStroke(ctx, activeStrokeRef.current, isDark);
+      const s = activeStrokeRef.current;
+      // Fast O(1)-style Incremental Live Stroke while dragging;
+      // perfect-freehand runs once on pointerup for calligraphic finish!
+      if (s.snapped) {
+        renderInkStroke(ctx, s, isDark);
+      } else if (s.points.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = s.color;
+        ctx.globalAlpha = s.tool === 'highlighter' ? 0.34 : 1;
+        ctx.globalCompositeOperation = s.tool === 'highlighter' ? (isDark ? 'screen' : 'multiply') : 'source-over';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const baseW = s.tool === 'highlighter' ? s.size * 3.5 : Math.max(1.2, s.size * 0.78);
+        const pts = s.points;
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[i - 1];
+          const p1 = pts[i];
+          const pr = p1.pressure || 0.5;
+          ctx.lineWidth =
+            s.tool === 'fountain'
+              ? Math.max(0.8, baseW * (0.45 + pr * 0.95))
+              : s.tool === 'ballpoint'
+              ? Math.max(0.9, baseW * (0.82 + pr * 0.36))
+              : baseW;
+          ctx.beginPath();
+          if (i === 1) {
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+          } else {
+            const pm = pts[i - 2];
+            const mx0 = (pm.x + p0.x) * 0.5;
+            const my0 = (pm.y + p0.y) * 0.5;
+            const mx1 = (p0.x + p1.x) * 0.5;
+            const my1 = (p0.y + p1.y) * 0.5;
+            ctx.moveTo(mx0, my0);
+            ctx.quadraticCurveTo(p0.x, p0.y, mx1, my1);
+          }
+          ctx.stroke();
+        }
+        // Predicted nib bridge for ultra-low-latency Apple Pencil feel
+        const pred = predictedPtRef.current;
+        if (pred) {
+          const last = pts[pts.length - 1];
+          ctx.lineWidth = baseW * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(pred.x, pred.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
     }
 
     if (activeDiagramRef.current) {
@@ -1160,6 +1211,16 @@ export default function SmpStudio() {
         }
       }
 
+      // Capture predicted nib point (Safari/Chrome Apple Pencil low-latency prediction)
+      const predList =
+        typeof nativeEv.getPredictedEvents === 'function' ? nativeEv.getPredictedEvents() : [];
+      if (predList.length > 0) {
+        const lastPred = predList[predList.length - 1];
+        predictedPtRef.current = screenToWorld(lastPred.clientX, lastPred.clientY);
+      } else {
+        predictedPtRef.current = null;
+      }
+
       // Reset Hold-to-Shape timer (420ms stillness snaps freehand line/circle/polygon)
       if (activeStrokeRef.current.snapped) {
         activeStrokeRef.current.snapped = undefined;
@@ -1231,6 +1292,7 @@ export default function SmpStudio() {
     if (activeStrokeRef.current) {
       const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink') };
       activeStrokeRef.current = null;
+      predictedPtRef.current = null;
       setIsActivelyDrawing(false);
       renderActiveLayer();
       commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, finalStroke] }));
