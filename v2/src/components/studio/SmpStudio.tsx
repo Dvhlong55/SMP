@@ -2717,6 +2717,119 @@ export default function SmpStudio() {
 
       </div>
 
+      {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: islandDock === 'bottom' ? 68 : 14,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 65,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 4,
+          padding: '4px 8px',
+          borderRadius: 999,
+          background: 'var(--card-bg, rgba(255,255,255,0.94))',
+          border: '1px solid var(--border-light, rgba(0,0,0,0.14))',
+          boxShadow: '0 8px 22px rgba(0,0,0,0.14)',
+          fontFamily: 'JetBrains Mono, monospace',
+          fontSize: '0.74rem',
+        }}
+      >
+        <button
+          type="button"
+          className="studio-btn studio-icon-btn"
+          style={{ width: 24, height: 24, fontSize: '0.9rem' }}
+          disabled={(doc.activePageIndex || 0) <= 0}
+          title="Trang trước"
+          onClick={() => {
+            const pages = doc.pages && doc.pages.length > 0 ? [...doc.pages] : [{
+              id: uid('pg'), bgImageDataUrl: doc.bgImageDataUrl, strokes: doc.strokes, diagrams: doc.diagrams, geoObjects: doc.geoObjects, mathBlocks: doc.mathBlocks,
+            }];
+            const cur = doc.activePageIndex || 0;
+            if (cur <= 0) return;
+            pages[cur] = { ...pages[cur], bgImageDataUrl: doc.bgImageDataUrl, strokes: doc.strokes, diagrams: doc.diagrams, geoObjects: doc.geoObjects, mathBlocks: doc.mathBlocks };
+            const prevIdx = cur - 1;
+            const target = pages[prevIdx];
+            invalidateStrokeCache();
+            setDoc({
+              ...doc,
+              pages,
+              activePageIndex: prevIdx,
+              bgImageDataUrl: target.bgImageDataUrl,
+              strokes: target.strokes || [],
+              diagrams: target.diagrams || [],
+              geoObjects: target.geoObjects || [],
+              mathBlocks: target.mathBlocks || [],
+            });
+          }}
+        >
+          ‹
+        </button>
+        <span style={{ padding: '0 6px', userSelect: 'none', minWidth: 42, textAlign: 'center' }}>
+          {(doc.activePageIndex || 0) + 1} / {doc.pages?.length || 1}
+        </span>
+        <button
+          type="button"
+          className="studio-btn studio-icon-btn"
+          style={{ width: 24, height: 24, fontSize: '0.9rem' }}
+          disabled={(doc.activePageIndex || 0) >= (doc.pages?.length || 1) - 1}
+          title="Trang sau"
+          onClick={() => {
+            const pages = doc.pages && doc.pages.length > 0 ? [...doc.pages] : [];
+            const cur = doc.activePageIndex || 0;
+            if (cur >= pages.length - 1) return;
+            pages[cur] = { ...pages[cur], bgImageDataUrl: doc.bgImageDataUrl, strokes: doc.strokes, diagrams: doc.diagrams, geoObjects: doc.geoObjects, mathBlocks: doc.mathBlocks };
+            const nextIdx = cur + 1;
+            const target = pages[nextIdx];
+            invalidateStrokeCache();
+            setDoc({
+              ...doc,
+              pages,
+              activePageIndex: nextIdx,
+              bgImageDataUrl: target.bgImageDataUrl,
+              strokes: target.strokes || [],
+              diagrams: target.diagrams || [],
+              geoObjects: target.geoObjects || [],
+              mathBlocks: target.mathBlocks || [],
+            });
+          }}
+        >
+          ›
+        </button>
+        <span style={{ width: 1, height: 14, background: 'rgba(128,128,128,0.28)', margin: '0 2px' }} />
+        <button
+          type="button"
+          className="studio-btn studio-icon-btn"
+          style={{ width: 24, height: 24, fontSize: '0.9rem' }}
+          title="Thêm trang mới vào cuốn sổ này"
+          onClick={() => {
+            const pages = doc.pages && doc.pages.length > 0 ? [...doc.pages] : [{
+              id: uid('pg'), bgImageDataUrl: doc.bgImageDataUrl, strokes: doc.strokes, diagrams: doc.diagrams, geoObjects: doc.geoObjects, mathBlocks: doc.mathBlocks,
+            }];
+            const cur = doc.activePageIndex || 0;
+            pages[cur] = { ...pages[cur], bgImageDataUrl: doc.bgImageDataUrl, strokes: doc.strokes, diagrams: doc.diagrams, geoObjects: doc.geoObjects, mathBlocks: doc.mathBlocks };
+            const newPage = { id: uid('pg'), bgImageDataUrl: undefined, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] };
+            pages.push(newPage);
+            const nextIdx = pages.length - 1;
+            invalidateStrokeCache();
+            setDoc({
+              ...doc,
+              pages,
+              activePageIndex: nextIdx,
+              bgImageDataUrl: undefined,
+              strokes: [],
+              diagrams: [],
+              geoObjects: [],
+              mathBlocks: [],
+            });
+          }}
+        >
+          +
+        </button>
+      </div>
+
       {/* Settings Popover (replaces old bottom floating dock) */}
       {showSettings && (
         <div className="studio-settings-popover" role="dialog" aria-label="Cài đặt SMP Studio">
