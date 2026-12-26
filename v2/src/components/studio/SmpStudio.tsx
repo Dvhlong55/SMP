@@ -1163,11 +1163,29 @@ export default function SmpStudio() {
       return;
     }
 
-    // Eraser (stroke-level erase)
+    // Universal Eraser (deletes ink strokes, diagram elements, OR geometry objects!)
     if (tool === 'eraser') {
-      const hit = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
-      if (hit) {
-        commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hit.id) }));
+      const hitStroke = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
+      if (hitStroke) {
+        commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hitStroke.id) }));
+        return;
+      }
+      const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 15 / camera.zoom);
+      const hitGeoCv = hitGeoPt ? null : hitTestGeoCurve(worldPt, evaluatedGeo, 12 / camera.zoom);
+      const geoTarget = hitGeoPt || hitGeoCv;
+      if (geoTarget) {
+        commitScene((prev) => ({
+          ...prev,
+          geoObjects: prev.geoObjects.filter((obj) => obj.id !== geoTarget && !Object.values(obj).includes(geoTarget)),
+        }));
+        return;
+      }
+      for (let i = doc.diagrams.length - 1; i >= 0; i--) {
+        if (hitTestDiagram(worldPt, doc.diagrams[i], doc.diagrams)) {
+          const delId = doc.diagrams[i].id;
+          commitScene((prev) => ({ ...prev, diagrams: prev.diagrams.filter((d) => d.id !== delId) }));
+          return;
+        }
       }
       return;
     }
@@ -2389,10 +2407,6 @@ export default function SmpStudio() {
                       )}
                     </div>
                   ))}
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy nét" onClick={() => { setTool('eraser'); setDiFlyout(null); }}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' ? 'active' : ''}`} title="Bàn tay kéo trang" onClick={() => { setTool('pan'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
                 </>
               )}
 
@@ -2403,7 +2417,6 @@ export default function SmpStudio() {
                   <button type="button" className={`studio-btn studio-icon-btn ${tool === 'diamond' ? 'active' : ''}`} title="Hình thoi" onClick={() => setTool('diamond')}><Icon d="M12 2 22 12 12 22 2 12z" size={15} /></button>
                   <button type="button" className={`studio-btn studio-icon-btn ${tool === 'arrow' ? 'active' : ''}`} title="Mũi tên" onClick={() => setTool('arrow')}><Icon d="M5 12h14M13 6l6 6-6 6" size={15} /></button>
                   <button type="button" className={`studio-btn studio-icon-btn ${tool === 'node' ? 'active' : ''}`} title="Đỉnh đồ thị" onClick={() => setTool('node')}><Icon d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Di chuyển (V)" onClick={() => setTool('select')}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
                 </>
               )}
 
@@ -2483,8 +2496,6 @@ export default function SmpStudio() {
                       </div>
                     );
                   })}
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'geo-delete' ? 'active' : ''}`} title="Xóa đối tượng" onClick={() => { setTool('geo-delete'); setDiFlyout(null); }}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={15} /></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`} title="Chọn / Kéo điểm" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="m4 4 7 17 2.5-7L21 11.5 4 4z" size={15} /></button>
                 </>
               )}
 
