@@ -2213,6 +2213,29 @@ export default function SmpStudio() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onDoubleClick={(e) => {
+            const worldPt = screenToWorld(e.clientX, e.clientY);
+            const curLabelOffsets = new Map<string, { dx: number; dy: number }>();
+            for (const o of doc.geoObjects) {
+              if ('labelDx' in o || 'labelDy' in o) {
+                curLabelOffsets.set(o.id, { dx: o.labelDx ?? 8, dy: o.labelDy ?? -6 });
+              }
+            }
+            const targetId =
+              hitTestGeoLabel(worldPt, evaluatedGeo, 22 / camera.zoom, curLabelOffsets) ||
+              hitTestGeoPoint(worldPt, evaluatedGeo, 18 / camera.zoom);
+            if (!targetId) return;
+            const g = evaluatedGeo.get(targetId);
+            if (!g || g.kind !== 'point') return;
+            const nextLabel = window.prompt('Đổi tên điểm:', g.label)?.trim();
+            if (!nextLabel || nextLabel === g.label) return;
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: prev.geoObjects.map((o) =>
+                o.id === targetId && 'label' in o ? { ...o, label: nextLabel } : o
+              ),
+            }));
+          }}
         />
 
         {/* Layer 4: World-Synced MathLive & Theorem Blocks */}
