@@ -782,10 +782,13 @@ export default function SmpStudio() {
   }, [renderStaticCanvas]);
 
   useEffect(() => {
-    const onResize = () => renderStaticCanvas();
+    const onResize = () => {
+      setCamera((c) => clampCamera(c));
+      renderStaticCanvas();
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
-  }, [renderStaticCanvas]);
+  }, [renderStaticCanvas, clampCamera]);
 
   // ── Active Stroke Canvas Renderer (120Hz Low-Latency) ──
   const renderActiveLayer = useCallback(() => {
