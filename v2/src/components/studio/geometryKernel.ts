@@ -361,11 +361,17 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
   return null;
 }
 
-export function hitTestGeoLabel(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 16): string | null {
+export function hitTestGeoLabel(
+  pt: Point2D,
+  evaluated: Map<string, EvaluatedGeo>,
+  radius = 20,
+  labelOffsets?: Map<string, { dx: number; dy: number }>
+): string | null {
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point' || !geo.label) continue;
-    const lx = geo.x + 8;
-    const ly = geo.y - 6;
+    const off = labelOffsets?.get(id);
+    const lx = geo.x + (off?.dx ?? 8);
+    const ly = geo.y + (off?.dy ?? -6);
     if (Math.hypot(pt.x - (lx + 6), pt.y - (ly - 7)) <= radius) return id;
   }
   return null;
@@ -434,11 +440,11 @@ export function renderGeoScene(
 
     ctx.save();
     ctx.beginPath();
-    ctx.arc(geo.x, geo.y, isSel ? 6 : 4.2, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? '#0ea5e9' : geo.isFree ? '#0284c7' : '#dc2626';
+    ctx.arc(geo.x, geo.y, isSel ? 6 : 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = isSel ? '#0ea5e9' : '#ffffff';
     ctx.fill();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isSel ? '#0284c7' : '#111827';
     ctx.stroke();
 
     // Smart label offset (supports user drag repositioning!)

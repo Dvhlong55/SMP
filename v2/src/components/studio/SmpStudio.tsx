@@ -1119,7 +1119,13 @@ export default function SmpStudio() {
       setLassoPillPos(null);
 
       // 0. Check geometry point label first (allow dragging A, B, C labels around the point!)
-      const hitLbl = hitTestGeoLabel(worldPt, evaluatedGeo, 16 / camera.zoom);
+      const curLabelOffsets = new Map<string, { dx: number; dy: number }>();
+      for (const o of doc.geoObjects) {
+        if ('labelDx' in o || 'labelDy' in o) {
+          curLabelOffsets.set(o.id, { dx: o.labelDx ?? 8, dy: o.labelDy ?? -6 });
+        }
+      }
+      const hitLbl = hitTestGeoLabel(worldPt, evaluatedGeo, 20 / camera.zoom, curLabelOffsets);
       if (hitLbl) {
         const g = evaluatedGeo.get(hitLbl);
         if (g && g.kind === 'point') {
