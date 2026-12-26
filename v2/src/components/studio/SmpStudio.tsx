@@ -520,6 +520,21 @@ export default function SmpStudio() {
           setLassoStrokeIds([]);
           setLassoPillPos(null);
         }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') {
+        try {
+          const raw = localStorage.getItem('smp_studio_clipboard');
+          if (!raw) return;
+          const data = JSON.parse(raw) as { strokes?: InkStroke[] };
+          if (!data.strokes?.length) return;
+          e.preventDefault();
+          const clones = data.strokes.map((s) => ({
+            ...s,
+            id: uid('ink'),
+            points: s.points.map((p) => ({ ...p, x: p.x + 28, y: p.y + 28 })),
+          }));
+          commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, ...clones] }));
+          window.smpToast?.(`Đã dán ${clones.length} nét từ trang trước`, 'success');
+        } catch {}
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
         e.preventDefault();
         if (selectedGeoIds.length > 0) {
@@ -2484,6 +2499,7 @@ export default function SmpStudio() {
                           : undefined,
                       };
                     });
+                  try { localStorage.setItem('smp_studio_clipboard', JSON.stringify({ strokes: clones })); } catch {}
                   return { ...prev, strokes: [...prev.strokes, ...clones] };
                 });
                 setLassoStrokeIds(newIds);
