@@ -1148,7 +1148,7 @@ export default function SmpStudio() {
         const wp = screenToWorld(ev.clientX, ev.clientY);
         const pts = activeStrokeRef.current.points;
         const last = pts[pts.length - 1];
-        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 1.2) {
+        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 0.4) {
           pts.push({
             x: wp.x,
             y: wp.y,
@@ -1174,7 +1174,7 @@ export default function SmpStudio() {
         }
       }, 420);
 
-      renderActiveLayer();
+      requestAnimationFrame(() => renderActiveLayer());
     }
   };
 

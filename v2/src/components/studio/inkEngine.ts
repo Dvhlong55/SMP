@@ -17,13 +17,14 @@ export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
   if (tool === 'fountain') {
     return {
       size,
-      thinning: 0.62,
-      smoothing: 0.58,
-      streamline: 0.45,
+      thinning: 0.48,
+      smoothing: 0.65,
+      streamline: 0.35,
       simulatePressure: false,
       easing: (t) => t,
-      start: { taper: size * 1.4, cap: true },
-      end: { taper: size * 1.6, cap: true },
+      start: { taper: size * 0.9, cap: true },
+      end: { taper: size * 1.1, cap: true },
+      last: true,
     };
   }
   if (tool === 'highlighter') {
@@ -31,21 +32,23 @@ export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
       size: size * 3.8,
       thinning: 0.04,
       smoothing: 0.72,
-      streamline: 0.65,
+      streamline: 0.55,
       simulatePressure: false,
       start: { cap: false, taper: 0 },
       end: { cap: false, taper: 0 },
+      last: true,
     };
   }
-  // ballpoint
+  // ballpoint — tuned for crisp math writing & Vietnamese diacritics
   return {
     size,
-    thinning: 0.22,
-    smoothing: 0.55,
-    streamline: 0.5,
+    thinning: 0.14,
+    smoothing: 0.62,
+    streamline: 0.3,
     simulatePressure: false,
     start: { cap: true, taper: 0 },
     end: { cap: true, taper: 0 },
+    last: true,
   };
 }
 
