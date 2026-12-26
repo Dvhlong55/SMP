@@ -20,7 +20,8 @@
     <!-- SMP Shared Styles -->
     <link class="theme-link" rel="stylesheet" href="/core/css/shared.css?v=99">
     <!-- Tool Specific CSS -->
-    <link rel="stylesheet" href="/tools/latex-quick-viewer/viewer.css?v=11">
+    <link rel="stylesheet" href="/tools/latex-quick-viewer/extension/katex/katex.min.css">
+    <link rel="stylesheet" href="/tools/latex-quick-viewer/viewer.css?v=12">
     <link rel="icon" type="image/png" href="/core/image/favicon.png">
 </head>
 <body>
@@ -48,6 +49,42 @@
                             LaTeX Quick Viewer
                         </h1>
                     </div>
+
+                    <!-- Hai nhánh chính giống các thẻ bên Phiêu lưu -->
+                    <div class="lqv-main-tabs fade-up" role="tablist" aria-label="Chế độ LaTeX Quick Viewer">
+                        <button type="button" class="lqv-main-tab active" data-tab="translate" role="tab" aria-selected="true" onclick="switchMainTab('translate')">Dịch bình luận</button>
+                        <button type="button" class="lqv-main-tab" data-tab="download" role="tab" aria-selected="false" onclick="switchMainTab('download')">Tải xuống</button>
+                    </div>
+
+                    <!-- NHÁNH 1: DỊCH BÌNH LUẬN TRỰC TIẾP (2 KHUNG) -->
+                    <section class="lqv-main-panel active fade-up" id="lqv-panel-translate" role="tabpanel">
+                        <div class="lqv-workspace">
+                            <div class="lqv-pane">
+                                <div class="lqv-pane-header">
+                                    <span class="lqv-pane-title">Bình luận gốc</span>
+                                    <div class="lqv-pane-actions">
+                                        <button type="button" class="lqv-mini-btn" onclick="loadSampleComment()">Thử mẫu</button>
+                                        <button type="button" class="lqv-mini-btn" onclick="clearTranslator()">Xóa</button>
+                                    </div>
+                                </div>
+                                <textarea id="lqv-input" class="lqv-textarea" spellcheck="false" placeholder="Gõ hoặc dán bình luận toán học thô vào đây..."></textarea>
+                            </div>
+                            <div class="lqv-pane">
+                                <div class="lqv-pane-header">
+                                    <span class="lqv-pane-title">Bản dịch chuẩn</span>
+                                    <div class="lqv-pane-actions">
+                                        <button type="button" class="lqv-mini-btn" id="lqv-copy-btn" onclick="copyTranslatedLatex()">Sao chép TeX</button>
+                                    </div>
+                                </div>
+                                <div id="lqv-preview" class="lqv-preview">
+                                    <span class="lqv-placeholder">Kết quả biên dịch KaTeX sẽ hiển thị ngay tại đây...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- NHÁNH 2: TẢI XUỐNG & VÍ DỤ -->
+                    <div class="lqv-main-panel" id="lqv-panel-download" role="tabpanel">
 
                     <!-- Khối Cài Đặt Tiện Ích -->
                     <div class="extension-install-card fade-up">
@@ -132,6 +169,8 @@ Bổ đề biên của nghiệm: Nếu z là nghiệm của P(x) thì |z|&lt;1+M
                         </div>
                     </section>
 
+                    </div> <!-- /#lqv-panel-download -->
+
                 </div>
             </div>
 
@@ -204,7 +243,10 @@ Bổ đề biên của nghiệm: Nếu z là nghiệm của P(x) thì |z|&lt;1+M
     <script src="/core/js/layout.js?v=100"></script>
     <script src="/core/js/shared.js?v=51"></script>
 
-    <!-- Tool Client Script -->
-    <script src="/tools/latex-quick-viewer/viewer.js?v=10"></script>
+    <!-- Tool Client Script (KaTeX + Normalizer + Rust/WASM v2.0) -->
+    <script src="/tools/latex-quick-viewer/extension/katex/katex.min.js"></script>
+    <script src="/tools/latex-quick-viewer/extension/katex/contrib/auto-render.min.js"></script>
+    <script src="/tools/latex-quick-viewer/normalizer.js?v=2"></script>
+    <script src="/tools/latex-quick-viewer/viewer.js?v=12"></script>
 </body>
 </html>
