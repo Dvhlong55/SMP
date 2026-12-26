@@ -264,6 +264,19 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
   --font-mono: 'JetBrains Mono', monospace;
 }
 
+/* Ensure Forum reaction picker works smoothly on both desktop hover & mobile left-aligned bar */
+.post-card { overflow: visible !important; }
+@media (hover: hover) {
+  .smp-react-wrap:hover .smp-reaction-picker { display: inline-flex !important; }
+}
+@media (max-width: 768px) {
+  .smp-reaction-picker {
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+  }
+}
+
 /* Theme-aware SMP monogram logo (Light group vs Dark group) */
 .smp-brand-logo-dark { display: none; }
 .smp-brand-logo-light { display: block; }
