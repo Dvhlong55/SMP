@@ -194,7 +194,10 @@ try {
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <a href="/vetoi" style="color: var(--accent-cyan); font-family:'JetBrains Mono',monospace; font-size: 1.85rem; font-weight: 700; letter-spacing: 2.5px; line-height: 1; flex-shrink:0; text-decoration:none; transition:opacity 0.2s; margin-right: 10px;" title="Về Tôi">SMP</a>
+          <a href="/vetoi" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; transition: opacity 0.2s, transform 0.2s; margin-right: 12px;" title="Về Tôi" aria-label="SMP — Về Tôi">
+            <img src="/core/image/smp-logo-light.png" alt="SMP" class="smp-brand-logo-light" style="height: 30px; width: auto; object-fit: contain;" />
+            <img src="/core/image/smp-logo-dark.png" alt="SMP" class="smp-brand-logo-dark" style="height: 30px; width: auto; object-fit: contain;" />
+          </a>
 
           <nav class="topbar-nav" style="flex: 1; justify-content: flex-start;">
             <a href="/" class:list={['topbar-nav-btn', { active: pathNow === '/' }]} data-nav-href="/" title="Trang chủ">
