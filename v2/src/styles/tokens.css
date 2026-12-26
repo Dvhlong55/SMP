@@ -146,7 +146,49 @@ html.smp-math-bg-on main {
 /* Exact mobile bottom nav rules from layout.js */
 .mobile-bottom-nav { display: none; }
 @media (max-width: 768px) {
-  .topbar-sidebar-toggle, .sidebar, #smp-fb-fab { display: none !important; }
+  .topbar-sidebar-toggle,
+  .topbar-nav,
+  .sidebar,
+  #smp-fb-fab,
+  .custom-cursor {
+    display: none !important;
+  }
+  .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 56px !important;
+    padding: 0 14px !important;
+    z-index: 1000 !important;
+  }
+  .main-wrapper {
+    padding-top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 86px !important;
+  }
+  #notif-dropdown {
+    position: fixed !important;
+    top: 58px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .topbar-forum-btn svg,
+  #notif-toggle-btn svg,
+  .topbar-controls button svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .hero-header > div:last-child {
+    width: 100% !important;
+    margin-right: 0 !important;
+    justify-content: center !important;
+  }
+  #smp-logo-canvas {
+    height: 68px !important;
+  }
   .mobile-bottom-nav {
     display: flex;
     position: fixed;
