@@ -864,28 +864,44 @@ export default function SmpStudio() {
         ctx.stroke();
         ctx.restore();
       } else {
-        const snapCurveId = hitTestGeoCurve(hoverRaw, evaluatedGeo, 14 / camera.zoom);
-        if (snapCurveId) {
-          const cg = evaluatedGeo.get(snapCurveId);
-          ctx.save();
-          ctx.strokeStyle = 'rgba(14, 165, 233, 0.55)';
-          ctx.lineWidth = 4.5 / camera.zoom;
-          ctx.lineCap = 'round';
-          if (cg?.kind === 'segment') {
-            ctx.beginPath();
-            ctx.moveTo(cg.a.x, cg.a.y);
-            ctx.lineTo(cg.b.x, cg.b.y);
-            ctx.stroke();
-          } else if (cg?.kind === 'line') {
-            ctx.beginPath();
-            ctx.moveTo(cg.p.x - cg.dx * 2000, cg.p.y - cg.dy * 2000);
-            ctx.lineTo(cg.p.x + cg.dx * 2000, cg.p.y + cg.dy * 2000);
-            ctx.stroke();
-          } else if (cg?.kind === 'circle') {
-            ctx.beginPath();
-            ctx.arc(cg.cx, cg.cy, cg.r, 0, Math.PI * 2);
-            ctx.stroke();
+        const tol = 16 / camera.zoom;
+        let hitCount = 0;
+        for (const [, cg] of evaluatedGeo.entries()) {
+          if (cg.kind === 'point') continue;
+          let d = Infinity;
+          if (cg.kind === 'segment') {
+            const dx = cg.b.x - cg.a.x;
+            const dy = cg.b.y - cg.a.y;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq > 1) {
+              const t = Math.max(0, Math.min(1, ((hoverRaw.x - cg.a.x) * dx + (hoverRaw.y - cg.a.y) * dy) / lenSq));
+              d = Math.hypot(hoverRaw.x - (cg.a.x + t * dx), hoverRaw.y - (cg.a.y + t * dy));
+            }
+          } else if (cg.kind === 'line') {
+            d = Math.abs((hoverRaw.x - cg.p.x) * -cg.dy + (hoverRaw.y - cg.p.y) * cg.dx);
+          } else if (cg.kind === 'circle') {
+            d = Math.abs(Math.hypot(hoverRaw.x - cg.cx, hoverRaw.y - cg.cy) - cg.r);
           }
+          if (d <= tol) {
+            hitCount++;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(14, 165, 233, 0.55)';
+            ctx.lineWidth = 4.5 / camera.zoom;
+            ctx.lineCap = 'round';
+            if (cg.kind === 'segment') {
+              ctx.beginPath(); ctx.moveTo(cg.a.x, cg.a.y); ctx.lineTo(cg.b.x, cg.b.y); ctx.stroke();
+            } else if (cg.kind === 'line') {
+              ctx.beginPath(); ctx.moveTo(cg.p.x - cg.dx * 2000, cg.p.y - cg.dy * 2000); ctx.lineTo(cg.p.x + cg.dx * 2000, cg.p.y + cg.dy * 2000); ctx.stroke();
+            } else if (cg.kind === 'circle') {
+              ctx.beginPath(); ctx.arc(cg.cx, cg.cy, cg.r, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+        if (hitCount >= 2) {
+          ctx.save();
+          ctx.fillStyle = '#0ea5e9';
+          ctx.beginPath(); ctx.arc(hoverRaw.x, hoverRaw.y, 5.5 / camera.zoom, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
       }
