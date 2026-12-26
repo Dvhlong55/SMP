@@ -229,6 +229,8 @@ export default function SmpStudio() {
   const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
   const [trashNotebooks, setTrashNotebooks] = useState<StudioMeta[]>([]);
   const [showTrashTab, setShowTrashTab] = useState(false);
+  const [nbSearch, setNbSearch] = useState('');
+  const [nbFolderFilter, setNbFolderFilter] = useState<string>('ALL');
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
@@ -2186,7 +2188,73 @@ export default function SmpStudio() {
               </div>
 
               {!showTrashTab ? (
-                notebooks.map((nb) => (
+                <>
+                  {/* Quick Search & Folder Filter (P1: find any note in < 10s) */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%' }}>
+                    <input
+                      type="text"
+                      className="studio-math-raw"
+                      style={{ minHeight: 32, height: 32, padding: '4px 10px', fontSize: '0.8rem' }}
+                      placeholder="Tìm theo tên, thư mục hoặc #thẻ..."
+                      value={nbSearch}
+                      onChange={(e) => setNbSearch(e.target.value)}
+                    />
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                      {['ALL', 'Hình học', 'Số học', 'Đại số', 'Tổ hợp'].map((f) => (
+                        <button
+                          key={f}
+                          type="button"
+                          className={`studio-btn ${nbFolderFilter === f ? 'active' : ''}`}
+                          style={{ height: 24, padding: '0 8px', fontSize: '0.72rem' }}
+                          onClick={() => setNbFolderFilter(f)}
+                        >
+                          {f === 'ALL' ? 'Tất cả' : f}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Active notebook folder & tag quick-edit */}
+                  <div style={{ display: 'flex', gap: 6, width: '100%', alignItems: 'center', fontSize: '0.74rem' }}>
+                    <select
+                      value={doc.folder || ''}
+                      onChange={(e) => setDoc((prev) => ({ ...prev, folder: e.target.value }))}
+                      style={{ height: 26, borderRadius: 6, border: '1px solid var(--border-color)', background: 'var(--bg-main)', color: 'var(--text-main)', padding: '0 6px', fontSize: '0.74rem' }}
+                      title="Chọn thư mục cho sổ hiện tại"
+                    >
+                      <option value="">Không thư mục</option>
+                      <option value="Hình học">Hình học</option>
+                      <option value="Số học">Số học</option>
+                      <option value="Đại số">Đại số</option>
+                      <option value="Tổ hợp">Tổ hợp</option>
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="Thẻ: LTE, method (cách dấu phẩy)"
+                      value={(doc.tags || []).join(', ')}
+                      onChange={(e) => {
+                        const tags = e.target.value
+                          .split(',')
+                          .map((t) => t.trim().replace(/^#/, ''))
+                          .filter(Boolean);
+                        setDoc((prev) => ({ ...prev, tags }));
+                      }}
+                      style={{ flex: 1, height: 26, borderRadius: 6, border: '1px solid var(--border-color)', background: 'var(--bg-main)', color: 'var(--text-main)', padding: '0 8px', fontSize: '0.74rem' }}
+                    />
+                  </div>
+
+                  {notebooks
+                    .filter((nb) => {
+                      if (nbFolderFilter !== 'ALL' && (nb.folder || '') !== nbFolderFilter) return false;
+                      const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
+                      if (!q) return true;
+                      return (
+                        nb.title.toLowerCase().includes(q) ||
+                        (nb.folder || '').toLowerCase().includes(q) ||
+                        (nb.tags || []).some((t) => t.toLowerCase().includes(q))
+                      );
+                    })
+                    .map((nb) => (
                   <div
                     key={nb.id}
                     className={`studio-notebook-row ${nb.id === doc.id ? 'active' : ''}`}
@@ -2203,7 +2271,9 @@ export default function SmpStudio() {
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                        Cập nhật: {new Date(nb.updatedAt).toLocaleString('vi-VN')}
+                        {nb.folder ? `${nb.folder} · ` : ''}
+                        {(nb.tags || []).length > 0 ? `${(nb.tags || []).map((t) => `#${t}`).join(' ')} · ` : ''}
+                        {new Date(nb.updatedAt).toLocaleString('vi-VN')}
                       </div>
                     </div>
                     {notebooks.length > 1 && (
@@ -2228,7 +2298,8 @@ export default function SmpStudio() {
                       </button>
                     )}
                   </div>
-                ))
+                ))}
+                </>
               ) : trashNotebooks.length === 0 ? (
                 <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                   Thùng rác đang trống.

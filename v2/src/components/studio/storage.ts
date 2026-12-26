@@ -86,6 +86,7 @@ export async function listDocuments(): Promise<StudioMeta[]> {
         updatedAt: d.updatedAt,
         status: d.status || 'thinking',
         tags: d.tags || [],
+        folder: d.folder || '',
         sourcePost: d.sourcePost,
       }))
       .sort((a, b) => b.updatedAt - a.updatedAt);
@@ -107,6 +108,7 @@ export async function listTrashDocuments(): Promise<StudioMeta[]> {
         deletedAt: d.deletedAt,
         status: d.status || 'thinking',
         tags: d.tags || [],
+        folder: d.folder || '',
         sourcePost: d.sourcePost,
       }))
       .sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));

@@ -144,6 +144,7 @@ export interface StudioDocument {
   paperStyle: PaperStyle;
   status?: StudyStatus;
   tags?: string[];
+  folder?: string;
   sourcePost?: { title: string; url: string };
   deletedAt?: number;
   strokes: InkStroke[];
@@ -165,6 +166,7 @@ export interface StudioMeta {
   updatedAt: number;
   status?: StudyStatus;
   tags?: string[];
+  folder?: string;
   sourcePost?: { title: string; url: string };
   deletedAt?: number;
 }
