@@ -2036,7 +2036,7 @@ export default function SmpStudio() {
       const buf = await file.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: buf }).promise;
       const baseName = file.name.replace(/\.pdf$/i, '') || 'PDF';
-      let firstDoc: StudioDocument | null = null;
+      const pdfPages: import('./types').StudioPage[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const vp = page.getViewport({ scale: 1.5 });
@@ -2046,23 +2046,31 @@ export default function SmpStudio() {
         const cctx = cv.getContext('2d');
         if (!cctx) continue;
         await page.render({ canvas: cv, canvasContext: cctx, viewport: vp }).promise;
-        const pageDoc = createEmptyDocument(`${baseName} — Trang ${i}`);
-        pageDoc.folder = baseName;
-        pageDoc.paperStyle = 'blank';
-        pageDoc.bgImageDataUrl = cv.toDataURL('image/jpeg', 0.88);
-        await saveDocument(pageDoc);
-        if (!firstDoc) firstDoc = pageDoc;
+        pdfPages.push({
+          id: uid('pg'),
+          bgImageDataUrl: cv.toDataURL('image/jpeg', 0.88),
+          strokes: [],
+          diagrams: [],
+          geoObjects: [],
+          mathBlocks: [],
+        });
       }
-      if (!folders.includes(baseName)) saveFolders([...folders, baseName]);
-      setOpenFolders((prev) => ({ ...prev, [baseName]: true }));
+      if (pdfPages.length === 0) {
+        window.smpToast?.('File PDF không có trang hợp lệ.', 'error');
+        return;
+      }
+      const nbDoc = createEmptyDocument(baseName);
+      nbDoc.paperStyle = 'blank';
+      nbDoc.pages = pdfPages;
+      nbDoc.activePageIndex = 0;
+      nbDoc.bgImageDataUrl = pdfPages[0].bgImageDataUrl;
+      await saveDocument(nbDoc);
       setNotebooks(await listDocuments());
-      if (firstDoc) {
-        invalidateStrokeCache();
-        historyRef.current.clear();
-        setDoc(firstDoc);
-        setShowNotebooksModal(false);
-      }
-      window.smpToast?.(`Đã nhập ${pdf.numPages} trang PDF vào thư mục "${baseName}"!`, 'success');
+      invalidateStrokeCache();
+      historyRef.current.clear();
+      setDoc(nbDoc);
+      setShowNotebooksModal(false);
+      window.smpToast?.(`Đã nhập "${baseName}" (${pdfPages.length} trang trong 1 sổ)!`, 'success');
     } catch (err) {
       console.warn('[SMP Studio] PDF import error:', err);
       window.smpToast?.('Không thể đọc file PDF này.', 'error');
