@@ -466,8 +466,14 @@ export function renderGeoScene(
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = isSel ? '#0ea5e9' : geo.dashed ? 'rgba(17, 24, 39, 0.7)' : '#111827';
-    ctx.lineWidth = isSel ? 2.6 : geo.dashed ? 1.55 : 1.9;
+    ctx.strokeStyle = isSel
+      ? '#0ea5e9'
+      : geo.dashed
+      ? 'rgba(17, 24, 39, 0.65)'
+      : geo.kind === 'circle'
+      ? 'rgba(17, 24, 39, 0.82)'
+      : '#111827';
+    ctx.lineWidth = isSel ? 2.4 : geo.dashed ? 1.2 : geo.kind === 'circle' ? 1.25 : 1.55;
     if (geo.dashed) ctx.setLineDash([6, 5]);
 
     if (geo.kind === 'segment') {
