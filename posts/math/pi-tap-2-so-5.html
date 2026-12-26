@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,11 +105,12 @@
 
         <!-- Bài P171 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P171</span> Cho $I$ là tâm đường tròn nội tiếp tam giác không cân $ABC$. Kí hiệu $\Omega$ là đường tròn ngoại tiếp tam giác $ABC$. Gọi $M$ là trung điểm cung $\widehat{BAC}$ của $\Omega$. Đường thẳng $MI$ cắt đường tròn ngoại tiếp tam giác $BIC$ tại $N$. Đường thẳng $AI$ cắt $\Omega$ tại điểm thứ hai $D$ (khác $A$). Đường thẳng đi qua $I$ và vuông góc với $AD$ cắt $BC$ tại $K$. Chứng minh rằng đường thẳng $KN$ tiếp xúc với đường tròn ngoại tiếp tam giác $BIC$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P171</span></h3>
+            <p>Cho $I$ là tâm đường tròn nội tiếp tam giác không cân $ABC$. Kí hiệu $\Omega$ là đường tròn ngoại tiếp tam giác $ABC$. Gọi $M$ là trung điểm cung $\widehat{BAC}$ của $\Omega$. Đường thẳng $MI$ cắt đường tròn ngoại tiếp tam giác $BIC$ tại $N$. Đường thẳng $AI$ cắt $\Omega$ tại điểm thứ hai $D$ (khác $A$). Đường thẳng đi qua $I$ và vuông góc với $AD$ cắt $BC$ tại $K$. Chứng minh rằng đường thẳng $KN$ tiếp xúc với đường tròn ngoại tiếp tam giác $BIC$.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất tâm đường tròn ngoại tiếp $\triangle BIC$:</strong></p>
                     <p>Theo bổ đề quen thuộc về tâm đường tròn bàng tiếp, giao điểm thứ hai $D$ của phân giác trong $AI$ với $\Omega$ chính là tâm của đường tròn ngoại tiếp $\triangle BIC$, với bán kính $R_{BIC} = DB = DC = DI$.</p>
@@ -180,14 +131,15 @@
 
         <!-- Bài P172 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P172</span> Đặt</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P172</span></h3>
+            <p>Đặt</p>
             <p style="text-align: center; overflow-x: auto;">$$P = \sqrt{1 + \frac{2}{2^2}} + \sqrt{1 + \frac{2}{3^2}} + \dots + \sqrt{1 + \frac{2}{2018^2}}.$$</p>
             <p>Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$2017.49 < P < 2018.$$</p>
             <span class="pi-author">Bài thi MYTS* 2018, Vòng 2</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Sử dụng bất đẳng thức căn bậc hai:</strong></p>
                     <p>Với mọi $k \ge 2$, ta có:
@@ -212,12 +164,13 @@
 
         <!-- Bài P173 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P173</span> Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P173</span></h3>
+            <p>Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$(7a^2 - 14ab + 8b^2)^2 = a^3b.$$</p>
             <span class="pi-author">Lê Hoa (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xét dấu và tính chia hết:</strong></p>
                     <p>Vế trái là bình phương nên $a^3b \ge 0 \implies ab \ge 0$.</p>
@@ -240,14 +193,15 @@
 
         <!-- Bài P174 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P174</span> Cho đa giác lồi $P$. Bạn Diệp muốn ghi vào mỗi đỉnh của $P$ một số nguyên dương sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P174</span></h3>
+            <p>Cho đa giác lồi $P$. Bạn Diệp muốn ghi vào mỗi đỉnh của $P$ một số nguyên dương sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
             <p>1/ Trong các số được ghi, có ít nhất một số chẵn;</p>
             <p>2/ Tổng của 3 số được ghi ở 3 đỉnh liên tiếp tùy ý là một số lẻ.</p>
             <p>Chứng minh rằng bạn Diệp có thể thực hiện được ý muốn của mình khi và chỉ khi số đỉnh của $P$ chia hết cho 3.</p>
             <span class="pi-author">Bài thi MYTS 2018, Vòng 2</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát tính chẵn lẻ theo chu kỳ:</strong></p>
                     <p>Gọi số đỉnh là $n$. Đánh số các số tại các đỉnh theo vòng tròn là $x_1, x_2, \dots, x_n$ (với $x_{n+k} = x_k$).</p>
@@ -279,11 +233,12 @@
 
         <!-- Bài P175 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P175</span> Cho tam giác $ABC$. Trên cạnh $BC$, lấy điểm $D$ tùy ý, không trùng với $B$ và $C$. Trên đoạn thẳng $AD$, lấy hai điểm phân biệt $P, Q$ tùy ý, không trùng với $A$ và $D$. Gọi $K, L, E, F$ tương ứng là giao điểm của các cặp đường thẳng $AC$ và $BP$, $AB$ và $CP$, $AC$ và $BQ$, $AB$ và $CQ$. Giả sử $KL \parallel EF$, hãy tìm tất cả các giá trị có thể của tỉ số $BD : DC$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P175</span></h3>
+            <p>Cho tam giác $ABC$. Trên cạnh $BC$, lấy điểm $D$ tùy ý, không trùng với $B$ và $C$. Trên đoạn thẳng $AD$, lấy hai điểm phân biệt $P, Q$ tùy ý, không trùng với $A$ và $D$. Gọi $K, L, E, F$ tương ứng là giao điểm của các cặp đường thẳng $AC$ và $BP$, $AB$ và $CP$, $AC$ và $BQ$, $AB$ và $CQ$. Giả sử $KL \parallel EF$, hãy tìm tất cả các giá trị có thể của tỉ số $BD : DC$.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận dạng giao điểm liên hợp điều hoà:</strong></p>
                     <p>Xét tam giác $ABC$ với điểm $P \in AD$. Ba đường thẳng $AD, BP, CP$ đồng quy tại $P$.</p>
@@ -305,7 +260,8 @@
 
         <!-- Bài P176 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P176</span> Cho hai đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P176</span></h3>
+            <p>Cho hai đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x) = x^3 - 4x^2 + 39x - 46 \quad \text{và} \quad Q(x) = x^3 + 3x^2 + 4x - 3.$$</p>
             <p>a) Chứng minh rằng cả hai đa thức đã cho đều có duy nhất nghiệm thực.</p>
             <p>b) Kí hiệu $\alpha$ và $\beta$ tương ứng là nghiệm thực của $P(x)$ và $Q(x)$. Chứng minh rằng</p>
@@ -314,7 +270,7 @@
             <span class="pi-author">Lê Phúc Lữ (TP. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Câu a — Tính đơn điệu của hai đa thức:</strong></p>
                     <p>Xét đạo hàm của $P(x)$:
@@ -341,13 +297,14 @@
 
         <!-- Bài P177 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P177</span> Tìm tất cả các cặp số thực $(a, b)$ có tính chất: Trong mặt phẳng tọa độ Đề các $Oxy$, parabol</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P177</span></h3>
+            <p>Tìm tất cả các cặp số thực $(a, b)$ có tính chất: Trong mặt phẳng tọa độ Đề các $Oxy$, parabol</p>
             <p style="text-align: center; overflow-x: auto;">$$y = x^2 - 2bx + a + 1$$</p>
             <p>cắt trục $Ox$ tại hai điểm phân biệt, gọi là $A, B$, và cắt trục $Oy$ tại một điểm, gọi là $C$, không trùng với $O$, sao cho điểm $(a, b)$ là tâm đường tròn ngoại tiếp tam giác $ABC$.</p>
             <span class="pi-author">Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tìm toạ độ các giao điểm:</strong></p>
                     <ul>
@@ -374,13 +331,14 @@
 
         <!-- Bài P178 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P178</span> Tìm tất cả các đa thức $P(x, y)$ với hệ số thực, có bậc không vượt quá 2018 và</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P178</span></h3>
+            <p>Tìm tất cả các đa thức $P(x, y)$ với hệ số thực, có bậc không vượt quá 2018 và</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x, y) = \frac{x}{1+y},$$</p>
             <p>với mọi số nguyên dương $x, y$ mà $x + y \le 2020$.</p>
             <span class="pi-author">Navid Safaei (CH Iran)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Quy về đa thức đồng nhất:</strong></p>
                     <p>Xét đa thức hai biến:
@@ -405,13 +363,14 @@
 
         <!-- Bài P179 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P179</span> Cho số nguyên $k \ge 2$. Giả sử $\overline{a_0a_1\dots a_n}$ là biểu diễn thập phân của số $65^k$. Chứng minh rằng đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P179</span></h3>
+            <p>Cho số nguyên $k \ge 2$. Giả sử $\overline{a_0a_1\dots a_n}$ là biểu diễn thập phân của số $65^k$. Chứng minh rằng đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x) = a_0 x^n + a_1 x^{n-1} + \dots + a_{n-1} x + a_n$$</p>
             <p>không có nghiệm hữu tỉ.</p>
             <span class="pi-author">Lưu Thanh Hà (Kiên Giang) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất các chữ số của $65^k$:</strong></p>
                     <p>Số $N = 65^k = (5 \times 13)^k$.</p>
@@ -433,7 +392,8 @@
 
         <!-- Bài P180 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P180</span> Trong không gian, cho $n$ điểm đôi một phân biệt và không có 4 điểm nào đồng phẳng ($n$ là số nguyên lớn hơn 2). Biết rằng, có thể nối một số cặp điểm (trong $n$ điểm đó) bởi các đoạn thẳng, sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P180</span></h3>
+            <p>Trong không gian, cho $n$ điểm đôi một phân biệt và không có 4 điểm nào đồng phẳng ($n$ là số nguyên lớn hơn 2). Biết rằng, có thể nối một số cặp điểm (trong $n$ điểm đó) bởi các đoạn thẳng, sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
             <p>i/ Bất kì hai điểm nào cũng là hai đầu mút của đúng một đường gấp khúc có độ dài không vượt quá 2;</p>
             <p>ii/ Không có điểm nào được nối với tất cả các điểm còn lại.</p>
             <p>Chứng minh rằng $n - 1$ là một số chính phương.</p>
@@ -441,7 +401,7 @@
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Mô hình hóa lý thuyết đồ thị:</strong></p>
                     <p>Coi $n$ điểm là tập đỉnh $V$ của một đồ thị đơn vô hướng $G = (V, E)$.</p>

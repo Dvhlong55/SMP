@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -166,7 +116,7 @@
             <p class="pi-author">— <em>N. Sedrakian (CH Belarus)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Phép quay và ghép tam giác:</strong>
                     Vì $ABCD$ nội tiếp và $AB = AD$, ta có $\angle B + \angle D = 180^\circ$.
@@ -194,7 +144,7 @@
             <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Chuyển vế tạo hiệu:</strong>
                     Viết lại: $\frac{c^2}{a^2+c^2} = 1 - \frac{a^2}{a^2+c^2}$. Đẳng thức trở thành:
@@ -221,7 +171,7 @@
             <p class="pi-author">— <em>Lưu Thị Thanh Hà (Kiên Giang) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Xét modulo 25:</strong>
                     Chú ý $505 = 5 \times 101$. Số $505$ chia hết cho 5 nhưng không chia hết cho 25 ($505 \equiv 5 \pmod{25}$).
@@ -248,7 +198,7 @@
             <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chẵn lẻ của tổng hai chiều:</strong>
                     Gọi $S$ là tổng tất cả các số trong bảng $n \times n$.
@@ -275,7 +225,7 @@
             <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Đường thẳng Aubert (Steiner) của tứ giác toàn phần:</strong>
                     Tứ giác toàn phần hình thành bởi 4 đường thẳng $AB, BC, CD, DA$ tạo ra 4 tam giác: $\triangle APD, \triangle AQB, \triangle CQD, \triangle BPC$.
@@ -301,7 +251,7 @@
             <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Đánh giá logarit:</strong>
                     Lấy logarit tự nhiên: $\ln x_n = \sum_{i=1}^n \ln(1+c_i)$ và $\ln y_n = \sum_{i=1}^n \ln(1-c_i) = -\sum_{i=1}^n (-\ln(1-c_i))$.</p>
@@ -326,7 +276,7 @@
             <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chất số nghiệm của đa thức bậc 3:</strong>
                     Phương trình $P(x) = 12$ có tối đa 3 nghiệm thực, và $P(x) = -12$ có tối đa 3 nghiệm thực. Tổng số nghiệm của cả hai phương trình tối đa là $3 + 3 = 6$.
@@ -349,7 +299,7 @@
             <p class="pi-author">— <em>I. Voronovich (CH Belarus)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Khai thác tính toàn ánh:</strong>
                     Vì $f$ là toàn ánh, tồn tại số thực $c$ sao cho $f(c) = 0$.
@@ -371,7 +321,7 @@
             <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Mô hình hóa ghép cặp (Định lý Hall):</strong>
                     Xét đồ thị hai phía với một bên là tập $S = \{m+1, \dots, m+n\}$ và bên kia là tập các ước nguyên tố của các số trong $S$. Cần chứng minh đồ thị có một cặp ghép hoàn hảo phủ $S$.</p>
@@ -393,7 +343,7 @@
             <p class="pi-author">— <em>Nguyễn Tiến Lâm (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Bản chất của phép toán:</strong>
                     Biểu thức $\frac{3mn}{m+n} = \frac{3}{\frac{1}{m} + \frac{1}{n}}$ là $\frac{3}{2}$ lần trung bình điều hòa của $m$ và $n$.</p>

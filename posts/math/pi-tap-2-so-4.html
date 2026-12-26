@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,13 +105,14 @@
 
         <!-- Bài P161 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P161</span> Chứng minh rằng với mọi số thực dương $a, b, c$, ta luôn có:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P161</span></h3>
+            <p>Chứng minh rằng với mọi số thực dương $a, b, c$, ta luôn có:</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{ab}{\sqrt{(a^2+bc)(b^2+ca)}} + \frac{bc}{\sqrt{(b^2+ca)(c^2+ab)}} + \frac{ca}{\sqrt{(c^2+ab)(a^2+bc)}} \le \frac{3}{2}.$$</p>
             <p>Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
             <span class="pi-author">Nguyễn Việt Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Đánh giá căn thức bằng bất đẳng thức AM-GM:</strong></p>
                     <p>Áp dụng bất đẳng thức Cauchy-Schwarz dưới dấu căn hoặc AM-GM cho hai số dương $a^2+bc$ và $b^2+ca$:</p>
@@ -182,13 +133,14 @@
 
         <!-- Bài P162 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P162</span> Cho đường tròn $(O)$ cố định và cho hai điểm $B, C$ cố định nằm trên đường tròn đó, sao cho ba điểm $B, O, C$ không thẳng hàng. Xét điểm $A$ di động trên $(O)$ sao cho $ABC$ là tam giác nhọn, không cân. Gọi $I$ và $r$ tương ứng là tâm và bán kính đường tròn nội tiếp tam giác $ABC$. Gọi $E$ là điểm đối xứng với $B$ qua $IC$ và gọi $F$ là điểm đối xứng với $C$ qua $IB$. Chứng minh rằng giá trị biểu thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P162</span></h3>
+            <p>Cho đường tròn $(O)$ cố định và cho hai điểm $B, C$ cố định nằm trên đường tròn đó, sao cho ba điểm $B, O, C$ không thẳng hàng. Xét điểm $A$ di động trên $(O)$ sao cho $ABC$ là tam giác nhọn, không cân. Gọi $I$ và $r$ tương ứng là tâm và bán kính đường tròn nội tiếp tam giác $ABC$. Gọi $E$ là điểm đối xứng với $B$ qua $IC$ và gọi $F$ là điểm đối xứng với $C$ qua $IB$. Chứng minh rằng giá trị biểu thức</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{BC^2 - EF^2}{r}$$</p>
             <p>không phụ thuộc vào vị trí của điểm $A$.</p>
             <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Vị trí các điểm đối xứng:</strong></p>
                     <p>Vì $IC$ là đường phân giác trong của góc $C$, phép đối xứng trục $IC$ biến đường thẳng $CB$ thành đường thẳng $CA$. Do đó điểm $E$ nằm trên cạnh $AC$ và $CE = CB = a$.</p>
@@ -213,11 +165,12 @@
 
         <!-- Bài P163 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P163</span> Tìm tất cả các số nguyên dương $n$ có tính chất: Với mọi $a, b$ nguyên dương, nếu $a^2b + 1$ chia hết cho $n$ thì $a^2 + b$ cũng chia hết cho $n$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P163</span></h3>
+            <p>Tìm tất cả các số nguyên dương $n$ có tính chất: Với mọi $a, b$ nguyên dương, nếu $a^2b + 1$ chia hết cho $n$ thì $a^2 + b$ cũng chia hết cho $n$.</p>
             <span class="pi-author">Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Thử nghiệm với các giá trị đặc biệt:</strong></p>
                     <ul>
@@ -238,11 +191,12 @@
 
         <!-- Bài P164 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P164</span> Cho đa giác lồi $P$ có 2018 đỉnh. Lấy điểm $M$ nằm trong đa giác $P$ sao cho $M$ không nằm trên một đường chéo nào của $P$. Gọi $m$ là số tam giác chứa điểm $M$ và có cả 3 đỉnh là đỉnh của $P$. Chứng minh rằng $m$ là một số chẵn.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P164</span></h3>
+            <p>Cho đa giác lồi $P$ có 2018 đỉnh. Lấy điểm $M$ nằm trong đa giác $P$ sao cho $M$ không nằm trên một đường chéo nào của $P$. Gọi $m$ là số tam giác chứa điểm $M$ và có cả 3 đỉnh là đỉnh của $P$. Chứng minh rằng $m$ là một số chẵn.</p>
             <span class="pi-author">Lê Phúc Lữ (TP. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Đếm bằng hai cách (Double Counting) qua các cạnh:</strong></p>
                     <p>Một tam giác tạo bởi 3 đỉnh $A, B, C$ của đa giác chứa điểm $M$ khi và chỉ khi mọi đường thẳng qua $M$ chia bộ 3 đỉnh thành hai phía (1 đỉnh một bên, 2 đỉnh bên kia).</p>
@@ -266,11 +220,12 @@
 
         <!-- Bài P165 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P165</span> Cho $K$ và $M$ tương ứng là trung điểm của các cạnh $AB$ và $AC$ của tam giác $ABC$. Dựng ra phía ngoài tam giác $ABC$ các tam giác đều $AMN$ và $BKL$. Gọi $F$ là trung điểm của $LN$. Tính góc $\angle KFM$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P165</span></h3>
+            <p>Cho $K$ và $M$ tương ứng là trung điểm của các cạnh $AB$ và $AC$ của tam giác $ABC$. Dựng ra phía ngoài tam giác $ABC$ các tam giác đều $AMN$ và $BKL$. Gọi $F$ là trung điểm của $LN$. Tính góc $\angle KFM$.</p>
             <span class="pi-author">Sergei Marzanik (CH Belarus)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Biểu diễn số phức trên mặt phẳng:</strong></p>
                     <p>Chọn gốc toạ độ và gán các số phức cho các điểm $A, B, C$.</p>
@@ -291,12 +246,13 @@
 
         <!-- Bài P166 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P166</span> Tìm tất cả các đa thức $P(x)$ và $Q(x)$ với hệ số thực, sao cho tồn tại vô hạn số nguyên dương $n$ thỏa mãn hệ thức:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P166</span></h3>
+            <p>Tìm tất cả các đa thức $P(x)$ và $Q(x)$ với hệ số thực, sao cho tồn tại vô hạn số nguyên dương $n$ thỏa mãn hệ thức:</p>
             <p style="text-align: center; overflow-x: auto;">$$P(1) \cdot P(2) \dots P(n) = Q(n!).$$</p>
             <span class="pi-author">Navid Safaei (CH Iran)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. So sánh bậc của hai vế:</strong></p>
                     <p>Giả sử $P(x)$ có bậc $d$ và $Q(x)$ có bậc $k$.</p>
@@ -316,13 +272,14 @@
 
         <!-- Bài P167 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P167</span> Tìm tất cả các số thực dương $\alpha$ sao cho tồn tại dãy vô hạn các số dương $(x_n)_{n \ge 1}$, thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P167</span></h3>
+            <p>Tìm tất cả các số thực dương $\alpha$ sao cho tồn tại dãy vô hạn các số dương $(x_n)_{n \ge 1}$, thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$x_{n+2} = \sqrt{\alpha x_{n+1}} - x_n,$$</p>
             <p>với mọi số nguyên dương $n$.</p>
             <span class="pi-author">Igor Voronovich (CH Belarus)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Viết lại hệ thức truy hồi:</strong></p>
                     <p>Ta có $x_{n+2} + x_n = \sqrt{\alpha x_{n+1}}$.</p>
@@ -344,13 +301,14 @@
 
         <!-- Bài P168 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P168</span> Giả sử hàm số $f: \mathbb{R} \to \mathbb{R}$ có tính chất: Với mọi số thực $x, y$, nếu $f(x) \ne f(y)$ thì</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P168</span></h3>
+            <p>Giả sử hàm số $f: \mathbb{R} \to \mathbb{R}$ có tính chất: Với mọi số thực $x, y$, nếu $f(x) \ne f(y)$ thì</p>
             <p style="text-align: center; overflow-x: auto;">$$\min\{f(x), f(y)\} \le x+y \le \max\{f(x), f(y)\}.$$</p>
             <p>Chứng minh rằng $f(x) \le f(y)$ nếu $x < y$.</p>
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phản chứng giả thiết giảm:</strong></p>
                     <p>Giả sử ngược lại, tồn tại hai số thực $x_1 < x_2$ sao cho $f(x_1) > f(x_2)$.</p>
@@ -371,14 +329,15 @@
 
         <!-- Bài P169 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P169</span> Cho số nguyên tố lẻ $p$ và số nguyên dương $a$ không chia hết cho $p$. Xét dãy số nguyên dương $(x_n)_{n \ge 0}$, xác định bởi</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P169</span></h3>
+            <p>Cho số nguyên tố lẻ $p$ và số nguyên dương $a$ không chia hết cho $p$. Xét dãy số nguyên dương $(x_n)_{n \ge 0}$, xác định bởi</p>
             <p style="text-align: center; overflow-x: auto;">$$x_{n+1} = x_n^p + a,$$</p>
             <p>với mọi số tự nhiên $n$; trong đó, $x_0$ là một số nguyên dương tùy ý cho trước.</p>
             <p>Chứng minh rằng tồn tại vô hạn số tự nhiên $n$ sao cho $x_n$ là hợp số và đồng thời không chia hết cho $p$.</p>
             <span class="pi-author">Nguyễn Thọ Tùng (ĐH Chicago, Mĩ)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Chu kỳ số dư modulo $p$:</strong></p>
                     <p>Theo định lý Fermat nhỏ, với mọi số nguyên $x$, ta luôn có $x^p \equiv x \pmod p$.</p>
@@ -402,12 +361,13 @@
 
         <!-- Bài P170 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P170</span> Trên mặt phẳng tọa độ, tô mỗi điểm nguyên $(x, y)$, với $0 \le x, y \le 9$, bởi màu xanh hoặc màu đỏ. Tiếp theo, tô màu tất cả các đoạn thẳng đơn vị có cả hai đầu mút nằm trong số các điểm vừa được tô màu nêu trên, theo quy tắc: Mỗi đoạn thẳng đơn vị có hai đầu mút cùng màu được tô bởi màu chung của hai đầu mút ấy; mỗi đoạn thẳng đơn vị có hai đầu mút khác màu được tô bởi màu vàng.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P170</span></h3>
+            <p>Trên mặt phẳng tọa độ, tô mỗi điểm nguyên $(x, y)$, với $0 \le x, y \le 9$, bởi màu xanh hoặc màu đỏ. Tiếp theo, tô màu tất cả các đoạn thẳng đơn vị có cả hai đầu mút nằm trong số các điểm vừa được tô màu nêu trên, theo quy tắc: Mỗi đoạn thẳng đơn vị có hai đầu mút cùng màu được tô bởi màu chung của hai đầu mút ấy; mỗi đoạn thẳng đơn vị có hai đầu mút khác màu được tô bởi màu vàng.</p>
             <p>Biết rằng, có tất cả 49 điểm được tô màu đỏ và có tất cả 100 đoạn thẳng đơn vị được tô màu vàng. Hỏi, có thể có nhiều nhất bao nhiêu đoạn thẳng đơn vị được tô màu xanh?</p>
             <span class="pi-author">Trần Nam Dũng (TP. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Thống kê tổng số đoạn thẳng đơn vị trong lưới:</strong></p>
                     <p>Lưới gồm $10 \times 10 = 100$ điểm nguyên.</p>

@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,14 +105,15 @@
 
         <!-- Bài P131 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P131</span> Cho $x, y, z$ là các số thực dương, thoả mãn điều kiện</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P131</span></h3>
+            <p>Cho $x, y, z$ là các số thực dương, thoả mãn điều kiện</p>
             <p style="text-align: center; overflow-x: auto;">$$x^2 + y^2 + z^2 + 2xyz = 1.$$</p>
             <p>Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$2(x^2 + y^2 + z^2 + xy + yz + zx) \le 3 \le 3(x^2 + y^2 + z^2) + xy + yz + zx.$$</p>
             <span class="pi-author">Trần Nam Dũng (Tp. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Mô hình lượng giác hóa tam giác nhọn:</strong></p>
                     <p>Đẳng thức $x^2 + y^2 + z^2 + 2xyz = 1$ với các số thực dương $x, y, z$ là hệ thức lượng giác cơ bản giữa côsin của ba góc trong một tam giác nhọn $ABC$:</p>
@@ -188,12 +139,13 @@
 
         <!-- Bài P132 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P132</span> Cho ngũ giác lồi $ABCDE$ có đường chéo $AD$ song song với cạnh $BC$, $AD = 2BC$, đồng thời $AD$ là phân giác trong của các góc $\angle EAB$ và $\angle CDE$. Các đường chéo $AC$ và $BD$ cắt nhau tại $P$. $EP$ cắt $AD$ tại $Q$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P132</span></h3>
+            <p>Cho ngũ giác lồi $ABCDE$ có đường chéo $AD$ song song với cạnh $BC$, $AD = 2BC$, đồng thời $AD$ là phân giác trong của các góc $\angle EAB$ và $\angle CDE$. Các đường chéo $AC$ và $BD$ cắt nhau tại $P$. $EP$ cắt $AD$ tại $Q$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$QB = QC.$$</p>
             <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát hình thang $ABCD$:</strong></p>
                     <p>Vì $AD \parallel BC$ và $AD = 2BC$, tứ giác $ABCD$ là hình thang với đáy lớn gấp đôi đáy nhỏ.</p>
@@ -214,11 +166,12 @@
 
         <!-- Bài P133 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P133</span> Tìm tất cả các cặp số nguyên dương $(a, b)$ có tính chất: $ab$ là ước của $a + b^2 + 1$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P133</span></h3>
+            <p>Tìm tất cả các cặp số nguyên dương $(a, b)$ có tính chất: $ab$ là ước của $a + b^2 + 1$.</p>
             <span class="pi-author">Hà Duy Hưng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phân rã tính chia hết:</strong></p>
                     <p>Điều kiện $ab \mid a + b^2 + 1$ dẫn tới hai điều kiện đồng thời:
@@ -254,11 +207,12 @@
 
         <!-- Bài P134 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P134</span> Có 8 đồng xu, trong đó có 7 đồng xu thật và 1 đồng xu giả. Biết rằng các đồng xu thật có khối lượng như nhau và khối lượng của đồng xu giả khác khối lượng của đồng xu thật. Hỏi, chỉ dùng một chiếc cân đĩa (không có quả cân), ta có thể tìm ra đồng xu giả và biết nó nặng hơn hay nhẹ hơn đồng xu thật, sau đúng 4 lần cân hay không?</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P134</span></h3>
+            <p>Có 8 đồng xu, trong đó có 7 đồng xu thật và 1 đồng xu giả. Biết rằng các đồng xu thật có khối lượng như nhau và khối lượng của đồng xu giả khác khối lượng của đồng xu thật. Hỏi, chỉ dùng một chiếc cân đĩa (không có quả cân), ta có thể tìm ra đồng xu giả và biết nó nặng hơn hay nhẹ hơn đồng xu thật, sau đúng 4 lần cân hay không?</p>
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Đánh giá dung lượng thông tin:</strong></p>
                     <p>Đồng xu giả có thể là một trong 8 đồng, và có 2 khả năng (nặng hơn hoặc nhẹ hơn). Do đó tổng số trạng thái cần xác định là $8 \times 2 = 16$.</p>
@@ -289,11 +243,12 @@
 
         <!-- Bài P135 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P135</span> Trong mặt phẳng, cho đường tròn $(O)$ cố định. $B$ và $C$ là hai điểm cố định nằm trên đường tròn đó, sao cho ba điểm $B, O, C$ không thẳng hàng. Một điểm $A$ di động trên cung lớn $BC$ của đường tròn $(O)$, sao cho tam giác $ABC$ không là tam giác cân. Gọi $H$ là trực tâm của tam giác $ABC$. Đường thẳng $AO$ cắt các đường thẳng $BH$ và $CH$ tương ứng tại $M$ và $N$. Gọi $T$ là tâm đường tròn ngoại tiếp tam giác $MNH$. Chứng minh rằng đường thẳng $AT$ luôn đi qua một điểm cố định.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P135</span></h3>
+            <p>Trong mặt phẳng, cho đường tròn $(O)$ cố định. $B$ và $C$ là hai điểm cố định nằm trên đường tròn đó, sao cho ba điểm $B, O, C$ không thẳng hàng. Một điểm $A$ di động trên cung lớn $BC$ của đường tròn $(O)$, sao cho tam giác $ABC$ không là tam giác cân. Gọi $H$ là trực tâm của tam giác $ABC$. Đường thẳng $AO$ cắt các đường thẳng $BH$ và $CH$ tương ứng tại $M$ và $N$. Gọi $T$ là tâm đường tròn ngoại tiếp tam giác $MNH$. Chứng minh rằng đường thẳng $AT$ luôn đi qua một điểm cố định.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất đường thẳng đẳng giác qua tâm $O$:</strong></p>
                     <p>Tia $AO$ và đường cao $AH$ là hai tia đối xứng (đẳng giác) qua đường phân giác trong của góc $\angle BAC$.</p>
@@ -313,12 +268,13 @@
 
         <!-- Bài P136 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P136</span> Tìm tất cả các số nguyên dương $n$ sao cho tồn tại các số thực $x, y, z$ thỏa mãn</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P136</span></h3>
+            <p>Tìm tất cả các số nguyên dương $n$ sao cho tồn tại các số thực $x, y, z$ thỏa mãn</p>
             <p style="text-align: center; overflow-x: auto;">$$x = y - \frac{1}{y^n},\quad y = z - \frac{1}{z^n},\quad \text{và}\quad z = x - \frac{1}{x^n}.$$</p>
             <span class="pi-author">Nguyễn Thanh Giang (Tp. Hồ Chí Minh) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát hàm số $f(t) = t - \frac{1}{t^n}$:</strong></p>
                     <p>Hệ phương trình có dạng hoán vị vòng quanh: $x = f(y), y = f(z), z = f(x)$.</p>
@@ -341,13 +297,14 @@
 
         <!-- Bài P137 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P137</span> Với mỗi số nguyên dương $n$, kí hiệu $\mathbb{Q}_n$ là tập tất cả các số hữu tỉ có dạng $\frac{m}{n}$, với $m$ là một số nguyên. Tìm tất cả các hàm số tăng ngặt $f: \mathbb{Q} \to \mathbb{R}$ có tính chất: Với mỗi số nguyên dương $n$, và với mọi cặp số $x, y \in \mathbb{Q}_n$, tồn tại số $z \in \mathbb{Q}_n$ sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P137</span></h3>
+            <p>Với mỗi số nguyên dương $n$, kí hiệu $\mathbb{Q}_n$ là tập tất cả các số hữu tỉ có dạng $\frac{m}{n}$, với $m$ là một số nguyên. Tìm tất cả các hàm số tăng ngặt $f: \mathbb{Q} \to \mathbb{R}$ có tính chất: Với mỗi số nguyên dương $n$, và với mọi cặp số $x, y \in \mathbb{Q}_n$, tồn tại số $z \in \mathbb{Q}_n$ sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$f(z) = f(x) - f(y).$$</p>
             <p><em>($\mathbb{Q}$ kí hiệu tập số hữu tỉ và $\mathbb{R}$ kí hiệu tập số thực).</em></p>
             <span class="pi-author">Nguyễn Duy Thái Sơn (Đà Nẵng)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính đơn ánh của $f$:</strong></p>
                     <p>Vì $f$ tăng ngặt nên $f$ là đơn ánh. Do đó số $z \in \mathbb{Q}_n$ thỏa mãn $f(z) = f(x) - f(y)$ là duy nhất với mỗi cặp $(x, y)$.</p>
@@ -368,12 +325,13 @@
 
         <!-- Bài P138 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P138</span> Cho số nguyên $n \ge 2$. Chứng minh rằng tồn tại vô số cặp số nguyên dương $(a, b)$ có tính chất:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P138</span></h3>
+            <p>Cho số nguyên $n \ge 2$. Chứng minh rằng tồn tại vô số cặp số nguyên dương $(a, b)$ có tính chất:</p>
             <p style="text-align: center; overflow-x: auto;">$$ab \mid a^n + b^{2n} + 1.$$</p>
             <span class="pi-author">Hà Duy Hưng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Ý tưởng bước nhảy Viète (Vieta Jumping):</strong></p>
                     <p>Xét phương trình nghiệm nguyên:
@@ -393,7 +351,8 @@
 
         <!-- Bài P139 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P139</span> Cho số nguyên $n \ge 2$. Cho đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P139</span></h3>
+            <p>Cho số nguyên $n \ge 2$. Cho đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x) = x^n - a_1 x^{n-1} + \dots + (-1)^k a_k x^{n-k} + \dots + (-1)^{n-1} a_{n-1} x + (-1)^n a_n$$</p>
             <p>có $n$ nghiệm nguyên dương, gọi là $x_1, x_2, \dots, x_n$, không đồng thời bằng nhau và có tính chất: tổng nghịch đảo của chúng là một số nguyên. Đặt $m = \frac{a_{n-1}}{a_n}$. Chứng minh rằng $m$ là số nguyên dương và đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$Q(x) = a_n(x+1)^m - (x+x_1)(x+x_2)\dots(x+x_n)$$</p>
@@ -401,7 +360,7 @@
             <span class="pi-author">Nguyễn Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính nguyên của $m$:</strong></p>
                     <p>Theo hệ thức Viète cho đa thức $P(x) = \prod_{i=1}^n (x - x_i)$:
@@ -428,14 +387,15 @@
 
         <!-- Bài P140 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P140</span> Có 6 đội bóng đá tham gia một giải thi đấu bóng đá học sinh của một trường Trung học phổ thông chuyên. Biết rằng, giải đấu kéo dài 45 ngày và được tổ chức theo thể thức thi đấu vòng tròn (nghĩa là, hai đội bất kì đều thi đấu với nhau đúng một trận). Hỏi Ban tổ chức giải có tất cả bao nhiêu phương án sắp xếp lịch thi đấu sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P140</span></h3>
+            <p>Có 6 đội bóng đá tham gia một giải thi đấu bóng đá học sinh của một trường Trung học phổ thông chuyên. Biết rằng, giải đấu kéo dài 45 ngày và được tổ chức theo thể thức thi đấu vòng tròn (nghĩa là, hai đội bất kì đều thi đấu với nhau đúng một trận). Hỏi Ban tổ chức giải có tất cả bao nhiêu phương án sắp xếp lịch thi đấu sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
             <p>1) Ba trận đấu đầu tiên có sự góp mặt của cả 6 đội và diễn ra trong ba ngày liên tiếp, mỗi ngày một trận;</p>
             <p>2) Kể từ trận đấu thứ ba, giữa hai trận đấu liên tiếp có ít nhất hai ngày không có trận đấu nào.</p>
             <p><em>(Hai phương án sắp xếp được coi là khác nhau nếu tồn tại trận đấu thứ $k$ ($k \ge 1$) sao cho ở trận đấu đó, hai đội gặp nhau trong phương án này khác hai đội gặp nhau trong phương án kia hoặc tồn tại trận đấu thứ $k$ ($k \ge 3$) mà thời gian giữa trận đó và trận thứ $k+1$ ở phương án này khác ở phương án kia).</em></p>
             <span class="pi-author">Lưu Thanh Hà (Kiên Giang)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Đếm số cách chọn các cặp đấu cho 3 trận đầu:</strong></p>
                     <p>Giải có 6 đội, tổng số trận đấu theo thể thức vòng tròn là $\binom{6}{2} = 15$ trận.</p>

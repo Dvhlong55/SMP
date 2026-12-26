@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,14 +105,15 @@
 
         <!-- Bài P101 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P101</span> Cho phương trình $3x^2 - 5\sqrt{3}x - 1 = 0$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P101</span></h3>
+            <p>Cho phương trình $3x^2 - 5\sqrt{3}x - 1 = 0$.</p>
             <p>1/ Chứng minh rằng phương trình đã cho có hai nghiệm thực phân biệt, khác $\frac{2\sqrt{3}}{3}$. Gọi hai nghiệm đó là $x_1$ và $x_2$, với $x_1 < x_2$.</p>
             <p>2/ Không giải phương trình đã cho, hãy tính số trị của biểu thức sau:</p>
             <p style="text-align: center; overflow-x: auto;">$$P = \frac{1}{(2 - \sqrt{3}x_1)^3} - \frac{1}{(2 - \sqrt{3}x_2)^3}.$$</p>
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Kiểm tra nghiệm và điều kiện khác $\frac{2\sqrt{3}}{3}$:</strong></p>
                     <p>Phương trình bậc hai có $a \cdot c = 3 \cdot (-1) = -3 < 0$ nên luôn có hai nghiệm thực phân biệt trái dấu $x_1 < 0 < x_2$.</p>
@@ -191,13 +142,14 @@
 
         <!-- Bài P102 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P102</span> Tìm tất cả các cặp số nguyên tố $(p, q)$ sao cho $p^2 + 15pq + q^2$ là</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P102</span></h3>
+            <p>Tìm tất cả các cặp số nguyên tố $(p, q)$ sao cho $p^2 + 15pq + q^2$ là</p>
             <p>a) một lũy thừa của 17.</p>
             <p>b) một số chính phương.</p>
             <span class="pi-author">Lưu Thanh Hà (Kiên Giang)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Câu a — Lũy thừa của 17:</strong></p>
                     <p>Đặt $p^2 + 15pq + q^2 = 17^k$ ($k \ge 1$).</p>
@@ -221,13 +173,14 @@
 
         <!-- Bài P103 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P103</span> Cho tứ giác lồi $ABCD$ ngoại tiếp đường tròn tâm $I$. Gọi $I_1, I_2, I_3$ và $I_4$ tương ứng là tâm đường tròn nội tiếp của các tam giác $DAB, ABC, BCD$ và $CDA$. Gọi $O_1, O_2, O_3$ và $O_4$ tương ứng là tâm đường tròn ngoại tiếp của các tam giác $AI_2I_4, BI_1I_3, CI_2I_4$ và $DI_1I_3$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P103</span></h3>
+            <p>Cho tứ giác lồi $ABCD$ ngoại tiếp đường tròn tâm $I$. Gọi $I_1, I_2, I_3$ và $I_4$ tương ứng là tâm đường tròn nội tiếp của các tam giác $DAB, ABC, BCD$ và $CDA$. Gọi $O_1, O_2, O_3$ và $O_4$ tương ứng là tâm đường tròn ngoại tiếp của các tam giác $AI_2I_4, BI_1I_3, CI_2I_4$ và $DI_1I_3$. Chứng minh rằng</p>
             <p>1/ $I_2I_4 \perp AC$ và $I_1I_3 \perp BD$.</p>
             <p>2/ Các điểm $O_1, O_2, O_3$ và $O_4$ tương ứng nằm trên các đường thẳng $AI, BI, CI$ và $DI$.</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Chứng minh ý 1 — Vuông góc:</strong></p>
                     <p>Vì $I_2$ là tâm nội tiếp $\triangle ABC$ và $I_4$ là tâm nội tiếp $\triangle ADC$, tia $AI_2$ và tia $AI_4$ lần lượt là phân giác của $\angle BAC$ và $\angle DAC$.</p>
@@ -244,11 +197,12 @@
 
         <!-- Bài P104 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P104</span> Tìm số nguyên $n \ge 3$ nhỏ nhất có tính chất: Với mọi cách tô $n$ điểm $A_1, A_2, \dots, A_n$ đôi một phân biệt và theo thứ tự đó nằm cách đều nhau trên một đường thẳng, bởi hai màu, luôn tồn tại ba điểm $A_i, A_j, A_{2j-i}$ ($1 \le i < 2j-i \le n$) được tô cùng màu.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P104</span></h3>
+            <p>Tìm số nguyên $n \ge 3$ nhỏ nhất có tính chất: Với mọi cách tô $n$ điểm $A_1, A_2, \dots, A_n$ đôi một phân biệt và theo thứ tự đó nằm cách đều nhau trên một đường thẳng, bởi hai màu, luôn tồn tại ba điểm $A_i, A_j, A_{2j-i}$ ($1 \le i < 2j-i \le n$) được tô cùng màu.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận diện bài toán lý thuyết Ramsey:</strong></p>
                     <p>Bộ ba chỉ số $i, j, 2j - i$ chính là một cấp số cộng 3 số hạng (bởi vì $j - i = (2j - i) - j$).</p>
@@ -272,13 +226,14 @@
 
         <!-- Bài P105 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P105</span> Cho số thực $a > 0$ và cho dãy số $(x_n)$, $n = 1, 2, \dots$, được xác định bởi:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P105</span></h3>
+            <p>Cho số thực $a > 0$ và cho dãy số $(x_n)$, $n = 1, 2, \dots$, được xác định bởi:</p>
             <p style="text-align: center; overflow-x: auto;">$$x_1 = a \text{ và } x_{n+1} = x_n + \frac{\sqrt{x_n}}{n^2}, \text{ với mọi } n \ge 1.$$</p>
             <p>Chứng minh rằng dãy $(x_n)$ có giới hạn hữu hạn khi $n \to +\infty$.</p>
             <span class="pi-author">Trần Nam Dũng (Tp. Hồ Chí Minh) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính đơn điệu:</strong></p>
                     <p>Vì $x_1 = a > 0$ và $x_{n+1} - x_n = \frac{\sqrt{x_n}}{n^2} > 0$ nên dãy $(x_n)$ là dãy số thực dương tăng ngặt.</p>
@@ -302,7 +257,8 @@
 
         <!-- Bài P106 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P106</span> Cho dãy số $(u_n)_{n \ge 1}$ được xác định như sau:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P106</span></h3>
+            <p>Cho dãy số $(u_n)_{n \ge 1}$ được xác định như sau:</p>
             <p>i) $u_n \in \{-1; 1\}$, với mọi $n$ nguyên dương;</p>
             <p>ii) $u_1 = -1, u_2 = 1$;</p>
             <p>iii) Với mỗi số nguyên dương $k$, đứng giữa số 1 thứ $k$ và số 1 thứ $(k+1)$ trong dãy (tính từ trái qua phải) có đúng $k+1$ số $-1$.</p>
@@ -310,7 +266,7 @@
             <span class="pi-author">Nguyễn Duy Thái Sơn (Đà Nẵng)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Quan sát cấu trúc chuỗi:</strong></p>
                     <p>Dãy số bắt đầu như sau:
@@ -333,13 +289,14 @@
 
         <!-- Bài P107 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P107</span> Tìm tất cả các hàm số $f: \mathbb{R} \to \mathbb{R}$ thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P107</span></h3>
+            <p>Tìm tất cả các hàm số $f: \mathbb{R} \to \mathbb{R}$ thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$4xy \cdot f(x^2 - y^2) = (x^2 - y^2) \cdot f(2x) \cdot f(2y),$$</p>
             <p>với mọi số thực $x, y$. ($\mathbb{R}$ kí hiệu tập số thực).</p>
             <span class="pi-author">Bài thi chọn Đội tuyển Belarus tham dự IMO 2017</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xét các trường hợp tầm thường:</strong></p>
                     <p>Nếu $f \equiv 0$, thay vào phương trình ta thấy thỏa mãn.</p>
@@ -361,12 +318,13 @@
 
         <!-- Bài P108 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P108</span> Các đường phân giác trong xuất phát từ $A, B, C$ của tam giác nhọn $ABC$ tương ứng cắt các cạnh $BC, CA, AB$ tại $A_1, B_1, C_1$. Gọi $I$ là tâm đường tròn nội tiếp tam giác $ABC$ và gọi $H$ là trực tâm của tam giác $A_1B_1C_1$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P108</span></h3>
+            <p>Các đường phân giác trong xuất phát từ $A, B, C$ của tam giác nhọn $ABC$ tương ứng cắt các cạnh $BC, CA, AB$ tại $A_1, B_1, C_1$. Gọi $I$ là tâm đường tròn nội tiếp tam giác $ABC$ và gọi $H$ là trực tâm của tam giác $A_1B_1C_1$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$AH + BH + CH \ge AI + BI + CI.$$</p>
             <span class="pi-author">Bài dự tuyển IMO 2016</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Đặc điểm tam giác phân giác $A_1B_1C_1$:</strong></p>
                     <p>Đây là bài toán hình học nổi tiếng được chọn vào Shortlist IMO 2016 (Problem G4).</p>
@@ -382,13 +340,14 @@
 
         <!-- Bài P109 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P109</span> Cho số nguyên $q$ và cho dãy số $(a_n)$, $n = 0, 1, 2, \dots$, được xác định bởi:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P109</span></h3>
+            <p>Cho số nguyên $q$ và cho dãy số $(a_n)$, $n = 0, 1, 2, \dots$, được xác định bởi:</p>
             <p style="text-align: center; overflow-x: auto;">$$a_0 = 1, a_1 = q \text{ và } a_n = qa_{n-1} + (n-1)a_{n-2},$$</p>
             <p>với mọi $n \ge 2$. Chứng minh rằng với mọi số nguyên tố $p > 2$, ta đều có $a_p - q^p$ chia hết cho $p$.</p>
             <span class="pi-author">Phùng Hồ Hải (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Thiết lập hàm sinh mũ (EGF):</strong></p>
                     <p>Đặt $A(x) = \sum_{n=0}^\infty a_n \frac{x^n}{n!}$. Nhân hệ thức truy hồi với $\frac{x^{n-1}}{(n-1)!}$ và lấy tổng từ $n = 2$ trở đi:
@@ -416,11 +375,12 @@
 
         <!-- Bài P110 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P110</span> Cho số nguyên $k$, với $1 < k < 2017$. Cho một đống sỏi có 2017 hòn giống hệt nhau. Gọi $s$ là số cách chia đống sỏi đó thành $k$ đống con sao cho mỗi đống con có ít nhất một hòn. Gọi $t$ là số cách chia đống sỏi đã cho thành các đống con (bao nhiêu đống con cũng được) sao cho mỗi đống con có ít nhất một hòn và đống nhiều nhất có đúng $k$ hòn. Hãy so sánh $s$ và $t$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P110</span></h3>
+            <p>Cho số nguyên $k$, với $1 < k < 2017$. Cho một đống sỏi có 2017 hòn giống hệt nhau. Gọi $s$ là số cách chia đống sỏi đó thành $k$ đống con sao cho mỗi đống con có ít nhất một hòn. Gọi $t$ là số cách chia đống sỏi đã cho thành các đống con (bao nhiêu đống con cũng được) sao cho mỗi đống con có ít nhất một hòn và đống nhiều nhất có đúng $k$ hòn. Hãy so sánh $s$ và $t$.</p>
             <span class="pi-author">Phan Thị Hà Dương (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Mô hình hóa bài toán bằng phân hoạch số nguyên (Integer Partitions):</strong></p>
                     <p>Vì các hòn sỏi giống hệt nhau, việc chia đống 2017 hòn sỏi thành các đống con tương ứng với việc viết 2017 thành tổng các số nguyên dương không kể thứ tự:

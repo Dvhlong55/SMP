@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,11 +105,12 @@
 
         <!-- Bài P151 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P151</span> Cho tam giác nhọn $ABC$ nội tiếp đường tròn bán kính 1 và có $\angle BAC = 45^\circ$. Gọi $E$ và $F$ là chân các đường cao hạ từ $B$ và $C$ của tam giác đó. Hãy tính độ dài đoạn thẳng $EF$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P151</span></h3>
+            <p>Cho tam giác nhọn $ABC$ nội tiếp đường tròn bán kính 1 và có $\angle BAC = 45^\circ$. Gọi $E$ và $F$ là chân các đường cao hạ từ $B$ và $C$ của tam giác đó. Hãy tính độ dài đoạn thẳng $EF$.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất tam giác đồng dạng ven đỉnh:</strong></p>
                     <p>Tứ giác $BCEF$ có $\angle BEC = \angle BFC = 90^\circ$ nên là tứ giác nội tiếp đường tròn đường kính $BC$.</p>
@@ -182,12 +133,13 @@
 
         <!-- Bài P152 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P152</span> Tìm tất cả các số thực $a$ sao cho tồn tại ba số thực khác $0$, đôi một khác nhau $x, y, z$ thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P152</span></h3>
+            <p>Tìm tất cả các số thực $a$ sao cho tồn tại ba số thực khác $0$, đôi một khác nhau $x, y, z$ thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$x - \frac{y}{z} - \frac{z}{y} = y - \frac{z}{x} - \frac{x}{z} = z - \frac{x}{y} - \frac{y}{x} = a.$$</p>
             <span class="pi-author">Igor Voronovich (CH Belarus)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Trừ từng vế hai biểu thức đầu:</strong></p>
                     <p>Ta có:
@@ -213,11 +165,12 @@
 
         <!-- Bài P153 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P153</span> Tìm số nguyên dương $k \ge 4$ nhỏ nhất sao cho trong $k$ số nguyên dương tùy ý, mà mỗi số đều chỉ có các ước nguyên tố không vượt quá 5, luôn tồn tại 4 số có tích là một số chính phương.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P153</span></h3>
+            <p>Tìm số nguyên dương $k \ge 4$ nhỏ nhất sao cho trong $k$ số nguyên dương tùy ý, mà mỗi số đều chỉ có các ước nguyên tố không vượt quá 5, luôn tồn tại 4 số có tích là một số chính phương.</p>
             <span class="pi-author">Nguyễn Tiến Lâm (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Mô hình không gian vectơ $\mathbb{F}_2^3$:</strong></p>
                     <p>Các ước nguyên tố không vượt quá 5 chỉ gồm $\{2, 3, 5\}$. Mỗi số nguyên dương có dạng $2^a 3^b 5^c$.</p>
@@ -238,11 +191,12 @@
 
         <!-- Bài P154 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P154</span> Trên mặt phẳng tọa độ, mỗi điểm có tọa độ $(x, y)$, với $x$ và $y$ là các số nguyên mà $1 \le x \le 19$ và $1 \le y \le 4$, được tô bởi màu đỏ, hoặc màu tím, hoặc màu vàng. Chứng minh rằng tồn tại một hình chữ nhật có các cạnh song song với các trục tọa độ mà tất cả các đỉnh của nó được tô bởi cùng một màu.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P154</span></h3>
+            <p>Trên mặt phẳng tọa độ, mỗi điểm có tọa độ $(x, y)$, với $x$ và $y$ là các số nguyên mà $1 \le x \le 19$ và $1 \le y \le 4$, được tô bởi màu đỏ, hoặc màu tím, hoặc màu vàng. Chứng minh rằng tồn tại một hình chữ nhật có các cạnh song song với các trục tọa độ mà tất cả các đỉnh của nó được tô bởi cùng một màu.</p>
             <span class="pi-author">Hà Thanh (Cần Thơ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát một cột gồm 4 điểm:</strong></p>
                     <p>Xét một cột $x = c$ cố định gồm 4 điểm $(c, 1), (c, 2), (c, 3), (c, 4)$.</p>
@@ -268,11 +222,12 @@
 
         <!-- Bài P155 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P155</span> Trong mặt phẳng, cho tam giác $ABC$ cố định. Xét một điểm $P$ di động trong mặt phẳng sao cho $P$ không nằm trên các đường thẳng $CA$ và $AB$. Gọi $(\omega_b)$ là đường tròn đi qua các hình chiếu vuông góc của $B$ trên các đường thẳng chứa các cạnh của tam giác $PCA$. Gọi $(\omega_c)$ là đường tròn đi qua các hình chiếu vuông góc của $C$ trên các đường thẳng chứa các cạnh của tam giác $PAB$. Chứng minh rằng trục đẳng phương của hai đường tròn $(\omega_b)$ và $(\omega_c)$ luôn đi qua một điểm cố định khi $P$ di động trong mặt phẳng.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P155</span></h3>
+            <p>Trong mặt phẳng, cho tam giác $ABC$ cố định. Xét một điểm $P$ di động trong mặt phẳng sao cho $P$ không nằm trên các đường thẳng $CA$ và $AB$. Gọi $(\omega_b)$ là đường tròn đi qua các hình chiếu vuông góc của $B$ trên các đường thẳng chứa các cạnh của tam giác $PCA$. Gọi $(\omega_c)$ là đường tròn đi qua các hình chiếu vuông góc của $C$ trên các đường thẳng chứa các cạnh của tam giác $PAB$. Chứng minh rằng trục đẳng phương của hai đường tròn $(\omega_b)$ và $(\omega_c)$ luôn đi qua một điểm cố định khi $P$ di động trong mặt phẳng.</p>
             <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết đường tròn bàn đạp (Pedal Circle):</strong></p>
                     <p>Đường tròn $(\omega_b)$ đi qua các hình chiếu của $B$ lên các cạnh tam giác $PCA$, đây chính là đường tròn bàn đạp của điểm $B$ ứng với $\triangle PCA$.</p>
@@ -291,11 +246,12 @@
 
         <!-- Bài P156 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P156</span> Cho $P(x)$ và $Q(x)$ là hai đa thức với hệ số thực, có tính chất: Với mọi $a \in \mathbb{R}$, $P(a)$ là số nguyên khi và chỉ khi $Q(a)$ là số nguyên. Chứng minh rằng ít nhất một trong hai đa thức $P(x) + Q(x)$ và $P(x) - Q(x)$ là đa thức hằng.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P156</span></h3>
+            <p>Cho $P(x)$ và $Q(x)$ là hai đa thức với hệ số thực, có tính chất: Với mọi $a \in \mathbb{R}$, $P(a)$ là số nguyên khi và chỉ khi $Q(a)$ là số nguyên. Chứng minh rằng ít nhất một trong hai đa thức $P(x) + Q(x)$ và $P(x) - Q(x)$ là đa thức hằng.</p>
             <span class="pi-author">Võ Quốc Bá Cẩn (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Quan sát sự thay đổi giá trị của hai hàm đa thức:</strong></p>
                     <p>Vì tập các điểm thỏa mãn $P(x) \in \mathbb{Z}$ trùng khớp hoàn toàn với tập các điểm thỏa mãn $Q(x) \in \mathbb{Z}$, nên trên mọi khoảng đơn điệu của $P(x)$, $Q(x)$ cũng phải biến thiên đơn điệu.</p>
@@ -315,13 +271,14 @@
 
         <!-- Bài P157 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P157</span> Tìm tất cả các hàm số $f$ xác định trên tập số thực $\mathbb{R}$, lấy giá trị trong $\mathbb{R}$ và thỏa mãn hệ thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P157</span></h3>
+            <p>Tìm tất cả các hàm số $f$ xác định trên tập số thực $\mathbb{R}$, lấy giá trị trong $\mathbb{R}$ và thỏa mãn hệ thức</p>
             <p style="text-align: center; overflow-x: auto;">$$f(x^2 + f(xy)) = x \cdot f(x+y)$$</p>
             <p>với mọi số thực $x, y$.</p>
             <span class="pi-author">Trần Văn Trí (Bình Dương)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xét trường hợp hàm hằng:</strong></p>
                     <p>Thử hàm hằng $f(x) \equiv 0$: hai vế đều bằng 0, thỏa mãn phương trình.</p>
@@ -343,14 +300,15 @@
 
         <!-- Bài P158 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P158</span> Cho dãy số nguyên $(x_n)_{n \ge 1}$ và dãy số nguyên dương $(y_n)_{n \ge 1}$ thỏa mãn đồng thời các điều kiện sau:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P158</span></h3>
+            <p>Cho dãy số nguyên $(x_n)_{n \ge 1}$ và dãy số nguyên dương $(y_n)_{n \ge 1}$ thỏa mãn đồng thời các điều kiện sau:</p>
             <p>1/ $x_1 = 0$ và $x_2 = 1$;</p>
             <p>2/ $x_{n+2} = \begin{cases} x_{n+1} \cdot y_{n+1} + x_n & \text{nếu } y_n = 1 \\ x_{n+1} \cdot y_{n+1} - x_n & \text{nếu } y_n > 1 \end{cases}$ với mọi số nguyên dương $n$.</p>
             <p>Chứng minh rằng $\max\{x_{2018}, x_{2019}\} \ge 2018$.</p>
             <span class="pi-author">Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính toán các số hạng đầu:</strong></p>
                     <p>$x_1 = 0, x_2 = 1$.</p>
@@ -373,7 +331,8 @@
 
         <!-- Bài P159 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P159</span> Cho dãy số nguyên $(a_n)_{n \ge 1}$ thỏa mãn đồng thời các điều kiện sau:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P159</span></h3>
+            <p>Cho dãy số nguyên $(a_n)_{n \ge 1}$ thỏa mãn đồng thời các điều kiện sau:</p>
             <p>1/ $a_1 = 2$ và $a_2 = 7$;</p>
             <p>2/ Với mọi số nguyên dương $n$,</p>
             <p style="text-align: center; overflow-x: auto;">$$-\frac{1}{2} < a_{n+2} - \frac{a_{n+1}^2}{a_n} \le \frac{1}{2}.$$</p>
@@ -381,7 +340,7 @@
             <span class="pi-author">Nguyễn Văn Quý (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính các số hạng đầu:</strong></p>
                     <p>Ta có $a_1 = 2, a_2 = 7$.</p>
@@ -406,13 +365,14 @@
 
         <!-- Bài P160 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P160</span> Cho số nguyên dương $n$ và cho $n$ số thực đôi một phân biệt $a_1, a_2, \dots, a_n$. Gọi $K$ là tập hợp các số thực $y$ thỏa mãn:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P160</span></h3>
+            <p>Cho số nguyên dương $n$ và cho $n$ số thực đôi một phân biệt $a_1, a_2, \dots, a_n$. Gọi $K$ là tập hợp các số thực $y$ thỏa mãn:</p>
             <p style="text-align: center; overflow-x: auto;">$$|y - a_1| \cdot |y - a_2| \dots |y - a_n| < 1.$$</p>
             <p>Chứng minh rằng có thể chọn được trên trục số thực $n$ khoảng có tổng độ dài bằng 12 mà hợp của chúng chứa $K$.</p>
             <span class="pi-author">Hà Huy Khoái (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận diện Bổ đề Cartan (Cartan's Lemma on Polynomials):</strong></p>
                     <p>Xét đa thức $P(y) = \prod_{i=1}^n (y - a_i)$. Tập $K = \{y \in \mathbb{R} : |P(y)| < 1\}$.</p>

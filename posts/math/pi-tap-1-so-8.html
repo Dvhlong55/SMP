@@ -33,56 +33,14 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            width: fit-content;
-            outline: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            border-radius: 4px;
-            background: rgba(2, 132, 199, 0.08);
-            transition: background 0.2s;
-        }
-        summary.igo-hint-trigger:hover {
-            background: rgba(2, 132, 199, 0.16);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker,
-        summary.igo-hint-trigger::marker {
-            display: none;
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.75rem;
-            transition: transform 0.2s ease-in-out;
-            color: var(--accent-cyan, #0284c7);
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            padding: 10px 0 10px 18px;
-            margin-top: 8px;
-            border-left: 2px solid var(--accent-cyan, #0284c7);
-            font-size: 0.98rem;
-            line-height: 1.8;
-            color: var(--exam-text-color, #334155);
-        }
-        body.dark-mode .igo-hint-content {
-            border-left-color: rgba(56, 189, 248, 0.6);
-        }
+        
+        
+        
+        
+        
+        
+        
+        body.dark-mode 
         .igo-level-heading {
             color: var(--exam-bold-color, #111);
             font-size: 1.35rem;
@@ -188,7 +146,7 @@
         với mọi $n$ nguyên dương.</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p><strong>Bổ đề cơ bản về tổng số ước:</strong> Sử dụng phương pháp đếm bằng hai cách trên tập các cặp $(i, j)$ sao cho $i \cdot j \le n$:</p>
                 \[
@@ -219,7 +177,7 @@
         thỏa mãn điều kiện: $a_{n-1} - b_{n-1} = 0$ và $a_n - b_n = p$. Hỏi có tồn tại hay không một số hữu tỉ không nguyên là nghiệm chung của hai đa thức đó?</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Giả sử tồn tại nghiệm hữu tỉ chung $x_0 = \dfrac{u}{v}$ với $u, v \in \mathbb{Z}, v > 1$ và $\gcd(u, v) = 1$.</p>
                 <p>Khi đó $x_0$ cũng là nghiệm của đa thức hiệu:
@@ -238,7 +196,7 @@
         <p>Cho tam giác $ABC$; gọi $I$ là tâm đường tròn nội tiếp tam giác đó. Đường tròn tâm $A$ bán kính $AI$ cắt đường tròn ngoại tiếp tam giác $ABC$ tại $M$ và $N$. Đường thẳng $MN$ cắt các cạnh $AB$ và $AC$ lần lượt tại $L$ và $K$. Chứng minh rằng $BLKC$ vừa là tứ giác nội tiếp, vừa là tứ giác ngoại tiếp.</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p><strong>Chứng minh $BLKC$ nội tiếp:</strong> Đường thẳng $MN$ là trục đẳng phương của đường tròn ngoại tiếp $(O)$ và đường tròn $(A, AI)$. Bằng biến đổi phương tích hoặc góc định hướng, chứng minh $AL \cdot AB = AK \cdot AC$, suy ra tứ giác $BLKC$ nội tiếp đường tròn.</p>
                 <p><strong>Chứng minh $BLKC$ ngoại tiếp:</strong> Điều kiện để tứ giác nội tiếp $BLKC$ ngoại tiếp được một đường tròn là tổng hai cạnh đối bằng nhau:
@@ -257,7 +215,7 @@
         <p>Hỏi cần dùng tối thiểu bao nhiêu bóng điện để có thể chiếu sáng toàn bộ cánh đồng, kể cả trong trường hợp không may có một bóng điện bị cháy?</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Để đảm bảo một ô vuông vẫn được chiếu sáng khi có một bóng đèn bất kỳ bị cháy, mỗi ô vuông đơn vị phải có <strong>ít nhất 2 đỉnh</strong> được cắm bóng điện.</p>
                 <p>Mô hình hóa bài toán phủ đỉnh trên lưới $m \times n$ ($m = 2017, n = 2018$):</p>
@@ -283,7 +241,7 @@
         <p>Cho $R$ và $S$ là hai điểm phân biệt trên đường tròn $\Omega$ sao cho $RS$ không phải là đường kính. Cho $\ell$ là tiếp tuyến tại $R$ của $\Omega$. Lấy điểm $T$ sao cho $S$ là trung điểm của đoạn thẳng $RT$. Lấy điểm $J$ trên cung nhỏ $\wideparen{RS}$ của $\Omega$ sao cho đường tròn ngoại tiếp $\Gamma$ của tam giác $JST$ cắt $\ell$ tại hai điểm phân biệt. Gọi $A$ là giao điểm gần $R$ nhất của $\Gamma$ và $\ell$. Đường thẳng $AJ$ cắt lại $\Omega$ tại $K$. Chứng minh rằng $KT$ tiếp xúc với $\Gamma$.</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Để chứng minh $KT$ tiếp xúc với $\Gamma$ tại $T$, ta cần chứng minh $\widehat{KTJ} = \widehat{TSJ}$ hoặc sử dụng phương tích.</p>
                 <p>Do $A, J, S, T$ cùng thuộc $\Gamma$, ta có $\widehat{TAJ} = \widehat{TSJ}$. Vì $\ell$ tiếp xúc $\Omega$ tại $R$, góc tạo bởi tiếp tuyến và dây cung cho ta $\widehat{ARJ} = \widehat{RKJ}$.</p>
@@ -302,7 +260,7 @@
         với mỗi số nguyên $n \ge 0$. Hãy xác định tất cả các số $a_0$ sao cho tồn tại số $A$ mà $a_n = A$ với vô hạn số $n$.</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Xét tính chất chia hết theo modulo $3$ của các phần tử trong dãy:</p>
                 <ul>
@@ -324,7 +282,7 @@
         </p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p><strong>Bước 1:</strong> Cho $x = y = 0 \implies f((f(0))^2) + f(0) = f(0) \implies f((f(0))^2) = 0$. Đặt $c = (f(0))^2 \implies f(c) = 0$.</p>
                 <p><strong>Bước 2:</strong> Cho $y = 0 \implies f(f(x)f(0)) + f(x) = f(0)$.</p>
@@ -347,7 +305,7 @@
         </p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Đây là bài toán số 6 kinh điển của IMO 2017. Viết đa thức dưới dạng đồng thổ bậc $n$: $P(x, y) = \sum_{k=0}^n a_k x^{n-k} y^k$.</p>
                 <p>Với mỗi điểm $(u, v) \in S$, do $\gcd(u, v) = 1$, theo <strong>Định lý Bézout</strong> luôn tồn tại các số nguyên $c, d$ sao cho $cu - dv = 1$. Khi đó đa thức $(cx - dy)^k$ tại $(u, v)$ có giá trị đúng bằng $1^k = 1$.</p>
@@ -369,7 +327,7 @@
         <p>Chứng minh rằng Ngài Alex luôn có thể làm được điều đó.</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Ghép cặp các cầu thủ từ cao xuống thấp: Cặp 1 là $\{2N, 2N-1\}$, Cặp 2 là $\{2N-2, 2N-3\}$, ..., Cặp $N$ là $\{2, 1\}$. Điều kiện đề bài đòi hỏi trong hàng mới, hai người trong mỗi cặp phải đứng <strong>cạnh nhau ngay lập tức</strong>.</p>
                 <p>Xem xét vị trí ban đầu của $N(N+1)$ người. Sử dụng biến thể của <strong>Định lý Dilworth</strong> về tập sắp thứ tự bộ phận (Poset) hoặc thuật toán tô màu đồ thị dây chuyền.</p>
@@ -390,7 +348,7 @@
         <p>Hỏi điều sau đây sai hay đúng: Cho dù con thỏ có di chuyển như thế nào và các điểm được thiết bị định vị thông báo có là những điểm nào, cô thợ săn luôn có thể chọn cho mình cách di chuyển sao cho sau $10^9$ lượt chơi, cô ta có thể khẳng định chắc chắn rằng khoảng cách giữa mình và con thỏ không vượt quá 100?</p>
 
         <details class="igo-hint-clean">
-            <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
             <div class="igo-hint-content">
                 <p>Khẳng định của đề bài là <strong>ĐÚNG</strong>.</p>
                 <p><strong>Chiến lược hình học của cô thợ săn:</strong></p>

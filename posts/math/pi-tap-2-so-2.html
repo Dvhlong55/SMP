@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,14 +105,15 @@
 
         <!-- Bài P141 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P141</span> Xét các số thực $x, y, z$ khác $0$, đôi một khác nhau và thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P141</span></h3>
+            <p>Xét các số thực $x, y, z$ khác $0$, đôi một khác nhau và thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$x^2 - xy = y^2 - yz = z^2 - zx.$$</p>
             <p>Hãy tìm tất cả các giá trị có thể của biểu thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P = \frac{x}{z} + \frac{z}{y} + \frac{y}{x}.$$</p>
             <span class="pi-author">Hà Thanh (Cần Thơ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Trừ từng vế hai phương trình đầu:</strong></p>
                     <p>Ta có $x^2 - xy = y^2 - yz \iff x^2 - y^2 = xy - yz \iff (x - y)(x + y) = y(x - z)$.</p>
@@ -186,13 +137,14 @@
 
         <!-- Bài P142 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P142</span> Cho tứ giác lồi $ABCD$. Giả sử đường trung trực của cạnh $AB$ cắt đường trung trực của cạnh $CD$ tại điểm $M$ nằm trong tứ giác đã cho và</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P142</span></h3>
+            <p>Cho tứ giác lồi $ABCD$. Giả sử đường trung trực của cạnh $AB$ cắt đường trung trực của cạnh $CD$ tại điểm $M$ nằm trong tứ giác đã cho và</p>
             <p style="text-align: center; overflow-x: auto;">$$\angle AMB = \angle CMD = 60^\circ.$$</p>
             <p>Gọi $K, L$ và $N$ tương ứng là trung điểm của các đoạn thẳng $BC, AM$ và $DM$. Hãy tính số đo của góc $\angle LKN$.</p>
             <span class="pi-author">Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết các tam giác đều:</strong></p>
                     <p>Vì $M$ nằm trên đường trung trực của $AB$, ta có $MA = MB$. Kết hợp với $\angle AMB = 60^\circ$, suy ra tam giác $MAB$ là tam giác đều.</p>
@@ -217,13 +169,14 @@
 
         <!-- Bài P143 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P143</span> Cho số nguyên tố $p$ có 3 chữ số. Kí hiệu $a, b, c$ tương ứng là chữ số hàng trăm, hàng chục, hàng đơn vị trong biểu diễn thập phân của $p$. Chứng minh rằng phương trình (ẩn $x$)</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P143</span></h3>
+            <p>Cho số nguyên tố $p$ có 3 chữ số. Kí hiệu $a, b, c$ tương ứng là chữ số hàng trăm, hàng chục, hàng đơn vị trong biểu diễn thập phân của $p$. Chứng minh rằng phương trình (ẩn $x$)</p>
             <p style="text-align: center; overflow-x: auto;">$$ax^2 + bx + c = 0$$</p>
             <p>không có nghiệm hữu tỉ.</p>
             <span class="pi-author">Lưu Thanh Hà (Kiên Giang) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Điều kiện để phương trình bậc hai có nghiệm hữu tỉ:</strong></p>
                     <p>Phương trình $ax^2 + bx + c = 0$ (với $1 \le a \le 9$, $0 \le b, c \le 9$) có nghiệm hữu tỉ khi và chỉ khi biệt thức $\Delta = b^2 - 4ac$ là bình phương của một số nguyên không âm $d \in \mathbb{N}$:</p>
@@ -248,12 +201,13 @@
 
         <!-- Bài P144 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P144</span> Người ta chọn ra 590 số nguyên dương từ 2060 số nguyên dương đầu tiên, sao cho hai số tùy ý trong các số được chọn không hơn kém nhau $\lceil \pi \rceil$, $\lfloor 2\pi \rfloor$ hoặc $\lceil 3\pi \rceil$ (đơn vị). Chứng minh rằng 2018 là một trong các số được chọn.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P144</span></h3>
+            <p>Người ta chọn ra 590 số nguyên dương từ 2060 số nguyên dương đầu tiên, sao cho hai số tùy ý trong các số được chọn không hơn kém nhau $\lceil \pi \rceil$, $\lfloor 2\pi \rfloor$ hoặc $\lceil 3\pi \rceil$ (đơn vị). Chứng minh rằng 2018 là một trong các số được chọn.</p>
             <p><em>(Với $x$ là số thực, $\lceil x \rceil$ kí hiệu số nguyên nhỏ nhất không nhỏ hơn $x$ và $\lfloor x \rfloor$ kí hiệu số nguyên lớn nhất không vượt quá $x$).</em></p>
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xác định các khoảng cách bị cấm:</strong></p>
                     <p>Vì $3 < \pi < 4$:</p>
@@ -283,7 +237,8 @@
 
         <!-- Bài P145 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P145</span> Cho dãy số $(a_n)_{n \ge 1}$ xác định bởi:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P145</span></h3>
+            <p>Cho dãy số $(a_n)_{n \ge 1}$ xác định bởi:</p>
             <p style="text-align: center; overflow-x: auto;">$$a_1 = a_2 = 1, a_3 = 2 \text{ và } a_{n+3} = \frac{a_{n+1}a_{n+2} + 7}{a_n},$$</p>
             <p>với mọi $n$ nguyên dương.</p>
             <p>1) Chứng minh rằng $a_n$ là số nguyên, với mọi $n$ nguyên dương.</p>
@@ -291,7 +246,7 @@
             <span class="pi-author">Trần Nam Dũng (Tp. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tuyến tính hóa hệ thức truy hồi (Hằng số tích sai phân):</strong></p>
                     <p>Viết lại hệ thức: $a_{n+3} a_n - a_{n+1} a_{n+2} = 7$.</p>
@@ -315,11 +270,12 @@
 
         <!-- Bài P146 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P146</span> Cho $AA_1, BB_1$ và $CC_1$ là các đường cao của tam giác nhọn $ABC$ ($A_1 \in BC, B_1 \in CA, C_1 \in AB$). Gọi $I_a, I_b$ và $I_c$ tương ứng là tâm đường tròn nội tiếp các tam giác $AB_1C_1, BC_1A_1$ và $CA_1B_1$. Chứng minh rằng tam giác $ABC$ và tam giác $I_aI_bI_c$ có cùng trực tâm.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P146</span></h3>
+            <p>Cho $AA_1, BB_1$ và $CC_1$ là các đường cao của tam giác nhọn $ABC$ ($A_1 \in BC, B_1 \in CA, C_1 \in AB$). Gọi $I_a, I_b$ và $I_c$ tương ứng là tâm đường tròn nội tiếp các tam giác $AB_1C_1, BC_1A_1$ và $CA_1B_1$. Chứng minh rằng tam giác $ABC$ và tam giác $I_aI_bI_c$ có cùng trực tâm.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất tam giác đồng dạng ven đỉnh:</strong></p>
                     <p>Tam giác $AB_1C_1$ đồng dạng ngược hướng với tam giác $ABC$ theo tỉ số $\cos A$.</p>
@@ -338,13 +294,14 @@
 
         <!-- Bài P147 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P147</span> Cho $x, y, z$ là các số thực dương, có tổng bằng 1. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P147</span></h3>
+            <p>Cho $x, y, z$ là các số thực dương, có tổng bằng 1. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{243}{16} \le \frac{1}{(x + yz)^2} + \frac{1}{(y + zx)^2} + \frac{1}{(z + xy)^2} \le \frac{9}{16xyz}.$$</p>
             <p>Hỏi mỗi dấu đẳng thức xảy ra khi và chỉ khi nào?</p>
             <span class="pi-author">Nguyễn Việt Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Biến đổi nhân tử mẫu số:</strong></p>
                     <p>Vì $x+y+z = 1$, ta có biến đổi phân tích nhân tử:
@@ -371,13 +328,14 @@
 
         <!-- Bài P148 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P148</span> Cho hai số nguyên tố lẻ $p, q$ ($p \ne q$) mà $p - 1$ và $p + 1$ đều không chia hết cho $q$. Cho số nguyên $n \ge 3$ và cho $n$ số nguyên đôi một phân biệt $a_1, a_2, \dots, a_n$ thỏa mãn điều kiện: $a_i - a_j$ chia hết cho $q$ với mọi $i, j \in \{1; 2; \dots; n\}$. Chứng minh rằng đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P148</span></h3>
+            <p>Cho hai số nguyên tố lẻ $p, q$ ($p \ne q$) mà $p - 1$ và $p + 1$ đều không chia hết cho $q$. Cho số nguyên $n \ge 3$ và cho $n$ số nguyên đôi một phân biệt $a_1, a_2, \dots, a_n$ thỏa mãn điều kiện: $a_i - a_j$ chia hết cho $q$ với mọi $i, j \in \{1; 2; \dots; n\}$. Chứng minh rằng đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x) = (x - a_1)(x - a_2)\dots(x - a_n) - p$$</p>
             <p>không thể phân tích được thành tích của hai đa thức khác hằng, với hệ số nguyên.</p>
             <span class="pi-author">Huỳnh Phước Trường (Tp. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát theo modulo $q$:</strong></p>
                     <p>Theo giả thiết, tất cả các số $a_i$ đều có cùng số dư khi chia cho $q$: đặt $a_i \equiv r \pmod q$.</p>
@@ -399,11 +357,12 @@
 
         <!-- Bài P149 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P149</span> Tìm tất cả các số nguyên tố $p$ sao cho tổng bình phương của $p$ số nguyên liên tiếp là một số chính phương.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P149</span></h3>
+            <p>Tìm tất cả các số nguyên tố $p$ sao cho tổng bình phương của $p$ số nguyên liên tiếp là một số chính phương.</p>
             <span class="pi-author">Lê Quốc Hán (Nghệ An)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Thiết lập công thức tổng bình phương:</strong></p>
                     <p>Gọi $p$ số nguyên liên tiếp là $x, x+1, \dots, x+p-1$. Đặt số ở giữa hoặc trung bình cộng là $a$.</p>
@@ -429,13 +388,14 @@
 
         <!-- Bài P150 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P150</span> Chia mặt phẳng tọa độ thành các ô vuông đơn vị bởi các đường thẳng song song với trục tung và đi qua các điểm nguyên trên trục hoành và các đường thẳng song song với trục hoành và đi qua các điểm nguyên trên trục tung. Xét bảng ô vuông gồm tất cả các ô vuông đơn vị nằm trong đường tròn bán kính 2018 và có tâm nằm ở gốc tọa độ. Điền vào mỗi ô vuông đơn vị của bảng một số $+1$. Cho phép thay đổi các số trong bảng theo quy tắc: Mỗi lần, lấy tất cả các số nằm trong cùng một hàng hoặc trong cùng một cột hoặc trong cùng một đường chéo, rồi thay mỗi số bởi số đối của nó.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P150</span></h3>
+            <p>Chia mặt phẳng tọa độ thành các ô vuông đơn vị bởi các đường thẳng song song với trục tung và đi qua các điểm nguyên trên trục hoành và các đường thẳng song song với trục hoành và đi qua các điểm nguyên trên trục tung. Xét bảng ô vuông gồm tất cả các ô vuông đơn vị nằm trong đường tròn bán kính 2018 và có tâm nằm ở gốc tọa độ. Điền vào mỗi ô vuông đơn vị của bảng một số $+1$. Cho phép thay đổi các số trong bảng theo quy tắc: Mỗi lần, lấy tất cả các số nằm trong cùng một hàng hoặc trong cùng một cột hoặc trong cùng một đường chéo, rồi thay mỗi số bởi số đối của nó.</p>
             <p>Hỏi, sau một số hữu hạn lần thực hiện liên tiếp phép thay đổi số nói trên, ta có thể đưa bảng số ban đầu về bảng số mà trong đó có đúng một số $-1$ và tất cả các số còn lại đều là $+1$ hay không?</p>
             <p><em>(Hai số được gọi là nằm trong cùng một đường chéo nếu góc giữa đường thẳng nối tâm hai ô vuông chứa hai số đó và đường thẳng chứa trục hoành bằng $45^\circ$).</em></p>
             <span class="pi-author">Nguyễn Hùng Sơn (Varsava, Ba Lan)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết tính đối xứng của bảng tròn:</strong></p>
                     <p>Hình tròn tâm $(0, 0)$ bán kính $R = 2018$ có tính đối xứng hoàn hảo qua cả hai trục toạ độ $Ox, Oy$ và hai đường phân giác $y = x, y = -x$.</p>

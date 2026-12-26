@@ -166,7 +166,7 @@ const subHref = post.subcategoryFilter
 
         // Auto-generate Table of Contents + optional YouTube Video button (exact layout.js)
         if (!paper || document.getElementById('post-toc-widget')) return;
-        var headings = Array.from(paper.querySelectorAll('h2, h3, h4')).filter(function (h) {
+        var headings = Array.from(paper.querySelectorAll('h2, h3, h4, .igo-toc-year-name')).filter(function (h) {
           return !h.closest('.header-box') && h.textContent.trim().length > 0;
         });
         if (headings.length < 2) return;

@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,11 +105,12 @@
 
         <!-- Bài P111 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P111</span> Cho tam giác $ABC$. $D$ là một điểm tùy ý nằm trong cạnh $AB$. Các đường phân giác trong của các góc $\angle ABC$ và $\angle ADC$ cắt nhau tại $E$. Các đường phân giác trong của các góc $\angle BAC$ và $\angle BDC$ cắt nhau tại $F$. Gọi $J$ là trung điểm của đoạn thẳng $EF$. Chứng minh rằng các đường thẳng $JD$ và $AB$ vuông góc với nhau khi và chỉ khi đường tròn nội tiếp tam giác $ADC$ tiếp xúc với đường tròn nội tiếp tam giác $BDC$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P111</span></h3>
+            <p>Cho tam giác $ABC$. $D$ là một điểm tùy ý nằm trong cạnh $AB$. Các đường phân giác trong của các góc $\angle ABC$ và $\angle ADC$ cắt nhau tại $E$. Các đường phân giác trong của các góc $\angle BAC$ và $\angle BDC$ cắt nhau tại $F$. Gọi $J$ là trung điểm của đoạn thẳng $EF$. Chứng minh rằng các đường thẳng $JD$ và $AB$ vuông góc với nhau khi và chỉ khi đường tròn nội tiếp tam giác $ADC$ tiếp xúc với đường tròn nội tiếp tam giác $BDC$.</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Điều kiện tiếp xúc của hai đường tròn nội tiếp:</strong></p>
                     <p>Hai đường tròn nội tiếp của tam giác $ADC$ và $BDC$ tiếp xúc ngoài với nhau khi và chỉ khi điểm tiếp xúc của chúng trên cạnh chung $CD$ trùng nhau.</p>
@@ -179,12 +130,13 @@
 
         <!-- Bài P112 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P112</span> Tìm tất cả các cặp số nguyên $(a, b)$ để đa thức $P(x) = x^2 - ax + b$ có tính chất: tồn tại ba số nguyên đôi một khác nhau $m, n, p$ thuộc đoạn $[1; 9]$ sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P112</span></h3>
+            <p>Tìm tất cả các cặp số nguyên $(a, b)$ để đa thức $P(x) = x^2 - ax + b$ có tính chất: tồn tại ba số nguyên đôi một khác nhau $m, n, p$ thuộc đoạn $[1; 9]$ sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$|P(m)| = |P(n)| = |P(p)| = 7.$$</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nguyên lý Dirichlet và tính đối xứng Parabol:</strong></p>
                     <p>Đa thức bậc hai $P(x)$ chỉ có thể nhận mỗi giá trị tại tối đa 2 điểm phân biệt.</p>
@@ -208,12 +160,13 @@
 
         <!-- Bài P113 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P113</span> Tìm tất cả các bộ ba số nguyên dương $(x, y, z)$ thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P113</span></h3>
+            <p>Tìm tất cả các bộ ba số nguyên dương $(x, y, z)$ thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$5^x \cdot 3^y = 3z^2 + 2z - 1.$$</p>
             <span class="pi-author">Trương Quang An (Quảng Ngãi)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phân tích nhân tử vế phải:</strong></p>
                     <p>Ta có:
@@ -240,11 +193,12 @@
 
         <!-- Bài P114 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P114</span> Cho bảng ô vuông kích thước $111 \times 2017$ (bảng gồm 111 hàng và 2017 cột). Điền vào mỗi ô vuông con của bảng một số 0 hoặc 1 sao cho trong mỗi cột có ít nhất 85 số 1. Chứng minh rằng ta có thể bỏ đi 106 hàng sao cho ở bảng mới nhận được (gồm 5 hàng và 2017 cột), chỉ có thể có tối đa 1 cột chứa toàn số 0.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P114</span></h3>
+            <p>Cho bảng ô vuông kích thước $111 \times 2017$ (bảng gồm 111 hàng và 2017 cột). Điền vào mỗi ô vuông con của bảng một số 0 hoặc 1 sao cho trong mỗi cột có ít nhất 85 số 1. Chứng minh rằng ta có thể bỏ đi 106 hàng sao cho ở bảng mới nhận được (gồm 5 hàng và 2017 cột), chỉ có thể có tối đa 1 cột chứa toàn số 0.</p>
             <span class="pi-author">Nguyễn Khắc Minh (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Chuyển qua ngôn ngữ phần bù (số các số 0):</strong></p>
                     <p>Vì mỗi cột gồm 111 ô và có ít nhất 85 số 1, nên trong mỗi cột có không quá $111 - 85 = 26$ số 0.</p>
@@ -271,12 +225,13 @@
 
         <!-- Bài P115 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P115</span> Trên một đường tròn cho trước, lần lượt, theo chiều kim đồng hồ, lấy các điểm đôi một phân biệt $A, B, D, E, F, C$ sao cho $AB = AC$. $AD$ cắt $BE, BF$ tương ứng tại $P, S$; $AF$ cắt $CD, CE$ tương ứng tại $T, R$. Gọi $Q$ là giao điểm của $BF$ và $CD$. Trên đoạn thẳng $ST$, lấy điểm $K$ sao cho $\angle SKQ = \angle ACE$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P115</span></h3>
+            <p>Trên một đường tròn cho trước, lần lượt, theo chiều kim đồng hồ, lấy các điểm đôi một phân biệt $A, B, D, E, F, C$ sao cho $AB = AC$. $AD$ cắt $BE, BF$ tương ứng tại $P, S$; $AF$ cắt $CD, CE$ tương ứng tại $T, R$. Gọi $Q$ là giao điểm của $BF$ và $CD$. Trên đoạn thẳng $ST$, lấy điểm $K$ sao cho $\angle SKQ = \angle ACE$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{KS}{KT} = \frac{QP}{QR}.$$</p>
             <span class="pi-author">Trần Tiến Mạnh (Học sinh lớp 12, THPT chuyên, ĐH Vinh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận dạng cấu hình định lý Pascal:</strong></p>
                     <p>Xét 6 điểm trên đường tròn: $A, B, D, E, F, C$.</p>
@@ -295,12 +250,13 @@
 
         <!-- Bài P116 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P116</span> Cho các số thực $a, b$, với $a < b$. Cho hàm số $f(x)$ xác định, liên tục trên đoạn $[a; b]$ và thỏa mãn điều kiện: $f(a) \cdot f(b) < 0$. Chứng minh rằng với mọi số nguyên $n \ge 3$, tồn tại cấp số cộng tăng $x_1, x_2, \dots, x_n$ có tất cả các số hạng đều thuộc đoạn $[a; b]$ và thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P116</span></h3>
+            <p>Cho các số thực $a, b$, với $a < b$. Cho hàm số $f(x)$ xác định, liên tục trên đoạn $[a; b]$ và thỏa mãn điều kiện: $f(a) \cdot f(b) < 0$. Chứng minh rằng với mọi số nguyên $n \ge 3$, tồn tại cấp số cộng tăng $x_1, x_2, \dots, x_n$ có tất cả các số hạng đều thuộc đoạn $[a; b]$ và thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$\sum_{i=1}^n f(x_i) = 0.$$</p>
             <span class="pi-author">Trần Minh Hiền (Bình Phước)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Định lượng hoá cấp số cộng trong đoạn $[a; b]$:</strong></p>
                     <p>Một cấp số cộng tăng có $n$ số hạng trong $[a, b]$ được xác định bởi điểm đầu $x_1$ và công sai $d > 0$ sao cho $x_n = x_1 + (n-1)d \le b$.</p>
@@ -322,13 +278,14 @@
 
         <!-- Bài P117 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P117</span> Cho dãy vô hạn số thực $x_1, x_2, \dots$ thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P117</span></h3>
+            <p>Cho dãy vô hạn số thực $x_1, x_2, \dots$ thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$x_n = - \max_{i_1 + i_2 + \dots + i_{11} = n} (x_{i_1} + x_{i_2} + \dots + x_{i_{11}})$$</p>
             <p>với mọi $n > 2017$. Chứng minh rằng dãy đã cho là dãy bị chặn.</p>
             <span class="pi-author">Nguyễn Thanh Giang (TP. Hồ Chí Minh) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Hiểu bản chất phương trình cực trị đối xứng:</strong></p>
                     <p>Phương trình có dạng $x_n + \max (x_{i_1} + \dots + x_{i_{11}}) = 0$. Dấu trừ ở vế phải đóng vai trò "triệt tiêu" và phản hồi âm (negative feedback), ngăn cản dãy bùng nổ ra vô hạn.</p>
@@ -346,13 +303,14 @@
 
         <!-- Bài P118 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P118</span> Cho số nguyên dương $k$. Cho đa thức $P(x)$ với hệ số nguyên, khác hằng và không có nghiệm nguyên. Chứng minh rằng tồn tại đa thức $Q(x)$ với hệ số nguyên, khác đa thức 0 và thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P118</span></h3>
+            <p>Cho số nguyên dương $k$. Cho đa thức $P(x)$ với hệ số nguyên, khác hằng và không có nghiệm nguyên. Chứng minh rằng tồn tại đa thức $Q(x)$ với hệ số nguyên, khác đa thức 0 và thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$Q\left(\left[\frac{n}{k}\right]\right) \equiv 0 \pmod{P(n)},$$</p>
             <p>với mọi số nguyên $n$.</p>
             <span class="pi-author">Tô Minh Hoàng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phân tích phép chia có dư cho $k$:</strong></p>
                     <p>Mỗi số nguyên $n$ được biểu diễn duy nhất dưới dạng $n = km + r$ với $m = [\frac{n}{k}] \in \mathbb{Z}$ và $r \in \{0, 1, \dots, k-1\}$.</p>
@@ -373,13 +331,14 @@
 
         <!-- Bài P119 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P119</span> Tìm tất cả các số nguyên $n \ge 2$ có tính chất: Với $n$ số nguyên $a_1, a_2, \dots, a_n$ tùy ý mà tổng của chúng không chia hết cho $n$, luôn tồn tại chỉ số $i$, với $1 \le i \le n$, sao cho tất cả các số</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P119</span></h3>
+            <p>Tìm tất cả các số nguyên $n \ge 2$ có tính chất: Với $n$ số nguyên $a_1, a_2, \dots, a_n$ tùy ý mà tổng của chúng không chia hết cho $n$, luôn tồn tại chỉ số $i$, với $1 \le i \le n$, sao cho tất cả các số</p>
             <p style="text-align: center; overflow-x: auto;">$$a_i, a_i + a_{i+1}, \dots, a_i + a_{i+1} + \dots + a_{i+n-1}$$</p>
             <p>đều không chia hết cho $n$. (Qui ước, $a_k = a_{k-n}$ nếu $k > n$).</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xét trường hợp $n$ là hợp số:</strong></p>
                     <p>Giả sử $n = d \cdot m$ với $1 < d < n$.</p>
@@ -397,12 +356,13 @@
 
         <!-- Bài P120 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P120</span> Trong mặt phẳng, cho một đa giác lồi có độ dài mỗi cạnh là $\lfloor \pi \rfloor$ hoặc $\lceil \pi \rceil$. Chứng minh rằng nếu số đỉnh và chu vi của đa giác đó là các số chẵn thì luôn tồn tại hai đỉnh chia đôi chu vi của đa giác ấy.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P120</span></h3>
+            <p>Trong mặt phẳng, cho một đa giác lồi có độ dài mỗi cạnh là $\lfloor \pi \rfloor$ hoặc $\lceil \pi \rceil$. Chứng minh rằng nếu số đỉnh và chu vi của đa giác đó là các số chẵn thì luôn tồn tại hai đỉnh chia đôi chu vi của đa giác ấy.</p>
             <p><em>(Với $x$ là số thực, $\lfloor x \rfloor$ kí hiệu số nguyên lớn nhất không vượt quá $x$ và $\lceil x \rceil$ kí hiệu số nguyên nhỏ nhất không nhỏ hơn $x$).</em></p>
             <span class="pi-author">Nguyễn Hùng Sơn (Varsava, Ba Lan)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xác định giá trị các cạnh:</strong></p>
                     <p>Vì $3 < \pi < 4$, ta có $\lfloor \pi \rfloor = 3$ và $\lceil \pi \rceil = 4$. Như vậy mỗi cạnh của đa giác có độ dài hoặc bằng 3 hoặc bằng 4.</p>

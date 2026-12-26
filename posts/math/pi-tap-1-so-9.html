@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,13 +105,14 @@
 
         <!-- Bài P91 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P91</span> Cho $a, b, c$ là các số thực dương thỏa mãn điều kiện $a+b+c = 1$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P91</span></h3>
+            <p>Cho $a, b, c$ là các số thực dương thỏa mãn điều kiện $a+b+c = 1$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$(1+ab+bc+ca)\left(\frac{1}{a+bc} + \frac{1}{b+ca} + \frac{1}{c+ab}\right) \le \frac{1}{a} + \frac{1}{b} + \frac{1}{c}.$$</p>
             <p>Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
             <span class="pi-author">Nguyễn Việt Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phân tích nhân tử các mẫu số:</strong></p>
                     <p>Vì $a+b+c = 1$, ta có biến đổi đại số quen thuộc:
@@ -186,11 +137,12 @@
 
         <!-- Bài P92 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P92</span> Cho ngũ giác lồi $ABCDE$ có $AB = BC = CD$, $\angle EAB = \angle BCD$ và $\angle EDC = \angle CBA$. Chứng minh rằng các đường thẳng $AC, BD$ và đường thẳng đi qua $E$, vuông góc với $BC$ đồng quy.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P92</span></h3>
+            <p>Cho ngũ giác lồi $ABCDE$ có $AB = BC = CD$, $\angle EAB = \angle BCD$ và $\angle EDC = \angle CBA$. Chứng minh rằng các đường thẳng $AC, BD$ và đường thẳng đi qua $E$, vuông góc với $BC$ đồng quy.</p>
             <span class="pi-author">Bài do Italia đề xuất cho IMO 2017</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết tính đối xứng hình học:</strong></p>
                     <p>Gọi $I = AC \cap BD$. Ta cần chứng minh đường thẳng $EI \perp BC$.</p>
@@ -211,13 +163,14 @@
 
         <!-- Bài P93 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P93</span> Tìm tất cả các số nguyên tố $p > 2$ sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P93</span></h3>
+            <p>Tìm tất cả các số nguyên tố $p > 2$ sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{(p+2)^{p+2}\cdot (p-2)^{p-2} - 1}{(p+2)^{p-2}\cdot (p-2)^{p+2} - 1}$$</p>
             <p>là một số nguyên.</p>
             <span class="pi-author">Hà Thanh (Cần Thơ)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Thử nghiệm với các số nguyên tố nhỏ:</strong></p>
                     <ul>
@@ -246,11 +199,12 @@
 
         <!-- Bài P94 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P94</span> Một điểm trong mặt phẳng với hệ trục toạ độ vuông góc $Oxy$ được gọi là <em>điểm nguyên</em> nếu cả hoành độ và tung độ của điểm đó đều là các số nguyên. Chứng minh rằng với mọi số nguyên dương $n$, luôn tồn tại một đường tròn chứa đúng $n$ điểm nguyên bên trong.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P94</span></h3>
+            <p>Một điểm trong mặt phẳng với hệ trục toạ độ vuông góc $Oxy$ được gọi là <em>điểm nguyên</em> nếu cả hoành độ và tung độ của điểm đó đều là các số nguyên. Chứng minh rằng với mọi số nguyên dương $n$, luôn tồn tại một đường tròn chứa đúng $n$ điểm nguyên bên trong.</p>
             <span class="pi-author">Trần Nam Dũng (Tp. Hồ Chí Minh) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Ý tưởng chọn tâm đặc biệt:</strong></p>
                     <p>Khoảng cách từ một tâm $I(x_0, y_0)$ đến điểm nguyên $(x, y) \in \mathbb{Z}^2$ là:
@@ -280,11 +234,12 @@
 
         <!-- Bài P95 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P95</span> Kí hiệu $\omega$ là đường tròn bàng tiếp góc $A$ của tam giác $ABC$. Gọi $D, E, F$ tương ứng là các tiếp điểm của $\omega$ với các đường thẳng $BC, CA, AB$. Đường tròn $(AEF)$ cắt đường thẳng $BC$ tại $P$ và $Q$. Gọi $M$ là trung điểm của đoạn thẳng $AD$. Chứng minh rằng đường tròn $(MPQ)$ tiếp xúc với đường tròn $\omega$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P95</span></h3>
+            <p>Kí hiệu $\omega$ là đường tròn bàng tiếp góc $A$ của tam giác $ABC$. Gọi $D, E, F$ tương ứng là các tiếp điểm của $\omega$ với các đường thẳng $BC, CA, AB$. Đường tròn $(AEF)$ cắt đường thẳng $BC$ tại $P$ và $Q$. Gọi $M$ là trung điểm của đoạn thẳng $AD$. Chứng minh rằng đường tròn $(MPQ)$ tiếp xúc với đường tròn $\omega$.</p>
             <span class="pi-author">Bài do Đan Mạch đề xuất cho IMO 2017</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất các tiếp điểm của đường tròn bàng tiếp:</strong></p>
                     <p>Ta có $AE = AF = p$ (với $p$ là nửa chu vi $\triangle ABC$). Do đó tam giác $AEF$ cân tại $A$.</p>
@@ -304,13 +259,14 @@
 
         <!-- Bài P96 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P96</span> Cho dãy số nguyên dương $(a_n)_{n \ge 0}$ có tính chất: Với mỗi số tự nhiên $m$, đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P96</span></h3>
+            <p>Cho dãy số nguyên dương $(a_n)_{n \ge 0}$ có tính chất: Với mỗi số tự nhiên $m$, đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P_m(x) = a_m x^m + a_{m-1} x^{m-1} + \dots + a_1 x + a_0$$</p>
             <p>có $m$ nghiệm thực phân biệt. Chứng minh rằng $a_n \ge n$ với mọi số tự nhiên $n$.</p>
             <span class="pi-author">Kiều Đình Minh (Phú Thọ)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Áp dụng định lý Rolle cho đạo hàm:</strong></p>
                     <p>Nếu một đa thức có $m$ nghiệm thực phân biệt, thì đạo hàm cấp bất kỳ $P_m^{(k)}(x)$ cũng có đủ số nghiệm thực phân biệt tương ứng với bậc của nó.</p>
@@ -329,13 +285,14 @@
 
         <!-- Bài P97 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P97</span> Cho ba số thực không âm $a, b, c$ thỏa mãn điều kiện $(b+c)(c+2a)(c+4a) > 0$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P97</span></h3>
+            <p>Cho ba số thực không âm $a, b, c$ thỏa mãn điều kiện $(b+c)(c+2a)(c+4a) > 0$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{a}{b+c} + \frac{b}{c+4a} + \frac{2c}{c+2a} \ge 1.$$</p>
             <p>Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
             <span class="pi-author">Nguyễn Văn Huyện (Tp. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Biến đổi phân thức thứ ba:</strong></p>
                     <p>Nhận xét biểu thức có phân thức thứ ba chứa $c$:
@@ -358,14 +315,15 @@
 
         <!-- Bài P98 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P98</span> Cho số nguyên dương $n$ và cho đa thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P98</span></h3>
+            <p>Cho số nguyên dương $n$ và cho đa thức</p>
             <p style="text-align: center; overflow-x: auto;">$$P(x) = x^n - a_1 x^{n-1} + \dots + (-1)^n a_n$$</p>
             <p>có tất cả các nghiệm đều thực và thuộc đoạn $[0; 1]$. Chứng minh rằng với mọi $k \in \{1; 2; \dots; n\}$ ta có:</p>
             <p style="text-align: center; overflow-x: auto;">$$a_k - a_{k+1} + \dots + (-1)^{n-k} a_n \ge 0.$$</p>
             <span class="pi-author">Navid Safaei (Iran)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Biểu diễn qua các nghiệm của đa thức:</strong></p>
                     <p>Gọi các nghiệm của $P(x)$ là $x_1, x_2, \dots, x_n \in [0, 1]$. Theo định lý Viète:
@@ -387,12 +345,13 @@
 
         <!-- Bài P99 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P99</span> Gọi $S$ là số các số có 2017 chữ số, được tạo nên từ các chữ số $0, 1, 2, 3$, và trong mỗi số, tổng của 2 chữ số đứng cạnh nhau là một số khác 2. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P99</span></h3>
+            <p>Gọi $S$ là số các số có 2017 chữ số, được tạo nên từ các chữ số $0, 1, 2, 3$, và trong mỗi số, tổng của 2 chữ số đứng cạnh nhau là một số khác 2. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$S \equiv 3 \pmod 7.$$</p>
             <span class="pi-author">Hà Huy Khoái (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Điều kiện cấm giữa các chữ số kề nhau:</strong></p>
                     <p>Tổng hai chữ số kề nhau $u + v \ne 2$ nghĩa là các cặp liền kề $(u, v)$ bị cấm là: $(0, 2), (2, 0)$ và $(1, 1)$.</p>
@@ -418,13 +377,14 @@
 
         <!-- Bài P100 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P100</span> Ở một Vương quốc nọ, các học sinh phải học $n$ môn học ($n \ge 3$). Một ngày nọ, thương học sinh phải học tập vất vả, Quốc vương bèn quyết định tích hợp $n$ môn lại để chỉ còn 3 môn học. Mỗi phương án tích hợp là một phân hoạch tập $n$ môn học thành 3 tập con khác rỗng (các môn trong cùng một tập con sẽ được dính lại với nhau để thành môn học mới). Hai phương án tích hợp, $\{S_1, S_2, S_3\}$ và $\{T_1, T_2, T_3\}$, được coi là <em>khác nhau</em> nếu tồn tại các chỉ số $i, j, k$ với $1 \le i, j, k \le 3$ và $i \ne j$, sao cho $S_i \cup S_j \subseteq T_k$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P100</span></h3>
+            <p>Ở một Vương quốc nọ, các học sinh phải học $n$ môn học ($n \ge 3$). Một ngày nọ, thương học sinh phải học tập vất vả, Quốc vương bèn quyết định tích hợp $n$ môn lại để chỉ còn 3 môn học. Mỗi phương án tích hợp là một phân hoạch tập $n$ môn học thành 3 tập con khác rỗng (các môn trong cùng một tập con sẽ được dính lại với nhau để thành môn học mới). Hai phương án tích hợp, $\{S_1, S_2, S_3\}$ và $\{T_1, T_2, T_3\}$, được coi là <em>khác nhau</em> nếu tồn tại các chỉ số $i, j, k$ với $1 \le i, j, k \le 3$ và $i \ne j$, sao cho $S_i \cup S_j \subseteq T_k$.</p>
             <p>Để xây dựng các phương án tích hợp, Quốc vương ra chiếu và cấp bạc cho Bộ Học tổ chức các hội thảo, với yêu cầu trong mỗi hội thảo phải đưa ra được ít nhất một phương án tích hợp mới và hai phương án tích hợp bất kì được đưa ra ở hai hội thảo khác nhau phải khác nhau. Hỏi Bộ Học của Vương quốc đó có thể tổ chức tối đa bao nhiêu hội thảo?</p>
             <p><em>($\{X, Y, Z\}$ kí hiệu một phân hoạch tập các môn học thành 3 tập con khác rỗng $X, Y, Z$).</em></p>
             <span class="pi-author">Vũ Thế Khôi (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Giải nghĩa điều kiện "khác nhau":</strong></p>
                     <p>Hai phân hoạch $\mathcal{S} = \{S_1, S_2, S_3\}$ và $\mathcal{T} = \{T_1, T_2, T_3\}$ khác nhau khi có $S_i \cup S_j \subseteq T_k$ với $i \ne j$.</p>

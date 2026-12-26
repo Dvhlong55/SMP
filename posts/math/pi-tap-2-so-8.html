@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -166,7 +116,7 @@
             <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1:</strong> Nhận diện hình học trung điểm và đường tròn Euler: Đường tròn $(AMN)$ là ảnh của đường tròn $(ABC)$ qua phép vị tự tâm $A$ tỉ số $1/2$. Do đó $(AMN)$ đi qua trung điểm của đoạn thẳng $AH$. Gọi điểm này là $K$ (tức $K$ là trung điểm $AH$).</p>
                     <p><strong>Bước 2:</strong> Ta chứng minh điểm $K$ chính là giao điểm cần tìm, tức là chứng minh $K$ nằm trên đường tròn $(POQ)$ (tứ giác $KPOQ$ nội tiếp).</p>
@@ -185,7 +135,7 @@
             <p class="pi-author">— <em>Nguyễn Việt Hùng (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Dự đoán điểm rơi:</strong> Thay thử bộ số biên $(1, 0, 0)$: vế trái trở thành $\sqrt{1+1} + \sqrt{1+0} + \sqrt{1+0} + 0 = \sqrt{2} + 2$. Đẳng thức xảy ra tại $(1, 0, 0)$ và các hoán vị.</p>
                     <p><strong>Bước 2: Đánh giá căn thức:</strong> Với mọi số thực $t \in [0, 1]$, ta có đánh giá:
@@ -207,7 +157,7 @@
             <p class="pi-author">— <em>Nguyễn Thái Vũ (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Chuyển vế tạo thành bình phương:</strong> Chú ý $4y(y+1) = (2y+1)^2 - 1$. Do đó phương trình viết lại thành:
                     $$x^5 + 16 = (2y+1)^2 \iff x^5 = (2y+1)^2 - 4^2 = (2y-3)(2y+5).$$</p>
@@ -231,7 +181,7 @@
             <p class="pi-author">— <em>Nguyễn Tiến Lâm (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Sắp xếp các phần tử:</strong> Giả sử $A = \{x_1, x_2, \dots, x_k\}$ với $1 \le x_1 < x_2 < \dots < x_k = 100$.</p>
                     <p><strong>Bước 2: Tìm quan hệ phần tử nhỏ nhất:</strong> Theo điều kiện 2, với $x_2$ phải tồn tại $a, b, c \in A$ sao cho $x_2 = a+b+c$. Vì $a, b, c < x_2$ nên bắt buộc $a = b = c = x_1$. Suy ra $x_2 = 3x_1 \ge 3$.</p>
@@ -251,7 +201,7 @@
             <p class="pi-author">— <em>Trần Quang Hùng (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Khai thác các tứ giác nội tiếp:</strong> Đường tròn $(DMS)$ đi qua $D, M, S, Q$. Sử dụng tính chất cát tuyến và phương tích: đường tròn $(O)$ và đường tròn $(DMS)$ có trục đẳng phương là đường thẳng $DQ$. Tương tự trục đẳng phương của $(O)$ và $(CNT)$ là $CR$.</p>
                     <p><strong>Bước 2: Giao điểm $J$:</strong> $J = DQ \cap CR$ là giao điểm của hai trục đẳng phương. Nhận thấy $DQ$ và $CR$ có tính chất đối xứng qua đường trung trực của đoạn thẳng $CD$.</p>
@@ -271,7 +221,7 @@
             <p class="pi-author">— <em>Nguyễn Trường Hải (Bình Thuận) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Đánh giá tốc độ tăng:</strong> Đặt $S_n = \sum_{k=1}^n a_k$. Dãy $(a_n)$ tăng ngặt và $a_n \to +\infty$. Suy ra $S_n \sim \int a(t)dt$.</p>
                     <p><strong>Bước 2: Xét hiệu bình phương:</strong>
@@ -293,7 +243,7 @@
             <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chất dưới cộng tính (Subadditivity):</strong> Dãy thỏa mãn $a_{i+j} \le a_i + a_j$. Bằng quy nạp suy ra $a_{k \cdot p} \le k \cdot a_p$.</p>
                     <p><strong>Bước 2: Xây dựng hệ thức tổng có trọng số:</strong> Ta cần xuất hiện số hạng $\frac{n(n+1)}{2} = \sum_{k=1}^n k$. Xét các biểu thức dạng $a_m \le \dots$ liên kết các chỉ số.</p>
@@ -314,7 +264,7 @@
             <p class="pi-author">— <em>Lê Hoàng (Bình Định) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Xét tính dương và chặn dưới:</strong> Vì $a_k \in \mathbb{Z}^+$ với mọi $k$, nên $a_n = a_{a_{n-1}} + a_{a_{n+1}} \ge 1 + 1 = 2$.</p>
                     <p><strong>Bước 2: Trường hợp 1 ($n \ge 2$):</strong> Xét giá trị nhỏ nhất của dãy hoặc tính tăng/giảm. Chứng minh bằng quy nạp hoặc xét phần tử cực tiểu để thấy phương trình không thể có nghiệm hoặc chỉ thỏa mãn trong cấu trúc đặc biệt.</p>
@@ -332,7 +282,7 @@
             <p class="pi-author">— <em>Hà Duy Hưng (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chất của số vô tỷ $\alpha$:</strong> Đa thức $P(x) = x^3 - x - 1$ bất khả quy trên $\mathbb{Q}$, do đó cơ sở của trường mở rộng $\mathbb{Q}(\alpha)$ trên $\mathbb{Q}$ có số chiều bằng 3: $\{1, \alpha, \alpha^2\}$.</p>
                     <p><strong>Bước 2: Phân tích khoảng cách:</strong> Cho $B(x_B, y_B) \in \mathbb{Q}^2$. Khoảng cách bình phương $AB^2 = (\alpha - x_B)^2 + (\alpha^2 - y_B)^2$. Biểu thức này không thể bằng một số hữu tỷ.</p>
@@ -349,7 +299,7 @@
             <p class="pi-author">— <em>Hà Huy Khoái (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Thiết lập công thức Euler:</strong> Gọi $V, E, F$ lần lượt là số đỉnh, số cạnh và số mặt của khối đa diện lồi. Theo định lý Euler:
                     $$V - E + F = 2.$$</p>

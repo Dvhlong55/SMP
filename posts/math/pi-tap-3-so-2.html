@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -166,7 +116,7 @@
             <p class="pi-author">— <em>I. Gorodnin (CH Belarus)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Hệ thức khoảng cách từ trực tâm:</strong>
                     Trong tam giác nhọn $ABC$, $AH = 2R\cos A$, $BH = 2R\cos B$, $CH = 2R\cos C$, với $R$ là bán kính đường tròn ngoại tiếp.
@@ -194,7 +144,7 @@
             <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Đặt $k$ là giá trị phần nguyên vế trái:</strong>
                     Đặt $k = \left[\sqrt{n} + \frac{1}{2}\right] \in \mathbb{Z}^+$. Theo định nghĩa phần nguyên:
@@ -222,7 +172,7 @@
             <p class="pi-author">— <em>Hà Duy Hưng (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Phân loại theo ước số 5:</strong>
                     Nếu trong ba số $a, b, c$ có ít nhất một số chia hết cho 5, thì $abc \ \vdots \ 5$, kéo theo $abc(a+b+c+abc) \ \vdots \ 5$ (đúng).</p>
@@ -245,7 +195,7 @@
             <p class="pi-author">— <em>Hà Thanh (Cần Thơ)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chất tổng số trong từng hộp:</strong>
                     Trong một hộp bất kỳ, gọi tổng của nhóm quả cầu thứ nhất là $S_1$ và nhóm còn lại là $S_2$.
@@ -273,7 +223,7 @@
             <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính phương tích xác định vị trí $K$ và $L$:</strong>
                     Phương tích của $C$ với $(BC_1B_1)$: $CK \cdot CB = CB_1^2 = (p-c)^2 \implies CK = \frac{(p-c)^2}{a}$.
@@ -296,7 +246,7 @@
             <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Xét hàm phụ hiệu:</strong>
                     Xét hàm số $g(x) = f(x + 0{,}1) - f(x)$ xác định và liên tục trên đoạn $[0; 0{,}9]$.</p>
@@ -323,7 +273,7 @@
             <p class="pi-author">— <em>Võ Quốc Bá Cẩn (Hà Nội)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Đánh giá mẫu số qua tổng bình phương:</strong>
                     Vì $b, c \ge 0$ nên $bc \ge 0$, suy ra $b^2 - bc + c^2 \le b^2 + c^2 = 1 - a^2$.
@@ -346,7 +296,7 @@
             <p class="pi-author">— <em>Phùng Hồ Hải (Hà Nội) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Ý tưởng xây dựng từ số mũ $p$-adic:</strong>
                     Xét dãy số $a_n = v_2(n)$ (số mũ của 2 trong phân tích thừa số nguyên tố của $n$).</p>
@@ -371,7 +321,7 @@
             <p class="pi-author">— <em>Trần Song An (Tp. Hồ Chí Minh) st.</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Tính chia hết:</strong>
                     Từ $p(p^2 - p - 1) = q(2q+1)$, vì $p$ nguyên tố nên $p \mid q$ hoặc $p \mid (2q+1)$.
@@ -399,7 +349,7 @@
             <p class="pi-author">— <em>Lê Huy (Nam Định)</em></p>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>Bước 1: Mô hình hóa hàm ánh xạ:</strong>
                     Xây dựng đồ thị có hướng trên tập đỉnh $A \cup B$: mỗi đỉnh $k$ có một cung đi tới $k + 2019 \in A$ hoặc đi tới $k - 19 \in B$.</p>

@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,12 +105,13 @@
 
         <!-- Bài P181 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P181</span> Cho tam giác $ABC$ nội tiếp đường tròn $\Omega$. Đường tròn đi qua $A$ và tiếp xúc với cạnh $BC$ tại $X$ cắt $\Omega$ tại điểm thứ hai $Y$ (khác $A$). Đường thẳng $YX$ cắt $\Omega$ tại điểm thứ hai $Z$ (khác $Y$). Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P181</span></h3>
+            <p>Cho tam giác $ABC$ nội tiếp đường tròn $\Omega$. Đường tròn đi qua $A$ và tiếp xúc với cạnh $BC$ tại $X$ cắt $\Omega$ tại điểm thứ hai $Y$ (khác $A$). Đường thẳng $YX$ cắt $\Omega$ tại điểm thứ hai $Z$ (khác $Y$). Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$\angle CAX = \angle ZAB.$$</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất góc tiếp tuyến và dây cung:</strong></p>
                     <p>Đường tròn $(AXY)$ tiếp xúc với cạnh $BC$ tại $X$. Do đó theo tính chất góc tạo bởi tiếp tuyến và dây cung:
@@ -179,12 +130,13 @@
 
         <!-- Bài P182 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P182</span> Giải phương trình</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P182</span></h3>
+            <p>Giải phương trình</p>
             <p style="text-align: center; overflow-x: auto;">$$x + \sqrt{15 + x^2} = \sqrt{5 - x^2} + \sqrt{10 - x^2}.$$</p>
             <span class="pi-author">Trần Nam Dũng (TP. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Điều kiện xác định:</strong></p>
                     <p>Ta cần $5 - x^2 \ge 0$ và $10 - x^2 \ge 0 \iff x^2 \le 5 \iff -\sqrt{5} \le x \le \sqrt{5}$.</p>
@@ -211,13 +163,14 @@
 
         <!-- Bài P183 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P183</span> Một số nguyên dương được gọi là số đẹp nếu nó bằng tổng lũy thừa bậc bốn của năm ước đôi một khác nhau nào đó của nó.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P183</span></h3>
+            <p>Một số nguyên dương được gọi là số đẹp nếu nó bằng tổng lũy thừa bậc bốn của năm ước đôi một khác nhau nào đó của nó.</p>
             <p>1/ Chứng minh rằng bất kì số đẹp nào cũng chia hết cho 5.</p>
             <p>2/ Có thể có vô hạn số đẹp hay không? Vì sao?</p>
             <span class="pi-author">Igor Voronovich (CH Belarus)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Ý 1 — Chứng minh số đẹp chia hết cho 5:</strong></p>
                     <p>Giả sử $N$ là số đẹp, có 5 ước số nguyên dương phân biệt $d_1 < d_2 < d_3 < d_4 < d_5$ sao cho:
@@ -238,11 +191,12 @@
 
         <!-- Bài P184 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P184</span> Tô 2020 số nguyên liên tiếp bởi hai màu xanh, đỏ sao cho có đúng 1010 số được tô màu xanh. Chứng minh rằng tồn tại 20 số nguyên liên tiếp mà trong đó có đúng 10 số được tô màu đỏ.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P184</span></h3>
+            <p>Tô 2020 số nguyên liên tiếp bởi hai màu xanh, đỏ sao cho có đúng 1010 số được tô màu xanh. Chứng minh rằng tồn tại 20 số nguyên liên tiếp mà trong đó có đúng 10 số được tô màu đỏ.</p>
             <span class="pi-author">Vũ Thế Khôi (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phương pháp cửa sổ trượt (Sliding Window):</strong></p>
                     <p>Đánh số 2020 số nguyên liên tiếp là $1, 2, \dots, 2020$. Số lượng số đỏ cũng là $2020 - 1010 = 1010$ số.</p>
@@ -269,13 +223,14 @@
 
         <!-- Bài P185 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P185</span> Cho tam giác $ABC$ nội tiếp trong đường tròn $(O)$. Trên các cạnh $CA, AB$ lần lượt lấy các điểm $E, F$ sao cho $EF \parallel BC$. Gọi $K$ là giao điểm của đường thẳng $BE$ và tiếp tuyến tại $C$ của $(O)$; gọi $L$ là giao điểm của đường thẳng $CF$ và tiếp tuyến tại $B$ của $(O)$. Đường thẳng qua $E$ và song song với $AC$ cắt $AK, AL$ tương ứng tại $M, N$. Đường thẳng qua $F$ và song song với $AB$ cắt $AK, AL$ tương ứng tại $P, Q$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P185</span></h3>
+            <p>Cho tam giác $ABC$ nội tiếp trong đường tròn $(O)$. Trên các cạnh $CA, AB$ lần lượt lấy các điểm $E, F$ sao cho $EF \parallel BC$. Gọi $K$ là giao điểm của đường thẳng $BE$ và tiếp tuyến tại $C$ của $(O)$; gọi $L$ là giao điểm của đường thẳng $CF$ và tiếp tuyến tại $B$ của $(O)$. Đường thẳng qua $E$ và song song với $AC$ cắt $AK, AL$ tương ứng tại $M, N$. Đường thẳng qua $F$ và song song với $AB$ cắt $AK, AL$ tương ứng tại $P, Q$.</p>
             <p>1/ Chứng minh rằng bốn điểm $M, N, P, Q$ cùng nằm trên một đường tròn; gọi $J$ là tâm của đường tròn đó.</p>
             <p>2/ Chứng minh rằng $AJ \perp BC$.</p>
             <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát tỉ số và phép vị tự:</strong></p>
                     <p>Vì $EF \parallel BC$, tam giác $AEF$ đồng dạng với tam giác $ACB$.</p>
@@ -294,13 +249,14 @@
 
         <!-- Bài P186 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P186</span> Tìm tất cả các đa thức $P(x)$ với hệ số thực, có hệ số tự do dương và thỏa mãn điều kiện: Với mọi số thực $x, y$, bất đẳng thức</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P186</span></h3>
+            <p>Tìm tất cả các đa thức $P(x)$ với hệ số thực, có hệ số tự do dương và thỏa mãn điều kiện: Với mọi số thực $x, y$, bất đẳng thức</p>
             <p style="text-align: center; overflow-x: auto;">$$|y^2 - P(x)| \le 2|x|$$</p>
             <p>xảy ra khi và chỉ khi $|x^2 - P(y)| \le 2|y|$.</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát tại gốc toạ độ:</strong></p>
                     <p>Cho $x = 0$: $|y^2 - P(0)| \le 0 \iff y^2 = P(0)$.</p>
@@ -320,14 +276,15 @@
 
         <!-- Bài P187 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P187</span> Xét các số thực dương $a, b, c, d$ thỏa mãn hệ điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P187</span></h3>
+            <p>Xét các số thực dương $a, b, c, d$ thỏa mãn hệ điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$\begin{cases} a^2 + b^2 = c^2 + d^2 \\ a^2 + d^2 - ad = b^2 + c^2 + bc \end{cases}$$</p>
             <p>Tìm tất cả các giá trị có thể của biểu thức:</p>
             <p style="text-align: center; overflow-x: auto;">$$P = \frac{ab + cd}{ad + bc}.$$</p>
             <span class="pi-author">Nhóm TTTH st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết các góc lượng giác đặc biệt:</strong></p>
                     <p>Chú ý hằng đẳng thức định lý côsin:</p>
@@ -349,13 +306,14 @@
 
         <!-- Bài P188 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P188</span> Hỏi có tồn tại hay không các hàm số $f: \mathbb{R} \to \mathbb{R}$ và $g: \mathbb{R} \to \mathbb{R}$ sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P188</span></h3>
+            <p>Hỏi có tồn tại hay không các hàm số $f: \mathbb{R} \to \mathbb{R}$ và $g: \mathbb{R} \to \mathbb{R}$ sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$f(x + f(y)) = y^2 + g(x)$$</p>
             <p>với mọi $x, y \in \mathbb{R}$?</p>
             <span class="pi-author">Lê Huy (Nam Định) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát tính đơn ánh và tính chẵn của $y$:</strong></p>
                     <p>Thay $y$ bởi $-y$ trong phương trình ban đầu:
@@ -376,7 +334,8 @@
 
         <!-- Bài P189 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P189</span> Trong bài "Các số đồng dư, từ phương trình nghiệm nguyên đến đường cong elliptic" (trang 9–12, Tạp chí Pi số này), ta đã biết rằng để tính điểm $Q = nP$ ($P, Q$ là hai điểm trên đường cong elliptic), thay cho việc làm $(n-1)$ phép cộng, để được $2P, 3P, \dots, nP$, người ta dùng phương pháp nhân đôi liên tiếp. Chẳng hạn để tính $25P$, người ta tính</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P189</span></h3>
+            <p>Trong bài "Các số đồng dư, từ phương trình nghiệm nguyên đến đường cong elliptic" (trang 9–12, Tạp chí Pi số này), ta đã biết rằng để tính điểm $Q = nP$ ($P, Q$ là hai điểm trên đường cong elliptic), thay cho việc làm $(n-1)$ phép cộng, để được $2P, 3P, \dots, nP$, người ta dùng phương pháp nhân đôi liên tiếp. Chẳng hạn để tính $25P$, người ta tính</p>
             <p style="text-align: center; overflow-x: auto;">$$2(2(2(2P + P))) + P.$$</p>
             <p>Như vậy, thay cho việc làm 24 phép cộng, ta chỉ cần làm 6 phép cộng.</p>
             <p>1/ Nếu $n = 10^{500} + 2018$ thì để tính $nP$, thay cho việc làm $(n-1)$ phép cộng, ta chỉ cần làm bao nhiêu phép cộng, nếu dùng phương pháp nhân đôi liên tiếp?</p>
@@ -384,7 +343,7 @@
             <span class="pi-author">Hà Huy Khoái (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Ý 2 — Thiết lập công thức tổng quát $k(n)$:</strong></p>
                     <p>Biểu diễn số $n$ trong hệ nhị phân (hệ cơ số 2):
@@ -408,12 +367,13 @@
 
         <!-- Bài P190 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P190</span> Trong một cuộc thi hoa hậu do báo Tiền phong tổ chức, mỗi giám khảo được đề xuất 10 người đẹp vào Vòng chung kết. Một nhóm người đẹp được gọi là <em>nhóm ưng ý</em> đối với giám khảo $X$, nếu trong nhóm đó có ít nhất một người đẹp mà $X$ đề xuất.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P190</span></h3>
+            <p>Trong một cuộc thi hoa hậu do báo Tiền phong tổ chức, mỗi giám khảo được đề xuất 10 người đẹp vào Vòng chung kết. Một nhóm người đẹp được gọi là <em>nhóm ưng ý</em> đối với giám khảo $X$, nếu trong nhóm đó có ít nhất một người đẹp mà $X$ đề xuất.</p>
             <p>Biết rằng, với 6 giám khảo tùy ý, luôn tồn tại một nhóm gồm hai người đẹp là nhóm ưng ý đối với mỗi giám khảo trong 6 giám khảo đó. Chứng minh rằng tồn tại một nhóm gồm 10 người đẹp là nhóm ưng ý đối với mỗi thành viên của ban giám khảo cuộc thi.</p>
             <span class="pi-author">Hà Thanh (Cần Thơ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Mô hình hóa bài toán phủ tập hợp (Set Cover / Transversal):</strong></p>
                     <p>Gọi $S$ là tập hợp tất cả các thí sinh người đẹp. Với mỗi giám khảo $i \in \{1, \dots, m\}$, tập hợp 10 người đẹp được đề xuất là $A_i \subset S$ ($|A_i| = 10$).</p>

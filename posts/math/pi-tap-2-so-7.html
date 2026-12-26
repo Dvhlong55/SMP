@@ -33,66 +33,16 @@
     <!-- SMP SEO END -->
 
     <style>
-        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
-        details.igo-hint-clean {
-            margin: 10px 0 24px 0;
-            border: none;
-            background: transparent;
-        }
-        summary.igo-hint-trigger {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            user-select: none;
-            color: var(--exam-bold-color, #111);
-            font-size: 0.88rem;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            border-radius: 4px;
-            border: 1px dashed rgba(0, 0, 0, 0.25);
-            background: rgba(0, 0, 0, 0.03);
-            transition: all 0.15s ease;
-            width: fit-content;
-        }
-        [data-theme="dark"] summary.igo-hint-trigger {
-            color: #eee;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        summary.igo-hint-trigger::-webkit-details-marker {
-            display: none;
-        }
-        summary.igo-hint-trigger:hover {
-            border-style: solid;
-            background: rgba(0, 0, 0, 0.07);
-        }
-        [data-theme="dark"] summary.igo-hint-trigger:hover {
-            background: rgba(255, 255, 255, 0.09);
-        }
-        .igo-arrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-        details.igo-hint-clean[open] .igo-arrow {
-            transform: rotate(90deg);
-        }
-        .igo-hint-content {
-            margin-top: 10px;
-            padding: 12px 16px;
-            border-left: 2px solid #555;
-            background: rgba(0, 0, 0, 0.02);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-        [data-theme="dark"] .igo-hint-content {
-            border-left-color: #888;
-            background: rgba(255, 255, 255, 0.03);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .pi-badge {
             display: inline-block;
             padding: 2px 8px;
@@ -155,12 +105,13 @@
 
         <!-- Bài P191 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P191</span> Cho tứ giác lồi $ABCD$ nội tiếp đường tròn $(O)$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $P$. Trên các cạnh $AD$ và $BC$, tương ứng lấy các điểm $Q$ và $R$ sao cho $PO$ là phân giác trong của góc $\angle QPR$. Đường thẳng $PQ$ cắt cạnh $BC$ tại $M$ và đường thẳng $PR$ cắt cạnh $AD$ tại $N$. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P191</span></h3>
+            <p>Cho tứ giác lồi $ABCD$ nội tiếp đường tròn $(O)$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $P$. Trên các cạnh $AD$ và $BC$, tương ứng lấy các điểm $Q$ và $R$ sao cho $PO$ là phân giác trong của góc $\angle QPR$. Đường thẳng $PQ$ cắt cạnh $BC$ tại $M$ và đường thẳng $PR$ cắt cạnh $AD$ tại $N$. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$\frac{1}{PQ} + \frac{1}{PN} = \frac{1}{PM} + \frac{1}{PR}.$$</p>
             <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Tính chất đối xứng qua đường phân giác $PO$:</strong></p>
                     <p>Đường thẳng $PO$ là phân giác của $\angle QPR$, tức $\angle QPO = \angle RPO$.</p>
@@ -180,13 +131,14 @@
 
         <!-- Bài P192 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P192</span> Cho $a, b, c$ là các số thực không âm có tổng bằng 3. Chứng minh rằng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P192</span></h3>
+            <p>Cho $a, b, c$ là các số thực không âm có tổng bằng 3. Chứng minh rằng</p>
             <p style="text-align: center; overflow-x: auto;">$$(1 + a^4)(1 + b^4)(1 + c^4) \le 82.$$</p>
             <p>Hỏi dấu đẳng thức xảy ra khi và chỉ khi nào?</p>
             <span class="pi-author">Nguyễn Việt Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Dự đoán điểm rơi tại biên:</strong></p>
                     <ul>
@@ -213,12 +165,13 @@
 
         <!-- Bài P193 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P193</span> Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P193</span></h3>
+            <p>Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
             <p style="text-align: center; overflow-x: auto;">$$(a^2 - 7(a - b))^2 = ab^3.$$</p>
             <span class="pi-author">Lưu Thanh Hà (Kiên Giang)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Xét dấu:</strong></p>
                     <p>Vì vế trái là bình phương của một số nguyên nên $ab^3 \ge 0 \implies ab \ge 0$.</p>
@@ -239,12 +192,13 @@
 
         <!-- Bài P194 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P194</span> Có một đống bi gồm 35 viên. Hai bạn Thanh Ngoan và Huyền Anh chơi trò bốc bi như sau: Hai bạn luân phiên nhau bốc bi từ đống bi đã cho; Huyền Anh là người bốc đầu tiên. Ở mỗi lượt của mình, mỗi bạn bốc một số bi tùy ý trong phạm vi từ một đến $m$ (viên), với $m$ là một hằng số nguyên dương được ấn định trước khi bắt đầu cuộc chơi. Người bốc được viên bi cuối cùng trong đống được coi là người thắng cuộc.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P194</span></h3>
+            <p>Có một đống bi gồm 35 viên. Hai bạn Thanh Ngoan và Huyền Anh chơi trò bốc bi như sau: Hai bạn luân phiên nhau bốc bi từ đống bi đã cho; Huyền Anh là người bốc đầu tiên. Ở mỗi lượt của mình, mỗi bạn bốc một số bi tùy ý trong phạm vi từ một đến $m$ (viên), với $m$ là một hằng số nguyên dương được ấn định trước khi bắt đầu cuộc chơi. Người bốc được viên bi cuối cùng trong đống được coi là người thắng cuộc.</p>
             <p>Hãy tìm số $m$ nhỏ nhất sao cho Thanh Ngoan là người có cách chơi (tức cách bốc bi) đảm bảo chắc chắn thắng, cho dù Huyền Anh có chơi như thế nào đi chăng nữa.</p>
             <span class="pi-author">Phạm Việt Hùng (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phân tích trò chơi bốc sỏi cổ điển (Nim):</strong></p>
                     <p>Hai người chơi luân phiên, mỗi lượt bốc từ $1$ đến $m$ viên. Người bốc viên cuối cùng thắng.</p>
@@ -271,11 +225,12 @@
 
         <!-- Bài P195 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P195</span> Cho tứ giác lồi $ABCD$ có các góc trong tại các đỉnh $A$ và $C$ không là góc nhọn. Trên các cạnh $AB, BC, CD$ và $DA$, tương ứng, lấy các điểm $M, N, P$ và $Q$ tùy ý, không trùng với các đỉnh của tứ giác đã cho. Chứng minh rằng chu vi của tứ giác $MNPQ$ không nhỏ hơn hai lần độ dài đường chéo $AC$.</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P195</span></h3>
+            <p>Cho tứ giác lồi $ABCD$ có các góc trong tại các đỉnh $A$ và $C$ không là góc nhọn. Trên các cạnh $AB, BC, CD$ và $DA$, tương ứng, lấy các điểm $M, N, P$ và $Q$ tùy ý, không trùng với các đỉnh của tứ giác đã cho. Chứng minh rằng chu vi của tứ giác $MNPQ$ không nhỏ hơn hai lần độ dài đường chéo $AC$.</p>
             <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Khảo sát hình chiếu vuông góc lên đường chéo $AC$:</strong></p>
                     <p>Gọi $X'$ là hình chiếu vuông góc của một điểm $X$ lên đường thẳng $AC$.</p>
@@ -296,13 +251,14 @@
 
         <!-- Bài P196 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P196</span> Cho số hữu tỉ dương $r$. Xét dãy số $(t_n)_{n \ge 1}$ được xác định bởi: $t_1 = \frac{1}{c_1}$, với $c_1$ là số nguyên dương tuỳ ý sao cho $\frac{1}{c_1} < r$, và với mỗi $n \ge 2$:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P196</span></h3>
+            <p>Cho số hữu tỉ dương $r$. Xét dãy số $(t_n)_{n \ge 1}$ được xác định bởi: $t_1 = \frac{1}{c_1}$, với $c_1$ là số nguyên dương tuỳ ý sao cho $\frac{1}{c_1} < r$, và với mỗi $n \ge 2$:</p>
             <p style="text-align: center; overflow-x: auto;">$$t_n = \begin{cases} r & \text{nếu } t_{n-1} = r \\ t_{n-1} + \frac{1}{c_n} & \text{nếu } t_{n-1} < r \end{cases}$$</p>
             <p>trong đó, $c_n$ là số nguyên dương nhỏ nhất thỏa mãn đồng thời các điều kiện sau: $c_n > c_{n-1}$ và $t_{n-1} + \frac{1}{c_n} \le r$. Chứng minh rằng $(t_n)_{n \ge 1}$ là dãy hằng, bắt đầu từ một số hạng nào đó.</p>
             <span class="pi-author">Nguyễn Tiến Hoàng (TP. Hồ Chí Minh) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận diện thuật toán phân số Ai Cập (Sylvester - Fibonacci Greedy Algorithm):</strong></p>
                     <p>Quy tắc chọn $c_n$ nhỏ nhất sao cho $\frac{1}{c_n} \le r - t_{n-1}$ chính là việc xấp xỉ phần dư bằng phân số đơn vị lớn nhất có thể.</p>
@@ -324,7 +280,8 @@
 
         <!-- Bài P197 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P197</span> Cho $a, b, c$ là các số thực thuộc đoạn $[0; 1]$. Đặt</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P197</span></h3>
+            <p>Cho $a, b, c$ là các số thực thuộc đoạn $[0; 1]$. Đặt</p>
             <p style="text-align: center; overflow-x: auto;">$$x = 1 - a + ab,\quad y = 1 - b + bc,\quad z = 1 - c + ca.$$</p>
             <p>Chứng minh rằng ta có các bất đẳng thức sau:</p>
             <p>1) $x + y + z \ge 2$.</p>
@@ -333,7 +290,7 @@
             <span class="pi-author">Trần Nam Dũng (TP. Hồ Chí Minh)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Ý 1 — Chứng minh $x + y + z \ge 2$:</strong></p>
                     <p>Tính tổng:
@@ -354,13 +311,14 @@
 
         <!-- Bài P198 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P198</span> Cho số nguyên dương $n$. Xét đa thức $P(x)$ với hệ số thực, thỏa mãn điều kiện:</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P198</span></h3>
+            <p>Cho số nguyên dương $n$. Xét đa thức $P(x)$ với hệ số thực, thỏa mãn điều kiện:</p>
             <p style="text-align: center; overflow-x: auto;">$$|P(k) - 3^k| < 1 \quad \forall k = 0, 1, \dots, n.$$</p>
             <p>Chứng minh rằng $\deg P \ge n$.</p>
             <span class="pi-author">Võ Quốc Bá Cẩn (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Phương pháp sai phân hữu hạn (Finite Differences):</strong></p>
                     <p>Xét toán tử sai phân bậc $n$ tác động lên một đa thức tại điểm 0:
@@ -385,13 +343,14 @@
 
         <!-- Bài P199 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P199</span> Tìm tất cả các hàm số $f$ xác định trên tập số nguyên dương, lấy giá trị trong tập số nguyên dương và với mọi số nguyên dương $a, b$, tổng</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P199</span></h3>
+            <p>Tìm tất cả các hàm số $f$ xác định trên tập số nguyên dương, lấy giá trị trong tập số nguyên dương và với mọi số nguyên dương $a, b$, tổng</p>
             <p style="text-align: center; overflow-x: auto;">$$a^2 \cdot f(a) + b^2 \cdot f(b) + 3ab(a+b)$$</p>
             <p>luôn viết được dưới dạng lập phương của một số nguyên dương.</p>
             <span class="pi-author">Nguyễn Văn Quý (Hà Nội)</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Nhận biết dạng hằng đẳng thức lập phương:</strong></p>
                     <p>Khai triển lập phương của một tổng:
@@ -414,14 +373,15 @@
 
         <!-- Bài P200 -->
         <div class="problem-box" style="margin-top: 20px;">
-            <p><span class="pi-badge">P200</span> Cho số nguyên tố $p$ và cho $m, n$ là hai số nguyên dương tùy ý. Chứng minh rằng $C_{pn}^{pm}$ và $C_n^m$ đồng dư với nhau theo</p>
+            <h3 class="smp-problem-header"><span class="smp-problem-badge">P200</span></h3>
+            <p>Cho số nguyên tố $p$ và cho $m, n$ là hai số nguyên dương tùy ý. Chứng minh rằng $C_{pn}^{pm}$ và $C_n^m$ đồng dư với nhau theo</p>
             <p>1) modulo $p$.</p>
             <p>2) modulo $p^2$.</p>
             <p>3) modulo $p^3$, nếu $p \ge 5$.</p>
             <span class="pi-author">Phan Thị Hà Dương (Hà Nội) st.</span>
 
             <details class="igo-hint-clean">
-                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
                 <div class="igo-hint-content">
                     <p><strong>1. Câu 1 — Modulo $p$ (Định lý Lucas):</strong></p>
                     <p>Theo Định lý Lucas về hệ số nhị thức modulo số nguyên tố $p$:
