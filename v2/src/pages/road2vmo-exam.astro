@@ -8,4 +8,5 @@ const page = loadLegacyPage('pages/road2vmo-exam.html', true);
 <BaseLayout title={page.title} extraCss={page.extraCss}>
   {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
   <Fragment set:html={page.mainHtml} />
+  <script is:inline src="/core/js/road2vmo-exam.js"></script>
 </BaseLayout>

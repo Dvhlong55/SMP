@@ -135,7 +135,12 @@ const subHref = post.subcategoryFilter
         var printBtn = document.getElementById('smp-print-btn');
         if (printBtn && !printBtn._bound) {
           printBtn._bound = true;
-          printBtn.addEventListener('click', function () { window.print(); });
+          printBtn.addEventListener('click', function () {
+            var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (typeof window.print === 'function' && !isStandalone) window.print();
+            else if (window.smpToast) window.smpToast(isMobile ? 'Mở trang bằng Safari/Chrome rồi chọn Chia sẻ → In / Lưu PDF.' : 'Trình duyệt này không hỗ trợ in trực tiếp.', 'info');
+          });
         }
 
         var shareBtn = document.getElementById('smp-share-btn');
@@ -145,6 +150,7 @@ const subHref = post.subcategoryFilter
             if (navigator.clipboard) {
               navigator.clipboard.writeText(window.location.href).then(function () {
                 shareBtn.classList.add('active');
+                if (window.smpToast) window.smpToast('Đã sao chép đường dẫn bài viết!', 'success');
                 setTimeout(function () { shareBtn.classList.remove('active'); }, 1400);
               }).catch(function () {});
             }
@@ -219,4 +225,5 @@ const subHref = post.subcategoryFilter
       document.addEventListener('astro:page-load', bootPostPage);
     })();
   </script>
+  <script is:inline src="/core/js/mailbox.js"></script>
 </BaseLayout>

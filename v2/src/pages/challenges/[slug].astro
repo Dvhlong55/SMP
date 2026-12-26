@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeftCategoryRail from '../../components/LeftCategoryRail.astro';
+import PostComments from '../../components/PostComments';
 import { loadAllLegacyChallenges, type LegacyPost } from '../../lib/legacyPosts';
 
 export async function getStaticPaths() {
@@ -16,23 +17,85 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const allCss = ['/core/css/post.css', '/core/css/smp-template.css', '/core/css/mailbox.css', ...post.extraCss];
+const allCss = ['/core/css/post.css', '/core/css/smp-template.css', '/core/css/mailbox.css', '/core/css/smp-rich-editor.css', ...post.extraCss];
 ---
 
 <BaseLayout title={`${post.title} — SMP`} extraCss={allCss}>
   {post.inlineStyle && <style is:inline set:html={post.inlineStyle}></style>}
 
+  <button type="button" id="exit-focus-btn" title="Thoát chế độ tập trung" aria-label="Thoát tập trung">
+    Thoát tập trung ✕
+  </button>
+
   <div class="main-content-layout">
     <LeftCategoryRail />
     <div class="main-articles-body">
-      <div class="exam-meta fade-up" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div class="exam-meta fade-up" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <span class="exam-tag">
           <a href="/khampha?filter=phieu-luu" style="color:inherit;text-decoration:none;">KHÁM PHÁ</a>
           {' > '}
           {post.title}
         </span>
+        <div style="display: inline-flex; align-items: center; gap: 10px;">
+          <button type="button" class="topbar-nav-btn" id="focus-mode-btn" title="Chế độ đọc tập trung" aria-label="Chế độ đọc tập trung">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <button type="button" class="topbar-nav-btn" id="smp-print-btn" title="In bài viết" aria-label="In bài viết">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          </button>
+          <button type="button" class="topbar-nav-btn" id="smp-share-btn" title="Sao chép liên kết" aria-label="Sao chép liên kết">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+        </div>
       </div>
-      <article class="exam-paper" set:html={post.renderedHtml} />
+      <article class="exam-paper" data-post-id={post.postId} set:html={post.renderedHtml} />
+      <PostComments client:visible postId={post.postId} />
     </div>
   </div>
+
+  <script is:inline src="/core/js/mailbox.js"></script>
+  <script is:inline src="/core/js/challenge-submit.js"></script>
+  <script is:inline>
+    (function () {
+      function bootChallengeToolbar() {
+        var focusBtn = document.getElementById('focus-mode-btn');
+        var exitBtn = document.getElementById('exit-focus-btn');
+        function setFocus(on) {
+          document.body.classList.toggle('focus-mode', on);
+          if (focusBtn) focusBtn.classList.toggle('active', on);
+        }
+        if (focusBtn && !focusBtn._bound) {
+          focusBtn._bound = true;
+          focusBtn.addEventListener('click', function () { setFocus(!document.body.classList.contains('focus-mode')); });
+        }
+        if (exitBtn && !exitBtn._bound) {
+          exitBtn._bound = true;
+          exitBtn.addEventListener('click', function () { setFocus(false); });
+        }
+        var printBtn = document.getElementById('smp-print-btn');
+        if (printBtn && !printBtn._bound) {
+          printBtn._bound = true;
+          printBtn.addEventListener('click', function () {
+            var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (typeof window.print === 'function' && !isStandalone) window.print();
+            else if (window.smpToast) window.smpToast(isMobile ? 'Mở trang bằng Safari/Chrome rồi chọn Chia sẻ → In / Lưu PDF.' : 'Trình duyệt này không hỗ trợ in trực tiếp.', 'info');
+          });
+        }
+        var shareBtn = document.getElementById('smp-share-btn');
+        if (shareBtn && !shareBtn._bound) {
+          shareBtn._bound = true;
+          shareBtn.addEventListener('click', function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                if (window.smpToast) window.smpToast('Đã sao chép đường dẫn bài viết!', 'success');
+              }).catch(function () {});
+            }
+          });
+        }
+      }
+      bootChallengeToolbar();
+      document.addEventListener('astro:page-load', bootChallengeToolbar);
+    })();
+  </script>
 </BaseLayout>

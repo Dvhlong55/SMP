@@ -55,6 +55,9 @@ export default function ForumIsland() {
   const [showCreate, setShowCreate] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
+  const [newLevel, setNewLevel] = useState('VMO');
+  const [newTopic, setNewTopic] = useState('Số Học');
+  const [previewReply, setPreviewReply] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [copied, setCopied] = useState(false);
   const [editingReplyId, setEditingReplyId] = useState<string | number | null>(null);
@@ -134,7 +137,7 @@ export default function ForumIsland() {
       const res = await fetch(`${API_BASE}/api/forum/threads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
-        body: JSON.stringify({ title: newTitle.trim(), content: newContent.trim(), category: level === 'all' ? 'VMO' : level.toUpperCase() }),
+        body: JSON.stringify({ title: newTitle.trim(), content: newContent.trim(), category: newLevel, topic: newTopic }),
       });
       if (!res.ok) throw new Error();
       setShowCreate(false);
@@ -145,6 +148,15 @@ export default function ForumIsland() {
     } catch {
       setStatusMsg('Không thể tạo chủ đề lúc này.');
     }
+  };
+
+  const insertSmartLink = (setter: React.Dispatch<React.SetStateAction<string>>) => {
+    const rawUrl = window.prompt('Nhập đường dẫn (https://...):', 'https://');
+    if (!rawUrl || !rawUrl.trim()) return;
+    const url = rawUrl.trim();
+    const label = window.prompt('Tên hiển thị của liên kết (để trống sẽ giữ URL):', '') || '';
+    const token = label.trim() ? `[${label.trim()}](${url})` : url;
+    setter((prev) => (prev ? `${prev} ${token}` : token));
   };
 
   const copyShare = () => {
@@ -250,11 +262,30 @@ export default function ForumIsland() {
         {showCreate && (
           <form onSubmit={submitThread} className="card" style={{ marginBottom: 14, padding: 16 }}>
             <input type="text" required placeholder="Tiêu đề bài toán..." value={newTitle} onChange={(e) => setNewTitle(e.target.value)} style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', marginBottom: 8, fontFamily: 'inherit', fontSize: '0.82rem' }} />
-            <textarea rows={3} required placeholder="Nội dung (hỗ trợ LaTeX $...$)..." value={newContent} onChange={(e) => setNewContent(e.target.value)} style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', marginBottom: 8, fontFamily: 'inherit', fontSize: '0.82rem' }} />
+            <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+              <select value={newLevel} onChange={(e) => setNewLevel(e.target.value)} style={{ flex: 1, padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.78rem' }}>
+                <option value="THCS">THCS</option>
+                <option value="THPT">THPT</option>
+                <option value="VMO">VMO</option>
+              </select>
+              <select value={newTopic} onChange={(e) => setNewTopic(e.target.value)} style={{ flex: 1, padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.78rem' }}>
+                <option value="Số Học">Số Học</option>
+                <option value="Hình Học">Hình Học</option>
+                <option value="Đại Số">Đại Số</option>
+                <option value="Tổ Hợp">Tổ Hợp</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <textarea rows={3} required placeholder="Nội dung (hỗ trợ LaTeX $...$ và Smart Link [Tên](url))..." value={newContent} onChange={(e) => setNewContent(e.target.value)} style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', marginBottom: 8, fontFamily: 'inherit', fontSize: '0.82rem' }} />
             {statusMsg && <div style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)', marginBottom: 6 }}>{statusMsg}</div>}
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="submit" style={{ padding: '6px 14px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.78rem' }}>Đăng bài</button>
-              <button type="button" onClick={() => setShowCreate(false)} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.78rem' }}>Hủy</button>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button type="submit" style={{ padding: '6px 14px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.78rem' }}>Đăng bài</button>
+                <button type="button" onClick={() => setShowCreate(false)} style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.78rem' }}>Hủy</button>
+              </div>
+              <button type="button" onClick={() => insertSmartLink(setNewContent)} title="Chèn liên kết có tên hiển thị" style={{ padding: '5px 10px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.74rem' }}>
+                Chèn link
+              </button>
             </div>
           </form>
         )}
@@ -395,13 +426,39 @@ export default function ForumIsland() {
           </div>
 
           <form onSubmit={submitReply} className="card" style={{ padding: 18 }}>
-            <textarea
-              rows={3}
-              value={replyText}
-              onChange={(e) => setReplyText(e.target.value)}
-              placeholder="Viết lời giải hoặc bình luận (hỗ trợ LaTeX $...$ và tự nhận diện link)..."
-              style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem', marginBottom: 10 }}
-            />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Hỗ trợ LaTeX <code>$...$</code> và <code>[Tên](url)</code></span>
+              <div style={{ display: 'inline-flex', gap: 8 }}>
+                <button type="button" onClick={() => insertSmartLink(setReplyText)} style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', fontSize: '0.74rem' }}>
+                  Chèn link
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreviewReply((s) => !s);
+                    setTimeout(() => (window as any).smpTypesetMath?.(), 30);
+                  }}
+                  style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid var(--border-light)', color: previewReply ? 'var(--accent-cyan)' : 'var(--text-muted)', fontSize: '0.74rem' }}
+                >
+                  {previewReply ? 'Soạn thảo' : 'Xem trước'}
+                </button>
+              </div>
+            </div>
+            {previewReply ? (
+              <div
+                className="post-content"
+                style={{ minHeight: 74, padding: 10, borderRadius: 6, border: '1px dashed var(--border-light)', background: 'var(--main-bg)', fontFamily: '"Times New Roman", Times, serif', fontSize: '1.1rem', lineHeight: 1.8, marginBottom: 10 }}
+                dangerouslySetInnerHTML={{ __html: renderMathAndLinks(replyText || '*(Chưa có nội dung)*') }}
+              />
+            ) : (
+              <textarea
+                rows={3}
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                placeholder="Viết lời giải hoặc bình luận (hỗ trợ LaTeX $...$ và tự nhận diện link)..."
+                style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--main-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem', marginBottom: 10 }}
+              />
+            )}
             {statusMsg && <div style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)', marginBottom: 8 }}>{statusMsg}</div>}
             <button type="submit" style={{ padding: '8px 16px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.8rem' }}>
               Gửi bình luận
