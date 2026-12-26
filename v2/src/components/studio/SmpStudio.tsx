@@ -1934,13 +1934,62 @@ export default function SmpStudio() {
           ))}
         </div>
 
-        {/* Lasso Floating Action Pill (Ink → LaTeX-OCR Bridge!) */}
+        {/* Lasso Floating Action Pill (Ink → LaTeX-OCR + Color + Duplicate + Delete) */}
         {lassoStrokeIds.length > 0 && lassoPillPos && (
-          <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y }}>
+          <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y, flexWrap: 'wrap' }}>
             <span>{lassoStrokeIds.length} nét</span>
             <button type="button" onClick={handleLassoToLatex} disabled={isOcrLoading}>
-              {isOcrLoading ? 'Đang quét...' : '✦ Chuyển sang LaTeX'}
+              {isOcrLoading ? 'Đang quét...' : '✦ LaTeX'}
             </button>
+            <button
+              type="button"
+              title="Nhân bản nét đã chọn"
+              onClick={() => {
+                const idSet = new Set(lassoStrokeIds);
+                const newIds: string[] = [];
+                commitScene((prev) => {
+                  const clones = prev.strokes
+                    .filter((s) => idSet.has(s.id))
+                    .map((s) => {
+                      const nid = uid('ink');
+                      newIds.push(nid);
+                      return {
+                        ...s,
+                        id: nid,
+                        points: s.points.map((p) => ({ ...p, x: p.x + 24, y: p.y + 24 })),
+                        snapped: s.snapped
+                          ? {
+                              ...s.snapped,
+                              cx: s.snapped.cx !== undefined ? s.snapped.cx + 24 : undefined,
+                              cy: s.snapped.cy !== undefined ? s.snapped.cy + 24 : undefined,
+                              points: s.snapped.points?.map((p) => ({ x: p.x + 24, y: p.y + 24 })),
+                            }
+                          : undefined,
+                      };
+                    });
+                  return { ...prev, strokes: [...prev.strokes, ...clones] };
+                });
+                setLassoStrokeIds(newIds);
+                setLassoPillPos((pos) => (pos ? { x: pos.x + 24, y: pos.y + 24 } : pos));
+              }}
+            >
+              ⧉
+            </button>
+            {['#1e293b', '#0284c7', '#dc2626', '#16a34a'].map((sw) => (
+              <button
+                key={sw}
+                type="button"
+                title={`Đổi màu ${sw}`}
+                style={{ width: 16, height: 16, minWidth: 16, padding: 0, borderRadius: '50%', background: sw, border: '1.5px solid #fff' }}
+                onClick={() => {
+                  const idSet = new Set(lassoStrokeIds);
+                  commitScene((prev) => ({
+                    ...prev,
+                    strokes: prev.strokes.map((s) => (idSet.has(s.id) ? { ...s, color: sw } : s)),
+                  }));
+                }}
+              />
+            ))}
             <button
               type="button"
               className="danger"
