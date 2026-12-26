@@ -513,13 +513,13 @@ export default function SmpStudio() {
     [doc.pageMode, getSheetSize, clampCamera]
   );
 
-  // Center paper on initial mount & when pageMode changes
+  // Center paper on initial mount, when switching/creating a page, or changing pageMode
   useEffect(() => {
     const t = window.setTimeout(() => {
       setCamera(getCenteredCamera(doc.pageMode, 1));
     }, 30);
     return () => window.clearTimeout(t);
-  }, [doc.pageMode]);
+  }, [doc.id, doc.pageMode]);
 
   // ── Coordinate Transforms ──
   const screenToWorld = useCallback(
@@ -2113,17 +2113,6 @@ export default function SmpStudio() {
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
             </div>
-          </div>
-          <div className="studio-set-row">
-            <span>Dynamic Island</span>
-            <button
-              type="button"
-              className={`studio-btn ${useDynamicIsland ? 'active' : ''}`}
-              style={{ height: 24, padding: '0 10px' }}
-              onClick={() => setUseDynamicIsland((v) => !v)}
-            >
-              {useDynamicIsland ? 'Bật' : 'Tắt'}
-            </button>
           </div>
           <div className="studio-set-row">
             <span>Giao diện</span>
