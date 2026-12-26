@@ -1704,12 +1704,19 @@ export default function SmpStudio() {
       dragStateRef.current = null;
     }
 
-    // Commit Lasso selection
+    // Commit Lasso selection (selects BOTH ink strokes AND geometry points inside loop!)
     if (tool === 'lasso' && lassoPolyRef.current.length > 2) {
       const poly = lassoPolyRef.current;
       const selectedIds = doc.strokes
         .filter((s) => s.points.some((p) => pointInPolygon(p, poly)))
         .map((s) => s.id);
+      const selectedGeo: string[] = [];
+      for (const [id, geo] of evaluatedGeo.entries()) {
+        if (geo.kind === 'point' && pointInPolygon({ x: geo.x, y: geo.y }, poly)) {
+          selectedGeo.push(id);
+        }
+      }
+      if (selectedGeo.length > 0) setSelectedGeoIds(selectedGeo);
       lassoPolyRef.current = [];
       renderActiveLayer();
       if (selectedIds.length > 0) {
