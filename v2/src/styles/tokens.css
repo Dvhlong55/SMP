@@ -159,6 +159,7 @@ html.smp-math-bg-on main {
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
+    min-height: 48px !important;
     height: 48px !important;
     padding: 0 12px !important;
     z-index: 1000 !important;
