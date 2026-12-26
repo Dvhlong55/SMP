@@ -235,6 +235,9 @@ export default function SmpStudio() {
   const [applePencilOnly, setApplePencilOnly] = useState(false);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [useDynamicIsland, setUseDynamicIsland] = useState(false);
+  const [islandExpanded, setIslandExpanded] = useState(true);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
@@ -1303,20 +1306,29 @@ export default function SmpStudio() {
         <div className="studio-group">
           <button
             type="button"
-            className="studio-btn"
-            title="Danh sách sổ tay (IndexedDB)"
+            className="studio-btn studio-icon-btn"
+            title="Mở thư mục & danh sách trang"
+            aria-label="Mở danh sách sổ tay"
             onClick={() => setShowNotebooksModal(true)}
           >
-            <Icon d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <Icon d="M4 6h16M4 12h16M4 18h16" size={16} />
           </button>
-          <input
-            type="text"
-            className="studio-title-input"
-            value={doc.title}
-            onChange={(e) => setDoc((prev) => ({ ...prev, title: e.target.value }))}
-            aria-label="Tên sổ tay"
-          />
+          <button
+            type="button"
+            className="studio-btn studio-icon-btn"
+            title="Tạo trang mới"
+            aria-label="Tạo trang mới"
+            onClick={() => {
+              const fresh = createEmptyDocument('Trang mới');
+              setDoc(fresh);
+              historyRef.current.clear();
+              setCamera({ x: 40, y: 24, zoom: 1 });
+            }}
+          >
+            <Icon d="M12 5v14M5 12h14" size={16} />
+          </button>
           <span
+            title={saveIndicator === 'saving' ? 'Đang lưu...' : 'Đã lưu tự động'}
             style={{
               fontSize: '0.68rem',
               fontFamily: 'JetBrains Mono, monospace',
@@ -1415,6 +1427,15 @@ export default function SmpStudio() {
             <Icon d="M21 7v6h-6M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />
           </button>
           <span className="studio-divider" />
+          <button
+            type="button"
+            className={`studio-btn studio-icon-btn ${showSettings ? 'active' : ''}`}
+            title="Cài đặt trang & giao diện Studio"
+            aria-label="Cài đặt Studio"
+            onClick={() => setShowSettings((v) => !v)}
+          >
+            <Icon d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+          </button>
           <button
             type="button"
             className="studio-btn"
@@ -1833,59 +1854,81 @@ export default function SmpStudio() {
           </div>
         )}
 
-        {/* Bottom Floating Dock: Paper Style, Page Mode & Zoom */}
-        <div className="studio-dock">
-          <select
-            aria-label="Chế độ trang"
-            value={doc.pageMode}
-            onChange={(e) => setDoc((prev) => ({ ...prev, pageMode: e.target.value as PageMode }))}
-            style={{ background: 'transparent', border: 'none', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', cursor: 'pointer' }}
-          >
-            <option value="a4">A4</option>
-            <option value="infinite">Vô hạn</option>
-            <option value="beamer">Beamer 16:9</option>
-          </select>
-          <span className="studio-divider" />
-          <select
-            aria-label="Kiểu giấy"
-            value={doc.paperStyle}
-            onChange={(e) => setDoc((prev) => ({ ...prev, paperStyle: e.target.value as PaperStyle }))}
-            style={{ background: 'transparent', border: 'none', color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', cursor: 'pointer' }}
-          >
-            <option value="dot">Chấm bi</option>
-            <option value="grid">Ô ly</option>
-            <option value="ruled">Kẻ ngang</option>
-            <option value="oxy">Hệ trục Oxy</option>
-            <option value="blank">Giấy trắng</option>
-          </select>
-          <span className="studio-divider" />
-          <button
-            type="button"
-            className="studio-btn"
-            style={{ height: 24, minWidth: 24, padding: '0 4px' }}
-            onClick={() => setCamera((c) => ({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}
-          >
-            −
-          </button>
-          <button
-            type="button"
-            className="studio-btn"
-            style={{ height: 24, padding: '0 6px' }}
-            title="Đặt lại 100%"
-            onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}
-          >
-            {Math.round(camera.zoom * 100)}%
-          </button>
-          <button
-            type="button"
-            className="studio-btn"
-            style={{ height: 24, minWidth: 24, padding: '0 4px' }}
-            onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}
-          >
-            +
-          </button>
-        </div>
       </div>
+
+      {/* Settings Popover (replaces old bottom floating dock) */}
+      {showSettings && (
+        <div className="studio-settings-popover" role="dialog" aria-label="Cài đặt SMP Studio">
+          <div className="studio-set-row">
+            <span>Khổ giấy</span>
+            <select
+              value={doc.pageMode}
+              onChange={(e) => setDoc((prev) => ({ ...prev, pageMode: e.target.value as PageMode }))}
+            >
+              <option value="a4">A4</option>
+              <option value="infinite">Vô hạn</option>
+              <option value="beamer">Beamer 16:9</option>
+            </select>
+          </div>
+          <div className="studio-set-row">
+            <span>Nền giấy</span>
+            <select
+              value={doc.paperStyle}
+              onChange={(e) => setDoc((prev) => ({ ...prev, paperStyle: e.target.value as PaperStyle }))}
+            >
+              <option value="dot">Chấm bi</option>
+              <option value="grid">Ô ly</option>
+              <option value="ruled">Kẻ ngang</option>
+              <option value="oxy">Hệ trục Oxy</option>
+              <option value="blank">Giấy trắng</option>
+            </select>
+          </div>
+          <div className="studio-set-row">
+            <span>Zoom</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
+            </div>
+          </div>
+          <div className="studio-set-row">
+            <span>Dynamic Island</span>
+            <button
+              type="button"
+              className={`studio-btn ${useDynamicIsland ? 'active' : ''}`}
+              style={{ height: 24, padding: '0 10px' }}
+              onClick={() => setUseDynamicIsland((v) => !v)}
+            >
+              {useDynamicIsland ? 'Bật' : 'Tắt'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Optional Dynamic Island Floating Pillar Switcher */}
+      {useDynamicIsland && (
+        <div className={`studio-dynamic-island ${islandExpanded ? 'expanded' : ''}`}>
+          <button
+            type="button"
+            className="studio-btn studio-icon-btn active"
+            title="Chuyển / thu gọn Dynamic Island"
+            onClick={() => setIslandExpanded((v) => !v)}
+          >
+            {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
+            {modeTab === 'diagram' && <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />}
+            {modeTab === 'geo' && <Icon d="M12 2 2 20h20L12 2z" size={15} />}
+            {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
+          </button>
+          {islandExpanded && (
+            <>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); }}><span style={{ fontWeight: 700 }}>∑</span></button>
+            </>
+          )}
+        </div>
+      )}
 
       {/* 4. EXPORT MODAL (TikZ · .tex · PDF · PNG · .smpnote) */}
       {showExportModal && (
