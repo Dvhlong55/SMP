@@ -1,0 +1,32 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const raw = fs.readFileSync(path.resolve(process.cwd(), '../tools/latex-quick-viewer/index.html'), 'utf-8');
+const bodyStart = raw.indexOf('<!-- Header -->');
+const modalStart = raw.indexOf('<!-- MODAL HƯỚNG DẪN CÀI ĐẶT EXTENSION -->');
+const footerIdx = raw.indexOf('<footer class="site-footer');
+
+let innerHtml = '';
+if (bodyStart !== -1 && modalStart !== -1) {
+  innerHtml = raw.slice(bodyStart, modalStart).trim();
+  innerHtml = innerHtml.replace(/<\/div>\s*<\/div>\s*$/i, '').trim();
+}
+let modalsHtml = '';
+if (modalStart !== -1 && footerIdx !== -1) {
+  modalsHtml = raw.slice(modalStart, footerIdx).trim();
+}
+---
+
+<ToolLayout
+  title="SMP — LaTeX Quick Viewer"
+  toolId="latex-quick-viewer"
+  breadcrumbLabel="LaTeX Quick Viewer"
+  extraCss={['/tools/latex-quick-viewer/viewer.css?v=11']}
+>
+  <Fragment set:html={innerHtml} />
+  {modalsHtml && <Fragment set:html={modalsHtml} />}
+
+  <script is:inline src="/tools/latex-quick-viewer/viewer.js?v=10"></script>
+</ToolLayout>

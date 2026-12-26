@@ -1,0 +1,40 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const raw = fs.readFileSync(path.resolve(process.cwd(), '../tools/MathType-v2.html'), 'utf-8');
+const bodyStart = raw.indexOf('<div class="latex-hero fade-up">');
+const footerIdx = raw.indexOf('<footer class="site-footer');
+let innerHtml = '';
+if (bodyStart !== -1 && footerIdx !== -1) {
+  innerHtml = raw.slice(bodyStart, footerIdx).trim();
+  innerHtml = innerHtml.replace(/<\/div>\s*<\/div>\s*$/i, '').trim();
+  // Remove redundant subtitle paragraph
+  innerHtml = innerHtml.replace(/<p[^>]*>[\s\S]*?Gõ toán học một cách trực quan[\s\S]*?<\/p>/i, '');
+  // Rewrite cross-tool links to clean same-tab routes
+  innerHtml = innerHtml.replace(/window\.open\('\/tools\/latex-ocr\/index\.html',\s*'_blank'\)/gi, "window.location.href='/tools/latex-ocr'");
+}
+// Extract modals if any exist after </main>
+const mainEnd = raw.indexOf('</main>');
+const scriptsStart = raw.indexOf('<script src="/core/js/sidebar-data.js');
+let modalsHtml = '';
+if (mainEnd !== -1 && scriptsStart !== -1) {
+  modalsHtml = raw.slice(mainEnd + 7, scriptsStart).replace(/<\/div>\s*$/i, '').trim();
+}
+---
+
+<ToolLayout
+  title="SMP — MathType Trực Tuyến"
+  toolId="mathtype-v2"
+  breadcrumbLabel="MathType Trực Tuyến"
+  extraCss={['/core/css/mathtype-v2.css?v=36']}
+>
+  <Fragment set:html={innerHtml} />
+  {modalsHtml && <Fragment set:html={modalsHtml} />}
+
+  <script is:inline src="https://unpkg.com/mathlive"></script>
+  <script is:inline src="/core/js/mathtype-v2/core.js?v=37"></script>
+  <script is:inline src="/core/js/mathtype-v2/export.js?v=37"></script>
+  <script is:inline src="/core/js/mathtype-v2/toolbar.js?v=37"></script>
+</ToolLayout>

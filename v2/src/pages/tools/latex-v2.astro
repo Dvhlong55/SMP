@@ -1,0 +1,61 @@
+---
+import ToolLayout from '../../components/ToolLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const raw = fs.readFileSync(path.resolve(process.cwd(), 'src/data/latex-v2-source.html'), 'utf-8');
+const bodyStart = raw.indexOf('<div class="latex-hero fade-up">');
+const footerIdx = raw.indexOf('<footer class="site-footer');
+let innerHtml = '';
+if (bodyStart !== -1 && footerIdx !== -1) {
+  innerHtml = raw.slice(bodyStart, footerIdx).trim();
+  // Trim trailing closing divs of .main-articles-body and .main-content-layout
+  innerHtml = innerHtml.replace(/<\/div>\s*<\/div>\s*$/i, '').trim();
+}
+---
+
+<ToolLayout
+  title="SMP — Trình Soạn Thảo LaTeX"
+  toolId="latex-v2"
+  breadcrumbLabel="Trình Soạn Thảo LaTeX"
+  extraCss={[
+    'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css',
+    'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.css',
+    'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css',
+    '/tools/latex-v2/latex.css?v=4',
+  ]}
+>
+  <span slot="toolbar-extra" style="position:relative; display:inline-flex;">
+    <button
+      type="button"
+      id="fmt-drop-btn"
+      class="topbar-nav-btn"
+      title="Mẫu định dạng"
+      aria-label="Mẫu định dạng"
+      onclick="var m=document.getElementById('fmt-drop-menu'); if(m) m.style.display=m.style.display==='flex'?'none':'flex';"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+    </button>
+    <div id="fmt-drop-menu" style="display:none; position:absolute; top:100%; right:0; margin-top:6px; min-width:168px; flex-direction:column; gap:2px; padding:6px; background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,0.2); z-index:200;">
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\Rightarrow'); document.getElementById('fmt-drop-menu').style.display='none';">$\Rightarrow$ Suy ra</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\Leftarrow'); document.getElementById('fmt-drop-menu').style.display='none';">$\Leftarrow$ Ngược lại</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textbf{}'); document.getElementById('fmt-drop-menu').style.display='none';"><b>B</b> In đậm</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textit{}'); document.getElementById('fmt-drop-menu').style.display='none';"><i>I</i> In nghiêng</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textbf{Bài toán.} '); document.getElementById('fmt-drop-menu').style.display='none';">Bài Toán</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textbf{Lời giải.} '); document.getElementById('fmt-drop-menu').style.display='none';">Lời Giải</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textbf{Bổ đề.} '); document.getElementById('fmt-drop-menu').style.display='none';">Bổ Đề</button>
+      <button type="button" class="pane-btn" style="text-align:left; justify-content:flex-start;" onclick="insertSnip('\\textbf{Định lý.} '); document.getElementById('fmt-drop-menu').style.display='none';">Định Lý</button>
+    </div>
+  </span>
+
+  <Fragment set:html={innerHtml} />
+
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/stex/stex.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.js"></script>
+  <script is:inline src="/tools/latex-v2/latex.js?v=5"></script>
+</ToolLayout>

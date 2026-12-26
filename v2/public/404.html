@@ -14,6 +14,12 @@
         target = '/' + q + h;
       } else if (/^\/pages\/([^/]+)\.html$/i.test(p)) {
         target = p.replace(/^\/pages\/([^/]+)\.html$/i, '/$1') + q + h;
+      } else if (/^\/tools\/GeoGebra\.html$/i.test(p)) {
+        target = '/tools/geogebra' + q + h;
+      } else if (/^\/tools\/MathType-v2\.html$/i.test(p)) {
+        target = '/tools/mathtype' + q + h;
+      } else if (/^\/tools\/([^/]+)\/index\.html$/i.test(p)) {
+        target = p.replace(/\/index\.html$/i, '') + q + h;
       } else if (/^\/(posts|challenges)\/(.+)\.html$/i.test(p)) {
         target = p.replace(/\.html$/i, '') + q + h;
       }
