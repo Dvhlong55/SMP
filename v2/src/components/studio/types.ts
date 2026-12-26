@@ -155,6 +155,7 @@ export interface StudioDocument {
   folder?: string;
   parentId?: string | null;
   sourcePost?: { title: string; url: string };
+  bgImageDataUrl?: string;
   deletedAt?: number;
   strokes: InkStroke[];
   diagrams: DiagramElement[];
@@ -178,5 +179,6 @@ export interface StudioMeta {
   folder?: string;
   parentId?: string | null;
   sourcePost?: { title: string; url: string };
+  bgImageDataUrl?: string;
   deletedAt?: number;
 }

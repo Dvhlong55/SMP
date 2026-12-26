@@ -326,6 +326,7 @@ export default function SmpStudio() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const staticCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const bgImgRef = useRef<{ url: string; img: HTMLImageElement } | null>(null);
 
   const historyRef = useRef(new StudioHistory(80));
   const [historyTick, setHistoryTick] = useState(0);
@@ -695,6 +696,18 @@ export default function SmpStudio() {
       ctx.beginPath();
       ctx.rect(0, 0, sheetW, sheetH);
       ctx.clip();
+    }
+
+    if (doc.bgImageDataUrl && doc.pageMode !== 'infinite') {
+      if (!bgImgRef.current || bgImgRef.current.url !== doc.bgImageDataUrl) {
+        const im = new Image();
+        im.onload = () => renderStaticCanvas();
+        im.src = doc.bgImageDataUrl;
+        bgImgRef.current = { url: doc.bgImageDataUrl, img: im };
+      }
+      if (bgImgRef.current.img.complete && bgImgRef.current.img.naturalWidth > 0) {
+        ctx.drawImage(bgImgRef.current.img, 0, 0, sheetW, sheetH);
+      }
     }
 
     // Layer 0: Paper Grid / Ruled / Dot / Oxy
