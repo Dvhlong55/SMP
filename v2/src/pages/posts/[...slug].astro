@@ -289,8 +289,11 @@ const subHref = post.subcategoryFilter
       function bootPostExtras() {
         loadOnce('/core/js/mailbox.js');
         if (document.getElementById('vmo-kpi-box')) {
-          if (typeof window.smpBootVmoAnalytics === 'function') window.smpBootVmoAnalytics();
-          else loadOnce('/core/js/vmo-analytics.js');
+          loadOnce('https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js')
+            .then(function () { return loadOnce('/core/js/vmo-analytics.js'); })
+            .then(function () {
+              if (typeof window.smpBootVmoAnalytics === 'function') window.smpBootVmoAnalytics();
+            });
         }
         if (!document.getElementById('smp-comments-container') && !document.getElementById('smp-comments-wrapper')) return;
         if (typeof window.initSmpComments === 'function') {
