@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { BadgeAvatar } from '../lib/badgeIcons';
 
 interface RankItem {
   rank: number;
   username: string;
   points: number;
   streak: number;
+  avatar_badge?: string | null;
 }
 
 const API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
@@ -76,7 +78,7 @@ export default function RankingIsland() {
           return (
             <a key={u.username} href={`/user?u=${encodeURIComponent(u.username)}`} className="rk-row">
               <div className={`rk-pos ${topClass}`}>#{u.rank}</div>
-              <div className="rk-avatar">{initial}</div>
+              <div className="rk-avatar"><BadgeAvatar badgeId={u.avatar_badge} username={u.username} size={36} /></div>
               <div className="rk-name-wrap">
                 <span className="rk-name">{u.username}</span>
                 <span className="rk-streak" title="Chuỗi ngày hoạt động">

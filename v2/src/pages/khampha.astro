@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadLegacyPage } from '../lib/legacyPage';
 
-const page = loadLegacyPage('pages/khampha.html', true);
+const page = loadLegacyPage('pages/khampha.html', false);
 ---
 
 <BaseLayout title={page.title} extraCss={page.extraCss}>
@@ -17,12 +17,14 @@ const page = loadLegacyPage('pages/khampha.html', true);
       var cards = grid.querySelectorAll('.card');
 
       function applyFilter(filter) {
+        if (filter === 'phieu-luu') filter = 'all';
         navBtns.forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-filter') === filter);
         });
         cards.forEach(function (c) {
           var cats = (c.getAttribute('data-category') || '').toLowerCase().split(/\s+/).filter(Boolean);
-          var match = filter === 'all' || cats.includes(filter);
+          var topics = (c.getAttribute('data-topic') || '').toLowerCase().split(/\s+/).filter(Boolean);
+          var match = filter === 'all' || cats.includes(filter) || topics.includes(filter);
           c.classList.toggle('hidden', !match);
         });
       }

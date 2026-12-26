@@ -49,6 +49,9 @@ export default function ProfileIsland() {
   const [bio, setBio] = useState('');
   const [pubMsg, setPubMsg] = useState('');
 
+  // Activity stats & 12-month heatmap
+  const [stats, setStats] = useState({ points: 0, streak: 0, longest: 0, visits: 0, days: {} as Record<string, number> });
+
   useEffect(() => {
     setTheme(localStorage.getItem('smp-theme') || 'parchment');
     setBgMode(localStorage.getItem('smp-math-bg') === 'false' ? 'off' : (localStorage.getItem('smp-math-bg-style') || 'constellation'));
@@ -60,6 +63,32 @@ export default function ProfileIsland() {
       setSavedPosts(JSON.parse(localStorage.getItem('smp_saved_posts') || '[]'));
     } catch {
       setSavedPosts([]);
+    }
+    if (tk) {
+      fetch(`${API_BASE}/api/activity/summary`, { headers: { Authorization: `Bearer ${tk}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d) return;
+          setStats({
+            points: d.points ?? 0,
+            streak: d.current_streak ?? d.streak ?? 0,
+            longest: d.longest_streak ?? 0,
+            visits: d.total_visits ?? d.total_active_days ?? 0,
+            days: d.activity_map || d.days || {},
+          });
+        })
+        .catch(() => {});
+      fetch(`${API_BASE}/api/users/me/privacy`, { headers: { Authorization: `Bearer ${tk}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d) return;
+          setIsPrivate(!!d.is_private);
+          if (typeof d.show_stats === 'boolean') setShowStats(d.show_stats);
+          if (typeof d.show_streak === 'boolean') setShowStreak(d.show_streak);
+          if (typeof d.show_threads === 'boolean') setShowThreads(d.show_threads);
+          if (typeof d.bio === 'string') setBio(d.bio);
+        })
+        .catch(() => {});
     }
   }, []);
 
@@ -227,32 +256,55 @@ export default function ProfileIsland() {
         ))}
       </div>
 
-      {/* TAB 1: OVERVIEW */}
+      {/* TAB 1: OVERVIEW (4 Stat Cards + 12-Month Heatmap + Saved Posts) */}
       {tab === 'overview' && (
         <div>
-          {!token && (
-            <form onSubmit={handleAuth} style={{ maxWidth: 420, marginBottom: 28, padding: 20, borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
-              <div style={{ display: 'flex', gap: 14, marginBottom: 14 }}>
-                <button type="button" onClick={() => setAuthMode('login')} style={{ fontSize: '0.82rem', fontWeight: authMode === 'login' ? 700 : 400, color: authMode === 'login' ? 'var(--accent-cyan)' : 'var(--text-muted)' }}>
-                  ĐĂNG NHẬP
-                </button>
-                <button type="button" onClick={() => setAuthMode('register')} style={{ fontSize: '0.82rem', fontWeight: authMode === 'register' ? 700 : 400, color: authMode === 'register' ? 'var(--accent-cyan)' : 'var(--text-muted)' }}>
-                  ĐĂNG KÝ
-                </button>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <input type="text" required placeholder="Tên đăng nhập" value={uInput} onChange={(e) => setUInput(e.target.value)} style={{ padding: '9px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--card-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem' }} />
-                {authMode === 'register' && (
-                  <input type="email" required placeholder="Email" value={eInput} onChange={(e) => setEInput(e.target.value)} style={{ padding: '9px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--card-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem' }} />
-                )}
-                <input type="password" required placeholder="Mật khẩu" value={pInput} onChange={(e) => setPInput(e.target.value)} style={{ padding: '9px 12px', borderRadius: 6, border: '1px solid var(--border-light)', background: 'var(--card-bg)', color: 'var(--text-dark)', fontFamily: 'inherit', fontSize: '0.84rem' }} />
-                {authMsg && <div style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)' }}>{authMsg}</div>}
-                <button type="submit" disabled={authBusy} style={{ padding: '9px 16px', borderRadius: 6, background: 'var(--accent-cyan)', color: '#fff', fontWeight: 700, fontSize: '0.82rem' }}>
-                  {authBusy ? 'Đang xử lý...' : (authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản')}
-                </button>
-              </div>
-            </form>
-          )}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 26 }}>
+            <div style={{ padding: '16px 18px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>điểm</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, margin: '6px 0 4px' }}>{stats.points}</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{stats.points} điểm tích lũy</div>
+            </div>
+            <div style={{ padding: '16px 18px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>chuỗi ngày</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, margin: '6px 0 4px' }}>{stats.streak}</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Kỷ lục: {stats.longest} ngày</div>
+            </div>
+            <div style={{ padding: '16px 18px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>lượt truy cập</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, margin: '6px 0 4px' }}>{stats.visits}</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Đã hoàn thành</div>
+            </div>
+            <div style={{ padding: '16px 18px', borderRadius: 10, border: '1px solid var(--border-light)', background: 'var(--main-bg)' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>chuỗi dài nhất</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, margin: '6px 0 4px' }}>{stats.longest}</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Phong độ ổn định</div>
+            </div>
+          </div>
+
+          {/* 12-Month Activity Heatmap */}
+          <div style={{ marginBottom: 28, paddingBottom: 22, borderBottom: '1px solid var(--border-light)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{stats.visits} lượt truy cập trong 12 tháng qua</span>
+              <a href="/ranking" style={{ fontSize: '0.76rem', color: 'var(--accent-cyan)' }}>Bảng xếp hạng →</a>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(52, minmax(8px, 1fr))', gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column', gap: 3, overflowX: 'auto', paddingBottom: 4 }}>
+              {Array.from({ length: 364 }).map((_, idx) => {
+                const d = new Date();
+                d.setDate(d.getDate() - (363 - idx));
+                const key = d.toISOString().slice(0, 10);
+                const cnt = stats.days[key] || 0;
+                const op = cnt === 0 ? 0.1 : cnt === 1 ? 0.35 : cnt <= 3 ? 0.65 : 1;
+                return (
+                  <span
+                    key={key}
+                    title={`${key}: ${cnt} hoạt động`}
+                    style={{ width: '100%', height: 10, borderRadius: 2, background: 'var(--accent-cyan)', opacity: op }}
+                  />
+                );
+              })}
+            </div>
+          </div>
 
           <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.1rem', marginBottom: 12 }}>Bài Viết Đã Lưu ({savedPosts.length})</h3>
           {savedPosts.length === 0 ? (
@@ -291,10 +343,37 @@ export default function ProfileIsland() {
             { label: 'Hiển thị Chuỗi ngày', val: showStreak, set: setShowStreak },
             { label: 'Hiển thị Chủ đề gần đây', val: showThreads, set: setShowThreads },
           ].map((row) => (
-            <label key={row.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border-light)', cursor: 'pointer', fontSize: '0.84rem' }}>
+            <div
+              key={row.label}
+              onClick={() => row.set(!row.val)}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '11px 14px', borderRadius: 10, border: '1px solid var(--border-light)', cursor: 'pointer', fontSize: '0.84rem' }}
+            >
               <span>{row.label}</span>
-              <input type="checkbox" checked={row.val} onChange={(e) => row.set(e.target.checked)} style={{ accentColor: 'var(--accent-cyan)', width: 17, height: 17 }} />
-            </label>
+              <span
+                style={{
+                  position: 'relative',
+                  width: 40,
+                  height: 22,
+                  borderRadius: 999,
+                  background: row.val ? 'var(--accent-cyan)' : 'rgba(128,128,128,0.28)',
+                  transition: 'background 0.2s',
+                  flexShrink: 0,
+                }}
+              >
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: 3,
+                    left: row.val ? 21 : 3,
+                    width: 16,
+                    height: 16,
+                    borderRadius: '50%',
+                    background: '#fff',
+                    transition: 'left 0.2s',
+                  }}
+                />
+              </span>
+            </div>
           ))}
 
           {pubMsg && <div style={{ fontSize: '0.8rem', color: 'var(--accent-cyan)' }}>{pubMsg}</div>}

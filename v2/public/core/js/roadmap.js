@@ -15,6 +15,14 @@
     const esc = (s) => String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+    const normUrl = (u) => {
+        if (!u) return '';
+        return String(u)
+            .replace(/^\/home\.html/i, '/')
+            .replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1')
+            .replace(/^\/(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
+    };
+
     const pad = (n) => String(n).padStart(2, '0');
 
     function stationStats(st) {
@@ -32,7 +40,7 @@
 
         const btnText = tile.btnText || (tile.url && tile.url.includes('roadmap') ? 'Xem lộ trình ↗' : 'Đọc bài');
         const foot = ready
-            ? `<a href="${esc(tile.url)}" class="card-link" aria-label="Đọc bài: ${esc(tile.title.replace(/\$/g, ''))}">${esc(btnText)}</a>`
+            ? `<a href="${esc(normUrl(tile.url))}" class="card-link" aria-label="Đọc bài: ${esc(tile.title.replace(/\$/g, ''))}">${esc(btnText)}</a>`
             : `<span class="rm-soon-text">Đang biên soạn</span>`;
 
         return `
@@ -163,7 +171,7 @@
                         const cleanTitle = t.title.replace(/\$/g, '');
                         if (ready) {
                             return `
-                                <a href="${esc(t.url)}" class="rm-st-card is-ready card-link" data-code="${esc(code)}" aria-label="Đọc bài: ${esc(cleanTitle)}">
+                                <a href="${esc(normUrl(t.url))}" class="rm-st-card is-ready card-link" data-code="${esc(code)}" aria-label="Đọc bài: ${esc(cleanTitle)}">
                                     <span class="rm-st-card-title">${t.title}</span>
                                 </a>`;
                         } else {
@@ -367,7 +375,7 @@
                     ${AVAILABLE_ROADMAPS.map(r => {
                         const isActive = (curId === r.id);
                         return `
-                            <a href="${r.url}" class="rm-nav-btn ${isActive ? 'active' : ''}" title="${r.name}">
+                            <a href="${esc(normUrl(r.url))}" class="rm-nav-btn ${isActive ? 'active' : ''}" title="${r.name}">
                                 <span class="chip-icon">${r.icon}</span>
                                 <span class="chip-label">${r.name}</span>
                             </a>

@@ -108,6 +108,15 @@ const subHref = post.subcategoryFilter
         var saveBtn = document.getElementById('save-post-btn');
         var paper = document.querySelector('.exam-paper');
         var postId = paper ? paper.getAttribute('data-post-id') : '';
+        var viewNumEl = document.getElementById('post-view-num');
+        if (viewNumEl && postId && !viewNumEl._loaded) {
+          viewNumEl._loaded = true;
+          var API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : 'https://smp-backend-kcwn.onrender.com';
+          fetch(API + '/api/views/' + encodeURIComponent(postId), { method: 'POST' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d && typeof d.views === 'number') viewNumEl.textContent = String(d.views); })
+            .catch(function () {});
+        }
         if (saveBtn && postId && !saveBtn._bound) {
           saveBtn._bound = true;
           var saved = JSON.parse(localStorage.getItem('smp_saved_posts') || '[]');

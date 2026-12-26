@@ -2,43 +2,94 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="SMP — Thông Báo">
-  <div style="max-width: 780px; margin: 20px auto 56px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:12px; border-bottom:1px dashed var(--border-light);">
-      <h1 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin:0;">Thông Báo</h1>
-    </div>
-    <div id="smp-notif-root" style="font-size:0.86rem; color:var(--text-muted); text-align:center; padding:32px; background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px;">
-      Đang tải thông báo...
-    </div>
+<BaseLayout title="Thông Báo - SMP">
+  <div class="hero-header fade-up">
+    <h1>Tất Cả Thông Báo</h1>
+    <p class="quote">"Cập nhật những tương tác mới nhất của bạn."</p>
+    <button type="button" id="notif-mark-all-page" class="notif-header-btn">Đánh dấu tất cả đã đọc</button>
+  </div>
+
+  <div id="notif-container" style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align:center; padding:40px; color:var(--text-muted); font-size:0.86rem;">Đang tải thông báo...</div>
   </div>
 
   <script is:inline>
     (function () {
-      function loadNotifs() {
-        var root = document.getElementById('smp-notif-root');
+      var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? ''
+        : 'https://smp-backend-kcwn.onrender.com';
+
+      function normalizeLink(url) {
+        if (!url) return '/';
+        return String(url)
+          .replace(/^\/home\.html/i, '/')
+          .replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1')
+          .replace(/^\/(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
+      }
+
+      async function loadNotifs() {
+        var root = document.getElementById('notif-container');
         if (!root) return;
         var tk = localStorage.getItem('smp_access_token');
         if (!tk) {
-          root.innerHTML = 'Vui lòng <a href="/profile" style="color:var(--accent-cyan);text-decoration:underline;">đăng nhập</a> để xem thông báo của bạn.';
+          root.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:0.88rem;">Vui lòng <a href="/profile" style="color:var(--accent-cyan);text-decoration:underline;">đăng nhập</a> để xem thông báo của bạn.</div>';
           return;
         }
-        fetch('https://smp-backend-kcwn.onrender.com/api/notifications', {
-          headers: { Authorization: 'Bearer ' + tk }
-        })
-          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-          .then(function (list) {
-            var items = Array.isArray(list) ? list : (list.notifications || []);
-            if (!items.length) { root.textContent = 'Bạn chưa có thông báo nào.'; return; }
-            root.style.textAlign = 'left';
-            root.style.padding = '0';
-            root.style.background = 'transparent';
-            root.style.border = 'none';
-            root.innerHTML = items.map(function (n) {
-              return '<div class="notif-full-card ' + (n.is_read ? '' : 'unread') + '"><div class="notif-full-content"><div class="notif-full-link">' + (n.message || n.content || 'Thông báo mới') + '</div><div class="notif-full-time">' + (n.created_at || '') + '</div></div></div>';
-            }).join('');
-          })
-          .catch(function () { root.textContent = 'Không thể kết nối máy chủ thông báo lúc này.'; });
+        try {
+          var res = await fetch(API_BASE + '/api/notifications', { headers: { Authorization: 'Bearer ' + tk } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var list = await res.json();
+          var items = Array.isArray(list) ? list : (list.notifications || []);
+          if (!items.length) {
+            root.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:0.86rem;">Bạn chưa có thông báo nào.</div>';
+            return;
+          }
+          root.innerHTML = items.map(function (n) {
+            var isRead = !!(n.read || n.is_read);
+            var href = normalizeLink(n.link || n.url || '/forum');
+            var sender = n.sender ? '<span class="notif-full-sender">' + n.sender + '</span> ' : '';
+            var text = n.message || n.content || 'Thông báo mới';
+            return '<div class="notif-full-card ' + (isRead ? '' : 'unread') + '" data-nid="' + n.id + '">'
+              + '<div class="notif-full-content">'
+              + '<a href="' + href + '" class="notif-full-link">' + sender + text + '</a>'
+              + '<div class="notif-full-time">' + (n.created_at || '') + '</div>'
+              + '</div>'
+              + '<div class="notif-full-actions">'
+              + (!isRead ? '<button type="button" class="notif-full-btn" data-mark-read="' + n.id + '">Đã đọc</button>' : '')
+              + '<button type="button" class="notif-full-btn delete" data-del-notif="' + n.id + '">Xóa</button>'
+              + '</div></div>';
+          }).join('');
+
+          root.querySelectorAll('[data-mark-read]').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              var id = btn.getAttribute('data-mark-read');
+              await fetch(API_BASE + '/api/notifications/' + id + '/read', { method: 'PUT', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+              loadNotifs();
+            });
+          });
+          root.querySelectorAll('[data-del-notif]').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+              var id = btn.getAttribute('data-del-notif');
+              await fetch(API_BASE + '/api/notifications/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+              loadNotifs();
+            });
+          });
+        } catch (e) {
+          root.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:0.86rem;">Không thể tải thông báo lúc này.</div>';
+        }
       }
+
+      var markAllBtn = document.getElementById('notif-mark-all-page');
+      if (markAllBtn && !markAllBtn._bound) {
+        markAllBtn._bound = true;
+        markAllBtn.addEventListener('click', async function () {
+          var tk = localStorage.getItem('smp_access_token');
+          if (!tk) return;
+          await fetch(API_BASE + '/api/notifications/read-all', { method: 'PUT', headers: { Authorization: 'Bearer ' + tk } }).catch(function () {});
+          loadNotifs();
+        });
+      }
+
       loadNotifs();
       document.addEventListener('astro:page-load', loadNotifs);
     })();

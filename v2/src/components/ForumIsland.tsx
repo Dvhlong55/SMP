@@ -275,11 +275,23 @@ export default function ForumIsland() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 16 }}>
             {replies.map((r) => (
               <div key={r.id} className="card" style={{ borderLeft: '3px solid var(--accent-cyan)', padding: '18px 22px' }}>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8 }}>
-                  <a href={`/user?u=${encodeURIComponent(r.author_username || '')}`} style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
-                    @{r.author_username || 'Ẩn danh'}
-                  </a>
-                  {r.created_at && <span> · {r.created_at}</span>}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8 }}>
+                  <div>
+                    <a href={`/user?u=${encodeURIComponent(r.author_username || '')}`} style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>
+                      @{r.author_username || 'Ẩn danh'}
+                    </a>
+                    {r.created_at && <span> · {r.created_at}</span>}
+                  </div>
+                  <div style={{ display: 'inline-flex', gap: 10, alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      title="Trả lời"
+                      onClick={() => setReplyText((prev) => `@${r.author_username || 'user'} ${prev}`)}
+                      style={{ color: 'var(--text-muted)', fontSize: '0.76rem' }}
+                    >
+                      ↳ Trả lời
+                    </button>
+                  </div>
                 </div>
                 <div
                   className="post-content"
