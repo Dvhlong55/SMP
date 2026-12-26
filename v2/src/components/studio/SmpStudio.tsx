@@ -495,7 +495,14 @@ export default function SmpStudio() {
         setSelectedMathId(null);
         if (isZen) toggleFullscreenZen();
       } else if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (selectedDiagramId) {
+        if (selectedGeoIds.length > 0) {
+          const delSet = new Set(selectedGeoIds);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: prev.geoObjects.filter((obj) => !delSet.has(obj.id) && !Object.values(obj).some((v) => typeof v === 'string' && delSet.has(v))),
+          }));
+          setSelectedGeoIds([]);
+        } else if (selectedDiagramId) {
           commitScene((prev) => ({
             ...prev,
             diagrams: prev.diagrams.filter((d) => d.id !== selectedDiagramId),
