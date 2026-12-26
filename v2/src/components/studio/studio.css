@@ -683,6 +683,9 @@ body.dark-mode .studio-geo-dd-item.active {
   backdrop-filter: blur(10px);
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.studio-dynamic-island .studio-icon-btn {
+  border-radius: 50% !important;
+}
 .studio-dynamic-island::-webkit-scrollbar { display: none; }
 .studio-di-divider {
   width: 20px;

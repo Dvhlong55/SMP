@@ -297,6 +297,7 @@ export default function SmpStudio() {
   const [showSettings, setShowSettings] = useState(false);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
   const [islandExpanded, setIslandExpanded] = useState(true);
+  const [showDiPillars, setShowDiPillars] = useState(false);
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top'>('right');
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
@@ -2317,7 +2318,8 @@ export default function SmpStudio() {
                 setIslandDragPos(null);
                 setIslandExpanded(true);
               } else {
-                setIslandExpanded((v) => !v);
+                setShowDiPillars((v) => !v);
+                setIslandExpanded(true);
               }
             }}
           >
@@ -2329,12 +2331,16 @@ export default function SmpStudio() {
 
           {islandExpanded && !islandDragPos && (
             <>
-              <span className="studio-di-divider" />
-              {/* Pillar Switchers (tap active pillar again to collapse) */}
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { if (modeTab === 'ink') setIslandExpanded(false); else { setModeTab('ink'); setTool('fountain'); } }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { if (modeTab === 'diagram') setIslandExpanded(false); else { setModeTab('diagram'); setTool('rect'); } }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { if (modeTab === 'geo') setIslandExpanded(false); else { setModeTab('geo'); setTool('geo-point'); } }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { if (modeTab === 'math') setIslandExpanded(false); else { setModeTab('math'); setTool('math'); } }}><span style={{ fontWeight: 700 }}>∑</span></button>
+              {showDiPillars && (
+                <>
+                  <span className="studio-di-divider" />
+                  {/* 4 Pillar Switchers — shown ONLY after tapping top button */}
+                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active-soft' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active-soft' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active-soft' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active-soft' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}><span style={{ fontWeight: 700 }}>∑</span></button>
+                </>
+              )}
 
               <span className="studio-di-divider" />
 
