@@ -2450,7 +2450,22 @@ export default function SmpStudio() {
             </div>
 
             {!showTrashTab ? (
-              <div className="studio-tree-body">
+              <div
+                className="studio-tree-body"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={async (e) => {
+                  e.preventDefault();
+                  const movedId = e.dataTransfer.getData('text/smp-page-id');
+                  if (!movedId) return;
+                  const target = await loadDocument(movedId);
+                  if (!target || !target.folder) return;
+                  target.folder = '';
+                  await saveDocument(target);
+                  if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: '' }));
+                  setNotebooks(await listDocuments());
+                  window.smpToast?.('Đã chuyển trang ra ngoài gốc', 'success');
+                }}
+              >
                 <input
                   type="text"
                   className="studio-math-raw"
@@ -2470,7 +2485,25 @@ export default function SmpStudio() {
                   const isOpen = !!openFolders[folderName] || !!q;
                   return (
                     <div key={folderName}>
-                      <div className="studio-tree-row" onClick={() => toggleFolder(folderName)}>
+                      <div
+                        className="studio-tree-row"
+                        onClick={() => toggleFolder(folderName)}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={async (e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          const movedId = e.dataTransfer.getData('text/smp-page-id');
+                          if (!movedId) return;
+                          const target = await loadDocument(movedId);
+                          if (!target || target.folder === folderName) return;
+                          target.folder = folderName;
+                          await saveDocument(target);
+                          if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: folderName }));
+                          setNotebooks(await listDocuments());
+                          setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
+                          window.smpToast?.(`Đã chuyển vào ${folderName}`, 'success');
+                        }}
+                      >
                         <span style={{ width: 12, fontSize: '0.7rem', opacity: 0.7 }}>{isOpen ? '▾' : '▸'}</span>
                         <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" size={14} />
                         <span style={{ flex: 1 }}>{folderName}</span>
@@ -2504,6 +2537,8 @@ export default function SmpStudio() {
                             items.map((nb) => (
                               <div
                                 key={nb.id}
+                                draggable
+                                onDragStart={(e) => e.dataTransfer.setData('text/smp-page-id', nb.id)}
                                 className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
                                 onClick={async () => {
                                   const loaded = await loadDocument(nb.id);
@@ -2558,6 +2593,8 @@ export default function SmpStudio() {
                   .map((nb) => (
                     <div
                       key={nb.id}
+                      draggable
+                      onDragStart={(e) => e.dataTransfer.setData('text/smp-page-id', nb.id)}
                       className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
                       onClick={async () => {
                         const loaded = await loadDocument(nb.id);
