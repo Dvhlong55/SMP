@@ -1579,7 +1579,7 @@ export default function SmpStudio() {
         </div>
 
         {/* 4-Layer Mode Switcher */}
-        <div className="studio-mode-pills">
+        <div className="studio-mode-pills" style={useDynamicIsland ? { display: 'none' } : undefined}>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'ink' ? 'active' : ''}`}
@@ -1698,7 +1698,7 @@ export default function SmpStudio() {
       </div>
 
       {/* 2. CONTEXTUAL SUB-TOOLBAR PER LAYER */}
-      <div className="studio-subbar">
+      <div className="studio-subbar" style={useDynamicIsland ? { display: 'none' } : undefined}>
         {modeTab === 'ink' && (
           <>
             <button
