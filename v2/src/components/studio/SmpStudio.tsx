@@ -2662,12 +2662,24 @@ export default function SmpStudio() {
           setSnapPreviewSide(null);
           if (!tabId) return;
           e.preventDefault();
+          const rect = stageRef.current?.getBoundingClientRect();
+          const isLeft = rect ? e.clientX - rect.left < rect.width * 0.5 : true;
           const loaded = await loadDocument(tabId);
-          setSplitDocId(tabId);
-          setSplitDocBg(loaded?.bgImageDataUrl || null);
-          setSplitView(true);
-          window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
-          window.smpToast?.('Đã ghim tab sang chế độ chia đôi!', 'success');
+          if (!loaded) return;
+          if (isLeft) {
+            const imgs = (loaded.pages || []).map((p) => p.bgImageDataUrl).filter(Boolean) as string[];
+            setSplitDocId(tabId);
+            setSplitDocPages(imgs);
+            setSplitDocBg(loaded.bgImageDataUrl || imgs[0] || null);
+            setSplitView(true);
+            window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+            window.smpToast?.('Đã ghim tab sang bên trái!', 'success');
+          } else {
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            setDoc(loaded);
+            window.smpToast?.('Đã mở tab ở khung bên phải!', 'success');
+          }
         }}
         style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
       >
