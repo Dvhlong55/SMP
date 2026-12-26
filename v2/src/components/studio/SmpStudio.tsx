@@ -999,6 +999,26 @@ export default function SmpStudio() {
               ctx.lineTo(a.x + ux * span, a.y + uy * span);
               ctx.stroke();
             }
+          } else if (tool === 'geo-circumcircle' && pendingPts.length === 2) {
+            const p0 = pendingPts[0];
+            const p1 = pendingPts[1];
+            const p2 = hover;
+            const d = 2 * (p0.x * (p1.y - p2.y) + p1.x * (p2.y - p0.y) + p2.x * (p0.y - p1.y));
+            if (Math.abs(d) > 1e-4) {
+              const p0s = p0.x * p0.x + p0.y * p0.y;
+              const p1s = p1.x * p1.x + p1.y * p1.y;
+              const p2s = p2.x * p2.x + p2.y * p2.y;
+              const cx = (p0s * (p1.y - p2.y) + p1s * (p2.y - p0.y) + p2s * (p0.y - p1.y)) / d;
+              const cy = (p0s * (p2.x - p1.x) + p1s * (p0.x - p2.x) + p2s * (p1.x - p0.x)) / d;
+              const r = Math.hypot(p0.x - cx, p0.y - cy);
+              ctx.beginPath();
+              ctx.arc(cx, cy, r, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.beginPath();
+              ctx.arc(cx, cy, 3.5 / camera.zoom, 0, Math.PI * 2);
+              ctx.fill();
+            }
           } else {
             ctx.beginPath();
             ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
