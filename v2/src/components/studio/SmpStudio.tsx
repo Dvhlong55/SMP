@@ -1462,6 +1462,24 @@ export default function SmpStudio() {
       const hit = doc.strokes.find((s) => strokeHitsPoint(s, worldPt, 14 / camera.zoom));
       if (hit) {
         commitScene((prev) => ({ ...prev, strokes: prev.strokes.filter((s) => s.id !== hit.id) }));
+        return;
+      }
+      const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 15 / camera.zoom);
+      const hitGeoCv = hitGeoPt ? null : hitTestGeoCurve(worldPt, evaluatedGeo, 12 / camera.zoom);
+      const geoTarget = hitGeoPt || hitGeoCv;
+      if (geoTarget) {
+        commitScene((prev) => ({
+          ...prev,
+          geoObjects: prev.geoObjects.filter((obj) => obj.id !== geoTarget && !Object.values(obj).includes(geoTarget)),
+        }));
+        return;
+      }
+      for (let i = doc.diagrams.length - 1; i >= 0; i--) {
+        if (hitTestDiagram(worldPt, doc.diagrams[i], doc.diagrams)) {
+          const delId = doc.diagrams[i].id;
+          commitScene((prev) => ({ ...prev, diagrams: prev.diagrams.filter((d) => d.id !== delId) }));
+          return;
+        }
       }
       return;
     }
