@@ -557,3 +557,73 @@ body.smp-studio-zen-active .cursor-outline {
   }
   .studio-title-input { width: 110px; }
 }
+
+/* ── Geometry Top Dropdown Menus (2-Tone Light / Dark SMP Style) ── */
+.studio-subbar {
+  overflow: visible !important;
+  flex-wrap: wrap;
+}
+.studio-geo-dd {
+  position: relative;
+  display: inline-flex;
+}
+.studio-geo-dd-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  min-width: 195px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html.dark-mode .studio-geo-dd-menu,
+body.dark-mode .studio-geo-dd-menu {
+  background: #14181a;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.studio-geo-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #1e293b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+}
+html.dark-mode .studio-geo-dd-item,
+body.dark-mode .studio-geo-dd-item {
+  color: #e2e8f0;
+}
+.studio-geo-dd-item:hover,
+.studio-geo-dd-item.active {
+  background: rgba(0, 158, 179, 0.12);
+  color: #009eb3;
+}
+html.dark-mode .studio-geo-dd-item:hover,
+html.dark-mode .studio-geo-dd-item.active,
+body.dark-mode .studio-geo-dd-item:hover,
+body.dark-mode .studio-geo-dd-item.active {
+  background: rgba(92, 225, 230, 0.16);
+  color: #5ce1e6;
+}
+.studio-geo-dd-item kbd {
+  font-size: 0.68rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.18);
+  color: inherit;
+}

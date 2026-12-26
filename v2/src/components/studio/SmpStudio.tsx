@@ -225,6 +225,7 @@ export default function SmpStudio() {
   const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ tay SMP Studio'));
   const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
+  const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
 
   // Ink / Diagram styling
@@ -1536,39 +1537,91 @@ export default function SmpStudio() {
           <>
             {(
               [
-                ['geo-point', 'Điểm'],
-                ['geo-segment', 'Đoạn'],
-                ['geo-line', 'Đường'],
-                ['geo-circle', 'Đường tròn'],
-                ['geo-midpoint', 'Trung điểm'],
-                ['geo-perp', 'Vuông góc'],
-                ['geo-parallel', 'Song song'],
-                ['geo-bisector', 'Trung trực'],
-                ['geo-intersect', 'Giao điểm'],
-                ['geo-circumcircle', 'Ngoại tiếp (O)'],
-                ['geo-incircle', 'Nội tiếp (I)'],
-                ['geo-orthocenter', 'Trực tâm H'],
-                ['geo-centroid', 'Trọng tâm G'],
-              ] as [GeoTool, string][]
-            ).map(([gt, lbl]) => (
-              <button
-                key={gt}
-                type="button"
-                className={`studio-btn ${tool === gt ? 'active' : ''}`}
-                onClick={() => {
-                  setTool(gt);
-                  setGeoPendingIds([]);
-                }}
-              >
-                {lbl}
-              </button>
-            ))}
+                {
+                  id: 'basic',
+                  label: 'Cơ bản',
+                  items: [
+                    ['geo-point', 'Điểm', 'P'],
+                    ['geo-intersect', 'Giao điểm', 'I'],
+                  ],
+                },
+                {
+                  id: 'lines',
+                  label: 'Đường',
+                  items: [
+                    ['geo-segment', 'Đoạn thẳng', 'S'],
+                    ['geo-line', 'Đường thẳng', 'L'],
+                    ['geo-midpoint', 'Trung điểm', 'M'],
+                    ['geo-perp', 'Vuông góc', 'H'],
+                    ['geo-parallel', 'Song song', 'K'],
+                    ['geo-bisector', 'Trung trực', 'B'],
+                  ],
+                },
+                {
+                  id: 'circles',
+                  label: 'Đường tròn',
+                  items: [
+                    ['geo-circle', 'Tâm & 1 điểm', 'C'],
+                    ['geo-circumcircle', 'Ngoại tiếp (O)', 'O'],
+                    ['geo-incircle', 'Nội tiếp (I)', ''],
+                  ],
+                },
+                {
+                  id: 'olympiad',
+                  label: 'Tâm Olympiad',
+                  items: [
+                    ['geo-circumcircle', 'Tâm ngoại tiếp (O)', ''],
+                    ['geo-incircle', 'Đường tròn nội tiếp (I)', ''],
+                    ['geo-orthocenter', 'Trực tâm (H)', ''],
+                    ['geo-centroid', 'Trọng tâm (G)', ''],
+                  ],
+                },
+              ] as { id: string; label: string; items: [GeoTool, string, string][] }[]
+            ).map((grp) => {
+              const activeItem = grp.items.find(([gt]) => gt === tool);
+              const isOpen = openGeoGroup === grp.id;
+              return (
+                <div key={grp.id} className="studio-geo-dd">
+                  <button
+                    type="button"
+                    className={`studio-btn ${activeItem ? 'active' : ''}`}
+                    onClick={() => setOpenGeoGroup(isOpen ? null : grp.id)}
+                  >
+                    <span>{activeItem ? activeItem[1] : grp.label}</span>
+                    <span style={{ opacity: 0.7, fontSize: '0.7rem', marginLeft: 3 }}>▾</span>
+                  </button>
+                  {isOpen && (
+                    <div className="studio-geo-dd-menu" role="menu">
+                      {grp.items.map(([gt, lbl, key]) => (
+                        <button
+                          key={gt + lbl}
+                          type="button"
+                          role="menuitem"
+                          className={`studio-geo-dd-item ${tool === gt ? 'active' : ''}`}
+                          onClick={() => {
+                            setTool(gt);
+                            setGeoPendingIds([]);
+                            setOpenGeoGroup(null);
+                          }}
+                        >
+                          <span>{lbl}</span>
+                          {key && <kbd>{key}</kbd>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             <span className="studio-divider" />
             <button
               type="button"
               className="studio-btn active-soft"
               title="Dựng nhanh tam giác Olympic (O) + H để kéo thử 60fps"
-              onClick={insertOlympiadTriangle}
+              onClick={() => {
+                setOpenGeoGroup(null);
+                insertOlympiadTriangle();
+              }}
             >
               ✦ Mẫu ΔABC
             </button>

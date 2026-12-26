@@ -347,19 +347,19 @@
       title: 'Hệ phương trình (cases)',
       kw: 'he phuong trinh cases',
       preview: '$$\\begin{cases} x + y = 5 \\\\ x^2 + y^2 = 13 \\end{cases}$$',
-      code: '\\begin{cases}\n  x + y = 5 \\\\\n  x^2 + y^2 = 13\n\\end{cases}'
+      code: '\\[\n\\begin{cases}\n  x + y = 5 \\\\\n  x^2 + y^2 = 13\n\\end{cases}\n\\]'
     },
     {
       title: 'Biến đổi nhiều dòng (align*)',
       kw: 'align nhieu dong bien doi',
       preview: '$$\\begin{aligned} A &= B \\\\ &= C \\end{aligned}$$',
-      code: '\\begin{align*}\n  A &= B \\\\\n    &= C\n\\end{align*}'
+      code: '\\[\n\\begin{aligned}\n  A &= B \\\\\n    &= C\n\\end{aligned}\n\\]'
     },
     {
       title: 'Ma trận vuông (pmatrix)',
       kw: 'ma tran matrix pmatrix',
       preview: '$$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$$',
-      code: '\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}'
+      code: '\\[\n\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}\n\\]'
     },
     {
       title: 'Chứng minh quy nạp',
@@ -480,6 +480,7 @@
           body.appendChild(sec);
         });
         if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear([body]);
           window.MathJax.typesetPromise([body]).catch(function () {});
         }
       } else {
@@ -512,6 +513,7 @@
         });
         body.appendChild(grid);
         if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear([body]);
           window.MathJax.typesetPromise([body]).catch(function () {});
         }
       }
