@@ -1818,51 +1818,51 @@ export default function SmpStudio() {
           </button>
         </div>
 
-        {/* 4-Layer Mode Switcher */}
+        {/* 4-Layer Mode Switcher (icon-only, matching Dynamic Island) */}
         <div className="studio-mode-pills" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'ink' ? 'active' : ''}`}
+            title="Viết tay"
             onClick={() => {
               setModeTab('ink');
               setTool('fountain');
             }}
           >
-            <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={14} />
-            Viết tay
+            <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />
           </button>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'diagram' ? 'active' : ''}`}
+            title="Sơ đồ"
             onClick={() => {
               setModeTab('diagram');
               setTool('rect');
             }}
           >
-            <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
-            Sơ đồ
+            <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />
           </button>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'geo' ? 'active' : ''}`}
+            title="Hình học"
             onClick={() => {
               setModeTab('geo');
               setTool('geo-point');
             }}
           >
-            <Icon d="M12 2 2 20h20L12 2z" size={14} />
-            Hình học
+            <Icon d="M12 2 2 20h20L12 2z" size={15} />
           </button>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'math' ? 'active' : ''}`}
+            title="LaTeX"
             onClick={() => {
               setModeTab('math');
               setTool('math');
             }}
           >
-            <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>∑</span>
-            LaTeX
+            <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>∑</span>
           </button>
         </div>
 
