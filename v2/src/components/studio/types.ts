@@ -146,6 +146,15 @@ export interface MathBlock {
 }
 
 // ── Unified Document & Persistence ──────────────────────
+export interface StudioPage {
+  id: string;
+  bgImageDataUrl?: string;
+  strokes: InkStroke[];
+  diagrams: DiagramElement[];
+  geoObjects: GeoObject[];
+  mathBlocks: MathBlock[];
+}
+
 export interface StudioDocument {
   id: string;
   title: string;
@@ -163,6 +172,8 @@ export interface StudioDocument {
   diagrams: DiagramElement[];
   geoObjects: GeoObject[];
   mathBlocks: MathBlock[];
+  pages?: StudioPage[];
+  activePageIndex?: number;
 }
 
 export interface SceneSnapshot {
