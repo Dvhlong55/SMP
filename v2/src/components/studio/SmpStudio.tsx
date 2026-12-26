@@ -1226,7 +1226,9 @@ export default function SmpStudio() {
     if (e.pointerType === 'pen' && !applePencilOnly) {
       setApplePencilOnly(true);
     }
-    // Auto-close any open Dynamic Island flyouts when touching the paper
+    // Auto-close any open popovers / Dynamic Island flyouts when touching the paper
+    if (showSettings) setShowSettings(false);
+    if (showExportModal) setShowExportModal(false);
     if (showDiPillars) setShowDiPillars(false);
     if (diFlyout) setDiFlyout(null);
 
