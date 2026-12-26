@@ -178,12 +178,12 @@
                 pointer-events: none; /* Chỉ bật auto khi .smp-backdrop.active để không chặn bôi đen sau khi đóng! */
                 visibility: hidden;
                 position: absolute;
-                width: 860px;
-                height: 620px;
-                min-width: 520px;
-                min-height: 400px;
-                max-width: 98vw;
-                max-height: 98vh;
+                width: 680px;
+                height: auto;
+                min-width: 420px;
+                min-height: 240px;
+                max-width: 92vw;
+                max-height: 88vh;
                 resize: both; /* Cho phép người dùng kéo giãn chỉnh kích thước tùy ý */
                 background: #0f1416;
                 color: #e2e8f0;
@@ -1849,6 +1849,22 @@
         const applyNormalized = (cleanLatex) => {
             if (rawTextarea) rawTextarea.value = cleanLatex;
             if (translateView) renderLatexContent(translateView, cleanLatex);
+
+            // Tự động căn chỉnh kích thước hộp thoại vừa vặn với độ dài bình luận
+            const dialog = root.querySelector('#smp-dialog');
+            if (dialog && translateView) {
+                requestAnimationFrame(() => {
+                    const textLen = (cleanLatex || '').length;
+                    const lines = (cleanLatex || '').split('\n').length;
+                    const idealWidth = textLen < 120 && lines <= 2
+                        ? 540
+                        : textLen < 320 && lines <= 5
+                            ? 680
+                            : 780;
+                    dialog.style.width = `${Math.min(idealWidth, Math.floor(window.innerWidth * 0.92))}px`;
+                    dialog.style.height = 'auto';
+                });
+            }
         };
 
         // Ưu tiên gọi Rust/WASM Engine chạy trong MV3 Offscreen Document (0 ms lag main thread)
