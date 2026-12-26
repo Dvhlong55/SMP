@@ -12,7 +12,9 @@ import SmpStudio from '../../components/studio/SmpStudio';
   <SmpStudio client:only="react" />
 
   <style is:global>
-    body { overflow: hidden !important; margin: 0 !important; }
+    body { overflow: hidden !important; margin: 0 !important; cursor: default !important; }
+    .smp-studio-shell, .smp-studio-shell * { cursor: auto; }
+    .smp-studio-shell button, .smp-studio-shell label, .smp-studio-shell a { cursor: pointer; }
     .smp-studio-shell {
       position: fixed !important;
       inset: 0 !important;
