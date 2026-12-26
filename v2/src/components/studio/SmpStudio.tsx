@@ -2268,9 +2268,6 @@ export default function SmpStudio() {
               Sáng / Tối
             </button>
           </div>
-          <div className="studio-set-row" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
-            <span>Phím tắt: <b>P</b> Bút · <b>E</b> Tẩy · <b>L</b> Lasso · <b>V</b> Chọn · <b>H</b> Kéo</span>
-          </div>
         </div>
       )}
 
