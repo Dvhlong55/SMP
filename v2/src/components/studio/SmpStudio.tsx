@@ -1604,7 +1604,7 @@ export default function SmpStudio() {
         </div>
 
         {/* 4-Layer Mode Switcher */}
-        <div className="studio-mode-pills" style={useDynamicIsland ? { display: 'none' } : undefined}>
+        <div className="studio-mode-pills" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'ink' ? 'active' : ''}`}
@@ -1723,7 +1723,7 @@ export default function SmpStudio() {
       </div>
 
       {/* 2. CONTEXTUAL SUB-TOOLBAR PER LAYER */}
-      <div className="studio-subbar" style={useDynamicIsland ? { display: 'none' } : undefined}>
+      <div className="studio-subbar" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
         {modeTab === 'ink' && (
           <>
             <button
@@ -2224,7 +2224,7 @@ export default function SmpStudio() {
       )}
 
       {/* Dynamic Island Floating Pillar + Real Tool Dock (Draggable + Morphs Top/Left/Right) */}
-      {useDynamicIsland && (
+      {useDynamicIsland && islandDock !== 'top' && (
         <div
           className={`studio-dynamic-island dock-${islandDock} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
           role="toolbar"
