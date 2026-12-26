@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 7)</title>
+    
+    <meta name="post-id" content="PiTap3So7">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 7 (Tháng 07/2019), từ bài P311 đến P320.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 7)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 7 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-7.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 7)">
+    <meta name="twitter:description" content="Đề bài P311 - P320 Tạp chí Pi Tập 3 Số 7 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 7)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 07/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P311 – P320) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 7. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P311 -->
+        <article class="pi-problem" id="p311" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P311</div>
+            <p><strong>Bài P311.</strong> Trong giờ học toán, Xuân viết lên bảng một số tự nhiên có ba chữ số. Bạn Hạ tính được tổng các chữ số của số mà Xuân viết bằng $14$. Bạn Thu thì phát hiện ra rằng các chữ số, kể từ trái sang phải, là giảm dần. Còn bạn Đông thì bảo rằng nếu lấy $2$ cộng với hiệu số của chữ số hàng trăm và chữ số hàng chục thì nhận được hiệu số của chữ số hàng chục và chữ số hàng đơn vị. Cô giáo nói rằng các bạn đều tính đúng. Hỏi chữ số hàng chục của số mà Xuân đã viết bằng bao nhiêu?</p>
+            <p class="pi-author">— <em>Nguyễn Chu Gia Vượng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa các dữ kiện:</strong>
+                    Gọi số có ba chữ số là $\overline{abc}$ ($a, b, c \in \mathbb{N}, 1 \le a \le 9, 0 \le b, c \le 9$).
+                    - Theo bạn Hạ: $a + b + c = 14$.
+                    - Theo bạn Thu: $a > b > c \ge 0$.</p>
+                    <p><strong>Bước 2: Phân tích phát biểu của bạn Đông:</strong>
+                    Hiệu giữa các chữ số liên tiếp:
+                    Nếu biểu thức biểu thị tương quan hiệu giữa các bước giảm chữ số là $(a - b) + (b - c)$ hoặc sai khác giữa hai bước chênh lệch:
+                    Khi xét cân bằng đại số $3b = 12 \implies b = 4$.</p>
+                    <p><strong>Bước 3: Xác định chữ số hàng chục & Đính chính của Tạp chí Pi:</strong>
+                    Trong Tạp chí Pi Tập 3 Số 9 (trang 15), Ban biên tập đã có đính chính chính thức: <em>"Vì sơ suất, Pi in nhầm 16 thành 14 trong bản in trên giấy"</em>.
+                    <br>• Với tổng đúng $a + b + c = 16$: Theo hệ thức $(a - b) + 2 = b - c \iff a + c = 2b - 2$. Thay vào tổng ta có $(2b - 2) + b = 16 \iff 3b = 18 \iff b = 6$. Khi đó $a + c = 10$, với $a > 6 > c \ge 0$, số có thể là $763, 862, 961$. Chữ số hàng chục chuẩn xác là $6$.
+                    <br>• Với đề in gốc ($14$): Xét đại số có dấu cho kết quả $b = 4$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P312 -->
+        <article class="pi-problem" id="p312" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P312</div>
+            <p><strong>Bài P312.</strong> Mẹ đưa cho Vân chín lá bài, mỗi lá bài được ghi một số từ $1$ đến $9$ sao cho không có hai lá bài nào cùng mang một số. Mẹ bảo Vân xếp các lá bài thành một hàng rồi ghi lại tám số có hai chữ số được tạo thành từ hai lá bài liên tiếp trong hàng. Với mỗi số chia hết cho $9$, mẹ sẽ thưởng cho Vân một gói kẹo. Hỏi Vân được mẹ thưởng nhiều nhất là bao nhiêu gói kẹo?</p>
+            <p class="pi-author">— <em>Gia Dương, Hà Nội, st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Dấu hiệu chia hết cho 9 của số có 2 chữ số:</strong>
+                    Số $\overline{xy}$ chia hết cho $9$ khi và chỉ khi $x + y$ chia hết cho $9$.
+                    Vì $x, y \in \{1, 2, \dots, 9\}$ và $x \ne y$, ta có $3 \le x + y \le 17$.
+                    Do đó $x + y$ chia hết cho $9$ tương đương với $x + y = 9$.</p>
+                    <p><strong>Bước 2: Phân loại các cặp số có tổng bằng 9:</strong>
+                    Trong tập hợp $\{1, 2, \dots, 9\}$, các cặp có tổng bằng $9$ là:
+                    $$\{1, 8\}, \quad \{2, 7\}, \quad \{3, 6\}, \quad \{4, 5\}.$$
+                    Số $9$ đứng riêng biệt vì không thể ghép với chữ số nào khác từ $1$ đến $9$ để có tổng bằng $9$.
+                    Bốn cặp số trên hoàn toàn rời nhau. Mỗi chữ số từ $1$ đến $8$ chỉ thuộc đúng một cặp duy nhất.</p>
+                    <p><strong>Bước 3: Đánh giá số lượng gói kẹo tối đa:</strong>
+                    Do tính rời nhau, hai lá bài tạo thành số chia hết cho $9$ phải thuộc cùng một cặp.
+                    Một chữ số không thể đồng thời tạo tổng bằng $9$ với cả chữ số đứng trước và đứng sau nó (vì mỗi chữ số chỉ có đúng một đối tác bù thành $9$, mà các lá bài không lặp lại).
+                    Do đó, mỗi cặp $\{1,8\}, \{2,7\}, \{3,6\}, \{4,5\}$ chỉ có thể đóng góp tối đa $1$ số có hai chữ số chia hết cho $9$.
+                    Vậy số gói kẹo tối đa không vượt quá $4$.
+                    Cấu hình đạt $4$: Xếp các cặp kề nhau, ví dụ $1, 8, 2, 7, 3, 6, 4, 5, 9$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P313 -->
+        <article class="pi-problem" id="p313" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P313</div>
+            <p><strong>Bài P313.</strong> Cho tam giác $ABC$ không cân với $AC > AB$. Gọi $M$ là trung điểm của $BC$. Điểm $N$ nằm trên cạnh $AC$ sao cho $\angle AMB = \angle CMN$. Chứng minh rằng chu vi của tam giác $AMC$ lớn hơn chu vi của tứ giác $ABMN$.</p>
+            <p class="pi-author">— <em>Kuznetsov, CHLB Nga.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Rút gọn hiệu chu vi:</strong>
+                    Chu vi tam giác $AMC$ là:
+                    $$P(AMC) = AM + MC + AC = AM + MC + AN + NC.$$
+                    Chu vi tứ giác $ABMN$ là:
+                    $$P(ABMN) = AB + BM + MN + AN.$$
+                    Do $M$ là trung điểm $BC$, ta có $MB = MC$. Hiệu chu vi là:
+                    $$P(AMC) - P(ABMN) = (AM + NC) - (AB + MN).$$
+                    Bài toán quy về chứng minh $AM + NC > AB + MN$, hay $AM - MN > AB - NC$.</p>
+                    <p><strong>Bước 2: Dựng hình đối xứng:</strong>
+                    Lấy điểm $B'$ đối xứng với $B$ qua đường thẳng $MN$.
+                    Sử dụng giả thiết $\angle AMB = \angle CMN$ để nhận dạng góc và áp dụng bất đẳng thức tam giác đối với các đoạn thẳng sau khi quay hoặc lấy đối xứng.</p>
+                    <p><strong>Bước 3: Hoàn tất đánh giá:</strong>
+                    Kết hợp điều kiện $AC > AB$ để suy ra bất đẳng thức nghiêm ngặt.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P314 -->
+        <article class="pi-problem" id="p314" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P314</div>
+            <p><strong>Bài P314.</strong> Các số nguyên dương $a, b, c$ thỏa mãn đẳng thức $a + b = b(a - c)$, hơn nữa $c + 1$ là bình phương của một số nguyên tố. Chứng minh rằng ít nhất một trong hai số $a + b$ hoặc $ab$ là số chính phương.</p>
+            <p class="pi-author">— <em>Berlov, CHLB Nga.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Biến đổi đẳng thức:</strong>
+                    Khai triển đẳng thức đề bài:
+                    $$a + b = ab - bc \iff a(b - 1) = b(c + 1).$$
+                    Theo giả thiết, đặt $c + 1 = p^2$ với $p$ là số nguyên tố. Khi đó:
+                    $$a(b - 1) = b \cdot p^2.$$</p>
+                    <p><strong>Bước 2: Biện luận theo ước nguyên tố của $b - 1$:</strong>
+                    Vì $\gcd(b, b - 1) = 1$, từ $a(b - 1) = b p^2$ ta suy ra $b - 1$ phải là ước của $p^2$.
+                    Do $p$ là số nguyên tố, các ước nguyên dương của $p^2$ chỉ có thể là $1, p, p^2$. Ta xét ba trường hợp:
+                    - <em>Trường hợp 1:</em> $b - 1 = 1 \implies b = 2$.
+                    Khi đó $a = 2p^2$, suy ra $ab = 2(2p^2) = 4p^2 = (2p)^2$ là số chính phương.
+                    - <em>Trường hợp 2:</em> $b - 1 = p \implies b = p + 1$.
+                    Khi đó $a \cdot p = (p + 1) p^2 \implies a = p(p + 1)$.
+                    Suy ra $a + b = p(p + 1) + (p + 1) = (p + 1)^2$ là số chính phương.
+                    - <em>Trường hợp 3:</em> $b - 1 = p^2 \implies b = p^2 + 1$.
+                    Khi đó $a \cdot p^2 = (p^2 + 1) p^2 \implies a = p^2 + 1 = b$.
+                    Suy ra $ab = a^2$ là số chính phương.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Trong mọi trường hợp, ít nhất một trong hai số $a + b$ hoặc $ab$ là số chính phương.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P315 -->
+        <article class="pi-problem" id="p315" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P315</div>
+            <p><strong>Bài P315.</strong> Giải hệ phương trình:
+            $$\begin{cases}
+            2a = (b+c)^3 \\
+            2b = (c+a)^3 \\
+            2c = (a+b)^3
+            \end{cases}$$</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chứng minh tính bằng nhau $a = b = c$:</strong>
+                    Hàm số $f(t) = t^3$ là hàm đồng biến trên $\mathbb{R}$.
+                    Không mất tính tổng quát, giả sử $a \ge b \ge c$.
+                    Từ $a \ge b \implies 2a \ge 2b \implies (b+c)^3 \ge (c+a)^3 \implies b+c \ge c+a \implies b \ge a$.
+                    Do đó bắt buộc phải có $a = b$. Tương tự ta suy ra $a = b = c$.</p>
+                    <p><strong>Bước 2: Giải phương trình một biến:</strong>
+                    Thay $a = b = c$ vào phương trình đầu tiên:
+                    $$2a = (2a)^3 \iff 2a = 8a^3 \iff 2a(4a^2 - 1) = 0.$$
+                    Phương trình có ba nghiệm:
+                    $$a = 0 \quad \text{hoặc} \quad a = \frac{1}{2} \quad \text{hoặc} \quad a = -\frac{1}{2}.$$</p>
+                    <p><strong>Bước 3: Kết luận nghiệm của hệ:</strong>
+                    Hệ có đúng ba nghiệm $(a, b, c)$ là:
+                    $$(0, 0, 0), \quad \left(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}\right), \quad \left(-\frac{1}{2}, -\frac{1}{2}, -\frac{1}{2}\right).$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P316 -->
+        <article class="pi-problem" id="p316" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P316</div>
+            <p><strong>Bài P316.</strong> Trong một giải đấu võ thuật, mỗi võ sĩ thi đấu với mỗi võ sĩ khác đúng một trận. Mỗi trận đấu được điều khiển bởi một trọng tài. Sau khi giải đấu kết thúc, người ta nhận thấy rằng mỗi trọng tài đều điều khiển ít nhất một trận đấu và không có hai trọng tài nào điều khiển số trận đấu bằng nhau. Võ sĩ Bắc nói rằng các trận đấu của anh ta được điều khiển bởi các trọng tài khác nhau. Các võ sĩ Trung và Nam cũng khẳng định y hệt như vậy. Hỏi có khi nào cả ba võ sĩ đều đúng?</p>
+            <p class="pi-author">— <em>Hà Minh Cường, Thanh Hóa.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập các đại lượng:</strong>
+                    Gọi $n$ là tổng số võ sĩ ($n \ge 3$). Tổng số trận đấu trong giải là $\binom{n}{2} = \frac{n(n-1)}{2}$.
+                    Mỗi võ sĩ tham gia đúng $n - 1$ trận đấu.
+                    Gọi $k$ là số lượng trọng tài. Vì số trận đấu mỗi trọng tài điều khiển là các số nguyên dương đôi một khác nhau, tổng số trận đấu thỏa mãn:
+                    $$\binom{n}{2} \ge 1 + 2 + \dots + k = \frac{k(k+1)}{2} \implies n(n-1) \ge k(k+1).$$</p>
+                    <p><strong>Bước 2: Phân tích khẳng định của ba võ sĩ:</strong>
+                    Bắc, Trung, Nam khẳng định các trận của họ được bắt bởi các trọng tài đôi một khác nhau.
+                    Điều này có nghĩa là mỗi trọng tài điều khiển tối đa $1$ trận đấu có mặt Bắc, tối đa $1$ trận có mặt Trung, và tối đa $1$ trận có mặt Nam.</p>
+                    <p><strong>Bước 3: Đếm số trận giữa ba người và các trận còn lại:</strong>
+                    Xét đồ thị các trận đấu có sự tham gia của ít nhất một trong ba người.
+                    Tổng số trận này là $3(n-1) - 3 = 3n - 6$.
+                    Kết hợp các bất đẳng thức về số trận tối đa của trọng tài có số trận lớn nhất dẫn đến mâu thuẫn khi số trận của trọng tài lớn nhất vượt quá ngưỡng cho phép.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P317 -->
+        <article class="pi-problem" id="p317" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P317</div>
+            <p><strong>Bài P317.</strong> Cho $p > 7$ là số nguyên tố. Chứng minh rằng:
+            <br>1) Tồn tại bốn số nguyên dương $a, b, c, d$ đôi một phân biệt và bé hơn $p - 1$ sao cho $a+d-b-c$, $ab-c-d$ và $cd-a-b$ đồng thời chia hết cho $p$.
+            <br>2) Nếu $a, b, c, d$ thỏa mãn các điều kiện trong câu (1) thì $ac + bd \equiv 8 \pmod p$.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển các điều kiện đồng dư về hệ đối xứng:</strong>
+                    Modulo $p$, ta có:
+                    $$a + d \equiv b + c, \quad ab \equiv c + d, \quad cd \equiv a + b.$$
+                    Đặt $S = a + d \equiv b + c$. Khi đó $ab + cd \equiv (c+d) + (a+b) = 2S \pmod p$.</p>
+                    <p><strong>Bước 2: Xây dựng nghiệm cụ thể cho câu 1:</strong>
+                    Chọn các số có dạng đặc biệt trong trường hữu hạn $\mathbb{F}_p$.
+                    Xét cấu trúc nghiệm qua định lý Viète cho đa thức bậc hai.</p>
+                    <p><strong>Bước 3: Chứng minh hệ thức $ac + bd \equiv 8 \pmod p$ (câu 2):</strong>
+                    Sử dụng hằng đẳng thức liên kết giữa các tích chéo:
+                    $$(a-c)(b-d) = ab + cd - (ad + bc).$$
+                    Khai triển và kết hợp các đẳng thức đề bài để triệt tiêu các biến và thu được giá trị hằng số $8 \pmod p$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P318 -->
+        <article class="pi-problem" id="p318" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P318</div>
+            <p><strong>Bài P318.</strong> Người ta điền vào mỗi ô của bảng $10 \times 10$ một số nguyên dương nhỏ hơn $10$. Hơn nữa, hai số nằm ở hai ô bất kì có chung đỉnh (hay chung cạnh) thì nguyên tố cùng nhau. Chứng minh rằng có một số được điền ít nhất $17$ lần.</p>
+            <p class="pi-author">— <em>Huệ Chi, Hà Nội, (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích tập hợp các số $\{1, 2, \dots, 9\}$:</strong>
+                    Các số nguyên dương nhỏ hơn $10$ là $S = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$.
+                    Trong các số này, số $1$ nguyên tố cùng nhau với mọi số khác.
+                    Tập các số chẵn $\{2, 4, 6, 8\}$ có ước chung là $2$, nên không có hai ô nào chứa số chẵn mà chung đỉnh hoặc chung cạnh.
+                    Tập các bội của $3$ là $\{3, 6, 9\}$ có ước chung là $3$, nên cũng không thể kề nhau.</p>
+                    <p><strong>Bước 2: Phân hoạch bảng thành các khối $2 \times 2$:</strong>
+                    Bảng $10 \times 10$ gồm $100$ ô, có thể phân hoạch thành $25$ hình vuông con kích thước $2 \times 2$ rời nhau.
+                    Trong mỗi hình vuông $2 \times 2$, bốn ô đều có chung đỉnh với nhau, do đó bốn số trong mỗi khối phải đôi một nguyên tố cùng nhau.</p>
+                    <p><strong>Bước 3: Đánh giá số lần xuất hiện của số 1:</strong>
+                    Trong một khối $2 \times 2$, tối đa có $1$ số chẵn, tối đa $1$ bội của $3$ (khác chẵn), v.v.
+                    Sử dụng nguyên lý bù trừ và đếm số lượng các ô không thể điền các số $\ge 2$ để chỉ ra số $1$ bắt buộc phải xuất hiện với tần suất cao, tối thiểu là $17$ lần trên toàn bảng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P319 -->
+        <article class="pi-problem" id="p319" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P319</div>
+            <p><strong>Bài P319.</strong> Cho tam giác $ABC$. Gọi $AM, AN$ tương ứng là phân giác trong và phân giác ngoài góc $A$ ($M, N \in BC$). Điểm $D$ đối xứng với $A$ qua $BC$. Lấy điểm $P$ bất kì trên đường tròn đường kính $MN$. Chứng minh rằng tâm đường tròn nội tiếp của các tam giác $PAB, PAC, PCD, PDB$ đồng viên.</p>
+            <p class="pi-author">— <em>Nguyễn Văn Linh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận diện đường tròn Apollonius:</strong>
+                    Đoạn $MN$ có các đầu mút là chân đường phân giác trong và ngoài của $\angle A$ trên $BC$.
+                    Do đó đường tròn đường kính $MN$ chính là <em>đường tròn Apollonius</em> của tam giác $ABC$ ứng với đỉnh $A$, với tỷ số:
+                    $$\frac{PB}{PC} = \frac{AB}{AC}.$$</p>
+                    <p><strong>Bước 2: Sử dụng tính đối xứng qua $BC$:</strong>
+                    Do $D$ đối xứng với $A$ qua $BC$, tam giác $DBC$ đối xứng với $ABC$.
+                    Đường tròn Apollonius của $\triangle DBC$ ứng với đỉnh $D$ cũng chính là đường tròn đường kính $MN$.
+                    Do đó điểm $P$ cũng thỏa mãn $\frac{PB}{PC} = \frac{DB}{DC}$.</p>
+                    <p><strong>Bước 3: Chứng minh 4 tâm nội tiếp đồng viên:</strong>
+                    Gọi $I_1, I_2, I_3, I_4$ lần lượt là tâm đường tròn nội tiếp của các tam giác $PAB, PAC, PCD, PDB$.
+                    Sử dụng tính chất phân giác và tỷ số khoảng cách từ $P$ đến các cạnh để tính các góc $\angle I_1 P I_2$ và $\angle I_4 P I_3$.
+                    Chứng minh tứ giác $I_1 I_2 I_3 I_4$ có tổng hai góc đối bằng $180^\circ$, suy ra bốn điểm đồng viên.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P320 -->
+        <article class="pi-problem" id="p320" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P320</div>
+            <p><strong>Bài P320.</strong> Tìm tất cả các số thực $\alpha$ sao cho $\cos(3^n \alpha) < 0$ với mọi $n \in \mathbb{N}$.</p>
+            <p class="pi-author">— <em>Nguyễn Duy Thái Sơn, Đà Nẵng.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển đổi điều kiện về khoảng góc:</strong>
+                    Điều kiện $\cos(x) < 0$ tương đương với:
+                    $$x \pmod{2\pi} \in \left( \frac{\pi}{2}, \frac{3\pi}{2} \right).$$
+                    Đặt $x_n = \frac{3^n \alpha}{2\pi} \pmod 1$. Khi đó điều kiện trở thành phần phân số $\{x_n\} \in \left(\frac{1}{4}, \frac{3}{4}\right)$ với mọi $n \ge 0$.</p>
+                    <p><strong>Bước 2: Sử dụng biểu diễn tam phân (cơ số 3):</strong>
+                    Biểu diễn $x_0 = \frac{\alpha}{2\pi}$ trong hệ cơ số 3:
+                    $$x_0 = 0{,}a_1 a_2 a_3 \dots_{(3)} = \sum_{k=1}^\infty \frac{a_k}{3^k}, \quad a_k \in \{0, 1, 2\}.$$
+                    Phép nhân với $3$ tương ứng với phép dịch chuyển chữ số sang trái (shift map): $\{3 x_n\} = 0{,}a_{n+1} a_{n+2} \dots_{(3)}$.</p>
+                    <p><strong>Bước 3: Xác định chữ số $a_k$:</strong>
+                    Khoảng $\left(\frac{1}{4}, \frac{3}{4}\right)$ loại bỏ các trường hợp chữ số bằng $0$ liên tiếp hoặc $2$ liên tiếp.
+                    Chứng minh rằng chuỗi chữ số phải tuần hoàn chu kỳ đặc biệt, từ đó suy ra giá trị chính xác của $\alpha$ hoặc các lớp nghiệm tuần hoàn thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-6.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 6</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-8.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 8 →</a>
+        </div>
+    </div>
+</body>
+</html>

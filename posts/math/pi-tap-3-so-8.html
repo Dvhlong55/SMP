@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 8)</title>
+    
+    <meta name="post-id" content="PiTap3So8">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 8 (Tháng 08/2019), từ bài P321 đến P330.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 8)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 8 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-8.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 8)">
+    <meta name="twitter:description" content="Đề bài P321 - P330 Tạp chí Pi Tập 3 Số 8 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 8)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 08/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P321 – P330) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 8. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P321 -->
+        <article class="pi-problem" id="p321" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P321</div>
+            <p><strong>Bài P321.</strong> Một buổi sáng, Anna, Bố và Mẹ chạy từ nhà đến quảng trường rồi từ quảng trường chạy về nhà. Trong suốt quãng đường, Anna chạy với tốc độ không đổi. Trên chặng đường từ nhà đến quảng trường thì Bố chạy nhanh gấp đôi Anna nhưng trên chặng đường từ quảng trường về nhà thì Bố lại chạy chậm hơn ba lần so với Anna. Còn Mẹ thì trên chặng đường tới quảng trường thì chạy chậm hơn Anna hai lần nhưng trên chặng đường từ quảng trường về nhà lại chạy nhanh hơn Anna ba lần. Hỏi ai là người về nhà sau cùng?</p>
+            <p class="pi-author">— <em>Huệ Chi, Hà Nội (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuẩn hóa quãng đường và vận tốc:</strong>
+                    Gọi khoảng cách từ nhà đến quảng trường là $S$. Tổng quãng đường khứ hồi là $2S$.
+                    Gọi vận tốc chạy không đổi của Anna là $v > 0$.
+                    Thời gian Anna hoàn thành quãng đường là:
+                    $$t_{\text{Anna}} = \frac{S}{v} + \frac{S}{v} = 2 \frac{S}{v}.$$</p>
+                    <p><strong>Bước 2: Tính thời gian chạy của Bố:</strong>
+                    Lượt đi, Bố chạy với vận tốc $2v$, mất thời gian $t_{B1} = \frac{S}{2v}$.
+                    Lượt về, Bố chạy chậm hơn Anna ba lần, tức vận tốc là $\frac{v}{3}$, mất thời gian $t_{B2} = \frac{S}{v/3} = \frac{3S}{v}$.
+                    Tổng thời gian của Bố:
+                    $$t_{\text{Bố}} = \frac{S}{2v} + \frac{3S}{v} = 3{,}5 \frac{S}{v}.$$</p>
+                    <p><strong>Bước 3: Tính thời gian chạy của Mẹ và so sánh:</strong>
+                    Lượt đi, Mẹ chạy với vận tốc $\frac{v}{2}$, mất $t_{M1} = \frac{S}{v/2} = \frac{2S}{v}$.
+                    Lượt về, Mẹ chạy với vận tốc $3v$, mất $t_{M2} = \frac{S}{3v}$.
+                    Tổng thời gian của Mẹ:
+                    $$t_{\text{Mẹ}} = \frac{2S}{v} + \frac{S}{3v} = \frac{7}{3} \frac{S}{v} \approx 2{,}33 \frac{S}{v}.$$
+                    So sánh: $t_{\text{Bố}} (3{,}5) > t_{\text{Mẹ}} (\approx 2{,}33) > t_{\text{Anna}} (2)$.
+                    Vậy Bố là người về nhà sau cùng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P322 -->
+        <article class="pi-problem" id="p322" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P322</div>
+            <p><strong>Bài P322.</strong> Tuấn có một tờ giấy to được xé thành $5$ mảnh nhỏ hơn, một số tờ giấy trong năm mảnh nhỏ đó lại được Tuấn xé thành $5$ mảnh nhỏ hơn, và một số trong các mảnh nhỏ hơn này lại được xé thành $5$ mảnh nhỏ hơn nữa,... Sau một số lần xé, Tuấn bảo Hà đếm giúp Tuấn xem có tất cả bao nhiêu mảnh giấy nhỏ. Hà đếm được $95$ mảnh tất cả. Tuấn bảo Hà đếm lại vì không thể có $95$ mảnh được. Em hãy giải thích vì sao Tuấn nói như vậy nhé?</p>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tìm quy luật biến đổi số mảnh giấy sau mỗi lần xé:</strong>
+                    Ban đầu, Tuấn có $1$ tờ giấy to.
+                    Mỗi lần chọn một mảnh giấy và xé nó thành $5$ mảnh nhỏ hơn, mảnh giấy ban đầu mất đi và được thay thế bằng $5$ mảnh mới.
+                    Số lượng mảnh giấy tăng thêm sau mỗi lần xé là:
+                    $$5 - 1 = 4\text{ mảnh}.$$</p>
+                    <p><strong>Bước 2: Thiết lập công thức tổng quát:</strong>
+                    Nếu thực hiện $k$ lần xé như vậy ($k \in \mathbb{N}$), tổng số mảnh giấy thu được luôn có dạng:
+                    $$N = 1 + 4k \equiv 1 \pmod 4.$$
+                    Nghĩa là tổng số mảnh giấy luôn là một số chia cho $4$ dư $1$.</p>
+                    <p><strong>Bước 3: Kiểm tra số 95:</strong>
+                    Ta có $95 = 4 \times 23 + 3 \equiv 3 \pmod 4$.
+                    Vì $95$ chia cho $4$ dư $3$ (khác số dư $1$), nên không thể nào có tất cả $95$ mảnh giấy.
+                    Do đó Tuấn hoàn toàn có cơ sở khi bảo Hà đã đếm nhầm.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P323 -->
+        <article class="pi-problem" id="p323" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P323</div>
+            <p><strong>Bài P323.</strong> Emma cần phải trồng $10$ cây hoa vào $10$ cái hố đã được đào sẵn thành một hàng ngang, mỗi hố trồng đúng một cây. Với mỗi cái hố, Emma có thể trồng hoa đồng tiền hoặc hoa hồng. Tuy nhiên, Emma muốn rằng ở giữa hai cây hồng liên tiếp bất kì không có cây hoa đồng tiền nào. Hỏi Emma có bao nhiêu cách trồng cây?</p>
+            <p class="pi-author">— <em>Hà Minh Cường, Thanh Hóa.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích điều kiện của bài toán:</strong>
+                    Yêu cầu \"ở giữa hai cây hoa hồng bất kỳ không có cây hoa đồng tiền nào\" đồng nghĩa với việc tất cả các cây hoa hồng (nếu có từ $2$ cây trở lên) phải được trồng liền nhau thành một khối liên tục, không bị gián đoạn bởi bất kỳ cây hoa đồng tiền nào.</p>
+                    <p><strong>Bước 2: Đếm số cách theo số lượng cây hoa hồng $k$:</strong>
+                    - <em>Trường hợp $k = 0$:</em> Không có cây hồng nào (toàn bộ $10$ cây là đồng tiền), có đúng $1$ cách.
+                    - <em>Trường hợp $k = 1$:</em> Có đúng $1$ cây hồng, cây này có thể trồng ở bất kỳ hố nào trong $10$ hố, có $10$ cách.
+                    - <em>Trường hợp $2 \le k \le 10$:</em> Khối gồm $k$ cây hồng liên tiếp chiếm một đoạn gồm $k$ vị trí liên tiếp trong hàng $10$ hố. Vị trí bắt đầu của đoạn này có thể từ hố $1$ đến hố $10 - k + 1$, tức có $11 - k$ vị trí khả dĩ.</p>
+                    <p><strong>Bước 3: Tổng hợp số cách:</strong>
+                    Tổng số cách trồng cây là:
+                    $$1 + 10 + \sum_{k=2}^{10} (11 - k) = 1 + 10 + (9 + 8 + \dots + 1) = 11 + \frac{9 \times 10}{2} = 11 + 45 = 56\text{ cách}.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P324 -->
+        <article class="pi-problem" id="p324" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P324</div>
+            <p><strong>Bài P324.</strong> Cho số nguyên dương $n \ge 2$, các số nguyên $x_1, x_2, \dots, x_n$ được gọi là đồng thời nguyên tố cùng nhau nếu ước chung lớn nhất của toàn bộ chúng là $1$. Chứng minh rằng tồn tại $2020$ số nguyên đồng thời nguyên tố cùng nhau sao cho khi bỏ đi một số bất kì trong chúng thì $2019$ số còn lại không còn đồng thời nguyên tố cùng nhau.</p>
+            <p class="pi-author">— <em>Nguyễn Duy Thái Sơn, Đà Nẵng.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Ý tưởng xây dựng bằng các thừa số nguyên tố:</strong>
+                    Lấy $2020$ số nguyên tố đôi một phân biệt: $p_1, p_2, \dots, p_{2020}$.
+                    Đặt $P = \prod_{k=1}^{2020} p_k = p_1 p_2 \dots p_{2020}$.</p>
+                    <p><strong>Bước 2: Xây dựng dãy $2020$ số:</strong>
+                    Với mỗi $i \in \{1, 2, \dots, 2020\}$, ta xác định số $x_i$ bằng cách lấy $P$ chia cho $p_i$:
+                    $$x_i = \frac{P}{p_i} = \prod_{j \ne i} p_j.$$
+                    Nghĩa là $x_i$ là tích của tất cả các số nguyên tố ngoại trừ $p_i$.</p>
+                    <p><strong>Bước 3: Kiểm tra hai tính chất:</strong>
+                    - <em>Tính nguyên tố cùng nhau đồng thời:</em> Với mọi số nguyên tố $p_k$, $p_k \nmid x_k$. Do đó không có số nguyên tố nào chia hết toàn bộ $2020$ số, suy ra $\gcd(x_1, x_2, \dots, x_{2020}) = 1$.
+                    - <em>Khi bỏ đi một số $x_i$:</em> Toàn bộ $2019$ số còn lại đều chứa thừa số nguyên tố $p_i$ trong phân tích của chúng. Do đó $\gcd(\{x_j \mid j \ne i\}) \ge p_i > 1$.
+                    Bộ $2020$ số xây dựng như trên thỏa mãn hoàn toàn yêu cầu bài toán.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P325 -->
+        <article class="pi-problem" id="p325" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P325</div>
+            <p><strong>Bài P325.</strong> Giải phương trình:
+            $$\sqrt{2x-1} + \sqrt{x-1} = \sqrt[3]{3x-2}.$$</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xác định điều kiện xác định và nhẩm nghiệm:</strong>
+                    Điều kiện xác định: $2x - 1 \ge 0$ và $x - 1 \ge 0 \implies x \ge 1$.
+                    Tại $x = 1$: Vế trái bằng $\sqrt{1} + \sqrt{0} = 1$, vế phải bằng $\sqrt[3]{1} = 1$.
+                    Vậy $x = 1$ là một nghiệm của phương trình.</p>
+                    <p><strong>Bước 2: Đánh giá với $x > 1$:</strong>
+                    Với mọi $x > 1$, ta có $2x - 1 > x$.
+                    Hơn nữa, ta có bất đẳng thức: $\sqrt{2x - 1} \ge \sqrt[3]{3x - 2}$ với mọi $x \ge 1$.
+                    Thật vậy, đặt $f(x) = (2x - 1)^3 - (3x - 2)^2 = 8x^3 - 12x^2 + 6x - 1 - (9x^2 - 12x + 4) = 8x^3 - 21x^2 + 18x - 5 = (x - 1)^2 (8x - 5) \ge 0$ với mọi $x \ge 1$.</p>
+                    <p><strong>Bước 3: Kết luận nghiệm duy nhất:</strong>
+                    Do $\sqrt{2x-1} \ge \sqrt[3]{3x-2}$ (dấu bằng chỉ xảy ra khi $x = 1$) và với $x > 1$ thì $\sqrt{x-1} > 0$, ta có:
+                    $$\sqrt{2x-1} + \sqrt{x-1} > \sqrt[3]{3x-2} \quad \forall x > 1.$$
+                    Do đó phương trình có nghiệm duy nhất $x = 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P326 -->
+        <article class="pi-problem" id="p326" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P326</div>
+            <p><strong>Bài P326.</strong> Cho tam giác $ABC$ nội tiếp đường tròn $(O)$ và các điểm $E, F$ lần lượt nằm trên các cạnh $CA, AB$. Đường tròn ngoại tiếp tam giác $AEF$ cắt $(O)$ tại $D$ khác $A$. Gọi $J$ là trực tâm tam giác $AEF$. Đường thẳng $AJ$ cắt $(O)$ tại $L$ khác $A$. Chứng minh rằng tâm đường tròn ngoại tiếp tam giác $DJL$ nằm trên $BC$.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất điểm Miquel $D$:</strong>
+                    Giao điểm thứ hai $D$ của đường tròn $(AEF)$ và $(ABC)$ là điểm Miquel của tứ giác toàn phần tạo bởi các đường thẳng $AB, AC, EF, BC$.
+                    Ta có các tam giác $DBF$ và $DCE$ đồng dạng theo hướng.</p>
+                    <p><strong>Bước 2: Liên hệ trực tâm $J$ và đường tròn $(O)$:</strong>
+                    Đường cao $AJ$ cắt $(O)$ tại $L$.
+                    Theo tính chất hình học đối xứng của trực tâm đối với đường tròn ngoại tiếp, phản xạ của $J$ qua các cạnh liên hệ mật thiết với $(O)$.</p>
+                    <p><strong>Bước 3: Sử dụng trung trực và góc chắn cung:</strong>
+                    Tâm đường tròn ngoại tiếp tam giác $DJL$ nằm trên đường trung trực của đoạn $JL$ và $DJ$.
+                    Chứng minh rằng đường trung trực của $DL$ và các góc tương ứng định vị tâm đường tròn ngoại tiếp của $\triangle DJL$ nằm chính xác trên đường thẳng chứa cạnh $BC$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P327 -->
+        <article class="pi-problem" id="p327" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P327</div>
+            <p><strong>Bài P327.</strong> Tìm tất cả các cặp số nguyên dương $(n, p)$, trong đó $p$ nguyên tố, sao cho $2 + n + n^2 + \dots + n^{p-1}$ là số chính phương.</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Ngọc, Tiền Giang.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xét các trường hợp nhỏ:</strong>
+                    - Nếu $n = 1$: Biểu thức trở thành $2 + \underbrace{1 + 1 + \dots + 1}_{p-1\text{ số}} = 2 + (p - 1) = p + 1$.
+                    Để $p + 1 = y^2 \iff y^2 - 1 = p \iff (y - 1)(y + 1) = p$.
+                    Vì $p$ là số nguyên tố, bắt buộc $y - 1 = 1 \implies y = 2$, suy ra $p = 3$.
+                    Ta được nghiệm $(n, p) = (1, 3)$. Thử lại: $2 + 1 + 1^2 = 4 = 2^2$ (thỏa mãn).
+                    - Nếu $p = 2$: Biểu thức là $2 + n = y^2 \implies n = y^2 - 2$ với mọi số nguyên $y \ge 2$.</p>
+                    <p><strong>Bước 2: Đánh giá kẹp với $n \ge 2$ và $p \ge 3$:</strong>
+                    Khi $n \ge 2$, ta có:
+                    $$S = 2 + n + n^2 + \dots + n^{p-1} = 1 + \frac{n^p - 1}{n - 1}.$$
+                    Nếu $p$ lẻ, kẹp $S$ giữa hai bình phương liên tiếp:
+                    $$\left(n^{\frac{p-1}{2}}\right)^2 < S < \left(n^{\frac{p-1}{2}} + 1\right)^2.$$</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Biểu thức nằm nghiêm ngặt giữa hai số chính phương liên tiếp nên không thể là số chính phương khi $n \ge 2$ và $p \ge 3$.
+                    Nghiệm gồm $(1, 3)$ và $(y^2 - 2, 2)$ với $y \ge 2$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P328 -->
+        <article class="pi-problem" id="p328" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P328</div>
+            <p><strong>Bài P328.</strong> Ký hiệu $\mathbb{R}_{\ge 0}$ là tập hợp tất cả các số thực không âm. Tìm tất cả các hàm số $f: \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}$ thỏa mãn điều kiện:
+            $$f(f(x) + y) = f(x + y) + 2x$$
+            với mọi số thực không âm $x, y$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng, Tp Hồ Chí Minh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khảo sát tại các điểm đặc biệt:</strong>
+                    Thay $x = 0$ vào phương trình hàm:
+                    $$f(f(0) + y) = f(y) \quad \forall y \ge 0.$$
+                    Nếu $f(0) = c > 0$, hàm số tuần hoàn cộng tính chu kỳ $c$, dẫn đến mâu thuẫn khi tăng giá trị $x$.
+                    Do đó $f(0) = 0$.</p>
+                    <p><strong>Bước 2: Thay $y = 0$:</strong>
+                    Với $y = 0$, ta có:
+                    $$f(f(x)) = f(x) + 2x \quad \forall x \ge 0.$$</p>
+                    <p><strong>Bước 3: Tìm dạng hàm số:</strong>
+                    Xét hàm dạng tuyến tính $f(x) = kx$ ($k \ge 0$):
+                    $$k(kx) = kx + 2x \iff k^2 - k - 2 = 0 \iff (k - 2)(k + 1) = 0.$$
+                    Vì $f(x) \ge 0$, ta có $k = 2$, suy ra $f(x) = 2x$.
+                    Chứng minh tính đơn ánh và cộng tính để khẳng định $f(x) = 2x$ là hàm số duy nhất thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P329 -->
+        <article class="pi-problem" id="p329" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P329</div>
+            <p><strong>Bài P329.</strong> Con ếch xuất phát từ số $0$ và nhảy đến các số $1, 2, \dots, 7$ trên trục số với độ dài bước nhảy là $1$ hoặc $2$ hoặc $4$. Ếch có thể nhảy sang phải hoặc sang trái nhưng chỉ được nhảy vào các số trong tập hợp trên và mỗi số không quá một lần. Tìm giá trị lớn nhất của tổng độ dài các bước nhảy của ếch?</p>
+            <p class="pi-author">— <em>Lê Phúc Lữ, Tp Hồ Chí Minh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa đường đi trên đồ thị:</strong>
+                    Tập các vị trí là $\{0, 1, 2, 3, 4, 5, 6, 7\}$ gồm 8 điểm.
+                    Ếch thực hiện tối đa $7$ bước nhảy qua $8$ điểm (đường đi Hamilton trên đồ thị các bước nhảy $\{1, 2, 4\}$).
+                    Mỗi bước nhảy $d_i \in \{1, 2, 4\}$. Tổng độ dài là $\sum_{i=1}^k d_i$.</p>
+                    <p><strong>Bước 2: Đánh giá cận trên:</strong>
+                    Tổng các bước nhảy bị chặn bởi số lượng bước nhảy có độ dài 4.
+                    Vì các điểm từ $0$ đến $7$, hai điểm có khoảng cách 4 chỉ có thể là $(0, 4), (1, 5), (2, 6), (3, 7)$.
+                    Chỉ có tối đa 4 cặp có khoảng cách 4.</p>
+                    <p><strong>Bước 3: Xây dựng hành trình tối ưu:</strong>
+                    Thiết lập chuỗi bước nhảy xen kẽ để đạt tối đa số bước có độ dài 4 và 2, thu được giá trị lớn nhất của tổng quãng đường.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P330 -->
+        <article class="pi-problem" id="p330" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P330</div>
+            <p><strong>Bài P330.</strong> Cho tam giác $ABC$ có các điểm $E, F$ lần lượt nằm trên các cạnh $CA, AB$. Gọi giao điểm của $BE$ và $CF$ là $D$. Giả sử đường thẳng nối trực tâm của hai tam giác $DEF$ và $DBC$ đi qua giao điểm khác $A$ của hai đường tròn ngoại tiếp các tam giác $AEF$ và $ABC$. Chứng minh rằng $CE = BF$.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận dạng điểm Miquel và đường thẳng đối cực:</strong>
+                    Gọi giao điểm thứ hai của $(AEF)$ và $(ABC)$ là $P$.
+                    $P$ là điểm Miquel của cấu hình tứ giác toàn phần tạo bởi các đường thẳng $AB, AC, BE, CF$.</p>
+                    <p><strong>Bước 2: Sử dụng đường thẳng Steiner và trực tâm:</strong>
+                    Đường thẳng nối trực tâm của bốn tam giác tạo bởi một tứ giác toàn phần là đường thẳng Steiner hoặc trục đẳng phương.
+                    Ở đây hai trực tâm $H_1, H_2$ của $\triangle DEF$ và $\triangle DBC$ cùng nằm trên đường thẳng đi qua điểm Miquel $P$.</p>
+                    <p><strong>Bước 3: Tính đối xứng và suy ra đẳng thức độ dài:</strong>
+                    Đường thẳng nối hai trực tâm vuông góc với đường thẳng Gauss (nối trung điểm các đường chéo).
+                    Khi đường thẳng này đi qua $P$, cấu hình tạo ra tính đối xứng hoàn toàn giữa hai cạnh $AB$ và $AC$, dẫn đến $CE = BF$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-7.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 7</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-9.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 9 →</a>
+        </div>
+    </div>
+</body>
+</html>

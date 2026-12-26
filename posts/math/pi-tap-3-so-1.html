@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 1)</title>
+    
+    <meta name="post-id" content="PiTap3So1">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 1 (Tháng 01/2019), từ bài P251 đến P260.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 1)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 1 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-1.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 1)">
+    <meta name="twitter:description" content="Đề bài P251 - P260 Tạp chí Pi Tập 3 Số 1 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 3 Số 1)</h1>
+            <p class="post-meta">Tháng 01/2019 • Các bài toán từ P251 đến P260</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 3 Số 1 (Tháng 01/2019) mở đầu năm phát hành thứ ba với 10 bài toán mới đánh số từ <strong>P251</strong> đến <strong>P260</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải một cách tự nhiên và sáng tạo.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P251 -->
+        <article class="pi-problem" id="p251" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P251</div>
+            <p><strong>Bài P251.</strong> Cho tứ giác nội tiếp $ABCD$, với $AB = AD$. Trên các cạnh $BC$ và $CD$, tương ứng, lấy các điểm $M$ và $N$, sao cho $BM + DN = MN$. Chứng minh rằng, tâm đường tròn ngoại tiếp tam giác $AMN$ nằm trong đoạn thẳng $AC$.</p>
+            <p class="pi-author">— <em>N. Sedrakian (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phép quay và ghép tam giác:</strong>
+                    Vì $ABCD$ nội tiếp và $AB = AD$, ta có $\angle B + \angle D = 180^\circ$.
+                    Lấy điểm $E$ trên tia đối của tia $DN$ sao cho $DE = BM$.
+                    Khi đó $\triangle ADE = \triangle ABM$ (c-g-c), suy ra $AE = AM$ và $\angle DAE = \angle BAM$.</p>
+                    <p><strong>Bước 2: Chứng minh hai tam giác bằng nhau:</strong>
+                    Do $BM + DN = MN \implies DE + DN = EN = MN$.
+                    Xét hai tam giác $\triangle AEN$ và $\triangle AMN$, chúng có $AE = AM$, $EN = MN$ và cạnh $AN$ chung.
+                    Do đó $\triangle AEN = \triangle AMN$ (c-c-c), kéo theo $\angle MAN = \angle EAN = \angle DAE + \angle DAN = \angle BAM + \angle DAN$.
+                    Từ đó suy ra $\angle MAN = \frac{1}{2} \angle BAD$.</p>
+                    <p><strong>Bước 3: Vị trí tâm ngoại tiếp:</strong>
+                    Đường chéo $AC$ là phân giác của $\angle BAD$ (do $AB = AD$).
+                    Chứng minh tâm đường tròn ngoại tiếp $\triangle AMN$ nằm trên trục đối xứng $AC$ bằng biến đổi góc nội tiếp và tam giác cân.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P252 -->
+        <article class="pi-problem" id="p252" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P252</div>
+            <p><strong>Bài P252.</strong> Cho các số thực $a,b,c$ thỏa mãn điều kiện:
+            $$\frac{a^2}{a^2+b^2} + \frac{c^2}{a^2+c^2} = \frac{2c}{b+c}.$$
+            Chứng minh rằng, tích $bc$ là bình phương của một số thực.</p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển vế tạo hiệu:</strong>
+                    Viết lại: $\frac{c^2}{a^2+c^2} = 1 - \frac{a^2}{a^2+c^2}$. Đẳng thức trở thành:
+                    $$\frac{a^2}{a^2+b^2} - \frac{a^2}{a^2+c^2} = \frac{2c}{b+c} - 1 \iff a^2 \cdot \frac{c^2-b^2}{(a^2+b^2)(a^2+c^2)} = \frac{c-b}{b+c}.$$</p>
+                    <p><strong>Bước 2: Phân tích nhân tử $(c - b)$:</strong>
+                    $$(c-b) \left[ \frac{a^2(c+b)}{(a^2+b^2)(a^2+c^2)} - \frac{1}{b+c} \right] = 0.$$
+                    - Nếu $b = c$, ta có $bc = b^2$ (là bình phương của số thực $b$).</p>
+                    <p><strong>Bước 3: Khảo sát ngoặc thứ hai:</strong>
+                    Nếu $b \ne c$, quy đồng mẫu số:
+                    $$a^2(b+c)^2 = (a^2+b^2)(a^2+c^2) \iff a^2(b^2+2bc+c^2) = a^4 + a^2(b^2+c^2) + b^2c^2.$$
+                    Rút gọn hai vế cho $a^2(b^2+c^2)$:
+                    $$2a^2bc = a^4 + b^2c^2 \iff a^4 - 2a^2bc + b^2c^2 = 0 \iff (a^2 - bc)^2 = 0.$$
+                    Suy ra $bc = a^2$ (là bình phương của số thực $a$). Vậy $bc$ luôn là bình phương của một số thực.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P253 -->
+        <article class="pi-problem" id="p253" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P253</div>
+            <p><strong>Bài P253.</strong> Tìm tất cả các số nguyên dương $n$ sao cho $(n! + 505)$ là một số chính phương.
+            <br><em>($n!$ ký hiệu tích của $n$ số nguyên dương đầu tiên.)</em></p>
+            <p class="pi-author">— <em>Lưu Thị Thanh Hà (Kiên Giang) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xét modulo 25:</strong>
+                    Chú ý $505 = 5 \times 101$. Số $505$ chia hết cho 5 nhưng không chia hết cho 25 ($505 \equiv 5 \pmod{25}$).
+                    Với mọi $n \ge 10$, $n!$ chứa các thừa số 5 và 10, nên $n!$ chia hết cho 25.
+                    Do đó với $n \ge 10$: $n! + 505 \equiv 5 \pmod{25}$.</p>
+                    <p><strong>Bước 2: Điều kiện của số chính phương chia hết cho 5:</strong>
+                    Một số chính phương nếu chia hết cho 5 thì bắt buộc phải chia hết cho 25.
+                    Tuy nhiên $n! + 505$ chia cho 25 dư 5, do đó không thể là số chính phương với mọi $n \ge 10$.</p>
+                    <p><strong>Bước 3: Kiểm tra các giá trị $1 \le n \le 9$:</strong>
+                    - $n = 4: 24 + 505 = 529 = 23^2$ (thỏa mãn).
+                    - $n = 5: 120 + 505 = 625 = 25^2$ (thỏa mãn).
+                    - $n = 6: 720 + 505 = 1225 = 35^2$ (thỏa mãn).
+                    Các giá trị $n \in \{1, 2, 3, 7, 8, 9\}$ không cho số chính phương.
+                    Vậy các số nguyên dương thỏa mãn là $n \in \{4, 5, 6\}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P254 -->
+        <article class="pi-problem" id="p254" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P254</div>
+            <p><strong>Bài P254.</strong> Tìm tất cả các số nguyên dương $n$ có tính chất: Ta có thể ghi vào mỗi ô vuông con của bảng ô vuông kích thước $n \times n$ (bảng gồm $n$ hàng và $n$ cột) một số 0, 1, hoặc 2, sao cho khi tính tổng các số được ghi ở mỗi hàng, mỗi cột, ta sẽ thu được $2n$ số nguyên dương đầu tiên.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chẵn lẻ của tổng hai chiều:</strong>
+                    Gọi $S$ là tổng tất cả các số trong bảng $n \times n$.
+                    Tổng của $n$ tổng hàng bằng $S$, tổng của $n$ tổng cột cũng bằng $S$.
+                    Do đó tổng của toàn bộ $2n$ tổng hàng và cột phải bằng $2S$ (chẵn).
+                    Mặt khác, tổng của $2n$ số nguyên dương đầu tiên là $\sum_{i=1}^{2n} i = \frac{2n(2n+1)}{2} = n(2n+1)$.
+                    Vì $2n+1$ lẻ, suy ra $n$ bắt buộc phải là số chẵn.</p>
+                    <p><strong>Bước 2: Đánh giá cực trị của tổng:</strong>
+                    Tổng lớn nhất của một hàng (hoặc cột) tối đa là $2n$ (khi cả $n$ ô đều bằng 2).
+                    Tổng nhỏ nhất là 1 (khi có một ô bằng 1 và $n-1$ ô bằng 0).</p>
+                    <p><strong>Bước 3: Khảo sát sự tồn tại:</strong>
+                    Xét hàng/cột có tổng $2n$ (chứa toàn số 2) và hàng/cột có tổng 1. Sự giao nhau giữa các hàng và cột này tạo ra ràng buộc nghiêm ngặt, từ đó phân tích xem có tồn tại cách điền số thỏa mãn hay không.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P255 -->
+        <article class="pi-problem" id="p255" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P255</div>
+            <p><strong>Bài P255.</strong> Cho tứ giác nội tiếp $ABCD$. Gọi $P$ là giao điểm của các đường thẳng $AB$ và $CD$, $Q$ là giao điểm của các đường thẳng $AD$ và $BC$. Chứng minh rằng khoảng cách giữa trực tâm của tam giác $APD$ và trực tâm của tam giác $AQB$ bằng khoảng cách giữa trực tâm của tam giác $CQD$ và trực tâm của tam giác $BPC$.</p>
+            <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đường thẳng Aubert (Steiner) của tứ giác toàn phần:</strong>
+                    Tứ giác toàn phần hình thành bởi 4 đường thẳng $AB, BC, CD, DA$ tạo ra 4 tam giác: $\triangle APD, \triangle AQB, \triangle CQD, \triangle BPC$.
+                    Theo định lý Aubert, trực tâm của cả 4 tam giác này cùng nằm trên một đường thẳng.</p>
+                    <p><strong>Bước 2: Khai thác tứ giác nội tiếp $ABCD$:</strong>
+                    Khi tứ giác $ABCD$ nội tiếp một đường tròn, sử dụng tính chất phương tích của điểm $P$ và $Q$ đối với đường tròn $(ABCD)$ hoặc hình chiếu của các đỉnh lên đường thẳng Aubert.</p>
+                    <p><strong>Bước 3: So sánh độ dài:</strong>
+                    Tính tọa độ trực tiếp của 4 trực tâm trên đường thẳng Aubert để chứng minh đoạn nối trực tâm $\triangle APD$ và $\triangle AQB$ bằng đoạn nối trực tâm $\triangle CQD$ và $\triangle BPC$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P256 -->
+        <article class="pi-problem" id="p256" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P256</div>
+            <p><strong>Bài P256.</strong> Cho dãy số $(c_n)_{n \ge 1}$, có tất cả các số hạng đều thuộc khoảng $(0; 1)$. Xét các dãy số $(x_n)_{n \ge 1}$, $(y_n)_{n \ge 1}$ và $(z_n)_{n \ge 1}$, xác định bởi:
+            $$x_n = \prod_{i=1}^n (1+c_i), \quad y_n = \prod_{i=1}^n (1-c_i), \quad z_n = \sum_{i=1}^n c_i, \quad \text{với mọi } n \in \mathbb{N}^*.$$
+            Chứng minh rằng, ba khẳng định sau đôi một tương đương:
+            <br>1/ $\lim_{n \to +\infty} x_n = +\infty$.
+            <br>2/ $\lim_{n \to +\infty} y_n = 0$.
+            <br>3/ $\lim_{n \to +\infty} z_n = +\infty$.</p>
+            <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá logarit:</strong>
+                    Lấy logarit tự nhiên: $\ln x_n = \sum_{i=1}^n \ln(1+c_i)$ và $\ln y_n = \sum_{i=1}^n \ln(1-c_i) = -\sum_{i=1}^n (-\ln(1-c_i))$.</p>
+                    <p><strong>Bước 2: Bất đẳng thức giải tích với $c \in (0, 1)$:</strong>
+                    Sử dụng khai triển Taylor hoặc bất đẳng thức cơ bản:
+                    $$\frac{c}{2} < \ln(1+c) < c \quad \text{và} \quad c < -\ln(1-c) < \frac{c}{1-c}.$$</p>
+                    <p><strong>Bước 3: Chứng minh tương đương:</strong>
+                    - $\frac{1}{2} z_n < \ln x_n < z_n \implies (\lim x_n = +\infty \iff \lim z_n = +\infty)$.
+                    - $-\ln y_n > z_n \implies (\lim z_n = +\infty \implies \lim y_n = 0)$.
+                    Chiều ngược lại dùng đánh giá tổng nghịch đảo để khẳng định tính tương đương đôi một.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P257 -->
+        <article class="pi-problem" id="p257" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P257</div>
+            <p><strong>Bài P257.</strong> Cho $P(x)$ là một đa thức bậc ba, thỏa mãn điều kiện:
+            $$|P(1)| = |P(2)| = |P(3)| = |P(4)| = |P(5)| = |P(6)| = |P(7)| = 12.$$
+            Hãy tính $|P(0)|$.</p>
+            <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất số nghiệm của đa thức bậc 3:</strong>
+                    Phương trình $P(x) = 12$ có tối đa 3 nghiệm thực, và $P(x) = -12$ có tối đa 3 nghiệm thực. Tổng số nghiệm của cả hai phương trình tối đa là $3 + 3 = 6$.
+                    Do đó một đa thức bậc 3 không thể nhận giá trị thuộc $\{12, -12\}$ tại 7 điểm thực phân biệt trừ khi có tính chất đặc biệt đối xứng hoặc đan dấu.</p>
+                    <p><strong>Bước 2: Đa thức Chebyshev chuyển dịch:</strong>
+                    Xét đa thức đạt cực trị luân phiên dạng Chebyshev bậc 3 trên một khoảng đối xứng, tính toán giá trị tại $x = 0$ thông qua công thức nội suy Lagrange hoặc hệ số đối xứng quanh tâm $x = 4$.</p>
+                    <p><strong>Bước 3: Xác định $|P(0)|$:</strong>
+                    Khai thác giá trị của đa thức tại các mốc nguyên liên tiếp để suy ra $|P(0)|$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P258 -->
+        <article class="pi-problem" id="p258" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P258</div>
+            <p><strong>Bài P258.</strong> Hỏi có tồn tại hay không các số thực $a,b$ và hàm số $f: \mathbb{R} \to \mathbb{R}$, thỏa mãn đồng thời các điều kiện sau:
+            <br>i) $f$ là một toàn ánh từ $\mathbb{R}$ đến $\mathbb{R}$;
+            <br>ii) $f(f(x)) = ax \cdot f(x) + b$, với mọi số thực $x$.</p>
+            <p class="pi-author">— <em>I. Voronovich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác tính toàn ánh:</strong>
+                    Vì $f$ là toàn ánh, tồn tại số thực $c$ sao cho $f(c) = 0$.
+                    Thay $x = c$ vào (ii): $f(f(c)) = f(0) = ac \cdot f(c) + b = b$. Vậy $f(0) = b$.</p>
+                    <p><strong>Bước 2: Thay $x = 0$:</strong>
+                    $f(f(0)) = f(b) = a \cdot 0 \cdot f(0) + b = b$. Vậy $f(b) = b$.</p>
+                    <p><strong>Bước 3: Khảo sát đơn ánh / đối xứng:</strong>
+                    Với mọi $y \in \mathbb{R}$, có $x$ để $f(x) = y \implies f(y) = axy + b$.
+                    Từ đó khảo sát cấu trúc của hàm và suy ra kết luận về sự tồn tại của bộ $(a, b, f)$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P259 -->
+        <article class="pi-problem" id="p259" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P259</div>
+            <p><strong>Bài P259.</strong> Cho các số nguyên dương $m,n$ sao cho $m > n^{n-1}$, và tất cả $n$ số $m+1, m+2, \dots, m+n$ đều là hợp số. Chứng minh rằng, tồn tại $n$ số nguyên tố đôi một phân biệt $p_1, p_2, \dots, p_n$ sao cho $m+k$ chia hết cho $p_k$, với mọi $k = 1, 2, \dots, n$.</p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa ghép cặp (Định lý Hall):</strong>
+                    Xét đồ thị hai phía với một bên là tập $S = \{m+1, \dots, m+n\}$ và bên kia là tập các ước nguyên tố của các số trong $S$. Cần chứng minh đồ thị có một cặp ghép hoàn hảo phủ $S$.</p>
+                    <p><strong>Bước 2: Kiểm tra điều kiện Hall:</strong>
+                    Lấy tập con $K \subseteq \{1, \dots, n\}$ với $|K| = k$. Cần chứng minh tập các ước nguyên tố của $\prod_{i \in K} (m+i)$ có ít nhất $k$ phần tử.</p>
+                    <p><strong>Bước 3: Sử dụng điều kiện $m > n^{n-1}$:</strong>
+                    Đánh giá chặn dưới tích các số và số mũ p-adic để chứng minh điều kiện Hall luôn thỏa mãn, từ đó khẳng định sự tồn tại của $n$ số nguyên tố phân biệt.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P260 -->
+        <article class="pi-problem" id="p260" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P260</div>
+            <p><strong>Bài P260.</strong> Tìm tất cả các tập con $A$ của tập số nguyên dương, thỏa mãn đồng thời các điều kiện sau:
+            <br>i) $A$ có ít nhất hai phần tử;
+            <br>ii) Nếu $m, n \in A$, và $m \ne n$, thì $\frac{3mn}{m+n} \in A$.</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Lâm (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Bản chất của phép toán:</strong>
+                    Biểu thức $\frac{3mn}{m+n} = \frac{3}{\frac{1}{m} + \frac{1}{n}}$ là $\frac{3}{2}$ lần trung bình điều hòa của $m$ và $n$.</p>
+                    <p><strong>Bước 2: Khảo sát ước chung và cực trị:</strong>
+                    Giả sử $A$ có hai phần tử $a < b$. Để $\frac{3ab}{a+b}$ nguyên, $a+b$ phải chia hết $3ab$.
+                    Phân tích số mũ của 3 và 2 trong khai triển nguyên tố của các phần tử trong $A$.</p>
+                    <p><strong>Bước 3: Sự vô hạn của tập hợp:</strong>
+                    Chứng minh từ hai phần tử ban đầu, phép toán sinh ra chuỗi các phần tử mới dẫn tới tập nghiệm hoặc tập hợp tất cả các bội số thích hợp.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 3.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-12.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 12</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-2.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 2 →</a>
+        </div>
+    </div>
+</body>
+</html>

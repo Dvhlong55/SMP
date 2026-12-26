@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 6)</title>
+    
+    <meta name="post-id" content="PiTap4So6">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 6 (Tháng 06/2020), từ bài P411 đến P420.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 6)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 6 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-6.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 6)">
+    <meta name="twitter:description" content="Đề bài P411 - P420 Tạp chí Pi Tập 4 Số 6 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.03);
+            border-left: 3px solid #ff9800;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        body.dark-mode .igo-hint-content {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: #f57c00;
+        }
+        .pi-author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .pi-author {
+            color: #aaa;
+        }
+        .pi-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pi-badge-b {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        body.dark-mode .pi-badge-b {
+            background: rgba(46, 125, 50, 0.25);
+            color: #81c784;
+        }
+        .pi-badge-a {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        body.dark-mode .pi-badge-a {
+            background: rgba(21, 101, 192, 0.25);
+            color: #90caf9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .nav-buttons {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .problem-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 6 — Tháng 6 Năm 2020</h3>
+        </header>
+
+        <!-- Bài P411 -->
+        <article class="pi-problem" id="p411" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P411</div>
+            <p><strong>Bài P411.</strong> Có bốn đội bóng tham gia giải bóng đá PI–Cup. Mỗi đội đá với tất cả các đội còn lại đúng một trận. Mỗi đội sẽ được 3 điểm cho một trận thắng; 1 điểm cho một trận hòa và 0 điểm cho một trận thua. Kết thúc giải đấu, số điểm của bốn đội lần lượt là $1, 5, 6, x$? Hỏi $x$ bằng bao nhiêu.</p>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đếm tổng số trận đấu:</strong>
+                    Có $4$ đội bóng, mỗi đội đá vòng tròn một lượt nên tổng số trận đấu là $\binom{4}{2} = 6$ trận.
+                    Mỗi trận thắng–thua đóng góp $3$ điểm vào tổng điểm; mỗi trận hòa đóng góp $2$ điểm.</p>
+                    <p><strong>Bước 2: Phân tích kết quả từng đội:</strong>
+                    Mỗi đội đá đúng $3$ trận:
+                    - Đội $6$ điểm: chỉ có thể là $2$ thắng, $0$ hòa, $1$ thua.
+                    - Đội $5$ điểm: chỉ có thể là $1$ thắng, $2$ hòa, $0$ thua.
+                    - Đội $1$ điểm: chỉ có thể là $0$ thắng, $1$ hòa, $2$ thua.</p>
+                    <p><strong>Bước 3: Cân bằng số trận thắng–thua và số trận hòa:</strong>
+                    Tổng số trận hòa của $3$ đội đầu là $0 + 2 + 1 = 3$ (là số lẻ), nên đội thứ tư bắt buộc phải có số trận hòa lẻ ($1$ hoặc $3$).
+                    Kết hợp với tổng số trận thắng bằng tổng số trận thua trên toàn giải để xác định chính xác kết quả $3$ trận của đội thứ tư và tìm $x$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P412 -->
+        <article class="pi-problem" id="p412" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P412</div>
+            <p><strong>Bài P412.</strong> Một nhóm học sinh tham gia một bài kiểm tra với số điểm tối đa là 100. Biết rằng:</p>
+            <ul>
+                <li>Số điểm mỗi bạn đều không nhỏ hơn 60.</li>
+                <li>Có đúng 5 bạn đạt số điểm 100.</li>
+                <li>Điểm trung bình của các bạn là 76.</li>
+            </ul>
+            <p>Hỏi rằng nhóm học sinh đó có ít nhất bao nhiêu bạn?</p>
+            <p class="pi-author">— <em>Duy Minh (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập phương trình tổng điểm:</strong>
+                    Gọi $n$ là số học sinh của nhóm ($n > 5$). Tổng điểm của cả nhóm là $76n$.
+                    Trong đó $5$ bạn đạt $100$ điểm đóng góp $500$ điểm; $n - 5$ bạn còn lại mỗi bạn đạt ít nhất $60$ điểm.</p>
+                    <p><strong>Bước 2: Lập bất phương trình chặn dưới cho $n$:</strong>
+                    $$76n \ge 500 + 60(n - 5) \iff 76n \ge 60n + 200 \iff 16n \ge 200.$$
+                    Từ đó suy ra $n \ge 12{,}5$. Vì $n$ nguyên nên $n \ge 13$.</p>
+                    <p><strong>Bước 3: Chỉ ra trường hợp dấu bằng xảy ra:</strong>
+                    Kiểm tra xem với $n = 13$ có tồn tại phân bố điểm hợp lý không: $5$ bạn $100$ điểm, $8$ bạn còn lại có tổng điểm là $76 \times 13 - 500 = 488$ (trung bình $61$ điểm mỗi bạn, hoàn toàn thỏa mãn điều kiện $\ge 60$).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P413 -->
+        <article class="pi-problem" id="p413" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P413</div>
+            <p><strong>Bài P413.</strong> Cho $a, b$ là các số nguyên dương và nguyên tố cùng nhau. Giả sử $m$ và $n$ là các số nguyên thoả mãn $ma + nb$ chia hết cho $a^2 + b^2$. Chứng minh rằng $mb - na$ cũng chia hết cho $a^2 + b^2$.</p>
+            <p class="pi-author">— <em>Nguyễn Song Minh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhân thêm $a$ hoặc $b$ để khử một biến:</strong>
+                    Ta có $a(mb - na) = b(ma + nb) - m(a^2 + b^2)$? Kiểm tra lại dấu:
+                    $$a(ma + nb) - b(mb - na) = m(a^2 + b^2) - n(ab - ab) \quad \text{?}$$
+                    Không, hãy kiểm tra chính xác:
+                    $$a(ma + nb) + b(mb - na) = m(a^2 + b^2) \ \vdots \ (a^2 + b^2).$$</p>
+                    <p><strong>Bước 2: Sử dụng tính nguyên tố cùng nhau:</strong>
+                    Vì $(ma + nb) \ \vdots \ (a^2 + b^2)$ nên $b(mb - na) \ \vdots \ (a^2 + b^2)$.
+                    Mặt khác, vì $\gcd(a, b) = 1$, suy ra $\gcd(b, a^2 + b^2) = \gcd(b, a^2) = 1$.
+                    Do đó $mb - na$ bắt buộc phải chia hết cho $a^2 + b^2$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P414 -->
+        <article class="pi-problem" id="p414" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P414</div>
+            <p><strong>Bài P414.</strong> (THCS) Cho $a, b$ là các số thực thay đổi sao cho hai phương trình $x^2 + ax + 4 = 0$ và $x^2 + 2bx + 3 = 0$ có nghiệm chung. Tìm giá trị nhỏ nhất của $|a - b|$?</p>
+            <p class="pi-author">— <em>Nguyễn Tất Thu, Đồng Nai.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Gọi nghiệm chung là $x_0$:</strong>
+                    Ta có hệ:
+                    $$\begin{cases} x_0^2 + a x_0 + 4 = 0 \\ x_0^2 + 2b x_0 + 3 = 0. \end{cases}$$
+                    Trừ hai phương trình vế theo vế để khử $x_0^2$:
+                    $$(a - 2b)x_0 + 1 = 0 \implies x_0 \ne 0.$$
+                    Từ hai phương trình, biểu diễn $a$ và $b$ theo $x_0$:
+                    $$a = -\left(x_0 + \frac{4}{x_0}\right), \qquad b = -\frac{1}{2}\left(x_0 + \frac{3}{x_0}\right).$$</p>
+                    <p><strong>Bước 2: Tính hiệu $|a - b|$ theo $x_0$:</strong>
+                    $$|a - b| = \left|-\frac{x_0}{2} - \frac{5}{2x_0}\right| = \frac{1}{2}\left(|x_0| + \frac{5}{|x_0|}\right).$$</p>
+                    <p><strong>Bước 3: Áp dụng bất đẳng thức AM-GM:</strong>
+                    Áp dụng AM-GM cho hai số dương $|x_0|$ và $\frac{5}{|x_0|}$ để tìm giá trị nhỏ nhất của $|a - b|$ và kiểm tra dấu bằng xảy ra tại $x_0 = \pm \sqrt{5}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P415 -->
+        <article class="pi-problem" id="p415" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P415</div>
+            <p><strong>Bài P415.</strong> Trên đường tròn $(O)$ cố định một điểm $A$. Một đường thẳng $(d)$ thay đổi vuông góc với $AO$ và luôn cắt đường tròn $(O)$ tại hai điểm phân biệt $B, C$. Gọi $D$ là điểm trên $(O)$ sao cho $AD = \frac{3}{4}AB$. Gọi $E$ là giao điểm của hai đường thẳng $AD$ và $BC$. Chứng minh $E$ luôn thuộc một đường tròn cố định.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so6/p415.png" alt="Hình vẽ bài P415" class="problem-img" style="max-width: 300px;">
+            </div>
+            <p class="pi-author">— <em>Phùng Hồ Hải, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác tính đối xứng qua đường kính $AO$:</strong>
+                    Vì $(d) \perp AO$, nên $B$ và $C$ đối xứng nhau qua $AO$. Suy ra $AB = AC$ và $\widehat{ABC} = \widehat{ACB}$.</p>
+                    <p><strong>Bước 2: Chứng minh hai tam giác đồng dạng:</strong>
+                    Xét hai tam giác $\triangle ADC$ và $\triangle ACE$ (hoặc $\triangle ADB$ và $\triangle ABE$).
+                    Từ các góc nội tiếp cùng chắn một cung, chứng minh $\triangle ADC \sim \triangle ACE$, từ đó suy ra hệ thức phương tích:
+                    $$AD \cdot AE = AC^2 = AB^2.$$</p>
+                    <p><strong>Bước 3: Áp dụng giả thiết $AD = \frac{3}{4}AB$:</strong>
+                    Thay $AD = \frac{3}{4}AB$ vào đẳng thức trên để tính tỉ số $\frac{AE}{AB}$ (hay $\frac{AE}{AD}$).
+                    Từ đó suy ra $E$ là ảnh của $D$ qua một phép vị tự cố định tâm $A$ (với tỉ số không đổi $k = \frac{16}{9}$), mà $D \in (O)$ cố định nên $E$ luôn nằm trên một đường tròn cố định.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P416 -->
+        <article class="pi-problem" id="p416" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P416</div>
+            <p><strong>Bài P416.</strong> Ta gán mỗi điểm trong mặt phẳng với một số thực thoả mãn: với mỗi tam giác bất kì trong mặt phẳng, số được gán với tâm đường tròn ngoại tiếp tam giác là trung bình cộng của ba số được gán ở các đỉnh của tam giác đó. Chứng minh rằng tất cả các điểm trong mặt phẳng đều được gán bởi các số giống nhau.</p>
+            <p class="pi-author">— <em>Nguyễn Thái Vũ, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển sang mô hình hình tròn cố định:</strong>
+                    Gọi $f(P)$ là số thực được gán với điểm $P$. Với mỗi đường tròn $(O, R)$ bất kỳ và ba điểm phân biệt $A, B, C$ trên đường tròn đó, ta luôn có:
+                    $$f(A) + f(B) + f(C) = 3f(O).$$</p>
+                    <p><strong>Bước 2: Chứng minh $f$ hằng trên mọi đường tròn:</strong>
+                    Lấy bốn điểm phân biệt $A, B, C, D$ cùng thuộc đường tròn $(O, R)$.
+                    So sánh hai bộ ba $\{A, B, C\}$ và $\{D, B, C\}$, ta được:
+                    $$f(A) + f(B) + f(C) = 3f(O) = f(D) + f(B) + f(C) \implies f(A) = f(D).$$
+                    Như vậy mọi điểm trên đường tròn $(O, R)$ đều có chung giá trị $f(O)$.</p>
+                    <p><strong>Bước 3: Kết luận cho hai điểm bất kỳ trong mặt phẳng:</strong>
+                    Với hai điểm $X, Y$ bất kỳ, chọn $O$ là trung điểm của $XY$. Khi đó $X$ và $Y$ cùng nằm trên đường tròn tâm $O$ bán kính $\frac{XY}{2}$, suy ra $f(X) = f(O) = f(Y)$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P417 -->
+        <article class="pi-problem" id="p417" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P417</div>
+            <p><strong>Bài P417.</strong> Giải hệ phương trình sau:
+            $$\begin{cases} (x + y + z)xyz = 3 \\ \sqrt{x} + \sqrt{y} + \sqrt{z} = \sqrt[3]{x} + \sqrt[3]{y} + \sqrt[3]{z}. \end{cases}$$</p>
+            <p class="pi-author">— <em>Hoàng Lê Nhật Tùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá điều kiện xác định và bất đẳng thức từ phương trình (1):</strong>
+                    Điều kiện: $x, y, z \ge 0$. Từ $(x+y+z)xyz = 3$ suy ra $x, y, z > 0$.
+                    Đặt $a = \sqrt[6]{x}, b = \sqrt[6]{y}, c = \sqrt[6]{z} > 0$ để khử cả căn bậc hai và căn bậc ba.</p>
+                    <p><strong>Bước 2: Viết lại hệ theo $a, b, c$:</strong>
+                    $$\begin{cases} (a^6 + b^6 + c^6)a^6 b^6 c^6 = 3 \\ a^3 + b^3 + c^3 = a^2 + b^2 + c^2. \end{cases}$$</p>
+                    <p><strong>Bước 3: Dùng bất đẳng thức Holder / AM-GM để tìm điểm rơi:</strong>
+                    Thử nghiệm $a = b = c = 1$ (tức $x = y = z = 1$) thấy thỏa mãn cả hai phương trình.
+                    Từ phương trình (2), dùng AM-GM hoặc Cauchy-Schwarz chứng minh $a + b + c \le 3$ hoặc $a^6 + b^6 + c^6 \ge \dots$, kết hợp với phương trình (1) để ép dấu bằng xảy ra tại $x = y = z = 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P418 -->
+        <article class="pi-problem" id="p418" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P418</div>
+            <p><strong>Bài P418.</strong> Cho số nguyên dương $n$ và $n$ tam thức bậc hai hệ số nguyên $f_1(x), \dots, f_n(x)$. Chứng minh rằng tồn tại vô số số nguyên dương $k$ sao cho tất cả các phương trình $f_1(x) = k, f_2(x) = k, \dots, f_n(x) = k$ đều không có nghiệm nguyên.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đưa về thặng dư theo một số nguyên tố $p$:</strong>
+                    Với mỗi tam thức bậc hai $f_i(x) = a_i x^2 + b_i x + c_i$ và một số nguyên tố $p$ lớn (không chia hết $a_i$), số lượng giá trị khác nhau của $f_i(x) \pmod p$ khi $x$ chạy qua hệ thặng dư đầy đủ là $\frac{p+1}{2}$.
+                    Tức là có tới $\frac{p-1}{2}$ lớp thặng dư bị bỏ trống (không nằm trong tập giá trị của $f_i \pmod p$).</p>
+                    <p><strong>Bước 2: Chọn $n$ số nguyên tố phân biệt $p_1, p_2, \dots, p_n$:</strong>
+                    Với mỗi chỉ số $i \in \{1, \dots, n\}$, chọn một số nguyên tố lẻ $p_i$ đủ lớn (đôi một phân biệt, sao cho $p_i \nmid a_i$).
+                    Tồn tại ít nhất một số dư $r_i \pmod{p_i}$ sao cho phương trình $f_i(x) \equiv r_i \pmod{p_i}$ vô nghiệm nguyên.</p>
+                    <p><strong>Bước 3: Áp dụng định lý số dư Trung Hoa (CRT):</strong>
+                    Xây dựng hệ đồng dư $k \equiv r_i \pmod{p_i}$ với $i = 1, 2, \dots, n$.
+                    Theo định lý CRT, có vô số số nguyên dương $k$ thỏa mãn hệ này. Với mọi $k$ như vậy, $f_i(x) = k$ không thể có nghiệm nguyên với bất kỳ $i$ nào.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P419 -->
+        <article class="pi-problem" id="p419" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P419</div>
+            <p><strong>Bài P419.</strong> Chứng minh rằng với mỗi đa giác lồi luôn tồn tại ba đỉnh liên tiếp $A, B, C$ sao cho hình tròn ngoại tiếp tam giác $ABC$ phủ cả đa giác lồi.</p>
+            <p class="pi-author">— <em>Phạm Việt Hùng (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Áp dụng nguyên lý cực hạn:</strong>
+                    Số lượng bộ ba đỉnh liên tiếp của một đa giác lồi là hữu hạn.
+                    Xét bộ ba đỉnh liên tiếp $A, B, C$ sao cho đường tròn ngoại tiếp $(ABC)$ có <em>bán kính lớn nhất</em> (hoặc góc $\widehat{ABC}$ cùng cung tương ứng cực trị).</p>
+                    <p><strong>Bước 2: Phản chứng với một đỉnh nằm ngoài đường tròn:</strong>
+                    Giả sử tồn tại một đỉnh $D$ của đa giác nằm bên ngoài đường tròn $(ABC)$.
+                    Xét hai cạnh kề $AB, BC$ hoặc cạnh $AC$ và sử dụng tính chất lồi của đa giác: so sánh góc nội tiếp và góc nhìn đoạn $AC$ từ đỉnh $D$ để chứng minh tồn tại một bộ ba đỉnh liên tiếp khác có đường tròn ngoại tiếp chứa đỉnh đó (hoặc có bán kính lớn hơn), dẫn tới mâu thuẫn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P420 -->
+        <article class="pi-problem" id="p420" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P420</div>
+            <p><strong>Bài P420.</strong> Cho tam giác $ABC$ nhọn, không cân nội tiếp đường tròn $(O)$, có trực tâm là $H$. Gọi $M$ là trung điểm của $BC$, $D$ là giao điểm của $AH$ và $BC$. Đường tròn $(\omega)$ tâm $A$ đi qua $D$ cắt $(O)$ tại hai điểm $P, Q$. Gọi $G$ là giao điểm của $PQ$ và $AD$; $E$ là giao điểm của $AO$ và $BC$. Chứng minh các đường thẳng $HM, GE$ và $OD$ đồng quy.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so6/p420.png" alt="Hình vẽ bài P420" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xác định vị trí điểm $G$ trên đường cao $AD$:</strong>
+                    Đường thẳng $PQ$ là trục đẳng phương của $(O)$ và $(\omega)$, do đó $PQ \perp OA$.
+                    Mặt khác $AD$ là đường cao, $D$ là giao điểm của $AD$ và $BC$. Sử dụng phương tích của $A$ và $D$ đối với $(O)$ để tính độ dài $AG$ theo $AD, AO$ và $R$ (bán kính $(O)$).</p>
+                    <p><strong>Bước 2: Sử dụng tính chất đối xứng qua $M$ của trực tâm $H$:</strong>
+                    Nhắc lại bổ đề quen thuộc: Tia $HM$ cắt $(O)$ tại điểm $K$ đối xứng với $A$ qua $O$ (tức $AK$ là đường kính của $(O)$).
+                    Như vậy ba đường thẳng $HM, AO$ và tính chất đường thẳng Euler liên hệ mật thiết với trung điểm $M$ và $O$.</p>
+                    <p><strong>Bước 3: Áp dụng định lý Menelaus hoặc phép chiếu xuyên tâm:</strong>
+                    Xét hai tam giác có các cạnh tương ứng là $H, G, D$ và $M, E, O$. Sử dụng các tỉ số độ dài trên đường thẳng $AD$ và $BC$ (hoặc định lý Desargues) để chứng minh $HM, GE$ và $OD$ đồng quy.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 11 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-5.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 5</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-7-8.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 7–8 →</a>
+        </div>
+    </div>
+</body>
+</html>

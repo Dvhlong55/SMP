@@ -288,6 +288,7 @@ const subHref = post.subcategoryFilter
       }
       function bootPostExtras() {
         loadOnce('/core/js/mailbox.js');
+        loadOnce('/core/js/smp-exam-mode.js');
         if (document.getElementById('vmo-kpi-box')) {
           loadOnce('https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js')
             .then(function () { return loadOnce('/core/js/vmo-analytics.js'); })

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 7–8)</title>
+    
+    <meta name="post-id" content="PiTap4So78">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài số hóa 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 7–8 (Tháng 07–08/2020), từ bài P421 đến P430.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 7–8)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 7–8 (P421 – P430).">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-7-8.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 7–8)">
+    <meta name="twitter:description" content="Đề bài P421 - P430 Tạp chí Pi Tập 4 Số 7–8.">
+    <!-- SMP SEO END -->
+
+    <style>
+        .pi-author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .pi-author {
+            color: #aaa;
+        }
+        .pi-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pi-badge-b {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        body.dark-mode .pi-badge-b {
+            background: rgba(46, 125, 50, 0.25);
+            color: #81c784;
+        }
+        .pi-badge-a {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        body.dark-mode .pi-badge-a {
+            background: rgba(21, 101, 192, 0.25);
+            color: #90caf9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .nav-buttons {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .problem-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 7–8 — Tháng 7–8 Năm 2020</h3>
+        </header>
+
+        <!-- Bài P421 -->
+        <article class="pi-problem" id="p421" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P421</div>
+            <p><strong>Bài P421.</strong> Bạn Pi có một túi đựng các viên bi đỏ và bi xanh. Biết rằng số bi đó có thể chia thành hai đống với số lượng bi bằng nhau sao cho:</p>
+            <ul>
+                <li>Số bi đỏ ở đống thứ nhất bằng $\dfrac{1}{5}$ số bi xanh ở đống thứ hai.</li>
+                <li>Số bi đỏ ở đống thứ hai bằng $\dfrac{1}{8}$ số bi xanh ở đống thứ nhất.</li>
+            </ul>
+            <p>Hỏi rằng trong túi đựng bi của bạn Pi có ít nhất bao nhiêu viên bi.</p>
+            <p class="pi-author">— <em>Duy Minh, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P422 -->
+        <article class="pi-problem" id="p422" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P422</div>
+            <p><strong>Bài P422.</strong> Một hình vuông lớn được tạo thành bởi 5 hình vuông nhỏ và một hình chữ nhật (như hình bên). Biết diện tích của hình vuông nhỏ (màu đỏ) là $9\text{ cm}^2$. Hãy tính diện tích hình chữ nhật (hình màu xanh).</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so7_8/p422.png" alt="Hình vẽ bài P422" class="problem-img" style="max-width: 240px;">
+            </div>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P423 -->
+        <article class="pi-problem" id="p423" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P423</div>
+            <p><strong>Bài P423.</strong> Cho tam giác $ABC$ có $\widehat{ABC} = 28^\circ$ và $\widehat{ACB} = 38^\circ$. Trên tia phân giác của góc $ABC$ lấy điểm $P$ nằm trong tam giác $ABC$ sao cho $\widehat{BAP} = 16^\circ$. Tính $\widehat{PCB}$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so7_8/p423.png" alt="Hình vẽ bài P423" class="problem-img" style="max-width: 300px;">
+            </div>
+            <p class="pi-author">— <em>Nguyễn Tiến Dũng, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P424 -->
+        <article class="pi-problem" id="p424" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P424</div>
+            <p><strong>Bài P424.</strong> Xét $x, y, z$ là các số thực có tổng là số không âm. Chứng minh rằng ít nhất một trong các bất đẳng thức sau là đúng:</p>
+            $$\frac{x^3 + y^3 + z^3}{3} \ge xyz + (x+y+z)(x-y)^2,$$
+            $$\frac{x^3 + y^3 + z^3}{3} \ge xyz + (x+y+z)(y-z)^2,$$
+            $$\frac{x^3 + y^3 + z^3}{3} \ge xyz + (x+y+z)(z-x)^2.$$
+            <p class="pi-author">— <em>Nguyễn Việt Hùng, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P425 -->
+        <article class="pi-problem" id="p425" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P425</div>
+            <p><strong>Bài P425.</strong> Cho các số nguyên dương $a, b, c$ thoả mãn: bội chung nhỏ nhất của hai số $a$ và $b$ bằng $a^2 + abc - b^2$. Chứng minh rằng $ab$ là số lập phương.</p>
+            <p class="pi-author">— <em>Hải Đăng, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P426 -->
+        <article class="pi-problem" id="p426" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P426</div>
+            <p><strong>Bài P426.</strong> Giả sử có 2020 số thực $a_1, a_2, \dots, a_{2020}$. Thay tất cả các số này tương ứng bởi các số là trung bình cộng của các số còn lại ta thu được 2020 số là
+            $$\frac{a_2 + \dots + a_{2020}}{2019}, \frac{a_1 + a_3 + \dots + a_{2020}}{2019}, \dots, \frac{a_1 + \dots + a_{2019}}{2019}.$$
+            Với các số mới nhận được, lại làm như thế, v.v... Người ta nhận thấy rằng có thời điểm, các số mới thu được chính là 2020 số ban đầu. Chứng minh rằng $a_1 = \dots = a_{2020}$.</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Lâm, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P427 -->
+        <article class="pi-problem" id="p427" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P427</div>
+            <p><strong>Bài P427.</strong> Tìm số nguyên dương $k$ lớn nhất để bất đẳng thức sau
+            $$x^3 + y^3 + (xy)^k \ge 3$$
+            luôn đúng với mọi cặp số thực dương $(x, y)$ thoả mãn $x + y = 2$.</p>
+            <p class="pi-author">— <em>Lê Phúc Lữ, Tp Hồ Chí Minh.</em></p>
+        </article>
+
+        <!-- Bài P428 -->
+        <article class="pi-problem" id="p428" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P428</div>
+            <p><strong>Bài P428.</strong> Cho $(a_1, a_2, \dots, a_{103})$ là một hoán vị của $(1, 2, 3, \dots, 103)$. Chứng minh rằng tồn tại các chỉ số $i, j$ trong đó $1 \le i < j \le 103$ sao cho $|a_i - i| = |a_j - j|$.</p>
+            <p class="pi-author">— <em>Võ Quốc Bá Cẩn, Hà Nội.</em></p>
+        </article>
+
+        <!-- Bài P429 -->
+        <article class="pi-problem" id="p429" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P429</div>
+            <p><strong>Bài P429.</strong> Tìm tất cả các bộ số nguyên dương $(a, b, c, n)$ thoả mãn
+            $$a! + b! + c! = 2^n.$$
+            </p>
+            <p class="pi-author">— <em>Nguyễn Đức Tưởng (st), Gia Lai.</em></p>
+        </article>
+
+        <!-- Bài P430 -->
+        <article class="pi-problem" id="p430" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P430</div>
+            <p><strong>Bài P430.</strong> Cho tam giác nhọn $ABC$ có $AB < AC$ và ba đường cao $AD, BE, CF$. Các đường thẳng $EF$ và $BC$ cắt nhau tại điểm $S$. Gọi $M, N$ lần lượt là trung điểm của $AD, SD$; $P$ là giao điểm của $MN$ và $AB$; $L$ là trực tâm của tam giác $BDP$. $LN$ cắt $CF$ tại $G$. Chứng minh rằng đường thẳng qua $G$ và vuông góc với $MN$ đi qua trung điểm của $CD$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so7_8/p430.png" alt="Hình vẽ bài P430" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Nguyễn Thanh Hồng, Hà Nội.</em></p>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-6.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 6</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-9.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 9 →</a>
+        </div>
+    </div>
+</body>
+</html>

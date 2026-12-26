@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 5)</title>
+    
+    <meta name="post-id" content="PiTap4So5">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 5 (Tháng 05/2020), từ bài P401 đến P410.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 5)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 5 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-5.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 5)">
+    <meta name="twitter:description" content="Đề bài P401 - P410 Tạp chí Pi Tập 4 Số 5 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.03);
+            border-left: 3px solid #ff9800;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        body.dark-mode .igo-hint-content {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: #f57c00;
+        }
+        .pi-author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .pi-author {
+            color: #aaa;
+        }
+        .pi-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pi-badge-b {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        body.dark-mode .pi-badge-b {
+            background: rgba(46, 125, 50, 0.25);
+            color: #81c784;
+        }
+        .pi-badge-a {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        body.dark-mode .pi-badge-a {
+            background: rgba(21, 101, 192, 0.25);
+            color: #90caf9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .nav-buttons {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .problem-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 5 — Tháng 5 Năm 2020</h3>
+        </header>
+
+        <!-- Bài P401 -->
+        <article class="pi-problem" id="p401" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P401</div>
+            <p><strong>Bài P401.</strong> Hai bạn Nam và Bắc kể về quá trình từ nhà đến trường của mình như sau:</p>
+            <ul>
+                <li>Nam đã đi trên một nửa quãng đường với tốc độ $4\text{ km/h}$, còn trong một nửa thời gian của chuyến đi đã đi với tốc độ $5\text{ km/h}$.</li>
+                <li>Bắc đã đi trên một nửa quãng đường với tốc độ $5\text{ km/h}$, còn trong một nửa thời gian của chuyến đi đã đi với tốc độ $4\text{ km/h}$.</li>
+            </ul>
+            <p>Hỏi trong hai bạn có ai nhầm lẫn gì không?</p>
+            <p class="pi-author">— <em>Phùng Hồ Hải – Nguyễn Hiệp, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: So sánh quãng đường đi được trong cùng thời gian:</strong>
+                    Gọi tổng quãng đường là $S$, tổng thời gian là $T$.
+                    Trong một nửa thời gian chuyến đi ($\frac{T}{2}$), người đi với tốc độ cao hơn ($5\text{ km/h}$) sẽ đi được quãng đường lớn hơn người đi với tốc độ thấp hơn ($4\text{ km/h}$).</p>
+                    <p><strong>Bước 2: Kiểm tra tính nhất quán của từng bạn:</strong>
+                    - <em>Với Nam:</em> Nửa quãng đường đầu đi với tốc độ $4\text{ km/h}$, nửa quãng đường còn lại đi với tốc độ $5\text{ km/h}$? Không, Nam nói nửa <em>thời gian</em> đi với $5\text{ km/h}$. Gọi $t_1, t_2$ là thời gian đi với tốc độ $4$ và $5$. Vì $t_2 = \frac{T}{2}$ nên $t_1 = \frac{T}{2}$. Khi đó quãng đường đi với tốc độ $4$ là $2T$, còn với tốc độ $5$ là $2{,}5T$. Như vậy phần đi với tốc độ $4$ không thể bằng đúng một nửa quãng đường.</p>
+                    <p><strong>Bước 3: Kết luận cho cả hai bạn:</strong>
+                    Áp dụng lập luận tương tự cho Bắc để xác định chính xác ai (hoặc cả hai) đã kể nhầm về mối liên hệ giữa nửa quãng đường và nửa thời gian.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P402 -->
+        <article class="pi-problem" id="p402" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P402</div>
+            <p><strong>Bài P402.</strong> Bạn Bông có một người anh trai và một cô em gái. Biết rằng lập phương tổng số tuổi của Bông và em gái, ta được một số tự nhiên $N$ có 3 chữ số. Hơn nữa các chữ số của $N$ chính là các số chỉ tuổi của 3 anh em Bông. Hãy tính tuổi của 3 anh em Bông.</p>
+            <p class="pi-author">— <em>Nguyễn Đức Tấn, Hồ Chí Minh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chặn miền giá trị của tổng số tuổi:</strong>
+                    Gọi tổng số tuổi của Bông và em gái là $s$ ($s \in \mathbb{N}^*$).
+                    Vì $N = s^3$ là số tự nhiên có $3$ chữ số nên:
+                    $$100 \le s^3 \le 999 \implies s \in \{5, 6, 7, 8, 9\}.$$</p>
+                    <p><strong>Bước 2: Lập bảng giá trị $N = s^3$:</strong>
+                    Tính lần lượt $5^3 = 125$, $6^3 = 216$, $7^3 = 343$, $8^3 = 512$, $9^3 = 729$.</p>
+                    <p><strong>Bước 3: Đối chiếu điều kiện ba chữ số là tuổi 3 anh em:</strong>
+                    Trong mỗi trường hợp, ba chữ số của $N$ phải phân biệt (có anh trai, Bông và em gái nên tuổi tăng dần) và có tổng hai chữ số nhỏ nhất (tuổi Bông và em gái) đúng bằng $s$.
+                    Kiểm tra nhanh $N = 8^3 = 512$ và các giá trị còn lại để tìm ra bộ tuổi duy nhất thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P403 -->
+        <article class="pi-problem" id="p403" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P403</div>
+            <p><strong>Bài P403.</strong> Cho tứ giác $ABCD$ nội tiếp đường tròn $(O)$, sao cho $CD$ không là đường kính của $(O)$. Tia $DA$ cắt tia $CB$ tại $P$. Gọi $H$ là trực tâm của tam giác $PCD$. Trên $BC, AD$ lần lượt lấy các điểm $E, F$ sao cho $HE \parallel BD, HF \parallel AC$. Đường thẳng qua $E$ vuông góc với $BC$ cắt $AD$ tại $L$, đường thẳng qua $F$ vuông góc với $AD$ cắt $BC$ tại $K$. Chứng minh rằng điểm $O$ cách đều bốn điểm $K, E, F, L$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so5/p403.png" alt="Hình vẽ bài P403" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Nguyễn Văn Linh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chứng minh bốn điểm $K, E, F, L$ cùng thuộc một đường tròn:</strong>
+                    Từ giả thiết $LE \perp BC$ và $KF \perp AD$, ta có $\widehat{LEK} = \widehat{LFK} = 90^\circ$.
+                    Điều này chứng tỏ tứ giác $LEFK$ nội tiếp đường tròn đường kính $KL$.</p>
+                    <p><strong>Bước 2: Xác định tâm đường tròn $(LEFK)$:</strong>
+                    Vì $(LEFK)$ có đường kính là $KL$, để chứng minh $O$ cách đều bốn điểm $K, E, F, L$, ta chỉ cần chứng minh $O$ là trung điểm của đoạn thẳng $KL$.</p>
+                    <p><strong>Bước 3: Khai thác tính chất trực tâm và các đường song song:</strong>
+                    Chú ý rằng $H$ là trực tâm $\triangle PCD$ nên $DH \perp BC \parallel LE$ và $CH \perp AD \parallel KF$.
+                    Sử dụng định lý Thales hoặc tính chất hình bình hành với tâm $O$ (liên hệ trung điểm các cạnh $AD, BC$ qua hình chiếu vuông góc từ $O$) để suy ra $O$ là trung điểm của $KL$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P404 -->
+        <article class="pi-problem" id="p404" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P404</div>
+            <p><strong>Bài P404.</strong> Cho $x, y, z$ là các số nguyên dương thoả mãn
+            $$2(x^2 + y^2 + z^2 + 2) = (x+y+z)^2.$$
+            Chứng minh $xy + x + y - z$, $yz + y + z - x$, $zx + z + x - y$ đồng thời là các số chính phương.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Biến đổi giả thiết:</strong>
+                    Khai triển phương trình đã cho:
+                    $$2x^2 + 2y^2 + 2z^2 + 4 = x^2 + y^2 + z^2 + 2(xy + yz + zx)$$
+                    $$\iff x^2 + y^2 + z^2 - 2xy - 2yz - 2zx + 4 = 0.$$</p>
+                    <p><strong>Bước 2: Nhóm bình phương để tìm $z$ theo $x, y$:</strong>
+                    Viết lại dưới dạng phương trình bậc hai hoặc hằng đẳng thức:
+                    $$(x + y - z)^2 = 4xy - 4 \iff \left(\frac{x+y-z}{2}\right)^2 = xy - 1.$$
+                    Chú ý tính chẵn lẻ: Từ $x^2 + y^2 + z^2 \equiv (x+y+z)^2 \equiv 0 \pmod 2$, suy ra $x + y + z$ chẵn, nên $x + y - z$ chẵn.</p>
+                    <p><strong>Bước 3: Biểu diễn biểu thức cần chứng minh thành bình phương:</strong>
+                    Cộng thêm $x + y - z + 1$ vào đẳng thức $xy - 1 = \left(\frac{x+y-z}{2}\right)^2$:
+                    $$xy + x + y - z = \left(\frac{x+y-z}{2}\right)^2 + 2\left(\frac{x+y-z}{2}\right) + 1 = \left(\frac{x+y-z}{2} + 1\right)^2.$$
+                    Vì $\frac{x+y-z}{2} \in \mathbb{Z}$, nên biểu thức này là một số chính phương. Do vai trò đối xứng của $x, y, z$, cả ba biểu thức đều là số chính phương.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P405 -->
+        <article class="pi-problem" id="p405" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P405</div>
+            <p><strong>Bài P405.</strong> Cho $a, b, c$ là các số thực dương. Chứng minh rằng
+            $$\left(\frac{a}{b+c} + \frac{b}{c+a}\right) \times \left(\frac{b}{c+a} + \frac{c}{a+b}\right) \times \left(\frac{c}{a+b} + \frac{a}{b+c}\right) \ge 1.$$</p>
+            <p class="pi-author">— <em>Nguyễn Văn Quý, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đổi biến gọn gàng:</strong>
+                    Đặt $x = \frac{a}{b+c}$, $y = \frac{b}{c+a}$, $z = \frac{c}{a+b}$ ($x, y, z > 0$).
+                    Theo bất đẳng thức Nesbitt quen thuộc, ta có $x + y + z \ge \frac{3}{2}$.
+                    Còn đẳng thức liên hệ giữa $x, y, z$ là:
+                    $$xy + yz + zx + 2xyz = 1 \quad \text{?}$$
+                    Hãy kiểm tra lại: từ $a = x(b+c)$, $b = y(c+a)$, $c = z(a+b)$, cộng lại ta được đẳng thức $\frac{1}{1+x} + \frac{1}{1+y} + \frac{1}{1+z} = 2$.</p>
+                    <p><strong>Bước 2: Áp dụng bất đẳng thức AM-GM hoặc khai triển:</strong>
+                    Quy đồng $\frac{1}{1+x} + \frac{1}{1+y} + \frac{1}{1+z} = 2$ cho đúng hệ thức:
+                    $$1 = xy + yz + zx + 2xyz.$$
+                    Sử dụng bất đẳng thức $(x+y)(y+z)(z+x) \ge \frac{8}{9}(x+y+z)(xy+yz+zx)$ hoặc trực tiếp dùng bất đẳng thức AM-GM cho từng nhân tử kết hợp $x+y+z \ge \frac{3}{2}$ để suy ra $(x+y)(y+z)(z+x) \ge 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P406 -->
+        <article class="pi-problem" id="p406" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P406</div>
+            <p><strong>Bài P406.</strong> Trong mặt phẳng cho một đường tròn có tâm $O$, bán kính $10\text{ (cm)}$ và một đường thẳng $\ell$ không đi qua $O$. Một con bọ chét nhảy từ một điểm trên đường tròn tới một điểm trên đường thẳng, sau đó nhảy đến một điểm trên đường tròn và cứ tiếp tục như thế. Biết rằng khoảng cách của mỗi lần nhảy đúng bằng $10\text{ (cm)}$. Chứng minh rằng trong các điểm mà con bọ chét đã từng đi qua trên cả đường tròn và đường thẳng, có tối đa 8 điểm phân biệt.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so5/p406.png" alt="Hình vẽ bài P406" class="problem-img" style="max-width: 300px;">
+            </div>
+            <p class="pi-author">— <em>Phạm Thị Nhật Nguyệt (st), Hải Phòng.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận diện tính chất hình thoi:</strong>
+                    Mỗi bước nhảy có độ dài đúng bằng bán kính đường tròn ($R = 10\text{ cm}$).
+                    Nếu bọ chét nhảy từ điểm $A_1 \in (O)$ tới $B_1 \in \ell$, rồi từ $B_1$ tới $A_2 \in (O)$ ($A_2 \ne A_1$), thì tứ giác $OA_1B_1A_2$ có cả bốn cạnh bằng $R = 10\text{ cm}$, do đó $OA_1B_1A_2$ là một <em>hình thoi</em>.</p>
+                    <p><strong>Bước 2: Phép đối xứng trục và tính tuần hoàn góc:</strong>
+                    Gọi $d = d(O, \ell)$ là khoảng cách từ $O$ tới $\ell$, và $H$ là hình chiếu của $O$ lên $\ell$.
+                    Từ tính chất hình thoi $OA_1B_1A_2$, đường thẳng $OB_1$ là trung trực của $A_1A_2$, tức là $A_2$ đối xứng với $A_1$ qua $OB_1$.
+                    Tương tự, nếu từ $A_2$ nhảy đến $B_2 \in \ell$ ($B_2 \ne B_1$), thì $B_1$ và $B_2$ đối xứng nhau qua đường thẳng qua $A_2$ vuông góc với $\ell$.</p>
+                    <p><strong>Bước 3: Đếm số điểm tối đa:</strong>
+                    Đặt $\theta$ là góc tạo bởi $OB_1$ với $OH$. Bằng cách theo dõi sự đối xứng qua các đường thẳng vuông góc với $\ell$ và các bán kính từ $O$, chứng minh quỹ đạo của con bọ chét khép kín sau một chu kỳ gồm tối đa 4 điểm trên đường tròn và 4 điểm trên đường thẳng (tổng cộng 8 điểm).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P407 -->
+        <article class="pi-problem" id="p407" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P407</div>
+            <p><strong>Bài P407.</strong> Cho ba số thực $a, b, c$ thoả mãn đồng thời hai điều kiện sau:</p>
+            <ul>
+                <li>$|a|, |b|, |c|$ là ba số dương đôi một phân biệt.</li>
+                <li>$\dfrac{a}{b+c} + \dfrac{b}{c+a} + \dfrac{c}{a+b} = \dfrac{3}{2}$.</li>
+            </ul>
+            <p>Chứng minh rằng
+            $$\frac{b+c}{a} + \frac{c+a}{b} + \frac{a+b}{c} < -\frac{12}{7}.$$</p>
+            <p class="pi-author">— <em>Nguyễn Thành Khang, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đưa về các biến đối xứng sơ cấp $p, q, r$:</strong>
+                    Đặt $x = \frac{b+c}{a} + 1 = \frac{a+b+c}{a}$, tương tự $y = \frac{a+b+c}{b}$, $z = \frac{a+b+c}{c}$.
+                    Chú ý rằng nếu $a, b, c$ cùng dấu thì theo bất đẳng thức Nesbitt ta luôn có $\sum \frac{a}{b+c} \ge \frac{3}{2}$, dấu bằng xảy ra khi và chỉ khi $a = b = c$ (trái với giả thiết $|a|, |b|, |c|$ đôi một phân biệt). Do đó trong ba số $a, b, c$ phải có số âm và số dương.</p>
+                    <p><strong>Bước 2: Quy đồng hai biểu thức theo $p = a+b+c$, $q = ab+bc+ca$, $r = abc$:</strong>
+                    Biểu thức thứ nhất là $\sum \frac{a}{b+c} = \frac{3}{2} \iff \sum \frac{p}{p-a} = \frac{9}{2}$.
+                    Biểu thức cần chứng minh là $\sum \frac{p}{a} - 3 < -\frac{12}{7} \iff \frac{pq}{r} < \frac{9}{7}$.</p>
+                    <p><strong>Bước 3: Chuẩn hóa và đánh giá bậc ba:</strong>
+                    Chuẩn hóa $p = 1$ (hoặc xét riêng trường hợp $p = 0$ — dễ thấy nếu $p = 0$ thì $\sum \frac{a}{-a} = -3 \ne \frac{3}{2}$, vô lý). Từ phương trình theo $q, r$, biểu diễn $r$ theo $q$ rồi thay vào bất đẳng thức cần chứng minh để hoàn tất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P408 -->
+        <article class="pi-problem" id="p408" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P408</div>
+            <p><strong>Bài P408.</strong> Cho dãy số $(a_n)$ có các số hạng hoặc bằng $0$ hoặc bằng $1$ và thoả mãn điều kiện: với mọi $k > 2020$ thì $a_k = 0$ khi và chỉ khi
+            $$a_{k-1} + a_{k-2} + \dots + a_{k-2020} > 20.$$
+            Chứng minh rằng dãy $(a_n)$ tuần hoàn bắt đầu từ vị trí nào đó.</p>
+            <p class="pi-author">— <em>Lưu Tiến Đức (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Áp dụng nguyên lý Dirichlet cho bộ 2020 số hạng liên tiếp:</strong>
+                    Mỗi số hạng $a_i$ chỉ nhận $2$ giá trị ($0$ hoặc $1$).
+                    Do đó, một bộ $2020$ số hạng liên tiếp $(a_n, a_{n+1}, \dots, a_{n+2019})$ có tối đa $2^{2020}$ trạng thái khác nhau (một số hữu hạn).</p>
+                    <p><strong>Bước 2: Tính xác định duy nhất của số hạng tiếp theo:</strong>
+                    Theo quy luật đề bài, giá trị của $a_k$ được xác định hoàn toàn và duy nhất bởi $2020$ số hạng đứng ngay trước nó: $(a_{k-1}, a_{k-2}, \dots, a_{k-2020})$.</p>
+                    <p><strong>Bước 3: Kết luận tính tuần hoàn:</strong>
+                    Vì dãy $(a_n)$ là vô hạn nên theo nguyên lý Dirichlet, chắc chắn tồn tại hai chỉ số $i < j$ sao cho hai bộ $2020$ số hạng liên tiếp trùng nhau hoàn toàn:
+                    $$(a_i, a_{i+1}, \dots, a_{i+2019}) = (a_j, a_{j+1}, \dots, a_{j+2019}).$$
+                    Do quy luật xác định duy nhất, bằng quy nạp suy ra $a_{n + (j-i)} = a_n$ với mọi $n \ge i$. Tức là dãy $(a_n)$ tuần hoàn kể từ vị trí $i$ với chu kỳ $T = j - i$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P409 -->
+        <article class="pi-problem" id="p409" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P409</div>
+            <p><strong>Bài P409.</strong> Cho tam giác $ABC$ với $BC$ là cạnh có độ dài nhỏ nhất. Hai điểm $M, N$ phân biệt, thay đổi trên cạnh $BC$ ($M$ nằm giữa $B$ và $N$) sao cho $MN$ có độ dài không đổi. Đường tròn $(ABN)$ cắt $AC$ lần thứ hai tại $P$, đường tròn $(ACM)$ cắt $AB$ lần thứ hai tại $Q$. Chứng minh rằng tâm đường tròn $(APQ)$ luôn nằm trên một đường thẳng cố định. <em>(Ở đây ta ký hiệu $(XYZ)$ là đường tròn đi qua ba điểm $X, Y, Z$).</em></p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so5/p409.png" alt="Hình vẽ bài P409" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Lưu Công Đông, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng phương tích tại đỉnh $B$ và $C$:</strong>
+                    Vì tứ giác $ABNP$ nội tiếp nên $CP \cdot CA = CN \cdot CB$.
+                    Tương tự, tứ giác $ACMQ$ nội tiếp nên $BQ \cdot BA = BM \cdot BC$.</p>
+                    <p><strong>Bước 2: Khai thác độ dài $MN$ không đổi:</strong>
+                    Từ hai hệ thức trên, suy ra:
+                    $$\frac{CP}{CN} = \frac{CB}{CA} \quad \text{và} \quad \frac{BQ}{BM} = \frac{BC}{BA}.$$
+                    Khi $M, N$ trượt trên $BC$ với $MN = d$ không đổi, thì $P$ trượt trên $AC$ và $Q$ trượt trên $AB$ sao cho $AP$ và $AQ$ là các hàm tuyến tính theo vị trí $x = BM$.</p>
+                    <p><strong>Bước 3: Quỹ tích tâm đường tròn $(APQ)$:</strong>
+                    Tâm $O'$ của $(APQ)$ là giao điểm của hai đường trung trực của $AP$ và $AQ$.
+                    Vì $AP$ và $AQ$ cùng biến thiên tuyến tính theo một tham số $x$, hai đường trung trực tương ứng chuyển động tịnh tiến song song với nhau với tốc độ không đổi.
+                    Giao điểm của hai đường thẳng chuyển động tịnh tiến với tỉ số vận tốc không đổi luôn chạy trên một đường thẳng cố định.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P410 -->
+        <article class="pi-problem" id="p410" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P410</div>
+            <p><strong>Bài P410.</strong> Tìm tất cả các cặp số nguyên $(m, n)$ thoả mãn
+            $$|m^2 - 5^n| = 4.$$</p>
+            <p class="pi-author">— <em>Nguyễn Xuân Thọ, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xét điều kiện của $n$:</strong>
+                    Vì $m^2$ là số nguyên và $|m^2 - 5^n| = 4 \in \mathbb{Z}$, nên $5^n$ phải là số nguyên, suy ra $n \ge 0$.</p>
+                    <p><strong>Bước 2: Chia hai trường hợp của giá trị tuyệt đối:</strong>
+                    - <em>Trường hợp 1: $m^2 - 5^n = 4 \iff m^2 - 4 = 5^n \iff (m-2)(m+2) = 5^n$.</em>
+                    Không mất tính tổng quát giả sử $m \ge 0$. Cả $m-2$ và $m+2$ đều là lũy thừa của $5$ và có hiệu bằng $4$.
+                    Vì $(m+2) - (m-2) = 4$, chỉ có duy nhất $m - 2 = 1$ và $m + 2 = 5$, suy ra $m = 3, n = 1$ (và $m = -3, n = 1$).</p>
+                    <p>- <em>Trường hợp 2: $5^n - m^2 = 4 \iff m^2 + 4 = 5^n$.</em>
+                    Thử trực tiếp các giá trị nhỏ:
+                    - $n = 0$: $m^2 = -3$ (loại).
+                    - $n = 1$: $m^2 = 1 \implies m = \pm 1$.
+                    - $n = 2$: $m^2 = 21$ (loại).
+                    - $n = 3$: $m^2 = 121 \implies m = \pm 11$.
+                    Với $n \ge 4$, xét tính chẵn lẻ của $n$ và sử dụng đồng dư theo modulo $16$ hoặc phân tích nhân tử trong vành số nguyên Gauss $\mathbb{Z}[i]$ để chứng minh không còn nghiệm nào khác.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 10 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-4.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 4</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-6.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 6 →</a>
+        </div>
+    </div>
+</body>
+</html>

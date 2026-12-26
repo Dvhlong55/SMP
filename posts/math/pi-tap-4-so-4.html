@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 4)</title>
+    
+    <meta name="post-id" content="PiTap4So4">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 4 (Tháng 04/2020), từ bài P391 đến P400.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 4)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 4 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-4.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 4)">
+    <meta name="twitter:description" content="Đề bài P391 - P400 Tạp chí Pi Tập 4 Số 4 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.03);
+            border-left: 3px solid #ff9800;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        body.dark-mode .igo-hint-content {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: #f57c00;
+        }
+        .pi-author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .pi-author {
+            color: #aaa;
+        }
+        .pi-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pi-badge-b {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        body.dark-mode .pi-badge-b {
+            background: rgba(46, 125, 50, 0.25);
+            color: #81c784;
+        }
+        .pi-badge-a {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        body.dark-mode .pi-badge-a {
+            background: rgba(21, 101, 192, 0.25);
+            color: #90caf9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .nav-buttons {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .problem-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 4 — Tháng 4 Năm 2020</h3>
+        </header>
+
+        <!-- Bài P391 -->
+        <article class="pi-problem" id="p391" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P391</div>
+            <p><strong>Bài P391.</strong> Một khu tập thể có 5 nhà theo hàng ngang và được đánh số từ nhà số 1 đến nhà số 5. Một con chuột lẩn trốn trong một nhà nào đó của khu tập thể và chú mèo tìm cách bắt con chuột. Cứ mỗi buổi tối chú mèo đi vào một căn nhà, nếu con chuột đang lẩn trốn ở đó, thì mèo sẽ bắt được chuột. Nếu không thì sáng hôm sau con chuột sẽ chạy trốn sang nhà bên cạnh của khu tập thể đó. Chứng minh rằng chú mèo có cách để cùng lắm sau 10 tối là có thể bắt được con chuột.</p>
+            <p class="pi-author">— <em>Bùi Đức Túc (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác bất biến chẵn lẻ của vị trí:</strong>
+                    Mỗi sáng con chuột buộc phải di chuyển sang nhà kề bên, nghĩa là tính chẵn lẻ của số nhà con chuột đang trốn sẽ thay đổi liên tục sau mỗi ngày:
+                    $$\text{chẵn} \to \text{lẻ} \to \text{chẵn} \to \text{lẻ} \to \dots$$</p>
+                    <p><strong>Bước 2: Xử lý trường hợp chuột ở vị trí chẵn vào ngày đầu:</strong>
+                    Giả sử tối ngày 1 chuột ở nhà chẵn (2 hoặc 4):
+                    - Đêm 1: Mèo kiểm tra nhà 2. Nếu có chuột thì bắt được. Nếu không, chuột phải ở nhà 4.
+                    - Sang sáng hôm sau, chuột từ 4 buộc phải nhảy sang 3 hoặc 5 (nhà lẻ).
+                    - Đêm 2: Mèo kiểm tra nhà 3. Nếu chuột ở 3 thì bắt được. Nếu không, chuột ở 5.
+                    - Sáng hôm sau, chuột từ 5 buộc phải nhảy sang 4 (nhà chẵn duy nhất cạnh 5).
+                    - Đêm 3: Mèo kiểm tra nhà 4 và bắt được chuột.</p>
+                    <p><strong>Bước 3: Xử lý trường hợp chuột ở vị trí lẻ ban đầu:</strong>
+                    Nếu sau chuỗi trên mèo vẫn chưa bắt được chuột, chứng tỏ ban đầu chuột ở nhà lẻ. Khi đó sau một số ngày, tính chẵn lẻ của ngày đã bị lệch pha, lặp lại quy trình kiểm tra các nhà chẵn một lần nữa sẽ đảm bảo bắt được chuột trong không quá 10 ngày.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P392 -->
+        <article class="pi-problem" id="p392" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P392</div>
+            <p><strong>Bài P392.</strong> Bạn Long tô màu các số tự nhiên, mỗi số bởi một trong 3 màu xanh, đỏ, vàng thoả mãn các điều kiện sau đây:
+            <ol style="margin-left: 20px;" type="a">
+                <li>3 số liên tiếp bất kì có đủ cả 3 màu xanh, đỏ, vàng.</li>
+                <li>Tồn tại một số tô xanh và một số tô đỏ có tích bằng 2019.</li>
+                <li>Tồn tại một số tô xanh và một số tô vàng có tổng bằng 2020.</li>
+            </ol>
+            Hỏi số 2021 được tô màu gì?</p>
+            <p class="pi-author">— <em>Vũ Hồng Sơn, Phú Thọ.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Quy luật tuần hoàn của màu sắc:</strong>
+                    Từ điều kiện (a), trong bất kỳ 3 số liên tiếp nào cũng xuất hiện đủ cả 3 màu, điều này kéo theo màu của các số tự nhiên có tính tuần hoàn với chu kỳ 3. Nghĩa là màu của số $n$ chỉ phụ thuộc vào số dư của nó khi chia cho 3: $n \pmod 3$.</p>
+                    <p><strong>Bước 2: Phân tích đồng dư theo modulo 3:</strong>
+                    - Tích của một số xanh $x$ và một số đỏ $d$ bằng $2019$: Vì $2019 \ \vdots \ 3$, nên ít nhất một trong hai màu (xanh hoặc đỏ) phải tương ứng với lớp số dư $0 \pmod 3$. Do đó màu vàng không thể là lớp $0 \pmod 3$.
+                    - Tổng của một số xanh $x$ và một số vàng $v$ bằng $2020$: Ta có $2020 \equiv 1 \pmod 3$.</p>
+                    <p><strong>Bước 3: Xác định màu của 2021:</strong>
+                    Phân tích các nghiệm khả dĩ của hệ thặng dư để suy ra chính xác mỗi màu ứng với số dư nào trong $\{0, 1, 2\}$.
+                    Vì $2021 = 3 \times 673 + 2 \equiv 2 \pmod 3$, từ lớp đồng dư tương ứng sẽ suy ra màu của số 2021.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P393 -->
+        <article class="pi-problem" id="p393" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P393</div>
+            <p><strong>Bài P393.</strong> Cho số thực $a$ thoả mãn điều kiện $(a-1)^3 = 9a$. Đặt $b = a^2 + a$. Chứng minh rằng $(b+1)^3 = 27b^2$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng, Tp Hồ Chí Minh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Rút gọn điều kiện đề bài:</strong>
+                    Khai triển giả thiết:
+                    $$(a-1)^3 = 9a \iff a^3 - 3a^2 + 3a - 1 = 9a \iff a^3 - 3a^2 - 6a - 1 = 0.$$</p>
+                    <p><strong>Bước 2: Biểu diễn biểu thức cần chứng minh qua biến $a$:</strong>
+                    Thay $b = a^2 + a$ vào hiệu $(b+1)^3 - 27b^2$:
+                    $$(b+1)^3 - 27b^2 = (a^2 + a + 1)^3 - 27(a^2 + a)^2.$$</p>
+                    <p><strong>Bước 3: Phân tích nhân tử chia hết cho đa thức ban đầu:</strong>
+                    Thực hiện phép chia đa thức biến $a$ của biểu thức trên cho $(a^3 - 3a^2 - 6a - 1)$, chứng minh rằng phần dư bằng đúng $0$. Từ đó suy ra đẳng thức $(b+1)^3 = 27b^2$ luôn đúng với mọi nghiệm thực $a$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P394 -->
+        <article class="pi-problem" id="p394" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P394</div>
+            <p><strong>Bài P394.</strong> Cho hình vuông $ABCD$ có hai đường chéo $AC, BD$ cắt nhau tại $O$. Trên các cạnh $AB, BC, CD$ và $DA$ lần lượt lấy các điểm $E, G, H$ và $F$ không trùng với các đỉnh của hình vuông sao cho $\widehat{EOF} = \widehat{HOG} = 45^\circ$. Chứng minh rằng $EG$ song song với $HF$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so4/p394.png" alt="Hình vuông và các đoạn thẳng bài P394" class="problem-img" style="max-width: 280px;">
+            </div>
+            <p class="pi-author">— <em>Lê Khánh Huy, Phú Yên.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng tính chất đối xứng và phép quay tâm $O$:</strong>
+                    Điểm $O$ là giao điểm hai đường chéo hình vuông nên $\widehat{AOB} = \widehat{BOC} = \widehat{COD} = \widehat{DOA} = 90^\circ$.
+                    Góc $\widehat{EOF} = 45^\circ$ với $E \in AB, F \in AD$ gợi ý sử dụng phép quay tâm $O$ góc $90^\circ$ hoặc lượng giác các góc $\widehat{AOE}$ và $\widehat{AOF}$.</p>
+                    <p><strong>Bước 2: Thiết lập hệ thức tọa độ hoặc tỉ số lượng giác:</strong>
+                    Đặt cạnh hình vuông là $2$, chọn gốc tọa độ tại $O(0, 0)$. Gọi góc giữa tia $OE$ và trục đối xứng là $\alpha$, từ $\widehat{EOF} = 45^\circ$ và $\widehat{HOG} = 45^\circ$, xác định tọa độ các điểm $E, F, G, H$.</p>
+                    <p><strong>Bước 3: So sánh hệ số góc:</strong>
+                    Tính hệ số góc của hai véc-tơ $\vec{EG}$ và $\vec{HF}$, chứng minh hai véc-tơ này cùng phương để kết luận $EG \parallel HF$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P395 -->
+        <article class="pi-problem" id="p395" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P395</div>
+            <p><strong>Bài P395.</strong> Cho $X$ là tập gồm 2020 số thực sao cho với bất kỳ hai số khác nhau $a, b \in X$ thì $a^2 + b\sqrt{2}$ là một số hữu tỷ. Chứng minh rằng $a\sqrt{2}$ là số hữu tỷ với mọi $a \in X$.</p>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chọn bộ ba phần tử phân biệt:</strong>
+                    Vì $|X| = 2020 \ge 3$, ta có thể lấy ba phần tử phân biệt bất kỳ $a, b, c \in X$.
+                    Theo giả thiết:
+                    $$a^2 + b\sqrt{2} \in \mathbb{Q} \quad \text{và} \quad a^2 + c\sqrt{2} \in \mathbb{Q}.$$</p>
+                    <p><strong>Bước 2: Khử số hạng bậc hai $a^2$:</strong>
+                    Trừ hai đẳng thức trên cho nhau:
+                    $$(a^2 + b\sqrt{2}) - (a^2 + c\sqrt{2}) = (b - c)\sqrt{2} \in \mathbb{Q}.$$
+                    Do đó hiệu của hai phần tử bất kỳ nhân với $\sqrt{2}$ là một số hữu tỷ.</p>
+                    <p><strong>Bước 3: Khai thác tính hữu tỷ của hiệu bình phương:</strong>
+                    Tương tự, đổi vai trò của các biến:
+                    $$b^2 + a\sqrt{2} \in \mathbb{Q} \quad \text{và} \quad c^2 + a\sqrt{2} \in \mathbb{Q} \implies b^2 - c^2 \in \mathbb{Q}.$$
+                    Mặt khác $b^2 - c^2 = (b - c)(b + c) = \frac{(b - c)\sqrt{2} \cdot (b + c)\sqrt{2}}{2}$.
+                    Vì $(b-c)\sqrt{2} \in \mathbb{Q}^*$ và $b^2 - c^2 \in \mathbb{Q}$, suy ra $(b + c)\sqrt{2} \in \mathbb{Q}$.</p>
+                    <p><strong>Bước 4: Kết luận:</strong>
+                    Cộng hai biểu thức $(b - c)\sqrt{2} \in \mathbb{Q}$ và $(b + c)\sqrt{2} \in \mathbb{Q}$, ta được $2b\sqrt{2} \in \mathbb{Q} \implies b\sqrt{2} \in \mathbb{Q}$ với mọi $b \in X$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P396 -->
+        <article class="pi-problem" id="p396" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P396</div>
+            <p><strong>Bài P396.</strong> Mùa mưa năm nay, nhà Tèo mua 5 chiếc lu loại 200 lít để ở quanh sân nhà và vườn. Mỗi ngày tổng lượng nước mưa chảy vào cả 5 chiếc lu không quá 60 lít (lượng chảy vào mỗi chiếc có thể khác nhau). Biết rằng vào cuối mỗi ngày Tèo đều chọn ra một chiếc lu đầy nhất và trút hết nước từ đó vào bể trữ nước sinh hoạt. Chứng minh rằng lu nhà Tèo không bao giờ bị đầy tràn nước mưa.</p>
+            <p class="pi-author">— <em>Vũ Thế Khôi, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa toán học lượng nước trong các lu:</strong>
+                    Gọi lượng nước trong 5 chiếc lu tại cuối ngày thứ $n$ (trước khi trút) là $x_1 \le x_2 \le x_3 \le x_4 \le x_5$.
+                    Sau khi trút chiếc lu đầy nhất $x_5$, lượng nước còn lại trong 4 lu kia là $x_1, x_2, x_3, x_4$ và lu thứ 5 có $0$ lít.</p>
+                    <p><strong>Bước 2: Đánh giá lượng trút ra bằng nguyên lý Dirichlet:</strong>
+                    Vì $x_5$ là lượng nước lớn nhất nên $x_5 \ge \frac{1}{5}\sum_{i=1}^5 x_i$.
+                    Mỗi ngày lượng nước mới thêm vào nhiều nhất là $60$ lít. Thiết lập bất đẳng thức truy hồi cho tổng lượng nước và lượng nước của từng lu sau mỗi ngày.</p>
+                    <p><strong>Bước 3: Chứng minh chặn trên:</strong>
+                    Dùng phương pháp quy nạp hoặc tìm bất biến chặn trên để chứng minh giá trị lớn nhất trong ngày của mọi lu luôn bị chặn nghiêm ngặt dưới ngưỡng $200$ lít, từ đó khẳng định lu không bao giờ tràn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P397 -->
+        <article class="pi-problem" id="p397" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P397</div>
+            <p><strong>Bài P397.</strong> Cho $a, b, c$ là các số thực dương thoả mãn $abc = 1$. Chứng minh rằng
+            $$\frac{a}{b} + \frac{b}{c} + \frac{c}{a} + 3\left(\frac{b}{a} + \frac{c}{b} + \frac{a}{c}\right) \ge 2\left(a + b + c + \frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right).$$</p>
+            <p class="pi-author">— <em>Kiều Đình Minh, Phú Thọ.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác điều kiện $abc = 1$:</strong>
+                    Vì $abc = 1$, ta có $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = ab + bc + ca$.
+                    Vế phải của bất đẳng thức trở thành:
+                    $$2(a + b + c + ab + bc + ca).$$</p>
+                    <p><strong>Bước 2: Quy đồng hoặc phân tích theo hiệu bình phương:</strong>
+                    Quy đồng vế trái theo mẫu chung $abc = 1$:
+                    $$\sum_{\text{cyc}} \frac{a}{b} = \sum_{\text{cyc}} a^2 c \quad \text{và} \quad \sum_{\text{cyc}} \frac{b}{a} = \sum_{\text{cyc}} a b^2.$$</p>
+                    <p><strong>Bước 3: Sử dụng các bất đẳng thức đối xứng kinh điển:</strong>
+                    Áp dụng bất đẳng thức AM-GM và các đẳng thức đại số phân tích hiệu hai vế thành tổng các bình phương dạng $S_a(b-c)^2 + S_b(c-a)^2 + S_c(a-b)^2 \ge 0$ (phương pháp SOS) để hoàn tất chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P398 -->
+        <article class="pi-problem" id="p398" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P398</div>
+            <p><strong>Bài P398.</strong> Tìm tất cả các hàm số $f: \mathbb{R} \to \mathbb{R}$ thoả mãn
+            $$f(f(x) - f(y)) = (x+y)^2 f(x-y) \quad \text{với mọi } x, y \in \mathbb{R}.$$</p>
+            <p class="pi-author">— <em>Trần Văn Trí, Bình Dương.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khảo sát tại các điểm đặc biệt:</strong>
+                    - Cho $x = y$: Ta có $f(f(x) - f(x)) = (2x)^2 f(0) \implies f(0) = 4x^2 f(0)$ với mọi $x \in \mathbb{R}$.
+                    Chọn $x = 1 \implies f(0) = 4f(0) \implies f(0) = 0$.</p>
+                    <p><strong>Bước 2: Thiết lập hệ thức với $f(f(x))$:</strong>
+                    - Cho $y = 0$: $f(f(x) - f(0)) = x^2 f(x) \implies f(f(x)) = x^2 f(x)$.
+                    - Cho $x = 0$: $f(-f(y)) = y^2 f(-y)$.</p>
+                    <p><strong>Bước 3: Xác định nghiệm hàm:</strong>
+                    Dễ thấy $f(x) \equiv 0$ với mọi $x \in \mathbb{R}$ là một nghiệm thỏa mãn.
+                    Giả sử tồn tại $x_0$ sao cho $f(x_0) \ne 0$, khảo sát tính chất triệt tiêu và tính đối xứng để chứng minh không còn nghiệm hàm nào khác thỏa mãn với mọi $x, y \in \mathbb{R}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P399 -->
+        <article class="pi-problem" id="p399" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P399</div>
+            <p><strong>Bài P399.</strong> Cho hai dãy số dương $(x_n)$ và $(y_n)$ thoả mãn: với mọi số nguyên dương $n$ thì $x_n \ne y_n$ và $x_n^{x_n^n} = y_n^{y_n^n}$. Chứng minh rằng, nếu $\lim_{n \to +\infty}(x_n - y_n) = 0$ thì cả hai dãy số $(x_n)$ và $(y_n)$ có chung một giới hạn hữu hạn, hãy tìm giới hạn đó.</p>
+            <p class="pi-author">— <em>Nguyễn Song Minh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển sang dạng hàm logarit:</strong>
+                    Lấy logarit tự nhiên hai vế của đẳng thức $x_n^{x_n^n} = y_n^{y_n^n}$:
+                    $$x_n^n \ln x_n = y_n^n \ln y_n.$$</p>
+                    <p><strong>Bước 2: Khảo sát hàm số $g_n(t) = t^n \ln t$:</strong>
+                    Xét hàm số $g_n(t) = t^n \ln t$ trên khoảng $(0, +\infty)$.
+                    Đạo hàm: $g_n'(t) = t^{n-1}(n \ln t + 1)$.
+                    Điểm cực trị: $g_n'(t) = 0 \iff \ln t = -\frac{1}{n} \iff t = e^{-1/n}$.
+                    Hàm số $g_n(t)$ nghịch biến trên $(0, e^{-1/n})$ và đồng biến trên $(e^{-1/n}, +\infty)$.</p>
+                    <p><strong>Bước 3: Vị trí của hai nghiệm và nguyên lý kẹp:</strong>
+                    Vì $x_n \ne y_n$ mà $g_n(x_n) = g_n(y_n)$, nên hai điểm $x_n, y_n$ bắt buộc phải nằm về hai phía đối diện của điểm cực trị $e^{-1/n}$, tức là:
+                    $$x_n < e^{-1/n} < y_n \quad (\text{giả sử } x_n < y_n).$$
+                    Từ đó suy ra $|x_n - e^{-1/n}| < |y_n - x_n|$ và $|y_n - e^{-1/n}| < |y_n - x_n|$.</p>
+                    <p><strong>Bước 4: Tính giới hạn:</strong>
+                    Vì $\lim_{n \to \infty} (y_n - x_n) = 0$ và $\lim_{n \to \infty} e^{-1/n} = e^0 = 1$, theo nguyên lý kẹp ta kết luận:
+                    $$\lim_{n \to +\infty} x_n = \lim_{n \to +\infty} y_n = 1.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P400 -->
+        <article class="pi-problem" id="p400" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P400</div>
+            <p><strong>Bài P400.</strong> Cho tam giác $ABC$. $P$ là một điểm thuộc phân giác góc $A$ và nằm trong tam giác $ABC$. Gọi $H_1, H_2$ lần lượt là trực tâm của các tam giác $APB, APC$; $M$ là trung điểm của $BC$. Chứng minh rằng $H_1 H_2 \perp PM$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so4/p400.png" alt="Hình vẽ bài P400" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Nguyễn Văn Linh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác tính chất trực tâm:</strong>
+                    - $H_1$ là trực tâm $\triangle APB \implies BH_1 \perp AP$.
+                    - $H_2$ là trực tâm $\triangle APC \implies CH_2 \perp AP$.
+                    Từ đó suy ra $BH_1 \parallel CH_2$ (cùng vuông góc với đường phân giác $AP$).</p>
+                    <p><strong>Bước 2: Sử dụng định lý Carnot về quan hệ vuông góc:</strong>
+                    Để chứng minh $PM \perp H_1 H_2$, ta cần chứng minh hệ thức:
+                    $$PH_1^2 - PH_2^2 = MH_1^2 - MH_2^2.$$</p>
+                    <p><strong>Bước 3: Biến đổi qua trung điểm $M$ của $BC$:</strong>
+                    Áp dụng công thức đường trung tuyến từ $M$ trong hai tam giác $\triangle H_1 BC$ và $\triangle H_2 BC$:
+                    $$MH_1^2 = \frac{2(H_1 B^2 + H_1 C^2) - BC^2}{4}, \quad MH_2^2 = \frac{2(H_2 B^2 + H_2 C^2) - BC^2}{4}.$$
+                    Kết hợp với các hệ thức lượng giác xuất phát từ tính chất $P$ nằm trên đường phân giác trong góc $A$ để hoàn tất đẳng thức Carnot.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 9 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-3.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 3</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-5.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 5 →</a>
+        </div>
+    </div>
+</body>
+</html>

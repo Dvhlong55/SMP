@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 10)</title>
+    
+    <meta name="post-id" content="PiTap2So10">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 10 (Tháng 10/2018), từ bài P221 đến P230.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 10)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 10 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-10.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 10)">
+    <meta name="twitter:description" content="Đề bài P221 - P230 Tạp chí Pi Tập 2 Số 10 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 2 Số 10)</h1>
+            <p class="post-meta">Tháng 10/2018 • Các bài toán từ P221 đến P230</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 2 Số 10 (Tháng 10/2018) giới thiệu 10 bài toán mới đánh số từ <strong>P221</strong> đến <strong>P230</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải mà không làm mất đi tính chủ động tìm tòi.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P221 -->
+        <article class="pi-problem" id="p221" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P221</div>
+            <p><strong>Bài P221.</strong> Trong mặt phẳng, cho đoạn thẳng $BC$ cố định. Xét điểm $A$ di động trong mặt phẳng sao cho ba điểm $A,B,C$ không thẳng hàng. Vẽ đường tròn $\Omega$ tiếp xúc các cạnh $AC, AB$ của tam giác $ABC$, tương ứng, tại $E, F$, và tiếp xúc trong đường tròn ngoại tiếp tam giác $ABC$ tại $D$. Gọi $G$ là giao điểm của $AD$ và $EF$. Gọi $M$ và $N$, tương ứng, là trung điểm của các đoạn thẳng $AG$ và $EF$. Chứng minh rằng đường thẳng $MN$ luôn đi qua một điểm cố định, khi điểm $A$ di động.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Cấu hình đường tròn Mixtilinear:</strong> $\Omega$ là đường tròn nội tiếp góc $A$ (A-mixtilinear incircle). Bổ đề quen thuộc chỉ ra rằng tâm đường tròn nội tiếp $I$ của $\triangle ABC$ chính là trung điểm của dây cung $EF$ hoặc giao điểm $AD \cap EF$ có liên hệ mật thiết.</p>
+                    <p><strong>Bước 2: Xác định điểm $N$:</strong> $N$ là trung điểm của $EF$. Vì $AE = AF$ nên $AN \perp EF$ và $AN$ là phân giác của góc $A$.</p>
+                    <p><strong>Bước 3: Điểm cố định:</strong> Trung điểm $M$ của $AG$ và trung điểm $N$ của $EF$ tạo thành một đường thẳng liên kết với điểm chính giữa cung $BC$ không chứa $A$ hoặc trung điểm đoạn thẳng $BC$. Chứng minh giao điểm của $MN$ với đường trung trực của $BC$ là một điểm cố định không phụ thuộc vào $A$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P222 -->
+        <article class="pi-problem" id="p222" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P222</div>
+            <p><strong>Bài P222.</strong> Cho ba số thực $a,b,c$ có tổng bằng 0. Chứng minh rằng, với mọi $t \ge 0$, ta có bất đẳng thức:
+            $$a^2b^2 + b^2c^2 + c^2a^2 + 3t^4 \ge 6tabc.$$
+            Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <p class="pi-author">— <em>Nguyễn Văn Huyện (Tp. Hồ Chí Minh)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Rút gọn vế trái qua tổng bằng 0:</strong>
+                    Do $a+b+c = 0$, ta có:
+                    $$a^2b^2 + b^2c^2 + c^2a^2 = (ab+bc+ca)^2 - 2abc(a+b+c) = (ab+bc+ca)^2.$$
+                    Đặt $q = ab+bc+ca = -\frac{a^2+b^2+c^2}{2} \le 0$. Khi đó vế trái là $q^2 + 3t^4$.</p>
+                    <p><strong>Bước 2: Đánh giá tích $abc$:</strong>
+                    Với $a+b+c = 0$, bất đẳng thức quen thuộc cho ta $|abc| \le \frac{(-q)^{3/2}}{3\sqrt{3}}$, hay $(6abc)^2 \le 4(-q)^3$.</p>
+                    <p><strong>Bước 3: Áp dụng bất đẳng thức AM-GM:</strong>
+                    Áp dụng AM-GM cho 4 số:
+                    $$q^2 + 3t^4 = q^2 + t^4 + t^4 + t^4 \ge 4 \sqrt[4]{q^2 \cdot t^{12}} = 4 |q|^{1/2} t^3.$$
+                    Hoặc khảo sát tam thức / cực trị theo $t$ để thu được giá trị nhỏ nhất của $q^2 + 3t^4 - 6tabc \ge 0$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P223 -->
+        <article class="pi-problem" id="p223" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P223</div>
+            <p><strong>Bài P223.</strong> Tìm tất cả các cặp số nguyên tố $(p,q)$ thỏa mãn hệ thức:
+            $$20p^3 - q^3 = 1.$$</p>
+            <p class="pi-author">— <em>Lưu Thị Thanh Hà (Kiên Giang) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích thành nhân tử:</strong>
+                    $$20p^3 = q^3 + 1 = (q+1)(q^2 - q + 1).$$</p>
+                    <p><strong>Bước 2: Ước chung lớn nhất:</strong>
+                    Đặt $d = \gcd(q+1, q^2-q+1) = \gcd(q+1, 3) \in \{1, 3\}$.
+                    - Nếu $q = 2$: $20p^3 = 9$ (loại).
+                    - Nếu $q = 3$: $20p^3 = 28$ (loại).</p>
+                    <p><strong>Bước 3: Xét các trường hợp phân tích:</strong>
+                    Vì $p$ là số nguyên tố, các thừa số nguyên tố của vế trái chỉ có thể là 2, 5 và $p$.
+                    Phân tích các trường hợp của $q+1$ và $q^2-q+1$ kết hợp đánh giá $q^2-q+1 > q+1$ khi $q \ge 3$ để loại trừ và tìm nghiệm duy nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P224 -->
+        <article class="pi-problem" id="p224" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P224</div>
+            <p><strong>Bài P224.</strong> Ghi lên bảng 2018 số nguyên dương đầu tiên. Sau đó, xóa đi một số số và thay vào đó, ghi số dư của phép chia tổng các số vừa xóa cho 31. Sau một số lần làm như vậy, trên bảng còn lại hai số. Biết rằng một trong hai số đó là 96, hãy tìm số kia.</p>
+            <p class="pi-author">— <em>Bài thi MYTS 2018, Vòng 2</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Bất biến theo modulo 31:</strong>
+                    Mỗi lần xóa đi các số $x_1, \dots, x_m$ và thay bằng số dư của tổng khi chia cho 31, tổng các số trên bảng modulo 31 không đổi.</p>
+                    <p><strong>Bước 2: Tính tổng ban đầu:</strong>
+                    $$S = \sum_{k=1}^{2018} k = \frac{2018 \times 2019}{2} = 1009 \times 2019.$$
+                    Ta có $1009 = 31 \times 32 + 17 \equiv 17 \pmod{31}$ và $2019 = 31 \times 65 + 4 \equiv 4 \pmod{31}$.
+                    Do đó $S \equiv 17 \times 4 = 68 \equiv 6 \pmod{31}$.</p>
+                    <p><strong>Bước 3: Nhận diện số 96:</strong>
+                    Số dư khi chia cho 31 luôn nằm trong tập $\{0, 1, \dots, 30\}$. Do $96 > 30$, số 96 chưa từng bị xóa kể từ đầu.</p>
+                    <p><strong>Bước 4: Tìm số còn lại $X$:</strong>
+                    Hai số còn lại là $96$ và $X$, suy ra $96 + X \equiv 6 \pmod{31}$.
+                    Vì $96 \equiv 3 \pmod{31}$, nên $3 + X \equiv 6 \pmod{31} \implies X \equiv 3 \pmod{31}$.
+                    Do $X$ là kết quả sau các phép gộp nên $X \in \{0, 1, \dots, 30\}$, vậy $X = 3$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P225 -->
+        <article class="pi-problem" id="p225" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P225</div>
+            <p><strong>Bài P225.</strong> Các điểm $A_1, B_1$, và $C_1$, tương ứng, được lấy trên các cạnh $BC,CA$ và $AB$ của tam giác $ABC$ sao cho các đoạn thẳng $AA_1, BB_1$ và $CC_1$ đồng quy tại một điểm, gọi là $M$. Chứng minh rằng, nếu
+            $$S_{AMB_1} + S_{BMC_1} + S_{CMA_1} = \frac{1}{2} S_{ABC}$$
+            thì ít nhất một trong các đường $AA_1, BB_1, CC_1$ là đường trung tuyến của tam giác $ABC$.
+            <br><em>($S_{XYZ}$ ký hiệu diện tích của tam giác $XYZ$).</em></p>
+            <p class="pi-author">— <em>Igor Voronovich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tọa độ tỉ cự và tỉ số diện tích:</strong>
+                    Đặt $x = S_{MBC}, y = S_{MCA}, z = S_{MAB}$ với $x+y+z = S_{ABC}$.
+                    Tỉ số các đoạn thẳng trên cạnh: $\frac{A_1B}{A_1C} = \frac{z}{y}$, $\frac{B_1C}{B_1A} = \frac{x}{z}$, $\frac{C_1A}{C_1B} = \frac{y}{x}$.</p>
+                    <p><strong>Bước 2: Tính diện tích ba tam giác:</strong>
+                    $$S_{AMB_1} = \frac{z}{x+z} y, \quad S_{BMC_1} = \frac{x}{y+x} z, \quad S_{CMA_1} = \frac{y}{z+y} x.$$</p>
+                    <p><strong>Bước 3: Biến đổi đại số:</strong>
+                    Phương trình $\frac{yz}{x+z} + \frac{zx}{x+y} + \frac{xy}{y+z} = \frac{x+y+z}{2}$ tương đương với:
+                    $$(x-y)(y-z)(z-x) = 0.$$
+                    Suy ra $x = y$ hoặc $y = z$ hoặc $z = x$, tương ứng với một trong các đường $AA_1, BB_1, CC_1$ là trung tuyến.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P226 -->
+        <article class="pi-problem" id="p226" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P226</div>
+            <p><strong>Bài P226.</strong> Tìm tất cả các hàm số liên tục $f: \mathbb{R} \to \mathbb{R}$ thỏa mãn điều kiện: $f(0) = 0$ và
+            $$f(2x) \ge \max\{f(x) + 2x, \, f(3x) - 2x\}$$
+            với mọi số thực $x$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển về hàm phụ sai phân:</strong>
+                    Đặt $g(x) = f(x) - 2x$. Khi đó $g(0) = 0$ và $g$ liên tục trên $\mathbb{R}$.</p>
+                    <p><strong>Bước 2: Viết lại các bất phương trình theo $g$:</strong>
+                    - $f(2x) \ge f(x) + 2x \iff g(2x) + 4x \ge g(x) + 2x + 2x \iff g(2x) \ge g(x)$.
+                    - $f(2x) \ge f(3x) - 2x \iff g(2x) + 4x \ge g(3x) + 6x - 2x \iff g(2x) \ge g(3x)$.</p>
+                    <p><strong>Bước 3: Khai thác tính liên tục tại 0:</strong>
+                    Từ $g(x) \le g(2x) \le \dots \le g(2^n x)$ và chiều ngược lại từ $g(3x) \le g(2x)$, kết hợp giới hạn khi $x \to 0$ để suy ra $g(x) = 0$ với mọi $x$.
+                    Do đó $f(x) = 2x$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P227 -->
+        <article class="pi-problem" id="p227" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P227</div>
+            <p><strong>Bài P227.</strong> Cho $P(x)$ là đa thức khác hằng, với hệ số thực. Chứng minh rằng với mọi số nguyên dương $M$, tồn tại số nguyên dương $m$ sao cho với mọi đa thức $Q(x)$ với hệ số thực, có hệ số cao nhất bằng 1 và có bậc không nhỏ hơn $m$, số nghiệm nguyên của bất phương trình
+            $$|P(Q(x))| \le M$$
+            không vượt quá bậc của $Q(x)$.</p>
+            <p class="pi-author">— <em>Navid Safaei (CH Iran)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích tập nghiệm:</strong>
+                    Tập $\{y \in \mathbb{R} : |P(y)| \le M\}$ là một tập bị chặn, bị chứa trong một khoảng $[-K, K]$ với hằng số $K > 0$ phụ thuộc vào $P$ và $M$.</p>
+                    <p><strong>Bước 2: Đánh giá đa thức monic $Q(x)$:</strong>
+                    Gọi $k = \deg Q \ge m$. $Q(x) = x^k + c_{k-1}x^{k-1} + \dots$ có hệ số cao nhất bằng 1.
+                    Bất phương trình trở thành $-K \le Q(x) \le K$.</p>
+                    <p><strong>Bước 3: Sai phân bậc cao và định lý Rolle:</strong>
+                    Một đa thức monic bậc $k$ có sai phân bậc $k$ bằng $k!$. Nếu có nhiều hơn $k$ điểm nguyên tại đó $|Q(x)| \le K$, các sai phân hữu hạn sẽ bị chặn bởi một hằng số phụ thuộc vào $K$, điều này mâu thuẫn khi $k$ đủ lớn ($k! > 2^k K$).
+                    Từ đó chọn $m$ sao cho $m! > 2^m K$ để kết luận.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P228 -->
+        <article class="pi-problem" id="p228" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P228</div>
+            <p><strong>Bài P228.</strong> Cho số nguyên $n > 1$. Cho $n$ số nguyên dương đôi một khác nhau $a_1, a_2, \dots, a_n$ thỏa mãn điều kiện: mọi tổng có dạng
+            $$\sum_{i=1}^n \varepsilon_i a_i, \quad \text{trong đó } \varepsilon_i \in \{-1; 0; 1\}, \, i = 1, 2, \dots, n,$$
+            đôi một khác nhau. Chứng minh rằng
+            $$\frac{1}{a_1} + \frac{1}{a_2} + \dots + \frac{1}{a_n} < \frac{3}{2}.$$</p>
+            <p class="pi-author">— <em>Nhóm TTTH (Tạp chí Pi)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của các tổng phân biệt:</strong>
+                    Giả sử $a_1 < a_2 < \dots < a_n$.
+                    Điều kiện $\sum \varepsilon_i a_i$ phân biệt tương đương với việc không tồn tại hai biểu diễn nào trùng nhau, tức là $a_k > \sum_{i=1}^{k-1} a_i$ với mọi $k$.</p>
+                    <p><strong>Bước 2: Đánh giá tốc độ tăng:</strong>
+                    Từ $a_1 \ge 1$, ta có $a_2 \ge a_1 + 1 \ge 2$.
+                    Nếu $a_1 = 1, a_2 = 2$ thì $a_2 - a_1 = 1 = a_1$ (trùng), nên $(a_1, a_2)$ không thể là $(1, 2)$.
+                    Suy ra $a_1 \ge 1, a_2 \ge 3, a_3 \ge 7, \dots, a_k \ge 2^k - 1$ hoặc nếu $a_1 \ge 2$ thì $a_k \ge 2 \cdot 3^{k-1}$.</p>
+                    <p><strong>Bước 3: Tính tổng nghịch đảo:</strong>
+                    Sử dụng ước lượng chặn dưới của từng $a_k$ để cộng chuỗi nghịch đảo và chứng minh tổng luôn ngặt bé hơn $\frac{3}{2}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P229 -->
+        <article class="pi-problem" id="p229" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P229</div>
+            <p><strong>Bài P229.</strong> Giải phương trình sau trên tập số nguyên dương:
+            $$\varphi(x^2) = x^2 - x.$$
+            <em>($\varphi$ ký hiệu hàm số Euler, hay còn gọi là Phi-hàm Euler).</em></p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng công thức hàm Euler:</strong>
+                    Với mọi số nguyên dương $x$, ta có công thức:
+                    $$\varphi(x^2) = x \cdot \varphi(x).$$</p>
+                    <p><strong>Bước 2: Rút gọn phương trình:</strong>
+                    $$x \cdot \varphi(x) = x(x-1).$$
+                    Vì $x \ge 1$, chia cả hai vế cho $x$ ta được:
+                    $$\varphi(x) = x - 1.$$</p>
+                    <p><strong>Bước 3: Nhận diện nghiệm:</strong>
+                    Hàm Euler $\varphi(x)$ đếm số các số nguyên dương không vượt quá $x$ và nguyên tố cùng nhau với $x$.
+                    Đẳng thức $\varphi(x) = x - 1$ xảy ra khi và chỉ khi mọi số trong tập $\{1, 2, \dots, x-1\}$ đều nguyên tố cùng nhau với $x$, tức là $x$ là một **số nguyên tố**.</p>
+                    <p><strong>Bước 4: Kết luận:</strong> Tập hợp tất cả các số nguyên tố là tập nghiệm của phương trình.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P230 -->
+        <article class="pi-problem" id="p230" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P230</div>
+            <p><strong>Bài P230.</strong> Cho các số nguyên $m,n \ge 3$. Cho bảng ô vuông kích thước $m \times n$ (bảng gồm $m$ hàng và $n$ cột). Ghi vào mỗi ô vuông con của bảng một số $+1$. Cho phép thay đổi các số trong bảng theo quy tắc: Mỗi lần, lấy tất cả các số nằm trong cùng một hàng, hoặc trong cùng một cột, hoặc trong cùng một bảng con kích thước $3 \times 3$, rồi thay mỗi số bởi số đối của nó.
+            <br>Hỏi, nhờ việc thực hiện liên tiếp một số hữu hạn lần phép thay số nói trên đối với bảng số ban đầu, ta có thể thu được bảng $m \times n$ mà trong các số trong bảng, có đúng một số $-1$ hay không? Vì sao?</p>
+            <p class="pi-author">— <em>Vũ Hồng Sơn (Phú Thọ)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa đại số modulo 2:</strong>
+                    Xem bảng như ma trận trên trường $\mathbb{F}_2$ với quy ước $+1 \mapsto 0$ và $-1 \mapsto 1$. Thao tác đổi dấu tương ứng với cộng với vectơ đặc trưng trên $\mathbb{F}_2$.</p>
+                    <p><strong>Bước 2: Tìm hàm bất biến / phiếm hàm triệt tiêu:</strong>
+                    Xét một hệ trọng số hoặc tập ô chọn lọc $S$ sao cho mỗi hàng, mỗi cột và mỗi bảng con $3 \times 3$ luôn giao với $S$ tại một số chẵn các ô.</p>
+                    <p><strong>Bước 3: Mâu thuẫn với cấu hình đúng một số $-1$:</strong>
+                    Nếu xây dựng được một phiếm hàm tuyến tính triệt tiêu trên tất cả các thao tác sinh, nhưng nhận giá trị $1$ tại một ô cụ thể, ta kết luận không thể tạo ra bảng chỉ có đúng một số $-1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-9.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 9</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-2-so-11.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 2 Số 11 →</a>
+        </div>
+    </div>
+</body>
+</html>

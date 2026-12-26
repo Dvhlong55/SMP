@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 6)</title>
+    
+    <meta name="post-id" content="PiTap3So6">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 6 (Tháng 06/2019), từ bài P301 đến P310.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 6)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 6 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-6.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 6)">
+    <meta name="twitter:description" content="Đề bài P301 - P310 Tạp chí Pi Tập 3 Số 6 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 6)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 06/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P301 – P310) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 6. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P301 -->
+        <article class="pi-problem" id="p301" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P301</div>
+            <p><strong>Bài P301.</strong> So sánh số $a$ với số $b$, trong đó:
+            $$a = 2019 \cdot 20202020 \cdot 202120212021,$$
+            $$b = 2021 \cdot 20192019 \cdot 202020202020.$$</p>
+            <p class="pi-author">— <em>Nguyễn Hân, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích cấu trúc lặp chữ số:</strong>
+                    Nhận xét quy luật viết lặp lại các khối chữ số:
+                    $$20202020 = 2020 \cdot 10^4 + 2020 = 2020 \cdot (10001),$$
+                    $$202120212021 = 2021 \cdot 10^8 + 2021 \cdot 10^4 + 2021 = 2021 \cdot (100010001).$$</p>
+                    <p><strong>Bước 2: Phân tích số $b$ tương tự:</strong>
+                    $$20192019 = 2019 \cdot (10001),$$
+                    $$202020202020 = 2020 \cdot (100010001).$$</p>
+                    <p><strong>Bước 3: So sánh hai tích:</strong>
+                    Thay các biểu diễn trên vào hai biểu thức:
+                    $$a = 2019 \cdot [2020 \cdot 10001] \cdot [2021 \cdot 100010001] = 2019 \cdot 2020 \cdot 2021 \cdot 10001 \cdot 100010001.$$
+                    $$b = 2021 \cdot [2019 \cdot 10001] \cdot [2020 \cdot 100010001] = 2019 \cdot 2020 \cdot 2021 \cdot 10001 \cdot 100010001.$$
+                    Vậy $a = b$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P302 -->
+        <article class="pi-problem" id="p302" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P302</div>
+            <p><strong>Bài P302.</strong> Hằng ngày, Hải đi bộ đến trường và trở về nhà trên cùng một con đường. Bạn rời nhà lúc 7h sáng và trở về tới nhà lúc 4h chiều. Bạn ở trường tổng cộng 8 tiếng và trở về nhà ngay sau khi tan học. Con đường từ nhà đến trường đó có một nửa là các đoạn bằng phẳng, còn một nửa là các quả đồi. Bạn đi với vận tốc $4\text{ km/h}$ trên các đoạn bằng phẳng, với vận tốc $6\text{ km/h}$ khi xuống dốc và $3\text{ km/h}$ khi leo dốc. Hỏi khoảng cách từ nhà Hải đến trường là bao nhiêu km?</p>
+            <p class="pi-author">— <em>Hà Minh Cường, Thanh Hóa.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính tổng thời gian di chuyển cả hai lượt:</strong>
+                    Thời gian từ khi Hải xuất phát lúc 7h đến khi về nhà lúc 16h là $16 - 7 = 9$ giờ.
+                    Vì bạn ở trường $8$ giờ nên tổng thời gian đi trên đường (cả đi lẫn về) là:
+                    $$t = 9 - 8 = 1\text{ giờ}.$$</p>
+                    <p><strong>Bước 2: Phân tích quãng đường theo chiều khứ hồi:</strong>
+                    Gọi $S$ là khoảng cách từ nhà đến trường. Quãng đường bằng phẳng một chiều là $\frac{S}{2}$, đoạn đồi dốc một chiều là $\frac{S}{2}$.
+                    Khi đi khứ hồi (cả đi lẫn về):
+                    - Tổng quãng đường bằng phẳng là $2 \cdot \frac{S}{2} = S$, đi với vận tốc $4\text{ km/h}$. Thời gian đi: $t_1 = \frac{S}{4}$.
+                    - Với đoạn đồi dốc: mỗi đoạn khi đi là lên dốc thì khi về là xuống dốc, và ngược lại. Do đó trên cả hành trình khứ hồi, Hải lên dốc đúng $\frac{S}{2}\text{ km}$ (với vận tốc $3\text{ km/h}$) và xuống dốc đúng $\frac{S}{2}\text{ km}$ (với vận tốc $6\text{ km/h}$).</p>
+                    <p><strong>Bước 3: Thiết lập phương trình thời gian:</strong>
+                    Thời gian đi trên các đoạn đồi là:
+                    $$t_2 = \frac{S/2}{3} + \frac{S/2}{6} = \frac{S}{6} + \frac{S}{12} = \frac{3S}{12} = \frac{S}{4}.$$
+                    Tổng thời gian là:
+                    $$t = t_1 + t_2 = \frac{S}{4} + \frac{S}{4} = \frac{S}{2}.$$
+                    Vì $t = 1\text{ giờ}$, ta có $\frac{S}{2} = 1 \implies S = 2\text{ km}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P303 -->
+        <article class="pi-problem" id="p303" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P303</div>
+            <p><strong>Bài P303.</strong> Gà, Vịt và Ngỗng chia cho nhau một số hạt ngô. Đầu tiên, mỗi bạn Vịt và Ngỗng cho Gà một nửa số hạt ngô của mình. Sau đó, mỗi bạn Ngỗng và Gà lại cho Vịt một nửa số hạt ngô còn lại của mình. Cuối cùng, mỗi bạn Gà và Vịt chia cho Ngỗng một nửa số hạt ngô của mình. Biết rằng, ban đầu và sau cùng thì Ngỗng đều có 100 hạt ngô. Hỏi tổng số hạt ngô mà các bạn có bằng bao nhiêu?</p>
+            <p class="pi-author">— <em>Nguyễn Chu Gia Vượng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính bất biến của tổng số hạt ngô:</strong>
+                    Do ba bạn chỉ chuyển hạt ngô qua lại lẫn nhau, tổng số hạt ngô $T$ của cả ba bạn là một đại lượng không đổi trong suốt quá trình chia.</p>
+                    <p><strong>Bước 2: Theo dõi trạng thái số hạt của Ngỗng qua từng vòng:</strong>
+                    Ban đầu Ngỗng có $N_0 = 100$ hạt.
+                    - Ở bước 1: Ngỗng cho Gà một nửa số hạt của mình, nên Ngỗng còn lại:
+                    $$N_1 = \frac{100}{2} = 50\text{ hạt}.$$
+                    - Ở bước 2: Ngỗng lại cho Vịt một nửa số hạt còn lại của mình, nên Ngỗng còn:
+                    $$N_2 = \frac{50}{2} = 25\text{ hạt}.$$
+                    - Ở bước 3: Gà và Vịt mỗi bạn cho Ngỗng một nửa số hạt ngô mà họ đang có. Gọi $G_2, V_2$ là số hạt ngô của Gà và Vịt ngay trước bước 3.
+                    Khi đó, số hạt ngô sau cùng của Ngỗng là:
+                    $$N_3 = N_2 + \frac{1}{2} G_2 + \frac{1}{2} V_2 = 25 + \frac{G_2 + V_2}{2}.$$</p>
+                    <p><strong>Bước 3: Tìm tổng số hạt ngô $T$:</strong>
+                    Theo đề bài $N_3 = 100$, suy ra:
+                    $$\frac{G_2 + V_2}{2} = 75 \implies G_2 + V_2 = 150.$$
+                    Tại thời điểm ngay trước bước 3, tổng số hạt của ba bạn là:
+                    $$T = N_2 + G_2 + V_2 = 25 + 150 = 175\text{ hạt}.$$
+                    Vậy tổng số hạt ngô mà các bạn có là $175$ hạt.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P304 -->
+        <article class="pi-problem" id="p304" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P304</div>
+            <p><strong>Bài P304.</strong> Cho hai số nguyên tố lẻ $p, q$ sao cho mỗi số đều không vượt quá hai lần số còn lại. Chứng minh rằng tồn tại hai số nguyên dương liên tiếp sao cho ước nguyên tố lớn nhất của một số là $p$ và ước nguyên tố lớn nhất của số còn lại thì bằng $q$.</p>
+            <p class="pi-author">— <em>Golovanov.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa điều kiện bài toán:</strong>
+                    Giả sử $p < q \le 2p$. Yêu cầu bài toán là tìm hai số tự nhiên liên tiếp $N$ và $N+1$ sao cho $\max \mathbb{P}(N) = p$ và $\max \mathbb{P}(N+1) = q$ (hoặc ngược lại).</p>
+                    <p><strong>Bước 2: Sử dụng định lý Bézout và cấp lũy thừa:</strong>
+                    Vì $p$ và $q$ nguyên tố cùng nhau, tồn tại các số nguyên dương $x, y$ sao cho $|p^a x - q^b y| = 1$.
+                    Xét dạng đặc biệt $N = p \cdot k$ hoặc $N+1 = q \cdot m$ sao cho các thừa số nguyên tố khác của $N$ đều nhỏ hơn $p$, và của $N+1$ đều nhỏ hơn $q$.</p>
+                    <p><strong>Bước 3: Lựa chọn cặp số cụ thể từ khoảng cách:</strong>
+                    Vì $q \le 2p$, ta có $q - p \le p < q$.
+                    Sử dụng nguyên lý phân tích số và tính trù mật của các số trơn (smooth numbers) để chỉ ra luôn tồn tại cặp số liên tiếp thỏa mãn điều kiện biên về ước nguyên tố lớn nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P305 -->
+        <article class="pi-problem" id="p305" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P305</div>
+            <p><strong>Bài P305.</strong> Chứng minh bất đẳng thức sau đúng với mọi số thực dương $a, b, c$:
+            $$\sqrt[4]{\frac{ab}{a^2 - ab + b^2}} + \sqrt[4]{\frac{bc}{b^2 - bc + c^2}} + \sqrt[4]{\frac{ca}{c^2 - ca + a^2}} \ge \frac{24abc}{(a+b)(b+c)(c+a)}.$$</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá mẫu thức $a^2 - ab + b^2$:</strong>
+                    Ta có đẳng thức $a^2 - ab + b^2 = (a+b)^2 - 3ab$.
+                    Áp dụng bất đẳng thức AM-GM, ta có $a^2 - ab + b^2 \ge ab$, do đó $\frac{ab}{a^2 - ab + b^2} \le 1$.
+                    Tuy nhiên, ta cần đánh giá cận dưới:
+                    Nhận xét rằng $(a+b)^2 \ge 4ab \implies a^2 - ab + b^2 \le (a+b)^2$.
+                    Đồng thời ta có đánh giá quen thuộc:
+                    $$\frac{ab}{a^2 - ab + b^2} \ge \frac{4ab}{(a+b)^2}.$$</p>
+                    <p><strong>Bước 2: Khai căn bậc 4:</strong>
+                    Từ $\frac{ab}{a^2 - ab + b^2} \ge \frac{4ab}{(a+b)^2}$, lấy căn bậc bốn hai vế:
+                    $$\sqrt[4]{\frac{ab}{a^2 - ab + b^2}} \ge \sqrt{\frac{2\sqrt{ab}}{a+b}} \ge \frac{2\sqrt{ab}}{a+b}.$$</p>
+                    <p><strong>Bước 3: Cộng vế và áp dụng AM-GM:</strong>
+                    Cộng ba bất đẳng thức đối xứng và áp dụng bất đẳng thức AM-GM cho ba số hạng:
+                    $$\sum_{\text{cyc}} \frac{2\sqrt{ab}}{a+b} \ge 3 \sqrt[3]{\prod_{\text{cyc}} \frac{2\sqrt{ab}}{a+b}} = \frac{6 \sqrt[3]{abc}}{\sqrt[3]{(a+b)(b+c)(c+a)}}.$$
+                    Kết hợp với đánh giá $(a+b)(b+c)(c+a) \ge 8abc$, ta thu được điều phải chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P306 -->
+        <article class="pi-problem" id="p306" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P306</div>
+            <p><strong>Bài P306.</strong> Cho tam giác $ABC$ cân tại $A$ có $\angle A = 108^\circ$. $M$ là điểm nằm trong tam giác sao cho $\angle MAB = 30^\circ, \angle MBA = 12^\circ$. Chứng minh rằng $CM$ là phân giác $\angle ACB$.</p>
+            <p class="pi-author">— <em>Nguyễn Văn Linh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính các góc cơ bản của tam giác:</strong>
+                    Tam giác $ABC$ cân tại $A$ có $\angle A = 108^\circ$ nên:
+                    $$\angle B = \angle C = \frac{180^\circ - 108^\circ}{2} = 36^\circ.$$
+                    Do $\angle MAB = 30^\circ$, ta có $\angle MAC = 108^\circ - 30^\circ = 78^\circ$.
+                    Do $\angle MBA = 12^\circ$, ta có $\angle MBC = 36^\circ - 12^\circ = 24^\circ$.</p>
+                    <p><strong>Bước 2: Thiết lập định lý Ceva dạng lượng giác (Trigonometric Ceva):</strong>
+                    Đặt $\angle MCA = x$, khi đó $\angle MCB = 36^\circ - x$.
+                    Theo định lý Ceva dạng sin cho điểm $M$ trong tam giác $ABC$:
+                    $$\frac{\sin \angle MAB}{\sin \angle MAC} \cdot \frac{\sin \angle MCA}{\sin \angle MCB} \cdot \frac{\sin \angle MBC}{\sin \angle MBA} = 1.$$
+                    Thay số:
+                    $$\frac{\sin 30^\circ}{\sin 78^\circ} \cdot \frac{\sin x}{\sin(36^\circ - x)} \cdot \frac{\sin 24^\circ}{\sin 12^\circ} = 1.$$</p>
+                    <p><strong>Bước 3: Rút gọn biểu thức lượng giác:</strong>
+                    Sử dụng công thức nhân đôi $\sin 24^\circ = 2 \sin 12^\circ \cos 12^\circ$ và nhận xét $\sin 78^\circ = \cos 12^\circ$:
+                    $$\frac{\sin 24^\circ}{\sin 12^\circ} = 2 \cos 12^\circ = 2 \sin 78^\circ.$$
+                    Thay vào hệ thức trên:
+                    $$\frac{\frac{1}{2}}{\sin 78^\circ} \cdot \frac{\sin x}{\sin(36^\circ - x)} \cdot (2 \sin 78^\circ) = 1 \implies \frac{\sin x}{\sin(36^\circ - x)} = 1.$$
+                    Suy ra $\sin x = \sin(36^\circ - x) \implies x = 36^\circ - x \implies x = 18^\circ$.
+                    Vì $x = 18^\circ = \frac{1}{2} \cdot 36^\circ = \frac{1}{2} \angle ACB$, nên $CM$ chính là đường phân giác của $\angle ACB$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P307 -->
+        <article class="pi-problem" id="p307" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P307</div>
+            <p><strong>Bài P307.</strong> Người ta muốn xếp một số quân cờ lên một bàn cờ vua $8 \times 8$ (mà các ô được tô màu đen–trắng một cách quen thuộc) sao cho trên cùng một hàng không có hai quân cờ nằm trên hai ô cùng màu cũng như trên cùng một cột không có hai quân cờ nằm trên hai ô khác màu. Hỏi có thể xếp được tối đa là bao nhiêu quân cờ?</p>
+            <p class="pi-author">— <em>Nguyễn Chu Gia Vượng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích điều kiện trên từng hàng:</strong>
+                    Trên một hàng, các ô đen và trắng xen kẽ nhau.
+                    Điều kiện \"không có hai quân cờ nằm trên hai ô cùng màu\" có nghĩa là trên mỗi hàng có tối đa một quân cờ ở ô đen và tối đa một quân cờ ở ô trắng.
+                    Do đó, trên mỗi hàng chỉ có thể đặt tối đa $1 + 1 = 2$ quân cờ.
+                    Vì bàn cờ có 8 hàng, tổng số quân cờ không thể vượt quá $8 \times 2 = 16$ quân.</p>
+                    <p><strong>Bước 2: Phân tích điều kiện trên từng cột:</strong>
+                    Điều kiện \"trên cùng một cột không có hai quân cờ nằm trên hai ô khác màu\" nghĩa là trên mỗi cột, tất cả các quân cờ được đặt (nếu có) phải nằm trên các ô có cùng một màu.</p>
+                    <p><strong>Bước 3: Xây dựng cấu hình đạt 16 quân:</strong>
+                    Chọn 4 cột chỉ đặt quân cờ ở các ô màu đen (mỗi cột đặt 2 quân trên các hàng chẵn/lẻ so le) và 4 cột chỉ đặt quân cờ ở các ô màu trắng.
+                    Kiểm tra thấy cấu hình này thỏa mãn đồng thời: mỗi hàng đúng 2 quân (1 đen, 1 trắng) và mỗi cột các quân cờ cùng màu.
+                    Vậy số quân cờ tối đa có thể xếp là $16$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P308 -->
+        <article class="pi-problem" id="p308" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P308</div>
+            <p><strong>Bài P308.</strong> Cho hình vuông $ABCD$ nội tiếp đường tròn $(O)$. Điểm $P$ thuộc cung nhỏ $CD$. Đoạn thẳng $PB$ lần lượt cắt $CD, CA$ tại $K$ và $M$; đoạn thẳng $PA$ lần lượt cắt $CD, DB$ tại $L$ và $N$. Đường thẳng $MN$ cắt các cạnh $AD, BC$ tương ứng tại $F$ và $E$. Các đoạn thẳng $FK$ và $EL$ cắt nhau tại $Q$. Chứng minh rằng $PQ$ vuông góc với $CD$.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển đổi tính vuông góc:</strong>
+                    Do $ABCD$ là hình vuông nên cạnh $CD \parallel AB$.
+                    Yêu cầu chứng minh $PQ \perp CD$ tương đương với chứng minh $PQ \perp AB$.</p>
+                    <p><strong>Bước 2: Xem xét tính đối xứng và vị trí của đường thẳng $MN$:</strong>
+                    Do $AC \perp BD$ tại tâm $O$, các điểm $M \in AC, N \in BD$ tạo nên đường thẳng đối cực của điểm $P$ hoặc đường thẳng liên kết đối xứng qua trục vuông góc.
+                    Đường thẳng $EF$ cắt $AD, BC$ tại các vị trí tỷ lệ.</p>
+                    <p><strong>Bước 3: Sử dụng định lý Desargues / Cực - đối cực:</strong>
+                    Xét hai tam giác $FLK$ và các giao điểm liên hợp đối cực đối với đường tròn $(O)$.
+                    Giao điểm $Q = FK \cap EL$ cùng với $P$ xác định một đường thẳng đối xứng qua trung trực của $CD$, do đó $PQ \perp CD$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P309 -->
+        <article class="pi-problem" id="p309" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P309</div>
+            <p><strong>Bài P309.</strong> Tìm số nguyên tố nhỏ nhất không viết được dưới dạng $|2^a - 3^b|$, trong đó $a, b$ là các số tự nhiên.</p>
+            <p class="pi-author">— <em>Trương Quang An, Quảng Ngãi.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khảo sát các số nguyên tố nhỏ đầu tiên:</strong>
+                    Ta kiểm tra lần lượt các số nguyên tố từ nhỏ đến lớn:
+                    - $p = 2$: $|2^0 - 3^1| = |1 - 3| = 2$.
+                    - $p = 3$: $|2^2 - 3^0| = |4 - 1| = 3$.
+                    - $p = 5$: $|2^3 - 3^1| = |8 - 3| = 5$.
+                    - $p = 7$: $|2^4 - 3^2| = |16 - 9| = 7$.
+                    - $p = 11$: $|3^3 - 2^4| = |27 - 16| = 11$.
+                    - $p = 13$: $|2^8 - 3^5| = |256 - 243| = 13$.
+                    - $p = 17$: $|3^4 - 2^6| = |81 - 64| = 17$.
+                    - $p = 19$: $|3^3 - 2^3| = |27 - 8| = 19$.
+                    - $p = 23$: $|2^5 - 3^2| = |32 - 9| = 23$.
+                    - $p = 29$: $|2^5 - 3^1| = |32 - 3| = 29$.
+                    - $p = 31$: $|2^5 - 3^0| = |32 - 1| = 31$.
+                    - $p = 37$: $|2^6 - 3^3| = |64 - 27| = 37$.</p>
+                    <p><strong>Bước 2: Phân tích số nguyên tố $p = 41$:</strong>
+                    Xét phương trình $|2^a - 3^b| = 41$:
+                    - Trường hợp 1: $2^a - 3^b = 41$.
+                    Modulo 3: $2^a \equiv 41 \equiv 2 \pmod 3 \implies a$ lẻ.
+                    Modulo 8: nếu $a \ge 3$ thì $-3^b \equiv 41 \equiv 1 \pmod 8 \implies 3^b \equiv 7 \pmod 8$, vô nghiệm vì lũy thừa của 3 modulo 8 chỉ nhận giá trị $1$ hoặc $3$.
+                    - Trường hợp 2: $3^b - 2^a = 41$.
+                    Tương tự, xét theo các modulo $8, 5, 7, 13$ để chứng minh phương trình không có nghiệm tự nhiên.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Số nguyên tố nhỏ nhất không viết được dưới dạng $|2^a - 3^b|$ là $41$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P310 -->
+        <article class="pi-problem" id="p310" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P310</div>
+            <p><strong>Bài P310.</strong> Gọi $x_1, x_2, x_3, x_4$ là các nghiệm của đa thức:
+            $$P(x) = 2019x^4 + x^3 + 2019x^2 - 1.$$
+            Tính giá trị của biểu thức:
+            $$A = (x_1^2 - x_1 + 1)(x_2^2 - x_2 + 1)(x_3^2 - x_3 + 1)(x_4^2 - x_4 + 1).$$</p>
+            <p class="pi-author">— <em>Nguyễn Duy Liên, Vĩnh Phúc.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích tam thức bậc hai thành nhân tử phức:</strong>
+                    Tam thức $x^2 - x + 1$ có hai nghiệm phức liên hợp là $\alpha = e^{i\pi/3} = \frac{1 + i\sqrt{3}}{2}$ và $\beta = e^{-i\pi/3} = \frac{1 - i\sqrt{3}}{2}$.
+                    Hai số này thỏa mãn $\alpha^2 - \alpha + 1 = 0$, $\beta^2 - \beta + 1 = 0$ và đặc biệt là $\alpha^3 = -1, \beta^3 = -1$.
+                    Do đó ta có phân tích:
+                    $$x^2 - x + 1 = (x - \alpha)(x - \beta).$$</p>
+                    <p><strong>Bước 2: Biểu diễn biểu thức $A$ qua giá trị của đa thức $P$:</strong>
+                    Vì $x_1, x_2, x_3, x_4$ là các nghiệm của đa thức bậc bốn $P(x)$, theo định lý phân tích nhân tử ta có:
+                    $$P(x) = 2019(x - x_1)(x - x_2)(x - x_3)(x - x_4).$$
+                    Do đó:
+                    $$A = \prod_{k=1}^4 (x_k - \alpha)(x_k - \beta) = \left( \prod_{k=1}^4 (\alpha - x_k) \right) \left( \prod_{k=1}^4 (\beta - x_k) \right) = \frac{P(\alpha)}{2019} \cdot \frac{P(\beta)}{2019}.$$</p>
+                    <p><strong>Bước 3: Tính $P(\alpha)$ và $P(\beta)$:</strong>
+                    Sử dụng tính chất $\alpha^3 = -1$ và $\alpha^2 = \alpha - 1$:
+                    $$\alpha^4 = \alpha \cdot \alpha^3 = -\alpha.$$
+                    Thay vào công thức của $P(x)$:
+                    $$P(\alpha) = 2019(-\alpha) + (-1) + 2019(\alpha - 1) - 1 = -2019\alpha - 1 + 2019\alpha - 2019 - 1 = -2021.$$
+                    Tương tự hoàn toàn đối với $\beta$, ta cũng có $P(\beta) = -2021$.
+                    Thay vào công thức của $A$:
+                    $$A = \frac{(-2021) \cdot (-2021)}{2019^2} = \left( \frac{2021}{2019} \right)^2.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 9.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-5.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 5</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-7.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 7 →</a>
+        </div>
+    </div>
+</body>
+</html>

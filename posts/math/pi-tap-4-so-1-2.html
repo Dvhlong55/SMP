@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 1 & 2)</title>
+    
+    <meta name="post-id" content="PiTap4So12">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 1 & 2 (Tháng 01–02/2020), từ bài P371 đến P380.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 1 & 2)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 1 & 2 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-1-2.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 1 & 2)">
+    <meta name="twitter:description" content="Đề bài P371 - P380 Tạp chí Pi Tập 4 Số 1 & 2 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-b {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        .pi-badge-a {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .pi-note-box {
+            background: #fffde7;
+            border-left: 4px solid #fbc02d;
+            padding: 10px 14px;
+            margin: 15px 0 20px 0;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 4 SỐ 1 & 2)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 01–02/2020</span> • 
+                <span class="category">Tạp chí Pi — Tập 4</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Số gộp Tết đặc biệt mở đầu năm 2020 của Tạp chí Pi gồm 10 bài toán tuyển chọn (P371 – P380). Bắt đầu từ Tập 4, Tòa soạn phân chia các bài toán theo hai cấp độ: <strong>Mức độ B</strong> (kiến thức cấp THCS) và <strong>Mức độ A</strong> (kiến thức cấp THPT) với độ khó tăng dần.
+            </p>
+            <div class="pi-note-box">
+                <strong>Lưu ý về số thứ tự bài toán:</strong> Trong bản in giấy gốc của Số 1–2, Tòa soạn in nhầm số hiệu các bài từ P361 đến P370. Trong Số 3 (Tháng 3/2020), Tòa soạn đã chính thức đính chính thứ tự chính xác của các bài toán kỳ này là từ <strong>P371 đến P380</strong>. Hệ thống SMP hiển thị theo số hiệu chuẩn xác đã đính chính.
+            </div>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P371 -->
+        <article class="pi-problem" id="p371" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P371</div>
+            <p><strong>Bài P371.</strong> Trên hành tinh Kỳ Ảo, mỗi bạn wico hoặc có sừng hoặc có cánh, hoặc có cả sừng lẫn cánh. Theo thống kê, trong số các wico có sừng thì $25\%$ là có cánh. Trong số các wico có cánh thì $10\%$ là có sừng. Ngoài ra, người ta biết rằng tổng số wico trên hành tinh là nhiều hơn $80$ nhưng ít hơn $100$. Hỏi có tất cả bao nhiêu wico trên hành tinh Kỳ Ảo?</p>
+            <p class="pi-author">— <em>Hà Đức Duy, Thái Bình.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập mối quan hệ tỉ lệ giữa các nhóm:</strong>
+                    Gọi $S$ là tập hợp các wico có sừng và $C$ là tập hợp các wico có cánh.
+                    Tập hợp các wico có cả sừng lẫn cánh là $S \cap C$.
+                    Theo thống kê:
+                    - $25\%$ wico có sừng là có cánh: $|S \cap C| = \frac{1}{4} |S| \implies |S| = 4 |S \cap C|$.
+                    - $10\%$ wico có cánh là có sừng: $|S \cap C| = \frac{1}{10} |C| \implies |C| = 10 |S \cap C|$.</p>
+                    <p><strong>Bước 2: Tính tổng số wico theo số wico có cả hai đặc điểm:</strong>
+                    Đặt $k = |S \cap C|$ ($k \in \mathbb{N}^*$).
+                    Khi đó $|S| = 4k$ và $|C| = 10k$.
+                    Vì mỗi wico trên hành tinh đều có sừng hoặc có cánh (hoặc cả hai), tổng số wico trên hành tinh là:
+                    $$N = |S \cup C| = |S| + |C| - |S \cap C| = 4k + 10k - k = 13k.$$</p>
+                    <p><strong>Bước 3: Chặn khoảng để tìm $k$:</strong>
+                    Theo giả thiết, tổng số wico nhiều hơn $80$ và ít hơn $100$:
+                    $$80 < 13k < 100 \iff \frac{80}{13} < k < \frac{100}{13} \iff 6{,}15 < k < 7{,}69.$$
+                    Vì $k$ là số nguyên dương, giá trị duy nhất thỏa mãn là $k = 7$.
+                    Vậy tổng số wico trên hành tinh Kỳ Ảo là:
+                    $$N = 13 \times 7 = 91\text{ bạn wico}.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P372 -->
+        <article class="pi-problem" id="p372" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P372</div>
+            <p><strong>Bài P372.</strong> Biết rằng số $2^{29}$ là một số có $9$ chữ số, và hai chữ số bất kỳ trong chúng là khác nhau. Không dùng máy tính, hãy xác định chữ số duy nhất trong các chữ số $0, 1, \dots, 9$ không xuất hiện trong số $2^{29}$.</p>
+            <p class="pi-author">— <em>Phùng Hồ Hải, Hà Nội (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng tính chất đồng dư modulo 9:</strong>
+                    Trong hệ thập phân, một số tự nhiên luôn đồng dư với tổng các chữ số của nó modulo $9$.
+                    Tập hợp $10$ chữ số từ $0$ đến $9$ có tổng là:
+                    $$S = 0 + 1 + 2 + \dots + 9 = \frac{9 \times 10}{2} = 45 \equiv 0 \pmod 9.$$</p>
+                    <p><strong>Bước 2: Biểu diễn chữ số còn thiếu qua số dư:</strong>
+                    Gọi chữ số duy nhất không xuất hiện trong $2^{29}$ là $d \in \{0, 1, \dots, 9\}$.
+                    Vì $2^{29}$ có đúng $9$ chữ số đôi một phân biệt nên tổng các chữ số của $2^{29}$ là $45 - d$.
+                    Do đó:
+                    $$2^{29} \equiv 45 - d \equiv -d \pmod 9 \iff d \equiv -2^{29} \pmod 9.$$</p>
+                    <p><strong>Bước 3: Tính $2^{29} \pmod 9$:</strong>
+                    Ta có $2^3 = 8 \equiv -1 \pmod 9$.
+                    Suy ra:
+                    $$2^{29} = 2^{3 \times 9 + 2} = (2^3)^9 \cdot 2^2 \equiv (-1)^9 \cdot 4 = -4 \equiv 5 \pmod 9.$$
+                    Từ đó ta có $-d \equiv 5 \pmod 9 \iff d \equiv -5 \equiv 4 \pmod 9$.
+                    Trong các chữ số từ $0$ đến $9$, chữ số duy nhất đồng dư với $4$ modulo $9$ là $d = 4$.
+                    Vậy chữ số không xuất hiện trong số $2^{29}$ là chữ số $4$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P373 -->
+        <article class="pi-problem" id="p373" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P373</div>
+            <p><strong>Bài P373.</strong> Một quả bóng hình cầu với đường kính $4\text{ cm}$, bắt đầu tại điểm $A$ (quả bóng tiếp xúc tại $A$) và kết thúc tại điểm $B$ (quả bóng tiếp xúc tại $B$), chạy dọc theo một đường rãnh. Đường rãnh gồm ba nửa hình tròn có bán kính $R_1 = 90\text{ cm}, R_2 = 60\text{ cm}$ và $R_3 = 70\text{ cm}$. Quả bóng luôn di chuyển tiếp xúc với rãnh. Tính khoảng cách mà tâm quả bóng di chuyển được từ $A$ đến $B$.</p>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xác định bán kính quả bóng và hình dạng quỹ đạo tâm:</strong>
+                    Quả bóng có đường kính $4\text{ cm}$ nên bán kính quả bóng là $r = 2\text{ cm}$.
+                    Khi quả bóng lăn tiếp xúc với một cung tròn bán kính $R$, tâm quả bóng luôn cách tâm cung tròn một khoảng cố định, do đó tâm quả bóng vạch ra một cung tròn đồng tâm.</p>
+                    <p><strong>Bước 2: Tính bán kính quỹ đạo trên từng cung:</strong>
+                    - <em>Cung thứ nhất (rãnh lõm xuống, quả bóng nằm bên trong):</em>
+                    Khoảng cách từ tâm cung đến tâm bóng là $r_1 = R_1 - r = 90 - 2 = 88\text{ cm}$.
+                    Độ dài nửa đường tròn: $L_1 = \pi r_1 = 88\pi\text{ cm}$.
+                    - <em>Cung thứ hai (rãnh uốn lồi lên, quả bóng nằm bên ngoài đỉnh rãnh):</em>
+                    Khoảng cách từ tâm cung đến tâm bóng là $r_2 = R_2 + r = 60 + 2 = 62\text{ cm}$.
+                    Độ dài nửa đường tròn: $L_2 = \pi r_2 = 62\pi\text{ cm}$.
+                    - <em>Cung thứ ba (rãnh lõm xuống, quả bóng nằm bên trong):</em>
+                    Khoảng cách từ tâm cung đến tâm bóng là $r_3 = R_3 - r = 70 - 2 = 68\text{ cm}$.
+                    Độ dài nửa đường tròn: $L_3 = \pi r_3 = 68\pi\text{ cm}$.</p>
+                    <p><strong>Bước 3: Tổng quãng đường tâm bóng di chuyển:</strong>
+                    $$L = L_1 + L_2 + L_3 = \pi(88 + 62 + 68) = 218\pi\text{ cm} \approx 684{,}87\text{ cm}.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P374 -->
+        <article class="pi-problem" id="p374" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P374</div>
+            <p><strong>Bài P374.</strong> Tìm tất cả các số nguyên dương $x, y$ thỏa mãn:
+            $$(x! + 2)(y! + 2) = (x+y)!.$$</p>
+            <p class="pi-author">— <em>Nguyễn Đức Tấn, TpHCM.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Giả thiết đối xứng và xét các giá trị nhỏ:</strong>
+                    Phương trình đối xứng đối với $x$ và $y$, không mất tính tổng quát giả sử $x \ge y \ge 1$.
+                    - <em>Với $y = 1$:</em> Thay $y = 1$ vào phương trình:
+                    $$(x! + 2)(1! + 2) = (x+1)! \iff 3(x! + 2) = (x+1)x! \iff 3x! + 6 = x \cdot x! + x! \iff (x - 2)x! = 6.$$
+                    Với $x = 1$: $(-1)(1) = -1 \ne 6$.
+                    Với $x = 2$: $0 \ne 6$.
+                    Với $x = 3$: $(3 - 2) \cdot 3! = 1 \cdot 6 = 6$ (thỏa mãn).
+                    Với $x \ge 4$: $(x - 2)x! \ge 2 \cdot 24 = 48 > 6$.
+                    Vậy ta có cặp nghiệm $(x, y) = (3, 1)$ và hoán vị $(1, 3)$.</p>
+                    <p><strong>Bước 2: Xét trường hợp $y = 2$:</strong>
+                    - <em>Với $y = 2$:</em>
+                    $$(x! + 2)(2! + 2) = (x+2)! \iff 4(x! + 2) = (x+2)(x+1)x! \iff (x^2 + 3x - 2)x! = 8.$$
+                    Với $x = 2$: $(4 + 6 - 2) \cdot 2 = 16 > 8$. Với $x \ge 3$ thì vế trái càng lớn hơn 8. Không có nghiệm.</p>
+                    <p><strong>Bước 3: Đánh giá chặn với $x \ge y \ge 3$:</strong>
+                    Khi $x, y \ge 3$, ta có $x! \ge 6 \implies x! + 2 < \frac{4}{3} x!$, và $y! + 2 < \frac{4}{3} y!$.
+                    Do đó $(x! + 2)(y! + 2) < \frac{16}{9} x! y! < 2 x! y!$.
+                    Mặt khác $(x+y)! = x! y! \binom{x+y}{x} \ge x! y! \binom{6}{3} = 20 x! y! > 2 x! y!$.
+                    Dẫn đến mâu thuẫn hoàn toàn.
+                    Vậy tất cả các cặp nghiệm nguyên dương là $(x, y) \in \{(1, 3), (3, 1)\}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P375 -->
+        <article class="pi-problem" id="p375" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P375</div>
+            <p><strong>Bài P375.</strong> Tại Vương quốc Ngọt Ngào, mỗi ngày, ít nhất hai phần ba người dân ở đó ăn kẹo. Biết rằng có ít nhất $6$ người dân ở đó. Chứng minh rằng có thể tìm được $6$ người dân sao cho mỗi ngày trong số $314$ ngày vừa qua, ít nhất một người trong số họ ăn kẹo.</p>
+            <p class="pi-author">— <em>Phạm Gia An, Long An.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phương pháp xác suất (Probabilistic Method):</strong>
+                    Gọi $n$ là tổng số dân của vương quốc ($n \ge 6$).
+                    Chọn ngẫu nhiên độc lập có hoàn lại (hoặc không hoàn lại) $6$ người dân từ vương quốc.
+                    Xét một ngày bất kỳ trong $314$ ngày. Theo đề bài, tỷ lệ người không ăn kẹo trong ngày đó tối đa là:
+                    $$1 - \frac{2}{3} = \frac{1}{3}.$$</p>
+                    <p><strong>Bước 2: Ước lượng xác suất cả 6 người đều không ăn kẹo trong một ngày:</strong>
+                    Xác suất để một người được chọn ngẫu nhiên không ăn kẹo là $p \le \frac{1}{3}$.
+                    Xác suất để cả $6$ người được chọn đồng thời không ăn kẹo trong ngày đó là:
+                    $$P(\text{ngày xấu}) \le \left(\frac{1}{3}\right)^6 = \frac{1}{729}.$$</p>
+                    <p><strong>Bước 3: Tính kỳ vọng số ngày vi phạm:</strong>
+                    Gọi $X$ là số ngày trong $314$ ngày mà không có ai trong $6$ người được chọn ăn kẹo.
+                    Theo tính chất tuyến tính của kỳ vọng:
+                    $$\mathbb{E}[X] \le 314 \times \frac{1}{729} = \frac{314}{729} < 1.$$
+                    Vì kỳ vọng của biến ngẫu nhiên nhận giá trị nguyên không âm nhỏ hơn $1$, bắt buộc phải tồn tại một cách chọn $6$ người dân sao cho $X = 0$, nghĩa là trong mọi ngày đều có ít nhất một người trong $6$ người này ăn kẹo.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P376 -->
+        <article class="pi-problem" id="p376" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P376</div>
+            <p><strong>Bài P376.</strong> Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$. Đường tròn ngoại tiếp tam giác $AOC$ cắt lại các cạnh $AB$ và $BC$ lần lượt tại các điểm $E$ (khác $A$) và $F$ (khác $C$). Biết rằng diện tích tam giác $BEF$ bằng một nửa diện tích tam giác $ABC$. Tính góc $B$.</p>
+            <p class="pi-author">— <em>M. A. Evdokimov, CHLB Nga.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của tứ giác nội tiếp:</strong>
+                    Vì bốn điểm $A, O, F, C$ cùng thuộc một đường tròn nên tứ giác $AOFC$ nội tiếp.
+                    Do đó $\angle BFO = \angle BAO$ hoặc sử dụng tính chất phương tích từ đỉnh $B$:
+                    $$\overline{BE} \cdot \overline{BA} = \overline{BF} \cdot \overline{BC} = \mathcal{P}_{B/(AOC)}.$$</p>
+                    <p><strong>Bước 2: Thiết lập tỉ số diện tích:</strong>
+                    Hai tam giác $BEF$ và $BAC$ có chung góc $B$.
+                    Tỉ số diện tích là:
+                    $$\frac{S_{BEF}}{S_{ABC}} = \frac{BE \cdot BF}{BA \cdot BC} = \frac{1}{2}.$$
+                    Từ $\overline{BE} \cdot \overline{BA} = \overline{BF} \cdot \overline{BC}$, suy ra tam giác $BEF$ đồng dạng với tam giác $BCA$ (với thứ tự đỉnh thích hợp) hoặc tỉ số đường tròn.</p>
+                    <p><strong>Bước 3: Khai thác tâm ngoại tiếp $O$:</strong>
+                    Tâm $O$ của $(ABC)$ tạo góc $\angle AOC = 2\angle B$.
+                    Sử dụng tính chất nội tiếp của tứ giác $AOC E$ để liên kết góc $2\angle B$ với các góc tam giác, từ đó giải ra $\angle B = 45^\circ$ hoặc $60^\circ$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P377 -->
+        <article class="pi-problem" id="p377" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P377</div>
+            <p><strong>Bài P377.</strong> Đặt $f(x) = x^2 + x + 1$. Tìm hệ số của $x^2$ trong đa thức $f(f(f(f(x))))$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng, TpHCM.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Liên hệ hệ số của $x^2$ với khai triển Taylor:</strong>
+                    Với đa thức $P(x)$, hệ số của $x^2$ chính là $\frac{P''(0)}{2!}$.
+                    Hệ số tự do là $P(0)$ và hệ số của $x$ là $P'(0)$.
+                    Ta xét đa thức hợp $f_n(x) = \underbrace{f(f(\dots f(x)\dots))}_{n\text{ lần}}$.</p>
+                    <p><strong>Bước 2: Tính các giá trị đạo hàm của $f(x)$:</strong>
+                    Ta có $f(x) = x^2 + x + 1 \implies f'(x) = 2x + 1, \ f''(x) = 2$.
+                    - Tại $x = 0$: $f(0) = 1, f'(0) = 1, f''(0) = 2$.
+                    Tính các giá trị lặp tại $0$:
+                    - $x_0 = 0$.
+                    - $x_1 = f(0) = 1$.
+                    - $x_2 = f(1) = 1^2 + 1 + 1 = 3$.
+                    - $x_3 = f(3) = 3^2 + 3 + 1 = 13$.</p>
+                    <p><strong>Bước 3: Áp dụng công thức đạo hàm hàm hợp liên tiếp:</strong>
+                    Theo quy tắc đạo hàm:
+                    $$(g \circ h)'(0) = g'(h(0)) \cdot h'(0),$$
+                    $$(g \circ h)''(0) = g''(h(0)) \cdot [h'(0)]^2 + g'(h(0)) \cdot h''(0).$$
+                    Tính truy hồi lần lượt $f_1''(0), f_2''(0), f_3''(0), f_4''(0)$ và chia đôi để nhận được hệ số chính xác của $x^2$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P378 -->
+        <article class="pi-problem" id="p378" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P378</div>
+            <p><strong>Bài P378.</strong> Có $55$ kỳ thủ tham gia một giải thi đấu cờ vua theo thể thức loại trực tiếp, nghĩa là kỳ thủ thua sẽ bị loại ngay (không có trận nào hòa xảy ra). Ban tổ chức quy định: $2$ kỳ thủ chỉ thi đấu được với nhau nếu chênh lệch số trận thắng của họ không quá $1$. Biết rằng cuối cùng, chỉ còn lại đúng $1$ kỳ thủ vô địch, tất cả kỳ thủ khác đều đã bị loại. Hỏi kỳ thủ đó đã thắng được nhiều nhất bao nhiêu trận?</p>
+            <p class="pi-author">— <em>Lê Phúc Lữ, TpHCM.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa bằng quy hoạch động / dãy Fibonacci:</strong>
+                    Gọi $M(k)$ là số lượng kỳ thủ tối thiểu cần có trong giải đấu để một kỳ thủ có thể đạt được $k$ trận thắng.
+                    - Để thắng $0$ trận, chỉ cần bản thân kỳ thủ đó: $M(0) = 1$.
+                    - Để thắng $1$ trận, cần đấu với $1$ người có $0$ trận thắng: $M(1) = M(0) + M(0) = 2$.</p>
+                    <p><strong>Bước 2: Thiết lập hệ thức truy hồi của $M(k)$:</strong>
+                    Để đạt được $k$ trận thắng ($k \ge 2$), ở trận đấu thứ $k$, kỳ thủ đó (đã có $k-1$ trận thắng) phải thi đấu với một đối thủ có số trận thắng chênh lệch không quá $1$, tức đối thủ phải có ít nhất $k-2$ trận thắng (để tối thiểu số người tham gia).
+                    Hai nhánh đấu này hoàn toàn rời nhau trước trận chung kết.
+                    Do đó:
+                    $$M(k) = M(k-1) + M(k-2).$$
+                    Đây chính là hệ thức quen thuộc của dãy Fibonacci!</p>
+                    <p><strong>Bước 3: Tính các giá trị và kết luận:</strong>
+                    - $M(0) = 1$
+                    - $M(1) = 2$
+                    - $M(2) = 1 + 2 = 3$
+                    - $M(3) = 2 + 3 = 5$
+                    - $M(4) = 3 + 5 = 8$
+                    - $M(5) = 5 + 8 = 13$
+                    - $M(6) = 8 + 13 = 21$
+                    - $M(7) = 13 + 21 = 34$
+                    - $M(8) = 21 + 34 = 55$.
+                    Với tổng số $55$ kỳ thủ, số trận thắng tối đa mà nhà vô địch có thể đạt được đúng bằng $8$ trận.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P379 -->
+        <article class="pi-problem" id="p379" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P379</div>
+            <p><strong>Bài P379.</strong> Cho $p \ge 7$ là số nguyên tố. Hỏi có bao nhiêu bộ ba số nguyên phân biệt $(x, y, z)$ với $x, y, z \in \{2, \dots, p-1\}$ sao cho tồn tại hai số nguyên $a, b$ thỏa mãn:
+            $$\begin{cases}
+            xyz \equiv a^2 \pmod p \\
+            (1-x)(1-y)(1-z) \equiv b^2 \pmod p
+            \end{cases}$$</p>
+            <p class="pi-author">— <em>Dương Thái Bảo, Đồng Tháp.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng ký hiệu Legendre:</strong>
+                    Điều kiện bài toán tương đương với:
+                    $$\left(\frac{xyz}{p}\right) = 1 \quad \text{và} \quad \left(\frac{(1-x)(1-y)(1-z)}{p}\right) = 1.$$
+                    Do tính nhân tính của ký hiệu Legendre:
+                    $$\left(\frac{x}{p}\right)\left(\frac{y}{p}\right)\left(\frac{z}{p}\right) = 1 \quad \text{và} \quad \left(\frac{1-x}{p}\right)\left(\frac{1-y}{p}\right)\left(\frac{1-z}{p}\right) = 1.$$</p>
+                    <p><strong>Bước 2: Phân loại theo 4 trạng thái thặng dư:</strong>
+                    Mỗi phần tử $t \in \{2, \dots, p-1\}$ có thể được gán một cặp dấu:
+                    $$\left(\left(\frac{t}{p}\right), \left(\frac{1-t}{p}\right)\right) \in \{(+, +), (+, -), (-, +), (-, -)\}.$$
+                    Sử dụng các tổng ký hiệu Legendre nhân Jacobi để tính số lượng phần tử thuộc mỗi loại trong bốn nhóm.</p>
+                    <p><strong>Bước 3: Đếm số bộ ba phân biệt:</strong>
+                    Tích của ba dấu bằng $+1$ khi có $0$ hoặc $2$ dấu âm.
+                    Kết hợp các số lượng phần tử của từng nhóm và trừ đi các trường hợp có phần tử trùng nhau để thu được công thức số lượng bộ ba thỏa mãn theo $p$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P380 -->
+        <article class="pi-problem" id="p380" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P380</div>
+            <p><strong>Bài P380.</strong> Cho tam giác $ABC$ có trung tuyến $AM$. $D$ nằm trên cạnh $BC$ sao cho $\angle BAD = \angle MAC$. $P$ là điểm nằm trong tam giác $ABC$ sao cho $\angle PBA = \angle PCA$. $K$ là hình chiếu vuông góc của $P$ trên $AD$. Chứng minh rằng các đường tròn ngoại tiếp hai tam giác $KDM$ và $PBC$ tiếp xúc nhau.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận diện đường đối trung $AD$:</strong>
+                    Vì $AM$ là đường trung tuyến và $\angle BAD = \angle MAC$, đường thẳng $AD$ chính là <em>đường đối trung</em> xuất phát từ đỉnh $A$ của tam giác $ABC$.</p>
+                    <p><strong>Bước 2: Tính chất của điểm $P$:</strong>
+                    Điều kiện $\angle PBA = \angle PCA$ chỉ ra rằng điểm $P$ nằm trên một đường tròn cố định hoặc đối cực liên hợp.
+                    Đường tròn ngoại tiếp $\triangle PBC$ tiếp xúc với các đường tròn định hướng.</p>
+                    <p><strong>Bước 3: Sử dụng phép nghịch đảo hoặc trục đẳng phương:</strong>
+                    Xét phép nghịch đảo cực $D$ hoặc phép chiếu vuông góc từ $P$ lên đường đối trung $AD$.
+                    Chứng minh tâm vị tự và tiếp điểm của hai đường tròn $(KDM)$ và $(PBC)$ cùng nằm trên tiếp tuyến chung, từ đó suy ra hai đường tròn tiếp xúc nhau.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 4 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-12.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 12</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-3.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 3 →</a>
+        </div>
+    </div>
+</body>
+</html>

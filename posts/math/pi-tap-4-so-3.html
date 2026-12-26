@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 3)</title>
+    
+    <meta name="post-id" content="PiTap4So3">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 3 (Tháng 03/2020), từ bài P381 đến P390.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 3)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 4 Số 3 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-4-so-3.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 3)">
+    <meta name="twitter:description" content="Đề bài P381 - P390 Tạp chí Pi Tập 4 Số 3 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.03);
+            border-left: 3px solid #ff9800;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        body.dark-mode .igo-hint-content {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: #f57c00;
+        }
+        .pi-author {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        body.dark-mode .pi-author {
+            color: #aaa;
+        }
+        .pi-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pi-badge-b {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        body.dark-mode .pi-badge-b {
+            background: rgba(46, 125, 50, 0.25);
+            color: #81c784;
+        }
+        .pi-badge-a {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        body.dark-mode .pi-badge-a {
+            background: rgba(21, 101, 192, 0.25);
+            color: #90caf9;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .nav-buttons {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .problem-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 3 — Tháng 3 Năm 2020</h3>
+        </header>
+
+        <div style="background: rgba(255, 193, 7, 0.12); border-left: 4px solid #ffb300; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px; font-size: 0.95rem;">
+            <strong>Đính chính chính thức từ Tòa soạn Pi:</strong> Do sơ suất trong khâu in ấn ở Tập 4 Số 1–2 (tháng 2/2020), các bài toán kỳ trước đã bị đánh số lặp thành 361–370. Thứ tự chuẩn xác của các bài kỳ đó là <strong>P371 – P380</strong>, và kỳ này (Số 3) tiếp nối chính xác từ <strong>P381 – P390</strong>.
+        </div>
+
+        <!-- Bài P381 -->
+        <article class="pi-problem" id="p381" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P381</div>
+            <p><strong>Bài P381.</strong> Trong tủ lạnh có một số quả trứng. Người ta nhận thấy rằng, nếu bỏ đi một quả trứng thì số trứng còn lại trong tủ lạnh có thể chia đều vào trong hai, ba, bốn, hoặc năm giỏ đựng trứng (số trứng trong các giỏ bằng nhau). Tuy nhiên để chia đều vào bảy giỏ đựng trứng thì không cần phải bỏ đi quả trứng nào. Hỏi rằng trong tủ lạnh có ít nhất bao nhiêu quả trứng.</p>
+            <p class="pi-author">— <em>Bùi Đức Túc, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa số học:</strong>
+                    Gọi số quả trứng trong tủ lạnh là $N$ ($N \in \mathbb{N}^*$).
+                    Theo đề bài, nếu bỏ đi $1$ quả thì số trứng còn lại chia đều cho $2, 3, 4, 5$. Điều này có nghĩa là $N - 1$ là bội chung của $2, 3, 4, 5$.</p>
+                    <p><strong>Bước 2: Tìm bội chung nhỏ nhất:</strong>
+                    $$\text{BCNN}(2, 3, 4, 5) = 60.$$
+                    Do đó $N - 1 = 60k$ hay $N = 60k + 1$ với $k \in \mathbb{N}^*$.</p>
+                    <p><strong>Bước 3: Điều kiện chia hết cho 7:</strong>
+                    Số trứng chia đều cho 7 giỏ mà không cần bỏ quả nào, tức là $N \ \vdots \ 7$:
+                    $$60k + 1 \equiv 0 \pmod 7 \iff 4k + 1 \equiv 0 \pmod 7 \iff 4k \equiv 6 \pmod 7.$$
+                    Nhân cả hai vế với 2: $8k \equiv 12 \pmod 7 \implies k \equiv 5 \pmod 7$.</p>
+                    <p><strong>Bước 4: Kết luận giá trị nhỏ nhất:</strong>
+                    Để $N$ ít nhất thì chọn $k$ nguyên dương nhỏ nhất, tức là $k = 5$. Từ đó suy ra số trứng ít nhất trong tủ lạnh là $N = 60 \times 5 + 1 = 301$ quả.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P382 -->
+        <article class="pi-problem" id="p382" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P382</div>
+            <p><strong>Bài P382.</strong> Các số $1, 2, 3, 4, 5$ được điền vào các ô của bảng $5 \times 5$ dưới đây sao cho trên mỗi hàng và trên mỗi cột, mỗi số chỉ xuất hiện đúng một lần. Ngoài ra, tổng các số ở ba miền được phân chia bởi các vạch đậm bằng nhau (như hình vẽ). Hỏi số được ghi ở dấu chấm hỏi ở góc trên bên phải bằng bao nhiêu?</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so3/p382.png" alt="Bảng 5x5 bài toán P382" class="problem-img" style="max-width: 250px;">
+            </div>
+            <p class="pi-author">— <em>Võ Quốc Bá Cẩn (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính tổng toàn bảng và tổng mỗi miền:</strong>
+                    Mỗi hàng và mỗi cột gồm đúng các số $1, 2, 3, 4, 5$ nên tổng mỗi hàng (hoặc cột) là:
+                    $$1 + 2 + 3 + 4 + 5 = 15.$$
+                    Tổng tất cả 25 ô trên bảng là $5 \times 15 = 75$. Vì tổng các số ở cả ba miền bằng nhau nên mỗi miền có tổng là:
+                    $$75 : 3 = 25.$$</p>
+                    <p><strong>Bước 2: Thiết lập mối liên hệ giữa các hàng/cột và các miền:</strong>
+                    Xét miền trên (chứa dấu "?") và miền dưới (chứa ô số $2$). Đếm số ô của từng miền và quan sát những hàng, cột nào gần như bao trọn miền đó.
+                    Sử dụng hiệu giữa tổng các hàng hoàn chỉnh với tổng của miền để thu được quan hệ trực tiếp về giá trị của ô có dấu hỏi chấm.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P383 -->
+        <article class="pi-problem" id="p383" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P383</div>
+            <p><strong>Bài P383.</strong> Cho hình vuông $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $CD, DA$. $AM$ cắt $BN$ tại $P$. Gọi $L$ là điểm đối xứng của $N$ qua $P$ và $K$ là trung điểm của $MN$. Gọi $H$ là trực tâm tam giác $DMP$. Chứng minh rằng ba điểm $H, K, L$ thẳng hàng và $KL = 3KH$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so3/p383.png" alt="Hình vẽ bài P383" class="problem-img" style="max-width: 320px;">
+            </div>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác vuông pha và đường tròn đường kính $MN$:</strong>
+                    Dễ thấy $\triangle ADM = \triangle BAN$ (c-g-c) dẫn tới $AM \perp BN$ tại $P$.
+                    Vì $\widehat{MDN} = 90^\circ$ và $\widehat{MPN} = 90^\circ$, tứ giác $DNPM$ nội tiếp đường tròn đường kính $MN$.
+                    Do đó tâm của đường tròn ngoại tiếp tứ giác $DNPM$ chính là trung điểm $K$ của $MN$, suy ra $KD = KM = KN = KP$.</p>
+                    <p><strong>Bước 2: Xác định tọa độ hoặc hệ thức véc-tơ:</strong>
+                    Vì bài toán diễn ra trong hình vuông với các điểm đặc biệt (trung điểm, trực tâm, đối xứng), việc chọn hệ tọa độ vuông góc $D(0, 0)$ với $DC$ là trục $Ox$, $DA$ là trục $Oy$ cho phép tính chính xác tọa độ của $P, H, K, L$.
+                    Từ đó dễ dàng kiểm tra quan hệ cùng phương $\vec{KL} = -3\vec{KH}$ hoặc chứng minh qua tính chất đối xứng và đường thẳng Euler của tam giác $DMP$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P384 -->
+        <article class="pi-problem" id="p384" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P384</div>
+            <p><strong>Bài P384.</strong> Cho $a, b, c$ là các số dương thoả mãn $a+b+c=1$. Chứng minh rằng
+            $$\sqrt{\frac{a}{b^2+bc+c^2}} + \sqrt{\frac{b}{c^2+ca+a^2}} + \sqrt{\frac{c}{a^2+ab+b^2}} \ge \frac{2}{a^2+b^2+c^2+ab+bc+ca}.$$</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Biến đổi căn thức đưa về dạng thuận lợi:</strong>
+                    Nhân cả tử và mẫu của từng số hạng với căn bậc hai của tử số:
+                    $$\sqrt{\frac{a}{b^2+bc+c^2}} = \frac{a}{\sqrt{a(b^2+bc+c^2)}}.$$</p>
+                    <p><strong>Bước 2: Đánh giá bằng bất đẳng thức AM-GM:</strong>
+                    Áp dụng AM-GM cho mẫu số:
+                    $$\sqrt{a(b^2+bc+c^2)} \le \frac{a + (b^2+bc+c^2)}{2}.$$
+                    Do đó:
+                    $$\sum_{\text{cyc}} \frac{a}{\sqrt{a(b^2+bc+c^2)}} \ge \sum_{\text{cyc}} \frac{2a}{a + b^2+bc+c^2}.$$</p>
+                    <p><strong>Bước 3: Sử dụng Cauchy-Schwarz (dạng phân thức):</strong>
+                    Áp dụng Cauchy-Schwarz:
+                    $$\sum_{\text{cyc}} \frac{a}{a + b^2+bc+c^2} \ge \frac{(a+b+c)^2}{\sum a(a + b^2+bc+c^2)} = \frac{1}{\sum a^2 + \sum a(b^2+bc+c^2)}.$$
+                    Khai triển mẫu và chú ý điều kiện $a+b+c=1$ để làm gọn và đưa về vế phải cần chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P385 -->
+        <article class="pi-problem" id="p385" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P385</div>
+            <p><strong>Bài P385.</strong> Tìm tất cả các số nguyên tố $p$ sao cho $p$ có thể biểu diễn được dưới dạng $\sqrt{\frac{a^2-4}{b^2-1}}$, trong đó $a, b$ là các số nguyên dương.</p>
+            <p class="pi-author">— <em>Nguyễn Văn Quý, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển về phương trình nghiệm nguyên:</strong>
+                    Từ $p = \sqrt{\frac{a^2-4}{b^2-1}}$ suy ra:
+                    $$p^2(b^2 - 1) = a^2 - 4 \iff a^2 - p^2 b^2 = 4 - p^2.$$
+                    Vì $a, b$ là các số nguyên dương và mẫu $b^2 - 1 > 0$ nên $b \ge 2$.</p>
+                    <p><strong>Bước 2: Phân tích nhân tử và xét số nguyên tố nhỏ:</strong>
+                    - Với $p = 2$: Ta có $4(b^2 - 1) = a^2 - 4 \iff 4b^2 - 4 = a^2 - 4 \iff a^2 = 4b^2 \iff a = 2b$. Với bất kỳ $b \ge 2$ và chọn $a = 2b$, ta luôn có $\sqrt{\frac{4b^2-4}{b^2-1}} = 2$. Do đó $p = 2$ thỏa mãn.</p>
+                    <p><strong>Bước 3: Đánh giá với $p > 2$:</strong>
+                    Với $p$ lẻ, phân tích $(a - pb)(a + pb) = 4 - p^2 < 0$. Vì $a, b, p$ nguyên dương và $a + pb > 0$, nên $a - pb < 0$.
+                    Đặt $pb - a = k > 0$, suy ra $a = pb - k$. Thay vào đẳng thức và đánh giá ước số hoặc phương trình Pell tương ứng để tìm tất cả các giá trị khả dĩ của $p$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P386 -->
+        <article class="pi-problem" id="p386" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P386</div>
+            <p><strong>Bài P386.</strong> Cho số nguyên $n \ge 4$. Ta quy ước một cách sắp xếp $n$ số nguyên dương đầu tiên $1, 2, \dots, n$ quanh một đường tròn là <em>tốt</em> nếu như hiệu của hai số kề nhau bất kỳ trên đường tròn không vượt quá 2 đơn vị.</p>
+            <p>Chứng minh rằng, chỉ có duy nhất một cách sắp xếp tốt.</p>
+            <p><em>(Hai cách sắp xếp được gọi là khác nhau nếu tồn tại hai số kề nhau trong cách xếp này nhưng không kề nhau trong cách xếp kia).</em></p>
+            <p class="pi-author">— <em>Trần Nguyễn Nam Hưng, Hồ Chí Minh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích các láng giềng của các số cực trị:</strong>
+                    Xét số $1$: Các số có hiệu với $1$ không vượt quá $2$ chỉ có thể là $2$ và $3$.
+                    Vì mỗi vị trí trên vòng tròn có đúng $2$ láng giềng nên hai láng giềng kề với $1$ bắt buộc phải là $2$ và $3$.</p>
+                    <p><strong>Bước 2: Lập luận lân cận của các số lớn nhất:</strong>
+                    Tương tự, xét số $n$: Hai láng giềng của $n$ chỉ có thể lấy từ $\{n-1, n-2\}$.</p>
+                    <p><strong>Bước 3: Quy nạp trên các số chẵn và số lẻ:</strong>
+                    Số $2$ đã kề với $1$, láng giềng còn lại của $2$ chỉ có thể là $3$ hoặc $4$. Nhưng nếu $2$ kề $3$ thì tạo thành tam giác chu trình khép kín $1-2-3-1$, mâu thuẫn với $n \ge 4$.
+                    Do đó, láng giềng thứ hai của $2$ bắt buộc là $4$. Tiếp tục như vậy, dãy số chẵn $2, 4, 6, \dots$ buộc phải nối tiếp nhau trên một nhánh.
+                    Tương tự, láng giềng thứ hai của $3$ buộc phải là $5$, tạo thành dãy số lẻ $3, 5, 7, \dots$ trên nhánh đối diện. Hai nhánh này gặp nhau ở đầu mút $n$ và $n-1$.
+                    Điều này chứng minh cách sắp xếp tốt là duy nhất (sai khác phép quay/lật đối xứng).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P387 -->
+        <article class="pi-problem" id="p387" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P387</div>
+            <p><strong>Bài P387.</strong> Ta gọi cặp số nguyên dương phân biệt $(m, n)$ là <em>đẹp</em> nếu cả hai số $mn$ và $(m+1)(n+1)$ đều là các số chính phương. Chứng minh rằng với mỗi số nguyên dương $m$, luôn tồn tại số nguyên dương $n$ lớn hơn $m$ sao cho cặp $(m, n)$ là đẹp.</p>
+            <p class="pi-author">— <em>Iuriy Markelov, Liên Bang Nga.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển đổi điều kiện sang phương trình chính phương:</strong>
+                    Để $mn$ là số chính phương, viết $m = k u^2$ với $k$ không chứa ước chính phương tử nào khác 1 (square-free). Khi đó $n$ bắt buộc phải có dạng $n = k v^2$ với $v > u$.
+                    Khi đó điều kiện thứ hai trở thành: $(m+1)(kv^2 + 1) = y^2$.</p>
+                    <p><strong>Bước 2: Quy về phương trình Pell:</strong>
+                    Xét phương trình Pell loại I liên quan đến tích $m(m+1)$:
+                    $$X^2 - m(m+1)Y^2 = 1.$$
+                    Vì $m^2 < m(m+1) < (m+1)^2$ nên $m(m+1)$ không bao giờ là số chính phương. Do đó phương trình Pell này luôn có nghiệm nguyên dương cơ bản $(X_1, Y_1)$ và từ đó sinh ra vô số nghiệm nguyên dương $(X, Y)$.</p>
+                    <p><strong>Bước 3: Xây dựng công thức nghiệm cụ thể cho $n$:</strong>
+                    Từ nghiệm $(X, Y)$ của phương trình Pell, xây dựng số $n$ dạng $n = m X^2 + \dots$ hoặc thông qua các đẳng thức đại số để chỉ ra cả $mn$ và $(m+1)(n+1)$ đồng thời là số chính phương với $n > m$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P388 -->
+        <article class="pi-problem" id="p388" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P388</div>
+            <p><strong>Bài P388.</strong> Cho hàm số $f(x)$ xác định bởi $f(x) = [\sqrt{4x+1} - \sqrt{x+2}]$. Hãy tìm giá trị lớn nhất và bé nhất của biểu thức $P = f(x)f(y)$ trong đó $x, y$ là các số thực không âm và thoả mãn $x+y \le 840$. Ở đây, ký hiệu $[A]$ là số nguyên lớn nhất không vượt quá $A$.</p>
+            <p class="pi-author">— <em>Vũ Hồng Phong, Bắc Ninh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khảo sát hàm số dưới phần nguyên:</strong>
+                    Xét hàm số liên tục $g(x) = \sqrt{4x+1} - \sqrt{x+2}$ với $x \ge 0$.
+                    Tính đạo hàm $g'(x) = \frac{2}{\sqrt{4x+1}} - \frac{1}{2\sqrt{x+2}} = \frac{4\sqrt{x+2} - \sqrt{4x+1}}{2\sqrt{4x+1}\sqrt{x+2}} > 0$ do $16(x+2) > 4x+1$ với mọi $x \ge 0$.
+                    Do đó $g(x)$ đồng biến ngặt trên $[0, +\infty)$.</p>
+                    <p><strong>Bước 2: Tìm miền giá trị của $f(x) = [g(x)]$:</strong>
+                    - Tại $x = 0$: $g(0) = 1 - \sqrt{2} \approx -0.414 \implies f(0) = -1$.
+                    - Phương trình $g(x) = 0 \iff 4x+1 = x+2 \iff x = \frac{1}{3}$.
+                    Do đó với $0 \le x < \frac{1}{3}$ thì $f(x) = -1$. Với $x \ge \frac{1}{3}$ thì $f(x) \ge 0$.
+                    - Tại biên cực đại: $g(840) = \sqrt{3361} - \sqrt{842} \approx 57.97 - 29.02 = 28.95 \implies f(840) = 28$.</p>
+                    <p><strong>Bước 3: Tối ưu hóa giá trị lớn nhất và nhỏ nhất:</strong>
+                    - <em>Giá trị nhỏ nhất:</em> Cần tích một số âm và một số dương lớn nhất. Chọn $x = 0$ (cho $f(x) = -1$) và $y = 840$ (cho $f(y) = 28$), khi đó $P_{\min} = (-1) \times 28 = -28$.
+                    - <em>Giá trị lớn nhất:</em> Hai số cùng dương và phân bố đối xứng quanh $x \approx y \approx 420$. Tính $g(420) \approx 20.45 \implies f(420) = 20$, khi đó $P_{\max} = 20 \times 20 = 400$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P389 -->
+        <article class="pi-problem" id="p389" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P389</div>
+            <p><strong>Bài P389.</strong> Cho tứ giác lồi $ABCD$. Các đường thẳng $AB, CD$ cắt nhau tại $P$, các đường thẳng $BC, DA$ cắt nhau tại $Q$. Phân giác trong của các góc $\widehat{BCD}, \widehat{DAB}$ cắt nhau tại $I$. Phân giác trong của các góc $\widehat{ABC}, \widehat{CDA}$ cắt nhau tại $J$. Phân giác ngoài tại $P$ và $Q$, tương ứng, của các tam giác $PBC$ và $QAB$ cắt nhau tại $K$. Chứng minh rằng $I, J, K$ cùng nằm trên một đường thẳng.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so3/p389.png" alt="Hình vẽ tứ giác toàn phần bài P389" class="problem-img" style="max-width: 340px;">
+            </div>
+            <p class="pi-author">— <em>Hạ Vũ Anh (st), Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng phương pháp tọa độ khoảng cách:</strong>
+                    Với mỗi điểm $M$ trong mặt phẳng, gọi khoảng cách có hướng từ $M$ tới các đường thẳng $AB, BC, CD, DA$ lần lượt là $d(M, AB), d(M, BC), d(M, CD), d(M, DA)$.</p>
+                    <p><strong>Bước 2: Tính chất điểm thuộc đường phân giác:</strong>
+                    - Điểm $I$ thuộc phân giác trong của góc $C$ và góc $A$, do đó $d(I, BC) = d(I, CD)$ và $d(I, DA) = d(I, AB)$.
+                    - Điểm $J$ thuộc phân giác trong của góc $B$ và góc $D$, suy ra các đẳng thức khoảng cách tương ứng.
+                    - Điểm $K$ là giao của hai phân giác ngoài tại $P$ và $Q$.</p>
+                    <p><strong>Bước 3: Chứng minh thẳng hàng qua hệ thức tuyến tính:</strong>
+                    Chứng minh rằng cả ba điểm $I, J, K$ cùng thỏa mãn một phương trình tuyến tính của các khoảng cách có hướng dạng:
+                    $$\alpha \cdot d(M, AB) + \beta \cdot d(M, BC) + \gamma \cdot d(M, CD) + \delta \cdot d(M, DA) = 0.$$
+                    Vì phương trình bậc nhất của khoảng cách xác định một đường thẳng, từ đó suy ra $I, J, K$ thẳng hàng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P390 -->
+        <article class="pi-problem" id="p390" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P390</div>
+            <p><strong>Bài P390.</strong> Thầy giáo có một phiếu bài tập gồm có 18 bài tập Đại số và 9 bài tập Hình học giao cho một nhóm học sinh làm. Biết rằng trong nhóm học sinh đó:
+            <ul>
+                <li>Mỗi bạn chọn đúng một bài tập Đại số và đúng một bài tập Hình học.</li>
+                <li>Không có hai bạn nào cùng chọn chung cặp bài tập Đại số – Hình học.</li>
+                <li>Mỗi bạn luôn có ít nhất một bài tập (Đại số hoặc Hình học) mà bạn đó chọn, sao cho bài tập đó được chọn thêm bởi không quá một bạn học sinh khác nữa.</li>
+            </ul>
+            Hỏi rằng nhóm học sinh đó có tối đa bao nhiêu bạn?</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa đồ thị hai phía:</strong>
+                    Xây dựng đồ thị hai phía $G = (A, H, E)$ trong đó tập đỉnh $A$ gồm 18 bài Đại số, tập đỉnh $H$ gồm 9 bài Hình học.
+                    Mỗi học sinh tương ứng với một cạnh $e = (u, v)$ nối giữa một đỉnh $u \in A$ và một đỉnh $v \in H$.
+                    Điều kiện "không có hai bạn chọn cùng cặp" nghĩa là $G$ là đơn đồ thị.</p>
+                    <p><strong>Bước 2: Diễn giải điều kiện hạn chế:</strong>
+                    Điều kiện thứ ba có nghĩa là với mỗi cạnh $e = (u, v) \in E$, ít nhất một trong hai đầu mút có bậc không vượt quá 2 (tức là $\deg(u) \le 2$ hoặc $\deg(v) \le 2$).</p>
+                    <p><strong>Bước 3: Phân nhóm đỉnh và đánh giá cận trên:</strong>
+                    Chia tập đỉnh thành các tập đỉnh có bậc $\le 2$ và bậc $> 2$. Sử dụng phương pháp đếm bằng hai cách trên tổng số cạnh nối giữa các nhóm đỉnh để thiết lập bất đẳng thức chặn trên cho tổng số cạnh $|E|$, đồng thời xây dựng cấu hình đạt dấu bằng để xác định số lượng học sinh tối đa.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 7–8 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-1-2.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 1 & 2</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-4.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 4 →</a>
+        </div>
+    </div>
+</body>
+</html>

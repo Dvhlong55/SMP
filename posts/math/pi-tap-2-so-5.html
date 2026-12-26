@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 5)</title>
+    
+    <meta name="post-id" content="PiTap2So5">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 5 (Tháng 05/2018), từ bài P171 đến P180.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 5)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 5 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-5.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 5)">
+    <meta name="twitter:description" content="Đề bài P171 - P180 Tạp chí Pi Tập 2 Số 5 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            background: #e3f2fd;
+            color: #1565c0;
+            margin-right: 6px;
+        }
+        [data-theme="dark"] .pi-badge {
+            background: #1a2733;
+            color: #90caf9;
+        }
+        .pi-author {
+            display: block;
+            margin-top: 6px;
+            font-style: italic;
+            font-size: 0.88rem;
+            color: #666;
+            text-align: right;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .pi-ref-note {
+            margin-top: 10px;
+            padding: 6px 10px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: #666;
+        }
+        [data-theme="dark"] .pi-ref-note {
+            background: rgba(255, 255, 255, 0.03);
+            color: #999;
+        }
+    </style>
+</head>
+<body class="post-template">
+    <div id="smp-post-content">
+        <div class="header-container">
+            <h1>Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 5)</h1>
+            <p class="post-subtitle">Chuyên mục Thách thức Toán học — Tạp chí Pi số 5 (Tháng 05/2018) với 10 bài toán từ P171 đến P180 kèm gợi ý tư duy độc lập của SMP.</p>
+        </div>
+
+        <div style="background: rgba(0, 123, 255, 0.06); border-left: 4px solid #007bff; padding: 12px 16px; margin: 20px 0; border-radius: 4px;">
+            <strong>Tổng quan chuyên mục:</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><strong>Cấp THCS:</strong> 4 bài toán (P171 – P174), bao gồm hình học tiếp tuyến tâm nội tiếp, đánh giá tổng căn thức MYTS, phương trình nghiệm nguyên và tính chẵn lẻ trên đa giác.</li>
+                <li><strong>Cấp THPT:</strong> 6 bài toán (P175 – P180), bao gồm tỉ số chùm điều hòa, nghiệm thực và phần lẻ của Thầy Lê Phúc Lữ, quỹ tích tâm parabol, đa thức hai biến và đồ thị chính quy mạnh của TS. Nguyễn Khắc Minh.</li>
+                <li><strong>Gợi ý:</strong> Được SMP biên soạn độc lập dưới dạng các mốc định hướng tư duy giúp bạn đọc tự mình chinh phục bài toán.</li>
+            </ul>
+        </div>
+
+        <p><a href="./thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; margin-bottom: 20px;">← Quay lại Mục lục Thách thức Toán học Tạp chí Pi (2017 – 2024)</a></p>
+
+        <!-- ==================== CẤP THCS ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THCS</h2>
+
+        <!-- Bài P171 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P171</span> Cho $I$ là tâm đường tròn nội tiếp tam giác không cân $ABC$. Kí hiệu $\Omega$ là đường tròn ngoại tiếp tam giác $ABC$. Gọi $M$ là trung điểm cung $\widehat{BAC}$ của $\Omega$. Đường thẳng $MI$ cắt đường tròn ngoại tiếp tam giác $BIC$ tại $N$. Đường thẳng $AI$ cắt $\Omega$ tại điểm thứ hai $D$ (khác $A$). Đường thẳng đi qua $I$ và vuông góc với $AD$ cắt $BC$ tại $K$. Chứng minh rằng đường thẳng $KN$ tiếp xúc với đường tròn ngoại tiếp tam giác $BIC$.</p>
+            <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Tính chất tâm đường tròn ngoại tiếp $\triangle BIC$:</strong></p>
+                    <p>Theo bổ đề quen thuộc về tâm đường tròn bàng tiếp, giao điểm thứ hai $D$ của phân giác trong $AI$ với $\Omega$ chính là tâm của đường tròn ngoại tiếp $\triangle BIC$, với bán kính $R_{BIC} = DB = DC = DI$.</p>
+                    <p>Đoạn thẳng $MD$ là đường kính của đường tròn $\Omega$.</p>
+
+                    <p><strong>2. Khảo sát điểm $K$:</strong></p>
+                    <p>Đường thẳng qua $I$ vuông góc với $AD$ cắt $BC$ tại $K$.</p>
+                    <p>Vì $D$ là tâm của $(BIC)$, tiếp tuyến tại $I$ của $(BIC)$ vuông góc với bán kính $DI$ (tức vuông góc với $AD$).</p>
+                    <p>Do đó đường thẳng $KI$ chính là <strong>tiếp tuyến</strong> của đường tròn $(BIC)$ tại tiếp điểm $I$! Suy ra phương tích của $K$ tới $(BIC)$ là $P_{K/(BIC)} = KI^2$.</p>
+
+                    <p><strong>3. Chứng minh $KN$ là tiếp tuyến:</strong></p>
+                    <p>Để chứng minh $KN$ tiếp xúc với $(BIC)$, ta chỉ cần chỉ ra $KN = KI$, tức tam giác $KIN$ cân tại $K$.</p>
+                    <p>Sử dụng phương pháp biến đổi góc trong đường tròn $(BIC)$ và tính chất đối xứng qua đường kính $MD$ để suy ra $\angle KIN = \angle KNI$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P172 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P172</span> Đặt</p>
+            <p style="text-align: center; overflow-x: auto;">$$P = \sqrt{1 + \frac{2}{2^2}} + \sqrt{1 + \frac{2}{3^2}} + \dots + \sqrt{1 + \frac{2}{2018^2}}.$$</p>
+            <p>Chứng minh rằng</p>
+            <p style="text-align: center; overflow-x: auto;">$$2017.49 < P < 2018.$$</p>
+            <span class="pi-author">Bài thi MYTS* 2018, Vòng 2</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Sử dụng bất đẳng thức căn bậc hai:</strong></p>
+                    <p>Với mọi $k \ge 2$, ta có:
+                    $$1 < \sqrt{1 + \frac{2}{k^2}} < 1 + \frac{1}{k^2}.$$
+                    Số các số hạng từ $k = 2$ đến $k = 2018$ là $2018 - 2 + 1 = 2017$ số hạng.</p>
+
+                    <p><strong>2. Chứng minh chặn trên $P < 2018$:</strong></p>
+                    <p>Lấy tổng cận trên:
+                    $$P < \sum_{k=2}^{2018} \left(1 + \frac{1}{k^2}\right) = 2017 + \sum_{k=2}^{2018} \frac{1}{k^2}.$$
+                    Đánh giá quen thuộc:
+                    $$\sum_{k=2}^{2018} \frac{1}{k^2} < \sum_{k=2}^{2018} \frac{1}{k(k-1)} = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{2017} - \frac{1}{2018}\right) = 1 - \frac{1}{2018} < 1.$$
+                    Do đó $P < 2017 + 1 = 2018$.</p>
+
+                    <p><strong>3. Chứng minh chặn dưới $P > 2017.49$:</strong></p>
+                    <p>Sử dụng đánh giá chặt hơn: $\sqrt{1 + x} > 1 + \frac{x}{2} - \frac{x^2}{8}$ với $x = \frac{2}{k^2}$:
+                    $$\sqrt{1 + \frac{2}{k^2}} > 1 + \frac{1}{k^2} - \frac{1}{2k^4}.$$
+                    Tính trực tiếp tổng $\sum_{k=2}^5 \frac{1}{k^2}$ và các số hạng sau để chứng minh phần vượt quá lớn hơn $0.49$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P173 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P173</span> Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
+            <p style="text-align: center; overflow-x: auto;">$$(7a^2 - 14ab + 8b^2)^2 = a^3b.$$</p>
+            <span class="pi-author">Lê Hoa (Hà Nội) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Xét dấu và tính chia hết:</strong></p>
+                    <p>Vế trái là bình phương nên $a^3b \ge 0 \implies ab \ge 0$.</p>
+                    <p>Vì $a \ne b$, ta có $a, b \ne 0$, do đó $a$ và $b$ cùng dấu (cùng dương hoặc cùng âm).</p>
+                    <p>Nếu $(a, b)$ là nghiệm thì $(-a, -b)$ cũng là nghiệm. Ta chỉ cần xét $a, b > 0$.</p>
+
+                    <p><strong>2. Tách ước chung lớn nhất:</strong></p>
+                    <p>Đặt $d = \gcd(a, b)$, với $a = dx$ và $b = dy$, $\gcd(x, y) = 1$.</p>
+                    <p>Thay vào phương trình:
+                    $$d^4(7x^2 - 14xy + 8y^2)^2 = d^4 x^3 y \iff (7x^2 - 14xy + 8y^2)^2 = x^3 y.$$</p>
+
+                    <p><strong>3. Tìm các giá trị của $x$ và $y$:</strong></p>
+                    <p>Từ đẳng thức trên suy ra $x^3 \mid (8y^2)^2 = 64 y^4$. Vì $\gcd(x, y) = 1$, ta có $x^3 \mid 64$, suy ra $x \in \{1, 2, 4\}$.</p>
+                    <p>Tương tự $y \mid (7x^2)^2 = 49 x^4 \implies y \mid 49 \implies y \in \{1, 7, 49\}$.</p>
+                    <p>Thử các cặp $(x, y)$ nguyên tố cùng nhau để tìm nghiệm nguyên duy nhất.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P174 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P174</span> Cho đa giác lồi $P$. Bạn Diệp muốn ghi vào mỗi đỉnh của $P$ một số nguyên dương sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
+            <p>1/ Trong các số được ghi, có ít nhất một số chẵn;</p>
+            <p>2/ Tổng của 3 số được ghi ở 3 đỉnh liên tiếp tùy ý là một số lẻ.</p>
+            <p>Chứng minh rằng bạn Diệp có thể thực hiện được ý muốn của mình khi và chỉ khi số đỉnh của $P$ chia hết cho 3.</p>
+            <span class="pi-author">Bài thi MYTS 2018, Vòng 2</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Khảo sát tính chẵn lẻ theo chu kỳ:</strong></p>
+                    <p>Gọi số đỉnh là $n$. Đánh số các số tại các đỉnh theo vòng tròn là $x_1, x_2, \dots, x_n$ (với $x_{n+k} = x_k$).</p>
+                    <p>Theo giả thiết 2, với mọi $i$:
+                    $$x_i + x_{i+1} + x_{i+2} \equiv 1 \pmod 2 \quad \text{và} \quad x_{i+1} + x_{i+2} + x_{i+3} \equiv 1 \pmod 2.$$
+                    Trừ hai đẳng thức theo vế:
+                    $$x_{i+3} - x_i \equiv 0 \pmod 2 \iff x_{i+3} \equiv x_i \pmod 2.$$
+                    Nghĩa là tính chẵn lẻ của các số trên vòng tròn phải tuần hoàn với chu kỳ 3!</p>
+
+                    <p><strong>2. Cấu trúc của khối chu kỳ 3:</strong></p>
+                    <p>Trong 3 số liên tiếp $x_1, x_2, x_3$, tổng của chúng là số lẻ:
+                    $$x_1 + x_2 + x_3 \equiv 1 \pmod 2.$$
+                    Có hai khả năng xảy ra:
+                    <ul>
+                        <li>Cả 3 số đều lẻ: (Lẻ, Lẻ, Lẻ). Khi đó mọi đỉnh đều là số lẻ, vi phạm điều kiện 1 (phải có ít nhất một số chẵn).</li>
+                        <li>Có đúng 2 số chẵn và 1 số lẻ: ví dụ (Chẵn, Chẵn, Lẻ). Khả năng này hoàn toàn thỏa mãn cả hai điều kiện!</li>
+                    </ul>
+
+                    <p><strong>3. Điều kiện cần và đủ trên số đỉnh $n$:</strong></p>
+                    <p>Vì mẫu (Chẵn, Chẵn, Lẻ) có chu kỳ 3, để vòng tròn đóng kín mà tính chẵn lẻ không bị xung đột, số đỉnh $n$ bắt buộc phải là bội của 3: $n \ \vdots \ 3$.</p>
+                    <p>Ngược lại, nếu $n = 3k$, ta chỉ cần lặp lại mẫu (Chẵn, Chẵn, Lẻ) đúng $k$ lần là thỏa mãn trọn vẹn.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ==================== CẤP THPT ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THPT</h2>
+
+        <!-- Bài P175 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P175</span> Cho tam giác $ABC$. Trên cạnh $BC$, lấy điểm $D$ tùy ý, không trùng với $B$ và $C$. Trên đoạn thẳng $AD$, lấy hai điểm phân biệt $P, Q$ tùy ý, không trùng với $A$ và $D$. Gọi $K, L, E, F$ tương ứng là giao điểm của các cặp đường thẳng $AC$ và $BP$, $AB$ và $CP$, $AC$ và $BQ$, $AB$ và $CQ$. Giả sử $KL \parallel EF$, hãy tìm tất cả các giá trị có thể của tỉ số $BD : DC$.</p>
+            <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Nhận dạng giao điểm liên hợp điều hoà:</strong></p>
+                    <p>Xét tam giác $ABC$ với điểm $P \in AD$. Ba đường thẳng $AD, BP, CP$ đồng quy tại $P$.</p>
+                    <p>Theo tính chất hình học xạ ảnh của tam giác và tứ giác toàn phần, đường thẳng $KL$ cắt đường thẳng $BC$ tại điểm $D'$ sao cho hàng điểm $(B, C, D, D') = -1$ (điểm $D'$ là điểm liên hợp điều hoà của $D$ đối với đoạn thẳng $BC$).</p>
+
+                    <p><strong>2. Tương tự với điểm $Q$:</strong></p>
+                    <p>Ba đường thẳng $AQ, BQ, CQ$ đồng quy tại $Q \in AD$.</p>
+                    <p>Đường thẳng $EF$ cũng cắt đường thẳng $BC$ tại đúng điểm liên hợp điều hoà của $D$ đối với $BC$, nghĩa là $EF$ cũng đi qua chính điểm $D'$!</p>
+
+                    <p><strong>3. Điều kiện song song:</strong></p>
+                    <p>Hai đường thẳng $KL$ và $EF$ cùng đi qua điểm $D'$ trên đường thẳng $BC$.</p>
+                    <p>Do đó, $KL \parallel EF$ khi và chỉ khi điểm $D'$ nằm ở vô cực trên đường thẳng $BC$.</p>
+                    <p>Hàng điểm điều hòa $(B, C, D, D_\infty) = -1$ tương đương với $D$ là <strong>trung điểm</strong> của đoạn thẳng $BC$!</p>
+                    <p><strong>Đáp số:</strong> $BD : DC = 1$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P176 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P176</span> Cho hai đa thức</p>
+            <p style="text-align: center; overflow-x: auto;">$$P(x) = x^3 - 4x^2 + 39x - 46 \quad \text{và} \quad Q(x) = x^3 + 3x^2 + 4x - 3.$$</p>
+            <p>a) Chứng minh rằng cả hai đa thức đã cho đều có duy nhất nghiệm thực.</p>
+            <p>b) Kí hiệu $\alpha$ và $\beta$ tương ứng là nghiệm thực của $P(x)$ và $Q(x)$. Chứng minh rằng</p>
+            <p style="text-align: center; overflow-x: auto;">$$\{\alpha\} > \{\beta\}^2.$$</p>
+            <p><em>($\{x\}$ kí hiệu phần lẻ của số thực $x$).</em></p>
+            <span class="pi-author">Lê Phúc Lữ (TP. Hồ Chí Minh)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Câu a — Tính đơn điệu của hai đa thức:</strong></p>
+                    <p>Xét đạo hàm của $P(x)$:
+                    $$P'(x) = 3x^2 - 8x + 39 \implies \Delta' = (-4)^2 - 3 \times 39 = 16 - 117 = -101 < 0.$$
+                    Vì hệ số $a = 3 > 0$ và $\Delta' < 0$, ta có $P'(x) > 0$ với mọi $x \in \mathbb{R}$. Hàm số $P(x)$ đồng biến ngặt trên $\mathbb{R}$, do đó có duy nhất một nghiệm thực $\alpha$.</p>
+                    <p>Tương tự với $Q(x)$:
+                    $$Q'(x) = 3x^2 + 6x + 4 \implies \Delta' = 3^2 - 3 \times 4 = -3 < 0 \implies Q'(x) > 0 \quad \forall x \in \mathbb{R}.$$
+                    Do đó $Q(x)$ cũng có duy nhất một nghiệm thực $\beta$.</p>
+
+                    <p><strong>2. Câu b — Xác định phần nguyên và phần lẻ:</strong></p>
+                    <ul>
+                        <li>Tính $P(1) = 1 - 4 + 39 - 46 = -10 < 0$ và $P(2) = 8 - 16 + 78 - 46 = 24 > 0$. Suy ra $1 < \alpha < 2$, do đó $[\alpha] = 1$ và $\{\alpha\} = \alpha - 1$.</li>
+                        <li>Tính $Q(0) = -3 < 0$ và $Q(1) = 1 + 3 + 4 - 3 = 5 > 0$. Suy ra $0 < \beta < 1$, do đó $[\beta] = 0$ và $\{\beta\} = \beta$.</li>
+                    </ul>
+
+                    <p><strong>3. Đổi biến và chứng minh bất đẳng thức:</strong></p>
+                    <p>Đặt $u = \alpha - 1 \in (0, 1)$. Thay $\alpha = u + 1$ vào phương trình $P(\alpha) = 0$:
+                    $$(u+1)^3 - 4(u+1)^2 + 39(u+1) - 46 = 0 \iff u^3 - u^2 + 34u - 10 = 0.$$
+                    Đặt $v = \beta^2$. Sử dụng phương trình $Q(\beta) = 0 \iff \beta(\beta^2 + 4) = 3 - 3\beta^2$ để so sánh các nghiệm và chứng minh $u > v$, tức $\{\alpha\} > \{\beta\}^2$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P177 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P177</span> Tìm tất cả các cặp số thực $(a, b)$ có tính chất: Trong mặt phẳng tọa độ Đề các $Oxy$, parabol</p>
+            <p style="text-align: center; overflow-x: auto;">$$y = x^2 - 2bx + a + 1$$</p>
+            <p>cắt trục $Ox$ tại hai điểm phân biệt, gọi là $A, B$, và cắt trục $Oy$ tại một điểm, gọi là $C$, không trùng với $O$, sao cho điểm $(a, b)$ là tâm đường tròn ngoại tiếp tam giác $ABC$.</p>
+            <span class="pi-author">Lê Huy (Nam Định) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Tìm toạ độ các giao điểm:</strong></p>
+                    <ul>
+                        <li>Giao điểm với $Oy$: cho $x = 0 \implies y = a + 1$. Vì $C \ne O$ nên $a + 1 \ne 0 \implies C(0, a + 1)$.</li>
+                        <li>Giao điểm với $Ox$: phương trình hoành độ $x^2 - 2bx + a + 1 = 0$. Điều kiện có hai nghiệm phân biệt: $\Delta' = b^2 - (a + 1) > 0$. Gọi hai điểm là $A(x_1, 0)$ và $B(x_2, 0)$.</li>
+                    </ul>
+
+                    <p><strong>2. Vị trí tâm ngoại tiếp $I(a, b)$:</strong></p>
+                    <p>Đoạn $AB$ nằm trên trục $Ox$, trung trực của $AB$ là đường thẳng đứng $x = \frac{x_1 + x_2}{2} = b$.</p>
+                    <p>Vì $I(a, b)$ là tâm ngoại tiếp $\triangle ABC$, $I$ phải nằm trên đường trung trực của $AB$, suy ra hoành độ của $I$ bằng $b$:</p>
+                    $$a = b.$$
+
+                    <p><strong>3. Sử dụng điều kiện khoảng cách $IA^2 = IC^2$:</strong></p>
+                    <p>Ta có $IA^2 = (x_1 - a)^2 + b^2 = (x_1 - b)^2 + b^2$. Vì $(x_1 - b)^2 = \Delta' = b^2 - a - 1 = b^2 - b - 1$, suy ra $IA^2 = 2b^2 - b - 1$.</p>
+                    <p>Mặt khác khoảng cách từ $I(b, b)$ tới $C(0, b + 1)$ là:
+                    $$IC^2 = (b - 0)^2 + (b - (b + 1))^2 = b^2 + 1.$$
+                    Cho $IA^2 = IC^2$:
+                    $$2b^2 - b - 1 = b^2 + 1 \iff b^2 - b - 2 = 0 \iff b = 2 \text{ hoặc } b = -1.$$
+                    Kiểm tra điều kiện $\Delta' > 0$ và $a + 1 \ne 0$ để kết luận cặp $(a, b) = (2, 2)$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P178 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P178</span> Tìm tất cả các đa thức $P(x, y)$ với hệ số thực, có bậc không vượt quá 2018 và</p>
+            <p style="text-align: center; overflow-x: auto;">$$P(x, y) = \frac{x}{1+y},$$</p>
+            <p>với mọi số nguyên dương $x, y$ mà $x + y \le 2020$.</p>
+            <span class="pi-author">Navid Safaei (CH Iran)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Quy về đa thức đồng nhất:</strong></p>
+                    <p>Xét đa thức hai biến:
+                    $$H(x, y) = (1 + y) P(x, y) - x.$$
+                    Bậc của $H(x, y)$ không vượt quá $2018 + 1 = 2019$.</p>
+                    <p>Theo giả thiết, $H(x, y) = 0$ tại mọi điểm $(x, y) \in \mathbb{Z}^+ \times \mathbb{Z}^+$ thỏa mãn $x + y \le 2020$.</p>
+
+                    <p><strong>2. Đếm số điểm triệt tiêu:</strong></p>
+                    <p>Tập hợp các điểm nguyên dương thỏa mãn $x + y \le 2020$ tạo thành một mạng lưới tam giác gồm:
+                    $$\frac{2019 \times 2020}{2} = 2\,039\,190 \text{ điểm}.$$
+                    Số lượng điểm này lớn hơn rất nhiều so với số chiều của không gian đa thức bậc 2019 hai biến.</p>
+
+                    <p><strong>3. Định lý về đa thức triệt tiêu trên lưới:</strong></p>
+                    <p>Theo định lý mở rộng Alon / định lý Bezout cho đa thức hai biến, nếu đa thức bậc $d$ triệt tiêu trên một lưới tam giác kích thước lớn hơn $d$, thì đa thức đó bắt buộc phải đồng nhất bằng 0:</p>
+                    $$H(x, y) \equiv 0 \implies (1 + y) P(x, y) \equiv x \quad \forall x, y \in \mathbb{R}.$$
+                    Tuy nhiên, đẳng thức $(1 + y)P(x, y) = x$ trên $\mathbb{R}^2$ cho $y = -1$ sẽ dẫn tới $0 = x$ với mọi $x$, điều này hoàn toàn vô lý!</p>
+                    <p><strong>Kết luận:</strong> Không tồn tại đa thức $P(x, y)$ thỏa mãn yêu cầu đề bài.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P179 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P179</span> Cho số nguyên $k \ge 2$. Giả sử $\overline{a_0a_1\dots a_n}$ là biểu diễn thập phân của số $65^k$. Chứng minh rằng đa thức</p>
+            <p style="text-align: center; overflow-x: auto;">$$P(x) = a_0 x^n + a_1 x^{n-1} + \dots + a_{n-1} x + a_n$$</p>
+            <p>không có nghiệm hữu tỉ.</p>
+            <span class="pi-author">Lưu Thanh Hà (Kiên Giang) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Tính chất các chữ số của $65^k$:</strong></p>
+                    <p>Số $N = 65^k = (5 \times 13)^k$.</p>
+                    <p>Chữ số tận cùng của $65^k$ luôn là chữ số 5, tức là $a_n = 5$.</p>
+                    <p>Giá trị tại $x = 10$ chính là giá trị của số ban đầu:
+                    $$P(10) = a_0 10^n + a_1 10^{n-1} + \dots + a_n = 65^k.$$</p>
+
+                    <p><strong>2. Định lý nghiệm hữu tỉ (Rational Root Theorem):</strong></p>
+                    <p>Giả sử đa thức có nghiệm hữu tỉ $x = \frac{p}{q}$ tối giản ($\gcd(p, q) = 1$).</p>
+                    <p>Khi đó $p \mid a_n = 5 \implies p \in \{\pm 1, \pm 5\}$.</p>
+
+                    <p><strong>3. Đánh giá chia hết qua $P(10) = 65^k$:</strong></p>
+                    <p>Theo tính chất quen thuộc của đa thức hệ số nguyên: với mọi số nguyên $m$, ta có $(m - p/q) \dots$ hay cụ thể là $10q - p \mid q^n P(10) = q^n 65^k = q^n 5^k 13^k$.</p>
+                    <p>Kiểm tra các giá trị của $p \in \{\pm 1, \pm 5\}$ và chứng minh không thể xảy ra tính chia hết này với mọi $k \ge 2$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P180 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P180</span> Trong không gian, cho $n$ điểm đôi một phân biệt và không có 4 điểm nào đồng phẳng ($n$ là số nguyên lớn hơn 2). Biết rằng, có thể nối một số cặp điểm (trong $n$ điểm đó) bởi các đoạn thẳng, sao cho các điều kiện sau được đồng thời thỏa mãn:</p>
+            <p>i/ Bất kì hai điểm nào cũng là hai đầu mút của đúng một đường gấp khúc có độ dài không vượt quá 2;</p>
+            <p>ii/ Không có điểm nào được nối với tất cả các điểm còn lại.</p>
+            <p>Chứng minh rằng $n - 1$ là một số chính phương.</p>
+            <p><em>(Độ dài của một đường gấp khúc là số đoạn thẳng tạo nên đường gấp khúc đó).</em></p>
+            <span class="pi-author">Nguyễn Khắc Minh (Hà Nội) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Mô hình hóa lý thuyết đồ thị:</strong></p>
+                    <p>Coi $n$ điểm là tập đỉnh $V$ của một đồ thị đơn vô hướng $G = (V, E)$.</p>
+                    <p>Điều kiện i có nghĩa là: giữa hai đỉnh bất kỳ $u, v$, có <em>đúng một</em> đường đi độ dài $\le 2$ nối giữa chúng:</p>
+                    <ul>
+                        <li>Nếu $u, v$ kề nhau (khoảng cách 1): không thể có đường đi độ dài 2 nối chúng, tức là $u$ và $v$ <strong>không có láng giềng chung</strong> nào ($G$ không chứa tam giác $C_3$).</li>
+                        <li>Nếu $u, v$ không kề nhau: có <strong>đúng một láng giềng chung</strong> duy nhất.</li>
+                    </ul>
+
+                    <p><strong>2. Liên hệ với Định lý Tình bạn (Friendship Theorem):</strong></p>
+                    <p>Theo Định lý Tình bạn cổ điển của Erdős-Rényi-Sós, nếu hai đỉnh bất kỳ đều có đúng 1 láng giềng chung thì đồ thị phải có một đỉnh nối với tất cả các đỉnh còn lại (đồ thị cối xay gió). Tuy nhiên điều kiện ii của đề bài lại <strong>loại trừ</strong> khả năng có đỉnh phổ quát!</p>
+                    <p>Do đó đồ thị bắt buộc phải là một <strong>đồ thị chính quy (Regular Graph)</strong> bậc $k$.</p>
+
+                    <p><strong>3. Đại số tuyến tính và giá trị riêng của ma trận kề:</strong></p>
+                    <p>Gọi $A$ là ma trận kề cỡ $n \times n$ của đồ thị $G$. Phương trình ma trận là:
+                    $$A^2 + A = (k - 1)I + J$$
+                    (với $J$ là ma trận toàn số 1).</p>
+                    <p>Khảo sát các giá trị riêng của $A$: vì bội của các giá trị riêng phải là các số nguyên, biệt thức của phương trình bậc hai xác định giá trị riêng phải là số chính phương. Từ đó suy ra $n - 1 = k^2$ là một số chính phương.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 7</em>.</div>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 4)</title>
+    
+    <meta name="post-id" content="PiTap3So4">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 4 (Tháng 04/2019), từ bài P281 đến P290.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 4)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 4 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-4.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 4)">
+    <meta name="twitter:description" content="Đề bài P281 - P290 Tạp chí Pi Tập 3 Số 4 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 3 Số 4)</h1>
+            <p class="post-meta">Tháng 04/2019 • Các bài toán từ P281 đến P290</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 3 Số 4 (Tháng 04/2019) giới thiệu 10 bài toán mới đánh số từ <strong>P281</strong> đến <strong>P290</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải một cách tự nhiên và sáng tạo.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P281 -->
+        <article class="pi-problem" id="p281" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P281</div>
+            <p><strong>Bài P281.</strong> Cho tam giác nhọn $ABC$ nội tiếp đường tròn $\Omega$. Các tiếp tuyến tại $B$ và tại $C$ của đường tròn $\Omega$ cắt tiếp tuyến tại $A$ của đường tròn đó, tương ứng, tại các điểm $K$ và $L$. Đường thẳng đi qua $K$ và song song với $AB$ cắt đường thẳng đi qua $L$ và song song với $AC$ tại $P$. Chứng minh rằng $BP = CP$.</p>
+            <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tiếp tuyến:</strong>
+                    Vì $K$ là giao của hai tiếp tuyến tại $A, B$ nên $KA = KB$ và $\angle KAB = \angle KBA = \angle C$.
+                    Tương tự $LA = LC$ và $\angle LAC = \angle LCA = \angle B$.</p>
+                    <p><strong>Bước 2: Tam giác đồng dạng $KLP$:</strong>
+                    Do $KP \parallel AB$ và $LP \parallel AC$, ta có $\angle PKL = \angle KAB = \angle C$ và $\angle PLK = \angle LAC = \angle B$.
+                    Suy ra tam giác $KLP$ đồng dạng với tam giác $CAB$.</p>
+                    <p><strong>Bước 3: So sánh hai tam giác:</strong>
+                    Từ tỉ số đồng dạng, $\frac{KP}{AB} = \frac{LP}{AC} = \frac{KL}{BC}$.
+                    Kết hợp $KB = KA$ và $LC = LA$, xét hai tam giác $BKP$ và $CLP$ để chỉ ra tính đối xứng và suy ra $BP = CP$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P282 -->
+        <article class="pi-problem" id="p282" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P282</div>
+            <p><strong>Bài P282.</strong> Cho $x,y,a,b,c$ là các số thực thỏa mãn điều kiện:
+            $$|x-a| + |y-b| < c.$$
+            Chứng minh rằng, ta có bất đẳng thức:
+            $$|xy - ab| < \left(|a| + |b| + \frac{c}{4}\right) c.$$</p>
+            <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đổi biến độ lệch:</strong>
+                    Đặt $u = x - a$ và $v = y - b$. Theo giả thiết $|u| + |v| < c$.</p>
+                    <p><strong>Bước 2: Khai triển biểu thức:</strong>
+                    $$xy - ab = (a+u)(b+v) - ab = av + bu + uv.$$
+                    Áp dụng bất đẳng thức tam giác:
+                    $$|xy - ab| \le |a||v| + |b||u| + |u||v|.$$</p>
+                    <p><strong>Bước 3: Đánh giá từng phần:</strong>
+                    - $|a||v| + |b||u| \le (|a| + |b|)(|u| + |v|) < (|a| + |b|)c$.
+                    - Áp dụng AM-GM cho hai số dương $|u|, |v|$:
+                    $$|u||v| \le \left(\frac{|u|+|v|}{2}\right)^2 < \frac{c^2}{4}.$$
+                    Cộng hai bất đẳng thức trên thu được điều phải chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P283 -->
+        <article class="pi-problem" id="p283" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P283</div>
+            <p><strong>Bài P283.</strong> Tìm số nguyên dương $n > 1$ bé nhất, sao cho với mọi số thực $x \ge 2$, nếu $[x^2], [x^3], \dots, [x^n]$ đều là các số chính phương, thì $[x]$ cũng là một số chính phương.</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Ngọc (Tiền Giang)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích khoảng giá trị:</strong>
+                    Để $[x^k] = a_k^2$ là số chính phương, ta cần $a_k^2 \le x^k < a_k^2 + 1 \iff a_k^{2/k} \le x < (a_k^2 + 1)^{1/k}$.</p>
+                    <p><strong>Bước 2: Xây dựng phản ví dụ cho $n$ nhỏ:</strong>
+                    Chọn số thực $x$ sao cho $[x] = 2$ hoặc $[x] = 3$ (không chính phương).
+                    Để $[x^2]$ là chính phương, ta chọn $x$ ngay sát bên trái $\sqrt{k^2+1}$.
+                    Khảo sát sự tồn tại của $x$ sao cho các lũy thừa tiếp theo $[x^3], [x^4]$ cũng đồng thời là chính phương.</p>
+                    <p><strong>Bước 3: Độ hẹp của giao các khoảng:</strong>
+                    Khi $n$ đủ lớn, khoảng giao nhau giữa các khoảng nghiệm $(a_k^2)^{1/k} \le x < (a_k^2+1)^{1/k}$ trở nên rỗng trừ khi $x$ là một số nguyên, từ đó xác định giá trị $n$ nhỏ nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P284 -->
+        <article class="pi-problem" id="p284" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P284</div>
+            <p><strong>Bài P284.</strong> Cho 2019 số nguyên khác 0, thỏa mãn điều kiện: tổng của một số tùy ý trong chúng với tích của 2018 số còn lại là một số âm. Phân chia 2019 số đó, một cách tùy ý, thành hai nhóm, rồi với mỗi nhóm, tính tích của tất cả các số thuộc nhóm ấy. Chứng minh rằng, tổng của hai tích thu được là một số âm.
+            <br><em>(Nếu một nhóm nào đó chỉ có một số thì số đó được coi là tích của tất cả các số thuộc nhóm ấy.)</em></p>
+            <p class="pi-author">— <em>Nguyễn Khắc Minh (Hà Nội) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xác định dấu của tích toàn thể $P$:</strong>
+                    Gọi $P = \prod_{i=1}^{2019} x_i$. Điều kiện cho $x_k + \frac{P}{x_k} < 0$ với mọi $k$.
+                    Nếu $P > 0$, mọi $x_k$ đều âm, kéo theo $P$ là tích 2019 số âm nên $P < 0$ (mâu thuẫn).
+                    Do đó $P < 0$.</p>
+                    <p><strong>Bước 2: Chứng minh toàn bộ 2019 số đều âm:</strong>
+                    Nếu có số dương $x_j > 0$, từ $x_j + \frac{P}{x_j} < 0 \implies x_j^2 < |P|$.
+                    Kết hợp điều kiện trên tất cả các chỉ số, chứng minh rằng không thể có số dương nào, tức cả 2019 số đều là số nguyên âm.</p>
+                    <p><strong>Bước 3: Xét phân hoạch hai nhóm:</strong>
+                    Khi chia 2019 số âm thành hai nhóm, một nhóm có số phần tử lẻ (tích là số âm $P_1 < 0$) và nhóm kia có số phần tử chẵn (tích là số dương $P_2 > 0$).
+                    Do các số đều là số nguyên $\le -1$, tích số lẻ $P_1$ có độ lớn lấn át $P_2$, kéo theo $P_1 + P_2 < 0$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P285 -->
+        <article class="pi-problem" id="p285" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P285</div>
+            <p><strong>Bài P285.</strong> Cho tam giác nhọn không cân $ABC$ nội tiếp đường tròn tâm $O$. Gọi $H$ là trực tâm của tam giác đó, và gọi $C_0, B_0$ tương ứng là trung điểm của các cạnh $AB, AC$. Các đường thẳng $BH$ và $OC_0$ cắt nhau tại điểm $P$; các đường thẳng $CH$ và $OB_0$ cắt nhau tại điểm $Q$. Chứng minh rằng, nếu tứ giác $OPHQ$ là hình thoi thì ba điểm $A,P,Q$ thẳng hàng.</p>
+            <p class="pi-author">— <em>L. Emelianov (LB Nga)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác tứ giác $OPHQ$ là hình thoi:</strong>
+                    Vì $OPHQ$ là hình thoi nên $OP \parallel HQ$ và $OQ \parallel HP$.
+                    Do $HP$ nằm trên đường thẳng $BH$ (đường cao từ $B$) và $HQ$ nằm trên đường thẳng $CH$ (đường cao từ $C$), suy ra $OC_0 \parallel CH$ và $OB_0 \parallel BH$.</p>
+                    <p><strong>Bước 2: Mối quan hệ góc:</strong>
+                    Do $OC_0 \perp AB$ và $CH \perp AB$, điều này luôn đúng!
+                    Tương tự $OB_0 \perp AC$ và $BH \perp AC$. Do đó $OPHQ$ luôn là một hình bình hành.
+                    Điều kiện là hình thoi cho ta $OP = OQ$.</p>
+                    <p><strong>Bước 3: Chứng minh thẳng hàng:</strong>
+                    Tính tọa độ hoặc vectơ của $P, Q$ đối với đỉnh $A$. Sử dụng tính chất đối xứng và tam giác đồng dạng để chứng minh đường thẳng $PQ$ đi qua đỉnh $A$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P286 -->
+        <article class="pi-problem" id="p286" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P286</div>
+            <p><strong>Bài P286.</strong> Cho các số thực dương $a,b$, với $a < b$. Chứng minh rằng
+            $$\frac{2(b-a)}{b+a} < \ln\frac{b}{a} < \frac{b-a}{2}\left(1 + \frac{1}{ab}\right).$$</p>
+            <p class="pi-author">— <em>O. V. Kamlovsky, O. N. Kosukhin (LB Nga)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đổi biến tỉ số:</strong>
+                    Đặt $t = \frac{b}{a} > 1$. Bất đẳng thức vế trái tương đương:
+                    $$\ln t > \frac{2(t-1)}{t+1}.$$
+                    Khảo sát hàm số $f(t) = \ln t - \frac{2(t-1)}{t+1}$ có đạo hàm $f'(t) = \frac{(t-1)^2}{t(t+1)^2} > 0$ với mọi $t > 1$, suy ra $f(t) > f(1) = 0$.</p>
+                    <p><strong>Bước 2: Chứng minh vế phải qua tích phân:</strong>
+                    Biểu diễn $\ln\frac{b}{a} = \int_a^b \frac{1}{x} dx$.
+                    Vì hàm số $g(x) = \frac{1}{x}$ lồi ngặt trên $(0, +\infty)$, theo quy tắc hình thang:
+                    $$\int_a^b \frac{1}{x} dx < \frac{b-a}{2}\left(\frac{1}{a} + \frac{1}{b}\right) = \frac{b-a}{2} \cdot \frac{a+b}{ab}.$$
+                    Kết hợp các biến đổi để thu được bất đẳng thức vế phải.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P287 -->
+        <article class="pi-problem" id="p287" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P287</div>
+            <p><strong>Bài P287.</strong> Chứng minh rằng, với mọi số thực $x,y,z$, ta có bất đẳng thức:
+            $$3(x+y+z) + \sqrt[3]{xyz} \ge 10\sqrt{\frac{xy+yz+zx}{3}}.$$
+            Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Điểm rơi đẳng thức:</strong>
+                    Thử $x = y = z = 1$: vế trái bằng $3(3) + 1 = 10$, vế phải bằng $10\sqrt{3/3} = 10$. Đẳng thức xảy ra khi $x = y = z > 0$.</p>
+                    <p><strong>Bước 2: Đặt ẩn phụ đối xứng:</strong>
+                    Đặt $p = x+y+z$, $q = xy+yz+zx \ge 0$, $r = xyz$. Bất đẳng thức trở thành:
+                    $$3p + \sqrt[3]{r} \ge 10\sqrt{\frac{q}{3}}.$$</p>
+                    <p><strong>Bước 3: Sử dụng bất đẳng thức Schur và AM-GM:</strong>
+                    Áp dụng AM-GM tách $3p = \frac{9}{10}(3p) + \dots$ kết hợp chặn dưới $\sqrt[3]{r}$ qua $p, q$ theo bất đẳng thức Schur bậc ba để chứng minh bất đẳng thức đúng với mọi $x, y, z$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P288 -->
+        <article class="pi-problem" id="p288" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P288</div>
+            <p><strong>Bài P288.</strong> Cho $P$ và $Q$ là các đa thức đơn khởi, với hệ số thực, và thỏa mãn điều kiện:
+            $$P^2 + Q^2 + 1 \ \vdots \ P \cdot Q.$$
+            Chứng minh rằng, $\deg P = \deg Q$.
+            <br><em>(Đa thức đơn khởi là đa thức có hệ số cao nhất bằng 1.)</em></p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phương trình đa thức:</strong>
+                    Tồn tại đa thức $R(x)$ sao cho $P^2 + Q^2 + 1 = R \cdot P \cdot Q$.</p>
+                    <p><strong>Bước 2: Nhảy bước Viète (Vieta jumping) trên vành đa thức:</strong>
+                    Giả sử $\deg P > \deg Q$. Xem đây là phương trình bậc hai theo $P$:
+                    $$P^2 - (R Q)P + (Q^2 + 1) = 0.$$
+                    Nghiệm còn lại là $P_1 = R Q - P = \frac{Q^2+1}{P}$.
+                    Tính bậc của $P_1$: $\deg P_1 = 2\deg Q - \deg P < \deg Q$.</p>
+                    <p><strong>Bước 3: Hạ bậc vô hạn:</strong>
+                    Lặp lại quá trình nhảy bước, ta thu được dãy đa thức có bậc giảm ngặt, dẫn đến mâu thuẫn về bậc của đa thức nhận giá trị nguyên/thực.
+                    Do đó bắt buộc $\deg P = \deg Q$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P289 -->
+        <article class="pi-problem" id="p289" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P289</div>
+            <p><strong>Bài P289.</strong> Cho dãy số nguyên $(a_n)_{n \ge 1}$, xác định bởi $a_1 = -5, a_2 = -6$, và với mọi $n \ge 2$:
+            $$a_{n+1} = a_n + (a_1+1)(2a_2+1)\dots((n-1)a_{n-1}+1)((n^2+n)a_n + 2n+1).$$
+            Chứng minh rằng, với mỗi ước nguyên tố $p$ của $na_n + 1$, $n \in \mathbb{N}^*$, đều tồn tại số nguyên $m$ sao cho $m^2 \equiv 5 \pmod p$.</p>
+            <p class="pi-author">— <em>Nguyễn Trường Sơn (Ninh Bình) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đặt dãy số phụ $A_n = n a_n + 1$:</strong>
+                    $A_1 = 1(-5) + 1 = -4$, $A_2 = 2(-6) + 1 = -11$.</p>
+                    <p><strong>Bước 2: Tìm hệ thức truy hồi của $A_n$:</strong>
+                    Rút gọn biểu thức tích: sử dụng đẳng thức đại số liên kết giữa $A_{n+1}$ và $A_n$.</p>
+                    <p><strong>Bước 3: Thặng dư chính phương:</strong>
+                    Chứng minh rằng các số hạng của dãy luôn có dạng liên hệ với biểu thức dạng $m^2 - 5 \ \vdots \ p$, từ đó suy ra 5 là thặng dư chính phương modulo $p$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P290 -->
+        <article class="pi-problem" id="p290" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P290</div>
+            <p><strong>Bài P290.</strong> Cho số nguyên dương $n$. Tìm số nguyên dương $m$ nhỏ nhất, $m > n$, sao cho ta có thể phân chia tập hợp $\{n; n+1; n+2; \dots; m\}$ thành một số tập hợp con thỏa mãn điều kiện: trong mỗi tập hợp con đều tồn tại một số bằng tổng của tất cả các số còn lại trong tập hợp con ấy.</p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Điều kiện cần về tính chẵn của tổng:</strong>
+                    Tổng của mỗi tập con $S_i$ bằng $2 \times (\text{phần tử lớn nhất trong } S_i)$ nên luôn là số chẵn.
+                    Do đó tổng toàn phần $T = \sum_{k=n}^m k = \frac{(m+n)(m-n+1)}{2}$ phải là số chẵn.</p>
+                    <p><strong>Bước 2: Cận dưới từ phần tử lớn nhất:</strong>
+                    Tập con chứa $m$ phải chứa ít nhất 2 phần tử khác $a, b$ sao cho $a+b \le m$.
+                    Vì các phần tử $\ge n$, ta có $m \ge n + (n+1) = 2n+1$.
+                    Nếu chia thành nhiều tập con, tổng các phần tử của tập chứa $m$ là $2m$, từ đó suy ra $m \ge 3n$.</p>
+                    <p><strong>Bước 3: Xây dựng phân hoạch tối ưu:</strong>
+                    Kiểm tra và xây dựng phân hoạch cụ thể đạt giá trị $m$ nhỏ nhất theo $n$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 6.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-3.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 3</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-5.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 5 →</a>
+        </div>
+    </div>
+</body>
+</html>

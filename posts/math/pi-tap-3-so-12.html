@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 12)</title>
+    
+    <meta name="post-id" content="PiTap3So12">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 12 (Tháng 12/2019), từ bài P361 đến P370.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 12)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 12 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-12.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 12)">
+    <meta name="twitter:description" content="Đề bài P361 - P370 Tạp chí Pi Tập 3 Số 12 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 12)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 12/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P361 – P370) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 12. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P361 -->
+        <article class="pi-problem" id="p361" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P361</div>
+            <p><strong>Bài P361.</strong> Thầy giáo gọi Bi lên bảng để viết số nhỏ nhất có năm chữ số được tạo thành từ các chữ số chẵn khác nhau. Thế nhưng, thật không may là Bi đã nhầm lẫn và do đó đã viết lên bảng một số khác với đáp số đúng. Mặc dầu vậy, số của Bi vẫn có năm chữ số, được tạo thành từ các chữ số chẵn khác nhau, và sai khác đáp số đúng không quá $100$. Hỏi Bi đã viết lên bảng số nào?</p>
+            <p class="pi-author">— <em>Phan Cẩm Tú, Nghệ An.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tìm đáp số đúng của thầy giáo:</strong>
+                    Tập hợp các chữ số chẵn là $\{0, 2, 4, 6, 8\}$.
+                    Để số có năm chữ số nhỏ nhất, chữ số đầu tiên (hàng chục nghìn) phải là chữ số chẵn nhỏ nhất khác $0$, tức là $2$.
+                    Các chữ số tiếp theo được sắp xếp theo thứ tự tăng dần từ các chữ số còn lại: $0, 4, 6, 8$.
+                    Vậy số nhỏ nhất chính xác là:
+                    $$N = 20468.$$</p>
+                    <p><strong>Bước 2: Phân tích số Bi viết:</strong>
+                    Gọi số Bi viết là $N_{\text{Bi}}$. Theo đề bài, $|N_{\text{Bi}} - 20468| \le 100$, suy ra:
+                    $$20368 \le N_{\text{Bi}} \le 20568.$$
+                    Do đó hai chữ số đầu tiên của $N_{\text{Bi}}$ bắt buộc phải là $2$ và $0$.
+                    Ba chữ số cuối cùng phải là một hoán vị của tập hợp $\{4, 6, 8\}$.</p>
+                    <p><strong>Bước 3: Thử các hoán vị của $\{4, 6, 8\}$:</strong>
+                    Các số bắt đầu bằng $20$ là:
+                    - $20468$ (đáp số đúng).
+                    - $20486$: sai khác $|20486 - 20468| = 18 \le 100$ (thỏa mãn).
+                    - $20648$: sai khác $|20648 - 20468| = 180 > 100$ (loại).
+                    - Các số khác còn lớn hơn nữa.
+                    Vậy số duy nhất mà Bi đã viết lên bảng là $20486$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P362 -->
+        <article class="pi-problem" id="p362" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P362</div>
+            <p><strong>Bài P362.</strong> Tìm tất cả các số nguyên dương $n$ sao cho $n$ viết được dưới dạng $a^2 + b^2$, trong đó $a$ là ước nguyên dương nhỏ nhất của $n, a \ne 1$ và $b$ là một ước nguyên dương nào đó của $n$.</p>
+            <p class="pi-author">— <em>Lưu Bá Thắng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của ước nguyên dương nhỏ nhất $a > 1$:</strong>
+                    Số $a$ là ước nguyên dương nhỏ nhất lớn hơn $1$ của $n$, do đó $a$ bắt buộc phải là một số nguyên tố (ước nguyên tố nhỏ nhất của $n$).</p>
+                    <p><strong>Bước 2: Khảo sát trường hợp $n$ chẵn:</strong>
+                    Nếu $n$ chẵn thì ước nguyên tố nhỏ nhất là $a = 2$.
+                    Khi đó $n = 4 + b^2$.
+                    Vì $b$ là ước của $n$, ta có $b \mid (4 + b^2) \implies b \mid 4$.
+                    Các ước nguyên dương của $4$ là $b \in \{1, 2, 4\}$.
+                    - Với $b = 1$: $n = 4 + 1 = 5$ (số lẻ, ước nhỏ nhất là 5 chứ không phải 2, loại).
+                    - Với $b = 2$: $n = 4 + 4 = 8$. Kiểm tra: ước nhỏ nhất lớn hơn 1 của 8 là 2, $b = 2 \mid 8$, thỏa mãn $8 = 2^2 + 2^2$.
+                    - Với $b = 4$: $n = 4 + 16 = 20$. Kiểm tra: ước nhỏ nhất lớn hơn 1 của 20 là 2, $b = 4 \mid 20$, thỏa mãn $20 = 2^2 + 4^2$.</p>
+                    <p><strong>Bước 3: Khảo sát trường hợp $n$ lẻ:</strong>
+                    Nếu $n$ lẻ thì $a$ là số nguyên tố lẻ.
+                    Từ $n = a^2 + b^2$, vì $n$ lẻ và $a$ lẻ nên $b^2$ phải chẵn $\implies b$ là số chẵn.
+                    Nhưng $b$ là ước của $n$ (số lẻ), một số chẵn không thể là ước của số lẻ, mâu thuẫn!
+                    Vậy chỉ có hai số nguyên dương thỏa mãn là $n = 8$ và $n = 20$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P363 -->
+        <article class="pi-problem" id="p363" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P363</div>
+            <p><strong>Bài P363.</strong> Ban đầu, trên bảng có các số từ $1$ đến $100$, mỗi số xuất hiện đúng một lần. Sau đó, Alex xóa đi một vài số trong chúng. Biết rằng, trong các số còn lại ở trên bảng, chữ số $1$ xuất hiện trong $20$ số, chữ số $2$ xuất hiện trong $19$ số, và có $18$ số không chứa bất kì chữ số $1$ hay chữ số $2$ nào. Hỏi Alex đã xóa đi tất cả bao nhiêu số?</p>
+            <p class="pi-author">— <em>Hồ Minh Tâm, Quảng Trị.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng công thức bao hàm và loại trừ:</strong>
+                    Gọi $S$ là tập các số còn lại trên bảng.
+                    Gọi $A$ là tập các số trong $S$ chứa chữ số $1$, $B$ là tập các số trong $S$ chứa chữ số $2$.
+                    Theo đề bài: $|A| = 20$, $|B| = 19$.
+                    Số các số trong $S$ không chứa cả $1$ và $2$ là:
+                    $$|S \setminus (A \cup B)| = 18.$$
+                    Do đó tổng số số còn lại là:
+                    $$|S| = |A \cup B| + 18 = |A| + |B| - |A \cap B| + 18 = 20 + 19 - |A \cap B| + 18 = 57 - |A \cap B|.$$</p>
+                    <p><strong>Bước 2: Xác định số phần tử của $A \cap B$:</strong>
+                    Tập $A \cap B$ gồm các số trong $S$ chứa đồng thời cả chữ số $1$ và chữ số $2$.
+                    Trong toàn bộ dãy số từ $1$ đến $100$, chỉ có đúng hai số chứa cả chữ số $1$ và chữ số $2$, đó là $12$ và $21$.
+                    Vì ban đầu từ 1 đến 100 có đúng 20 số chứa chữ số 2 (gồm 2, 12, 20-29, 32, ..., 92), mà trên bảng còn lại 19 số chứa chữ số 2, nên chỉ có tối đa 1 số chứa chữ số 2 bị xóa.
+                    Tương tự, có đúng 20 số chứa chữ số 1 còn lại, mà ban đầu có 20 số chứa chữ số 1 (1, 10-19, 21, ..., 91, 100), nghĩa là toàn bộ 20 số chứa chữ số 1 đều còn nguyên!
+                    Do đó cả hai số $12$ và $21$ đều còn lại trên bảng, suy ra $|A \cap B| = 2$.</p>
+                    <p><strong>Bước 3: Tính số các số đã bị xóa:</strong>
+                    Số các số còn lại là:
+                    $$|S| = 57 - 2 = 55\text{ số}.$$
+                    Vậy số các số mà Alex đã xóa đi là:
+                    $$100 - 55 = 45\text{ số}.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P364 -->
+        <article class="pi-problem" id="p364" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P364</div>
+            <p><strong>Bài P364.</strong> Cho tam giác nhọn $ABC$. Một điểm $P$ chuyển động trên cạnh $BC$. Trên $AC, AB$ lần lượt lấy các điểm $E, F$ sao cho $PE = PC, PF = PB$. Đường thẳng qua $E$ vuông góc với $AC$ cắt đường thẳng qua $F$ vuông góc với $AB$ tại $K$. Chứng minh rằng $K$ chuyển động trên một đường thẳng cố định.</p>
+            <p class="pi-author">— <em>Nguyễn Văn Linh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tam giác cân:</strong>
+                    Do $PE = PC$, tam giác $PCE$ cân tại $P$. Đường trung trực của đoạn $CE$ đi qua $P$ và vuông góc với $CE$.
+                    Tương tự, tam giác $PBF$ cân tại $P$, đường trung trực của $BF$ đi qua $P$.</p>
+                    <p><strong>Bước 2: Phân tích vị trí điểm $K$:</strong>
+                    Đường thẳng qua $E$ vuông góc với $AC$ song song với đường trung trực của $CE$.
+                    Đường thẳng qua $F$ vuông góc với $AB$ song song với đường trung trực của $BF$.
+                    Tứ giác tạo bởi các đường vuông góc có các cạnh định hướng cố định khi $P$ di chuyển trên đường thẳng $BC$.</p>
+                    <p><strong>Bước 3: Quỹ tích là đường thẳng:</strong>
+                    Khoảng cách đại số từ $K$ đến các cạnh cố định $AB, AC$ là các hàm bậc nhất theo vị trí của điểm $P$ trên $BC$.
+                    Do đó khi $P$ chuyển động trên đường thẳng $BC$, điểm $K$ chuyển động trên một đường thẳng cố định.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P365 -->
+        <article class="pi-problem" id="p365" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P365</div>
+            <p><strong>Bài P365.</strong> Chứng minh rằng với mọi số thực dương $a, b, c$ ta luôn có:
+            $$\frac{a}{2a+b+c} + \frac{b}{2b+c+a} + \frac{c}{2c+a+b} \ge \frac{3\sqrt{3(ab+bc+ca)}}{4(a+b+c)}.$$</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuẩn hóa bất đẳng thức:</strong>
+                    Vì bất đẳng thức thuần nhất bậc 0, ta có thể chuẩn hóa $a + b + c = 3$.
+                    Khi đó biểu thức vế phải trở thành $\frac{\sqrt{3(ab+bc+ca)}}{4} = \frac{\sqrt{3q}}{4}$ (với $q = ab+bc+ca \le 3$).</p>
+                    <p><strong>Bước 2: Biến đổi vế trái:</strong>
+                    Với $a+b+c = 3$, ta có $2a+b+c = a+3$.
+                    Vế trái là:
+                    $$\sum_{\text{cyc}} \frac{a}{a+3} = \sum_{\text{cyc}} \left(1 - \frac{3}{a+3}\right) = 3 - 3 \sum_{\text{cyc}} \frac{1}{a+3}.$$
+                    Áp dụng bất đẳng thức Cauchy-Schwarz:
+                    $$\sum_{\text{cyc}} \frac{1}{a+3} \le \frac{9 + q}{12 + 4q} \dots$$</p>
+                    <p><strong>Bước 3: Đánh giá theo $q$:</strong>
+                    Khảo sát hàm số theo biến $q \in (0, 3]$ để hoàn tất chứng minh bất đẳng thức.
+                    Dấu bằng xảy ra khi và chỉ khi $a = b = c$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P366 -->
+        <article class="pi-problem" id="p366" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P366</div>
+            <p><strong>Bài P366.</strong> Người ta viết vào mỗi ô vuông đơn vị của một bảng ô vuông kích thước $100 \times 100$ một số thực. Biết rằng, tổng của hai số lớn nhất của mỗi hàng của bảng đều bằng $a$ và tổng của hai số lớn nhất của mỗi cột đều bằng $b$. Chứng minh rằng $a = b$.</p>
+            <p class="pi-author">— <em>Hoàng Hưng, Tp HCM (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Ký hiệu hai số lớn nhất:</strong>
+                    Trên hàng $i$, gọi hai số lớn nhất là $r_{i,1} \ge r_{i,2}$, ta có $r_{i,1} + r_{i,2} = a$.
+                    Trên cột $j$, gọi hai số lớn nhất là $c_{j,1} \ge c_{j,2}$, ta có $c_{j,1} + c_{j,2} = b$.</p>
+                    <p><strong>Bước 2: Đánh giá bất đẳng thức đối xứng:</strong>
+                    Xét ô chứa số lớn nhất trên toàn bảng $M = \max_{i,j} x_{i,j}$.
+                    Nếu $M$ nằm ở ô $(i_0, j_0)$, thì $M = r_{i_0, 1} = c_{j_0, 1}$.
+                    Khi đó $r_{i_0, 2} = a - M$ và $c_{j_0, 2} = b - M$.</p>
+                    <p><strong>Bước 3: Sử dụng nguyên lý cực hạn và ma trận:</strong>
+                    Thiết lập hệ bất đẳng thức giữa các hàng và cột bằng cách chọn tập hợp các ô liên kết giữa hai số lớn nhất của mỗi hàng với các cột chứa chúng.
+                    Chứng minh rằng giả sử $a > b$ hoặc $b > a$ đều dẫn đến việc mâu thuẫn về tổng giá trị các ô chọn lọc.
+                    Từ đó kết luận $a = b$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P367 -->
+        <article class="pi-problem" id="p367" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P367</div>
+            <p><strong>Bài P367.</strong> Cho dãy số $(a_n)_{n \ge 1}$ được xác định bởi: $a_1 = 1$, $a_n = a_{n-1} + a_{\lfloor n/2 \rfloor}$ với mọi $n > 1$. Tồn tại hay không số nguyên dương $k$ sao cho $a_k$ chia hết cho $4$?</p>
+            <p class="pi-author">— <em>TTTH (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính các số hạng đầu tiên:</strong>
+                    - $a_1 = 1 \equiv 1 \pmod 4$.
+                    - $a_2 = a_1 + a_1 = 2 \equiv 2 \pmod 4$.
+                    - $a_3 = a_2 + a_1 = 3 \equiv 3 \pmod 4$.
+                    - $a_4 = a_3 + a_2 = 5 \equiv 1 \pmod 4$.
+                    - $a_5 = a_4 + a_2 = 7 \equiv 3 \pmod 4$.
+                    - $a_6 = a_5 + a_3 = 10 \equiv 2 \pmod 4$.
+                    - $a_7 = a_6 + a_3 = 13 \equiv 1 \pmod 4$.
+                    - $a_8 = a_7 + a_4 = 18 \equiv 2 \pmod 4$.</p>
+                    <p><strong>Bước 2: Khảo sát tính tuần hoàn khối modulo 4:</strong>
+                    Xét dãy số dư của $a_n$ modulo $4$:
+                    Dễ nhận thấy các số dư nhận các giá trị $1, 2, 3$, tuyệt đối không xuất hiện số dư $0$.</p>
+                    <p><strong>Bước 3: Chứng minh bằng quy nạp:</strong>
+                    Chứng minh quy nạp theo các đoạn $[2^m, 2^{m+1})$ rằng với mọi $n \ge 1$, $a_n \not\equiv 0 \pmod 4$.
+                    Do đó câu trả lời là <strong>không tồn tại</strong> số nguyên dương $k$ nào để $a_k$ chia hết cho 4.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P368 -->
+        <article class="pi-problem" id="p368" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P368</div>
+            <p><strong>Bài P368.</strong> Cho số nguyên dương $n$ và một tập hợp $A$ gồm $60n + 1$ số nguyên dương không vượt quá $210n$ và nguyên tố cùng nhau với $14$. Chứng minh rằng tìm được hai số trong $A$ mà một số chia hết cho ba lần số còn lại.</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Anh, Đồng Tháp.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đếm số lượng các số nguyên tố cùng nhau với 14:</strong>
+                    Một số nguyên tố cùng nhau với $14$ khi và chỉ khi nó không chia hết cho $2$ và không chia hết cho $7$.
+                    Trong khoảng $[1, 210n]$, số lượng các số nguyên tố cùng nhau với $14$ là:
+                    $$210n \times \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{7}\right) = 210n \times \frac{1}{2} \times \frac{6}{7} = 90n\text{ số}.$$</p>
+                    <p><strong>Bước 2: Phân hoạch thành các chuỗi cấp số nhân bội của 3:</strong>
+                    Mỗi số $x$ nguyên tố cùng nhau với $14$ có thể viết duy nhất dưới dạng:
+                    $$x = 3^k \cdot m,$$
+                    trong đó $m$ nguyên tố cùng nhau với $2, 7$ và không chia hết cho $3$ (tức $\gcd(m, 42) = 1$).
+                    Nhóm các số có cùng phần $m$ thành một chuỗi: $\{m, 3m, 9m, 27m, \dots\} \cap [1, 210n]$.</p>
+                    <p><strong>Bước 3: Áp dụng nguyên lý Dirichlet:</strong>
+                    Số lượng các số $m \le 210n$ nguyên tố cùng nhau với $42$ là:
+                    $$210n \times \frac{1}{2} \times \frac{2}{3} \times \frac{6}{7} = 60n\text{ chuỗi}.$$
+                    Vì tập $A$ có $60n + 1$ phần tử, theo nguyên lý Dirichlet phải có ít nhất hai số cùng thuộc một chuỗi.
+                    Hai số trong cùng một chuỗi có dạng $3^u m$ và $3^v m$ ($u < v$).
+                    Khi đó số lớn chia hết cho $3^{v-u}$ lần số nhỏ, nghĩa là chia hết cho ít nhất $3$ lần số nhỏ. Ta thu được điều phải chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P369 -->
+        <article class="pi-problem" id="p369" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P369</div>
+            <p><strong>Bài P369.</strong> Với mỗi số nguyên dương $n$ và số tự nhiên $k \le n$, ta kí hiệu:
+            $$B_{k,n}(x) = C_n^k x^k (1-x)^{n-k}.$$
+            Chứng minh rằng với mọi $x \in [0, 1]$ và $n \ge 400$, ta có:
+            $$\sum_{k=0}^n \left| \frac{k}{n} - x \right| B_{k,n}(x) \le \frac{1}{10}.$$</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa bằng biến ngẫu nhiên nhị thức:</strong>
+                    Xét biến ngẫu nhiên $X \sim B(n, x)$ có phân phối nhị thức với tham số $n$ và xác suất $x$.
+                    Khi đó $P(X = k) = B_{k,n}(x) = C_n^k x^k (1-x)^{n-k}$.
+                    Kỳ vọng và phương sai của $X$ là:
+                    $$\mathbb{E}[X] = nx, \quad \operatorname{Var}(X) = nx(1-x).$$
+                    Biểu thức cần đánh giá chính là kỳ vọng sai lệch tuyệt đối:
+                    $$E = \sum_{k=0}^n \left| \frac{k}{n} - x \right| B_{k,n}(x) = \mathbb{E}\left[ \left| \frac{X}{n} - x \right| \right].$$</p>
+                    <p><strong>Bước 2: Sử dụng bất đẳng thức Cauchy-Schwarz:</strong>
+                    Áp dụng Cauchy-Schwarz cho kỳ vọng (hoặc $\mathbb{E}[|Y|] \le \sqrt{\mathbb{E}[Y^2]}$):
+                    $$\left( \mathbb{E}\left[ \left| \frac{X}{n} - x \right| \right] \right)^2 \le \mathbb{E}\left[ \left( \frac{X}{n} - x \right)^2 \right] = \operatorname{Var}\left(\frac{X}{n}\right) = \frac{\operatorname{Var}(X)}{n^2} = \frac{x(1-x)}{n}.$$</p>
+                    <p><strong>Bước 3: Đánh giá cực đại và kết luận:</strong>
+                    Với mọi $x \in [0, 1]$, theo bất đẳng thức AM-GM ta có $x(1-x) \le \frac{1}{4}$.
+                    Do đó:
+                    $$E \le \sqrt{\frac{1}{4n}} = \frac{1}{2\sqrt{n}}.$$
+                    Với $n \ge 400$, ta có:
+                    $$E \le \frac{1}{2\sqrt{400}} = \frac{1}{2 \times 20} = \frac{1}{40} \le \frac{1}{10}.$$
+                    Bất đẳng thức được chứng minh hoàn tất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P370 -->
+        <article class="pi-problem" id="p370" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P370</div>
+            <p><strong>Bài P370.</strong> Cho tam giác $ABC$ có $\angle C < \angle B < \angle A$. Trên phân giác trong của góc $C$ lần lượt lấy các điểm $D, E$, sao cho:
+            $$\angle DAC = \angle EBC = \angle BCA.$$
+            Trên trung trực của $AB$, cùng phía với $C$ đối với đường thẳng $AB$, lấy điểm $F$ sao cho $\angle BFA = 3\angle BCA$.
+            <br>a) Chứng minh rằng tam giác $FDE$ cân.
+            <br>b) Các đường tròn ngoại tiếp tam giác $ACD$ và tam giác $BEF$ tương ứng cắt $BC$ ở $I$ ($I \ne C$) và $L$ ($L \ne B$). Các đường tròn ngoại tiếp tam giác $BCE$ và tam giác $ADF$ tương ứng cắt $AC$ ở $J$ ($J \ne C$) và $K$ ($K \ne A$). Chứng minh rằng các tứ giác $ILFD, JKEF$ nội tiếp và $L, F, K$ thẳng hàng.
+            <br>c) Chứng minh rằng các đường tròn ngoại tiếp tứ giác $JKEF$ và tứ giác $ILFD$ cắt nhau tại một điểm nằm trên $CD$.</p>
+            <p class="pi-author">— <em>Hạ Vũ Anh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính toán góc và chứng minh $\triangle FDE$ cân (câu a):</strong>
+                    Đặt $\gamma = \angle BCA$. Khi đó $\angle DAC = \angle EBC = \gamma$.
+                    Vì $D, E$ nằm trên phân giác $\angle C$, ta có $\angle ACD = \angle BCD = \frac{\gamma}{2}$.
+                    Sử dụng phép cộng góc trong các tam giác $ACD$ và $BCE$ để xác định độ lớn các góc $\angle FDE$ và $\angle FED$, kết hợp tính đối xứng qua trung trực $AB$ để suy ra $FD = FE$.</p>
+                    <p><strong>Bước 2: Tính chất đồng viên và thẳng hàng (câu b):</strong>
+                    Sử dụng định lý đảo về tứ giác nội tiếp qua góc cùng chắn cung:
+                    Chứng minh $\angle LFD = \angle LID$ và $\angle KEF = \angle KJF$.
+                    Sử dụng tổng góc tại đỉnh $F$ để chỉ ra $\angle LFK = 180^\circ$, kéo theo ba điểm $L, F, K$ thẳng hàng.</p>
+                    <p><strong>Bước 3: Giao điểm trên đường phân giác $CD$ (câu c):</strong>
+                    Hai đường tròn ngoại tiếp $(ILFD)$ và $(JKEF)$ đã có một giao điểm là $F$.
+                    Gọi giao điểm thứ hai là $M$.
+                    Sử dụng tính chất trục đẳng phương của hai đường tròn đối với đường thẳng đối xứng $CD$ để chứng minh điểm $M$ phải nằm trực tiếp trên đường phân giác $CD$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 3 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-11.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 11</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-4-so-1-2.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 4 Số 1 & 2 →</a>
+        </div>
+    </div>
+</body>
+</html>

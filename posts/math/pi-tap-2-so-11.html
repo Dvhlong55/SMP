@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 11)</title>
+    
+    <meta name="post-id" content="PiTap2So11">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 11 (Tháng 11/2018), từ bài P231 đến P240.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 11)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 11 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-11.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 11)">
+    <meta name="twitter:description" content="Đề bài P231 - P240 Tạp chí Pi Tập 2 Số 11 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 2 Số 11)</h1>
+            <p class="post-meta">Tháng 11/2018 • Các bài toán từ P231 đến P240</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 2 Số 11 (Tháng 11/2018) giới thiệu 10 bài toán mới đánh số từ <strong>P231</strong> đến <strong>P240</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải mà không làm mất đi trải nghiệm tự mình tư duy và khám phá.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P231 -->
+        <article class="pi-problem" id="p231" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P231</div>
+            <p><strong>Bài P231.</strong> Cho hình thang $ABCD$, với $BC$ và $AD$ là các cạnh đáy. Đường tròn đường kính $AB$ cắt các đường chéo $AC$ và $BD$ tương ứng tại $M$ và $N$. Đường tròn đường kính $CD$ cắt các đường chéo $AC$ và $BD$ tương ứng tại $K$ và $L$. Chứng minh rằng $NK \parallel ML$.</p>
+            <p class="pi-author">— <em>Sergei Mazanik (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất vuông góc của góc nội tiếp chắn nửa đường tròn:</strong>
+                    Vì $M, N$ thuộc đường tròn đường kính $AB$ nên $BM \perp AC$ và $AN \perp BD$.
+                    Tương tự $K, L$ thuộc đường tròn đường kính $CD$ nên $DK \perp AC$ và $CL \perp BD$.</p>
+                    <p><strong>Bước 2: Các cặp đường thẳng song song:</strong>
+                    Do cùng vuông góc với $AC$, ta có $BM \parallel DK$.
+                    Do cùng vuông góc với $BD$, ta có $AN \parallel CL$.</p>
+                    <p><strong>Bước 3: Định lý Thales và tỉ số đoạn thẳng:</strong>
+                    Gọi $O$ là giao điểm của hai đường chéo $AC$ và $BD$. Vì $BC \parallel AD$ nên tam giác $OBC \sim ODA$.
+                    Từ các cặp song song, áp dụng định lý Thales trong các tam giác để suy ra tỉ số:
+                    $$\frac{OM}{OK} = \frac{OL}{ON} \iff OM \cdot ON = OK \cdot OL \iff \frac{OK}{OM} = \frac{ON}{OL}.$$
+                    Theo định lý Thales đảo trong tam giác hình thành bởi các tia $OA, OD$, suy ra $NK \parallel ML$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P232 -->
+        <article class="pi-problem" id="p232" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P232</div>
+            <p><strong>Bài P232.</strong> Giải phương trình:
+            $$\sqrt[3]{x^2 - 1} + x = \sqrt{x^3 - 2}.$$</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Điều kiện và nhẩm nghiệm:</strong>
+                    Điều kiện: $x^3 - 2 \ge 0 \iff x \ge \sqrt[3]{2} \approx 1{,}26$.
+                    Thử $x = 3$: $\sqrt[3]{3^2-1} + 3 = 2 + 3 = 5$, vế phải $\sqrt{3^3-2} = \sqrt{25} = 5$. Vậy $x = 3$ là nghiệm.</p>
+                    <p><strong>Bước 2: Phân tích liên hợp:</strong>
+                    Chuyển vế và ghép nhân tử tách $(x - 3)$:
+                    $$(\sqrt[3]{x^2-1} - 2) + (x - 3) = \sqrt{x^3-2} - 5.$$
+                    Sử dụng các hằng đẳng thức liên hợp:
+                    $$\frac{x^2-9}{\sqrt[3]{(x^2-1)^2} + 2\sqrt[3]{x^2-1} + 4} + (x-3) = \frac{x^3-27}{\sqrt{x^3-2} + 5}.$$</p>
+                    <p><strong>Bước 3: Đánh giá phần còn lại:</strong>
+                    Đặt nhân tử chung $(x - 3)$, chứng minh biểu thức còn lại luôn vô nghiệm trên khoảng xác định để kết luận $x = 3$ là nghiệm duy nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P233 -->
+        <article class="pi-problem" id="p233" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P233</div>
+            <p><strong>Bài P233.</strong> Cặp số nguyên dương $(a,b)$ được gọi là <em>cặp cân bằng</em> nếu hai số nguyên dương $a,b$ có cùng tập ước nguyên tố.
+            <br>1) Tìm tất cả các số nguyên dương $n$ sao cho $(n, n+6)$ là cặp cân bằng.
+            <br>2) Chứng minh rằng cặp số nguyên dương $(a + 2^k, b + 2^k)$ là cặp cân bằng với mọi số nguyên dương $k$ khi và chỉ khi $a = b$.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phần 1 — Ước nguyên tố của $n$ và $n+6$:</strong>
+                    Mọi ước nguyên tố chung của $n$ và $n+6$ phải chia hết hiệu $(n+6) - n = 6$. Do đó tập ước nguyên tố chỉ có thể chứa 2 và/hoặc 3.
+                    - Nếu tập ước nguyên tố chỉ là $\{2\}$: $n = 2^x, n+6 = 2^y \implies 2^x(2^{y-x}-1) = 6 \implies x = 1, n = 2$.
+                    - Nếu tập ước nguyên tố chỉ là $\{3\}$: $n = 3^x, n+6 = 3^y \implies 3^x(3^{y-x}-1) = 6 \implies x = 1, n = 3$.
+                    - Xét trường hợp cả 2 và 3 là ước nguyên tố: $n = 2^x \cdot 3^y$, giải phương trình nghiệm nguyên tương ứng.</p>
+                    <p><strong>Bước 2: Phần 2 — Chứng minh $a = b$:</strong>
+                    Nếu $a \ne b$, giả sử $a < b$. Khi $k$ thay đổi, số $2^k + a$ và $2^k + b$ luôn có cùng tập ước nguyên tố.
+                    Chọn $k$ đủ lớn và khai thác định lý Zsigmondy hoặc tính chất ước nguyên tố lũy thừa của 2 để chỉ ra tồn tại ước nguyên tố lẻ của $2^k + a$ không chia hết $b - a$, dẫn đến mâu thuẫn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P234 -->
+        <article class="pi-problem" id="p234" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P234</div>
+            <p><strong>Bài P234.</strong> Người ta điền vào mỗi ô vuông con của bảng ô vuông kích thước $11 \times 11$ một số thực, sao cho tích của tất cả các số trong một bảng con bất kỳ kích thước $5 \times 5$ bằng tích của tất cả các số trong một bảng con bất kỳ kích thước $6 \times 6$.
+            <br>Hỏi có tồn tại hay không một cách điền số thỏa mãn điều kiện nêu trên, sao cho tích của tất cả các số trong bảng $11 \times 11$ bằng 2018?</p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tích các bảng con:</strong>
+                    Gọi $P$ là tích của một bảng $5 \times 5$ bất kỳ và cũng là tích của một bảng $6 \times 6$ bất kỳ.
+                    Nếu $P = 0$, trong bảng có số 0 dẫn tới tích toàn bảng bằng 0, không thể bằng 2018. Xét $P \ne 0$.</p>
+                    <p><strong>Bước 2: Phân tích kích thước 11:</strong>
+                    Chú ý $11 = 5 + 6$.
+                    Xét bảng kích thước $11 \times 11$, ta có thể chia nó thành 4 góc: một bảng $5 \times 5$, một bảng $6 \times 6$, một bảng $5 \times 6$ và một bảng $6 \times 5$.</p>
+                    <p><strong>Bước 3: Sử dụng tính tịnh tiến:</strong>
+                    Tịnh tiến một bảng $5 \times 5$ sang phải 1 ô, tích không đổi, suy ra tỉ số các cột.
+                    Từ mối quan hệ ràng buộc giữa các bảng $5 \times 5$ và $6 \times 6$, chỉ ra rằng tích của bảng $11 \times 11$ có biểu diễn cố định theo $P$ hoặc có thể xây dựng các giá trị ô phù hợp để tích đạt 2018.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P235 -->
+        <article class="pi-problem" id="p235" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P235</div>
+            <p><strong>Bài P235.</strong> Cho tam giác không cân $ABC$. Gọi $A_1$ là trung điểm cạnh $BC$, và gọi $G$ là trọng tâm của tam giác đó. Trong nửa mặt phẳng bờ $BG$ không chứa $A$, lấy các điểm $K, L$ sao cho $GBKL$ là một hình vuông. Trong nửa mặt phẳng bờ $CG$ không chứa $B$, lấy các điểm $M, N$ sao cho $GCMN$ là một hình vuông. Gọi $A_2$ là trung điểm của đoạn thẳng nối tâm của hai hình vuông vừa nêu. Đường tròn ngoại tiếp tam giác $A_1A_2G$ cắt lại cạnh $BC$ tại điểm thứ hai $X$ (khác $A_1$). Hãy tính tỷ số $\frac{A_1X}{XH}$, trong đó $H$ là chân đường cao xuất phát từ $A$ của tam giác $ABC$.</p>
+            <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Biểu diễn tọa độ tâm hình vuông:</strong>
+                    Gọi $O_1, O_2$ lần lượt là tâm của các hình vuông $GBKL$ và $GCMN$.
+                    Sử dụng phép quay vectơ góc $90^\circ$ hoặc số phức: tọa độ của $O_1, O_2$ được biểu diễn trực tiếp qua tọa độ của $G, B, C$.</p>
+                    <p><strong>Bước 2: Vị trí của trung điểm $A_2$:</strong>
+                    Vì $A_1$ là trung điểm $BC$, ta có $\vec{GB} + \vec{GC} = 2\vec{GA_1}$.
+                    Từ đó trung điểm $A_2$ của $O_1O_2$ thỏa mãn hệ thức vectơ đơn giản liên hệ với $GA_1$.</p>
+                    <p><strong>Bước 3: Giao điểm $X$ trên $BC$:</strong>
+                    Xét phương tích của $A_1$ đối với đường tròn $(A_1A_2G)$ hoặc tính chất góc nội tiếp: chứng minh rằng điểm $X$ có vị trí đối xứng hoặc liên hệ trực tiếp với $H$, từ đó tính ra tỷ số $\frac{A_1X}{XH}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P236 -->
+        <article class="pi-problem" id="p236" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P236</div>
+            <p><strong>Bài P236.</strong> Trong mặt phẳng, cho hai đường thẳng $a$ và $c$ song song với nhau. Xét đường thẳng $b$ song song với hai đường thẳng $a, c$ và nằm trong dải tạo bởi hai đường thẳng đó. Dựng tam giác $ABC$, với $A \in a, B \in b, C \in c$ sao cho $\angle ABC = 60^\circ$ và $BA = k \cdot BC$, trong đó, $k$ là một hằng số cho trước, thuộc khoảng $(0; 2)$.
+            <br>1) Với $B$ là một điểm cho trước trên $b$, hỏi có thể dựng được bao nhiêu tam giác $ABC$ thỏa mãn điều kiện nêu trên?
+            <br>2) Chứng minh rằng diện tích của tam giác dựng được chỉ phụ thuộc vào vị trí của đường thẳng $b$. Với mỗi đường thẳng $b$, ký hiệu $S_b$ là diện tích của mỗi tam giác dựng được. Hãy xác định vị trí của $b$ để $S_b$ đạt giá trị nhỏ nhất.</p>
+            <p class="pi-author">— <em>Lê Long Triều (Bang Ohio, Hoa Kỳ)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phép đồng dạng xoay:</strong>
+                    Xét phép đồng dạng xoay tâm $B$, góc quay $\pm 60^\circ$ và tỉ số vị tự $k$. Phép biến hình này biến điểm $C$ thành điểm $A$.
+                    Vì $C \in c$, nên $A$ thuộc đường thẳng ảnh $c'$. Đường thẳng $c'$ tạo với $c$ (và do đó với $a$) một góc $60^\circ \ne 0$, nên $c'$ luôn cắt đường thẳng $a$ tại đúng một điểm duy nhất.
+                    Ứng với hai chiều quay $\pm 60^\circ$, có đúng 2 tam giác $ABC$ thỏa mãn.</p>
+                    <p><strong>Bước 2: Tính diện tích tam giác:</strong>
+                    $$S = \frac{1}{2} BA \cdot BC \sin 60^\circ = \frac{\sqrt{3}}{4k} BA^2.$$
+                    Gọi $h_1 = d(b, a)$ và $h_2 = d(b, c)$, với $h_1 + h_2 = d$ (khoảng cách giữa $a$ và $c$).
+                    Biểu diễn độ dài đoạn $BA$ theo $h_1, h_2$ và góc $60^\circ$.</p>
+                    <p><strong>Bước 3: Tối thiểu hóa diện tích:</strong>
+                    Biểu thức diện tích $S_b$ là một hàm bậc hai theo khoảng cách $h_1$. Tìm giá trị $h_1 \in (0, d)$ để tam thức đạt cực tiểu.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P237 -->
+        <article class="pi-problem" id="p237" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P237</div>
+            <p><strong>Bài P237.</strong> Giả sử $P_1(x), P_2(x), \dots, P_{2018}(x)$ là 2018 đa thức với hệ số nguyên, khác hằng, và thỏa mãn điều kiện: Với mỗi số nguyên $n$, tồn tại chỉ số $i \in \{1; 2; \dots; 2018\}$ sao cho phương trình
+            $$P_i(x) = n$$
+            có nghiệm hữu tỷ.
+            <br>Chứng minh rằng, trong 2018 đa thức nói trên, có ít nhất một đa thức bậc nhất.</p>
+            <p class="pi-author">— <em>Nguyễn Thế Hoàn (Thái Bình)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất nghiệm hữu tỷ của đa thức hệ số nguyên:</strong>
+                    Giả sử $P(x) = a_d x^d + \dots + a_0 \in \mathbb{Z}[x]$. Nếu $P(x) = n$ có nghiệm hữu tỷ $x = \frac{p}{q}$ với $\gcd(p, q) = 1$, thì $q$ phải là ước của $a_d$.
+                    Do đó tập các mẫu số bị chặn, tức tồn tại số nguyên dương $Q$ sao cho $Q \cdot x$ luôn là số nguyên.</p>
+                    <p><strong>Bước 2: Mật độ giá trị nguyên của đa thức bậc cao:</strong>
+                    Nếu đa thức có bậc $d \ge 2$, khi xét trên đoạn $[-N, N]$, số các giá trị nguyên $n$ sao cho $P(x) = n$ có nghiệm hữu tỷ không vượt quá $C \cdot N^{1/d} \le C \cdot \sqrt{N}$.</p>
+                    <p><strong>Bước 3: Phản chứng:</strong>
+                    Nếu cả 2018 đa thức đều có bậc $\ge 2$, tổng số giá trị nguyên $n \in [-N, N]$ được bao phủ bởi các đa thức này tối đa là $2018 \cdot C \sqrt{N} = O(\sqrt{N})$.
+                    Nhưng tổng số giá trị nguyên trong đoạn $[-N, N]$ là $2N + 1 \sim 2N$.
+                    Khi $N \to +\infty$, $O(\sqrt{N}) < 2N+1$, mâu thuẫn! Vậy phải có ít nhất một đa thức bậc nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P238 -->
+        <article class="pi-problem" id="p238" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P238</div>
+            <p><strong>Bài P238.</strong> Tìm tất cả các số thực $a$ và tất cả các hàm số $f: \mathbb{R} \to \mathbb{R}$ thỏa mãn đồng thời hai điều kiện sau:
+            <br>1) Với mọi số thực $x,y$, ta luôn có:
+            $$a \cdot f(x) - x \le a \cdot f(f(y)) - y;$$
+            <br>2) Tồn tại số thực $x_0$ sao cho $f(x_0) = x_0$.</p>
+            <p class="pi-author">— <em>Igor Voronovich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tách biến độc lập:</strong>
+                    Bất đẳng thức đúng với mọi $x, y$, suy ra:
+                    $$\sup_{x \in \mathbb{R}} (a \cdot f(x) - x) \le \inf_{y \in \mathbb{R}} (a \cdot f(f(y)) - y).$$</p>
+                    <p><strong>Bước 2: Khai thác điểm bất động $x_0$:</strong>
+                    Thay $y = x_0$ vào vế phải (với $f(x_0) = x_0 \implies f(f(x_0)) = x_0$):
+                    $$a \cdot f(x) - x \le a \cdot x_0 - x_0 \quad \forall x \in \mathbb{R}.$$
+                    Đồng thời thay $x = x_0$ vào vế trái:
+                    $$a \cdot x_0 - x_0 \le a \cdot f(f(y)) - y \quad \forall y \in \mathbb{R}.$$</p>
+                    <p><strong>Bước 3: Đồng nhất thức và tìm hàm $f$:</strong>
+                    Từ hai bất đẳng thức trên, suy ra $a \cdot f(x) - x = a \cdot x_0 - x_0 = C$ (hằng số) với mọi $x$.
+                    Khảo sát các trường hợp của $a$ (đặc biệt $a = 1$ cho hàm đồng nhất $f(x) = x$) để kết luận.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P239 -->
+        <article class="pi-problem" id="p239" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P239</div>
+            <p><strong>Bài P239.</strong> Cho số nguyên $n > 3$ mà $2^n + 1$ chia hết cho $n$. Chứng minh rằng, nếu số $p, p \ne 3$ và $p \ne 19$, là một ước nguyên tố của $n$ thì $p \ge 163$.</p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Cấp của 2 modulo $p$:</strong>
+                    Vì $p \mid n \mid (2^n + 1)$, ta có $2^n \equiv -1 \pmod p \implies 2^{2n} \equiv 1 \pmod p$.
+                    Gọi $d = \text{ord}_p(2)$. Khi đó $d \mid 2n$ nhưng $d \nmid n$, do đó $v_2(d) = v_2(n) + 1$. Mặt khác theo Fermat nhỏ, $d \mid (p-1)$.</p>
+                    <p><strong>Bước 2: Thứ tự các ước nguyên tố:</strong>
+                    Khai thác bài toán kinh điển về ước nguyên tố nhỏ nhất: ước nguyên tố nhỏ nhất của $n$ bắt buộc phải là 3.
+                    Ước nguyên tố tiếp theo được sinh ra từ các ước của $2^3 + 1 = 9$ hoặc liên quan đến $2^9 + 1 = 19 \times 27$, dẫn tới xuất hiện ước số 19.</p>
+                    <p><strong>Bước 3: Chặn dưới $p \ge 163$:</strong>
+                    Nếu $p$ là ước nguyên tố khác 3 và 19, thì $d$ phải chứa các thừa số nguyên tố lớn hơn hoặc bằng 19, từ đó các ước nguyên tố khả dĩ của $p-1$ được kiểm tra và loại trừ để khẳng định $p \ge 163$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P240 -->
+        <article class="pi-problem" id="p240" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P240</div>
+            <p><strong>Bài P240.</strong> Bạn Pi vừa mua được một mảnh đất, và định xây nhà. Khổ một nỗi là ở khu vực đó có một quy định rất oái oăm: các nhà không được phép che lấp nhau hoàn toàn, theo nghĩa mọi đường thẳng nối đỉnh của hai nhà tùy ý đều phải tạo với mặt đất một góc không vượt quá $45^\circ$. Các nhà đã xây đều tuân thủ nghiêm ngặt quy định đó, và hiển nhiên Pi cũng phải tuân thủ khi xây nhà. Bạn thử nghĩ xem, Pi có xây nổi nhà hay không?</p>
+            <p class="pi-author">— <em>Hà Huy Khoái (Hưng Yên)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình toán học của điều kiện:</strong>
+                    Mặt đất là mặt phẳng $\mathbb{R}^2$. Mỗi ngôi nhà có vị trí đỉnh $P_i = (x_i, y_i, z_i)$ với $z_i > 0$ là độ cao của đỉnh nhà.
+                    Góc tạo với mặt đất $\le 45^\circ$ tương đương với:
+                    $$|z_i - z_j| \le \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2} = \text{dist}(A_i, A_j),$$
+                    trong đó $A_i = (x_i, y_i)$ là hình chiếu xuống mặt đất.</p>
+                    <p><strong>Bước 2: Điều kiện Lipschitz và mở rộng hàm số:</strong>
+                    Tập các đỉnh nhà đã xây thỏa mãn điều kiện khoảng cách này chính là điều kiện Lipschitz với hằng số $L = 1$.
+                    Theo định lý mở rộng Kirszbraun / McShane, một hàm Lipschitz xác định trên một tập con luôn có thể mở rộng ra toàn mặt phẳng với cùng hằng số Lipschitz $L = 1$.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Do đó, trên mảnh đất của Pi, luôn tồn tại một điểm $(x, y)$ và chiều cao $z > 0$ sao cho điều kiện không bị vi phạm đối với bất kỳ ngôi nhà nào đã xây. Vậy Pi hoàn toàn có thể xây được nhà!</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 1.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-10.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 10</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-2-so-12.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 2 Số 12 →</a>
+        </div>
+    </div>
+</body>
+</html>

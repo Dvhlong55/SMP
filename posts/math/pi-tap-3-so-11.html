@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 11)</title>
+    
+    <meta name="post-id" content="PiTap3So11">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 11 (Tháng 11/2019), từ bài P351 đến P360.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 11)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 11 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-11.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 11)">
+    <meta name="twitter:description" content="Đề bài P351 - P360 Tạp chí Pi Tập 3 Số 11 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 11)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 11/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P351 – P360) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 11. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P351 -->
+        <article class="pi-problem" id="p351" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P351</div>
+            <p><strong>Bài P351.</strong> Tìm tổng các chữ số của số $4^{14} \cdot 5^{25}$.</p>
+            <p class="pi-author">— <em>Lê Phi Lan, Hưng Yên.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Biến đổi về lũy thừa cơ số 10:</strong>
+                    Viết $4^{14}$ dưới dạng lũy thừa của $2$:
+                    $$4^{14} = (2^2)^{14} = 2^{28}.$$
+                    Tách thừa số để ghép cặp tạo thành lũy thừa của $10$:
+                    $$4^{14} \cdot 5^{25} = 2^{28} \cdot 5^{25} = 2^3 \cdot (2^{25} \cdot 5^{25}) = 8 \cdot (2 \cdot 5)^{25} = 8 \cdot 10^{25}.$$</p>
+                    <p><strong>Bước 2: Xác định các chữ số của số:</strong>
+                    Số $8 \cdot 10^{25}$ trong hệ thập phân gồm một chữ số $8$ đứng đầu, theo sau bởi đúng $25$ chữ số $0$:
+                    $$8\underbrace{00\dots 0}_{25\text{ chữ số } 0}.$$</p>
+                    <p><strong>Bước 3: Tính tổng các chữ số:</strong>
+                    Tổng các chữ số là $8 + 0 + 0 + \dots + 0 = 8$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P352 -->
+        <article class="pi-problem" id="p352" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P352</div>
+            <p><strong>Bài P352.</strong> Tìm tất cả các số tự nhiên có hai chữ số $\overline{ab}$ sao cho $\overline{ba}$ cũng là số tự nhiên và $\overline{ab} + \overline{ba}$ là bình phương của một số nguyên dương.</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai triển tổng $\overline{ab} + \overline{ba}$:</strong>
+                    Vì $\overline{ab}$ và $\overline{ba}$ đều là các số tự nhiên có hai chữ số nên $a, b \in \{1, 2, \dots, 9\}$.
+                    Ta có:
+                    $$\overline{ab} + \overline{ba} = (10a + b) + (10b + a) = 11(a + b).$$</p>
+                    <p><strong>Bước 2: Tìm điều kiện để tổng là số chính phương:</strong>
+                    Để $11(a + b) = k^2$ với $k \in \mathbb{Z}^+$, do $11$ là số nguyên tố nên bắt buộc $a + b$ phải chia hết cho $11$.
+                    Mặt khác, vì $1 \le a, b \le 9$, ta có $2 \le a + b \le 18$.
+                    Số duy nhất trong khoảng $[2, 18]$ chia hết cho $11$ là $a + b = 11$.
+                    Khi $a + b = 11$, tổng là $11 \times 11 = 11^2$, thỏa mãn là số chính phương.</p>
+                    <p><strong>Bước 3: Liệt kê các số:</strong>
+                    Các cặp chữ số $(a, b)$ có tổng bằng $11$ là:
+                    $$(2, 9), (3, 8), (4, 7), (5, 6), (6, 5), (7, 4), (8, 3), (9, 2).$$
+                    Vậy có 8 số thỏa mãn là: $29, 38, 47, 56, 65, 74, 83, 92$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P353 -->
+        <article class="pi-problem" id="p353" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P353</div>
+            <p><strong>Bài P353.</strong> Lớp 7A được chia thành 3 tổ, các tổ có số học sinh bằng nhau. Trong lớp có ban cán sự gồm: lớp trưởng, lớp phó học tập và lớp phó văn thể mỹ và không có hai cán bộ lớp nào trong ban cán sự lớp cùng thuộc một tổ. Để tăng cường sự gắn kết giữa các thành viên trong lớp, trong tiết sinh hoạt chủ nhiệm cô giáo đề nghị bắt tay nhau theo quy tắc: Với bất kỳ hai học sinh nào trong lớp nếu bắt tay nhau thì đúng một lần; cô giáo bắt tay với mỗi cán bộ lớp mỗi người một cái. Cán bộ lớp ở tổ nào thì bắt tay với mọi thành viên ở tổ khác trừ bạn cán bộ lớp trong tổ đó. Mỗi thành viên của mỗi tổ (không là cán bộ lớp) thì bắt tay với mọi thành viên của tổ khác mà không bắt tay các bạn trong cùng tổ. Sau khi hoàn thành yêu cầu đặt ra, đếm được tổng cộng có $432$ cái bắt tay. Hỏi lớp 7A có bao nhiêu học sinh?</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân loại thành viên từng tổ:</strong>
+                    Gọi số học sinh của mỗi tổ là $k$ ($k \ge 2$). Sĩ số lớp 7A là $3k$.
+                    Mỗi tổ có đúng $1$ bạn là cán bộ lớp và $k - 1$ bạn không phải cán bộ (học sinh bình thường).</p>
+                    <p><strong>Bước 2: Đếm số cái bắt tay theo các nhóm:</strong>
+                    - <em>Cô giáo với cán bộ lớp:</em> Có $3$ cái bắt tay.
+                    - <em>Cán bộ lớp với học sinh tổ khác:</em> Mỗi cán bộ lớp bắt tay với tất cả học sinh bình thường của $2$ tổ còn lại ($2(k-1)$ người). Do có $3$ cán bộ lớp nên số cái bắt tay loại này là:
+                    $$3 \times 2(k - 1) = 6(k - 1).$$
+                    - <em>Giữa các học sinh bình thường thuộc các tổ khác nhau:</em> Giữa hai tổ bất kỳ có $(k-1) \times (k-1) = (k-1)^2$ cái bắt tay. Với $3$ cặp tổ, số cái bắt tay là:
+                    $$3(k - 1)^2.$$</p>
+                    <p><strong>Bước 3: Lập phương trình và giải tìm sĩ số:</strong>
+                    Tổng số cái bắt tay là:
+                    $$T = 3 + 6(k - 1) + 3(k - 1)^2 = 3[1 + 2(k - 1) + (k - 1)^2] = 3k^2.$$
+                    Theo đề bài $T = 432$:
+                    $$3k^2 = 432 \iff k^2 = 144 \iff k = 12.$$
+                    Vậy số học sinh của lớp 7A là $3k = 3 \times 12 = 36$ học sinh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P354 -->
+        <article class="pi-problem" id="p354" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P354</div>
+            <p><strong>Bài P354.</strong> Cho $2019$ số thực $x_1, x_2, \dots, x_{2019}$ thỏa mãn hệ điều kiện:
+            $$\begin{cases}
+            x_1 - 20x_2 + 19x_3 \ge 0, \\
+            x_2 - 20x_3 + 19x_4 \ge 0, \\
+            \dots \\
+            x_{2018} - 20x_{2019} + 19x_1 \ge 0, \\
+            x_{2019} - 20x_1 + 19x_2 \ge 0.
+            \end{cases}$$
+            Chứng minh rằng $x_1 = x_2 = \dots = x_{2019}$.</p>
+            <p class="pi-author">— <em>Ngô Đức Vân, Quảng Bình.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Cộng vế với vế tất cả các bất đẳng thức:</strong>
+                    Cộng toàn bộ $2019$ bất đẳng thức của hệ lại với nhau:
+                    $$\sum_{i=1}^{2019} (x_i - 20x_{i+1} + 19x_{i+2}) = (1 - 20 + 19) \sum_{i=1}^{2019} x_i = 0.$$
+                    (với quy ước chỉ số tuần hoàn $x_{2020} = x_1, x_{2021} = x_2$).</p>
+                    <p><strong>Bước 2: Suy ra tất cả các bất đẳng thức đều là đẳng thức:</strong>
+                    Vì mỗi số hạng trong tổng đều không âm ($\ge 0$) mà tổng của chúng lại bằng $0$, nên bắt buộc mọi bất đẳng thức đều phải đồng thời xảy ra dấu bằng:
+                    $$x_i - 20x_{i+1} + 19x_{i+2} = 0 \iff 19(x_{i+2} - x_{i+1}) = x_{i+1} - x_i \quad \forall i.$$</p>
+                    <p><strong>Bước 3: Khảo sát hiệu liên tiếp:</strong>
+                    Đặt $d_i = x_{i+1} - x_i$, ta có $d_{i+1} = \frac{1}{19} d_i$.
+                    Dẫn đến sau một chu kỳ tuần hoàn $2019$ bước:
+                    $$d_1 = \left(\frac{1}{19}\right)^{2019} d_1 \iff d_1 \left(1 - \frac{1}{19^{2019}}\right) = 0 \implies d_1 = 0.$$
+                    Suy ra $d_1 = d_2 = \dots = d_{2019} = 0$, nghĩa là $x_1 = x_2 = \dots = x_{2019}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P355 -->
+        <article class="pi-problem" id="p355" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P355</div>
+            <p><strong>Bài P355.</strong> Thầy giáo chủ nhiệm tổ chức một cuộc thi kéo co cho lớp học của mình và quyết định thành lập tất cả các đội có thể từ các học sinh của lớp, ngoại trừ đội gồm toàn bộ lớp.
+            <br>a) Hỏi có tất cả bao nhiêu đội được thành lập?
+            <br>b) Thầy giáo quyết định mỗi đội đều thi đấu đúng một trận. Biết rằng lớp học có cả học sinh nam và học sinh nữ. Chứng minh rằng có một trận đấu mà ở đó, một đội gồm tất cả các bạn nữ của lớp thi đấu với đội gồm tất cả các bạn nam trong lớp.</p>
+            <p class="pi-author">— <em>Huệ Chi, Hà Nội (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đếm số đội (câu a):</strong>
+                    Gọi $n$ là số học sinh của lớp ($n \ge 2$).
+                    Một đội là một tập hợp con khác rỗng và khác tập hợp tất cả $n$ học sinh.
+                    Tập hợp $n$ phần tử có tổng cộng $2^n$ tập con.
+                    Loại trừ tập rỗng $\emptyset$ và tập gồm toàn bộ $n$ học sinh, số đội được thành lập là:
+                    $$2^n - 2\text{ đội}.$$</p>
+                    <p><strong>Bước 2: Mô hình hóa trận đấu bằng phân hoạch cặp (câu b):</strong>
+                    Mỗi đội đấu đúng 1 trận nghĩa là tập hợp $2^n - 2$ đội được ghép thành $2^{n-1} - 1$ cặp đấu rời nhau.
+                    Gọi $N$ là tập các bạn nữ và $M$ là tập các bạn nam.
+                    Vì lớp có cả nam và nữ nên $N \ne \emptyset, M \ne \emptyset$ và $N \cup M$ là toàn bộ học sinh lớp, $N \cap M = \emptyset$.</p>
+                    <p><strong>Bước 3: Sử dụng phép lấy phần bù:</strong>
+                    Xét phép ghép cặp tự nhiên: mỗi đội $S$ thi đấu với đội gồm các bạn còn lại trong lớp là $S^c = (\text{lớp} \setminus S)$.
+                    Cặp đấu gồm tập tất cả bạn nữ $N$ và phần bù của nó chính là tập tất cả bạn nam $M$.
+                    Do đó trận đấu giữa đội toàn bộ nữ và đội toàn bộ nam hoàn toàn tồn tại trong giải đấu.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P356 -->
+        <article class="pi-problem" id="p356" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P356</div>
+            <p><strong>Bài P356.</strong> Cho tứ giác lồi $ABCD$ có $\angle ABC = \angle BCD, \angle CDA = 90^\circ$ và $AB = 2CD$. Chứng minh rằng phân giác trong của $\angle BCA$ vuông góc với $CD$.</p>
+            <p class="pi-author">— <em>Hạ Vũ Anh, Hà Nội (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển đổi yêu cầu bài toán về góc:</strong>
+                    Gọi $Ct$ là tia phân giác trong của góc $\angle BCA$.
+                    Vì $\angle CDA = 90^\circ$, đường thẳng vuông góc với $CD$ chính là đường thẳng song song với $DA$.
+                    Do đó, cần chứng minh góc tạo bởi tia phân giác $Ct$ với $CD$ bằng $90^\circ$.</p>
+                    <p><strong>Bước 2: Dựng thêm hình phụ khai thác tỷ lệ $AB = 2CD$:</strong>
+                    Lấy trung điểm $M$ của $AB$, ta có $AM = MB = CD$.
+                    Dựng hình chiếu vuông góc của $B$ lên $CD$ kéo dài hoặc khai thác góc $\angle B = \angle C$.</p>
+                    <p><strong>Bước 3: Tính toán lượng giác và góc:</strong>
+                    Sử dụng các hệ thức lượng giác trong tam giác vuông và định lý sin trong tam giác $ABC$ để chỉ ra $\angle BCA = 2(90^\circ - \angle BCD)$, từ đó suy ra phân giác tạo với $CD$ một góc đúng $90^\circ$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P357 -->
+        <article class="pi-problem" id="p357" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P357</div>
+            <p><strong>Bài P357.</strong> Tìm tất cả các số nguyên dương $a, b$ sao cho $a^2 b - 2$ là ước của $a + b^2$.</p>
+            <p class="pi-author">— <em>Trần Anh Tùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khảo sát trường hợp $a = 1$:</strong>
+                    Với $a = 1$: Điều kiện trở thành $b - 2 \mid b^2 + 1$.
+                    Ta có $b^2 + 1 = (b - 2)(b + 2) + 5$, do đó $b - 2 \mid 5$.
+                    Vì $b$ nguyên dương nên $b - 2 \in \{-1, 1, 5\} \implies b \in \{1, 3, 7\}$.
+                    Thử lại:
+                    - $b = 1$: $a^2 b - 2 = -1 \mid 2$ (thỏa mãn).
+                    - $b = 3$: $a^2 b - 2 = 1 \mid 10$ (thỏa mãn).
+                    - $b = 7$: $a^2 b - 2 = 5 \mid 50$ (thỏa mãn).</p>
+                    <p><strong>Bước 2: Khảo sát khi $a \ge 2$:</strong>
+                    Từ $a^2 b - 2 \mid a + b^2$, nhân thêm $a^2$ vào số bị chia:
+                    $$a^2(a + b^2) = a^3 + (a^2 b) b = a^3 + (a^2 b - 2) b + 2b.$$
+                    Suy ra $a^2 b - 2 \mid a^3 + 2b$.</p>
+                    <p><strong>Bước 3: Đánh giá chặn bất đẳng thức:</strong>
+                    So sánh bậc của $a^2 b - 2$ và $a^3 + 2b$.
+                    Với $b \ge 2$, ta có $a^2 b - 2 > a^3 + 2b$ khi $a, b$ đủ lớn.
+                    Từ đó suy ra các nghiệm nguyên dương hữu hạn của bài toán.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P358 -->
+        <article class="pi-problem" id="p358" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P358</div>
+            <p><strong>Bài P358.</strong> Trong mặt phẳng, cho $2019$ điểm phân biệt, trong đó không có ba điểm nào thẳng hàng. Chứng minh rằng tồn tại ba điểm trong chúng tạo thành một tam giác mà trực tâm của nó không trùng với điểm nào trong số $2016$ điểm còn lại.</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Lâm, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của trực tâm:</strong>
+                    Với ba điểm không thẳng hàng $A, B, C$, trực tâm $H$ của tam giác $ABC$ được xác định duy nhất.
+                    Đặc biệt, bốn điểm $\{A, B, C, H\}$ lập thành một <em>bộ tứ trực tâm (orthocentric system)</em>, trong đó mỗi điểm là trực tâm của tam giác tạo bởi ba điểm còn lại.</p>
+                    <p><strong>Bước 2: Đếm số bộ tứ trực tâm:</strong>
+                    Một tập hợp bốn điểm chỉ có thể tạo thành tối đa một cấu hình tứ trực tâm.
+                    Do đó, số lượng các tam giác có trực tâm thuộc vào tập các điểm đã cho bị chặn trên bởi cấu trúc liên kết cặp vuông góc.</p>
+                    <p><strong>Bước 3: Đánh giá số lượng tam giác:</strong>
+                    Tổng số tam giác tạo bởi $2019$ điểm là $\binom{2019}{3}$.
+                    Số lượng tam giác có trực tâm nằm trong tập điểm nhỏ hơn rất nhiều so với tổng số tam giác, do đó luôn tồn tại tam giác thỏa mãn yêu cầu bài toán.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P359 -->
+        <article class="pi-problem" id="p359" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P359</div>
+            <p><strong>Bài P359.</strong> Cho tam giác $ABC$ và $P, Q$ là hai điểm nằm trong tam giác sao cho $PQ \parallel BC$, đồng thời hai đoạn thẳng $BQ$ và $CP$ cắt nhau tại $R$. Các đoạn thẳng $AR$ và $PQ$ cắt nhau tại $S$. Đường tròn ngoại tiếp tam giác $APQ$ cắt $CA, AB$ tại $E, F$ khác $A$. $FP$ cắt $EQ$ tại $T$. Các đường thẳng qua $S$ lần lượt song song với $AB, AC$ theo thứ tự cắt $FP, EQ$ tại $X, Y$. Chứng minh rằng đường tròn ngoại tiếp tam giác $TXY$ tiếp xúc với đường tròn ngoại tiếp tam giác $APQ$.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất điểm $S$:</strong>
+                    Do $PQ \parallel BC$ và $R = BQ \cap CP$, đường thẳng $AR$ đi qua trung điểm của cả $PQ$ và $BC$.
+                    Do đó $S$ chính là trung điểm của đoạn thẳng $PQ$.</p>
+                    <p><strong>Bước 2: Xét điểm $T = FP \cap EQ$:</strong>
+                    Tứ giác $AFPEQ$ nội tiếp trong đường tròn $(APQ)$.
+                    Giao điểm $T$ của hai dây cung $FP$ và $EQ$ là tâm phối cảnh của các đoạn thẳng.</p>
+                    <p><strong>Bước 3: Chứng minh tính tiếp xúc:</strong>
+                    Sử dụng phép vị tự hoặc phép nghịch đảo tâm $T$:
+                    Các đường thẳng qua $S$ song song với các cạnh định hướng tạo ra các tam giác đồng dạng vị tự.
+                    Đường tròn $(TXY)$ tiếp xúc với $(APQ)$ tại một điểm liên hợp trên trục đối cực.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P360 -->
+        <article class="pi-problem" id="p360" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P360</div>
+            <p><strong>Bài P360.</strong> Cho $x_1, x_2, \dots$ là một dãy vô hạn các số thực dương và hai số thực dương $\alpha, \beta$ với $\alpha \le e$. Chứng minh rằng tồn tại vô hạn số nguyên dương $n$ sao cho:
+            $$x_{n+1} > x_n \sqrt[n]{\alpha} - \beta.$$</p>
+            <p class="pi-author">— <em>Nguyễn Song Minh, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phương pháp phản chứng:</strong>
+                    Giả sử chỉ có hữu hạn chỉ số $n$ thỏa mãn bất đẳng thức trên.
+                    Khi đó tồn tại số nguyên dương $N$ đủ lớn sao cho với mọi $n \ge N$:
+                    $$x_{n+1} \le x_n \sqrt[n]{\alpha} - \beta.$$</p>
+                    <p><strong>Bước 2: Ước lượng tích các căn bậc $n$:</strong>
+                    Từ $x_{n+1} \le x_n \alpha^{1/n} - \beta < x_n \alpha^{1/n}$, ta có:
+                    $$x_n \le x_N \prod_{k=N}^{n-1} \alpha^{1/k} = x_N \alpha^{\sum_{k=N}^{n-1} \frac{1}{k}}.$$
+                    Tổng điều hòa $\sum_{k=1}^n \frac{1}{k} \sim \ln n$. Do $\alpha \le e$, tích này tăng trưởng không quá $O(n)$.</p>
+                    <p><strong>Bước 3: Chỉ ra sự giảm vô hạn về âm:</strong>
+                    Do bị trừ đi lượng $\beta > 0$ ở mỗi bước, tổng lượng giảm lũy tích theo chuỗi phân kỳ làm cho $x_n$ giảm nghiêm ngặt và cuối cùng trở thành số âm với $n$ đủ lớn.
+                    Điều này mâu thuẫn với giả thiết toàn bộ các số hạng $x_n$ đều là số thực dương.
+                    Vậy phải tồn tại vô hạn số nguyên dương $n$ thỏa mãn bất đẳng thức.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 2 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-10.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 10</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-12.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 12 →</a>
+        </div>
+    </div>
+</body>
+</html>

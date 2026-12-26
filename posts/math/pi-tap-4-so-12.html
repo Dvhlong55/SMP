@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 4 Số 12)</title>
+    
+    <meta name="post-id" content="PiTap4So12">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <meta name="description" content="Đề bài số hóa 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 4 Số 12 (Tháng 12/2020), từ bài P461 đến P470.">
+    <style>
+        .pi-author { text-align: right; font-style: italic; color: #666; margin-top: 4px; margin-bottom: 8px; }
+        body.dark-mode .pi-author { color: #aaa; }
+        .pi-badge { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 4px; font-weight: 700; margin-bottom: 8px; }
+        .pi-badge-b { background: #e8f5e9; color: #2e7d32; }
+        body.dark-mode .pi-badge-b { background: rgba(46, 125, 50, 0.25); color: #81c784; }
+        .pi-badge-a { background: #e3f2fd; color: #1565c0; }
+        body.dark-mode .pi-badge-a { background: rgba(21, 101, 192, 0.25); color: #90caf9; }
+        .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+        body.dark-mode .nav-buttons { border-top-color: rgba(255, 255, 255, 0.1); }
+        .problem-img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="pi-header" style="margin-bottom: 25px;">
+            <h1 style="margin-bottom: 8px;">Thách Thức Toán Học Tạp Chí Pi</h1>
+            <h3 style="color: #666; font-weight: normal; margin-top: 0;">Tập 4, Số 12 — Tháng 12 Năm 2020</h3>
+        </header>
+
+        <article class="pi-problem" id="p461" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P461</div>
+            <p><strong>Bài P461.</strong> Betty vẽ một số tia xuất phát từ cùng một điểm và cùng nằm trên một nửa mặt phẳng. Sau đó, bạn nhận thấy rằng trong số các góc được tạo ra, có hai góc có số đo bằng $110^\circ$, hai góc có số đo bằng $75^\circ$ và hai góc có số đo bằng $40^\circ$. Hỏi Betty đã vẽ ít nhất bao nhiêu tia?</p>
+            <p class="pi-author">— <em>Nguyễn Bá Hưng, Hà Nội.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p462" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P462</div>
+            <p><strong>Bài P462.</strong> Cho bảng số có hình tam giác (tam giác Pascal). Các hàng của bảng được đánh số thứ tự từ trên xuống dưới, bởi $0, 1, 2, \dots$. Ở mỗi hàng, hai số ngoài cùng đều là $1$, và kể từ hàng thứ ba, mỗi số nằm ở trong bằng tổng của hai số nằm ngay phía trên nó. Một ngày nọ, trong lúc học về phần này, bạn Hương đã lập tam giác Pascal đến hàng thứ 20. Tuy nhiên, ở hàng thứ 9, bạn đã tính nhầm một trong hai số nằm ở giữa hàng, dẫn đến số đó bị giảm đi 1. Sau đó, bạn ấy tiếp tục viết các hàng tiếp theo, mà không hề hay biết về sự nhầm lẫn nêu trên. Gọi $P$ là tổng các số bạn Hương đã viết ở hàng thứ 20. Chứng minh rằng, $P + 1$ là một số chính phương. <em>(Cho biết: Trong tam giác Pascal, với mỗi $n = 0, 1, 2, \dots$, tổng các số ở hàng thứ $n$ bằng $2^n$.)</em></p>
+            <p class="pi-author">— <em>Lê Phúc Lữ, Tp. Hồ Chí Minh.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p463" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P463</div>
+            <p><strong>Bài P463.</strong> Cho một đống sỏi có 2021 viên. Hai bạn, Thu và Đông, chơi trò chơi sau: Hai bạn luân phiên nhau, mỗi người, ở lượt chơi của mình, bốc một số viên sỏi ra khỏi đống, sao cho số viên sỏi được bốc ra là một ước dương của số viên sỏi hiện có trong đống, khi người ấy bốc. Người bốc viên sỏi cuối cùng của đống là người thua cuộc, và người kia là người thắng cuộc. Biết rằng, Thu là người thực hiện việc bốc sỏi đầu tiên. Hỏi ai, Thu hay Đông, là người có cách chơi đảm bảo chắc chắn thắng, dù người kia có chơi như thế nào chăng nữa? Vì sao?</p>
+            <p class="pi-author">— <em>Hải Đăng, Hà Nội (st).</em></p>
+        </article>
+
+        <article class="pi-problem" id="p464" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P464</div>
+            <p><strong>Bài P464.</strong> Tìm tất cả các bộ bốn số nguyên dương có một chữ số $(a, b, c, d)$ thoả mãn $a < b$ và
+            $$\frac{a}{b} \cdot \frac{c}{d} = \frac{\overline{ac}}{\overline{bd}}.$$</p>
+            <p class="pi-author">— <em>Nguyễn Khắc Minh, Hà Nội.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p465" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P465</div>
+            <p><strong>Bài P465.</strong> Cho tam giác nhọn $ABC$ và các đường cao $AD, BE, CF$. Gọi $M, N$ lần lượt là hình chiếu vuông góc của $B, C$ trên $EF$. Chứng minh rằng $DE + DF = MN$.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so12/p465.png" alt="Hình vẽ bài P465" class="problem-img" style="max-width: 280px;">
+            </div>
+            <p class="pi-author">— <em>Nguyễn Văn Quý, Hà Nội (st).</em></p>
+        </article>
+
+        <article class="pi-problem" id="p466" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-b">Mức B • Bài P466</div>
+            <p><strong>Bài P466.</strong> Cho các số dương $a, b, c$. Chứng minh rằng
+            $$(2a+b)\sqrt{\frac{b}{c+a}} + (2b+c)\sqrt{\frac{c}{a+b}} + (2c+a)\sqrt{\frac{a}{b+c}} > 2(a+b+c).$$</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng, Hà Nội.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p467" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P467</div>
+            <p><strong>Bài P467.</strong> Cho các số thực $x, y$ thoả mãn
+            $$(\sqrt{y^2+x}+x)(\sqrt{x^2+y}-y) = y.$$
+            Chứng minh rằng $x = y$.</p>
+            <p class="pi-author">— <em>Trần Văn Lâm, Thái Nguyên (st).</em></p>
+        </article>
+
+        <article class="pi-problem" id="p468" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P468</div>
+            <p><strong>Bài P468.</strong> Cho số thực $a > 1$ và dãy số $(x_n)$ xác định bởi $x_1 = a, x_{n+1} = x_n^2$ với mọi $n \ge 1$. Với mỗi số nguyên dương $n$, đặt
+            $$S_n = \sum_{k=0}^{n-1} \left(1 - \frac{k}{n}\right)\frac{x_{k+1}}{x_{k+2}-1}.$$
+            Chứng minh rằng dãy $(S_n)$ có giới hạn hữu hạn và tìm giới hạn đó.</p>
+            <p class="pi-author">— <em>Kiều Đình Minh, Phú Thọ.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p469" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P469</div>
+            <p><strong>Bài P469.</strong> Cho lục giác $ABCDEF$ nội tiếp đường tròn $(O)$. Gọi $K, L, N$ lần lượt là tâm đường tròn Euler của các tam giác $CDE, BCA, FAE$. Gọi $X, Y, Z$ lần lượt là hình chiếu vuông góc của $K, L, N$ lên $AD, BE, CF$. Chứng minh rằng trung trực của các đoạn thẳng $AX, EY, CZ$ đồng quy.</p>
+            <div style="text-align: center;">
+                <img src="../../assets/images/math/pi_tap4_so12/p469.png" alt="Hình vẽ bài P469" class="problem-img" style="max-width: 300px;">
+            </div>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+        </article>
+
+        <article class="pi-problem" id="p470" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-a">Mức A • Bài P470</div>
+            <p><strong>Bài P470.</strong> Cho số nguyên dương $d$, và $d$ số thực $u_1, \dots, u_d$. Với mỗi tập con khác rỗng $T$ của $\{1, \dots, d\}$, ký hiệu $|T|$ là số phần tử của tập $T$ và $u_T$ là tổng của tất cả các số $u_i$ với $i \in T$. Chứng minh rằng
+            $$\sum_{T \subset \{1, \dots, d\}} (-1)^{d-|T|} u_T^d = d!\, u_1 \cdots u_d.$$
+            <em>(Tổng ở vế trái lấy qua tất cả các tập con khác rỗng $T$ của $\{1, \dots, d\}$.)</em></p>
+            <p class="pi-author">— <em>Vũ Mai Trang, Bình Dương.</em></p>
+        </article>
+
+        <div class="nav-buttons">
+            <a href="pi-tap-4-so-11.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 4 Số 11</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-5-so-1.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 5 Số 1 →</a>
+        </div>
+    </div>
+</body>
+</html>

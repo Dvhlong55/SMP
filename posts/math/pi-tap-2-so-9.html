@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 9)</title>
+    
+    <meta name="post-id" content="PiTap2So9">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 9 (Tháng 09/2018), từ bài P211 đến P220.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 9)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 9 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-9.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 9)">
+    <meta name="twitter:description" content="Đề bài P211 - P220 Tạp chí Pi Tập 2 Số 9 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 2 Số 9)</h1>
+            <p class="post-meta">Tháng 09/2018 • Các bài toán từ P211 đến P220</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 2 Số 9 (Tháng 09/2018) giới thiệu 10 bài toán mới đánh số từ <strong>P211</strong> đến <strong>P220</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải một cách tự nhiên và sáng tạo.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P211 -->
+        <article class="pi-problem" id="p211" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P211</div>
+            <p><strong>Bài P211.</strong> Cho tam giác $ABC$, với $AB = c, BC = a$ và $CA = b$. Ký hiệu $p$ là nửa chu vi của tam giác đó. Trên cạnh $AB$, lấy các điểm $C_1$ và $C_2$; trên cạnh $BC$, lấy các điểm $A_1$ và $A_2$; trên cạnh $CA$, lấy các điểm $B_1$ và $B_2$, sao cho các điều kiện sau được đồng thời thỏa mãn:
+            $$\frac{CA_1}{a} = \frac{CB_2}{b} = \frac{a+b}{2p},$$
+            $$\frac{AB_1}{b} = \frac{AC_2}{c} = \frac{b+c}{2p},$$
+            và
+            $$\frac{BC_1}{c} = \frac{BA_2}{a} = \frac{c+a}{2p}.$$
+            Ba đường thẳng $A_1C_2, C_1B_2$ và $B_1A_2$ đôi một cắt nhau tại các điểm $M,N,P$. Chứng minh rằng ba giao điểm đó cùng nằm trên đường tròn ngoại tiếp tam giác $ABC$.</p>
+            <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính toán độ dài các đoạn thẳng:</strong> Từ giả thiết, tính trực tiếp độ dài của các đoạn thẳng trên các cạnh:
+                    $$CA_1 = \frac{a(a+b)}{2p} \implies BA_1 = a - CA_1 = \frac{ac}{2p}.$$
+                    Tương tự tính được $AC_1 = \frac{bc}{2p}, BC_1 = \frac{c(c+a)}{2p}, CB_2 = \frac{b(a+b)}{2p}, AB_2 = \frac{bc}{2p}$.</p>
+                    <p><strong>Bước 2: Phát hiện tính chất song song và tam giác đồng dạng:</strong> Nhận thấy $\frac{BA_1}{BC} = \frac{c}{2p} = \frac{AC_1}{AC}$. Sử dụng định lý Thales đảo và tỉ số lượng giác để liên hệ phương của các đường thẳng $A_1C_2, C_1B_2, B_1A_2$.</p>
+                    <p><strong>Bước 3: Biến đổi góc:</strong> Xét giao điểm $M = A_1C_2 \cap C_1B_2$. Tính góc $\angle BMC$ thông qua các góc của tam giác $ABC$ để chứng minh $\angle BMC = 180^\circ - \angle BAC$, từ đó suy ra $M$ thuộc đường tròn $(ABC)$. Tương tự cho $N$ và $P$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P212 -->
+        <article class="pi-problem" id="p212" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P212</div>
+            <p><strong>Bài P212.</strong> Giải phương trình:
+            $$(x+1)(x^2+1)(x^3+1) = 30x^3.$$</p>
+            <p class="pi-author">— <em>Trần Văn Lâm (Thái Nguyên)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chia cho $x^3$:</strong> Nhận thấy $x = 0$ không phải là nghiệm. Phân tích hằng đẳng thức $x^3+1 = (x+1)(x^2-x+1)$:
+                    $$(x+1)^2(x^2+1)(x^2-x+1) = (x^2+2x+1)(x^2+1)(x^2-x+1) = 30x^3.$$</p>
+                    <p><strong>Bước 2: Đổi biến đối xứng:</strong> Chia cả hai vế cho $x^3 = x \cdot x \cdot x$:
+                    $$\left(x + 2 + \frac{1}{x}\right)\left(x + \frac{1}{x}\right)\left(x - 1 + \frac{1}{x}\right) = 30.$$
+                    Đặt $t = x + \frac{1}{x}$ ($|t| \ge 2$), phương trình trở thành:
+                    $$(t+2) \cdot t \cdot (t-1) = 30 \iff t(t^2 + t - 2) = 30 \iff t^3 + t^2 - 2t - 30 = 0.$$</p>
+                    <p><strong>Bước 3: Giải phương trình bậc 3:</strong> Phân tích nhân tử:
+                    $$(t-3)(t^2 + 4t + 10) = 0.$$
+                    Vì $t^2 + 4t + 10 = (t+2)^2 + 6 > 0$ với mọi $t$, suy ra nghiệm thực duy nhất là $t = 3$.</p>
+                    <p><strong>Bước 4: Tìm $x$:</strong> $x + \frac{1}{x} = 3 \iff x^2 - 3x + 1 = 0 \iff x = \frac{3 \pm \sqrt{5}}{2}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P213 -->
+        <article class="pi-problem" id="p213" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P213</div>
+            <p><strong>Bài P213.</strong> Giả sử $1 = d_1 < d_2 < \dots < d_k = n$ là tất cả các ước nguyên dương của số nguyên dương $n$. Hãy tìm tất cả các giá trị có thể của $k$, nếu
+            $$n = d_2 d_3 + d_2 d_5 + d_3 d_5.$$</p>
+            <p class="pi-author">— <em>Igor Voronovich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chia hai vế cho tích $d_2 d_3 d_5$:</strong>
+                    $$\frac{n}{d_2 d_3 d_5} = \frac{1}{d_5} + \frac{1}{d_3} + \frac{1}{d_2}.$$</p>
+                    <p><strong>Bước 2: Đánh giá vế phải:</strong> Vì $2 \le d_2 < d_3 < d_4 < d_5$, ta có $\frac{1}{d_5} + \frac{1}{d_3} + \frac{1}{d_2} < \frac{1}{4} + \frac{1}{3} + \frac{1}{2} = \frac{13}{12} < 2$. Do đó nếu $d_2 d_3 d_5 \mid n$, thương chỉ có thể là 1.</p>
+                    <p><strong>Bước 3: Khảo sát các trường hợp của $d_2$:</strong>
+                    Nếu $d_2 \ge 3$ thì tổng nghịch đảo nhỏ hơn 1, vô lý. Vậy $d_2 = 2$ ($n$ là số chẵn). Tiếp tục tìm các ước $d_3, d_4, d_5$ và xác định cụ thể giá trị $n$, từ đó tính số ước $k$ của $n$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P214 -->
+        <article class="pi-problem" id="p214" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P214</div>
+            <p><strong>Bài P214.</strong> Buratino có một máy tính cá nhân. Để an toàn, cậu cài mật khẩu cho màn hình. Mật khẩu của Buratino là một dãy có 5 ký tự, tạo thành từ các ký tự $1, a, b, d, e$, mỗi ký tự dùng đúng một lần. Biết rằng, trong mật khẩu của Buratino, hai nguyên âm không đứng cạnh nhau, hai phụ âm không đứng cạnh nhau. Malvina biết các thông tin này nên nói với Buratino rằng mật khẩu của cậu như vậy là quá yếu và cô có thể tìm ra trong vòng chưa đầy 5 phút. Hỏi Malvina nói có đúng không, nếu biết rằng Malvina mất 5 giây cho mỗi lần thử mật khẩu?</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (TP. Hồ Chí Minh)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân loại tập ký tự:</strong>
+                    Tập ký tự gồm 2 nguyên âm $\{a, e\}$, 2 phụ âm $\{b, d\}$ và số $1$.
+                    Điều kiện: không có hai nguyên âm nào kề nhau, không có hai phụ âm nào kề nhau.</p>
+                    <p><strong>Bước 2: Đếm số cấu hình khả dĩ:</strong>
+                    Ký tự $1$ có thể xen giữa hai nguyên âm hoặc hai phụ âm, hoặc các ký tự xếp xen kẽ:
+                    - Nếu các chữ cái xếp xen kẽ phụ âm - nguyên âm (dạng $C V C V$ hoặc $V C V C$), chữ số $1$ có thể chèn vào một trong 5 vị trí: có $2 \times (2! \times 2!) \times 5 = 40$ cách.
+                    - Xét các trường hợp số $1$ tách hai nguyên âm (dạng $V 1 V C \dots$) hoặc tách hai phụ âm để tránh vi phạm điều kiện kề nhau mà không thuộc dạng xen kẽ trên.</p>
+                    <p><strong>Bước 3: So sánh thời gian:</strong>
+                    Tính tổng số mật khẩu thỏa mãn $N$. Thời gian thử tối đa là $5N$ giây. Malvina tuyên bố dưới 5 phút (300 giây), tương ứng $N < 60$. Đối chiếu kết quả đếm để trả lời Malvina nói đúng hay sai.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P215 -->
+        <article class="pi-problem" id="p215" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P215</div>
+            <p><strong>Bài P215.</strong> Ký hiệu $\Omega_B$ và $\Omega_C$ tương ứng là đường tròn bàng tiếp góc $B$ và góc $C$ của tam giác nhọn $ABC$. Gọi $C_1$ và $L$ tương ứng là tiếp điểm của $\Omega_C$ với cạnh $AB$ và với đường thẳng $BC$. Gọi $B_1$ và $M$ tương ứng là tiếp điểm của $\Omega_B$ với cạnh $AC$ và với đường thẳng $BC$. Gọi $X$ là giao điểm của các đường thẳng $LC_1$ và $MB_1$. Chứng minh rằng độ dài đoạn thẳng $AX$ bằng bán kính đường tròn nội tiếp tam giác $ABC$.</p>
+            <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tiếp tuyến của đường tròn bàng tiếp:</strong>
+                    Đoạn tiếp tuyến từ đỉnh $C$ tới $\Omega_C$: $CL = p$. Đoạn $BL = p-a$. Tương tự $BM = p, CM = p-a$. Suy ra đoạn $LM = p - (p-a) = a$.</p>
+                    <p><strong>Bước 2: Khảo sát các đường thẳng $LC_1$ và $MB_1$:</strong>
+                    Tam giác $B L C_1$ cân tại $B$ với $BL = BC_1 = p$, do đó $\angle BLC_1 = 90^\circ - \frac{B}{2}$. Tương tự tam giác $C M B_1$ cân tại $C$ với $CM = CB_1 = p$, nên $\angle CMB_1 = 90^\circ - \frac{C}{2}$.</p>
+                    <p><strong>Bước 3: Vị trí của $X$:</strong>
+                    Trong tam giác $XLM$, tính các góc tại đáy $L$ và $M$ theo các góc của tam giác $ABC$. Từ đó tính khoảng cách từ $X$ đến các đỉnh hoặc cạnh và suy ra $AX = r$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P216 -->
+        <article class="pi-problem" id="p216" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P216</div>
+            <p><strong>Bài P216.</strong> Chứng minh rằng tồn tại duy nhất dãy vô hạn các số nguyên dương $(x_n)_{n \ge 1}$, thỏa mãn đồng thời các điều kiện sau:
+            <br>i/ $x_{k+1} \ge x_k^2$ với mọi $k \in \mathbb{N}^*$;
+            <br>ii/ $\lim_{n \to +\infty} \left(1 + \frac{1}{x_1}\right)\left(1 + \frac{1}{x_2}\right)\dots\left(1 + \frac{1}{x_n}\right) = \sqrt{2}$.
+            <br>Với dãy số nói trên, chứng minh rằng tồn tại vô số các chỉ số $k$ sao cho
+            $$x_{k+1} > x_k^2.$$</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Hoàng (TP. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính duy nhất của dãy số (Thuật toán tham lam):</strong>
+                    Đặt $P_n = \prod_{i=1}^n \left(1 + \frac{1}{x_i}\right)$. Để dãy hội tụ về $\sqrt{2}$, tại mỗi bước $x_k$ phải là số nguyên dương nhỏ nhất sao cho $P_k < \sqrt{2}$. Chứng minh rằng điều kiện này xác định duy nhất từng phần tử $x_k$.</p>
+                    <p><strong>Bước 2: Phản chứng cho tính ngặt vô hạn:</strong>
+                    Giả sử từ một chỉ số $N$ nào đó trở đi, ta luôn có đẳng thức $x_{k+1} = x_k^2$ với mọi $k \ge N$.</p>
+                    <p><strong>Bước 3: Khai triển tích phần đuôi:</strong>
+                    Khi đó với $m \ge 0$, $x_{N+m} = x_N^{2^m}$. Tích vô hạn phần đuôi trở thành:
+                    $$\prod_{m=0}^\infty \left(1 + \frac{1}{x_N^{2^m}}\right) = \frac{1}{1 - \frac{1}{x_N}} = \frac{x_N}{x_N - 1} \in \mathbb{Q}.$$</p>
+                    <p><strong>Bước 4: Mâu thuẫn với tính vô tỷ của $\sqrt{2}$:</strong>
+                    Khi đó $\sqrt{2} = P_{N-1} \cdot \frac{x_N}{x_N - 1}$ là một số hữu tỷ (tích các số hữu tỷ), mâu thuẫn! Vậy phải tồn tại vô số chỉ số $k$ sao cho $x_{k+1} > x_k^2$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P217 -->
+        <article class="pi-problem" id="p217" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P217</div>
+            <p><strong>Bài P217.</strong> Giả sử parabol $y = x^2 - \alpha$ cắt nhánh nằm bên phải trục tung của hyperbol $y = \frac{1}{x}$ tại điểm $A$ và cắt nhánh nằm bên trái trục tung của hyperbol đó tại hai điểm $B$ và $C$. Tìm tất cả các giá trị của $\alpha$ sao cho $ABC$ là một tam giác vuông.</p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phương trình hoành độ giao điểm:</strong>
+                    $$x^2 - \alpha = \frac{1}{x} \iff x^3 - \alpha x - 1 = 0 \quad (x \ne 0).$$
+                    Theo định lý Viète: $x_A + x_B + x_C = 0$ và $x_A x_B x_C = 1$.</p>
+                    <p><strong>Bước 2: Thiết lập điều kiện vuông góc:</strong>
+                    Ba điểm nằm trên hyperbol $y = \frac{1}{x}$. Xét trường hợp tam giác vuông tại $B$: $\vec{BA} \cdot \vec{BC} = 0$:
+                    $$(x_A - x_B)(x_C - x_B) + \left(\frac{1}{x_A} - \frac{1}{x_B}\right)\left(\frac{1}{x_C} - \frac{1}{x_B}\right) = 0.$$
+                    Rút gọn biểu thức cho ta: $1 + \frac{1}{x_A x_C x_B^2} = 0 \iff 1 + \frac{1}{x_B (x_A x_B x_C)} = 0$.</p>
+                    <p><strong>Bước 3: Tìm $\alpha$:</strong>
+                    Vì $x_A x_B x_C = 1$, ta có $1 + \frac{1}{x_B} = 0 \iff x_B = -1$.
+                    Thay $x = -1$ vào phương trình hoành độ: $(-1)^3 - \alpha(-1) - 1 = 0 \iff \alpha = 2$.
+                    Kiểm tra lại biệt thức thấy $\alpha = 2$ cho 3 nghiệm thực thỏa mãn đúng yêu cầu đề bài.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P218 -->
+        <article class="pi-problem" id="p218" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P218</div>
+            <p><strong>Bài P218.</strong> Tìm tất cả các cặp số thực $(a,b)$ sao cho đa thức
+            $$P(x) = x^3 + ax^2 - ax + b$$
+            có ba nghiệm thực $\alpha, \beta, \gamma$ (không nhất thiết đôi một khác nhau) thuộc khoảng $(0; 2)$ và thỏa mãn hệ thức
+            $$\frac{\alpha^2}{\alpha^2 - \alpha + 1} + \frac{\beta^2}{\beta^2 - \beta + 1} + \frac{\gamma^2}{\gamma^2 - \gamma + 1} = 3.$$</p>
+            <p class="pi-author">— <em>Lưu Thanh Hà (Kiên Giang)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá hàm số:</strong>
+                    Xét hàm số $f(t) = \frac{t^2}{t^2 - t + 1} = 1 + \frac{t-1}{t^2-t+1}$ với $t \in (0, 2)$.
+                    Ta có bất đẳng thức:
+                    $$\frac{t-1}{t^2-t+1} \le t - 1 \iff (t-1)\left(1 - \frac{1}{t^2-t+1}\right) \ge 0 \iff \frac{t(t-1)^2}{t^2-t+1} \ge 0,$$
+                    luôn đúng với mọi $t > 0$, đẳng thức xảy ra khi và chỉ khi $t = 1$.</p>
+                    <p><strong>Bước 2: Khai thác định lý Viète:</strong>
+                    Áp dụng cho ba nghiệm: $\sum \frac{\alpha^2}{\alpha^2 - \alpha + 1} \le 3 + (\alpha + \beta + \gamma - 3)$.
+                    Mặt khác theo Viète cho $P(x)$, $\alpha+\beta+\gamma = -a$ và $\alpha\beta+\beta\gamma+\gamma\alpha = -a$.</p>
+                    <p><strong>Bước 3: Kết luận nghiệm:</strong>
+                    Đẳng thức xảy ra khi và chỉ khi $\alpha = \beta = \gamma = 1$. Suy ra $P(x) = (x-1)^3 = x^3 - 3x^2 + 3x - 1$, do đó $(a, b) = (-3, -1)$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P219 -->
+        <article class="pi-problem" id="p219" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P219</div>
+            <p><strong>Bài P219.</strong> Tìm tất cả các số nguyên tố $p$ sao cho tồn tại số nguyên $k \ge 2$ và bộ số $(a_0, a_1, \dots, a_k)$, $a_i \in \{0; 1\}$ với mọi $i = 0, 1, 2, \dots, k$, thỏa mãn điều kiện:
+            $$\sum_{i=0}^k a_i C_k^i p^i = (p+1)^{k-1}.$$</p>
+            <p class="pi-author">— <em>Phùng Hồ Hải (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai triển nhị thức Newton và phép đồng dư:</strong>
+                    Khai triển $(p+1)^{k-1} = \sum_{j=0}^{k-1} C_{k-1}^j p^j$.
+                    Xét modulo $p$: vế trái đồng dư với $a_0$, vế phải đồng dư với $1$. Suy ra $a_0 = 1$.</p>
+                    <p><strong>Bước 2: Xét modulo $p^2$:</strong>
+                    $$1 + a_1 k p \equiv 1 + (k-1)p \pmod{p^2} \implies a_1 k \equiv k - 1 \pmod p.$$
+                    Vì $a_1 \in \{0, 1\}$, nếu $a_1 = 1 \implies 0 \equiv -1 \pmod p$ (vô lý), do đó bắt buộc $a_1 = 0$, kéo theo $k \equiv 1 \pmod p$.</p>
+                    <p><strong>Bước 3: Đánh giá số mũ $p$:</strong>
+                    Đặt $k = mp + 1$ ($m \ge 1$). Khai thác số mũ p-adic $v_p$ và bất đẳng thức giữa vế trái (bị chặn trên bởi $(p+1)^k$) và vế phải để suy ra các giá trị $p$ thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P220 -->
+        <article class="pi-problem" id="p220" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P220</div>
+            <p><strong>Bài P220.</strong> Xét tập hữu hạn $X$ có tính chất: tồn tại hai phân hoạch
+            $$X = \bigcup_{i=1}^{10} A_i \quad \text{và} \quad X = \bigcup_{i=1}^{10} B_i,$$
+            thỏa mãn điều kiện: nếu $A_i \cap B_j = \varnothing, 1 \le i, j \le 10$ thì $|A_i \cup B_j| \ge 10$.
+            <br>Tìm giá trị nhỏ nhất có thể của số phần tử của tập $X$.
+            <br><em>($|T|$ ký hiệu số phần tử của tập hữu hạn $T$).</em></p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa ma trận ô giao:</strong>
+                    Xét bảng vuông $10 \times 10$, ô $(i, j)$ chứa các phần tử của $A_i \cap B_j$.
+                    Tổng số phần tử của $X$ chính là tổng số phần tử trong toàn bảng: $|X| = \sum_{i=1}^{10} |A_i| = \sum_{j=1}^{10} |B_j|$.</p>
+                    <p><strong>Bước 2: Phân tích điều kiện ô rỗng:</strong>
+                    Nếu ô $(i, j)$ rỗng thì $|A_i| + |B_j| \ge 10$. Nếu không có ô nào rỗng thì mỗi ô có ít nhất 1 phần tử, suy ra $|X| \ge 100$.</p>
+                    <p><strong>Bước 3: Tối ưu hóa số ô rỗng:</strong>
+                    Sử dụng bất đẳng thức Cauchy-Schwarz hoặc định lý Hall / bao phủ đồ thị hai phía để tìm cấu hình cực tiểu của $|X|$ khi tồn tại các ô rỗng và chỉ ra ví dụ cụ thể đạt giá trị nhỏ nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 11.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-8.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 8</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-2-so-10.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 2 Số 10 →</a>
+        </div>
+    </div>
+</body>
+</html>

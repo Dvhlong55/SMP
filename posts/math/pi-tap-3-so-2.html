@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 2)</title>
+    
+    <meta name="post-id" content="PiTap3So2">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 2 (Tháng 02/2019), từ bài P261 đến P270.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 2)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 2 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-2.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 2)">
+    <meta name="twitter:description" content="Đề bài P261 - P270 Tạp chí Pi Tập 3 Số 2 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 3 Số 2)</h1>
+            <p class="post-meta">Tháng 02/2019 • Các bài toán từ P261 đến P270</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 3 Số 2 (Tháng 02/2019) giới thiệu 10 bài toán mới đánh số từ <strong>P261</strong> đến <strong>P270</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải mà không làm mất đi tính độc lập khám phá.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P261 -->
+        <article class="pi-problem" id="p261" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P261</div>
+            <p><strong>Bài P261.</strong> Cho $H$ là trực tâm của tam giác nhọn $ABC$, $AH = 2, BH = 12, CH = 9$. Hãy tính diện tích của tam giác $ABC$.</p>
+            <p class="pi-author">— <em>I. Gorodnin (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Hệ thức khoảng cách từ trực tâm:</strong>
+                    Trong tam giác nhọn $ABC$, $AH = 2R\cos A$, $BH = 2R\cos B$, $CH = 2R\cos C$, với $R$ là bán kính đường tròn ngoại tiếp.
+                    Suy ra $\cos A = \frac{1}{R}$, $\cos B = \frac{6}{R}$, $\cos C = \frac{9}{2R}$.</p>
+                    <p><strong>Bước 2: Đồng nhất thức lượng giác:</strong>
+                    Ta có đẳng thức cơ bản trong tam giác:
+                    $$\cos^2 A + \cos^2 B + \cos^2 C + 2\cos A\cos B\cos C = 1.$$
+                    Thay các cosin vào, thu được phương trình bậc ba:
+                    $$4R^3 - 229R - 216 = 0.$$
+                    Phương trình có nghiệm dương duy nhất $R = 8$.</p>
+                    <p><strong>Bước 3: Tính diện tích:</strong>
+                    Với $R = 8$, tính được $\cos A = \frac{1}{8}$, $\cos B = \frac{3}{4}$, $\cos C = \frac{9}{16}$, từ đó suy ra $\sin A = \frac{3\sqrt{7}}{8}$, $\sin B = \frac{\sqrt{7}}{4}$, $\sin C = \frac{5\sqrt{7}}{16}$.
+                    Diện tích tam giác là $S = 2R^2 \sin A \sin B \sin C = \frac{105\sqrt{7}}{4}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P262 -->
+        <article class="pi-problem" id="p262" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P262</div>
+            <p><strong>Bài P262.</strong> Chứng minh rằng, với mọi số nguyên dương $n$, ta luôn có
+            $$\left[\sqrt{n} + \frac{1}{2}\right] = \left[\sqrt{n + \sqrt{n}}\right].$$
+            <em>($[x]$ kí hiệu phần nguyên của số thực $x$; tức, số nguyên lớn nhất không vượt quá $x$.)</em></p>
+            <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đặt $k$ là giá trị phần nguyên vế trái:</strong>
+                    Đặt $k = \left[\sqrt{n} + \frac{1}{2}\right] \in \mathbb{Z}^+$. Theo định nghĩa phần nguyên:
+                    $$k \le \sqrt{n} + \frac{1}{2} < k+1 \iff k - \frac{1}{2} \le \sqrt{n} < k + \frac{1}{2}.$$</p>
+                    <p><strong>Bước 2: Bình phương chặn số nguyên $n$:</strong>
+                    $$\left(k - \frac{1}{2}\right)^2 \le n < \left(k + \frac{1}{2}\right)^2 \iff k^2 - k + \frac{1}{4} \le n < k^2 + k + \frac{1}{4}.$$
+                    Vì $n$ là số nguyên, bất đẳng thức tương đương với:
+                    $$k^2 - k + 1 \le n \le k^2 + k.$$</p>
+                    <p><strong>Bước 3: Đánh giá $n + \sqrt{n}$:</strong>
+                    - Cận dưới: $n \ge k^2 - k + 1 \implies \sqrt{n} > k - 1$. Do đó $n + \sqrt{n} \ge (k^2 - k + 1) + (k - 1) = k^2$, kéo theo $\sqrt{n + \sqrt{n}} \ge k$.
+                    - Cận trên: $n \le k^2 + k < (k + \frac{1}{2})^2 \implies \sqrt{n} < k + \frac{1}{2}$. Do đó $n + \sqrt{n} < (k^2 + k) + (k + 1) = (k+1)^2$, kéo theo $\sqrt{n + \sqrt{n}} < k+1$.</p>
+                    <p><strong>Bước 4: Kết luận:</strong>
+                    Vì $k \le \sqrt{n + \sqrt{n}} < k+1$, ta có $\left[\sqrt{n + \sqrt{n}}\right] = k$, hoàn tất chứng minh.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P263 -->
+        <article class="pi-problem" id="p263" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P263</div>
+            <p><strong>Bài P263.</strong> Cho $a,b,c$ là các số nguyên sao cho $(ab + bc + ca + 1)$ chia hết cho 5. Chứng minh rằng
+            $$abc(a + b + c + abc)$$
+            cũng chia hết cho 5.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân loại theo ước số 5:</strong>
+                    Nếu trong ba số $a, b, c$ có ít nhất một số chia hết cho 5, thì $abc \ \vdots \ 5$, kéo theo $abc(a+b+c+abc) \ \vdots \ 5$ (đúng).</p>
+                    <p><strong>Bước 2: Trường hợp không số nào chia hết cho 5:</strong>
+                    Giả sử $a, b, c \not\equiv 0 \pmod 5$. Theo giả thiết, $ab + bc + ca \equiv -1 \equiv 4 \pmod 5$.
+                    Xét tích $(a+1)(b+1)(c+1) = abc + (ab+bc+ca) + (a+b+c) + 1 \equiv abc + (a+b+c) \pmod 5$.
+                    Và $(a-1)(b-1)(c-1) = abc - (ab+bc+ca) + (a+b+c) - 1 \equiv abc + (a+b+c) \pmod 5$.</p>
+                    <p><strong>Bước 3: Sử dụng các lớp thặng dư:</strong>
+                    Vì $a, b, c \in \{\pm 1, \pm 2\} \pmod 5$, kiểm tra các hoán vị thỏa mãn $ab+bc+ca \equiv -1$ để chứng minh $a+b+c+abc \equiv 0 \pmod 5$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P264 -->
+        <article class="pi-problem" id="p264" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P264</div>
+            <p><strong>Bài P264.</strong> Có 2019 quả cầu nhỏ, được làm bằng nhựa đặc; trên mỗi quả cầu có ghi một số nguyên dương không vượt quá 2019, và không có hai quả cầu nào trên đó được ghi cùng một số. Hỏi có tồn tại hay không số nguyên dương $n$, sao cho ta có thể xếp 2019 quả cầu nói trên vào $n$ chiếc hộp, đảm bảo điều kiện sau được thỏa mãn: Trong mỗi hộp, ta đều thấy có một số (có thể là một) quả cầu, mà tổng tất cả các số được ghi trên các quả cầu đó bằng $\frac{5}{16}$ tổng tất cả các số được ghi trên các quả cầu còn lại, trong cùng hộp?
+            <br><em>(Lưu ý: Tổng của một số là chính số đó.)</em></p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tổng số trong từng hộp:</strong>
+                    Trong một hộp bất kỳ, gọi tổng của nhóm quả cầu thứ nhất là $S_1$ và nhóm còn lại là $S_2$.
+                    Theo đề bài $S_1 = \frac{5}{16} S_2 \iff 16 S_1 = 5 S_2$.
+                    Tổng tất cả các số trong hộp là $S_{\text{hộp}} = S_1 + S_2 = S_1 + \frac{16}{5} S_1 = \frac{21}{5} S_1$.
+                    Vì $\gcd(21, 5) = 1$ nên $S_{\text{hộp}}$ phải chia hết cho 21.</p>
+                    <p><strong>Bước 2: Tính tổng toàn bộ 2019 quả cầu:</strong>
+                    Tổng của 2019 quả cầu là $S = \sum_{k=1}^{2019} k = \frac{2019 \times 2020}{2} = 2019 \times 1010$.
+                    Nếu xếp được vào $n$ hộp như vậy thì $S$ phải chia hết cho 21.</p>
+                    <p><strong>Bước 3: Kiểm tra tính chia hết:</strong>
+                    Xét modulo 7: $2019 \equiv 3 \pmod 7$ và $1010 \equiv 2 \pmod 7$.
+                    Do đó $S \equiv 3 \times 2 = 6 \not\equiv 0 \pmod 7$.
+                    Vì $S$ không chia hết cho 7 nên không thể chia hết cho 21. Do đó **không tồn tại** số $n$ thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P265 -->
+        <article class="pi-problem" id="p265" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P265</div>
+            <p><strong>Bài P265.</strong> Cho $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Gọi $A_1, B_1, C_1$, tương ứng, là tiếp điểm của đường tròn nội tiếp tam giác $ABC$ và các cạnh $BC, CA, AB$. Đường tròn ngoại tiếp tam giác $BC_1B_1$ và đường tròn ngoại tiếp tam giác $CB_1C_1$, tương ứng, cắt lại đường thẳng $BC$ tại điểm $K$ (khác $B$) và tại điểm $L$ (khác $C$). Chứng minh rằng, các đường thẳng $LC_1, KB_1$ và $IA_1$ đồng quy.</p>
+            <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính phương tích xác định vị trí $K$ và $L$:</strong>
+                    Phương tích của $C$ với $(BC_1B_1)$: $CK \cdot CB = CB_1^2 = (p-c)^2 \implies CK = \frac{(p-c)^2}{a}$.
+                    Phương tích của $B$ với $(CB_1C_1)$: $BL \cdot BC = BC_1^2 = (p-b)^2 \implies BL = \frac{(p-b)^2}{a}$.</p>
+                    <p><strong>Bước 2: Đường vuông góc $IA_1$:</strong>
+                    Đường thẳng $IA_1$ vuông góc với cạnh $BC$ tại tiếp điểm $A_1$ (với $BA_1 = p-b$).</p>
+                    <p><strong>Bước 3: Tỉ số đồng quy:</strong>
+                    Sử dụng định lý Ceva dạng sin hoặc tỉ số khoảng cách đại số từ giao điểm $X = LC_1 \cap KB_1$ xuống các cạnh, chứng minh chân đường vuông góc từ $X$ xuống $BC$ trùng với $A_1$, suy ra ba đường thẳng đồng quy.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P266 -->
+        <article class="pi-problem" id="p266" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P266</div>
+            <p><strong>Bài P266.</strong> Cho hàm số $f$ xác định, liên tục trên đoạn $[0; 1]$, và $f(0) = f(1) = 0$. Chứng minh rằng tồn tại hai số thực $\alpha, \beta \in [0; 1]$ thỏa mãn đồng thời các điều kiện sau:
+            <br>1) $|\alpha - \beta| = 0{,}1$;
+            <br>2) $f(\alpha) = f(\beta)$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xét hàm phụ hiệu:</strong>
+                    Xét hàm số $g(x) = f(x + 0{,}1) - f(x)$ xác định và liên tục trên đoạn $[0; 0{,}9]$.</p>
+                    <p><strong>Bước 2: Lấy tổng sai phân dạng lồng nhau:</strong>
+                    Xét 10 điểm cách đều: $x_k = \frac{k}{10}$ với $k = 0, 1, \dots, 9$.
+                    $$\sum_{k=0}^9 g(x_k) = \sum_{k=0}^9 \left[ f\left(\frac{k+1}{10}\right) - f\left(\frac{k}{10}\right) \right] = f(1) - f(0) = 0 - 0 = 0.$$</p>
+                    <p><strong>Bước 3: Định lý giá trị trung gian:</strong>
+                    Vì tổng của 10 giá trị bằng 0, tồn tại ít nhất hai giá trị trái dấu (hoặc có giá trị bằng 0). Do $g$ liên tục, theo định lý Bolzano-Cauchy, tồn tại $\alpha \in [0; 0{,}9]$ sao cho $g(\alpha) = 0$.
+                    Đặt $\beta = \alpha + 0{,}1$, ta có $|\alpha - \beta| = 0{,}1$ và $f(\alpha) = f(\beta)$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P267 -->
+        <article class="pi-problem" id="p267" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P267</div>
+            <p><strong>Bài P267.</strong> Cho các số thực không âm $a,b,c$ thỏa mãn đồng thời các điều kiện sau:
+            <br>i) $a^2 + b^2 + c^2 = 1$;
+            <br>ii) $a(b+c) > 0$.
+            <br>Chứng minh rằng
+            $$\frac{a^3}{b^2 - bc + c^2} + \frac{b^3 + c^3}{a^2} \ge \sqrt{2}.$$
+            Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <p class="pi-author">— <em>Võ Quốc Bá Cẩn (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá mẫu số qua tổng bình phương:</strong>
+                    Vì $b, c \ge 0$ nên $bc \ge 0$, suy ra $b^2 - bc + c^2 \le b^2 + c^2 = 1 - a^2$.
+                    Do đó $\frac{a^3}{b^2 - bc + c^2} \ge \frac{a^3}{1 - a^2}$.</p>
+                    <p><strong>Bước 2: Đánh giá tổng lập phương:</strong>
+                    Sử dụng bất đẳng thức Cauchy-Schwarz hoặc lũy thừa: $b^3 + c^3 \ge \frac{(b^2+c^2)^{3/2}}{\sqrt{2}} = \frac{(1-a^2)\sqrt{1-a^2}}{\sqrt{2}}$.</p>
+                    <p><strong>Bước 3: Khảo sát hàm số một biến:</strong>
+                    Đặt $t = a^2 \in (0, 1)$, biểu thức được chặn dưới bởi hàm số theo $t$. Khảo sát tìm giá trị nhỏ nhất bằng $\sqrt{2}$, đạt được khi một trong hai số $b, c$ bằng 0 và $a = \frac{1}{\sqrt{2}}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P268 -->
+        <article class="pi-problem" id="p268" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P268</div>
+            <p><strong>Bài P268.</strong> Hỏi có tồn tại hay không một dãy số thực $(a_n)_{n \ge 1}$ không tuần hoàn (từ bất kì số hạng nào), nhưng với mỗi số nguyên dương $n$, đều tồn tại số nguyên dương $k$ sao cho
+            $$a_n = a_{n+tk},$$
+            với mọi số nguyên dương $t$.</p>
+            <p class="pi-author">— <em>Phùng Hồ Hải (Hà Nội) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Ý tưởng xây dựng từ số mũ $p$-adic:</strong>
+                    Xét dãy số $a_n = v_2(n)$ (số mũ của 2 trong phân tích thừa số nguyên tố của $n$).</p>
+                    <p><strong>Bước 2: Kiểm tra tính chất tuần hoàn địa phương:</strong>
+                    Với mỗi số nguyên dương $n$, đặt $k = 2^{v_2(n) + 1}$.
+                    Khi đó với mọi số nguyên dương $t$: $n + tk = n + t \cdot 2^{v_2(n)+1}$.
+                    Vì số hạng thứ hai chia hết cho $2^{v_2(n)+1}$, số mũ đúng của 2 trong $n + tk$ vẫn bằng chính $v_2(n) = a_n$.</p>
+                    <p><strong>Bước 3: Kiểm tra tính không tuần hoàn toàn cục:</strong>
+                    Dãy $a_n$ không bị chặn vì $a_{2^m} = m \to +\infty$ khi $m \to +\infty$.
+                    Một dãy số không bị chặn thì không thể là dãy tuần hoàn (từ bất kỳ vị trí nào).
+                    Vậy câu trả lời là **CÓ tồn tại**.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P269 -->
+        <article class="pi-problem" id="p269" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P269</div>
+            <p><strong>Bài P269.</strong> Tìm tất cả các số nguyên dương $n$ sao cho tồn tại các số nguyên tố $p$ và $q$, thỏa mãn
+            $$n = p(p^2 - p - 1) = q(2q + 1).$$</p>
+            <p class="pi-author">— <em>Trần Song An (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chia hết:</strong>
+                    Từ $p(p^2 - p - 1) = q(2q+1)$, vì $p$ nguyên tố nên $p \mid q$ hoặc $p \mid (2q+1)$.
+                    - Nếu $p \mid q \implies p = q \implies p^2 - p - 1 = 2p + 1 \iff p^2 - 3p - 2 = 0$ (không có nghiệm nguyên).</p>
+                    <p><strong>Bước 2: Đặt quan hệ nguyên:</strong>
+                    Do đó $p \mid (2q+1)$. Đặt $2q + 1 = kp$ với $k$ là số nguyên dương lẻ ($k \ge 3$ vì $q > p$).
+                    Suy ra $p^2 - p - 1 = kq \iff 2p^2 - 2p - 2 = k(2q) = k(kp - 1) = k^2 p - k$.</p>
+                    <p><strong>Bước 3: Phương trình bậc hai theo $p$:</strong>
+                    $$2p^2 - (k^2 + 2)p + (k - 2) = 0.$$
+                    Biệt thức $\Delta = (k^2+2)^2 - 8(k-2) = k^4 + 4k^2 - 8k + 20$ phải là một số chính phương.
+                    Chặn $\Delta$ giữa hai bình phương liên tiếp để tìm $k$, từ đó giải ra $p, q$ và giá trị của $n$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P270 -->
+        <article class="pi-problem" id="p270" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P270</div>
+            <p><strong>Bài P270.</strong> Xét hai tập con $A, B$ hữu hạn, rời nhau của tập số nguyên dương $\mathbb{N}^*$, có tính chất: Với mỗi số $k$ thuộc $A \cup B$, ít nhất một trong hai điều sau được thỏa mãn:
+            <br>1) $k + 2019 \in A$;
+            <br>2) $k - 19 \in B$.
+            <br>Đặt $m = |A|$ và $n = |B|$. Hãy xác định tất cả các giá trị có thể của $\frac{m}{n}$.
+            <br><em>($|X|$ kí hiệu số phần tử của tập hữu hạn $X$.)</em></p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa hàm ánh xạ:</strong>
+                    Xây dựng đồ thị có hướng trên tập đỉnh $A \cup B$: mỗi đỉnh $k$ có một cung đi tới $k + 2019 \in A$ hoặc đi tới $k - 19 \in B$.</p>
+                    <p><strong>Bước 2: Cân bằng trọng số trên chu trình:</strong>
+                    Vì $A \cup B$ hữu hạn, đồ thị phải phân rã thành các chu trình rời nhau.
+                    Trên mỗi chu trình, tổng các bước nhảy phải bằng 0:
+                    Giả sử có $a$ bước cộng 2019 (kết thúc ở đỉnh thuộc $A$) và $b$ bước trừ 19 (kết thúc ở đỉnh thuộc $B$).
+                    Khi đó: $2019a - 19b = 0 \iff \frac{a}{b} = \frac{19}{2019}$.</p>
+                    <p><strong>Bước 3: Tỷ số số phần tử:</strong>
+                    Vì mỗi đỉnh trong chu trình nhận đúng một cung đến, tỷ số phần tử giữa $A$ và $B$ trên mỗi thành phần (và do đó trên toàn bộ tập hợp) bắt buộc phải bằng:
+                    $$\frac{m}{n} = \frac{19}{2019}.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 4.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-1.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 1</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-3.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 3 →</a>
+        </div>
+    </div>
+</body>
+</html>

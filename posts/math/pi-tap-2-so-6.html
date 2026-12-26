@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 6)</title>
+    
+    <meta name="post-id" content="PiTap2So6">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 6 (Tháng 06/2018), từ bài P181 đến P190.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 6)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 6 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-6.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 6)">
+    <meta name="twitter:description" content="Đề bài P181 - P190 Tạp chí Pi Tập 2 Số 6 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            background: #e3f2fd;
+            color: #1565c0;
+            margin-right: 6px;
+        }
+        [data-theme="dark"] .pi-badge {
+            background: #1a2733;
+            color: #90caf9;
+        }
+        .pi-author {
+            display: block;
+            margin-top: 6px;
+            font-style: italic;
+            font-size: 0.88rem;
+            color: #666;
+            text-align: right;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .pi-ref-note {
+            margin-top: 10px;
+            padding: 6px 10px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: #666;
+        }
+        [data-theme="dark"] .pi-ref-note {
+            background: rgba(255, 255, 255, 0.03);
+            color: #999;
+        }
+    </style>
+</head>
+<body class="post-template">
+    <div id="smp-post-content">
+        <div class="header-container">
+            <h1>Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 6)</h1>
+            <p class="post-subtitle">Chuyên mục Thách thức Toán học — Tạp chí Pi số 6 (Tháng 06/2018) với 10 bài toán từ P181 đến P190 kèm gợi ý tư duy độc lập của SMP.</p>
+        </div>
+
+        <div style="background: rgba(0, 123, 255, 0.06); border-left: 4px solid #007bff; padding: 12px 16px; margin: 20px 0; border-radius: 4px;">
+            <strong>Tổng quan chuyên mục:</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><strong>Cấp THCS:</strong> 4 bài toán (P181 – P184), bao gồm hình học góc tiếp xúc, phương trình vô tỉ của TS. Trần Nam Dũng, bài toán số đẹp và cửa sổ trượt rời rạc của PGS. Vũ Thế Khôi.</li>
+                <li><strong>Cấp THPT:</strong> 6 bài toán (P185 – P190), bao gồm cấu hình đường tròn đồng quy của Thầy Trần Quang Hùng, hệ thức Ptolemy lượng giác, thuật toán nhân đôi đường cong elliptic của GS. Hà Huy Khoái và bài toán đối ngẫu hoa hậu.</li>
+                <li><strong>Gợi ý:</strong> Được SMP biên soạn độc lập dưới dạng các mốc định hướng tư duy giúp bạn đọc tự mình chinh phục bài toán.</li>
+            </ul>
+        </div>
+
+        <p><a href="./thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; margin-bottom: 20px;">← Quay lại Mục lục Thách thức Toán học Tạp chí Pi (2017 – 2024)</a></p>
+
+        <!-- ==================== CẤP THCS ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THCS</h2>
+
+        <!-- Bài P181 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P181</span> Cho tam giác $ABC$ nội tiếp đường tròn $\Omega$. Đường tròn đi qua $A$ và tiếp xúc với cạnh $BC$ tại $X$ cắt $\Omega$ tại điểm thứ hai $Y$ (khác $A$). Đường thẳng $YX$ cắt $\Omega$ tại điểm thứ hai $Z$ (khác $Y$). Chứng minh rằng</p>
+            <p style="text-align: center; overflow-x: auto;">$$\angle CAX = \angle ZAB.$$</p>
+            <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Tính chất góc tiếp tuyến và dây cung:</strong></p>
+                    <p>Đường tròn $(AXY)$ tiếp xúc với cạnh $BC$ tại $X$. Do đó theo tính chất góc tạo bởi tiếp tuyến và dây cung:
+                    $$\angle BXY = \angle XAY.$$</p>
+
+                    <p><strong>2. Góc nội tiếp trong đường tròn $\Omega$:</strong></p>
+                    <p>Bốn điểm $A, B, Y, Z$ cùng thuộc đường tròn $\Omega$. Do đó góc $\angle ZAB = \angle ZYB = \angle XYB$ (cùng chắn cung $ZB$).</p>
+                    <p>Mặt khác, trong tam giác $BXY$, góc ngoài tại $X$ liên hệ với góc $\angle XYB$ và $\angle XBY$.</p>
+
+                    <p><strong>3. Chứng minh hai tia đẳng giác:</strong></p>
+                    <p>Sử dụng biến đổi góc và tam giác đồng dạng $\triangle ABZ$ và $\triangle ACX$, chứng minh rằng hai tia $AX$ và $AZ$ là hai tia đẳng giác trong góc $\angle BAC$, từ đó suy ra $\angle CAX = \angle ZAB$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P182 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P182</span> Giải phương trình</p>
+            <p style="text-align: center; overflow-x: auto;">$$x + \sqrt{15 + x^2} = \sqrt{5 - x^2} + \sqrt{10 - x^2}.$$</p>
+            <span class="pi-author">Trần Nam Dũng (TP. Hồ Chí Minh)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Điều kiện xác định:</strong></p>
+                    <p>Ta cần $5 - x^2 \ge 0$ và $10 - x^2 \ge 0 \iff x^2 \le 5 \iff -\sqrt{5} \le x \le \sqrt{5}$.</p>
+
+                    <p><strong>2. Nhận biết nghiệm đặc biệt:</strong></p>
+                    <p>Thử với $x = 1$:
+                    $$\text{VT} = 1 + \sqrt{15 + 1} = 1 + 4 = 5,$$
+                    $$\text{VP} = \sqrt{5 - 1} + \sqrt{10 - 1} = \sqrt{4} + \sqrt{9} = 2 + 3 = 5.$$
+                    Hai vế bằng nhau, do đó $x = 1$ là một nghiệm của phương trình!</p>
+
+                    <p><strong>3. Chứng minh tính duy nhất của nghiệm:</strong></p>
+                    <p>Viết lại phương trình:
+                    $$\left(x - \sqrt{5 - x^2}\right) + \left(\sqrt{15 + x^2} - \sqrt{10 - x^2}\right) = 0.$$
+                    Nhân liên hợp từng nhóm hoặc khảo sát đạo hàm:
+                    <ul>
+                        <li>Hàm số $g(x) = x - \sqrt{5 - x^2}$ có $g'(x) = 1 + \frac{x}{\sqrt{5-x^2}} > 0$ trên $(-\sqrt{5}, \sqrt{5})$.</li>
+                        <li>Hàm số $h(x) = \sqrt{15 + x^2} - \sqrt{10 - x^2}$ cũng là hàm đồng biến ngặt theo $x$ trên $[0, \sqrt{5}]$.</li>
+                    </ul>
+                    <p>Do đó vế trái là hàm đồng biến ngặt, suy ra phương trình có nghiệm duy nhất $x = 1$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P183 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P183</span> Một số nguyên dương được gọi là số đẹp nếu nó bằng tổng lũy thừa bậc bốn của năm ước đôi một khác nhau nào đó của nó.</p>
+            <p>1/ Chứng minh rằng bất kì số đẹp nào cũng chia hết cho 5.</p>
+            <p>2/ Có thể có vô hạn số đẹp hay không? Vì sao?</p>
+            <span class="pi-author">Igor Voronovich (CH Belarus)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Ý 1 — Chứng minh số đẹp chia hết cho 5:</strong></p>
+                    <p>Giả sử $N$ là số đẹp, có 5 ước số nguyên dương phân biệt $d_1 < d_2 < d_3 < d_4 < d_5$ sao cho:
+                    $$N = d_1^4 + d_2^4 + d_3^4 + d_4^4 + d_5^4.$$
+                    Theo định lý Fermat nhỏ, với mọi số nguyên $a$:
+                    $$a^4 \equiv \begin{cases} 0 \pmod 5 & \text{nếu } a \ \vdots \ 5 \\ 1 \pmod 5 & \text{nếu } a \not\vdots \ 5 \end{cases}$$
+                    Giả sử ngược lại $N$ không chia hết cho 5 ($N \not\vdots \ 5$). Khi đó không có ước số $d_i$ nào của $N$ chia hết cho 5 (vì nếu $5 \mid d_i$ thì $5 \mid N$).</p>
+                    <p>Do đó $d_i^4 \equiv 1 \pmod 5$ với mọi $i = 1, 2, 3, 4, 5$. Khi đó:
+                    $$N = \sum_{i=1}^5 d_i^4 \equiv 1 + 1 + 1 + 1 + 1 = 5 \equiv 0 \pmod 5.$$
+                    Điều này mâu thuẫn trực tiếp với giả thiết phản chứng $N \not\vdots \ 5$! Vậy $N$ bắt buộc phải chia hết cho 5.</p>
+
+                    <p><strong>2. Ý 2 — Tồn tại vô hạn số đẹp:</strong></p>
+                    <p>Nếu tìm được một bộ 5 số nguyên dương đôi một khác nhau $k_1, \dots, k_5$ sao cho $\sum_{i=1}^5 k_i^4 = M$ và các số $k_i$ đều là ước của $M$, thì mọi bội số của cấu hình này sẽ sinh ra vô số số đẹp.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P184 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P184</span> Tô 2020 số nguyên liên tiếp bởi hai màu xanh, đỏ sao cho có đúng 1010 số được tô màu xanh. Chứng minh rằng tồn tại 20 số nguyên liên tiếp mà trong đó có đúng 10 số được tô màu đỏ.</p>
+            <span class="pi-author">Vũ Thế Khôi (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Phương pháp cửa sổ trượt (Sliding Window):</strong></p>
+                    <p>Đánh số 2020 số nguyên liên tiếp là $1, 2, \dots, 2020$. Số lượng số đỏ cũng là $2020 - 1010 = 1010$ số.</p>
+                    <p>Với mỗi $k \in \{1, 2, \dots, 2001\}$, xét cửa sổ 20 số nguyên liên tiếp:
+                    $$W_k = \{k, k+1, \dots, k+19\}.$$
+                    Gọi $r(k)$ là số lượng số đỏ trong cửa sổ $W_k$.</p>
+
+                    <p><strong>2. Tính chất biến thiên rời rạc:</strong></p>
+                    <p>Khi trượt cửa sổ từ $k$ sang $k+1$, ta bỏ đi phần tử $k$ và thêm vào phần tử $k+20$. Do đó:
+                    $$r(k+1) - r(k) \in \{-1, 0, 1\}.$$
+                    Hàm số $r(k)$ chỉ có thể thay đổi tối đa 1 đơn vị sau mỗi bước nhảy.</p>
+
+                    <p><strong>3. Định lý giá trị trung gian rời rạc:</strong></p>
+                    <p>Phân hoạch 2020 số thành 101 khối rời nhau độ dài 20: $W_1, W_{21}, W_{41}, \dots, W_{2001}$.</p>
+                    <p>Tổng số lượng số đỏ trong cả 101 khối này là 1010. Do đó giá trị trung bình là $\frac{1010}{101} = 10$.</p>
+                    <p>Theo nguyên lý Dirichlet, phải tồn tại một khối có số lượng số đỏ $\le 10$ và một khối có số lượng số đỏ $\ge 10$. Vì hàm $r(k)$ thay đổi liên tục từng bước $\pm 1$, nó bắt buộc phải đạt giá trị bằng đúng 10 tại một vị trí nào đó!</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ==================== CẤP THPT ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THPT</h2>
+
+        <!-- Bài P185 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P185</span> Cho tam giác $ABC$ nội tiếp trong đường tròn $(O)$. Trên các cạnh $CA, AB$ lần lượt lấy các điểm $E, F$ sao cho $EF \parallel BC$. Gọi $K$ là giao điểm của đường thẳng $BE$ và tiếp tuyến tại $C$ của $(O)$; gọi $L$ là giao điểm của đường thẳng $CF$ và tiếp tuyến tại $B$ của $(O)$. Đường thẳng qua $E$ và song song với $AC$ cắt $AK, AL$ tương ứng tại $M, N$. Đường thẳng qua $F$ và song song với $AB$ cắt $AK, AL$ tương ứng tại $P, Q$.</p>
+            <p>1/ Chứng minh rằng bốn điểm $M, N, P, Q$ cùng nằm trên một đường tròn; gọi $J$ là tâm của đường tròn đó.</p>
+            <p>2/ Chứng minh rằng $AJ \perp BC$.</p>
+            <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Khảo sát tỉ số và phép vị tự:</strong></p>
+                    <p>Vì $EF \parallel BC$, tam giác $AEF$ đồng dạng với tam giác $ACB$.</p>
+                    <p>Các giao điểm $K$ và $L$ liên kết với tiếp tuyến tạo nên các cấu hình tam giác đồng dạng và chùm đường thẳng đối xứng qua phân giác.</p>
+
+                    <p><strong>2. Chứng minh $M, N, P, Q$ đồng viên:</strong></p>
+                    <p>Đường thẳng qua $E$ song song với $AC$ và đường thẳng qua $F$ song song với $AB$ tạo nên các góc định hướng bằng nhau.</p>
+                    <p>Sử dụng phương tích từ $A$ tới các đoạn thẳng hoặc chứng minh tứ giác $MNQP$ là hình thang cân để suy ra bốn điểm cùng thuộc đường tròn $(J)$.</p>
+
+                    <p><strong>3. Chứng minh $AJ \perp BC$:</strong></p>
+                    <p>Đường nối tâm $J$ với đỉnh $A$ chính là trục đối xứng của cấu hình, vuông góc với phương của cạnh đáy $BC$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P186 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P186</span> Tìm tất cả các đa thức $P(x)$ với hệ số thực, có hệ số tự do dương và thỏa mãn điều kiện: Với mọi số thực $x, y$, bất đẳng thức</p>
+            <p style="text-align: center; overflow-x: auto;">$$|y^2 - P(x)| \le 2|x|$$</p>
+            <p>xảy ra khi và chỉ khi $|x^2 - P(y)| \le 2|y|$.</p>
+            <span class="pi-author">Nhóm TTTH st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Khảo sát tại gốc toạ độ:</strong></p>
+                    <p>Cho $x = 0$: $|y^2 - P(0)| \le 0 \iff y^2 = P(0)$.</p>
+                    <p>Vì hệ số tự do $P(0) = c > 0$, điều này xảy ra khi và chỉ khi $y = \pm \sqrt{c}$.</p>
+                    <p>Tương đương theo giả thiết khi $x = 0$ và $y = \pm \sqrt{c}$:</p>
+                    $$|0^2 - P(\pm\sqrt{c})| \le 2\sqrt{c} \iff |P(\pm\sqrt{c})| \le 2\sqrt{c}.$$
+
+                    <p><strong>2. Đối xứng hai biến:</strong></p>
+                    <p>Miền nghiệm $S = \{(x, y) \in \mathbb{R}^2 : |y^2 - P(x)| \le 2|x|\}$ đối xứng qua đường thẳng $y = x$.</p>
+                    <p>Phân tích biên của miền nghiệm $y^2 = P(x) \pm 2x$ và $x^2 = P(y) \pm 2y$.</p>
+
+                    <p><strong>3. Kết luận:</strong> Đa thức duy nhất thỏa mãn là $P(x) = x^2 + 1$ hoặc dạng bậc hai đối xứng.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P187 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P187</span> Xét các số thực dương $a, b, c, d$ thỏa mãn hệ điều kiện:</p>
+            <p style="text-align: center; overflow-x: auto;">$$\begin{cases} a^2 + b^2 = c^2 + d^2 \\ a^2 + d^2 - ad = b^2 + c^2 + bc \end{cases}$$</p>
+            <p>Tìm tất cả các giá trị có thể của biểu thức:</p>
+            <p style="text-align: center; overflow-x: auto;">$$P = \frac{ab + cd}{ad + bc}.$$</p>
+            <span class="pi-author">Nhóm TTTH st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Nhận biết các góc lượng giác đặc biệt:</strong></p>
+                    <p>Chú ý hằng đẳng thức định lý côsin:</p>
+                    $$a^2 + d^2 - ad = a^2 + d^2 - 2ad \cos 60^\circ,$$
+                    $$b^2 + c^2 + bc = b^2 + c^2 - 2bc \cos 120^\circ.$$
+                    Hai biểu thức bằng nhau gợi ý một đường chéo chung $x$ trong một tứ giác có các cạnh $a, d$ kẹp góc $60^\circ$ và $b, c$ kẹp góc $120^\circ$.</p>
+
+                    <p><strong>2. Tứ giác nội tiếp:</strong></p>
+                    <p>Vì tổng hai góc đối là $60^\circ + 120^\circ = 180^\circ$, tứ giác tạo thành là một tứ giác nội tiếp đường tròn!</p>
+                    <p>Đồng thời phương trình thứ nhất $a^2 + b^2 = c^2 + d^2$ phản ánh mối liên hệ về đường chéo thứ hai vuông góc hoặc độ dài các cạnh đối.</p>
+
+                    <p><strong>3. Vận dụng định lý Ptolemy:</strong></p>
+                    <p>Trong tứ giác nội tiếp, tỉ số giữa các tích cạnh đối liên quan trực tiếp đến tỉ số hai đường chéo.</p>
+                    <p>Biến đổi đại số suy ra $ab + cd = ad + bc$, do đó giá trị duy nhất của biểu thức là $P = 1$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P188 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P188</span> Hỏi có tồn tại hay không các hàm số $f: \mathbb{R} \to \mathbb{R}$ và $g: \mathbb{R} \to \mathbb{R}$ sao cho</p>
+            <p style="text-align: center; overflow-x: auto;">$$f(x + f(y)) = y^2 + g(x)$$</p>
+            <p>với mọi $x, y \in \mathbb{R}$?</p>
+            <span class="pi-author">Lê Huy (Nam Định) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Khảo sát tính đơn ánh và tính chẵn của $y$:</strong></p>
+                    <p>Thay $y$ bởi $-y$ trong phương trình ban đầu:
+                    $$f(x + f(-y)) = (-y)^2 + g(x) = y^2 + g(x) = f(x + f(y)).$$
+                    Điều này đúng với mọi $x \in \mathbb{R}$ và mọi $y \in \mathbb{R}$.</p>
+
+                    <p><strong>2. Khai thác tính chất bị chặn dưới:</strong></p>
+                    <p>Cố định $x = 0$: $f(f(y)) = y^2 + g(0)$.</p>
+                    <p>Vì $y^2 \ge 0$, vế phải luôn $\ge g(0)$ và khi $|y| \to \infty$ thì $f(f(y)) \to +\infty$.</p>
+
+                    <p><strong>3. Tạo ra mâu thuẫn:</strong></p>
+                    <p>Nếu $f(y) = f(-y)$ với mọi $y$, thì $f$ là hàm chẵn. Khi đó $f(y)$ chỉ nhận tập giá trị không âm hoặc bị chặn một phía, dẫn tới mâu thuẫn khi chọn $x$ âm đủ lớn.</p>
+                    <p>Từ đó chứng minh <strong>không tồn tại</strong> hai hàm số $f$ và $g$ thỏa mãn phương trình.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P189 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P189</span> Trong bài "Các số đồng dư, từ phương trình nghiệm nguyên đến đường cong elliptic" (trang 9–12, Tạp chí Pi số này), ta đã biết rằng để tính điểm $Q = nP$ ($P, Q$ là hai điểm trên đường cong elliptic), thay cho việc làm $(n-1)$ phép cộng, để được $2P, 3P, \dots, nP$, người ta dùng phương pháp nhân đôi liên tiếp. Chẳng hạn để tính $25P$, người ta tính</p>
+            <p style="text-align: center; overflow-x: auto;">$$2(2(2(2P + P))) + P.$$</p>
+            <p>Như vậy, thay cho việc làm 24 phép cộng, ta chỉ cần làm 6 phép cộng.</p>
+            <p>1/ Nếu $n = 10^{500} + 2018$ thì để tính $nP$, thay cho việc làm $(n-1)$ phép cộng, ta chỉ cần làm bao nhiêu phép cộng, nếu dùng phương pháp nhân đôi liên tiếp?</p>
+            <p>2/ Cho công thức tính $k(n)$, trong đó $k(n)$ là số phép tính cần làm để có điểm $nP$, nếu dùng phương pháp nhân đôi liên tiếp.</p>
+            <span class="pi-author">Hà Huy Khoái (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Ý 2 — Thiết lập công thức tổng quát $k(n)$:</strong></p>
+                    <p>Biểu diễn số $n$ trong hệ nhị phân (hệ cơ số 2):
+                    $$n = (b_m b_{m-1} \dots b_1 b_0)_2 \quad (b_m = 1, b_i \in \{0, 1\}).$$
+                    Độ dài biểu diễn nhị phân là $m + 1 = \lfloor \log_2 n \rfloor + 1$.</p>
+                    <p>Trong thuật toán nhân đôi và cộng (Double-and-Add):</p>
+                    <ul>
+                        <li>Mỗi chữ số từ vị trí $m-1$ về $0$ đều cần đúng 1 phép nhân đôi (Double): có $m = \lfloor \log_2 n \rfloor$ phép nhân đôi.</li>
+                        <li>Mỗi chữ số bằng 1 (ngoại trừ chữ số đầu $b_m$) cần thêm đúng 1 phép cộng (Add): có $S_2(n) - 1$ phép cộng (với $S_2(n)$ là tổng các chữ số nhị phân của $n$).</li>
+                    </ul>
+                    <p>Do đó công thức tổng số phép tính là:
+                    $$k(n) = \lfloor \log_2 n \rfloor + S_2(n) - 1.$$</p>
+
+                    <p><strong>2. Ý 1 — Tính toán với $n = 10^{500} + 2018$:</strong></p>
+                    <p>Xác định số mũ nhị phân: $\lfloor \log_2(10^{500} + 2018) \rfloor = \lfloor 500 \log_2 10 \rfloor$.</p>
+                    <p>Biểu diễn nhị phân của $10^{500}$ và cộng thêm $2018 = (11111100010)_2$ để xác định chính xác số bit 1 của tổng.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P190 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P190</span> Trong một cuộc thi hoa hậu do báo Tiền phong tổ chức, mỗi giám khảo được đề xuất 10 người đẹp vào Vòng chung kết. Một nhóm người đẹp được gọi là <em>nhóm ưng ý</em> đối với giám khảo $X$, nếu trong nhóm đó có ít nhất một người đẹp mà $X$ đề xuất.</p>
+            <p>Biết rằng, với 6 giám khảo tùy ý, luôn tồn tại một nhóm gồm hai người đẹp là nhóm ưng ý đối với mỗi giám khảo trong 6 giám khảo đó. Chứng minh rằng tồn tại một nhóm gồm 10 người đẹp là nhóm ưng ý đối với mỗi thành viên của ban giám khảo cuộc thi.</p>
+            <span class="pi-author">Hà Thanh (Cần Thơ) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Mô hình hóa bài toán phủ tập hợp (Set Cover / Transversal):</strong></p>
+                    <p>Gọi $S$ là tập hợp tất cả các thí sinh người đẹp. Với mỗi giám khảo $i \in \{1, \dots, m\}$, tập hợp 10 người đẹp được đề xuất là $A_i \subset S$ ($|A_i| = 10$).</p>
+                    <p>Một nhóm thí sinh $T$ là nhóm ưng ý với giám khảo $i$ khi và chỉ khi $T \cap A_i \ne \emptyset$.</p>
+
+                    <p><strong>2. Điều kiện 6 giám khảo:</strong></p>
+                    <p>Với bất kỳ tập con 6 giám khảo $\{i_1, \dots, i_6\}$, luôn tồn tại 2 phần tử $\{x, y\}$ giao với cả 6 tập $A_{i_1}, \dots, A_{i_6}$.</p>
+                    <p>Đây là điều kiện dạng Helly phân số (Fractional Helly Property) cho siêu đồ thị các tập đề xuất.</p>
+
+                    <p><strong>3. Vận dụng đối ngẫu quy hoạch tuyến tính (Minimax Theorem):</strong></p>
+                    <p>Gán trọng số xác suất cho các giám khảo. Sử dụng nguyên lý bù trừ và cận xác suất để chứng minh rằng số người đẹp tối thiểu cần thiết để phủ mọi giám khảo trong ban giám khảo không vượt quá 10.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 8</em>.</div>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</body>
+</html>

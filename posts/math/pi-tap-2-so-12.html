@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 12)</title>
+    
+    <meta name="post-id" content="PiTap2So12">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 12 (Tháng 12/2018), từ bài P241 đến P250.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 12)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 12 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-12.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 12)">
+    <meta name="twitter:description" content="Đề bài P241 - P250 Tạp chí Pi Tập 2 Số 12 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 2 Số 12)</h1>
+            <p class="post-meta">Tháng 12/2018 • Các bài toán từ P241 đến P250</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 2 Số 12 (Tháng 12/2018) giới thiệu 10 bài toán mới đánh số từ <strong>P241</strong> đến <strong>P250</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải một cách tự nhiên và mạch lạc.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P241 -->
+        <article class="pi-problem" id="p241" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P241</div>
+            <p><strong>Bài P241.</strong> Cho $M$ là trung điểm cạnh $BC$ của tam giác $ABC$. Gọi $D$ là hình chiếu vuông góc của $B$ trên phân giác trong của góc $\angle BMA$; gọi $E$ là hình chiếu vuông góc của $C$ trên phân giác trong của góc $\angle AMC$. Tia $MA$ cắt đoạn $DE$ tại điểm $F$. Hãy tính tỷ số $\frac{DF}{FE}$.
+            <br><em>(Điểm $Y$ được gọi là hình chiếu vuông góc của điểm $X$ trên đường thẳng $d$, nếu $Y$ nằm trên $d$ và $XY \perp d$.)</em></p>
+            <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất vuông góc của hai tia phân giác:</strong>
+                    Hai góc $\angle BMA$ và $\angle AMC$ là hai góc kề bù. Hai phân giác trong của chúng vuông góc với nhau tại $M$.</p>
+                    <p><strong>Bước 2: Hệ thức lượng trong tam giác vuông:</strong>
+                    Tam giác $MBD$ vuông tại $D$, có $\angle BMD = \frac{1}{2}\angle BMA$.
+                    Tam giác $MCE$ vuông tại $E$, có $\angle CME = \frac{1}{2}\angle AMC = 90^\circ - \angle BMD$.
+                    Vì $MB = MC$, ta có $MD = MB \cos(\angle BMD)$ và $ME = MC \cos(\angle CME) = MB \sin(\angle BMD)$.</p>
+                    <p><strong>Bước 3: Định lý hàm sin hoặc tỉ số diện tích:</strong>
+                    Tia $MA$ tạo với phân giác thứ nhất góc $\angle BMD$ và với phân giác thứ hai góc $90^\circ - \angle BMD$.
+                    Áp dụng định lý Sin trong các tam giác $MFD$ và $MFE$ chung cạnh $MF$, suy ra $DF = FE$, tức tỷ số $\frac{DF}{FE} = 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P242 -->
+        <article class="pi-problem" id="p242" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P242</div>
+            <p><strong>Bài P242.</strong> Tìm tất cả các số thực $a$ sao cho phương trình (ẩn $x$):
+            $$2x^3 - 15x^2 - (4a - 25)x + 10a = 0$$
+            có ba nghiệm thực đôi một phân biệt $x_1, x_2, x_3$ ($x_1 < x_2 < x_3$), thỏa mãn điều kiện:
+            $$x_1^2 + 8x_2 + x_3^2 = 83.$$</p>
+            <p class="pi-author">— <em>Lưu Thị Thanh Hà (Kiên Giang)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích nhân tử tìm nghiệm:</strong>
+                    Nhóm theo tham số $a$:
+                    $$2x^3 - 15x^2 + 25x - 2a(2x - 5) = 0 \iff x(2x - 5)(x - 5) - 2a(2x - 5) = 0 \iff (2x - 5)(x^2 - 5x - 2a) = 0.$$</p>
+                    <p><strong>Bước 2: Xác định thứ tự nghiệm:</strong>
+                    Phương trình có một nghiệm là $x = \frac{5}{2}$.
+                    Hai nghiệm còn lại $u, v$ thỏa mãn $u + v = 5$. Do $u + v = 2 \times \frac{5}{2}$, nghiệm $\frac{5}{2}$ luôn là trung bình cộng của $u$ và $v$.
+                    Vì $x_1 < x_2 < x_3$, bắt buộc nghiệm ở giữa là $x_2 = \frac{5}{2}$, và $x_1, x_3$ là hai nghiệm của $x^2 - 5x - 2a = 0$.</p>
+                    <p><strong>Bước 3: Tìm $a$:</strong>
+                    Theo Viète: $x_1 + x_3 = 5$ và $x_1 x_3 = -2a$.
+                    Thay vào hệ thức:
+                    $$(x_1^2 + x_3^2) + 8 \times \frac{5}{2} = 83 \iff (x_1+x_3)^2 - 2x_1 x_3 + 20 = 83 \iff 25 - 2(-2a) + 20 = 83 \iff 4a = 38 \iff a = \frac{19}{2}.$$
+                    Kiểm tra biệt thức $\Delta = 25 + 8a = 25 + 76 = 101 > 0$ (thỏa mãn ba nghiệm phân biệt).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P243 -->
+        <article class="pi-problem" id="p243" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P243</div>
+            <p><strong>Bài P243.</strong> Tìm tất cả các số nguyên dương $n$ sao cho khi chia $n$ cho 29, 41 và 59, ta sẽ được các số dư $r_1, r_2$ và $r_3$ thỏa mãn đồng thời các điều kiện sau:
+            <br>1/ $r_1, r_2, r_3 > 0$;
+            <br>2/ $r_1 + r_2 + r_3 = n$.</p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chặn trên cho $n$:</strong>
+                    Do $0 < r_1 < 29, 0 < r_2 < 41, 0 < r_3 < 59$, ta có:
+                    $$n = r_1 + r_2 + r_3 \le 28 + 40 + 58 = 126.$$</p>
+                    <p><strong>Bước 2: Thiết lập hệ thức với các thương số:</strong>
+                    Đặt $n = 29q_1 + r_1 = 41q_2 + r_2 = 59q_3 + r_3$. Khi đó $r_1 = n - 29q_1$, $r_2 = n - 41q_2$, $r_3 = n - 59q_3$.
+                    Cộng lại: $(n - 29q_1) + (n - 41q_2) + (n - 59q_3) = n \iff 2n = 29q_1 + 41q_2 + 59q_3$.</p>
+                    <p><strong>Bước 3: Chặn các giá trị thương:</strong>
+                    Vì $n < 126$ và $r_3 > 0$, thương $q_3 = \lfloor n/59 \rfloor \in \{1, 2\}$.
+                    Khảo sát từng trường hợp của $q_3$ kết hợp với điều kiện chia hết để tìm chính xác số nguyên dương $n$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P244 -->
+        <article class="pi-problem" id="p244" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P244</div>
+            <p><strong>Bài P244.</strong> Tìm tất cả các số nguyên dương $n < 24$, sao cho ta có thể phân chia tập hợp $\{n; n+1; \dots; 24\}$ thành một số tập hợp con thỏa mãn điều kiện: trong mỗi tập hợp con đều tồn tại một số bằng tổng của tất cả các số còn lại trong tập hợp con ấy.</p>
+            <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Điều kiện cần về tính chẵn:</strong>
+                    Trong mỗi tập con $A$, nếu có phần tử lớn nhất $M$ bằng tổng các phần tử còn lại thì tổng tất cả các phần tử của $A$ là $2M$ (là số chẵn).
+                    Do đó, tổng tất cả các phần tử trong tập ban đầu:
+                    $$T = \sum_{k=n}^{24} k = \frac{(24+n)(25-n)}{2}$$
+                    bắt buộc phải là một số chẵn.</p>
+                    <p><strong>Bước 2: Tìm các giá trị $n$ thỏa mãn điều kiện cần:</strong>
+                    $T$ chẵn khi và chỉ khi $(24+n)(25-n) \ \vdots \ 4$.
+                    Vì $(24+n) + (25-n) = 49$ (lẻ), ta có $n \ \vdots \ 4$ hoặc $n \equiv 1 \pmod 4$.</p>
+                    <p><strong>Bước 3: Xây dựng phân hoạch:</strong>
+                    Với mỗi giá trị $n$, chia tập thành các bộ 3 phần tử $\{a, b, a+b\}$ (hoặc các tập con lớn hơn) để kiểm tra tính khả thi và xác định các giá trị $n$ thỏa mãn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P245 -->
+        <article class="pi-problem" id="p245" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P245</div>
+            <p><strong>Bài P245.</strong> Trên mặt phẳng, cho đường thẳng $d$ và điểm $A$ không nằm trên $d$. Với mỗi điểm $M$ thuộc $d$, lấy điểm $N$ trên mặt phẳng, sao cho $AMN$ là một tam giác đều (thứ tự các đỉnh được liệt kê theo chiều kim đồng hồ). Hãy tìm tập hợp gồm tất cả các điểm $N$ lấy được.</p>
+            <p class="pi-author">— <em>S. Mazanik (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng phép quay:</strong>
+                    Do tam giác $AMN$ đều theo chiều kim đồng hồ, điểm $N$ chính là ảnh của điểm $M$ qua phép quay tâm $A$ một góc $-60^\circ$:
+                    $$N = R_{(A, -60^\circ)}(M).$$</p>
+                    <p><strong>Bước 2: Ảnh của một đường thẳng qua phép quay:</strong>
+                    Vì $M$ chạy trên đường thẳng $d$, điểm $N$ sẽ chạy trên đường thẳng $d'$ là ảnh của $d$ qua phép quay $R_{(A, -60^\circ)}$.</p>
+                    <p><strong>Bước 3: Kết luận hình học:</strong>
+                    Đường thẳng $d'$ tạo với $d$ một góc $60^\circ$ và khoảng cách từ $A$ đến $d'$ bằng khoảng cách từ $A$ đến $d$. Tập hợp điểm cần tìm chính là đường thẳng $d'$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P246 -->
+        <article class="pi-problem" id="p246" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P246</div>
+            <p><strong>Bài P246.</strong> Một chất điểm chuyển động trên một đường thẳng, sao cho tại mỗi thời điểm, giá trị tuyệt đối của gia tốc của chất điểm không vượt quá $1\text{ m/s}^2$. Biết rằng, trong quá trình chuyển động, chất điểm có thể thay đổi chiều chuyển động, và một giây sau thời điểm bắt đầu chuyển động, chất điểm quay trở về vị trí ban đầu. Chứng minh rằng, vận tốc của chất điểm ở nửa giây sau thời điểm bắt đầu chuyển động không vượt quá $0{,}25\text{ m/s}$.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập mô hình giải tích:</strong>
+                    Gọi $v(t)$ là vận tốc tại thời điểm $t \in [0, 1]$. Gia tốc $|v'(t)| \le 1$.
+                    Chất điểm trở về vị trí ban đầu tại $t = 1$ nghĩa là:
+                    $$\int_0^1 v(t) dt = 0.$$</p>
+                    <p><strong>Bước 2: Đánh giá độ lệch vận tốc:</strong>
+                    Với mọi $t \in [0, 1]$, từ $|v'(t)| \le 1$ ta có:
+                    $$|v(t) - v(1/2)| \le |t - 1/2| \implies v(1/2) - |t - 1/2| \le v(t) \le v(1/2) + |t - 1/2|.$$</p>
+                    <p><strong>Bước 3: Lấy tích phân:</strong>
+                    $$0 = \int_0^1 v(t) dt \ge \int_0^1 \left(v(1/2) - |t - 1/2|\right) dt = v(1/2) - 2 \int_0^{1/2} (1/2 - t) dt = v(1/2) - \frac{1}{4}.$$
+                    Suy ra $v(1/2) \le 0{,}25\text{ m/s}$. Tương tự lấy cận trên ta có $v(1/2) \ge -0{,}25\text{ m/s}$, do đó $|v(1/2)| \le 0{,}25\text{ m/s}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P247 -->
+        <article class="pi-problem" id="p247" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P247</div>
+            <p><strong>Bài P247.</strong> Cho $a$ là số thực sao cho phương trình
+            $$x^3 + ax^2 + (a - 3)x - 1 = 0$$
+            có ba nghiệm thực (không nhất thiết đôi một khác nhau). Gọi ba nghiệm đó là $x_1, x_2, x_3$. Chứng minh rằng
+            $$\sqrt[3]{x_1} + \sqrt[3]{x_2} + \sqrt[3]{x_3} = \sqrt[3]{6 - a - 3\sqrt[3]{a^2 - 3a + 9}}.$$</p>
+            <p class="pi-author">— <em>Trần Văn Lâm (Thái Nguyên)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Hệ thức Viète:</strong>
+                    $x_1 + x_2 + x_3 = -a$, $x_1 x_2 + x_2 x_3 + x_3 x_1 = a - 3$, và $x_1 x_2 x_3 = 1$.</p>
+                    <p><strong>Bước 2: Hằng đẳng thức căn bậc ba:</strong>
+                    Đặt $u = \sqrt[3]{x_1}, v = \sqrt[3]{x_2}, w = \sqrt[3]{x_3}$ với $uvw = 1$. Đặt $S = u + v + w$ và $P = uv + vw + wu$.
+                    Ta có hằng đẳng thức:
+                    $$S^3 = (u+v+w)^3 = (x_1+x_2+x_3) + 3(S P - 1) = -a + 3SP - 3.$$</p>
+                    <p><strong>Bước 3: Mối quan hệ giữa $S$ và $P$:</strong>
+                    Tương tự khai triển cho $P^3$, kết hợp giải hệ hai ẩn $S, P$ để rút ra biểu thức tường minh cho $S$ qua các căn bậc ba.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P248 -->
+        <article class="pi-problem" id="p248" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P248</div>
+            <p><strong>Bài P248.</strong> Tìm tất cả các hàm số $f: [0; 1] \to [0; 1]$ thỏa mãn đồng thời các điều kiện sau, với mọi số thực $x$:
+            <br>1/ $\{f(x)\} \cdot \sin^2 x + \{x\} \cdot \cos f(x) \cdot \cos x = f(x)$;
+            <br>2/ $f(f(x)) = f(x)$.
+            <br><em>($\{a\}$ ký hiệu phần lẻ của số thực $a$.)</em></p>
+            <p class="pi-author">— <em>Lê Hoàng (Bình Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất phần lẻ trên khoảng $[0, 1)$:</strong>
+                    Với $t \in [0, 1)$, $\{t\} = t$.
+                    Khi $x, f(x) \in [0, 1)$, phương trình 1 trở thành:
+                    $$f(x) \sin^2 x + x \cos f(x) \cos x = f(x) \iff x \cos f(x) \cos x = f(x)(1 - \sin^2 x) = f(x) \cos^2 x.$$</p>
+                    <p><strong>Bước 2: Tách biến và hàm đơn điệu:</strong>
+                    Do $\cos x > 0$ trên $[0, 1)$, chia hai vế cho $\cos f(x) \cos x$:
+                    $$\frac{f(x)}{\cos f(x)} = \frac{x}{\cos x}.$$
+                    Xét hàm số $g(t) = \frac{t}{\cos t}$ trên $[0, 1)$. Vì $g'(t) = \frac{\cos t + t\sin t}{\cos^2 t} > 0$, hàm số $g$ đồng biến ngặt.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Do đó $f(x) = x$ với mọi $x \in [0, 1)$. Kiểm tra tại $x = 1$ kết hợp điều kiện 2, ta thu được hàm số duy nhất $f(x) = x$ với mọi $x \in [0, 1]$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P249 -->
+        <article class="pi-problem" id="p249" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P249</div>
+            <p><strong>Bài P249.</strong> Với mỗi số nguyên dương $a$, ký hiệu $S(a)$ là tổng các chữ số trong biểu diễn thập phân của $a$. Tìm tất cả các số nguyên dương $n$, sao cho hệ thức sau được thỏa mãn:
+            $$2(S(n))^3 + 7(S(n))^2 + 16 = 3n.$$</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Ngọc (Tiền Giang)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phép chia có dư theo modulo 3:</strong>
+                    Vì $n \equiv S(n) \pmod 3$, vế phải $3n \equiv 0 \pmod 3$.
+                    Suy ra: $2(S(n))^3 + 7(S(n))^2 + 16 \equiv 2 S(n) + S(n)^2 + 1 = (S(n)+1)^2 \equiv 0 \pmod 3 \implies S(n) \equiv 2 \pmod 3$.</p>
+                    <p><strong>Bước 2: Đánh giá chặn trên:</strong>
+                    Nếu $n$ có $k$ chữ số thì $10^{k-1} \le n$ và $S(n) \le 9k$.
+                    Bất đẳng thức $3 \cdot 10^{k-1} \le 2(9k)^3 + 7(9k)^2 + 16$ chỉ có nghiệm với $k \le 5$, từ đó $S(n) \le 45$.</p>
+                    <p><strong>Bước 3: Thử các giá trị $S(n)$:</strong>
+                    Khảo sát các giá trị $S(n) \in \{2, 5, 8, 11, \dots, 44\}$ và kiểm tra tính tương thích giữa $n$ và tổng chữ số của nó để tìm tất cả các nghiệm.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P250 -->
+        <article class="pi-problem" id="p250" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P250</div>
+            <p><strong>Bài P250.</strong> Bạn Pi có $n^2$ chiếc kẹo ($n \in \mathbb{N}^*, n > 2$), được đựng trong $n$ chiếc hộp. Pi chọn ngẫu nhiên ba hộp và nếu tổng số kẹo trong ba hộp ấy là một số chia hết cho 3 thì Pi chuyển kẹo từ hộp nọ sang hộp kia (nếu cần), sao cho ba hộp đó có số kẹo bằng nhau; trường hợp ngược lại (tức tổng số kẹo có trong ba hộp là một số không chia hết cho 3), Pi chọn ba hộp khác, và lại thực hiện quy trình vừa nêu.
+            <br>Tìm tất cả các số nguyên dương $n > 2$, sao cho không phụ thuộc vào số kẹo có trong $n$ hộp ở thời điểm ban đầu, nhờ việc thực hiện một số hữu hạn lần liên tiếp quy trình nêu trên, bạn Pi có thể làm cho số kẹo trong tất cả cả $n$ hộp đều bằng nhau.</p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Trạng thái đích:</strong>
+                    Mỗi hộp cuối cùng phải có đúng $\frac{n^2}{n} = n$ kẹo.</p>
+                    <p><strong>Bước 2: Khảo sát trường hợp tắc nghẽn (không thể thực hiện tiếp):</strong>
+                    Một trạng thái bị tắc nghẽn khi và chỉ khi không có bất kỳ bộ 3 hộp nào có tổng số kẹo chia hết cho 3.
+                    Theo số học, điều này xảy ra khi và chỉ khi các số dư modulo 3 chỉ rơi vào tối đa 2 lớp thặng dư, và mỗi lớp có không quá 2 hộp (nghĩa là tổng số hộp $n \le 4$).</p>
+                    <p><strong>Bước 3: Phân tích theo $n$:</strong>
+                    - Với $n = 3, 4$: Có những trạng thái phân bố kẹo ban đầu bị tắc nghẽn ngay từ đầu mà các hộp chưa bằng nhau.
+                    - Với $n \ge 5$: Luôn luôn tồn tại 3 hộp có tổng kẹo chia hết cho 3. Sử dụng hàm đơn điệu (như tổng bình phương độ lệch hoặc khoảng cách cực đại giữa các hộp) để chứng minh luôn đưa được về trạng thái tất cả các hộp bằng nhau.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 2.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-11.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 11</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <span style="color: #aaa;">Hết Tập 2</span>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 7)</title>
+    
+    <meta name="post-id" content="PiTap2So7">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 7 (Tháng 07/2018), từ bài P191 đến P200.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 7)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 7 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-7.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 7)">
+    <meta name="twitter:description" content="Đề bài P191 - P200 Tạp chí Pi Tập 2 Số 7 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            background: #e3f2fd;
+            color: #1565c0;
+            margin-right: 6px;
+        }
+        [data-theme="dark"] .pi-badge {
+            background: #1a2733;
+            color: #90caf9;
+        }
+        .pi-author {
+            display: block;
+            margin-top: 6px;
+            font-style: italic;
+            font-size: 0.88rem;
+            color: #666;
+            text-align: right;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .pi-ref-note {
+            margin-top: 10px;
+            padding: 6px 10px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: #666;
+        }
+        [data-theme="dark"] .pi-ref-note {
+            background: rgba(255, 255, 255, 0.03);
+            color: #999;
+        }
+    </style>
+</head>
+<body class="post-template">
+    <div id="smp-post-content">
+        <div class="header-container">
+            <h1>Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 7)</h1>
+            <p class="post-subtitle">Chuyên mục Thách thức Toán học — Tạp chí Pi số 7 (Tháng 07/2018) với 10 bài toán từ P191 đến P200 kèm gợi ý tư duy độc lập của SMP.</p>
+        </div>
+
+        <div style="background: rgba(0, 123, 255, 0.06); border-left: 4px solid #007bff; padding: 12px 16px; margin: 20px 0; border-radius: 4px;">
+            <strong>Tổng quan chuyên mục:</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                <li><strong>Cấp THCS:</strong> 4 bài toán (P191 – P194), bao gồm hệ thức điều hoà nghịch đảo của Thầy Trần Quang Hùng, bất đẳng thức biên và trò chơi bốc sỏi Nim.</li>
+                <li><strong>Cấp THPT:</strong> 6 bài toán (P195 – P200), bao gồm chu vi tứ giác không nhọn, thuật toán phân số Ai Cập, bất đẳng thức đoạn đơn vị của TS. Trần Nam Dũng, sai phân đa thức của Thầy Võ Quốc Bá Cẩn và Định lý Jacobsthal-Kazandzidis của GS. Phan Thị Hà Dương.</li>
+                <li><strong>Gợi ý:</strong> Được SMP biên soạn độc lập dưới dạng các mốc định hướng tư duy giúp bạn đọc tự mình chinh phục bài toán.</li>
+            </ul>
+        </div>
+
+        <p><a href="./thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; margin-bottom: 20px;">← Quay lại Mục lục Thách thức Toán học Tạp chí Pi (2017 – 2024)</a></p>
+
+        <!-- ==================== CẤP THCS ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THCS</h2>
+
+        <!-- Bài P191 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P191</span> Cho tứ giác lồi $ABCD$ nội tiếp đường tròn $(O)$. Hai đường chéo $AC$ và $BD$ cắt nhau tại $P$. Trên các cạnh $AD$ và $BC$, tương ứng lấy các điểm $Q$ và $R$ sao cho $PO$ là phân giác trong của góc $\angle QPR$. Đường thẳng $PQ$ cắt cạnh $BC$ tại $M$ và đường thẳng $PR$ cắt cạnh $AD$ tại $N$. Chứng minh rằng</p>
+            <p style="text-align: center; overflow-x: auto;">$$\frac{1}{PQ} + \frac{1}{PN} = \frac{1}{PM} + \frac{1}{PR}.$$</p>
+            <span class="pi-author">Trần Quang Hùng (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Tính chất đối xứng qua đường phân giác $PO$:</strong></p>
+                    <p>Đường thẳng $PO$ là phân giác của $\angle QPR$, tức $\angle QPO = \angle RPO$.</p>
+                    <p>Vì $P, Q, M$ thẳng hàng và $P, R, N$ thẳng hàng, góc đối đỉnh và góc kề bù cho ta:
+                    $$\angle OPN = \angle OPM.$$</p>
+
+                    <p><strong>2. Hạ đường vuông góc từ $O$ lên các tia:</strong></p>
+                    <p>Hạ $OH \perp PM$ và $OK \perp PN$. Vì $PO$ là phân giác nên $OH = OK$.</p>
+                    <p>Diện tích các tam giác kẹp tia phát xuất từ $P$ cho phép biểu diễn nghịch đảo khoảng cách qua các hàm số lượng giác.</p>
+
+                    <p><strong>3. Vận dụng tính chất tứ giác nội tiếp và chùm điều hoà:</strong></p>
+                    <p>Tứ giác $ABCD$ nội tiếp $(O)$ với giao điểm hai đường chéo $P$. Sử dụng tính chất cực và đối cực của $P$ đối với $(O)$, chứng minh mối liên hệ giữa các đoạn cắt trên hai cát tuyến $PM$ và $PN$ dẫn thẳng tới hệ thức tổng các nghịch đảo.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P192 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P192</span> Cho $a, b, c$ là các số thực không âm có tổng bằng 3. Chứng minh rằng</p>
+            <p style="text-align: center; overflow-x: auto;">$$(1 + a^4)(1 + b^4)(1 + c^4) \le 82.$$</p>
+            <p>Hỏi dấu đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <span class="pi-author">Nguyễn Việt Hùng (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Dự đoán điểm rơi tại biên:</strong></p>
+                    <ul>
+                        <li>Tại tâm đối xứng $a = b = c = 1$: biểu thức nhận giá trị $(1+1)(1+1)(1+1) = 8 < 82$.</li>
+                        <li>Tại biên $(3, 0, 0)$: biểu thức đạt giá trị $(1 + 3^4)(1 + 0)(1 + 0) = (1 + 81) \cdot 1 \cdot 1 = 82$.</li>
+                    </ul>
+                    <p>Bất đẳng thức đạt giá trị lớn nhất khi các biến dồn hết về biên!</p>
+
+                    <p><strong>2. Kỹ thuật dồn biến (Mixing Variables):</strong></p>
+                    <p>Với hai số thực không âm $b, c$, ta có bất đẳng thức:
+                    $$(1 + b^4)(1 + c^4) = 1 + b^4 + c^4 + b^4 c^4 \le 1 + (b + c)^4.$$
+                    Thật vậy, $(b+c)^4 - (b^4 + c^4) = 4bc(b^2 + \frac{3}{2}bc + c^2) \ge b^4 c^4$ với $b+c \le 3$.</p>
+
+                    <p><strong>3. Đưa về hàm một biến:</strong></p>
+                    <p>Không mất tổng quát giả sử $a = \max(a, b, c) \in [1, 3]$. Đặt $t = b + c = 3 - a$.</p>
+                    <p>Khi đó:
+                    $$(1 + a^4)(1 + b^4)(1 + c^4) \le (1 + a^4)(1 + (3 - a)^4).$$
+                    Khảo sát hàm số $f(a) = (1 + a^4)(1 + (3-a)^4)$ trên đoạn $[1, 3]$ để chỉ ra giá trị lớn nhất đạt được tại $a = 3$.</p>
+                    <p><strong>Đẳng thức:</strong> Xảy ra khi một biến bằng 3 và hai biến bằng 0 (cùng các hoán vị).</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P193 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P193</span> Tìm tất cả các cặp số nguyên $(a, b)$, với $a \ne b$, sao cho</p>
+            <p style="text-align: center; overflow-x: auto;">$$(a^2 - 7(a - b))^2 = ab^3.$$</p>
+            <span class="pi-author">Lưu Thanh Hà (Kiên Giang)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Xét dấu:</strong></p>
+                    <p>Vì vế trái là bình phương của một số nguyên nên $ab^3 \ge 0 \implies ab \ge 0$.</p>
+                    <p>Nếu $a = 0$ thì $(-7(-b))^2 = 0 \implies b = 0$, mâu thuẫn với $a \ne b$. Do đó $a, b \ne 0$, suy ra $a$ và $b$ cùng dấu.</p>
+
+                    <p><strong>2. Phân tích ước chính phương:</strong></p>
+                    <p>Vì $ab^3 = (ab) \cdot b^2$ là một số chính phương, nên $ab$ phải là một số chính phương!</p>
+                    <p>Đặt $a = d x^2$ và $b = d y^2$ với $\gcd(x, y) = 1$.</p>
+
+                    <p><strong>3. Biến đổi phương trình:</strong></p>
+                    <p>Khai căn hai vế:
+                    $$|a^2 - 7(a - b)| = |b|\sqrt{ab}.$$
+                    Coi phương trình là phương trình bậc hai theo biến $a$, tính biệt thức $\Delta$ và ép điều kiện $\Delta$ là số chính phương để tìm toàn bộ các nghiệm nguyên $(a, b)$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P194 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P194</span> Có một đống bi gồm 35 viên. Hai bạn Thanh Ngoan và Huyền Anh chơi trò bốc bi như sau: Hai bạn luân phiên nhau bốc bi từ đống bi đã cho; Huyền Anh là người bốc đầu tiên. Ở mỗi lượt của mình, mỗi bạn bốc một số bi tùy ý trong phạm vi từ một đến $m$ (viên), với $m$ là một hằng số nguyên dương được ấn định trước khi bắt đầu cuộc chơi. Người bốc được viên bi cuối cùng trong đống được coi là người thắng cuộc.</p>
+            <p>Hãy tìm số $m$ nhỏ nhất sao cho Thanh Ngoan là người có cách chơi (tức cách bốc bi) đảm bảo chắc chắn thắng, cho dù Huyền Anh có chơi như thế nào đi chăng nữa.</p>
+            <span class="pi-author">Phạm Việt Hùng (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Phân tích trò chơi bốc sỏi cổ điển (Nim):</strong></p>
+                    <p>Hai người chơi luân phiên, mỗi lượt bốc từ $1$ đến $m$ viên. Người bốc viên cuối cùng thắng.</p>
+                    <p>Các vị trí thua (vị trí $P$) của người đến lượt bốc là các bội số của $m + 1$:</p>
+                    $$0, m+1, 2(m+1), \dots$$
+                    <p>Người chơi thứ hai (Thanh Ngoan) có chiến lược thắng khi và chỉ khi trạng thái ban đầu là một vị trí $P$, tức là số bi ban đầu chia hết cho $m + 1$:</p>
+                    $$35 \ \vdots \ (m + 1).$$
+
+                    <p><strong>2. Tìm các giá trị của $m$:</strong></p>
+                    <p>Vì $m$ là số nguyên dương và $m \ge 1$, ta có $m + 1 \ge 2$.</p>
+                    <p>Do $m + 1$ là ước của 35 lớn hơn 1, các giá trị khả dĩ của $m + 1$ là:
+                    $$m + 1 \in \{5, 7, 35\} \implies m \in \{4, 6, 34\}.$$</p>
+
+                    <p><strong>3. Chọn giá trị nhỏ nhất:</strong></p>
+                    <p>Giá trị $m$ nhỏ nhất cần tìm là:
+                    $$m = 4.$$</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ==================== CẤP THPT ==================== -->
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 6px; margin-top: 36px; color: #007bff;">Dành Cho Cấp THPT</h2>
+
+        <!-- Bài P195 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P195</span> Cho tứ giác lồi $ABCD$ có các góc trong tại các đỉnh $A$ và $C$ không là góc nhọn. Trên các cạnh $AB, BC, CD$ và $DA$, tương ứng, lấy các điểm $M, N, P$ và $Q$ tùy ý, không trùng với các đỉnh của tứ giác đã cho. Chứng minh rằng chu vi của tứ giác $MNPQ$ không nhỏ hơn hai lần độ dài đường chéo $AC$.</p>
+            <span class="pi-author">Hà Minh Thơ (Phú Thọ) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Khảo sát hình chiếu vuông góc lên đường chéo $AC$:</strong></p>
+                    <p>Gọi $X'$ là hình chiếu vuông góc của một điểm $X$ lên đường thẳng $AC$.</p>
+                    <p>Với hai điểm bất kỳ $X, Y$, đoạn thẳng $XY$ luôn có độ dài không nhỏ hơn độ dài hình chiếu đại số của nó:
+                    $$XY \ge |X'Y'|.$$</p>
+
+                    <p><strong>2. Khai thác điều kiện góc không nhọn $\angle A \ge 90^\circ$ và $\angle C \ge 90^\circ$:</strong></p>
+                    <p>Vì $\angle BAD \ge 90^\circ$, hai đỉnh $B$ và $D$ nằm về hai phía khác nhau so với đường vuông góc với $AC$ tại $A$. Do đó hình chiếu của $B$ và $D$ lên $AC$ nằm ngoài đoạn $AC$ hoặc trùng $A$.</p>
+                    <p>Tương tự với góc $\angle BCD \ge 90^\circ$ tại đỉnh $C$.</p>
+
+                    <p><strong>3. Đánh giá chu vi tứ giác:</strong></p>
+                    <p>Chu vi $C = MN + NP + PQ + QM \ge |M'N'| + |N'P'| + |P'Q'| + |Q'M'|$.</p>
+                    <p>Tổng các đoạn hình chiếu này phủ trọn vẹn đoạn thẳng $AC$ theo chiều đi và chiều về, do đó tổng chiều dài hình chiếu không nhỏ hơn $2 AC$. Suy ra chu vi $MNPQ \ge 2 AC$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P196 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P196</span> Cho số hữu tỉ dương $r$. Xét dãy số $(t_n)_{n \ge 1}$ được xác định bởi: $t_1 = \frac{1}{c_1}$, với $c_1$ là số nguyên dương tuỳ ý sao cho $\frac{1}{c_1} < r$, và với mỗi $n \ge 2$:</p>
+            <p style="text-align: center; overflow-x: auto;">$$t_n = \begin{cases} r & \text{nếu } t_{n-1} = r \\ t_{n-1} + \frac{1}{c_n} & \text{nếu } t_{n-1} < r \end{cases}$$</p>
+            <p>trong đó, $c_n$ là số nguyên dương nhỏ nhất thỏa mãn đồng thời các điều kiện sau: $c_n > c_{n-1}$ và $t_{n-1} + \frac{1}{c_n} \le r$. Chứng minh rằng $(t_n)_{n \ge 1}$ là dãy hằng, bắt đầu từ một số hạng nào đó.</p>
+            <span class="pi-author">Nguyễn Tiến Hoàng (TP. Hồ Chí Minh) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Nhận diện thuật toán phân số Ai Cập (Sylvester - Fibonacci Greedy Algorithm):</strong></p>
+                    <p>Quy tắc chọn $c_n$ nhỏ nhất sao cho $\frac{1}{c_n} \le r - t_{n-1}$ chính là việc xấp xỉ phần dư bằng phân số đơn vị lớn nhất có thể.</p>
+
+                    <p><strong>2. Khảo sát tử số của phần dư:</strong></p>
+                    <p>Đặt phần dư sau bước $n-1$ là $r - t_{n-1} = \frac{x_n}{y_n}$ với $x_n, y_n \in \mathbb{Z}^+$ tối giản.</p>
+                    <p>Theo định nghĩa của $c_n$, ta có $\frac{1}{c_n} \le \frac{x_n}{y_n} < \frac{1}{c_n - 1} \implies c_n = \left\lceil \frac{y_n}{x_n} \right\rceil$.</p>
+                    <p>Phần dư tiếp theo là:
+                    $$\frac{x_{n+1}}{y_{n+1}} = \frac{x_n}{y_n} - \frac{1}{c_n} = \frac{c_n x_n - y_n}{c_n y_n}.$$</p>
+
+                    <p><strong>3. Dãy số giảm ngặt nguyên dương:</strong></p>
+                    <p>Vì $c_n - 1 < \frac{y_n}{x_n}$, ta có $c_n x_n - y_n < x_n$. Tử số mới giảm ngặt:
+                    $$x_{n+1} < x_n.$$
+                    Dãy số nguyên dương giảm ngặt bắt buộc phải chạm giá trị 0 sau hữu hạn bước! Khi đó $t_N = r$, và từ đó trở đi $t_n = r$ với mọi $n \ge N$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P197 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P197</span> Cho $a, b, c$ là các số thực thuộc đoạn $[0; 1]$. Đặt</p>
+            <p style="text-align: center; overflow-x: auto;">$$x = 1 - a + ab,\quad y = 1 - b + bc,\quad z = 1 - c + ca.$$</p>
+            <p>Chứng minh rằng ta có các bất đẳng thức sau:</p>
+            <p>1) $x + y + z \ge 2$.</p>
+            <p>2) $x^2 + y^2 + z^2 \ge \frac{3}{2}$.</p>
+            <p>Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <span class="pi-author">Trần Nam Dũng (TP. Hồ Chí Minh)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Ý 1 — Chứng minh $x + y + z \ge 2$:</strong></p>
+                    <p>Tính tổng:
+                    $$x + y + z = 3 - (a + b + c) + (ab + bc + ca).$$
+                    Vì $a, b, c \in [0, 1]$, ta luôn có $(1 - a)(1 - b)(1 - c) \ge 0$. Khai triển:
+                    $$1 - (a + b + c) + (ab + bc + ca) - abc \ge 0 \iff 3 - (a+b+c) + (ab+bc+ca) \ge 2 + abc \ge 2.$$
+                    Đẳng thức xảy ra khi và chỉ khi có ít nhất một số bằng 1 và một số bằng 0 (hoặc các cấu hình biên).</p>
+
+                    <p><strong>2. Ý 2 — Chứng minh $x^2 + y^2 + z^2 \ge \frac{3}{2}$:</strong></p>
+                    <p>Để ý rằng $x, y, z \in [0, 1]$ vì $x = (1 - a) + ab \ge 0$ và $x = 1 - a(1 - b) \le 1$.</p>
+                    <p>Áp dụng bất đẳng thức Cauchy-Schwarz:
+                    $$x^2 + y^2 + z^2 \ge \frac{(x + y + z)^2}{3} \ge \frac{2^2}{3} = \frac{4}{3}.$$
+                    Để nâng cận lên $\frac{3}{2}$, hãy sử dụng phân tích hiệu hoặc khảo sát giá trị cực trị trên biên khối lập phương $[0, 1]^3$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P198 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P198</span> Cho số nguyên dương $n$. Xét đa thức $P(x)$ với hệ số thực, thỏa mãn điều kiện:</p>
+            <p style="text-align: center; overflow-x: auto;">$$|P(k) - 3^k| < 1 \quad \forall k = 0, 1, \dots, n.$$</p>
+            <p>Chứng minh rằng $\deg P \ge n$.</p>
+            <span class="pi-author">Võ Quốc Bá Cẩn (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Phương pháp sai phân hữu hạn (Finite Differences):</strong></p>
+                    <p>Xét toán tử sai phân bậc $n$ tác động lên một đa thức tại điểm 0:
+                    $$\Delta^n P(0) = \sum_{k=0}^n (-1)^{n-k} \binom{n}{k} P(k).$$
+                    Nếu đa thức $P(x)$ có bậc $d < n$, thì theo tính chất cơ bản của sai phân, $\Delta^n P(0) = 0$.</p>
+
+                    <p><strong>2. Sai phân của hàm mũ $3^x$:</strong></p>
+                    <p>Ta có:
+                    $$\sum_{k=0}^n (-1)^{n-k} \binom{n}{k} 3^k = (3 - 1)^n = 2^n.$$</p>
+
+                    <p><strong>3. Đánh giá sai số tạo mâu thuẫn:</strong></p>
+                    <p>Xét hiệu:
+                    $$\left|\Delta^n P(0) - 2^n\right| = \left|\sum_{k=0}^n (-1)^{n-k} \binom{n}{k} (P(k) - 3^k)\right| \le \sum_{k=0}^n \binom{n}{k} |P(k) - 3^k|.$$
+                    Vì $|P(k) - 3^k| < 1$ với mọi $k$, bất đẳng thức là ngặt:
+                    $$\left|\Delta^n P(0) - 2^n\right| < \sum_{k=0}^n \binom{n}{k} = 2^n.$$
+                    Suy ra $\Delta^n P(0) > 2^n - 2^n = 0$, điều này mâu thuẫn trực tiếp với $\Delta^n P(0) = 0$ nếu $\deg P < n$!</p>
+                    <p>Vậy bắt buộc $\deg P \ge n$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P199 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P199</span> Tìm tất cả các hàm số $f$ xác định trên tập số nguyên dương, lấy giá trị trong tập số nguyên dương và với mọi số nguyên dương $a, b$, tổng</p>
+            <p style="text-align: center; overflow-x: auto;">$$a^2 \cdot f(a) + b^2 \cdot f(b) + 3ab(a+b)$$</p>
+            <p>luôn viết được dưới dạng lập phương của một số nguyên dương.</p>
+            <span class="pi-author">Nguyễn Văn Quý (Hà Nội)</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Nhận biết dạng hằng đẳng thức lập phương:</strong></p>
+                    <p>Khai triển lập phương của một tổng:
+                    $$(a + b)^3 = a^3 + b^3 + 3ab(a+b) = a^2 \cdot a + b^2 \cdot b + 3ab(a+b).$$
+                    Hệ thức này gợi ý mạnh mẽ rằng hàm $f(n) = n$ là một nghiệm thỏa mãn!</p>
+
+                    <p><strong>2. Khảo sát khi $a = b$:</strong></p>
+                    <p>Khi $a = b = n$:
+                    $$2n^2 f(n) + 3n^2(2n) = 2n^2(f(n) + 3n) = k^3.$$
+                    Đồng thời cho $a$ cố định và cho $b \to \infty$ để chặn tốc độ tăng trưởng của hàm số.</p>
+
+                    <p><strong>3. Chứng minh $f(n) = n$:</strong></p>
+                    <p>Sử dụng tính chất kẹp giữa hai lập phương liên tiếp khi $b$ đủ lớn:
+                    $$(a+b)^3 \le a^2 f(a) + b^2 f(b) + 3ab(a+b) < (a+b+1)^3.$$
+                    Suy ra tổng bắt buộc phải bằng đúng $(a+b)^3$, từ đó rút ra $f(n) = n$ với mọi $n \in \mathbb{Z}^+$.</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Bài P200 -->
+        <div class="problem-box" style="margin-top: 20px;">
+            <p><span class="pi-badge">P200</span> Cho số nguyên tố $p$ và cho $m, n$ là hai số nguyên dương tùy ý. Chứng minh rằng $C_{pn}^{pm}$ và $C_n^m$ đồng dư với nhau theo</p>
+            <p>1) modulo $p$.</p>
+            <p>2) modulo $p^2$.</p>
+            <p>3) modulo $p^3$, nếu $p \ge 5$.</p>
+            <span class="pi-author">Phan Thị Hà Dương (Hà Nội) st.</span>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>1. Câu 1 — Modulo $p$ (Định lý Lucas):</strong></p>
+                    <p>Theo Định lý Lucas về hệ số nhị thức modulo số nguyên tố $p$:
+                    $$\binom{pn}{pm} \equiv \binom{n}{m} \binom{0}{0} = \binom{n}{m} \pmod p.$$</p>
+
+                    <p><strong>2. Câu 2 — Modulo $p^2$ (Định lý Jacobsthal):</strong></p>
+                    <p>Khai triển nhị thức $(1 + x)^{pn} = ((1 + x)^p)^n$.</p>
+                    <p>Modulo $p^2$, ta có $(1 + x)^p \equiv 1 + x^p + p x(1 + x)^{p-2} \dots$</p>
+                    <p>Hệ số của $x^{pm}$ ở hai vế cho ta đồng dư $\binom{pn}{pm} \equiv \binom{n}{m} \pmod{p^2}$.</p>
+
+                    <p><strong>3. Câu 3 — Modulo $p^3$ khi $p \ge 5$ (Định lý Kazandzidis):</strong></p>
+                    <p>Phân tích tỉ số:
+                    $$\frac{\binom{pn}{pm}}{\binom{n}{m}} = \prod_{j=1}^m \prod_{k=1}^{p-1} \left(1 + \frac{p(n-m)}{p(j-1) + k}\right).$$
+                    Sử dụng các đồng dư thức Wolstenholme: với mọi số nguyên tố $p \ge 5$,
+                    $$\sum_{k=1}^{p-1} \frac{1}{k} \equiv 0 \pmod{p^2} \quad \text{và} \quad \sum_{k=1}^{p-1} \frac{1}{k^2} \equiv 0 \pmod p.$$
+                    Khi lấy tích, các số hạng bậc nhất và bậc hai theo $p$ triệt tiêu hoàn toàn, dẫn tới:
+                    $$\binom{pn}{pm} \equiv \binom{n}{m} \pmod{p^3}.$$</p>
+                    <div class="pi-ref-note">Tham khảo phân tích và bài giải đầy đủ trong chuyên mục ở <em>Tập 2 Số 9</em>.</div>
+                </div>
+            </details>
+        </div>
+
+    </div>
+</body>
+</html>

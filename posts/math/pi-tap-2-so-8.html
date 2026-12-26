@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 8)</title>
+    
+    <meta name="post-id" content="PiTap2So8">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 2 Số 8 (Tháng 08/2018), từ bài P201 đến P210.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 8)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 2 Số 8 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-2-so-8.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 2 Số 8)">
+    <meta name="twitter:description" content="Đề bài P201 - P210 Tạp chí Pi Tập 2 Số 8 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 2 Số 8)</h1>
+            <p class="post-meta">Tháng 08/2018 • Các bài toán từ P201 đến P210</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 2 Số 8 (Tháng 08/2018) giới thiệu 10 bài toán mới đánh số từ <strong>P201</strong> đến <strong>P210</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải mà không làm mất đi trải nghiệm tự mình khám phá.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P201 -->
+        <article class="pi-problem" id="p201" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P201</div>
+            <p><strong>Bài P201.</strong> Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$. Gọi $H$ là chân đường vuông góc hạ từ $A$ xuống $BC$. Gọi $M, N, P, Q$, tương ứng, là trung điểm của các đoạn thẳng $AB, AC, BH, CH$. Chứng minh rằng một trong hai giao điểm của đường tròn ngoại tiếp tam giác $AMN$ và đường tròn ngoại tiếp tam giác $POQ$ nằm trên đường thẳng $AH$.</p>
+            <p class="pi-author">— <em>Hà Minh Thơ (Phú Thọ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1:</strong> Nhận diện hình học trung điểm và đường tròn Euler: Đường tròn $(AMN)$ là ảnh của đường tròn $(ABC)$ qua phép vị tự tâm $A$ tỉ số $1/2$. Do đó $(AMN)$ đi qua trung điểm của đoạn thẳng $AH$. Gọi điểm này là $K$ (tức $K$ là trung điểm $AH$).</p>
+                    <p><strong>Bước 2:</strong> Ta chứng minh điểm $K$ chính là giao điểm cần tìm, tức là chứng minh $K$ nằm trên đường tròn $(POQ)$ (tứ giác $KPOQ$ nội tiếp).</p>
+                    <p><strong>Bước 3:</strong> Xét hình chiếu của $O$ lên $BC$ là trung điểm $D$ của $BC$. Nhận thấy $P, Q$ là trung điểm $BH, CH$ nên $D$ cũng là trung điểm của $PQ$. Sử dụng tọa độ hoặc hệ thức lượng: tính $KP^2, KQ^2$ theo các cạnh của tam giác $ABC$ kết hợp với phương tích của điểm đối với đường tròn để suy ra $K, P, O, Q$ cùng thuộc một đường tròn.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P202 -->
+        <article class="pi-problem" id="p202" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P202</div>
+            <p><strong>Bài P202.</strong> Cho $a,b,c$ là các số thực không âm, có tổng bằng 1. Chứng minh rằng
+            $$\sqrt{1+a^2} + \sqrt{1+b^2} + \sqrt{1+c^2} + ab + bc + ca \ge 2 + \sqrt{2}.$$
+            Hỏi đẳng thức xảy ra khi và chỉ khi nào?</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Dự đoán điểm rơi:</strong> Thay thử bộ số biên $(1, 0, 0)$: vế trái trở thành $\sqrt{1+1} + \sqrt{1+0} + \sqrt{1+0} + 0 = \sqrt{2} + 2$. Đẳng thức xảy ra tại $(1, 0, 0)$ và các hoán vị.</p>
+                    <p><strong>Bước 2: Đánh giá căn thức:</strong> Với mọi số thực $t \in [0, 1]$, ta có đánh giá:
+                    $$\sqrt{1+t^2} \ge 1 + (\sqrt{2}-1)t^2.$$
+                    Thật vậy, bất đẳng thức tương đương $1+t^2 \ge [1+(\sqrt{2}-1)t^2]^2$, khai triển và rút gọn cho ta $t^2(1-t^2)(3-2\sqrt{2}) \ge 0$, luôn đúng với $t \in [0, 1]$.</p>
+                    <p><strong>Bước 3: Hoàn tất chứng minh:</strong> Áp dụng bổ đề cho $a, b, c$:
+                    $$\sum \sqrt{1+a^2} \ge 3 + (\sqrt{2}-1)(a^2+b^2+c^2).$$
+                    Mặt khác $ab+bc+ca = \frac{1 - (a^2+b^2+c^2)}{2}$. Đặt $S = a^2+b^2+c^2 \le (a+b+c)^2 = 1$. Thay vào ta có biểu thức bậc nhất theo $S$ với hệ số dương, do đó đạt giá trị nhỏ nhất khi $S$ nhỏ nhất hoặc chuyển sang đánh giá dồn biến về biên.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P203 -->
+        <article class="pi-problem" id="p203" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P203</div>
+            <p><strong>Bài P203.</strong> Chứng minh rằng không tồn tại các cặp số nguyên dương $(x,y)$ thỏa mãn điều kiện
+            $$x^5 + 15 = 4y(y+1).$$</p>
+            <p class="pi-author">— <em>Nguyễn Thái Vũ (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển vế tạo thành bình phương:</strong> Chú ý $4y(y+1) = (2y+1)^2 - 1$. Do đó phương trình viết lại thành:
+                    $$x^5 + 16 = (2y+1)^2 \iff x^5 = (2y+1)^2 - 4^2 = (2y-3)(2y+5).$$</p>
+                    <p><strong>Bước 2: Xét tính nguyên tố cùng nhau:</strong> Đặt $d = \gcd(2y-3, 2y+5)$. Ta có $d$ chia hết $(2y+5) - (2y-3) = 8$. Nhưng $2y-3$ là số lẻ nên $d = 1$.</p>
+                    <p><strong>Bước 3: Đưa về lũy thừa bậc 5:</strong> Do tích của hai số nguyên tố cùng nhau là lũy thừa bậc 5 $x^5$, tồn tại các số nguyên dương $u < v$ sao cho:
+                    $$2y-3 = u^5 \quad \text{và} \quad 2y+5 = v^5.$$
+                    Từ đó $v^5 - u^5 = (2y+5) - (2y-3) = 8$.</p>
+                    <p><strong>Bước 4: Đánh giá chặn:</strong> Vì $u, v \in \mathbb{Z}^+$ và $v > u \ge 1$, ta có $v \ge 2$, suy ra $v^5 - u^5 \ge 2^5 - 1^5 = 31 > 8$, mâu thuẫn! Vậy không tồn tại nghiệm nguyên dương.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P204 -->
+        <article class="pi-problem" id="p204" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P204</div>
+            <p><strong>Bài P204.</strong> Xét tập hợp $A$ gồm các số nguyên dương thỏa mãn đồng thời các điều kiện sau:
+            <br>1) Số lớn nhất thuộc $A$ là 100;
+            <br>2) Với mỗi số $x$ thuộc $A$, mà $x$ không phải là số nhỏ nhất thuộc $A$, luôn tồn tại ba số $a,b,c$ (không nhất thiết đôi một khác nhau) thuộc $A$ sao cho $x = a+b+c$.
+            <br>Hỏi tập $A$ có tối đa bao nhiêu phần tử?</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Lâm (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sắp xếp các phần tử:</strong> Giả sử $A = \{x_1, x_2, \dots, x_k\}$ với $1 \le x_1 < x_2 < \dots < x_k = 100$.</p>
+                    <p><strong>Bước 2: Tìm quan hệ phần tử nhỏ nhất:</strong> Theo điều kiện 2, với $x_2$ phải tồn tại $a, b, c \in A$ sao cho $x_2 = a+b+c$. Vì $a, b, c < x_2$ nên bắt buộc $a = b = c = x_1$. Suy ra $x_2 = 3x_1 \ge 3$.</p>
+                    <p><strong>Bước 3: Đánh giá bước nhảy tối thiểu:</strong> Mỗi số $x_{i+1}$ là tổng của 3 số nhỏ hơn nó trong $A$. Để $k$ lớn nhất, các khoảng cách $x_{i+1} - x_i$ cần nhỏ nhất có thể. Xét hiệu hai phần tử liên tiếp và cấu trúc sinh tập hợp.</p>
+                    <p><strong>Bước 4: Xây dựng tập hợp tối ưu:</strong> Xác định giá trị cực đại của $k$ và chỉ ra một tập hợp cụ thể gồm $k$ phần tử kết thúc tại 100.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P205 -->
+        <article class="pi-problem" id="p205" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P205</div>
+            <p><strong>Bài P205.</strong> Cho hình vuông $ABCD$ nội tiếp đường tròn $(O)$. Trên cung nhỏ $\overset{\frown}{CD}$ của $(O)$, lấy điểm $P$ tùy ý, không trùng với $C, D$. Đường thẳng $AP$ lần lượt cắt $BD$ và $CD$ tại $M$ và $S$. Đường thẳng $BP$ lần lượt cắt $AC$ và $CD$ tại $N$ và $T$. Đường tròn $(O)$ cắt đường tròn ngoại tiếp tam giác $DMS$ tại điểm thứ hai $Q$ (khác $D$), và cắt đường tròn ngoại tiếp tam giác $CNT$ tại điểm thứ hai $R$ (khác $C$). Gọi $I$ là giao điểm của $OP$ và $CD$; gọi $J$ là giao điểm của $DQ$ và $CR$. Chứng minh rằng $IJ \perp CD$.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác các tứ giác nội tiếp:</strong> Đường tròn $(DMS)$ đi qua $D, M, S, Q$. Sử dụng tính chất cát tuyến và phương tích: đường tròn $(O)$ và đường tròn $(DMS)$ có trục đẳng phương là đường thẳng $DQ$. Tương tự trục đẳng phương của $(O)$ và $(CNT)$ là $CR$.</p>
+                    <p><strong>Bước 2: Giao điểm $J$:</strong> $J = DQ \cap CR$ là giao điểm của hai trục đẳng phương. Nhận thấy $DQ$ và $CR$ có tính chất đối xứng qua đường trung trực của đoạn thẳng $CD$.</p>
+                    <p><strong>Bước 3: Xét hình chiếu và vuông góc:</strong> Chứng minh hoành độ của $J$ trùng với hoành độ của giao điểm $I = OP \cap CD$ trên hệ trục tọa độ gắn với tâm hình vuông, từ đó suy ra đường thẳng $IJ$ vuông góc với cạnh $CD$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P206 -->
+        <article class="pi-problem" id="p206" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P206</div>
+            <p><strong>Bài P206.</strong> Cho số thực dương $a$, và cho dãy số $(a_n)_{n=1}^\infty$, xác định bởi: $a_1 = a$ và
+            $$a_{n+1} = a_n + \frac{1}{a_1 + a_2 + \dots + a_n},$$
+            với mọi số nguyên dương $n$. Chứng minh rằng
+            $$\lim_{n \to +\infty} \frac{a_n}{\sqrt{2\ln n}} = 1.$$</p>
+            <p class="pi-author">— <em>Nguyễn Trường Hải (Bình Thuận) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đánh giá tốc độ tăng:</strong> Đặt $S_n = \sum_{k=1}^n a_k$. Dãy $(a_n)$ tăng ngặt và $a_n \to +\infty$. Suy ra $S_n \sim \int a(t)dt$.</p>
+                    <p><strong>Bước 2: Xét hiệu bình phương:</strong>
+                    $$a_{n+1}^2 - a_n^2 = (a_{n+1}-a_n)(a_{n+1}+a_n) = \frac{2a_n + \frac{1}{S_n}}{S_n} = \frac{2a_n}{S_n} + \frac{1}{S_n^2}.$$</p>
+                    <p><strong>Bước 3: Áp dụng định lý Stolz-Cesàro:</strong> Sử dụng quan hệ giữa $a_n$ và tổng $S_n$: vì $a_n$ tăng chậm nên $\frac{S_n}{n \cdot a_n} \to 1$. Do đó $\frac{a_n}{S_n} \sim \frac{1}{n}$.</p>
+                    <p><strong>Bước 4: Kết luận:</strong> Lấy tổng hai vế: $a_n^2 \sim 2 \sum_{k=1}^n \frac{1}{k} \sim 2\ln n$. Khai căn bậc hai ta thu được $\lim_{n \to \infty} \frac{a_n}{\sqrt{2\ln n}} = 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P207 -->
+        <article class="pi-problem" id="p207" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P207</div>
+            <p><strong>Bài P207.</strong> Cho dãy số thực $(a_n)_{n=1}^\infty$ thỏa mãn điều kiện
+            $$a_{i+j} \le a_i + a_j \quad \text{với mọi } i,j \in \mathbb{N}^*.$$
+            Chứng minh rằng với mọi cặp số nguyên dương $m,n$, mà $m \ge n$, ta có bất đẳng thức
+            $$a_1 + a_2 + \dots + a_n \ge \frac{n(n+1) \cdot a_m}{2m}.$$</p>
+            <p class="pi-author">— <em>Nhóm TTTH st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất dưới cộng tính (Subadditivity):</strong> Dãy thỏa mãn $a_{i+j} \le a_i + a_j$. Bằng quy nạp suy ra $a_{k \cdot p} \le k \cdot a_p$.</p>
+                    <p><strong>Bước 2: Xây dựng hệ thức tổng có trọng số:</strong> Ta cần xuất hiện số hạng $\frac{n(n+1)}{2} = \sum_{k=1}^n k$. Xét các biểu thức dạng $a_m \le \dots$ liên kết các chỉ số.</p>
+                    <p><strong>Bước 3: Kỹ thuật chia trung bình:</strong> Biểu diễn mỗi số $m$ thành tổng các chỉ số trong phạm vi $\{1, \dots, n\}$ kết hợp phép lấy trung bình cộng qua phép xoay vòng các phần dư để thu được bất đẳng thức chặn dưới cho $\sum_{k=1}^n a_k$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P208 -->
+        <article class="pi-problem" id="p208" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P208</div>
+            <p><strong>Bài P208.</strong> Tìm tất cả các dãy số nguyên dương $(a_n)_{n=1}^\infty$ thỏa mãn điều kiện
+            $$a_n = a_{a_{n-1}} + a_{a_{n+1}}$$
+            trong mỗi trường hợp sau:
+            <br>1) với mọi số nguyên $n \ge 2$.
+            <br>2) với mọi số nguyên $n \ge 3$.</p>
+            <p class="pi-author">— <em>Lê Hoàng (Bình Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Xét tính dương và chặn dưới:</strong> Vì $a_k \in \mathbb{Z}^+$ với mọi $k$, nên $a_n = a_{a_{n-1}} + a_{a_{n+1}} \ge 1 + 1 = 2$.</p>
+                    <p><strong>Bước 2: Trường hợp 1 ($n \ge 2$):</strong> Xét giá trị nhỏ nhất của dãy hoặc tính tăng/giảm. Chứng minh bằng quy nạp hoặc xét phần tử cực tiểu để thấy phương trình không thể có nghiệm hoặc chỉ thỏa mãn trong cấu trúc đặc biệt.</p>
+                    <p><strong>Bước 3: Trường hợp 2 ($n \ge 3$):</strong> Kiểm tra các điều kiện biên với $a_1, a_2$ để phân tích xem có tồn tại dãy thỏa mãn hay không.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P209 -->
+        <article class="pi-problem" id="p209" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P209</div>
+            <p><strong>Bài P209.</strong> Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(\alpha, \alpha^2)$, với $\alpha$ là số thực cho trước thỏa mãn $\alpha^3 = \alpha + 1$. Kí hiệu $\mathcal{H}$ là tập tất cả các điểm hữu tỷ thuộc $Oxy$. Chứng minh rằng nếu $\mathcal{S}$ là một tập con của $\mathcal{H}$, có tính chất "với mỗi điểm $B \in \mathcal{S}$, tồn tại điểm $C \in \mathcal{H}$ sao cho $ABC$ là một tam giác cân", thì $\mathcal{S}$ là một tập vô hạn.
+            <br><em>(Một điểm được gọi là điểm hữu tỷ nếu các tọa độ của nó đều là số hữu tỷ).</em></p>
+            <p class="pi-author">— <em>Hà Duy Hưng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của số vô tỷ $\alpha$:</strong> Đa thức $P(x) = x^3 - x - 1$ bất khả quy trên $\mathbb{Q}$, do đó cơ sở của trường mở rộng $\mathbb{Q}(\alpha)$ trên $\mathbb{Q}$ có số chiều bằng 3: $\{1, \alpha, \alpha^2\}$.</p>
+                    <p><strong>Bước 2: Phân tích khoảng cách:</strong> Cho $B(x_B, y_B) \in \mathbb{Q}^2$. Khoảng cách bình phương $AB^2 = (\alpha - x_B)^2 + (\alpha^2 - y_B)^2$. Biểu thức này không thể bằng một số hữu tỷ.</p>
+                    <p><strong>Bước 3: Phân loại tam giác cân:</strong> Để $ABC$ cân, có thể $AB=AC$, $BA=BC$ hoặc $CA=CB$. Phân tích mối liên hệ đại số giữa các tọa độ hữu tỷ của $B$ và $C$ với cơ sở $\{1, \alpha, \alpha^2\}$ để suy ra điều kiện sinh ra chuỗi vô hạn các điểm trong $\mathcal{S}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P210 -->
+        <article class="pi-problem" id="p210" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P210</div>
+            <p><strong>Bài P210.</strong> Xét khối đa diện lồi có đúng một mặt là tam giác. Gọi $S$ là số đỉnh mà từ đó có đúng ba cạnh xuất phát. Tìm giá trị nhỏ nhất có thể của $S$.</p>
+            <p class="pi-author">— <em>Hà Huy Khoái (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập công thức Euler:</strong> Gọi $V, E, F$ lần lượt là số đỉnh, số cạnh và số mặt của khối đa diện lồi. Theo định lý Euler:
+                    $$V - E + F = 2.$$</p>
+                    <p><strong>Bước 2: Đánh giá số cạnh qua số mặt:</strong> Khối có đúng 1 mặt tam giác ($F_3 = 1$) và các mặt còn lại có ít nhất 4 cạnh ($F_k \ge 4$ với $k \ge 4$). Do đó:
+                    $$2E = 3F_3 + \sum_{k \ge 4} k F_k \ge 3 + 4(F - 1) = 4F - 1.$$</p>
+                    <p><strong>Bước 3: Đánh giá số cạnh qua bậc của các đỉnh:</strong> Đa diện lồi nên mỗi đỉnh có bậc $\ge 3$. Gọi $S$ là số đỉnh bậc 3. Ta có:
+                    $$2E = 3S + \sum_{k \ge 4} k V_k \ge 3S + 4(V - S) = 4V - S.$$</p>
+                    <p><strong>Bước 4: Kết hợp bất đẳng thức:</strong>
+                    $$4E = 2E + 2E \ge (4V - S) + (4F - 1) = 4(V+F) - S - 1 = 4(E+2) - S - 1 = 4E + 7 - S.$$
+                    Suy ra $S \ge 7$.</p>
+                    <p><strong>Bước 5: Xét tính khả dụng và cấu trúc:</strong> Kiểm tra xem có tồn tại khối đa diện thỏa mãn $S = 7$ hay giá trị nhỏ nhất là một số chẵn/lẻ cụ thể bằng việc dựng hình khối đối ngẫu.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 2 Số 10.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-2-so-7.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 2 Số 7</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-2-so-9.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 2 Số 9 →</a>
+        </div>
+    </div>
+</body>
+</html>

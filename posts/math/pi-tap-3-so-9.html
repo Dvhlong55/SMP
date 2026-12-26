@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 9)</title>
+    
+    <meta name="post-id" content="PiTap3So9">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 9 (Tháng 09/2019), từ bài P331 đến P340.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 9)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 9 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-9.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 9)">
+    <meta name="twitter:description" content="Đề bài P331 - P340 Tạp chí Pi Tập 3 Số 9 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 9)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 09/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P331 – P340) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 9. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P331 -->
+        <article class="pi-problem" id="p331" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P331</div>
+            <p><strong>Bài P331.</strong> Ban đầu, Jenny có một số tự nhiên. Bạn nhân số đó với $17$, sau đó đem cộng kết quả với $213$, được bao nhiêu thì chia cho $4$. Với số nhận được, bạn đem trừ đi $9$, rồi nhân với $15$ và cuối cùng thì trừ đi $254$. Kết quả cuối cùng mà Jenny nhận được là $1111$. Hỏi số ban đầu mà Jenny có là số nào?</p>
+            <p class="pi-author">— <em>Nguyễn Ngọc Hà, Bắc Ninh.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phương pháp tính ngược từ cuối:</strong>
+                    Gọi số tự nhiên ban đầu Jenny có là $x$.
+                    Theo đề bài, chuỗi các phép tính được thực hiện như sau:
+                    $$\left( \frac{17x + 213}{4} - 9 \right) \times 15 - 254 = 1111.$$</p>
+                    <p><strong>Bước 2: Thực hiện từng bước đảo ngược:</strong>
+                    - Cộng $254$ vào kết quả: $1111 + 254 = 1365$.
+                    - Chia cho $15$: $1365 : 15 = 91$.
+                    - Cộng thêm $9$: $91 + 9 = 100$.
+                    - Nhân với $4$: $100 \times 4 = 400$.
+                    - Trừ đi $213$: $400 - 213 = 187$.
+                    - Chia cho $17$: $187 : 17 = 11$.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Số tự nhiên ban đầu của Jenny là $11$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P332 -->
+        <article class="pi-problem" id="p332" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P332</div>
+            <p><strong>Bài P332.</strong> Cho hai phân số không bằng nhau, một phân số có mẫu số bằng $7$, phân số còn lại có mẫu số bằng $9$. Hỏi hiệu số của phân số lớn hơn và phân số nhỏ hơn nhỏ nhất bằng bao nhiêu?</p>
+            <p class="pi-author">— <em>Huệ Chi, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập biểu thức hiệu số:</strong>
+                    Gọi hai phân số là $\frac{a}{7}$ và $\frac{b}{9}$ với $a, b \in \mathbb{Z}$ và $\frac{a}{7} \ne \frac{b}{9}$.
+                    Hiệu số của phân số lớn hơn trừ phân số nhỏ hơn là:
+                    $$D = \left| \frac{a}{7} - \frac{b}{9} \right| = \frac{|9a - 7b|}{63}.$$</p>
+                    <p><strong>Bước 2: Tìm giá trị nhỏ nhất của tử số:</strong>
+                    Vì hai phân số không bằng nhau, ta có $9a - 7b \ne 0$.
+                    Do $a, b$ là các số nguyên nên $|9a - 7b|$ là một số nguyên dương, suy ra $|9a - 7b| \ge 1$.
+                    Vì $\gcd(9, 7) = 1$, theo định lý Bézout, phương trình nghiệm nguyên $9a - 7b = 1$ luôn có nghiệm nguyên (chẳng hạn $a = 4, b = 5$, ta có $9 \times 4 - 7 \times 5 = 1$).</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Giá trị nhỏ nhất của hiệu số là $\frac{1}{63}$ (đạt được chẳng hạn khi xét hai phân số $\frac{4}{7}$ và $\frac{5}{9}$).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P333 -->
+        <article class="pi-problem" id="p333" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P333</div>
+            <p><strong>Bài P333.</strong> An và Bình cùng tham gia một giải đấu cờ. Hai kỳ thủ bất kỳ đấu với nhau đúng một trận. Trong mỗi trận đấu, kỳ thủ thắng được $1$ điểm, thua được $0$ điểm, còn nếu kết quả hòa thì mỗi kỳ thủ được $0{,}5$ điểm. Kết thúc giải đấu, tổng số điểm của An và Bình là $6{,}5$ điểm, còn tất cả các kỳ thủ còn lại đều có số điểm bằng nhau. Hãy tính số người tham gia giải đấu.</p>
+            <p class="pi-author">— <em>Võ Quốc Bá Cẩn, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thiết lập phương trình tổng điểm:</strong>
+                    Gọi $n$ là tổng số kỳ thủ tham gia giải ($n \ge 3$).
+                    Tổng số trận đấu là $\binom{n}{2} = \frac{n(n-1)}{2}$. Vì mỗi trận đấu luôn phân phát đúng $1$ điểm cho hai kỳ thủ nên tổng điểm của cả giải đấu là $\frac{n(n-1)}{2}$.
+                    Theo giả thiết, tổng điểm của An và Bình là $6{,}5$, và $n - 2$ kỳ thủ còn lại mỗi người có $k$ điểm ($k$ là số hữu tỉ có dạng $\frac{m}{2}$).
+                    Ta có phương trình:
+                    $$6{,}5 + (n - 2)k = \frac{n(n-1)}{2} \implies (n - 2)k = \frac{n^2 - n - 13}{2}.$$</p>
+                    <p><strong>Bước 2: Đánh giá chặn điểm số $k$:</strong>
+                    Trong giải đấu vòng tròn $n$ người, số điểm của một kỳ thủ tối đa là $n - 1$ và tối thiểu là $0$.
+                    Hơn nữa, trong các trận đấu giữa nhóm $n-2$ kỳ thủ còn lại với nhau, tổng điểm của họ ít nhất là $\binom{n-2}{2} = \frac{(n-2)(n-3)}{2}$.
+                    Do đó $(n-2)k \ge \frac{(n-2)(n-3)}{2} \implies k \ge \frac{n-3}{2}$.</p>
+                    <p><strong>Bước 3: Giải tìm $n$:</strong>
+                    Thử các giá trị nguyên dương phù hợp của $n$ sao cho $2(n-2)k = n^2 - n - 13$ chia hết và thỏa mãn các ràng buộc điểm số thực tế của giải đấu cờ, suy ra số kỳ thủ $n$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P334 -->
+        <article class="pi-problem" id="p334" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P334</div>
+            <p><strong>Bài P334.</strong> Chứng minh rằng phương trình:
+            $$2x^2 + 6xy - y^2 = 20$$
+            không có nghiệm nguyên.</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhân đôi hai vế và viết dưới dạng tổng chính phương:</strong>
+                    Nhân cả hai vế của phương trình với $2$:
+                    $$4x^2 + 12xy - 2y^2 = 40 \iff (2x + 3y)^2 - 11y^2 = 40.$$</p>
+                    <p><strong>Bước 2: Xét modulo 11:</strong>
+                    Lấy đồng dư modulo $11$ cho cả hai vế:
+                    $$(2x + 3y)^2 \equiv 40 \equiv 7 \pmod{11}.$$</p>
+                    <p><strong>Bước 3: Khảo sát thặng dư chính phương modulo 11:</strong>
+                    Các số chính phương modulo $11$ là:
+                    $$0^2 \equiv 0, \quad (\pm 1)^2 \equiv 1, \quad (\pm 2)^2 \equiv 4, \quad (\pm 3)^2 \equiv 9, \quad (\pm 4)^2 \equiv 5, \quad (\pm 5)^2 \equiv 3 \pmod{11}.$$
+                    Tập các thặng dư chính phương modulo $11$ là $\{0, 1, 3, 4, 5, 9\}$.
+                    Rõ ràng $7$ không thuộc tập thặng dư chính phương modulo $11$.
+                    Do đó phương trình $(2x + 3y)^2 \equiv 7 \pmod{11}$ vô nghiệm, kéo theo phương trình đã cho không có nghiệm nguyên.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P335 -->
+        <article class="pi-problem" id="p335" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P335</div>
+            <p><strong>Bài P335.</strong> Tại mỗi ô vuông của hình vuông $3 \times 3$ ta ghi một số nguyên. Biết rằng tổng các số trên mỗi hàng hoặc mỗi cột đều bằng $0$, còn tổng các số trong mỗi hình vuông $2 \times 2$ đều bằng $1$. Hãy tìm các số đã được ghi tại mỗi ô vuông.</p>
+            <p class="pi-author">— <em>Trần Nam Dũng, Tp HCM.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đặt biến cho bảng $3 \times 3$:</strong>
+                    Ký hiệu bảng $3 \times 3$ bởi ma trận $A = (a_{ij})_{1 \le i, j \le 3}$.
+                    Tổng các phần tử trên toàn bảng là $S = 0$ (vì tổng mỗi hàng bằng $0$).</p>
+                    <p><strong>Bước 2: Biểu diễn tổng 4 hình vuông $2 \times 2$:</strong>
+                    Bốn hình vuông $2 \times 2$ ở bốn góc có tổng bằng:
+                    $$(a_{11}+a_{12}+a_{21}+a_{22}) + (a_{12}+a_{13}+a_{22}+a_{23}) + (a_{21}+a_{22}+a_{31}+a_{32}) + (a_{22}+a_{23}+a_{32}+a_{33}) = 1 + 1 + 1 + 1 = 4.$$
+                    Nhận thấy tổng này gồm:
+                    - Bốn đỉnh góc xuất hiện 1 lần.
+                    - Bốn ô cạnh xuất hiện 2 lần.
+                    - Ô trung tâm $a_{22}$ xuất hiện 4 lần.
+                    Biểu thức này tương đương với $S + (\text{tổng hàng 2}) + (\text{tổng cột 2}) + a_{22} = 4$.
+                    Vì tổng hàng 2 và cột 2 đều bằng $0$, ta suy ra ngay $a_{22} = 4$.</p>
+                    <p><strong>Bước 3: Xác định các ô còn lại:</strong>
+                    Sử dụng các điều kiện tổng hàng, cột và các khối $2 \times 2$, giải hệ phương trình tuyến tính để xác định duy nhất giá trị các ô trong bảng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P336 -->
+        <article class="pi-problem" id="p336" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P336</div>
+            <p><strong>Bài P336.</strong> Cho tứ giác $ABCD$ cố định có hai đường chéo $AC$ và $BD$ cắt nhau tại $P$. Đường trung trực của các đoạn thẳng $AC$ và $BD$ cắt nhau tại $K$. Một đường thẳng $d$ thay đổi đi qua $K$ cắt đường tròn ngoại tiếp tam giác $PAB$ tại $Q, R$. Chứng minh rằng trực tâm của tam giác $PQR$ luôn nằm trên một đường tròn cố định khi đường thẳng $d$ thay đổi.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của điểm $K$:</strong>
+                    Điểm $K$ là giao điểm của trung trực $AC$ và $BD$, do đó $KA = KC$ và $KB = KD$.</p>
+                    <p><strong>Bước 2: Cát tuyến thay đổi qua điểm cố định:</strong>
+                    Đường thẳng $d$ đi qua điểm cố định $K$ cắt đường tròn ngoại tiếp $\triangle PAB$ tại hai điểm $Q, R$.
+                    Phương tích của điểm $K$ đối với đường tròn $(PAB)$ là hằng số: $\overline{KQ} \cdot \overline{KR} = \mathcal{P}_{K/(PAB)}$.</p>
+                    <p><strong>Bước 3: Quỹ tích trực tâm tam giác $PQR$:</strong>
+                    Gọi $H$ là trực tâm của tam giác $PQR$.
+                    Sử dụng hệ thức vectơ trực tâm $\vec{OH} = \vec{OP} + \vec{OQ} + \vec{OR}$ và liên hệ với trung điểm dây cung $QR$ (hình chiếu của $O$ lên $d$).
+                    Khi $d$ quay quanh $K$, trực tâm $H$ là ảnh của hình chiếu qua một phép vị tự hoặc đối xứng tịnh tiến, do đó $H$ luôn thuộc một đường tròn cố định.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P337 -->
+        <article class="pi-problem" id="p337" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P337</div>
+            <p><strong>Bài P337.</strong> Tìm tất cả các số tự nhiên $n$ sao cho $3^n + n^2 + 3$ là số chính phương.</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Ngọc, Tiền Giang.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Kiểm tra các giá trị nhỏ:</strong>
+                    - $n = 0$: $3^0 + 0^2 + 3 = 1 + 3 = 4 = 2^2$ (thỏa mãn).
+                    - $n = 1$: $3^1 + 1^2 + 3 = 7$ (không phải số chính phương).
+                    - $n = 2$: $3^2 + 2^2 + 3 = 9 + 4 + 3 = 16 = 4^2$ (thỏa mãn).
+                    - $n = 3$: $3^3 + 3^2 + 3 = 27 + 9 + 3 = 39$ (không là số chính phương).</p>
+                    <p><strong>Bước 2: Xét tính chẵn lẻ của $n$:</strong>
+                    - Nếu $n$ lẻ ($n \ge 3$): Đặt $n = 2k + 1$.
+                    Xét modulo 4: $3^{2k+1} + (2k+1)^2 + 3 \equiv (-1)^{2k+1} + 1 + 3 = -1 + 1 + 3 = 3 \pmod 4$.
+                    Vì một số chính phương khi chia cho 4 chỉ có thể dư 0 hoặc 1, nên trường hợp $n$ lẻ không có nghiệm.</p>
+                    <p><strong>Bước 3: Đánh giá kẹp khi $n$ chẵn:</strong>
+                    Đặt $n = 2k$ với $k \ge 2$. Khi đó biểu thức là $3^{2k} + 4k^2 + 3 = (3^k)^2 + 4k^2 + 3$.
+                    Rõ ràng $(3^k)^2 < (3^k)^2 + 4k^2 + 3$.
+                    Mặt khác, xét $(3^k + 1)^2 = (3^k)^2 + 2 \cdot 3^k + 1$.
+                    Với $k \ge 2$, ta dễ dàng chứng minh bằng quy nạp rằng $2 \cdot 3^k + 1 > 4k^2 + 3$.
+                    Do đó:
+                    $$(3^k)^2 < 3^{2k} + 4k^2 + 3 < (3^k + 1)^2.$$
+                    Biểu thức nằm giữa hai số chính phương liên tiếp nên không thể là số chính phương.
+                    Vậy các nghiệm duy nhất là $n = 0$ và $n = 2$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P338 -->
+        <article class="pi-problem" id="p338" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P338</div>
+            <p><strong>Bài P338.</strong> Cho các số thực $x, y, z$ khác $1$ thỏa mãn $xyz = 1$. Chứng minh rằng:
+            $$\frac{x}{(x-1)^2} + \frac{5y}{(y-1)^2} + \frac{8z}{(z-1)^2} \ge -\frac{5}{2}.$$
+            Dấu bằng xảy ra khi nào?</p>
+            <p class="pi-author">— <em>Lê Hoài Bắc, Bà Rịa–Vũng Tàu.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận dạng hàm và chuyển đổi biến:</strong>
+                    Xét hàm số $g(t) = \frac{t}{(t-1)^2}$.
+                    Biểu thức có thể viết lại dưới dạng:
+                    $$\frac{t}{(t-1)^2} = \left(\frac{t}{t-1}\right)^2 - \frac{t}{t-1} = u^2 - u = \left(u - \frac{1}{2}\right)^2 - \frac{1}{4},$$
+                    trong đó $u = \frac{t}{t-1}$.</p>
+                    <p><strong>Bước 2: Mối quan hệ giữa các biến mới:</strong>
+                    Đặt $u = \frac{x}{x-1}, v = \frac{y}{y-1}, w = \frac{z}{z-1}$.
+                    Từ $xyz = 1$, ta có đẳng thức đại số liên kết giữa $u, v, w$:
+                    $$(u-1)(v-1)(w-1) = uvw \iff u + v + w - (uv + vw + wu) + 1 = 0.$$</p>
+                    <p><strong>Bước 3: Sử dụng phương pháp dồn biến hoặc chuẩn hóa hệ số:</strong>
+                    Kết hợp các hệ số $1, 5, 8$ bằng cách ghép cặp bất đẳng thức Cauchy-Schwarz để tìm cực tiểu và dấu bằng tương ứng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P339 -->
+        <article class="pi-problem" id="p339" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P339</div>
+            <p><strong>Bài P339.</strong> Cho số nguyên dương $n \ge 3$ và cho $n$ điểm phân biệt trong không gian, trong đó không có ba điểm nào thẳng hàng. Với mỗi cặp điểm, nối chúng lại bởi một đoạn thẳng. Gọi $E$ là tập gồm tất cả $\frac{n(n-1)}{2}$ đoạn thẳng nhận được.
+            <br>a) Giả sử $n \not\equiv 2 \pmod 3$. Chứng minh rằng có thể phân hoạch $E$ thành các nhóm, mỗi nhóm gồm ba đoạn thẳng sao cho độ dài ba đoạn thẳng thuộc một nhóm bất kỳ là độ dài ba cạnh của một tam giác.
+            <br>b) Giả sử $n \equiv 2 \pmod 3$. Chứng minh rằng nếu bỏ đi một đoạn thẳng bất kì thuộc $E$ thì với tập hợp gồm các đoạn thẳng còn lại, cũng có thể phân hoạch như trên.</p>
+            <p class="pi-author">— <em>Nguyễn Quang Minh, Singapore (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích điều kiện số cạnh chia hết cho 3:</strong>
+                    Tổng số đoạn thẳng là $|E| = \frac{n(n-1)}{2}$.
+                    Để phân hoạch được thành các nhóm 3 đoạn thẳng, điều kiện cần là $|E| \ \vdots \ 3 \iff n(n-1) \ \vdots \ 6$.
+                    Điều này xảy ra khi $n \equiv 0$ hoặc $n \equiv 1 \pmod 3$, tức là $n \not\equiv 2 \pmod 3$.</p>
+                    <p><strong>Bước 2: Xây dựng các tam giác thực sự từ các đỉnh:</strong>
+                    Một nhóm ba đoạn thẳng là ba cạnh của một tam giác nếu ba đoạn thẳng đó tạo thành một chu trình độ dài 3 ($K_3$) giữa 3 điểm bất kỳ trong không gian (bất đẳng thức tam giác hiển nhiên thỏa mãn do tính chất hình học không gian).
+                    Bài toán quy về việc phân hoạch đồ thị đầy đủ $K_n$ thành các đồ thị tam giác rời nhau (hệ thống Steiner Triple System $STS(n)$ khi $n \equiv 1, 3 \pmod 6$ hoặc các cấu hình phân hoạch cạnh tổng quát).</p>
+                    <p><strong>Bước 3: Xử lý trường hợp $n \equiv 2 \pmod 3$:</strong>
+                    Khi $n \equiv 2 \pmod 3$, $|E| \equiv 1 \pmod 3$.
+                    Khi loại bỏ $1$ đoạn thẳng, số đoạn thẳng còn lại chia hết cho $3$.
+                    Sử dụng quy nạp hoặc ghép cặp cạnh để hoàn thành phân hoạch.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P340 -->
+        <article class="pi-problem" id="p340" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P340</div>
+            <p><strong>Bài P340.</strong> Trong không gian, cho tứ diện $ABCD$. Gọi $N_a, N_b, N_c$, và $N_d$ lần lượt là tâm đường tròn Euler của các tam giác $BCD, CDA, DAB$, và $ABC$. Gọi $\Delta_a$ là đường thẳng đi qua $N_a$ và vuông góc với mặt phẳng $(BCD)$. Các đường thẳng $\Delta_b, \Delta_c$, và $\Delta_d$ được định nghĩa tương tự. Chứng minh rằng $ABCD$ là tứ diện trực tâm khi và chỉ khi các đường thẳng $\Delta_a, \Delta_b, \Delta_c$, và $\Delta_d$ đồng quy.</p>
+            <p class="pi-author">— <em>Trần Quang Hùng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất của tâm đường tròn Euler trong tam giác:</strong>
+                    Tâm đường tròn Euler $N$ của tam giác là trung điểm của đoạn nối trực tâm $H$ và tâm đường tròn ngoại tiếp $O$:
+                    $$\vec{ON} = \frac{1}{2} \vec{OH}.$$</p>
+                    <p><strong>Bước 2: Xét trục Euler không gian của tứ diện:</strong>
+                    Đường thẳng $\Delta_a$ vuông góc với mặt phẳng $(BCD)$ tại $N_a$.
+                    Đường thẳng nối tâm mặt cầu ngoại tiếp $O$ của tứ diện với tâm ngoại tiếp $O_a$ của mặt $(BCD)$ vuông góc với $(BCD)$.
+                    Do đó $\Delta_a$ song song với trục ngoại tiếp của mặt $(BCD)$ và liên hệ trực tiếp với hình chiếu của trực tâm tứ diện.</p>
+                    <p><strong>Bước 3: Điều kiện cần và đủ cho tính đồng quy:</strong>
+                    Bốn đường thẳng $\Delta_a, \Delta_b, \Delta_c, \Delta_d$ đồng quy khi và chỉ khi các hình chiếu của điểm đồng quy trên các mặt là các tâm Euler tương ứng.
+                    Điều này xảy ra khi và chỉ khi tứ diện có các cặp cạnh đối vuông góc với nhau đôi một, tức $ABCD$ là tứ diện trực tâm.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 12.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-8.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 8</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-10.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 10 →</a>
+        </div>
+    </div>
+</body>
+</html>

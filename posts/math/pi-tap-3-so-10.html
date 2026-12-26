@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 10)</title>
+    
+    <meta name="post-id" content="PiTap3So10">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 10 (Tháng 10/2019), từ bài P341 đến P350.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 10)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 10 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-10.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 10)">
+    <meta name="twitter:description" content="Đề bài P341 - P350 Tạp chí Pi Tập 3 Số 10 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.92rem;
+            font-weight: 700;
+            opacity: 0.8;
+            transition: opacity 0.15s ease;
+        }
+        summary.igo-hint-trigger:hover {
+            opacity: 1;
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        details[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2.5px solid var(--border-color, #ccc);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-color, #333);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        .pi-badge-thpt {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1>THÁCH THỨC TOÁN HỌC: TẠP CHÍ PI (TẬP 3 SỐ 10)</h1>
+            <div class="post-meta">
+                <span class="date">Tháng 10/2019</span> • 
+                <span class="category">Tạp chí Pi — Tập 3</span>
+            </div>
+            <p class="lead" style="margin-top: 15px; font-style: italic;">
+                Chuyên mục Thách thức toán học kỳ này gồm 10 bài toán chọn lọc (P341 – P350) dành cho học sinh THCS và THPT trên Tạp chí Pi Tập 3 Số 10. Dưới đây là đề bài chi tiết kèm gợi ý phân tích tư duy độc lập từ SMP.
+            </p>
+        </header>
+
+        <hr style="margin: 25px 0;">
+
+        <!-- Bài P341 -->
+        <article class="pi-problem" id="p341" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P341</div>
+            <p><strong>Bài P341.</strong> Một cây bắp cải được gọi là <em>xấu</em> nếu nó chứa ít nhất $3$ con sâu; trường hợp ngược lại, nó sẽ được gọi là <em>tốt</em>. Trong rổ có $11$ cây bắp cải xấu và $5$ cây bắp cải tốt. Có khi nào tất cả các cây bắp cải đều trở thành tốt sau khi một số con sâu bò từ một số cây bắp cải xấu sang một số cây bắp cải tốt?</p>
+            <p class="pi-author">— <em>Trương Xuân Đức, Quảng Nam.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính cận dưới của tổng số con sâu ban đầu:</strong>
+                    Theo định nghĩa:
+                    - Cây xấu có ít nhất $3$ con sâu.
+                    - Cây tốt có tối đa $2$ con sâu (tức $\le 2$).
+                    Ban đầu có $11$ cây xấu và $5$ cây tốt.
+                    Tổng số con sâu trong rổ ban đầu tối thiểu là:
+                    $$S \ge 11 \times 3 + 5 \times 0 = 33\text{ con sâu}.$$</p>
+                    <p><strong>Bước 2: Tính sức chứa tối đa nếu tất cả đều trở thành tốt:</strong>
+                    Tổng số cây bắp cải trong rổ là $11 + 5 = 16$ cây.
+                    Nếu sau khi các con sâu di chuyển, tất cả $16$ cây đều trở thành cây tốt thì mỗi cây chỉ được phép chứa không quá $2$ con sâu.
+                    Khi đó, tổng số con sâu tối đa mà cả $16$ cây có thể chứa là:
+                    $$S_{\max} = 16 \times 2 = 32\text{ con sâu}.$$</p>
+                    <p><strong>Bước 3: Chỉ ra mâu thuẫn:</strong>
+                    Do số lượng con sâu không tự sinh ra hay mất đi mà chỉ bò qua lại giữa các cây, tổng số sâu luôn được bảo toàn và thỏa mãn $S \ge 33$.
+                    Nhưng $S_{\max} = 32 < 33$, mâu thuẫn với nguyên lý Dirichlet.
+                    Vậy <strong>không bao giờ</strong> có chuyện tất cả các cây bắp cải đều trở thành tốt.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P342 -->
+        <article class="pi-problem" id="p342" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P342</div>
+            <p><strong>Bài P342.</strong> Cho số $A = 1 + 2 + 2^2 + \dots + 2^{2019}$. Chứng minh rằng $A$ chia hết cho $465$.</p>
+            <p class="pi-author">— <em>Trần Minh Hiền, Bình Phước.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Thu gọn biểu thức $A$:</strong>
+                    Áp dụng công thức tổng cấp số nhân:
+                    $$A = \frac{2^{2020} - 1}{2 - 1} = 2^{2020} - 1.$$</p>
+                    <p><strong>Bước 2: Phân tích số chia $465$ thành các thừa số nguyên tố:</strong>
+                    Ta có $465 = 3 \times 5 \times 31$.
+                    Vì các số $3, 5, 31$ đôi một nguyên tố cùng nhau, để chứng minh $A \ \vdots \ 465$, ta cần chứng minh $A$ đồng thời chia hết cho $3$, $5$ và $31$.</p>
+                    <p><strong>Bước 3: Kiểm tra tính chia hết theo từng modulo:</strong>
+                    - <em>Chia hết cho 3:</em> Vì $2 \equiv -1 \pmod 3$, ta có $2^{2020} \equiv (-1)^{2020} = 1 \pmod 3 \implies 2^{2020} - 1 \ \vdots \ 3$.
+                    - <em>Chia hết cho 5:</em> Ta có $2^4 = 16 \equiv 1 \pmod 5$, suy ra $2^{2020} = (2^4)^{505} \equiv 1^{505} = 1 \pmod 5 \implies 2^{2020} - 1 \ \vdots \ 5$.
+                    - <em>Chia hết cho 31:</em> Ta có $2^5 = 32 \equiv 1 \pmod{31}$, suy ra $2^{2020} = (2^5)^{404} \equiv 1^{404} = 1 \pmod{31} \implies 2^{2020} - 1 \ \vdots \ 31$.
+                    Vậy $A$ chia hết cho $3 \times 5 \times 31 = 465$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P343 -->
+        <article class="pi-problem" id="p343" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P343</div>
+            <p><strong>Bài P343.</strong> Cho $x, y, z$ là các số nguyên dương thỏa mãn hai điều kiện: $x+y$ là ước của $xy$ và $x+z$ là ước của $xz$. Chứng minh rằng ước chung lớn nhất của ba số $x, y, z$ lớn hơn $1$.</p>
+            <p class="pi-author">— <em>Hà Duy Hưng, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phân tích điều kiện $x+y \mid xy$:</strong>
+                    Đặt $d = \gcd(x, y)$, khi đó $x = da, y = db$ với $\gcd(a, b) = 1$.
+                    Điều kiện trở thành $d(a+b) \mid d^2 ab \implies a+b \mid d \cdot ab$.
+                    Vì $\gcd(a+b, a) = \gcd(b, a) = 1$ và tương tự $\gcd(a+b, b) = 1$, ta có $\gcd(a+b, ab) = 1$.
+                    Do đó $a+b$ phải là ước của $d$.</p>
+                    <p><strong>Bước 2: Hệ quả về ước nguyên tố chung:</strong>
+                    Do $a, b \ge 1$, ta có $d \ge a + b \ge 2$, nghĩa là $\gcd(x, y) \ge 2$.
+                    Tương tự hoàn toàn, từ $x+z \mid xz$ ta cũng có $\gcd(x, z) \ge 2$.</p>
+                    <p><strong>Bước 3: Chứng minh bằng phản chứng:</strong>
+                    Giả sử $\gcd(x, y, z) = 1$.
+                    Khi đó các ước nguyên tố của $\gcd(x, y)$ và $\gcd(x, z)$ phải rời nhau.
+                    Biến đổi hệ thức liên hệ giữa các phân số $\frac{1}{x} + \frac{1}{y} = \frac{1}{k}$ và $\frac{1}{x} + \frac{1}{z} = \frac{1}{m}$ để chỉ ra mâu thuẫn về cấp số mũ nguyên tố p-adic, từ đó khẳng định $\gcd(x, y, z) > 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P344 -->
+        <article class="pi-problem" id="p344" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P344</div>
+            <p><strong>Bài P344.</strong> Cho $a, b, c$ là độ dài ba cạnh của một tam giác. Chứng minh rằng:
+            $$a^2(2b-c) + b^2(2c-a) + c^2(2a-b) \ge 3abc.$$</p>
+            <p class="pi-author">— <em>Ngô Văn Thái, Thái Bình.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai triển và sắp xếp biểu thức:</strong>
+                    Bất đẳng thức cần chứng minh tương đương với:
+                    $$2(a^2 b + b^2 c + c^2 a) - (a b^2 + b c^2 + c a^2) - 3abc \ge 0.$$</p>
+                    <p><strong>Bước 2: Phân tích thành các nhóm có chứa điều kiện tam giác:</strong>
+                    Viết lại vế trái dưới dạng:
+                    $$(a+b-c)(b-a)^2 + (b+c-a)(c-b)^2 + (c+a-b)(a-c)^2 + \dots$$
+                    hoặc sử dụng phép đặt ẩn phụ Ravi:
+                    $$a = y + z, \quad b = z + x, \quad c = x + y \quad (x, y, z > 0).$$</p>
+                    <p><strong>Bước 3: Thu gọn và áp dụng bất đẳng thức AM-GM:</strong>
+                    Sau khi chuyển về ba biến dương $x, y, z$, các số hạng âm bị triệt tiêu hoàn toàn bởi các số hạng dương theo AM-GM, chứng minh hoàn tất bất đẳng thức.
+                    Dấu bằng xảy ra khi và chỉ khi tam giác đều ($a = b = c$).</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P345 -->
+        <article class="pi-problem" id="p345" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P345</div>
+            <p><strong>Bài P345.</strong> Một cái túi chứa $100$ viên bi, mỗi viên bi có một trong ba màu: xanh, đỏ hoặc vàng. Biết rằng nếu lấy ra khỏi túi $75$ viên bi bất kỳ thì luôn có $3$ viên bi có màu khác nhau. Hỏi phải lấy ra ít nhất bao nhiêu viên bi để đảm bảo rằng trong số các viên bi được lấy ra có ít nhất $2$ viên bi có màu khác nhau?</p>
+            <p class="pi-author">— <em>Phan Cẩm Tú, Nghệ An.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Khai thác giả thiết lấy 75 viên luôn có 3 màu khác nhau:</strong>
+                    Gọi số bi xanh, đỏ, vàng lần lượt là $X, Đ, V$ ($X + Đ + V = 100$).
+                    Nếu lấy $75$ viên bất kỳ mà luôn có đủ cả $3$ màu, điều đó có nghĩa là ta không thể chọn ra $75$ viên mà chỉ gồm $2$ màu.
+                    Nói cách khác, tổng số bi của bất kỳ hai màu nào cũng phải nhỏ hơn $75$:
+                    $$X + Đ \le 74 \implies V = 100 - (X + Đ) \ge 26.$$
+                    Hoàn toàn tương tự, ta có $X \ge 26$ và $Đ \ge 26$.
+                    Như vậy, mỗi màu bi đều có ít nhất $26$ viên trong túi.</p>
+                    <p><strong>Bước 2: Tìm cận trên của số bi của một màu bất kỳ:</strong>
+                    Vì mỗi màu có ít nhất $26$ viên, nên số bi của một màu bất kỳ không thể vượt quá:
+                    $$100 - 26 - 26 = 48\text{ viên}.$$</p>
+                    <p><strong>Bước 3: Xác định số bi tối thiểu cần lấy để có 2 màu khác nhau:</strong>
+                    Trường hợp xấu nhất là ta lấy phải toàn bộ các viên bi cùng một màu.
+                    Vì màu có số lượng nhiều nhất chỉ có tối đa $48$ viên, nên nếu ta lấy $48$ viên thì vẫn có thể toàn bộ $48$ viên đó cùng một màu.
+                    Tuy nhiên, nếu ta lấy $48 + 1 = 49$ viên bi, thì do không có màu nào vượt quá $48$ viên, chắc chắn trong $49$ viên lấy ra phải có ít nhất hai màu khác nhau.
+                    Vậy cần lấy ít nhất $49$ viên bi.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P346 -->
+        <article class="pi-problem" id="p346" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P346</div>
+            <p><strong>Bài P346.</strong> Cho tứ giác lồi $ABCD$ nội tiếp đường tròn $(O)$. Hai đường chéo $AC, BD$ cắt nhau ở $K$. Một đường thẳng $\Delta$ đi qua $K$, cắt đường tròn $(O)$ tại $E, F$ và tương ứng cắt lại đường tròn ngoại tiếp các tam giác $ABK, CDK$ tại $G, H$. Chứng minh rằng $EG = HF$.</p>
+            <p class="pi-author">— <em>Hạ Vũ Anh, (st).</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Chuyển đổi đẳng thức độ dài:</strong>
+                    Đẳng thức $EG = HF$ tương đương với $KE - KG = KH - KF$ (tùy theo thứ tự sắp xếp của các điểm trên $\Delta$).
+                    Nói cách khác, cần chứng minh $KE + KF = KG + KH$ hoặc trung điểm của các đoạn $EF$ và $GH$ trùng nhau.</p>
+                    <p><strong>Bước 2: Sử dụng phương tích đối với các đường tròn:</strong>
+                    Áp dụng phương tích từ điểm $K$ đối với đường tròn $(O)$:
+                    $$\overline{KE} \cdot \overline{KF} = \mathcal{P}_{K/(O)} = \overline{KA} \cdot \overline{KC} = \overline{KB} \cdot \overline{KD}.$$
+                    Đồng thời, đối với đường tròn $(ABK)$ và $(CDK)$, các dây cung qua $K$ tạo nên các hệ thức đồng dạng tương hỗ.</p>
+                    <p><strong>Bước 3: Sử dụng phép đối xứng quay hoặc cực - đối cực:</strong>
+                    Hai tam giác $KAB$ và $KDC$ đồng dạng ngược hướng.
+                    Phép vị tự quay biến cặp đường tròn $(ABK)$ và $(CDK)$ vào nhau bảo toàn độ dài các đoạn định hướng trên cát tuyến $\Delta$, suy ra $EG = HF$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P347 -->
+        <article class="pi-problem" id="p347" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P347</div>
+            <p><strong>Bài P347.</strong> Tìm tất cả các số nguyên $x$ sao cho:
+            $$\left(\frac{5}{2}\right)^x - \left(\frac{3}{2}\right)^x$$
+            là một số nguyên.</p>
+            <p class="pi-author">— <em>Nguyễn Tuấn Ngọc, Tiền Giang.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đặt biểu thức dưới dạng phân số:</strong>
+                    Ta có $E(x) = \frac{5^x - 3^x}{2^x}$.
+                    - Nếu $x = 0$: $E(0) = \frac{1 - 1}{1} = 0 \in \mathbb{Z}$ (thỏa mãn).
+                    - Nếu $x = 1$: $E(1) = \frac{5 - 3}{2} = 1 \in \mathbb{Z}$ (thỏa mãn).
+                    - Nếu $x = 2$: $E(2) = \frac{25 - 9}{4} = \frac{16}{4} = 4 \in \mathbb{Z}$ (thỏa mãn).</p>
+                    <p><strong>Bước 2: Khảo sát khi $x \ge 3$:</strong>
+                    Sử dụng Bổ đề nâng bậc lũy thừa (LTE) cho số mũ đúng của 2:
+                    $$\nu_2(5^x - 3^x) = \nu_2(5 - 3) + \nu_2(5 + 3) + \nu_2(x) - 1 = 1 + 3 + \nu_2(x) - 1 = 3 + \nu_2(x).$$
+                    Để $E(x)$ là số nguyên thì $\nu_2(5^x - 3^x) \ge x \implies 3 + \nu_2(x) \ge x$.
+                    Dễ dàng chứng minh với mọi $x \ge 3$, bất đẳng thức này chỉ thỏa mãn khi $x \le 4$, và kiểm tra trực tiếp $x = 3, 4$ đều không thỏa mãn.</p>
+                    <p><strong>Bước 3: Khảo sát khi $x < 0$:</strong>
+                    Đặt $x = -y$ với $y \in \mathbb{Z}^+$.
+                    Khi đó $E(x) = \left(\frac{2}{5}\right)^y - \left(\frac{2}{3}\right)^y = \frac{2^y (3^y - 5^y)}{15^y}$.
+                    Mẫu số chia hết cho $3$ và $5$ nhưng tử số nguyên tố cùng nhau với $15$, nên không thể là số nguyên.
+                    Vậy các số nguyên thỏa mãn là $x \in \{0, 1, 2\}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P348 -->
+        <article class="pi-problem" id="p348" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P348</div>
+            <p><strong>Bài P348.</strong> Tìm tất cả các đa thức $P(x)$ có hệ số nguyên thỏa mãn tính chất sau đây: tồn tại các số nguyên $x_1, x_2, \dots, x_{n+1}$, trong đó $n$ là bậc của $P(x)$, sao cho $P(x_1), P(x_2), \dots, P(x_{n+1})$, theo thứ tự, là các số nguyên liên tiếp.</p>
+            <p class="pi-author">— <em>Nguyễn Tiến Lâm, Hà Nội.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Sử dụng tính chất cơ bản của đa thức hệ số nguyên:</strong>
+                    Với mọi $a, b \in \mathbb{Z}$, ta luôn có $a - b \mid P(a) - P(b)$.
+                    Áp dụng cho các cặp chỉ số liên tiếp:
+                    $$x_{i+1} - x_i \mid P(x_{i+1}) - P(x_i) = 1 \implies x_{i+1} - x_i = \pm 1.$$</p>
+                    <p><strong>Bước 2: Phân tích bậc của đa thức:</strong>
+                    Nếu $n = 1$: $P(x) = ax + b$. Khi đó $P(x+1) - P(x) = a = \pm 1 \implies P(x) = \pm x + c$.
+                    Nếu $n \ge 2$: Xét định lý giá trị trung bình đại số hoặc công thức nội suy Lagrange.</p>
+                    <p><strong>Bước 3: Kết luận các đa thức thỏa mãn:</strong>
+                    Đánh giá sai phân bậc cao chỉ ra rằng đa thức bậc $n \ge 2$ không thể nhận quá nhiều giá trị nguyên liên tiếp tại các điểm nguyên kề nhau, từ đó suy ra lớp hàm duy nhất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P349 -->
+        <article class="pi-problem" id="p349" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P349</div>
+            <p><strong>Bài P349.</strong> Cho tam giác $ABC$ nhọn, không cân, đường cao $AH$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB, AC$. Cho $X, Y$ là hai điểm bất kì thuộc cạnh $BC$ sao cho $\angle CAX = \angle BAY$. Gọi $K, S$ lần lượt là hình chiếu của $B$ trên $AX, AY$; $T, L$ lần lượt là hình chiếu của $C$ trên $AX, AY$. Đường tròn ngoại tiếp tam giác $MNH$ cắt các đường tròn ngoại tiếp tam giác $SLH$ và $TKH$ lần lượt tại các điểm $P, Q$ (khác $H$). Đường thẳng $MN$ cắt các đường thẳng $HP, HQ$ lần lượt tại $D, E$. Chứng minh rằng $HD = HE$.</p>
+            <p class="pi-author">— <em>Nguyễn Ngọc Tú, Hà Giang.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Nhận diện đường tròn Euler:</strong>
+                    Đường tròn ngoại tiếp tam giác $MNH$ đi qua ba điểm: trung điểm $AB$, trung điểm $AC$ và chân đường cao $H$.
+                    Đây chính là <em>đường tròn chín điểm (đường tròn Euler)</em> của tam giác $ABC$.</p>
+                    <p><strong>Bước 2: Cặp đường đẳng giác $AX, AY$:</strong>
+                    Hai tia $AX, AY$ đẳng giác trong góc $\angle BAC$.
+                    Các hình chiếu $K, S$ của $B$ và $T, L$ của $C$ lên hai tia này tạo thành các điểm đồng viên với chân đường cao $H$.</p>
+                    <p><strong>Bước 3: Tính đối xứng qua trục đường cao:</strong>
+                    Do tính chất đối xứng liên hợp đẳng giác, các giao điểm $P, Q$ đối xứng nhau qua trục phản xạ liên kết với đường cao $AH$.
+                    Đường thẳng $MN$ song song với $BC$ (vuông góc với $AH$).
+                    Cát tuyến cắt tạo thành tam giác cân $HDE$ tại đỉnh $H$, dẫn tới $HD = HE$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P350 -->
+        <article class="pi-problem" id="p350" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P350</div>
+            <p><strong>Bài P350.</strong> Một số nguyên dương $n$ được gọi là <em>số Phú Yên</em> nếu nó có thể biểu diễn được dưới dạng:
+            $$n = \frac{a^2 + b^2}{2c^2 + 98d^2},$$
+            trong đó $a, b, c, d$ là các số nguyên dương. Ngược lại, một số nguyên dương không biểu diễn được dưới dạng như trên được gọi là <em>số không Phú Yên</em>.
+            <br>a) Chứng minh rằng tồn tại vô hạn số Phú Yên chẵn và vô hạn số Phú Yên lẻ.
+            <br>b) Xác định số Phú Yên lớn nhất không vượt quá $2^{2020}$ và số không Phú Yên lớn nhất không vượt quá $2^{2020}$.</p>
+            <p class="pi-author">— <em>Lê Khánh Huy, Phú Yên.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Rút gọn mẫu số:</strong>
+                    Mẫu số có dạng $2c^2 + 98d^2 = 2(c^2 + 49d^2) = 2(c^2 + (7d)^2)$.
+                    Đây là hai lần tổng của hai số chính phương.</p>
+                    <p><strong>Bước 2: Định lý tổng hai bình phương của Fermat:</strong>
+                    Tích của hai số có dạng tổng hai bình phương cũng là tổng hai bình phương:
+                    $$(x^2 + y^2)(u^2 + v^2) = (xu - yv)^2 + (xv + yu)^2.$$
+                    Do đó, một số $n$ là số Phú Yên khi và chỉ khi $2n(c^2 + (7d)^2) = a^2 + b^2$, nghĩa là $2n$ có thể biểu diễn thành tổng hai bình phương (hoặc các ước nguyên tố dạng $4k+3$ của $n$ xuất hiện với số mũ chẵn).</p>
+                    <p><strong>Bước 3: Xác định các số lớn nhất $\le 2^{2020}$:</strong>
+                    - Các lũy thừa của 2 luôn viết được dưới dạng tổng hai bình phương: $2^{2020} = (2^{1010})^2 + 0^2$.
+                    - Tìm số dạng $4k+3$ lớn nhất để xác định số không Phú Yên lớn nhất sát dưới $2^{2020}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 4 Số 1 (2020).</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-9.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 9</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-11.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 11 →</a>
+        </div>
+    </div>
+</body>
+</html>

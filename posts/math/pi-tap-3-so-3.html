@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="../../core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 3)</title>
+    
+    <meta name="post-id" content="PiTap3So3">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="../../pages/toanhoc.html">
+    <meta name="subcategory-name" content="TẠP CHÍ PI">
+    <meta name="subcategory-filter" content="challenge">
+
+    <script src="../../core/js/post-layout.js?v=10"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề bài và gợi ý tư duy độc lập của SMP cho 10 bài toán Thách thức Toán học trên Tạp chí Pi Tập 3 Số 3 (Tháng 03/2019), từ bài P271 đến P280.">
+    <meta property="og:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 3)">
+    <meta property="og:description" content="10 bài toán Thách thức Toán học Tạp chí Pi Tập 3 Số 3 kèm gợi ý giải của SMP.">
+    <meta property="og:image" content="https://smp-math.com/core/image/favicon-192.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/pi-tap-3-so-3.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Thách Thức Toán Học: Tạp Chí Pi (Tập 3 Số 3)">
+    <meta name="twitter:description" content="Đề bài P271 - P280 Tạp chí Pi Tập 3 Số 3 kèm gợi ý tư duy của SMP.">
+    <!-- SMP SEO END -->
+
+    <style>
+        /* Accordion Gợi Ý Tối Giản Kiểu IGO */
+        details.igo-hint-clean {
+            margin: 10px 0 24px 0;
+            border: none;
+            background: transparent;
+        }
+        summary.igo-hint-trigger {
+            list-style: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            user-select: none;
+            color: var(--exam-bold-color, #111);
+            font-size: 0.88rem;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+            width: fit-content;
+        }
+        [data-theme="dark"] summary.igo-hint-trigger {
+            color: #eee;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        summary.igo-hint-trigger::-webkit-details-marker {
+            display: none;
+        }
+        summary.igo-hint-trigger:hover {
+            border-style: solid;
+            background: rgba(0, 0, 0, 0.07);
+        }
+        [data-theme="dark"] summary.igo-hint-trigger:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .igo-arrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+        details.igo-hint-clean[open] .igo-arrow {
+            transform: rotate(90deg);
+        }
+        .igo-hint-content {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 2px solid #555;
+            background: rgba(0, 0, 0, 0.02);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        [data-theme="dark"] .igo-hint-content {
+            border-left-color: #888;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .pi-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .pi-badge-thcs {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thcs {
+            background: rgba(76, 175, 80, 0.15);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        .pi-badge-thpt {
+            background: rgba(21, 101, 192, 0.15);
+            color: #1565c0;
+            border: 1px solid rgba(21, 101, 192, 0.3);
+        }
+        [data-theme="dark"] .pi-badge-thpt {
+            background: rgba(33, 150, 243, 0.15);
+            color: #64b5f6;
+            border-color: rgba(33, 150, 243, 0.3);
+        }
+        .pi-author {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        [data-theme="dark"] .pi-author {
+            color: #aaa;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 10px 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] .nav-buttons {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content">
+        <header class="post-header">
+            <h1 class="post-title">Thách Thức Toán Học — Tạp Chí Pi (Tập 3 Số 3)</h1>
+            <p class="post-meta">Tháng 03/2019 • Các bài toán từ P271 đến P280</p>
+        </header>
+
+        <section class="post-intro">
+            <p>Chuyên mục <strong>Thách thức Toán học</strong> trên <em>Tạp chí Pi</em> Tập 3 Số 3 (Tháng 03/2019) giới thiệu 10 bài toán mới đánh số từ <strong>P271</strong> đến <strong>P280</strong>, gồm 4 bài cấp THCS và 6 bài cấp THPT.</p>
+            <p>Dưới mỗi bài toán là <strong>Gợi ý tư duy của SMP</strong> được biên soạn độc lập nhằm giúp bạn đọc tiếp cận hướng giải một cách tự nhiên và sáng tạo.</p>
+        </section>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+        <h2 style="color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 6px;">DÀNH CHO CẤP THCS</h2>
+
+        <!-- Bài P271 -->
+        <article class="pi-problem" id="p271" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P271</div>
+            <p><strong>Bài P271.</strong> Đường tròn $(\omega)$ đi qua các đỉnh $B$ và $C$ của tam giác $ABC$, tương ứng, cắt các cạnh $AB$ và $AC$ tại các điểm $C_1$ và $B_1$. Gọi $X$ là trung điểm cung $\overset{\frown}{B_1BC}$, và $Y$ là trung điểm cung $\overset{\frown}{BCC_1}$, của $(\omega)$. Hãy xác định góc giữa đường thẳng $XY$ và đường phân giác trong của góc $\angle CAB$.</p>
+            <p class="pi-author">— <em>A. Voidelevich (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tính chất tứ giác nội tiếp:</strong>
+                    Tứ giác $BCC_1B_1$ nội tiếp trong $(\omega)$. Do đó tam giác $AC_1B_1$ và tam giác $ACB$ đồng dạng ngược hướng.</p>
+                    <p><strong>Bước 2: Trung điểm cung và góc định hướng:</strong>
+                    $X$ là trung điểm cung $\overset{\frown}{B_1BC}$ và $Y$ là trung điểm cung $\overset{\frown}{BCC_1}$.
+                    Dây $XY$ tạo với các cạnh các góc liên quan đến nửa tổng số đo các cung.</p>
+                    <p><strong>Bước 3: Xác định góc:</strong>
+                    Sử dụng biến đổi góc nội tiếp để chỉ ra rằng đường thẳng $XY$ vuông góc với phân giác trong của góc $\angle CAB$, tức là góc giữa chúng bằng $90^\circ$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P272 -->
+        <article class="pi-problem" id="p272" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P272</div>
+            <p><strong>Bài P272.</strong> Cho $a$ và $b$ là các số nguyên sao cho với mọi số nguyên dương $m,n$, số $am^2 + bn^2$ là một số chính phương. Chứng minh rằng $ab = 0$.</p>
+            <p class="pi-author">— <em>Lưu Thanh Hà (Kiên Giang) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Cố định một biến:</strong>
+                    Cố định $n = 1$, ta có $f(m) = am^2 + b$ là số chính phương với mọi số nguyên dương $m$.
+                    Đồng thời $am^2 + b > 0$ khi $m$ đủ lớn, suy ra $a > 0$ hoặc $a = 0$.</p>
+                    <p><strong>Bước 2: Đánh giá khoảng cách giữa hai số chính phương:</strong>
+                    Nếu $a > 0$, khi $m$ đủ lớn, $(m\sqrt{a})^2 < am^2 + b < (m\sqrt{a} + 1)^2$ trừ khi $b = 0$.
+                    Thật vậy, sai phân cấp 2 của dãy chính phương chỉ ra rằng một tam thức bậc hai chỉ có thể nhận giá trị chính phương với mọi $m$ khi nó là bình phương của một nhị thức bậc nhất.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Nếu $a \ne 0$ thì bắt buộc $b = 0$. Tương tự nếu $b \ne 0$ thì $a = 0$. Do đó luôn có $ab = 0$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P273 -->
+        <article class="pi-problem" id="p273" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P273</div>
+            <p><strong>Bài P273.</strong> Cho $a,b,c$ là các số thực khác $\frac{1}{2}$, và thỏa mãn điều kiện:
+            $$(1-a)(1-b)(1-c) = abc.$$
+            Chứng minh rằng
+            $$\frac{1}{(2a-1)^2} + \frac{1}{(2b-1)^2} + \frac{1}{(2c-1)^2} \ge 2.$$</p>
+            <p class="pi-author">— <em>Nguyễn Việt Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Đổi biến đơn giản hóa:</strong>
+                    Đặt $x = 2a-1, y = 2b-1, z = 2c-1 \ne 0$. Khi đó $a = \frac{x+1}{2}, 1-a = \frac{1-x}{2}$.</p>
+                    <p><strong>Bước 2: Rút gọn giả thiết:</strong>
+                    $$(1-x)(1-y)(1-z) = (1+x)(1+y)(1+z) \iff x+y+z = -xyz.$$
+                    Chia cả hai vế cho $xyz \ne 0$:
+                    $$\frac{1}{xy} + \frac{1}{yz} + \frac{1}{zx} = -1.$$</p>
+                    <p><strong>Bước 3: Áp dụng hằng đẳng thức tổng bình phương:</strong>
+                    Đặt $u = \frac{1}{x}, v = \frac{1}{y}, w = \frac{1}{z}$, ta có $uv + vw + wu = -1$.
+                    Biểu thức cần chứng minh trở thành:
+                    $$u^2 + v^2 + w^2 = (u+v+w)^2 - 2(uv+vw+wu) = (u+v+w)^2 + 2 \ge 2.$$
+                    Bất đẳng thức được chứng minh hoàn tất.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P274 -->
+        <article class="pi-problem" id="p274" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thcs">THCS • Bài P274</div>
+            <p><strong>Bài P274.</strong> Cho bảng ô vuông kích thước $3 \times 3$ (bảng gồm ba hàng và ba cột). Ta gọi cạnh của mỗi ô vuông con của bảng là một <em>đoạn đơn vị</em>. Hỏi phải xóa đi ít nhất bao nhiêu đoạn đơn vị để ở phần còn lại của bảng không có một hình vuông nào?</p>
+            <p class="pi-author">— <em>Phạm Việt Hùng (Hà Nội)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Liệt kê các loại hình vuông:</strong>
+                    Bảng $3 \times 3$ gồm: 9 hình vuông $1 \times 1$, 4 hình vuông $2 \times 2$, và 1 hình vuông $3 \times 3$ (chưa kể các hình vuông có cạnh chéo).</p>
+                    <p><strong>Bước 2: Tìm cận dưới bằng tập hình vuông rời cạnh:</strong>
+                    Xét 5 hình vuông $1 \times 1$ gồm 4 ô góc và 1 ô tâm: đôi một không chung bất kỳ đoạn đơn vị nào!
+                    Để phá hủy 5 hình vuông này, bắt buộc phải xóa ít nhất 5 đoạn đơn vị.</p>
+                    <p><strong>Bước 3: Kiểm tra tính triệt tiêu:</strong>
+                    Xóa 5 đoạn đơn vị chưa đủ để phá hủy đồng thời các hình vuông $2 \times 2$ hoặc hình vuông nghiêng.
+                    Chứng minh số đoạn tối thiểu cần xóa là 6 và chỉ ra sơ đồ xóa 6 đoạn đơn vị làm sạch toàn bộ hình vuông trong bảng.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <h2 style="color: #1565c0; border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-top: 40px;">DÀNH CHO CẤP THPT</h2>
+
+        <!-- Bài P275 -->
+        <article class="pi-problem" id="p275" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P275</div>
+            <p><strong>Bài P275.</strong> Đường tròn nội tiếp tam giác $ABC$, tương ứng, tiếp xúc với các cạnh $AC$ và $BC$ tại các điểm $P$ và $Q$. Gọi $N$ và $M$, tương ứng, là trung điểm của $AC$ và $BC$. Gọi $X$ là giao điểm của $AM$ và $BP$; $Y$ là giao điểm của $BN$ và $AQ$. Chứng minh rằng, nếu $C,X,Y$ thẳng hàng thì $CX$ là phân giác trong của góc $\angle ACB$.</p>
+            <p class="pi-author">— <em>I. Gorodnin (CH Belarus)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Định lý Ceva cho $X$ và $Y$:</strong>
+                    Đường thẳng $CX$ cắt $AB$ tại $Z_1$, đường thẳng $CY$ cắt $AB$ tại $Z_2$.
+                    Áp dụng định lý Ceva cho tam giác $ABC$:
+                    - Với ba đường $AM, BP, CZ_1$: $\frac{Z_1 A}{Z_1 B} = \frac{PA}{CP} = \frac{p-a}{p-c}$.
+                    - Với ba đường $BN, AQ, CZ_2$: $\frac{Z_2 A}{Z_2 B} = \frac{QB}{CQ} = \frac{p-b}{p-c}$.</p>
+                    <p><strong>Bước 2: Điều kiện thẳng hàng:</strong>
+                    $C, X, Y$ thẳng hàng khi và chỉ khi $Z_1 \equiv Z_2 \iff \frac{p-a}{p-c} = \frac{p-b}{p-c} \iff a = b$.</p>
+                    <p><strong>Bước 3: Kết luận:</strong>
+                    Khi $a = b$, tam giác $ABC$ cân tại $C$. Trong tam giác cân tại $C$, đường trung tuyến $CZ_1$ xuất phát từ đỉnh cũng chính là đường phân giác trong của góc $\angle ACB$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P276 -->
+        <article class="pi-problem" id="p276" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P276</div>
+            <p><strong>Bài P276.</strong> Cho phương trình:
+            $$x^3 + x + \frac{1}{x} = 6.$$
+            a) Chứng minh rằng, phương trình đã cho có đúng hai nghiệm thực phân biệt; gọi là $\alpha, \beta$.
+            <br>b) Hãy tính số trị của biểu thức:
+            $$P = \alpha + \beta + \alpha\beta.$$</p>
+            <p class="pi-author">— <em>Trần Nam Dũng (Tp. Hồ Chí Minh)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phần a — Khảo sát số nghiệm:</strong>
+                    Nhân với $x \ne 0$: $f(x) = x^4 + x^2 - 6x + 1 = 0$.
+                    Đạo hàm $f'(x) = 4x^3 + 2x - 6 = 2(x-1)(2x^2+2x+3)$.
+                    Phương trình $f'(x) = 0$ có nghiệm duy nhất $x = 1$. Giá trị cực tiểu $f(1) = -3 < 0$. Vì $\lim_{x \to \pm\infty} f(x) = +\infty$, phương trình có đúng 2 nghiệm thực phân biệt $\alpha < 1 < \beta$.</p>
+                    <p><strong>Bước 2: Phần b — Phân tích Ferrari / hệ số bất định:</strong>
+                    Phân tích $x^4 + x^2 - 6x + 1 = (x^2 - sx + p)(x^2 + sx + q)$.
+                    Đồng nhất hệ số dẫn đến $s = \sqrt{3}$, $p = 2 - \sqrt{3}$ và $q = 2 + \sqrt{3}$.
+                    Tam thức bậc hai có nghiệm thực là $x^2 - \sqrt{3}x + (2 - \sqrt{3}) = 0$.</p>
+                    <p><strong>Bước 3: Tính giá trị biểu thức $P$:</strong>
+                    Theo Viète: $\alpha + \beta = \sqrt{3}$ và $\alpha\beta = 2 - \sqrt{3}$.
+                    Suy ra:
+                    $$P = \alpha + \beta + \alpha\beta = \sqrt{3} + (2 - \sqrt{3}) = 2.$$</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P277 -->
+        <article class="pi-problem" id="p277" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P277</div>
+            <p><strong>Bài P277.</strong> Cho đa thức $P(x)$ và cho các số thực $a_1, a_2, a_3, b_1, b_2, b_3$, thỏa mãn $a_1 a_2 a_3 \ne 0$. Chứng minh rằng, nếu với mọi số thực $x$, ta có
+            $$P(a_1 x + b_1) + P(a_2 x + b_2) = P(a_3 x + b_3),$$
+            thì $P(x)$ có ít nhất một nghiệm thực.</p>
+            <p class="pi-author">— <em>Lê Huy (Nam Định) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Bậc lẻ:</strong>
+                    Nếu $\deg P$ là số lẻ, theo tính chất liên tục của đa thức bậc lẻ trên $\mathbb{R}$, $P(x)$ luôn có ít nhất một nghiệm thực.</p>
+                    <p><strong>Bước 2: Bậc chẵn và giá trị cực tiểu:</strong>
+                    Nếu $\deg P$ là số chẵn, giả sử phản chứng $P(x)$ không có nghiệm thực. Khi đó $P(x)$ luôn cùng dấu (giả sử $P(x) > 0$).
+                    Do đó tồn tại giá trị nhỏ nhất $m = \min_{x \in \mathbb{R}} P(x) > 0$.</p>
+                    <p><strong>Bước 3: Tạo mâu thuẫn:</strong>
+                    Tại điểm $x_0$ mà $a_3 x_0 + b_3$ đạt cực tiểu, ta có:
+                    $$P(a_3 x_0 + b_3) = P(a_1 x_0 + b_1) + P(a_2 x_0 + b_2) \ge m + m = 2m.$$
+                    Lấy cực tiểu hai vế suy ra $m \ge 2m \iff m \le 0$, mâu thuẫn với $m > 0$. Vậy $P(x)$ luôn có nghiệm thực.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P278 -->
+        <article class="pi-problem" id="p278" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P278</div>
+            <p><strong>Bài P278.</strong> Tìm tất cả các hàm số $f: \mathbb{R} \to \mathbb{R}$ thỏa mãn điều kiện:
+            $$f(x f(y - x)) = f(y f(x)) - x^2,$$
+            với mọi $x,y \in \mathbb{R}$.</p>
+            <p class="pi-author">— <em>Trần Văn Trí (Bình Dương)</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Tìm giá trị tại 0:</strong>
+                    Thay $x = 0$: $f(0) = f(y f(0))$. Nếu $f(0) \ne 0$ thì $f$ là hàm hằng (loại do có số hạng $-x^2$). Vậy $f(0) = 0$.</p>
+                    <p><strong>Bước 2: Thay $y = x$:</strong>
+                    $f(0) = f(x f(x)) - x^2 \iff f(x f(x)) = x^2$.</p>
+                    <p><strong>Bước 3: Xác định dạng hàm số:</strong>
+                    Kết hợp các phép thế $y = 0$ và khai thác tính toàn ánh để chứng minh $f(x) = x$ hoặc $f(x) = -x$.
+                    Thử lại cả hai hàm số đều thỏa mãn phương trình đã cho.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P279 -->
+        <article class="pi-problem" id="p279" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P279</div>
+            <p><strong>Bài P279.</strong> Với mỗi số nguyên dương $n$, kí hiệu $S_n = 1! + 2! + \dots + n!$. Chứng minh rằng, tồn tại số nguyên dương $k$ sao cho $S_k$ có ít nhất một ước nguyên tố lớn hơn $3^{2019}$.</p>
+            <p class="pi-author">— <em>Trần Song An (Tp. Hồ Chí Minh) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Phản chứng và tính hữu hạn:</strong>
+                    Giả sử mọi ước nguyên tố của $S_k$ đều nhỏ hơn hoặc bằng $M = 3^{2019}$.
+                    Gọi tập các số nguyên tố $\le M$ là $\{p_1, p_2, \dots, p_r\}$.</p>
+                    <p><strong>Bước 2: Tính dừng của dãy số dư:</strong>
+                    Với mỗi số nguyên tố $p \le M$, với mọi $n \ge p$ ta có $n! \ \vdots \ p$, do đó $S_n \equiv S_{p-1} \pmod p$ không đổi khi $n \ge p$.</p>
+                    <p><strong>Bước 3: So sánh tốc độ tăng:</strong>
+                    Chọn $k$ đủ lớn, giá trị $S_k$ tăng nhanh hơn tích các lũy thừa của các ước nguyên tố bị chặn trong tập hữu hạn, tạo ra mâu thuẫn và khẳng định tồn tại ước nguyên tố lớn hơn $3^{2019}$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Bài P280 -->
+        <article class="pi-problem" id="p280" style="margin-bottom: 30px;">
+            <div class="pi-badge pi-badge-thpt">THPT • Bài P280</div>
+            <p><strong>Bài P280.</strong> Có một hội gồm $n$ cặp vợ chồng ($n \ge 3$) đôi một quen biết lẫn nhau. Hàng năm, vào ngày 8/3, mỗi ông chồng đều tặng một số bông hồng (ít nhất là một bông) cho mỗi bà vợ trong hội (kể cả vợ mình). Một bà vợ sẽ cảm thấy bực mình, nếu số bông hồng mà bà ấy được chồng mình tặng ít hơn tổng số bông hồng mà ông ấy đã tặng $n-1$ bà vợ khác trong hội.
+            <br>Sau ngày 8/3 năm nay, người ta thấy rằng, có thể phân chia tất cả $n$ ông chồng thành hai nhóm, sao cho với mỗi bà vợ, tổng số bông hồng mà bà ấy được các ông chồng thuộc nhóm này tặng đúng bằng tổng số bông hồng mà bà ấy được các ông chồng thuộc nhóm kia tặng. Chứng minh rằng, trong ngày 8/3 năm nay, đã có ít nhất một bà vợ trong hội cảm thấy bực mình.</p>
+            <p class="pi-author">— <em>Hà Thanh (Cần Thơ) st.</em></p>
+
+            <details class="igo-hint-clean">
+                <summary class="igo-hint-trigger"><span class="igo-arrow">▶</span> Gợi ý của SMP</summary>
+                <div class="igo-hint-content">
+                    <p><strong>Bước 1: Mô hình hóa đại số:</strong>
+                    Gọi $a_{ij} \ge 1$ là số hoa ông $i$ tặng bà $j$.
+                    Bà vợ $i$ không bực mình khi và chỉ khi: $a_{ii} \ge \sum_{j \ne i} a_{ij}$.</p>
+                    <p><strong>Bước 2: Giả sử phản chứng:</strong>
+                    Giả sử không có bà vợ nào bực mình, tức là mọi $i \in \{1, \dots, n\}$ đều thỏa mãn bất đẳng thức trội đường chéo trên.</p>
+                    <p><strong>Bước 3: Khai thác điều kiện cân bằng giữa hai nhóm:</strong>
+                    Tập các ông chồng chia thành hai nhóm $G_1$ và $G_2$.
+                    Cộng các số hoa theo từng nhóm và dùng bất đẳng thức giữa phần tử đường chéo và phần tử ngoài đường chéo để suy ra điều vô lý do $a_{ij} \ge 1$.</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 6px;"><em>Tham khảo lời giải chi tiết trên Tạp chí Pi Tập 3 Số 5.</em></p>
+                </div>
+            </details>
+        </article>
+
+        <!-- Navigation buttons -->
+        <div class="nav-buttons">
+            <a href="pi-tap-3-so-2.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">← Tập 3 Số 2</a>
+            <a href="thach-thuc-toan-hoc-tap-chi-pi-2017-2024.html" style="text-decoration: none; color: #888;">Mục lục chuyên mục</a>
+            <a href="pi-tap-3-so-4.html" style="text-decoration: none; color: #1565c0; font-weight: bold;">Tập 3 Số 4 →</a>
+        </div>
+    </div>
+</body>
+</html>
