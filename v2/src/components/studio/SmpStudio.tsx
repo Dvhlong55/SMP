@@ -2508,8 +2508,87 @@ export default function SmpStudio() {
 
               {modeTab === 'math' && (
                 <>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức LaTeX" onClick={() => setTool('math')}><span style={{ fontWeight: 700 }}>fx</span></button>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'theorem' ? 'active' : ''}`} title="Hộp Định lý / Bài toán" onClick={() => setTool('theorem')}><Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={15} /></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức LaTeX" onClick={() => { setTool('math'); setDiFlyout(null); }}><span style={{ fontWeight: 700 }}>fx</span></button>
+                  <div className="studio-di-anchor">
+                    <button
+                      type="button"
+                      className={`studio-btn studio-icon-btn ${tool === 'theorem' ? 'active' : ''}`}
+                      title="Hộp học thuật (Bài toán / Bổ đề / Định lý / Lời giải)"
+                      onClick={() => setDiFlyout((f) => (f === 'math-box' ? null : 'math-box'))}
+                    >
+                      <Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={15} />
+                    </button>
+                    {diFlyout === 'math-box' && (
+                      <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
+                        <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Chèn khối LaTeX</div>
+                        {([
+                          { k: 'problem', label: 'Bài toán' },
+                          { k: 'lemma', label: 'Bổ đề' },
+                          { k: 'theorem', label: 'Định lý' },
+                          { k: 'solution', label: 'Lời giải' },
+                        ] as const).map((bx) => (
+                          <button
+                            key={bx.k}
+                            type="button"
+                            className="studio-geo-dd-item"
+                            style={{ justifyContent: 'flex-start', gap: 8 }}
+                            onClick={() => {
+                              const id = uid('math');
+                              commitScene((prev) => ({
+                                ...prev,
+                                mathBlocks: [
+                                  ...prev.mathBlocks,
+                                  {
+                                    id,
+                                    x: Math.max(40, (stageRef.current?.clientWidth || 600) / 2 - camera.x - 160),
+                                    y: Math.max(40, 120 - camera.y + prev.mathBlocks.length * 24),
+                                    width: 340,
+                                    latex: '',
+                                    fontSize: 18,
+                                    color,
+                                    boxKind: bx.k,
+                                  },
+                                ],
+                              }));
+                              setSelectedMathId(id);
+                              setDiFlyout(null);
+                            }}
+                          >
+                            <Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={13} />
+                            <span>{bx.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="studio-di-anchor">
+                    <button
+                      type="button"
+                      className="studio-btn studio-icon-btn"
+                      title="Chèn nhanh ký hiệu Olympiad"
+                      onClick={() => setDiFlyout((f) => (f === 'math-snip' ? null : 'math-snip'))}
+                    >
+                      <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Ω</span>
+                    </button>
+                    {diFlyout === 'math-snip' && (
+                      <div className="studio-di-flyout" style={{ minWidth: 210 }} onClick={(e) => e.stopPropagation()}>
+                        <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Ký hiệu nhanh</div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '2px 4px' }}>
+                          {OLYMPIAD_SNIPPETS.map((sn) => (
+                            <button
+                              key={sn.label}
+                              type="button"
+                              className="studio-btn"
+                              style={{ height: 26, padding: '0 8px', fontSize: '0.74rem' }}
+                              onClick={() => { insertSnippet(sn.insert); setDiFlyout(null); }}
+                            >
+                              {sn.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </>
               )}
 
