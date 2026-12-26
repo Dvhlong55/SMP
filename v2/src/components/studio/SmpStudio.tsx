@@ -337,6 +337,7 @@ export default function SmpStudio() {
   const staticCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const bgImgRef = useRef<{ url: string; img: HTMLImageElement } | null>(null);
+  const pageImgCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
 
   const historyRef = useRef(new StudioHistory(80));
   const [historyTick, setHistoryTick] = useState(0);
@@ -596,10 +597,12 @@ export default function SmpStudio() {
       const stage = stageRef.current;
       if (!stage) return { ...cam, zoom };
       const { w: sheetW, h: sheetH } = getSheetSize(mode);
+      const numPages = Math.max(1, doc.pages?.length || 1);
+      const totalH = numPages * sheetH + (numPages - 1) * 28;
       const vw = stage.clientWidth;
       const vh = stage.clientHeight;
       const scaledW = sheetW * zoom;
-      const scaledH = sheetH * zoom;
+      const scaledH = totalH * zoom;
       const margin = 48;
       let x = cam.x;
       let y = cam.y;
@@ -615,7 +618,7 @@ export default function SmpStudio() {
       }
       return { x, y, zoom };
     },
-    [doc.pageMode, getSheetSize]
+    [doc.pageMode, doc.pages?.length, getSheetSize]
   );
 
   const getCenteredCamera = useCallback(
@@ -705,33 +708,42 @@ export default function SmpStudio() {
       sheetH = 630;
     }
 
-    if (doc.pageMode !== 'infinite') {
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.16)';
-      ctx.shadowBlur = 22;
-      ctx.shadowOffsetY = 6;
-      ctx.fillStyle = bgPaper;
-      ctx.fillRect(0, 0, sheetW, sheetH);
-      ctx.restore();
-      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
-      ctx.lineWidth = 1 / camera.zoom;
-      ctx.strokeRect(0, 0, sheetW, sheetH);
-      // Clip all ink, grid, diagrams & geometry strictly inside paper sheet
-      ctx.beginPath();
-      ctx.rect(0, 0, sheetW, sheetH);
-      ctx.clip();
-    }
+    const PAGE_GAP = 28;
+    const numPages = Math.max(1, doc.pages?.length || 1);
+    const totalH = numPages * sheetH + (numPages - 1) * PAGE_GAP;
 
-    if (doc.bgImageDataUrl && doc.pageMode !== 'infinite') {
-      if (!bgImgRef.current || bgImgRef.current.url !== doc.bgImageDataUrl) {
-        const im = new Image();
-        im.onload = () => renderStaticCanvas();
-        im.src = doc.bgImageDataUrl;
-        bgImgRef.current = { url: doc.bgImageDataUrl, img: im };
+    if (doc.pageMode !== 'infinite') {
+      for (let pi = 0; pi < numPages; pi++) {
+        const py = pi * (sheetH + PAGE_GAP);
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.16)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 6;
+        ctx.fillStyle = bgPaper;
+        ctx.fillRect(0, py, sheetW, sheetH);
+        ctx.restore();
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+        ctx.lineWidth = 1 / camera.zoom;
+        ctx.strokeRect(0, py, sheetW, sheetH);
+
+        const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
+        if (pageBg) {
+          let im = pageImgCacheRef.current.get(pageBg);
+          if (!im) {
+            im = new Image();
+            im.onload = () => renderStaticCanvas();
+            im.src = pageBg;
+            pageImgCacheRef.current.set(pageBg, im);
+          }
+          if (im.complete && im.naturalWidth > 0) {
+            ctx.drawImage(im, 0, py, sheetW, sheetH);
+          }
+        }
       }
-      if (bgImgRef.current.img.complete && bgImgRef.current.img.naturalWidth > 0) {
-        ctx.drawImage(bgImgRef.current.img, 0, 0, sheetW, sheetH);
-      }
+      // Clip all ink, grid, diagrams & geometry inside the continuous multi-page stack
+      ctx.beginPath();
+      ctx.rect(0, 0, sheetW, totalH);
+      ctx.clip();
     }
 
     // Layer 0: Paper Grid / Ruled / Dot / Oxy
@@ -739,7 +751,7 @@ export default function SmpStudio() {
     const minX = doc.pageMode === 'infinite' ? Math.floor(-camera.x / camera.zoom / step) * step - step : 0;
     const maxX = doc.pageMode === 'infinite' ? Math.ceil((w - camera.x) / camera.zoom / step) * step + step : sheetW;
     const minY = doc.pageMode === 'infinite' ? Math.floor(-camera.y / camera.zoom / step) * step - step : 0;
-    const maxY = doc.pageMode === 'infinite' ? Math.ceil((h - camera.y) / camera.zoom / step) * step + step : sheetH;
+    const maxY = doc.pageMode === 'infinite' ? Math.ceil((h - camera.y) / camera.zoom / step) * step + step : totalH;
 
     if (doc.paperStyle === 'dot') {
       ctx.fillStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.18)';
@@ -857,8 +869,10 @@ export default function SmpStudio() {
 
     if (doc.pageMode !== 'infinite') {
       const { w: sheetW, h: sheetH } = getSheetSize(doc.pageMode);
+      const numPages = Math.max(1, doc.pages?.length || 1);
+      const totalH = numPages * sheetH + (numPages - 1) * 28;
       ctx.beginPath();
-      ctx.rect(0, 0, sheetW, sheetH);
+      ctx.rect(0, 0, sheetW, totalH);
       ctx.clip();
     }
 
