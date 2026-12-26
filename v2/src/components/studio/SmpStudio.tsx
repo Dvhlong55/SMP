@@ -786,57 +786,8 @@ export default function SmpStudio() {
 
     const isDark = document.body.classList.contains('dark-mode');
     if (activeStrokeRef.current) {
-      const s = activeStrokeRef.current;
-      // Fast O(1)-style Incremental Live Stroke while dragging;
-      // perfect-freehand runs once on pointerup for calligraphic finish!
-      if (s.snapped) {
-        renderInkStroke(ctx, s, isDark);
-      } else if (s.points.length >= 2) {
-        ctx.save();
-        ctx.strokeStyle = s.color;
-        ctx.globalAlpha = s.tool === 'highlighter' ? 0.34 : 1;
-        ctx.globalCompositeOperation = s.tool === 'highlighter' ? (isDark ? 'screen' : 'multiply') : 'source-over';
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        const baseW = s.tool === 'highlighter' ? s.size * 3.5 : Math.max(1.2, s.size * 0.78);
-        const pts = s.points;
-        for (let i = 1; i < pts.length; i++) {
-          const p0 = pts[i - 1];
-          const p1 = pts[i];
-          const pr = p1.pressure || 0.5;
-          ctx.lineWidth =
-            s.tool === 'fountain'
-              ? Math.max(0.8, baseW * (0.45 + pr * 0.95))
-              : s.tool === 'ballpoint'
-              ? Math.max(0.9, baseW * (0.82 + pr * 0.36))
-              : baseW;
-          ctx.beginPath();
-          if (i === 1) {
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-          } else {
-            const pm = pts[i - 2];
-            const mx0 = (pm.x + p0.x) * 0.5;
-            const my0 = (pm.y + p0.y) * 0.5;
-            const mx1 = (p0.x + p1.x) * 0.5;
-            const my1 = (p0.y + p1.y) * 0.5;
-            ctx.moveTo(mx0, my0);
-            ctx.quadraticCurveTo(p0.x, p0.y, mx1, my1);
-          }
-          ctx.stroke();
-        }
-        // Predicted nib bridge for ultra-low-latency Apple Pencil feel
-        const pred = predictedPtRef.current;
-        if (pred) {
-          const last = pts[pts.length - 1];
-          ctx.lineWidth = baseW * 0.9;
-          ctx.beginPath();
-          ctx.moveTo(last.x, last.y);
-          ctx.lineTo(pred.x, pred.y);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
+      // Unified renderer: exact same stroke geometry while drawing & after pen lift (zero jump!)
+      renderInkStroke(ctx, activeStrokeRef.current, isDark);
     }
 
     if (activeDiagramRef.current) {
@@ -1103,15 +1054,21 @@ export default function SmpStudio() {
     if (e.pointerType === 'pen' && !applePencilOnly) {
       setApplePencilOnly(true);
     }
-    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // Auto-close any open Dynamic Island flyouts when touching the paper
+    if (showDiPillars) setShowDiPillars(false);
+    if (diFlyout) setDiFlyout(null);
 
-    // 2-finger pinch zoom start
-    if (activePointersRef.current.size === 2) {
+    // Track ONLY touch pointers for pinch-zoom so palm touch NEVER cancels an active Apple Pencil stroke!
+    if (e.pointerType === 'touch') {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    // 2-finger pinch zoom start (ONLY when NOT actively writing with Apple Pencil)
+    if (!activeStrokeRef.current && e.pointerType === 'touch' && activePointersRef.current.size === 2) {
       const pts = Array.from(activePointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
       pinchStartRef.current = { dist, mid, cam: { ...camera } };
-      activeStrokeRef.current = null;
       return;
     }
 
