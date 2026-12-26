@@ -1795,14 +1795,25 @@ export default function SmpStudio() {
       if (hitDiagram) setSelectedDiagramId(hitDiagram.id);
       lassoPolyRef.current = [];
       renderActiveLayer();
-      if (selectedIds.length > 0) {
+      if (selectedIds.length > 0 || selectedGeo.length > 0) {
         setLassoStrokeIds(selectedIds);
         const rect = stageRef.current?.getBoundingClientRect();
-        const b = getStrokesBounds(doc.strokes.filter((s) => selectedIds.includes(s.id)));
-        if (b && rect) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        if (selectedIds.length > 0) {
+          const b = getStrokesBounds(doc.strokes.filter((s) => selectedIds.includes(s.id)));
+          if (b) { minX = Math.min(minX, b.minX); minY = Math.min(minY, b.minY); maxX = Math.max(maxX, b.maxX); maxY = Math.max(maxY, b.maxY); }
+        }
+        for (const gid of selectedGeo) {
+          const g = evaluatedGeo.get(gid);
+          if (g?.kind === 'point') {
+            minX = Math.min(minX, g.x - 16); minY = Math.min(minY, g.y - 16);
+            maxX = Math.max(maxX, g.x + 16); maxY = Math.max(maxY, g.y + 16);
+          }
+        }
+        if (Number.isFinite(minX) && rect) {
           setLassoPillPos({
-            x: Math.max(16, Math.min(rect.width - 260, b.minX * camera.zoom + camera.x)),
-            y: Math.max(12, b.minY * camera.zoom + camera.y - 48),
+            x: Math.max(16, Math.min(rect.width - 260, minX * camera.zoom + camera.x)),
+            y: Math.max(12, minY * camera.zoom + camera.y - 48),
           });
         }
       }
