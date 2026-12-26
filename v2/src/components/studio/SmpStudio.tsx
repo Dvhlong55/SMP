@@ -1979,6 +1979,50 @@ export default function SmpStudio() {
     reader.readAsText(file);
   };
 
+  const handleImportPdf = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = '';
+    try {
+      window.smpToast?.('Đang tách trang PDF...', 'info');
+      const pdfjs = await import('pdfjs-dist');
+      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      const baseName = file.name.replace(/\.pdf$/i, '') || 'PDF';
+      let firstDoc: StudioDocument | null = null;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const vp = page.getViewport({ scale: 1.5 });
+        const cv = document.createElement('canvas');
+        cv.width = vp.width;
+        cv.height = vp.height;
+        const cctx = cv.getContext('2d');
+        if (!cctx) continue;
+        await page.render({ canvas: cv, canvasContext: cctx, viewport: vp }).promise;
+        const pageDoc = createEmptyDocument(`${baseName} — Trang ${i}`);
+        pageDoc.folder = baseName;
+        pageDoc.paperStyle = 'blank';
+        pageDoc.bgImageDataUrl = cv.toDataURL('image/jpeg', 0.88);
+        await saveDocument(pageDoc);
+        if (!firstDoc) firstDoc = pageDoc;
+      }
+      if (!folders.includes(baseName)) saveFolders([...folders, baseName]);
+      setOpenFolders((prev) => ({ ...prev, [baseName]: true }));
+      setNotebooks(await listDocuments());
+      if (firstDoc) {
+        invalidateStrokeCache();
+        historyRef.current.clear();
+        setDoc(firstDoc);
+        setShowNotebooksModal(false);
+      }
+      window.smpToast?.(`Đã nhập ${pdf.numPages} trang PDF vào thư mục "${baseName}"!`, 'success');
+    } catch (err) {
+      console.warn('[SMP Studio] PDF import error:', err);
+      window.smpToast?.('Không thể đọc file PDF này.', 'error');
+    }
+  };
+
   return (
     <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
       {/* 1. TOP COMPACT TOOLBAR */}
@@ -3099,6 +3143,10 @@ export default function SmpStudio() {
                 >
                   <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" size={14} />
                 </button>
+                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập PDF làm nền giấy">
+                  <span style={{ fontSize: '0.62rem', fontWeight: 700 }}>PDF</span>
+                  <input type="file" accept=".pdf,application/pdf" style={{ display: 'none' }} onChange={handleImportPdf} />
+                </label>
                 <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập .smpnote">
                   <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" size={14} />
                   <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
