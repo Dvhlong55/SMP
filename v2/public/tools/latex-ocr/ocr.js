@@ -5,9 +5,9 @@
 (function() {
     'use strict';
 
-    // Xác định Backend API URL linh hoạt theo môi trường
+    // Xác định Backend API URL linh hoạt theo môi trường (local dùng Vite proxy /api -> Render)
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const API_BASE = window.API_BASE_URL || (isLocal ? 'http://localhost:8000' : 'https://smp-backend-kcwn.onrender.com');
+    const API_BASE = window.API_BASE_URL || (isLocal ? '' : 'https://smp-backend-kcwn.onrender.com');
 
     // Các biến trạng thái
     let currentBase64 = null;
@@ -231,13 +231,17 @@
         ocrStatus.innerHTML = '<span class="status-dot"></span>Đang xử lý...';
 
         try {
+            const token = localStorage.getItem('smp_access_token');
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+
             const payload = JSON.stringify({
                 image: currentBase64,
                 mime_type: currentMimeType
             });
             let response = await fetch(`${API_BASE}/api/tools/ocr`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: payload
             });
 
@@ -247,9 +251,13 @@
                 await new Promise(r => setTimeout(r, 2500));
                 response = await fetch(`${API_BASE}/api/tools/ocr`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers,
                     body: payload
                 });
+            }
+
+            if (response.status === 401) {
+                throw new Error('Vui lòng <a href="/auth" style="color:var(--accent-cyan);text-decoration:underline;">đăng nhập tài khoản SMP</a> để sử dụng LaTeX-OCR.');
             }
 
             if (!response.ok) {
