@@ -42,6 +42,60 @@ const TOPIC_FILTERS = [
   { id: 'khac', label: 'Khác' },
 ];
 
+const TAG_LABELS: Record<string, string> = {
+  thcs: 'THCS',
+  thpt: 'THPT',
+  vmo: 'VMO',
+  'so-hoc': 'Số Học',
+  'hinh-hoc': 'Hình Học',
+  'dai-so': 'Đại Số',
+  'to-hop': 'Tổ Hợp',
+  'da-thuc': 'Đa Thức',
+  'day-so': 'Dãy Số',
+  'giai-tich': 'Giải Tích',
+  'bat-dang-thuc': 'Bất Đẳng Thức',
+  'phuong-trinh-ham': 'Phương Trình Hàm',
+  khac: 'Khác',
+};
+
+function normalizeTagSlug(s: string): string {
+  return s
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function parseThreadTags(t: ThreadItem): { tags: string[]; cleanContent: string } {
+  const raw = t.content || '';
+  const m = raw.match(/^\s*\[TAGS:\s*([^\]]+)\]\s*/i);
+  const found: string[] = [];
+  let cleanContent = raw;
+  if (m) {
+    cleanContent = raw.slice(m[0].length);
+    m[1].split(',').forEach((part) => {
+      const slug = normalizeTagSlug(part);
+      if (slug && !found.includes(slug)) found.push(slug);
+    });
+  }
+  if (t.category) {
+    const slug = normalizeTagSlug(t.category);
+    if (slug && !found.includes(slug)) found.push(slug);
+  }
+  if (t.topic) {
+    const slug = normalizeTagSlug(t.topic);
+    if (slug && !found.includes(slug)) found.push(slug);
+  }
+  return { tags: found, cleanContent };
+}
+
+function formatTagLabel(slug: string): string {
+  return TAG_LABELS[slug] || slug.toUpperCase();
+}
+
 export default function ForumIsland() {
   const [threads, setThreads] = useState<ThreadItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -134,10 +188,12 @@ export default function ForumIsland() {
     if (!tk) { setStatusMsg('Vui lòng đăng nhập tại trang Hồ sơ để tạo chủ đề mới.'); return; }
     if (!newTitle.trim() || !newContent.trim()) return;
     try {
+      const topicSlug = normalizeTagSlug(newTopic);
+      const taggedContent = `[TAGS: ${newLevel}, ${topicSlug}]\n\n${newContent.trim()}`;
       const res = await fetch(`${API_BASE}/api/forum/threads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
-        body: JSON.stringify({ title: newTitle.trim(), content: newContent.trim(), category: newLevel, topic: newTopic }),
+        body: JSON.stringify({ title: newTitle.trim(), content: taggedContent, category: newLevel, topic: newTopic }),
       });
       if (!res.ok) throw new Error();
       setShowCreate(false);
@@ -214,9 +270,10 @@ export default function ForumIsland() {
   };
 
   const filtered = threads.filter((t) => {
+    const { tags } = parseThreadTags(t);
     if (level === 'unanswered' && (t.reply_count || 0) > 0) return false;
-    if (level !== 'all' && level !== 'unanswered' && !(t.category || '').toLowerCase().includes(level)) return false;
-    if (topic && !(t.topic || t.category || '').toLowerCase().includes(topic)) return false;
+    if (level !== 'all' && level !== 'unanswered' && !tags.includes(level)) return false;
+    if (topic && !tags.includes(topic)) return false;
     if (query.trim() && !(t.title || '').toLowerCase().includes(query.trim().toLowerCase())) return false;
     return true;
   });
@@ -302,6 +359,7 @@ export default function ForumIsland() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {filtered.map((t) => {
               const isAct = activeThread?.id === t.id;
+              const { tags } = parseThreadTags(t);
               return (
                 <button
                   key={t.id}
@@ -315,11 +373,20 @@ export default function ForumIsland() {
                   }}
                 >
                   <div className="thread-item-title">{t.title}</div>
-                  <div className="thread-item-meta">
+                  <div className="thread-item-meta" style={{ marginBottom: tags.length ? 8 : 0 }}>
                     <span>@{t.author_username || 'Ẩn danh'}</span>
+                    {typeof t.views === 'number' && <span>{t.views} xem</span>}
                     <span>{t.reply_count ?? 0} cmt</span>
-                    {t.category && <span>{t.category}</span>}
                   </div>
+                  {tags.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {tags.slice(0, 3).map((tg) => (
+                        <span key={tg} style={{ fontSize: '0.7rem', padding: '2px 7px', borderRadius: 5, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
+                          {formatTagLabel(tg)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </button>
               );
             })}
@@ -327,25 +394,22 @@ export default function ForumIsland() {
         )}
       </div>
 
-      {/* RIGHT COLUMN: Active Thread Detail + KaTeX + Replies */}
-      {activeThread && (
+      {/* RIGHT COLUMN: Active Thread Detail + MathJax + Replies */}
+      {activeThread && (() => {
+        const parsedActive = parseThreadTags(activeThread);
+        return (
         <div style={{ minWidth: 0 }}>
           <div className="card" style={{ borderLeft: '3px solid var(--accent-gold)', marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
               <div>
                 <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.38rem', margin: 0 }}>{activeThread.title}</h2>
-                {(activeThread.category || activeThread.topic) && (
+                {parsedActive.tags.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                    {activeThread.category && (
-                      <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
-                        {activeThread.category}
+                    {parsedActive.tags.map((tg) => (
+                      <span key={tg} style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
+                        {formatTagLabel(tg)}
                       </span>
-                    )}
-                    {activeThread.topic && activeThread.topic !== activeThread.category && (
-                      <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-light)', color: 'var(--text-muted)', background: 'var(--main-bg)' }}>
-                        {activeThread.topic}
-                      </span>
-                    )}
+                    ))}
                   </div>
                 )}
               </div>
@@ -368,7 +432,7 @@ export default function ForumIsland() {
             <div
               className="post-content"
               style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: '1.12rem', lineHeight: 1.85 }}
-              dangerouslySetInnerHTML={{ __html: renderMathAndLinks(activeThread.content || '') }}
+              dangerouslySetInnerHTML={{ __html: renderMathAndLinks(parsedActive.cleanContent) }}
             />
           </div>
 
@@ -465,7 +529,8 @@ export default function ForumIsland() {
             </button>
           </form>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
