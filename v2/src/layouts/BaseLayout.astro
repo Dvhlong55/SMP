@@ -73,7 +73,7 @@ try {
         };
       }
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" transition:persist="smp-mathjax-script"></script>
     <link rel="stylesheet" href="/core/css/shared.css" />
     {extraCss.map((href) => <link rel="stylesheet" href={href} />)}
 
@@ -483,9 +483,29 @@ try {
               ready.then(function () {
                 requestAnimationFrame(function () {
                   var mainEl = document.querySelector('main');
+                  // Ensure MathJax's LIVE CHTML stylesheet is connected to document.head after View Transition swap
+                  try {
+                    if (typeof window.MathJax.chtmlStylesheet === 'function') {
+                      var sheet = window.MathJax.chtmlStylesheet();
+                      if (sheet && !sheet.isConnected) {
+                        var oldClone = document.head.querySelector('style#MJX-CHTML-styles');
+                        if (oldClone && oldClone !== sheet) oldClone.remove();
+                        document.head.appendChild(sheet);
+                      }
+                    }
+                  } catch (e) {}
                   if (typeof window.MathJax.texReset === 'function') window.MathJax.texReset();
-                  if (typeof window.MathJax.typesetClear === 'function') window.MathJax.typesetClear();
-                  window.MathJax.typesetPromise(mainEl ? [mainEl] : undefined).catch(function () {});
+                  if (typeof window.MathJax.typesetClear === 'function') {
+                    window.MathJax.typesetClear(mainEl ? [mainEl] : undefined);
+                  }
+                  window.MathJax.typesetPromise(mainEl ? [mainEl] : undefined).then(function () {
+                    try {
+                      if (typeof window.MathJax.chtmlStylesheet === 'function') {
+                        var s2 = window.MathJax.chtmlStylesheet();
+                        if (s2 && !s2.isConnected) document.head.appendChild(s2);
+                      }
+                    } catch (e) {}
+                  }).catch(function () {});
                 });
               }).catch(function () {});
               return true;
@@ -504,9 +524,14 @@ try {
 
         syncActiveNav();
         typesetMathNow();
+        document.addEventListener('astro:after-swap', function () {
+          syncActiveNav();
+          typesetMathNow();
+        });
         document.addEventListener('astro:page-load', function () {
           syncActiveNav();
           typesetMathNow();
+          setTimeout(typesetMathNow, 150);
         });
 
         var lastY = window.scrollY || 0, ticking = false;
