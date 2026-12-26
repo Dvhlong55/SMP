@@ -31,8 +31,11 @@ import {
   createEmptyDocument,
   deleteDocument,
   listDocuments,
+  listTrashDocuments,
   loadDocument,
+  restoreDocument,
   saveDocument,
+  softDeleteDocument,
   StudioHistory,
 } from './storage';
 import type {
@@ -224,6 +227,8 @@ const MathBlockCard: React.FC<{
 export default function SmpStudio() {
   const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ tay SMP Studio'));
   const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
+  const [trashNotebooks, setTrashNotebooks] = useState<StudioMeta[]>([]);
+  const [showTrashTab, setShowTrashTab] = useState(false);
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
@@ -257,7 +262,9 @@ export default function SmpStudio() {
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
   const [showNotebooksModal, setShowNotebooksModal] = useState(false);
-  const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving'>('saved');
+  const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
+  const docRef = useRef(doc);
+  docRef.current = doc;
 
   // Refs for 120Hz zero-re-render active drawing & multi-touch camera
   const shellRef = useRef<HTMLDivElement | null>(null);
@@ -286,12 +293,13 @@ export default function SmpStudio() {
 
   const evaluatedGeo = useMemo(() => evaluateGeoScene(doc.geoObjects), [doc.geoObjects]);
 
-  // ── Load initial notebook from IndexedDB ──
+  // ── Load initial notebook & trash from IndexedDB ──
   useEffect(() => {
     let mounted = true;
-    listDocuments().then(async (list) => {
+    Promise.all([listDocuments(), listTrashDocuments()]).then(async ([list, trash]) => {
       if (!mounted) return;
       setNotebooks(list);
+      setTrashNotebooks(trash);
       if (list.length > 0) {
         const latest = await loadDocument(list[0].id);
         if (latest && mounted) {
@@ -299,7 +307,11 @@ export default function SmpStudio() {
           setDoc(latest);
         }
       } else {
-        await saveDocument(doc);
+        const res = await saveDocument(docRef.current);
+        if (!res.ok && mounted) {
+          setSaveIndicator('error');
+          window.smpToast?.(res.error || 'Lỗi lưu dữ liệu.', 'error');
+        }
         const refreshed = await listDocuments();
         if (mounted) setNotebooks(refreshed);
       }
@@ -309,17 +321,31 @@ export default function SmpStudio() {
     };
   }, []);
 
-  // ── Debounced Local-First Auto-Save to IndexedDB ──
+  // ── Debounced Local-First Auto-Save + Error Toast + Pagehide Flush ──
   useEffect(() => {
     setSaveIndicator('saving');
     const timer = window.setTimeout(async () => {
-      await saveDocument(doc);
+      const res = await saveDocument(doc);
+      if (!res.ok) {
+        setSaveIndicator('error');
+        window.smpToast?.(res.error || 'Lỗi lưu dữ liệu.', 'error');
+        return;
+      }
       setSaveIndicator('saved');
-      const list = await listDocuments();
+      const [list, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
       setNotebooks(list);
+      setTrashNotebooks(trash);
     }, 380);
     return () => window.clearTimeout(timer);
   }, [doc]);
+
+  useEffect(() => {
+    const flush = () => {
+      void saveDocument(docRef.current);
+    };
+    window.addEventListener('pagehide', flush);
+    return () => window.removeEventListener('pagehide', flush);
+  }, []);
 
   // ── Sync SMP ToolLayout Focus Button & Body Zen Class ──
   useEffect(() => {
@@ -423,6 +449,68 @@ export default function SmpStudio() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleUndo, handleRedo, isZen, toggleFullscreenZen, selectedDiagramId, lassoStrokeIds, commitScene]);
 
+  // ── Paper Bounds, Centering & Viewport Clamping ──
+  const getSheetSize = useCallback((mode: PageMode): { w: number; h: number } => {
+    if (mode === 'a4') return { w: 840, h: 1188 };
+    if (mode === 'beamer') return { w: 1120, h: 630 };
+    return { w: 0, h: 0 };
+  }, []);
+
+  const clampCamera = useCallback(
+    (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
+      const zoom = Math.max(0.25, Math.min(5, cam.zoom));
+      if (mode === 'infinite') return { ...cam, zoom };
+      const stage = stageRef.current;
+      if (!stage) return { ...cam, zoom };
+      const { w: sheetW, h: sheetH } = getSheetSize(mode);
+      const vw = stage.clientWidth;
+      const vh = stage.clientHeight;
+      const scaledW = sheetW * zoom;
+      const scaledH = sheetH * zoom;
+      const margin = 48;
+      let x = cam.x;
+      let y = cam.y;
+      if (scaledW + margin * 2 <= vw) {
+        x = (vw - scaledW) / 2;
+      } else {
+        x = Math.min(margin, Math.max(vw - scaledW - margin, x));
+      }
+      if (scaledH + margin * 2 <= vh) {
+        y = (vh - scaledH) / 2;
+      } else {
+        y = Math.min(margin, Math.max(vh - scaledH - margin, y));
+      }
+      return { x, y, zoom };
+    },
+    [doc.pageMode, getSheetSize]
+  );
+
+  const getCenteredCamera = useCallback(
+    (mode: PageMode = doc.pageMode, zoom = 1): CameraState => {
+      const stage = stageRef.current;
+      if (!stage || mode === 'infinite') return { x: 40, y: 24, zoom };
+      const { w: sheetW, h: sheetH } = getSheetSize(mode);
+      const fitZoom = Math.min(zoom, Math.max(0.45, (stage.clientWidth - 48) / sheetW));
+      return clampCamera(
+        {
+          x: (stage.clientWidth - sheetW * fitZoom) / 2,
+          y: Math.max(20, (stage.clientHeight - sheetH * fitZoom) / 2),
+          zoom: fitZoom,
+        },
+        mode
+      );
+    },
+    [doc.pageMode, getSheetSize, clampCamera]
+  );
+
+  // Center paper on initial mount & when pageMode changes
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setCamera(getCenteredCamera(doc.pageMode, 1));
+    }, 30);
+    return () => window.clearTimeout(t);
+  }, [doc.pageMode]);
+
   // ── Coordinate Transforms ──
   const screenToWorld = useCallback(
     (clientX: number, clientY: number): Point2D => {
@@ -495,6 +583,10 @@ export default function SmpStudio() {
       ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
       ctx.lineWidth = 1 / camera.zoom;
       ctx.strokeRect(0, 0, sheetW, sheetH);
+      // Clip all ink, grid, diagrams & geometry strictly inside paper sheet
+      ctx.beginPath();
+      ctx.rect(0, 0, sheetW, sheetH);
+      ctx.clip();
     }
 
     // Layer 0: Paper Grid / Ruled / Dot / Oxy
@@ -607,6 +699,13 @@ export default function SmpStudio() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.translate(camera.x, camera.y);
     ctx.scale(camera.zoom, camera.zoom);
+
+    if (doc.pageMode !== 'infinite') {
+      const { w: sheetW, h: sheetH } = getSheetSize(doc.pageMode);
+      ctx.beginPath();
+      ctx.rect(0, 0, sheetW, sheetH);
+      ctx.clip();
+    }
 
     const isDark = document.body.classList.contains('dark-mode');
     if (activeStrokeRef.current) {
@@ -967,11 +1066,13 @@ export default function SmpStudio() {
     const drag = dragStateRef.current;
     if (drag) {
       if (drag.kind === 'pan') {
-        setCamera({
-          ...drag.startCam,
-          x: drag.startCam.x + (e.clientX - drag.startScreen.x),
-          y: drag.startCam.y + (e.clientY - drag.startScreen.y),
-        });
+        setCamera(
+          clampCamera({
+            ...drag.startCam,
+            x: drag.startCam.x + (e.clientX - drag.startScreen.x),
+            y: drag.startCam.y + (e.clientY - drag.startScreen.y),
+          })
+        );
         return;
       }
       const worldPt = screenToWorld(e.clientX, e.clientY);
@@ -1139,13 +1240,15 @@ export default function SmpStudio() {
       const my = e.clientY - rect.top;
       const wx = (mx - camera.x) / camera.zoom;
       const wy = (my - camera.y) / camera.zoom;
-      setCamera({
-        zoom: nextZoom,
-        x: mx - wx * nextZoom,
-        y: my - wy * nextZoom,
-      });
+      setCamera(
+        clampCamera({
+          zoom: nextZoom,
+          x: mx - wx * nextZoom,
+          y: my - wy * nextZoom,
+        })
+      );
     } else {
-      setCamera((c) => ({ ...c, x: c.x - e.deltaX, y: c.y - e.deltaY }));
+      setCamera((c) => clampCamera({ ...c, x: c.x - e.deltaX, y: c.y - e.deltaY }));
     }
   };
 
@@ -2037,69 +2140,138 @@ export default function SmpStudio() {
               </button>
             </div>
             <div className="studio-modal-body">
-              <div className="studio-group" style={{ justifyContent: 'space-between', width: '100%' }}>
-                <button
-                  type="button"
-                  className="studio-btn active"
-                  onClick={async () => {
-                    const fresh = createEmptyDocument(`Sổ tay #${notebooks.length + 1}`);
-                    await saveDocument(fresh);
-                    invalidateStrokeCache();
-                    historyRef.current.clear();
-                    setDoc(fresh);
-                    setNotebooks(await listDocuments());
-                    setShowNotebooksModal(false);
-                  }}
-                >
-                  + Tạo sổ tay mới
-                </button>
-                <label className="studio-btn active-soft" style={{ cursor: 'pointer' }}>
-                  Nhập file .smpnote
-                  <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
-                </label>
-              </div>
-
-              {notebooks.map((nb) => (
-                <div
-                  key={nb.id}
-                  className={`studio-notebook-row ${nb.id === doc.id ? 'active' : ''}`}
-                  onClick={async () => {
-                    const loaded = await loadDocument(nb.id);
-                    if (loaded) {
+              <div className="studio-group" style={{ justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: 6 }}>
+                <div style={{ display: 'inline-flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    className={`studio-btn ${!showTrashTab ? 'active' : ''}`}
+                    onClick={() => setShowTrashTab(false)}
+                  >
+                    Sổ tay ({notebooks.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`studio-btn ${showTrashTab ? 'active' : ''}`}
+                    onClick={() => setShowTrashTab(true)}
+                  >
+                    Thùng rác ({trashNotebooks.length})
+                  </button>
+                </div>
+                <div style={{ display: 'inline-flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    className="studio-btn active-soft"
+                    onClick={async () => {
+                      const fresh = createEmptyDocument(`Sổ tay #${notebooks.length + 1}`);
+                      const res = await saveDocument(fresh);
+                      if (!res.ok) {
+                        window.smpToast?.(res.error || 'Lỗi tạo sổ tay.', 'error');
+                        return;
+                      }
                       invalidateStrokeCache();
                       historyRef.current.clear();
-                      setDoc(loaded);
+                      setDoc(fresh);
+                      setNotebooks(await listDocuments());
+                      setShowTrashTab(false);
                       setShowNotebooksModal(false);
-                    }
-                  }}
-                >
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                      Cập nhật: {new Date(nb.updatedAt).toLocaleString('vi-VN')}
+                    }}
+                  >
+                    + Tạo mới
+                  </button>
+                  <label className="studio-btn" style={{ cursor: 'pointer' }}>
+                    Nhập .smpnote
+                    <input type="file" accept=".smpnote,.json" style={{ display: 'none' }} onChange={handleImportSmpNote} />
+                  </label>
+                </div>
+              </div>
+
+              {!showTrashTab ? (
+                notebooks.map((nb) => (
+                  <div
+                    key={nb.id}
+                    className={`studio-notebook-row ${nb.id === doc.id ? 'active' : ''}`}
+                    onClick={async () => {
+                      const loaded = await loadDocument(nb.id);
+                      if (loaded) {
+                        invalidateStrokeCache();
+                        historyRef.current.clear();
+                        setDoc(loaded);
+                        setShowNotebooksModal(false);
+                      }
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                        Cập nhật: {new Date(nb.updatedAt).toLocaleString('vi-VN')}
+                      </div>
+                    </div>
+                    {notebooks.length > 1 && (
+                      <button
+                        type="button"
+                        className="studio-btn"
+                        title="Chuyển vào thùng rác"
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          await softDeleteDocument(nb.id);
+                          const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+                          setNotebooks(rest);
+                          setTrashNotebooks(trash);
+                          if (nb.id === doc.id && rest[0]) {
+                            const loaded = await loadDocument(rest[0].id);
+                            if (loaded) setDoc(loaded);
+                          }
+                          window.smpToast?.('Đã chuyển sổ tay vào Thùng rác.', 'info');
+                        }}
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                ))
+              ) : trashNotebooks.length === 0 ? (
+                <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                  Thùng rác đang trống.
+                </div>
+              ) : (
+                trashNotebooks.map((nb) => (
+                  <div key={nb.id} className="studio-notebook-row">
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{nb.title}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                        Đã xóa: {nb.deletedAt ? new Date(nb.deletedAt).toLocaleString('vi-VN') : '—'}
+                      </div>
+                    </div>
+                    <div style={{ display: 'inline-flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="studio-btn active-soft"
+                        onClick={async () => {
+                          await restoreDocument(nb.id);
+                          const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+                          setNotebooks(rest);
+                          setTrashNotebooks(trash);
+                          window.smpToast?.('Đã khôi phục sổ tay!', 'success');
+                        }}
+                      >
+                        Khôi phục
+                      </button>
+                      <button
+                        type="button"
+                        className="studio-btn"
+                        title="Xóa vĩnh viễn"
+                        onClick={async () => {
+                          await deleteDocument(nb.id);
+                          setTrashNotebooks(await listTrashDocuments());
+                          window.smpToast?.('Đã xóa vĩnh viễn.', 'info');
+                        }}
+                      >
+                        Xóa hẳn
+                      </button>
                     </div>
                   </div>
-                  {notebooks.length > 1 && (
-                    <button
-                      type="button"
-                      className="studio-btn"
-                      title="Xóa sổ tay"
-                      onClick={async (e) => {
-                        e.stopPropagation();
-                        await deleteDocument(nb.id);
-                        const rest = await listDocuments();
-                        setNotebooks(rest);
-                        if (nb.id === doc.id && rest[0]) {
-                          const loaded = await loadDocument(rest[0].id);
-                          if (loaded) setDoc(loaded);
-                        }
-                      }}
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </div>

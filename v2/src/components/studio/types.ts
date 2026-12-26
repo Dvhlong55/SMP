@@ -145,6 +145,7 @@ export interface StudioDocument {
   status?: StudyStatus;
   tags?: string[];
   sourcePost?: { title: string; url: string };
+  deletedAt?: number;
   strokes: InkStroke[];
   diagrams: DiagramElement[];
   geoObjects: GeoObject[];
@@ -165,4 +166,5 @@ export interface StudioMeta {
   status?: StudyStatus;
   tags?: string[];
   sourcePost?: { title: string; url: string };
+  deletedAt?: number;
 }

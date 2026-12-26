@@ -44,12 +44,23 @@ export function createEmptyDocument(
   };
 }
 
-export async function saveDocument(doc: StudioDocument): Promise<void> {
+export interface SaveResult {
+  ok: boolean;
+  error?: string;
+}
+
+export async function saveDocument(doc: StudioDocument): Promise<SaveResult> {
   try {
     const db = await getDB();
     await db.put(STORE_NAME, { ...doc, updatedAt: Date.now() });
+    return { ok: true };
   } catch (err) {
-    console.warn('[SMP Studio] IndexedDB save warning:', err);
+    const msg =
+      err instanceof DOMException && err.name === 'QuotaExceededError'
+        ? 'Bộ nhớ trình duyệt đã đầy! Hãy sao lưu .smpnote và xóa bớt sổ cũ.'
+        : 'Không thể lưu sổ tay vào trình duyệt.';
+    console.warn('[SMP Studio] IndexedDB save error:', err);
+    return { ok: false, error: msg };
   }
 }
 
@@ -68,6 +79,7 @@ export async function listDocuments(): Promise<StudioMeta[]> {
     const db = await getDB();
     const all = (await db.getAll(STORE_NAME)) as StudioDocument[];
     return all
+      .filter((d) => !d.deletedAt)
       .map((d) => ({
         id: d.id,
         title: d.title,
@@ -79,6 +91,54 @@ export async function listDocuments(): Promise<StudioMeta[]> {
       .sort((a, b) => b.updatedAt - a.updatedAt);
   } catch {
     return [];
+  }
+}
+
+export async function listTrashDocuments(): Promise<StudioMeta[]> {
+  try {
+    const db = await getDB();
+    const all = (await db.getAll(STORE_NAME)) as StudioDocument[];
+    return all
+      .filter((d) => !!d.deletedAt)
+      .map((d) => ({
+        id: d.id,
+        title: d.title,
+        updatedAt: d.updatedAt,
+        deletedAt: d.deletedAt,
+        status: d.status || 'thinking',
+        tags: d.tags || [],
+        sourcePost: d.sourcePost,
+      }))
+      .sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+  } catch {
+    return [];
+  }
+}
+
+export async function softDeleteDocument(id: string): Promise<SaveResult> {
+  try {
+    const db = await getDB();
+    const doc = (await db.get(STORE_NAME, id)) as StudioDocument | undefined;
+    if (!doc) return { ok: true };
+    await db.put(STORE_NAME, { ...doc, deletedAt: Date.now() });
+    return { ok: true };
+  } catch (err) {
+    console.warn('[SMP Studio] Soft delete error:', err);
+    return { ok: false, error: 'Không thể chuyển sổ tay vào thùng rác.' };
+  }
+}
+
+export async function restoreDocument(id: string): Promise<SaveResult> {
+  try {
+    const db = await getDB();
+    const doc = (await db.get(STORE_NAME, id)) as StudioDocument | undefined;
+    if (!doc) return { ok: false, error: 'Không tìm thấy sổ tay.' };
+    const { deletedAt: _removed, ...rest } = doc;
+    await db.put(STORE_NAME, { ...rest, updatedAt: Date.now() });
+    return { ok: true };
+  } catch (err) {
+    console.warn('[SMP Studio] Restore error:', err);
+    return { ok: false, error: 'Không thể khôi phục sổ tay.' };
   }
 }
 
