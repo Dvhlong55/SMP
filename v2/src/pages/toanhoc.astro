@@ -158,7 +158,9 @@ const subtopicsConfig = {
             var iconHtml = item.icon ? '<span class="chip-icon">' + item.icon + '</span>' : '';
             return '<button type="button" class="math-subnav-btn ' + (item.id === currentSubFilter ? 'active' : '') + '" data-subfilter="' + item.id + '">' + iconHtml + '<span class="chip-label">' + item.name + '</span></button>';
           }).join('');
-          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          if (window.smpTypesetMath) {
+            window.smpTypesetMath();
+          } else if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
             window.MathJax.typesetPromise([subnavBar]).catch(function () {});
           }
           subnavBar.querySelectorAll('.math-subnav-btn').forEach(function (btn) {
