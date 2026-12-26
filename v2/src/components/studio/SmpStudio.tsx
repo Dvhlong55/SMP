@@ -1717,6 +1717,8 @@ export default function SmpStudio() {
         }
       }
       if (selectedGeo.length > 0) setSelectedGeoIds(selectedGeo);
+      const hitDiagram = doc.diagrams.find((d) => pointInPolygon({ x: d.x + d.w / 2, y: d.y + d.h / 2 }, poly));
+      if (hitDiagram) setSelectedDiagramId(hitDiagram.id);
       lassoPolyRef.current = [];
       renderActiveLayer();
       if (selectedIds.length > 0) {
