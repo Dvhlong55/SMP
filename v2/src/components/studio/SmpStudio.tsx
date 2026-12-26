@@ -136,8 +136,7 @@ const MathBlockCard: React.FC<{
   onDragStart: (e: React.PointerEvent) => void;
 }> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
   const mfRef = useRef<HTMLElement | null>(null);
-  const [rawMode, setRawMode] = useState(true);
-  const hasMathLive = false;
+  const [editing, setEditing] = useState(!block.latex.trim());
 
   useEffect(() => {
     const el = mfRef.current as (HTMLElement & { value?: string }) | null;
@@ -204,16 +203,21 @@ const MathBlockCard: React.FC<{
         </div>
       </div>
 
-      <textarea
-        className="studio-math-raw"
-        value={block.latex}
-        onChange={(e) => onChange({ latex: e.target.value })}
-        placeholder="Nhập lời giải tiếng Việt kèm $LaTeX$... (vd: Ta có $\\int_0^1 x^2 dx = \\frac{1}{3}$)"
-      />
-      {block.latex.trim() && (
+      {editing ? (
+        <textarea
+          autoFocus
+          className="studio-math-raw"
+          value={block.latex}
+          onChange={(e) => onChange({ latex: e.target.value })}
+          onBlur={() => { if (block.latex.trim()) setEditing(false); }}
+          placeholder="Nhập lời giải tiếng Việt kèm $LaTeX$... (rời ô để render)"
+        />
+      ) : (
         <div
           className="studio-math-preview"
-          style={{ padding: '6px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, borderTop: '1px solid rgba(128,128,128,0.16)', lineHeight: 1.5 }}
+          title="Chạm để sửa"
+          style={{ padding: '8px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'text', minHeight: 36 }}
+          onClick={() => setEditing(true)}
           ref={(el) => {
             if (el) {
               el.textContent = block.latex;
@@ -2391,14 +2395,6 @@ export default function SmpStudio() {
         className={`studio-stage tool-${tool}`}
         onWheel={handleWheel}
       >
-        {/* GeoGebra construction hint */}
-        {tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
-          <div className="studio-hint-badge">
-            {GEO_HINTS[tool as GeoTool]}
-            {geoPendingIds.length > 0 ? ` (Đã chọn ${geoPendingIds.length})` : ''}
-          </div>
-        )}
-
         {/* Static Scene Canvas (Layer 0–3) */}
         <canvas ref={staticCanvasRef} className="studio-canvas" />
 
