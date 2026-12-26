@@ -1743,20 +1743,36 @@ export default function SmpStudio() {
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('button, input, select, label')) return;
           const startY = e.clientY;
+          let detached = false;
           const onMove = (ev: PointerEvent) => {
-            if (ev.clientY - startY > 24) {
-              cleanup();
-              const rect = shellRef.current?.getBoundingClientRect();
-              setIslandDock(rect && ev.clientX - rect.left < rect.width / 2 ? 'left' : 'right');
+            const rect = shellRef.current?.getBoundingClientRect();
+            if (!rect) return;
+            if (!detached && ev.clientY - startY > 18) {
+              detached = true;
+              setIslandDock('right');
               setIslandExpanded(false);
             }
+            if (detached) {
+              setIslandDragPos({ x: ev.clientX - rect.left, y: ev.clientY - rect.top });
+            }
           };
-          const cleanup = () => {
+          const onUp = (ev: PointerEvent) => {
             window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', cleanup);
+            window.removeEventListener('pointerup', onUp);
+            if (!detached) return;
+            const rect = shellRef.current?.getBoundingClientRect();
+            if (rect) {
+              const rx = ev.clientX - rect.left;
+              const ry = ev.clientY - rect.top;
+              if (ry < 110) setIslandDock('top');
+              else if (rx < rect.width / 2) setIslandDock('left');
+              else setIslandDock('right');
+            }
+            setIslandDragPos(null);
+            setIslandExpanded(true);
           };
           window.addEventListener('pointermove', onMove);
-          window.addEventListener('pointerup', cleanup);
+          window.addEventListener('pointerup', onUp);
         }}
       >
         {modeTab === 'ink' && (
