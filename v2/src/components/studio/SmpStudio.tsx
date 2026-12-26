@@ -445,6 +445,13 @@ export default function SmpStudio() {
           setLassoStrokeIds([]);
           setLassoPillPos(null);
         }
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        const k = e.key.toLowerCase();
+        if (k === 'p') { setModeTab('ink'); setTool('fountain'); }
+        else if (k === 'e') { setModeTab('ink'); setTool('eraser'); }
+        else if (k === 'l') { setModeTab('ink'); setTool('lasso'); }
+        else if (k === 'v') { setTool('select'); }
+        else if (k === 'h') { setTool('pan'); }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -2055,6 +2062,23 @@ export default function SmpStudio() {
             >
               {useDynamicIsland ? 'Bật' : 'Tắt'}
             </button>
+          </div>
+          <div className="studio-set-row">
+            <span>Giao diện</span>
+            <button
+              type="button"
+              className="studio-btn"
+              style={{ height: 24, padding: '0 10px' }}
+              onClick={() => {
+                document.body.classList.toggle('dark-mode');
+                window.dispatchEvent(new Event('resize'));
+              }}
+            >
+              Sáng / Tối
+            </button>
+          </div>
+          <div className="studio-set-row" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+            <span>Phím tắt: <b>P</b> Bút · <b>E</b> Tẩy · <b>L</b> Lasso · <b>V</b> Chọn · <b>H</b> Kéo</span>
           </div>
         </div>
       )}
