@@ -509,6 +509,18 @@ export default function SmpStudio() {
           setLassoStrokeIds([]);
           setLassoPillPos(null);
         }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        if (selectedGeoIds.length > 0) {
+          const targetId = selectedGeoIds[0];
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: prev.geoObjects.map((o) =>
+              o.id === targetId ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
+            ),
+          }));
+          window.smpToast?.('Đã ẩn/hiện đối tượng (Ctrl+H)', 'info');
+        }
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
         const k = e.key.toLowerCase();
         if (k === 'p') { setModeTab('ink'); setTool('fountain'); }

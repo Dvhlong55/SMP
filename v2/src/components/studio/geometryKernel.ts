@@ -461,6 +461,7 @@ export function renderGeoScene(
   // 1. Draw lines, segments, circles first (4-tier textbook black/gray hierarchy)
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind === 'point') continue;
+    if ((geo as { hidden?: boolean }).hidden) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
     ctx.lineCap = 'round';
