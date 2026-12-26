@@ -641,6 +641,21 @@ export default function SmpStudio() {
       const hitPtId = hitTestGeoPoint(worldPt, evaluatedGeo, 16 / camera.zoom);
       const hitCurveId = hitTestGeoCurve(worldPt, evaluatedGeo, 12 / camera.zoom);
 
+      if (geoTool === 'geo-delete') {
+        const targetId = hitPtId || hitCurveId;
+        if (!targetId) return;
+        commitScene((prev) => ({
+          ...prev,
+          geoObjects: prev.geoObjects.filter((obj) => {
+            if (obj.id === targetId) return false;
+            // Cascade-remove dependent objects referencing the deleted point/curve
+            const vals = Object.values(obj);
+            return !vals.includes(targetId);
+          }),
+        }));
+        return;
+      }
+
       if (geoTool === 'geo-point') {
         const label = nextPointLabel(doc.geoObjects);
         commitScene((prev) => ({
@@ -1576,6 +1591,7 @@ export default function SmpStudio() {
                   items: [
                     ['geo-point', 'Điểm', 'P'],
                     ['geo-intersect', 'Giao điểm', 'I'],
+                    ['geo-delete', 'Xóa đối tượng', 'Del'],
                   ],
                 },
                 {
@@ -1647,6 +1663,19 @@ export default function SmpStudio() {
               );
             })}
             <span className="studio-divider" />
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn"
+              title="Xóa toàn bộ hình học"
+              aria-label="Xóa toàn bộ hình học"
+              onClick={() => {
+                setOpenGeoGroup(null);
+                commitScene((prev) => ({ ...prev, geoObjects: [] }));
+                setGeoPendingIds([]);
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
             <button
               type="button"
               className="studio-btn active-soft"

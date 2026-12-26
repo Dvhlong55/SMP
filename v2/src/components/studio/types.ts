@@ -46,7 +46,8 @@ export type GeoTool =
   | 'geo-circumcircle'
   | 'geo-incircle'
   | 'geo-orthocenter'
-  | 'geo-centroid';
+  | 'geo-centroid'
+  | 'geo-delete';
 
 export type StudioTool =
   | 'select'
