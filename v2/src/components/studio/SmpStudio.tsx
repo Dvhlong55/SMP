@@ -136,8 +136,8 @@ const MathBlockCard: React.FC<{
   onDragStart: (e: React.PointerEvent) => void;
 }> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
   const mfRef = useRef<HTMLElement | null>(null);
-  const [rawMode, setRawMode] = useState(false);
-  const hasMathLive = typeof window !== 'undefined' && !!window.customElements?.get('math-field');
+  const [rawMode, setRawMode] = useState(true);
+  const hasMathLive = false;
 
   useEffect(() => {
     const el = mfRef.current as (HTMLElement & { value?: string }) | null;
