@@ -300,6 +300,7 @@ export default function SmpStudio() {
   const [islandExpanded, setIslandExpanded] = useState(true);
   const [showDiPillars, setShowDiPillars] = useState(false);
   const [diFlyout, setDiFlyout] = useState<string | null>(null);
+  const [eraserMode, setEraserMode] = useState<'stroke' | 'pixel' | 'laser'>('stroke');
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top' | 'bottom'>('right');
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
@@ -2508,7 +2509,40 @@ export default function SmpStudio() {
 
               <span className="studio-di-divider" />
               {/* Tier 3: Shared Tools (always available in every pillar!) */}
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`} title="Tẩy (nét / hình / sơ đồ)" onClick={() => { setTool('eraser'); setDiFlyout(null); }}><Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} /></button>
+              <div className="studio-di-anchor">
+                <button
+                  type="button"
+                  className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`}
+                  title="Tẩy (bấm lại để chọn chế độ: Quét / Chính xác / Laser)"
+                  onClick={() => {
+                    if (tool === 'eraser') setDiFlyout((f) => (f === 'eraser' ? null : 'eraser'));
+                    else { setTool('eraser'); setDiFlyout(null); }
+                  }}
+                >
+                  <Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} />
+                </button>
+                {diFlyout === 'eraser' && (
+                  <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
+                    <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Chế độ Tẩy</div>
+                    {([
+                      { m: 'stroke', label: 'Quét nguyên đối tượng', icon: 'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7' },
+                      { m: 'pixel', label: 'Tẩy chính xác', icon: 'M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0' },
+                      { m: 'laser', label: 'Con trỏ Laser', icon: 'M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4' },
+                    ] as const).map((it) => (
+                      <button
+                        key={it.m}
+                        type="button"
+                        className={`studio-geo-dd-item ${eraserMode === it.m ? 'active' : ''}`}
+                        style={{ justifyContent: 'flex-start', gap: 8 }}
+                        onClick={() => { setEraserMode(it.m); setTool('eraser'); setDiFlyout(null); }}
+                      >
+                        <Icon d={it.icon} size={14} />
+                        <span>{it.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
               <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' || tool === 'select' ? 'active' : ''}`} title="Bàn tay (Kéo trang, điểm & nhãn)" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
             </>
