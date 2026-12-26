@@ -988,6 +988,39 @@ export default function SmpStudio() {
 
       if (geoTool === 'geo-point') {
         const label = nextPointLabel(doc.geoObjects);
+        // Smart auto-intersection: if user clicks near a crossing of 2 curves, bind it as a real dynamic intersection!
+        const curvesNear: string[] = [];
+        const tol = 14 / camera.zoom;
+        for (const [id, geo] of evaluatedGeo.entries()) {
+          if (geo.kind === 'point') continue;
+          let d = Infinity;
+          if (geo.kind === 'segment') {
+            const dx = geo.b.x - geo.a.x;
+            const dy = geo.b.y - geo.a.y;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq > 1) {
+              const t = Math.max(0, Math.min(1, ((worldPt.x - geo.a.x) * dx + (worldPt.y - geo.a.y) * dy) / lenSq));
+              d = Math.hypot(worldPt.x - (geo.a.x + t * dx), worldPt.y - (geo.a.y + t * dy));
+            }
+          } else if (geo.kind === 'line') {
+            d = Math.abs((worldPt.x - geo.p.x) * -geo.dy + (worldPt.y - geo.p.y) * geo.dx);
+          } else if (geo.kind === 'circle') {
+            d = Math.abs(Math.hypot(worldPt.x - geo.cx, worldPt.y - geo.cy) - geo.r);
+          }
+          if (d <= tol) curvesNear.push(id);
+          if (curvesNear.length === 2) break;
+        }
+        if (curvesNear.length === 2) {
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('int'), kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch: 0, label },
+            ],
+          }));
+          window.smpToast?.(`Đã tạo giao điểm động ${label}`, 'success');
+          return;
+        }
         commitScene((prev) => ({
           ...prev,
           geoObjects: [...prev.geoObjects, { id: uid('pt'), kind: 'freePoint', x: worldPt.x, y: worldPt.y, label }],
@@ -1018,7 +1051,7 @@ export default function SmpStudio() {
           if (geoTool === 'geo-segment') created = { id: uid('seg'), kind: 'segment', aId, bId: ptId };
           else if (geoTool === 'geo-line') created = { id: uid('ln'), kind: 'line', aId, bId: ptId };
           else if (geoTool === 'geo-circle') created = { id: uid('cir'), kind: 'circleCenterPoint', centerId: aId, throughId: ptId };
-          else if (geoTool === 'geo-bisector') created = { id: uid('pb'), kind: 'perpBisector', aId, bId: ptId, dashed: true };
+          else if (geoTool === 'geo-bisector') created = { id: uid('pb'), kind: 'perpBisector', aId, bId: ptId, dashed: false };
           else created = { id: uid('mid'), kind: 'midpoint', aId, bId: ptId, label: nextPointLabel(doc.geoObjects) };
 
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
@@ -1051,8 +1084,8 @@ export default function SmpStudio() {
           }
           const created: GeoObject =
             geoTool === 'geo-perp'
-              ? { id: uid('perp'), kind: 'perpLine', pointId, lineId, rightAngle: true, dashed: true }
-              : { id: uid('par'), kind: 'parallelLine', pointId, lineId, dashed: true };
+              ? { id: uid('perp'), kind: 'perpLine', pointId, lineId, rightAngle: true, dashed: false }
+              : { id: uid('par'), kind: 'parallelLine', pointId, lineId, dashed: false };
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
           setGeoPendingIds([]);
         }
@@ -1286,6 +1319,15 @@ export default function SmpStudio() {
           dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
           return;
         }
+      }
+
+      // 1b. Check GeoGebra curve (allows selecting line/segment/circle to hide with Ctrl+H!)
+      const hitGeoCurve = hitTestGeoCurve(worldPt, evaluatedGeo, 14 / camera.zoom);
+      if (hitGeoCurve) {
+        setSelectedGeoIds([hitGeoCurve]);
+        setSelectedDiagramId(null);
+        setSelectedMathId(null);
+        return;
       }
 
       // 2. Check Excalidraw diagram
