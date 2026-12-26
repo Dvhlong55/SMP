@@ -2556,94 +2556,65 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* 4. EXPORT MODAL (TikZ · .tex · PDF · PNG · .smpnote) */}
+      {/* 4. COMPACT 1-CLICK EXPORT POPOVER (PDF · PNG · .tex · .smpnote) */}
       {showExportModal && (
-        <div className="studio-modal-backdrop" onClick={() => setShowExportModal(false)}>
-          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="studio-modal-header">
-              <span>Xuất Bản Chuyên Nghiệp — {doc.title}</span>
-              <button
-                type="button"
-                className="studio-btn spin-close"
-                onClick={() => setShowExportModal(false)}
-                aria-label="Đóng"
-              >
-                <Icon d="M18 6 6 18M6 6l12 12" />
-              </button>
-            </div>
-            <div className="studio-modal-body">
-              <div className="studio-group" style={{ flexWrap: 'wrap', gap: 8 }}>
-                <button
-                  type="button"
-                  className={`studio-btn ${exportTab === 'tikz' ? 'active' : ''}`}
-                  onClick={() => setExportTab('tikz')}
-                >
-                  Mã TikZ (Overleaf)
-                </button>
-                <button
-                  type="button"
-                  className={`studio-btn ${exportTab === 'tex' ? 'active' : ''}`}
-                  onClick={() => setExportTab('tex')}
-                >
-                  Tài liệu .tex đầy đủ
-                </button>
-                <span className="studio-divider" />
-                <button
-                  type="button"
-                  className="studio-btn active-soft"
-                  onClick={() => {
-                    if (staticCanvasRef.current) exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`);
-                  }}
-                >
-                  Tải PNG nét cao
-                </button>
-                <button
-                  type="button"
-                  className="studio-btn active-soft"
-                  onClick={() => {
-                    if (staticCanvasRef.current)
-                      exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
-                  }}
-                >
-                  Xuất PDF (jsPDF)
-                </button>
-                <button
-                  type="button"
-                  className="studio-btn"
-                  onClick={() => downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json')}
-                >
-                  Sao lưu .smpnote
-                </button>
-              </div>
-
-              <textarea className="studio-code-preview" readOnly value={exportCode} />
-
-              <div className="studio-group" style={{ justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className="studio-btn"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(exportCode);
-                    window.smpToast?.('✓ Đã sao chép mã vào Clipboard!', 'success');
-                  }}
-                >
-                  Sao chép mã
-                </button>
-                <button
-                  type="button"
-                  className="studio-btn active"
-                  onClick={() =>
-                    downloadTextFile(
-                      exportCode,
-                      `${doc.title || 'smp-studio'}.${exportTab === 'tikz' ? 'tikz.tex' : 'tex'}`
-                    )
-                  }
-                >
-                  Tải xuống .tex
-                </button>
-              </div>
-            </div>
-          </div>
+        <div
+          className="studio-settings-popover"
+          role="dialog"
+          aria-label="Tải xuống"
+          style={{ width: 200, padding: '8px', gap: 4 }}
+        >
+          <button
+            type="button"
+            className="studio-geo-dd-item"
+            style={{ justifyContent: 'flex-start', gap: 8 }}
+            onClick={() => {
+              if (staticCanvasRef.current)
+                exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
+              setShowExportModal(false);
+            }}
+          >
+            <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} />
+            <span>Tải PDF</span>
+          </button>
+          <button
+            type="button"
+            className="studio-geo-dd-item"
+            style={{ justifyContent: 'flex-start', gap: 8 }}
+            onClick={() => {
+              if (staticCanvasRef.current)
+                exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`);
+              setShowExportModal(false);
+            }}
+          >
+            <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={14} />
+            <span>Tải ảnh PNG</span>
+          </button>
+          <button
+            type="button"
+            className="studio-geo-dd-item"
+            style={{ justifyContent: 'flex-start', gap: 8 }}
+            onClick={() => {
+              downloadTextFile(exportToFullTex(doc), `${doc.title || 'smp-studio'}.tex`);
+              setShowExportModal(false);
+            }}
+          >
+            <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} />
+            <span>Tải file .tex</span>
+          </button>
+          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 6px' }} />
+          <button
+            type="button"
+            className="studio-geo-dd-item"
+            style={{ justifyContent: 'flex-start', gap: 8 }}
+            onClick={() => {
+              downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json');
+              setShowExportModal(false);
+            }}
+          >
+            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={14} />
+            <span>Lưu .smpnote</span>
+          </button>
         </div>
       )}
 
