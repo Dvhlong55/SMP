@@ -2896,15 +2896,17 @@ export default function SmpStudio() {
               )}
 
               <span className="studio-di-divider" />
-              {/* Tier 3: Shared Tools (always available in every pillar!) */}
+              {/* Tier 3: Shared Tools (Order: Laser → Lasso → Eraser → Hand) */}
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`} title="Con trỏ Laser (trình chiếu)" onClick={() => { setTool('eraser'); setEraserMode('laser'); setDiFlyout(null); }}><Icon d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
               <div className="studio-di-anchor">
                 <button
                   type="button"
-                  className={`studio-btn studio-icon-btn ${tool === 'eraser' ? 'active' : ''}`}
-                  title="Tẩy (bấm lại để chọn chế độ: Quét / Chính xác / Laser)"
+                  className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode !== 'laser' ? 'active' : ''}`}
+                  title="Tẩy (bấm lại để chọn: Quét / Chính xác)"
                   onClick={() => {
-                    if (tool === 'eraser') setDiFlyout((f) => (f === 'eraser' ? null : 'eraser'));
-                    else { setTool('eraser'); setDiFlyout(null); }
+                    if (tool === 'eraser' && eraserMode !== 'laser') setDiFlyout((f) => (f === 'eraser' ? null : 'eraser'));
+                    else { setTool('eraser'); setEraserMode('stroke'); setDiFlyout(null); }
                   }}
                 >
                   <Icon d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7" size={15} />
@@ -2930,9 +2932,7 @@ export default function SmpStudio() {
                   </div>
                 )}
               </div>
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
               <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' || tool === 'select' ? 'active' : ''}`} title="Bàn tay (Kéo trang, điểm & nhãn)" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`} title="Con trỏ Laser (trình chiếu)" onClick={() => { setTool('eraser'); setEraserMode('laser'); setDiFlyout(null); }}><Icon d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" size={15} /></button>
             </>
           )}
         </div>
