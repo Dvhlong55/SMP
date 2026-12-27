@@ -288,6 +288,9 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showPageOverview, setShowPageOverview] = useState(false);
+  const [timerSec, setTimerSec] = useState(0);
+  const [timerRunning, setTimerRunning] = useState(false);
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
@@ -402,6 +405,13 @@ export default function SmpStudio() {
       return [...prev, { id: doc.id, title: doc.title }];
     });
   }, [doc.id, doc.title]);
+
+  // Practice / Exam timer tick
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = window.setInterval(() => setTimerSec((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning]);
 
   // ── Debounced Local-First Auto-Save + Error Toast + Pagehide Flush ──
   useEffect(() => {
@@ -2294,8 +2304,48 @@ export default function SmpStudio() {
           </button>
         </div>
 
-        {/* Right Actions: Undo/Redo, Paper, Export, Fullscreen Zen */}
+        {/* Right Actions: Insert Page, Overview, Timer | Undo/Redo, Settings, Export, Fullscreen Zen */}
         <div className="studio-group">
+          <button
+            type="button"
+            className="studio-btn"
+            title="Chèn trang mới ngay bên dưới trang hiện tại"
+            onClick={() => {
+              const { h: sheetH } = getSheetSize(doc.pageMode);
+              const curPages = doc.pages && doc.pages.length > 0 ? [...doc.pages] : [{
+                id: uid('pg'), bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [],
+              }];
+              // Estimate current visible page index from camera.y
+              const stepH = (sheetH || 1188) + 28;
+              const curIdx = Math.max(0, Math.min(curPages.length - 1, Math.round((-camera.y / camera.zoom) / stepH)));
+              const newPage = { id: uid('pg'), bgImageDataUrl: undefined, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] };
+              curPages.splice(curIdx + 1, 0, newPage);
+              setDoc((prev) => ({ ...prev, pages: curPages, activePageIndex: curIdx + 1 }));
+              window.smpToast?.(`Đã chèn Trang ${curIdx + 2} ngay bên dưới Trang ${curIdx + 1}`, 'success');
+            }}
+          >
+            <Icon d="M12 5v14M5 12h14" size={15} />
+          </button>
+          <button
+            type="button"
+            className={`studio-btn ${showPageOverview ? 'active' : ''}`}
+            title="Tổng quan & sắp xếp trang (PowerPoint)"
+            onClick={() => setShowPageOverview((v) => !v)}
+          >
+            <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
+          </button>
+          <button
+            type="button"
+            className={`studio-btn ${timerRunning ? 'active-soft' : ''}`}
+            title="Đồng hồ bấm giờ (bấm: chạy/dừng · nháy đúp: đặt lại)"
+            style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', gap: 4 }}
+            onClick={() => setTimerRunning((r) => !r)}
+            onDoubleClick={() => { setTimerRunning(false); setTimerSec(0); }}
+          >
+            <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" size={14} />
+            {timerSec > 0 && <span>{String(Math.floor(timerSec / 60)).padStart(2, '0')}:{String(timerSec % 60).padStart(2, '0')}</span>}
+          </button>
+          <span className="studio-divider" />
           <button
             type="button"
             className="studio-btn"
@@ -3068,6 +3118,63 @@ export default function SmpStudio() {
           +
         </button>
       </div>
+
+      {/* PowerPoint-style Page Overview Drawer (Right) */}
+      {showPageOverview && (
+        <div
+          className="studio-settings-popover"
+          role="dialog"
+          aria-label="Tổng quan trang"
+          style={{ width: 240, maxHeight: '72vh', overflowY: 'auto', padding: 10, gap: 6 }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, fontSize: '0.76rem' }}>
+            <span>Tổng quan ({doc.pages?.length || 1} trang)</span>
+            <button type="button" className="studio-btn studio-icon-btn" style={{ width: 22, height: 22 }} onClick={() => setShowPageOverview(false)}>×</button>
+          </div>
+          {(doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }]).map((pg, idx, arr) => (
+            <div key={pg.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 8px', borderRadius: 7, border: '1px solid rgba(128,128,128,0.2)', background: 'var(--main-bg, #f8fafc)', fontSize: '0.74rem' }}>
+              <span
+                style={{ flex: 1, cursor: 'pointer', fontWeight: 600 }}
+                onClick={() => {
+                  const { h: sheetH } = getSheetSize(doc.pageMode);
+                  const py = idx * ((sheetH || 1188) + 28);
+                  setCamera((c) => clampCamera({ ...c, y: 20 - py * c.zoom }));
+                }}
+              >
+                Trang {idx + 1}
+              </span>
+              <button
+                type="button"
+                className="studio-btn studio-icon-btn"
+                style={{ width: 22, height: 22 }}
+                disabled={idx === 0}
+                title="Đưa lên"
+                onClick={() => {
+                  const next = [...arr];
+                  [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                  setDoc((prev) => ({ ...prev, pages: next }));
+                }}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                className="studio-btn studio-icon-btn"
+                style={{ width: 22, height: 22 }}
+                disabled={idx === arr.length - 1}
+                title="Đưa xuống"
+                onClick={() => {
+                  const next = [...arr];
+                  [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+                  setDoc((prev) => ({ ...prev, pages: next }));
+                }}
+              >
+                ↓
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Settings Popover (replaces old bottom floating dock) */}
       {showSettings && (
