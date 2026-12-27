@@ -158,30 +158,11 @@ const MathBlockCard: React.FC<{
       }}
     >
       <div className="studio-math-header" onPointerDown={onDragStart}>
-        <span>{block.title || boxLabel[block.boxKind]}</span>
+        <span>{block.boxKind !== 'none' ? (block.title || boxLabel[block.boxKind]) : ''}</span>
         <div className="studio-math-actions">
           <button
             type="button"
-            className="studio-math-mini-btn"
-            title="Sửa / Xem trước"
-            onClick={() => setEditing((v) => !v)}
-          >
-            {editing ? '✓' : '✎'}
-          </button>
-          <button
-            type="button"
-            className="studio-math-mini-btn"
-            title="Sao chép LaTeX"
-            onClick={() => {
-              navigator.clipboard?.writeText(block.latex);
-              window.smpToast?.('Đã sao chép LaTeX!', 'success');
-            }}
-          >
-            ⧉
-          </button>
-          <button
-            type="button"
-            className="studio-math-mini-btn"
+            className="studio-math-mini-btn studio-math-close"
             title="Xóa khối"
             onClick={onDelete}
           >
@@ -196,6 +177,21 @@ const MathBlockCard: React.FC<{
           className="studio-math-raw"
           value={block.latex}
           onChange={(e) => onChange({ latex: e.target.value })}
+          onKeyDown={(e) => {
+            const pairs: Record<string, string> = { '{': '}', '(': ')', '[': ']', '$': '$' };
+            const close = pairs[e.key];
+            if (!close) return;
+            const ta = e.currentTarget;
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+            e.preventDefault();
+            const val = block.latex;
+            const next = val.slice(0, start) + e.key + val.slice(start, end) + close + val.slice(end);
+            onChange({ latex: next });
+            window.requestAnimationFrame(() => {
+              ta.selectionStart = ta.selectionEnd = start + 1;
+            });
+          }}
           onBlur={() => { if (block.latex.trim()) setEditing(false); }}
           placeholder="Nhập lời giải tiếng Việt kèm $LaTeX$... (rời ô để render)"
         />
