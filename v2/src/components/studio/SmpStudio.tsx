@@ -3172,14 +3172,18 @@ export default function SmpStudio() {
                     { id: 'ballpoint', title: 'Bút bi', icon: 'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' },
                     { id: 'highlighter', title: 'Dạ quang', icon: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4' },
                   ] as const).map((pen) => (
-                    <div key={pen.id} className="studio-di-anchor">
+                    <div
+                      key={pen.id}
+                      className="studio-di-anchor"
+                      onMouseEnter={() => setDiFlyout(`pen-${pen.id}`)}
+                    >
                       <button
                         type="button"
                         className={`studio-btn studio-icon-btn ${tool === pen.id ? 'active' : ''}`}
-                        title={`${pen.title} (bấm lại để chỉnh nét & màu)`}
+                        title={`${pen.title} (di chuột hoặc bấm để chỉnh nét & màu)`}
                         onClick={() => {
-                          if (tool === pen.id) setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
-                          else { setTool(pen.id); setDiFlyout(null); }
+                          setTool(pen.id);
+                          setDiFlyout(`pen-${pen.id}`);
                         }}
                       >
                         <Icon d={pen.icon} size={15} />
@@ -3270,18 +3274,18 @@ export default function SmpStudio() {
                   ] as const).map((grp) => {
                     const isGroupActive = grp.items.some((i) => i.t === tool);
                     return (
-                      <div key={grp.gid} className="studio-di-anchor">
+                      <div
+                        key={grp.gid}
+                        className="studio-di-anchor"
+                        onMouseEnter={() => setDiFlyout(grp.gid)}
+                      >
                         <button
                           type="button"
                           className={`studio-btn studio-icon-btn ${isGroupActive ? 'active' : ''}`}
-                          title={`${grp.title} (bấm lần 1: ${grp.items[0].label} · bấm lại: mở danh sách)`}
+                          title={`${grp.title} (mặc định: ${grp.items[0].label})`}
                           onClick={() => {
-                            if (isGroupActive) {
-                              setDiFlyout((f) => (f === grp.gid ? null : grp.gid));
-                            } else {
-                              setTool(grp.items[0].t);
-                              setDiFlyout(null);
-                            }
+                            if (!isGroupActive) setTool(grp.items[0].t);
+                            setDiFlyout(grp.gid);
                           }}
                         >
                           <Icon d={grp.icon} size={15} />
