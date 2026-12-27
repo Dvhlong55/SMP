@@ -2363,15 +2363,19 @@ export default function SmpStudio() {
             <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
           </button>
           <button
+            id="smp-exam-mode-btn"
             type="button"
-            className={`studio-btn ${timerRunning ? 'active-soft' : ''}`}
-            title="Đồng hồ bấm giờ (bấm: chạy/dừng · nháy đúp: đặt lại)"
-            style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', gap: 4 }}
-            onClick={() => setTimerRunning((r) => !r)}
-            onDoubleClick={() => { setTimerRunning(false); setTimerSec(0); }}
+            className="studio-btn"
+            title="Phòng thi & Bộ đếm giờ SMP"
+            onClick={() => {
+              const fn = (window as unknown as { smpOpenExamMode?: () => void; openExamModal?: () => void }).smpOpenExamMode
+                || (window as unknown as { openExamModal?: () => void }).openExamModal;
+              if (fn) fn();
+              else setTimerRunning((r) => !r);
+            }}
           >
             <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" size={14} />
-            {timerSec > 0 && <span>{String(Math.floor(timerSec / 60)).padStart(2, '0')}:{String(timerSec % 60).padStart(2, '0')}</span>}
+            {timerSec > 0 && <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', marginLeft: 4 }}>{String(Math.floor(timerSec / 60)).padStart(2, '0')}:{String(timerSec % 60).padStart(2, '0')}</span>}
           </button>
           <span className="studio-divider" />
           <button
