@@ -139,6 +139,40 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         map.set(obj.id, { kind: 'point', x: obj.x, y: obj.y, label: obj.label, isFree: true, color });
         break;
 
+      case 'pointOnObject': {
+        const tgt = map.get(obj.targetId);
+        if (tgt?.kind === 'segment') {
+          const t = Math.max(0, Math.min(1, obj.param));
+          map.set(obj.id, {
+            kind: 'point',
+            x: tgt.a.x + (tgt.b.x - tgt.a.x) * t,
+            y: tgt.a.y + (tgt.b.y - tgt.a.y) * t,
+            label: obj.label,
+            isFree: true,
+            color,
+          });
+        } else if (tgt?.kind === 'line') {
+          map.set(obj.id, {
+            kind: 'point',
+            x: tgt.p.x + tgt.dx * obj.param,
+            y: tgt.p.y + tgt.dy * obj.param,
+            label: obj.label,
+            isFree: true,
+            color,
+          });
+        } else if (tgt?.kind === 'circle') {
+          map.set(obj.id, {
+            kind: 'point',
+            x: tgt.cx + Math.cos(obj.param) * tgt.r,
+            y: tgt.cy + Math.sin(obj.param) * tgt.r,
+            label: obj.label,
+            isFree: true,
+            color,
+          });
+        }
+        break;
+      }
+
       case 'midpoint': {
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);

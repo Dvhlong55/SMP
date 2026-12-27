@@ -1162,6 +1162,26 @@ export default function SmpStudio() {
           window.smpToast?.(`Đã tạo giao điểm động ${label}`, 'success');
           return;
         }
+        if (curvesNear.length === 1) {
+          const cid = curvesNear[0];
+          const cg = evaluatedGeo.get(cid);
+          let param = 0.5;
+          if (cg?.kind === 'segment') {
+            const dx = cg.b.x - cg.a.x;
+            const dy = cg.b.y - cg.a.y;
+            const lenSq = dx * dx + dy * dy;
+            param = lenSq > 1 ? Math.max(0, Math.min(1, ((worldPt.x - cg.a.x) * dx + (worldPt.y - cg.a.y) * dy) / lenSq)) : 0.5;
+          } else if (cg?.kind === 'line') {
+            param = (worldPt.x - cg.p.x) * cg.dx + (worldPt.y - cg.p.y) * cg.dy;
+          } else if (cg?.kind === 'circle') {
+            param = Math.atan2(worldPt.y - cg.cy, worldPt.x - cg.cx);
+          }
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('pon'), kind: 'pointOnObject', targetId: cid, param, label }],
+          }));
+          return;
+        }
         commitScene((prev) => ({
           ...prev,
           geoObjects: [...prev.geoObjects, { id: uid('pt'), kind: 'freePoint', x: worldPt.x, y: worldPt.y, label }],
@@ -1461,7 +1481,7 @@ export default function SmpStudio() {
       if (hitGeoPt) {
         const obj = doc.geoObjects.find((o) => o.id === hitGeoPt);
         setSelectedGeoIds([hitGeoPt]);
-        if (obj && obj.kind === 'freePoint') {
+        if (obj && (obj.kind === 'freePoint' || obj.kind === 'pointOnObject')) {
           historyRef.current.push(snapshotOf(doc));
           dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
           return;
@@ -1625,9 +1645,27 @@ export default function SmpStudio() {
       if (drag.kind === 'geoPoint') {
         setDoc((prev) => ({
           ...prev,
-          geoObjects: prev.geoObjects.map((o) =>
-            o.id === drag.id && o.kind === 'freePoint' ? { ...o, x: worldPt.x, y: worldPt.y } : o
-          ),
+          geoObjects: prev.geoObjects.map((o) => {
+            if (o.id !== drag.id) return o;
+            if (o.kind === 'freePoint') return { ...o, x: worldPt.x, y: worldPt.y };
+            if (o.kind === 'pointOnObject') {
+              const tgt = evaluatedGeo.get(o.targetId);
+              if (tgt?.kind === 'segment') {
+                const dx = tgt.b.x - tgt.a.x;
+                const dy = tgt.b.y - tgt.a.y;
+                const lenSq = dx * dx + dy * dy;
+                const t = lenSq > 1 ? Math.max(0, Math.min(1, ((worldPt.x - tgt.a.x) * dx + (worldPt.y - tgt.a.y) * dy) / lenSq)) : 0.5;
+                return { ...o, param: t };
+              }
+              if (tgt?.kind === 'line') {
+                return { ...o, param: (worldPt.x - tgt.p.x) * tgt.dx + (worldPt.y - tgt.p.y) * tgt.dy };
+              }
+              if (tgt?.kind === 'circle') {
+                return { ...o, param: Math.atan2(worldPt.y - tgt.cy, worldPt.x - tgt.cx) };
+              }
+            }
+            return o;
+          }),
         }));
         return;
       }
