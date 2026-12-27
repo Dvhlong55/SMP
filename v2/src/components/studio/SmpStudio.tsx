@@ -1410,6 +1410,7 @@ export default function SmpStudio() {
     // Auto-close any open popovers / Dynamic Island flyouts when touching the paper
     if (showSettings) setShowSettings(false);
     if (showExportModal) setShowExportModal(false);
+    if (showPageOverview) setShowPageOverview(false);
     if (showDiPillars) setShowDiPillars(false);
     if (diFlyout) setDiFlyout(null);
 
@@ -2320,7 +2321,34 @@ export default function SmpStudio() {
               const curIdx = Math.max(0, Math.min(curPages.length - 1, Math.round((-camera.y / camera.zoom) / stepH)));
               const newPage = { id: uid('pg'), bgImageDataUrl: undefined, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] };
               curPages.splice(curIdx + 1, 0, newPage);
-              setDoc((prev) => ({ ...prev, pages: curPages, activePageIndex: curIdx + 1 }));
+              // Shift all ink, geometry, diagrams & math blocks below the insertion line down by +stepH!
+              const cutoffY = (curIdx + 1) * stepH;
+              commitScene((prev) => ({
+                ...prev,
+                pages: curPages,
+                activePageIndex: curIdx + 1,
+                strokes: prev.strokes.map((s) => {
+                  const firstY = s.points[0]?.y ?? 0;
+                  if (firstY < cutoffY) return s;
+                  return {
+                    ...s,
+                    points: s.points.map((p) => ({ ...p, y: p.y + stepH })),
+                    snapped: s.snapped
+                      ? {
+                          ...s.snapped,
+                          cy: s.snapped.cy !== undefined ? s.snapped.cy + stepH : undefined,
+                          points: s.snapped.points?.map((p) => ({ ...p, y: p.y + stepH })),
+                        }
+                      : undefined,
+                  };
+                }),
+                diagrams: prev.diagrams.map((d) => (d.y >= cutoffY ? { ...d, y: d.y + stepH } : d)),
+                geoObjects: prev.geoObjects.map((o) =>
+                  o.kind === 'freePoint' && o.y >= cutoffY ? { ...o, y: o.y + stepH } : o
+                ),
+                mathBlocks: prev.mathBlocks.map((m) => (m.y >= cutoffY ? { ...m, y: m.y + stepH } : m)),
+              }));
+              invalidateStrokeCache();
               window.smpToast?.(`Đã chèn Trang ${curIdx + 2} ngay bên dưới Trang ${curIdx + 1}`, 'success');
             }}
           >
@@ -3119,60 +3147,64 @@ export default function SmpStudio() {
         </button>
       </div>
 
-      {/* PowerPoint-style Page Overview Drawer (Right) */}
+      {/* PowerPoint / iPhone-Widget Style 2-Column Draggable Page Overview */}
       {showPageOverview && (
         <div
           className="studio-settings-popover"
           role="dialog"
           aria-label="Tổng quan trang"
-          style={{ width: 240, maxHeight: '72vh', overflowY: 'auto', padding: 10, gap: 6 }}
+          style={{ width: 320, maxHeight: '76vh', overflowY: 'auto', padding: 12, gap: 10 }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, fontSize: '0.76rem' }}>
-            <span>Tổng quan ({doc.pages?.length || 1} trang)</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, fontSize: '0.78rem' }}>
+            <span>Tổng quan ({doc.pages?.length || 1} trang · kéo thả để đổi vị trí)</span>
             <button type="button" className="studio-btn studio-icon-btn" style={{ width: 22, height: 22 }} onClick={() => setShowPageOverview(false)}>×</button>
           </div>
-          {(doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }]).map((pg, idx, arr) => (
-            <div key={pg.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 8px', borderRadius: 7, border: '1px solid rgba(128,128,128,0.2)', background: 'var(--main-bg, #f8fafc)', fontSize: '0.74rem' }}>
-              <span
-                style={{ flex: 1, cursor: 'pointer', fontWeight: 600 }}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            {(doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }]).map((pg, idx, arr) => (
+              <div
+                key={pg.id}
+                draggable
+                onDragStart={(e) => e.dataTransfer.setData('text/smp-pg-idx', String(idx))}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const fromIdx = Number(e.dataTransfer.getData('text/smp-pg-idx'));
+                  if (!Number.isFinite(fromIdx) || fromIdx === idx) return;
+                  const next = [...arr];
+                  const [moved] = next.splice(fromIdx, 1);
+                  next.splice(idx, 0, moved);
+                  setDoc((prev) => ({ ...prev, pages: next }));
+                }}
                 onClick={() => {
                   const { h: sheetH } = getSheetSize(doc.pageMode);
                   const py = idx * ((sheetH || 1188) + 28);
                   setCamera((c) => clampCamera({ ...c, y: 20 - py * c.zoom }));
+                  setShowPageOverview(false);
+                }}
+                style={{
+                  cursor: 'grab',
+                  borderRadius: 8,
+                  overflow: 'hidden',
+                  border: '1px solid rgba(128,128,128,0.28)',
+                  background: '#fdfbf7',
+                  boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
+                  display: 'flex',
+                  flexDirection: 'column',
                 }}
               >
-                Trang {idx + 1}
-              </span>
-              <button
-                type="button"
-                className="studio-btn studio-icon-btn"
-                style={{ width: 22, height: 22 }}
-                disabled={idx === 0}
-                title="Đưa lên"
-                onClick={() => {
-                  const next = [...arr];
-                  [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
-                  setDoc((prev) => ({ ...prev, pages: next }));
-                }}
-              >
-                ↑
-              </button>
-              <button
-                type="button"
-                className="studio-btn studio-icon-btn"
-                style={{ width: 22, height: 22 }}
-                disabled={idx === arr.length - 1}
-                title="Đưa xuống"
-                onClick={() => {
-                  const next = [...arr];
-                  [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
-                  setDoc((prev) => ({ ...prev, pages: next }));
-                }}
-              >
-                ↓
-              </button>
-            </div>
-          ))}
+                <div style={{ aspectRatio: '840 / 1188', width: '100%', background: '#fdfbf7', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  {pg.bgImageDataUrl ? (
+                    <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
+                  ) : (
+                    <span style={{ fontSize: '0.7rem', opacity: 0.35 }}>A4</span>
+                  )}
+                </div>
+                <div style={{ padding: '4px 6px', fontSize: '0.7rem', fontWeight: 600, textAlign: 'center', background: 'var(--card-bg, #fff)', borderTop: '1px solid rgba(128,128,128,0.16)' }}>
+                  Trang {idx + 1}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
