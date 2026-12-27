@@ -289,7 +289,10 @@ export default function SmpStudio() {
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
+  const [dragOverPageIdx, setDragOverPageIdx] = useState<number | null>(null);
+  const [showTimerMenu, setShowTimerMenu] = useState(false);
   const [timerSec, setTimerSec] = useState(0);
+  const [timerCountdown, setTimerCountdown] = useState(false);
   const [timerRunning, setTimerRunning] = useState(false);
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
@@ -406,12 +409,24 @@ export default function SmpStudio() {
     });
   }, [doc.id, doc.title]);
 
-  // Practice / Exam timer tick
+  // Practice / Exam timer tick (supports both countdown & stopwatch!)
   useEffect(() => {
     if (!timerRunning) return;
-    const id = window.setInterval(() => setTimerSec((s) => s + 1), 1000);
+    const id = window.setInterval(() => {
+      setTimerSec((s) => {
+        if (timerCountdown) {
+          if (s <= 1) {
+            setTimerRunning(false);
+            window.smpToast?.('⏰ Hết giờ làm bài!', 'info');
+            return 0;
+          }
+          return s - 1;
+        }
+        return s + 1;
+      });
+    }, 1000);
     return () => window.clearInterval(id);
-  }, [timerRunning]);
+  }, [timerRunning, timerCountdown]);
 
   // ── Debounced Local-First Auto-Save + Error Toast + Pagehide Flush ──
   useEffect(() => {
@@ -1411,6 +1426,7 @@ export default function SmpStudio() {
     if (showSettings) setShowSettings(false);
     if (showExportModal) setShowExportModal(false);
     if (showPageOverview) setShowPageOverview(false);
+    if (showTimerMenu) setShowTimerMenu(false);
     if (showDiPillars) setShowDiPillars(false);
     if (diFlyout) setDiFlyout(null);
 
@@ -2365,17 +2381,16 @@ export default function SmpStudio() {
           <button
             id="smp-exam-mode-btn"
             type="button"
-            className="studio-btn"
-            title="Phòng thi & Bộ đếm giờ SMP"
-            onClick={() => {
-              const fn = (window as unknown as { smpOpenExamMode?: () => void; openExamModal?: () => void }).smpOpenExamMode
-                || (window as unknown as { openExamModal?: () => void }).openExamModal;
-              if (fn) fn();
-              else setTimerRunning((r) => !r);
-            }}
+            className={`studio-btn ${timerRunning ? 'active-soft' : ''}`}
+            title="Bộ đếm giờ & Phòng thi"
+            onClick={() => setShowTimerMenu((v) => !v)}
           >
             <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" size={14} />
-            {timerSec > 0 && <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', marginLeft: 4 }}>{String(Math.floor(timerSec / 60)).padStart(2, '0')}:{String(timerSec % 60).padStart(2, '0')}</span>}
+            {(timerSec > 0 || timerRunning) && (
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', marginLeft: 4 }}>
+                {String(Math.floor(timerSec / 60)).padStart(2, '0')}:{String(timerSec % 60).padStart(2, '0')}
+              </span>
+            )}
           </button>
           <span className="studio-divider" />
           <button
@@ -3151,6 +3166,52 @@ export default function SmpStudio() {
         </button>
       </div>
 
+      {/* Timer Setup Popover (Exam Countdown / Stopwatch) */}
+      {showTimerMenu && (
+        <div className="studio-settings-popover" role="dialog" aria-label="Thiết lập đồng hồ" style={{ width: 230, padding: 12, gap: 8 }}>
+          <div style={{ fontWeight: 700, fontSize: '0.76rem' }}>Thiết lập giờ thi / tự luyện</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+            {[15, 45, 90, 180].map((min) => (
+              <button
+                key={min}
+                type="button"
+                className="studio-btn"
+                style={{ height: 26, padding: '0 8px', fontSize: '0.72rem' }}
+                onClick={() => {
+                  setTimerCountdown(true);
+                  setTimerSec(min * 60);
+                  setTimerRunning(true);
+                  setShowTimerMenu(false);
+                }}
+              >
+                {min}p
+              </button>
+            ))}
+            <button
+              type="button"
+              className="studio-btn"
+              style={{ height: 26, padding: '0 8px', fontSize: '0.72rem' }}
+              onClick={() => {
+                setTimerCountdown(false);
+                setTimerSec(0);
+                setTimerRunning(true);
+                setShowTimerMenu(false);
+              }}
+            >
+              Tự đếm
+            </button>
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button type="button" className="studio-btn active-soft" style={{ flex: 1, height: 26, justifyContent: 'center' }} onClick={() => setTimerRunning((r) => !r)}>
+              {timerRunning ? 'Tạm dừng' : 'Tiếp tục'}
+            </button>
+            <button type="button" className="studio-btn" style={{ height: 26, padding: '0 10px' }} onClick={() => { setTimerRunning(false); setTimerSec(0); }}>
+              Đặt lại
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* PowerPoint / iPhone-Widget Style 2-Column Draggable Page Overview */}
       {showPageOverview && (
         <div
@@ -3160,7 +3221,7 @@ export default function SmpStudio() {
           style={{ width: 320, maxHeight: '76vh', overflowY: 'auto', padding: 12, gap: 10 }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, fontSize: '0.78rem' }}>
-            <span>Tổng quan ({doc.pages?.length || 1} trang · kéo thả để đổi vị trí)</span>
+            <span>Tổng quan ({doc.pages?.length || 1} trang)</span>
             <button type="button" className="studio-btn studio-icon-btn" style={{ width: 22, height: 22 }} onClick={() => setShowPageOverview(false)}>×</button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -3169,9 +3230,11 @@ export default function SmpStudio() {
                 key={pg.id}
                 draggable
                 onDragStart={(e) => e.dataTransfer.setData('text/smp-pg-idx', String(idx))}
-                onDragOver={(e) => e.preventDefault()}
+                onDragOver={(e) => { e.preventDefault(); setDragOverPageIdx(idx); }}
+                onDragLeave={() => setDragOverPageIdx(null)}
                 onDrop={(e) => {
                   e.preventDefault();
+                  setDragOverPageIdx(null);
                   const fromIdx = Number(e.dataTransfer.getData('text/smp-pg-idx'));
                   if (!Number.isFinite(fromIdx) || fromIdx === idx) return;
                   const next = [...arr];
@@ -3179,6 +3242,7 @@ export default function SmpStudio() {
                   next.splice(idx, 0, moved);
                   setDoc((prev) => ({ ...prev, pages: next }));
                 }}
+                onDragEnd={() => setDragOverPageIdx(null)}
                 onClick={() => {
                   const { h: sheetH } = getSheetSize(doc.pageMode);
                   const py = idx * ((sheetH || 1188) + 28);
@@ -3189,9 +3253,11 @@ export default function SmpStudio() {
                   cursor: 'grab',
                   borderRadius: 8,
                   overflow: 'hidden',
-                  border: '1px solid rgba(128,128,128,0.28)',
+                  border: dragOverPageIdx === idx ? '2px solid #0ea5e9' : '1px solid rgba(128,128,128,0.28)',
+                  transform: dragOverPageIdx === idx ? 'scale(1.04)' : 'scale(1)',
+                  transition: 'transform 0.16s ease, border-color 0.16s ease',
                   background: '#fdfbf7',
-                  boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
+                  boxShadow: dragOverPageIdx === idx ? '0 8px 20px rgba(14,165,233,0.25)' : '0 3px 10px rgba(0,0,0,0.08)',
                   display: 'flex',
                   flexDirection: 'column',
                 }}
