@@ -805,18 +805,28 @@ export default function SmpStudio() {
       renderInkStroke(ctx, stroke, isDark);
     }
 
-    // Lasso selection highlight box
-    if (lassoStrokeIds.length > 0) {
-      const selectedStrokes = doc.strokes.filter((s) => lassoStrokeIds.includes(s.id));
-      const b = getStrokesBounds(selectedStrokes);
-      if (b) {
+    // Lasso selection highlight box (covers BOTH ink strokes AND lassoed geometry points!)
+    if (lassoStrokeIds.length > 0 || (lassoPillPos && selectedGeoIds.length > 0)) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      if (lassoStrokeIds.length > 0) {
+        const b = getStrokesBounds(doc.strokes.filter((s) => lassoStrokeIds.includes(s.id)));
+        if (b) { minX = Math.min(minX, b.minX); minY = Math.min(minY, b.minY); maxX = Math.max(maxX, b.maxX); maxY = Math.max(maxY, b.maxY); }
+      }
+      for (const gid of selectedGeoIds) {
+        const g = evaluatedGeo.get(gid);
+        if (g?.kind === 'point') {
+          minX = Math.min(minX, g.x - 14); minY = Math.min(minY, g.y - 14);
+          maxX = Math.max(maxX, g.x + 14); maxY = Math.max(maxY, g.y + 14);
+        }
+      }
+      if (Number.isFinite(minX)) {
         ctx.save();
         ctx.strokeStyle = '#0ea5e9';
         ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
         ctx.lineWidth = 1.5 / camera.zoom;
         ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
-        ctx.fillRect(b.minX - 6, b.minY - 6, b.maxX - b.minX + 12, b.maxY - b.minY + 12);
-        ctx.strokeRect(b.minX - 6, b.minY - 6, b.maxX - b.minX + 12, b.maxY - b.minY + 12);
+        ctx.fillRect(minX - 6, minY - 6, maxX - minX + 12, maxY - minY + 12);
+        ctx.strokeRect(minX - 6, minY - 6, maxX - minX + 12, maxY - minY + 12);
         ctx.restore();
       }
     }
@@ -2873,10 +2883,10 @@ export default function SmpStudio() {
           ))}
         </div>
 
-        {/* Lasso Floating Action Pill (Ink → LaTeX-OCR + Color + Duplicate + Delete) */}
-        {lassoStrokeIds.length > 0 && lassoPillPos && (
+        {/* Lasso Floating Action Pill (Ink + Geo → LaTeX-OCR + Color + Duplicate + Delete) */}
+        {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0) && lassoPillPos && (
           <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y, flexWrap: 'wrap' }}>
-            <span>{lassoStrokeIds.length} nét</span>
+            <span>{lassoStrokeIds.length + selectedGeoIds.length} mục</span>
             <button type="button" onClick={handleLassoToLatex} disabled={isOcrLoading}>
               {isOcrLoading ? 'Đang quét...' : '✦ LaTeX'}
             </button>
