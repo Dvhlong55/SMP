@@ -1572,6 +1572,56 @@ body.dark-mode .studio-guide-card {
   transform: translateY(-1px);
 }
 
+/* ── Studio MathBlock: SMP CodeMirror 6 Live Visual Editor + Resize Handle ── */
+.studio-math-rich-wrap .smp-ve-wrap {
+  border-color: rgba(0, 158, 179, 0.25) !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+}
+.studio-math-rich-wrap .smp-ve-wrap.is-focused {
+  border-color: #009eb3 !important;
+  box-shadow: 0 0 0 2px rgba(0, 158, 179, 0.14);
+}
+.studio-math-rich-wrap .cm-scroller,
+.studio-math-rich-wrap .smp-ve-host,
+.studio-math-rich-wrap > textarea.studio-math-raw {
+  min-height: 52px !important;
+}
+.studio-math-rich-wrap .cm-scroller {
+  padding: 8px 10px !important;
+}
+.studio-math-rich-wrap .cm-content {
+  min-height: 36px !important;
+}
+.studio-math-resize-handle {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: -5px;
+  width: 10px;
+  cursor: ew-resize !important;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.studio-math-resize-handle::after {
+  content: '';
+  width: 3px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(0, 158, 179, 0.32);
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.studio-math-block:hover .studio-math-resize-handle::after,
+.studio-math-block.selected .studio-math-resize-handle::after {
+  opacity: 1;
+}
+.studio-math-resize-handle:hover::after {
+  background: #009eb3;
+}
+
 /* ── Studio Dashboard: macOS + SMP Light Theme & Mobile Optimization ── */
 .smp-dash {
   position: fixed;

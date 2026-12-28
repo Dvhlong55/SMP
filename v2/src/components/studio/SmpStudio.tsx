@@ -311,13 +311,72 @@ const MathBlockCard: React.FC<{
 }> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
   const [editing, setEditing] = useState(!block.latex.trim());
   const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
+  const taId = `smp-studio-ve-${block.id}`;
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   const boxLabel: Record<MathBlock['boxKind'], string> = {
-    none: 'LaTeX',
+    none: '',
     problem: 'Bài toán',
     lemma: 'Bổ đề',
     theorem: 'Định lý',
     solution: 'Lời giải',
+  };
+
+  // Attach SMP's exact CodeMirror 6 Live Visual Engine (from Challenge 4 / Forum)
+  useEffect(() => {
+    if (!editing) return;
+    let cancelled = false;
+    let pollTimer: number | null = null;
+    const attachEditor = () => {
+      if (cancelled) return;
+      const api = (window as unknown as {
+        SMPRichEditor?: {
+          attach: (id: string, opts?: Record<string, unknown>) => unknown;
+          getValue: (id: string) => string;
+          setValue: (id: string, v: string) => void;
+        };
+      }).SMPRichEditor;
+      const el = document.getElementById(taId) as HTMLTextAreaElement | null;
+      if (!api || !el) {
+        pollTimer = window.setTimeout(attachEditor, 120);
+        return;
+      }
+      api.attach(taId, { placeholder: '' });
+      const syncHandler = () => {
+        const nextVal = api.getValue(taId);
+        onChangeRef.current({ latex: nextVal });
+      };
+      el.addEventListener('input', syncHandler);
+      el.addEventListener('change', syncHandler);
+      return () => {
+        el.removeEventListener('input', syncHandler);
+        el.removeEventListener('change', syncHandler);
+      };
+    };
+    const cleanup = attachEditor();
+    return () => {
+      cancelled = true;
+      if (pollTimer !== null) window.clearTimeout(pollTimer);
+      if (typeof cleanup === 'function') cleanup();
+    };
+  }, [editing, taId]);
+
+  const startResize = (e: React.PointerEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = block.width || 280;
+    const onMove = (ev: PointerEvent) => {
+      const nextW = Math.max(160, Math.min(960, Math.round(startW + (ev.clientX - startX))));
+      onChangeRef.current({ width: nextW });
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
   };
 
   return (
@@ -325,7 +384,7 @@ const MathBlockCard: React.FC<{
       className={`studio-math-block ${block.boxKind !== 'none' ? `box-${block.boxKind}` : ''} ${
         selected ? 'selected' : ''
       }`}
-      style={{ left: block.x, top: block.y, width: block.width }}
+      style={{ left: block.x, top: block.y, width: block.width, minWidth: 160, position: 'absolute' }}
       onPointerDown={(e) => {
         e.stopPropagation();
         onSelect();
@@ -334,6 +393,18 @@ const MathBlockCard: React.FC<{
       <div className="studio-math-header" style={{ cursor: 'grab' }} onPointerDown={onDragStart}>
         <span>{block.boxKind !== 'none' ? (block.title || boxLabel[block.boxKind]) : ''}</span>
         <div className="studio-math-actions">
+          {editing && block.latex.trim() && (
+            <button
+              type="button"
+              className="studio-math-mini-btn"
+              title="Xong"
+              style={{ color: '#009eb3', fontWeight: 700 }}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => setEditing(false)}
+            >
+              ✓
+            </button>
+          )}
           <button
             type="button"
             className="studio-math-mini-btn studio-math-close"
@@ -347,53 +418,71 @@ const MathBlockCard: React.FC<{
       </div>
 
       {editing ? (
-        <textarea
-          autoFocus
-          className="studio-math-raw"
-          value={block.latex}
-          onChange={(e) => {
-            const ta = e.currentTarget;
-            const val = ta.value;
-            const pos = ta.selectionStart ?? val.length;
-            const before = val.slice(0, pos);
-            for (const sn of SMP_MATH_AUTO_SNIPPETS) {
-              if (before.endsWith(sn.t)) {
-                const replaceFrom = pos - sn.t.length;
-                if (sn.w && replaceFrom > 0 && /[a-zA-Z\\]/.test(val[replaceFrom - 1])) continue;
-                const nextVal = val.slice(0, replaceFrom) + sn.r + val.slice(pos);
-                const nextPos = replaceFrom + sn.r.length - (sn.back || 0);
-                onChange({ latex: nextVal });
-                window.requestAnimationFrame(() => {
-                  ta.selectionStart = ta.selectionEnd = nextPos;
-                });
+        <div
+          className="studio-math-rich-wrap"
+          onPointerDown={(e) => e.stopPropagation()}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === 'Escape' && block.latex.trim()) setEditing(false);
+          }}
+        >
+          <textarea
+            id={taId}
+            className="studio-math-raw"
+            defaultValue={block.latex}
+            placeholder=""
+            onInput={(e) => {
+              onChange({ latex: (e.currentTarget as HTMLTextAreaElement).value });
+            }}
+            onChange={(e) => {
+              const ta = e.currentTarget;
+              const val = ta.value;
+              const pos = ta.selectionStart ?? val.length;
+              const before = val.slice(0, pos);
+              for (const sn of SMP_MATH_AUTO_SNIPPETS) {
+                if (before.endsWith(sn.t)) {
+                  const replaceFrom = pos - sn.t.length;
+                  if (sn.w && replaceFrom > 0 && /[a-zA-Z\\]/.test(val[replaceFrom - 1])) continue;
+                  const nextVal = val.slice(0, replaceFrom) + sn.r + val.slice(pos);
+                  const nextPos = replaceFrom + sn.r.length - (sn.back || 0);
+                  onChange({ latex: nextVal });
+                  ta.value = nextVal;
+                  window.requestAnimationFrame(() => {
+                    ta.selectionStart = ta.selectionEnd = nextPos;
+                  });
+                  return;
+                }
+              }
+              onChange({ latex: val });
+            }}
+            onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && block.latex.trim()) {
+                e.preventDefault();
+                setEditing(false);
                 return;
               }
-            }
-            onChange({ latex: val });
-          }}
-          onKeyDown={(e) => {
-            const pairs: Record<string, string> = { '{': '}', '(': ')', '[': ']', '$': '$' };
-            const close = pairs[e.key];
-            if (!close) return;
-            const ta = e.currentTarget;
-            const start = ta.selectionStart;
-            const end = ta.selectionEnd;
-            e.preventDefault();
-            const val = block.latex;
-            const next = val.slice(0, start) + e.key + val.slice(start, end) + close + val.slice(end);
-            onChange({ latex: next });
-            window.requestAnimationFrame(() => {
-              ta.selectionStart = ta.selectionEnd = start + 1;
-            });
-          }}
-          onBlur={() => { if (block.latex.trim()) setEditing(false); }}
-          placeholder="Gõ LaTeX (=> thành \implies, // thành \frac{}{}, $...$)..."
-        />
+              const pairs: Record<string, string> = { '{': '}', '(': ')', '[': ']', '$': '$' };
+              const close = pairs[e.key];
+              if (!close) return;
+              const ta = e.currentTarget;
+              const start = ta.selectionStart;
+              const end = ta.selectionEnd;
+              e.preventDefault();
+              const val = ta.value;
+              const next = val.slice(0, start) + e.key + val.slice(start, end) + close + val.slice(end);
+              ta.value = next;
+              onChange({ latex: next });
+              window.requestAnimationFrame(() => {
+                ta.selectionStart = ta.selectionEnd = start + 1;
+              });
+            }}
+          />
+        </div>
       ) : (
         <div
           className="studio-math-preview"
           title="Kéo để di chuyển · Chạm để sửa"
-          style={{ padding: '8px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'grab', minHeight: 36 }}
+          style={{ padding: '8px 12px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'grab', minHeight: 36, overflowWrap: 'anywhere' }}
           onPointerDown={(e) => {
             dragOriginRef.current = { x: e.clientX, y: e.clientY };
             onDragStart(e);
@@ -412,6 +501,13 @@ const MathBlockCard: React.FC<{
           }}
         />
       )}
+
+      {/* Horizontal Right-Edge Resize Handle (pull left/right freely) */}
+      <div
+        className="studio-math-resize-handle"
+        title="Kéo trái/phải để đổi chiều rộng"
+        onPointerDown={startResize}
+      />
     </div>
   );
 };
