@@ -421,6 +421,10 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
     }
+    if ((obj as { hidden?: boolean }).hidden) {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { hidden?: boolean }).hidden = true;
+    }
   }
 
   return map;
