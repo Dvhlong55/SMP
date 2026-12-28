@@ -806,7 +806,12 @@ body.dark-mode .studio-di-flyout {
   --studio-cream: #FAF8F2;
   --studio-red: #B91C1C;
   --studio-gold: #B48A3E;
-  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'JetBrains Mono', monospace;
+}
+.smp-studio-shell h1,
+.smp-studio-shell h2,
+.smp-studio-shell .studio-math-preview {
+  font-family: 'Playfair Display', 'STIX Two Text', Georgia, serif;
 }
 .smp-studio-shell .studio-btn.active,
 .smp-studio-shell .studio-mode-pill.active,
