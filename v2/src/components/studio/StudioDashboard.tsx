@@ -336,6 +336,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             const parts = f.split('/');
             const depth = Math.max(0, parts.length - 1);
             const displayName = parts[parts.length - 1];
+            const isProtected = f === 'Nháp' || f === 'Bộ đề' || f === 'Bổ đề';
             const cnt = notebooks.filter((n) => (n.folder || '') === f || (n.folder || '').startsWith(f + '/')).length;
             const isMenuOpen = openMenu?.kind === 'folder' && openMenu.id === f;
             return (
@@ -471,38 +472,42 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         />
                       </label>
                     </div>
-                    <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
-                    <button
-                      type="button"
-                      className="studio-geo-dd-item"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        const next = prompt('Đổi tên thư mục:', f);
-                        if (next && next.trim() && next.trim() !== f) {
-                          onRenameFolder(f, next.trim());
-                          if (selectedFolder === f) setSelectedFolder(next.trim());
-                        }
-                      }}
-                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
-                    >
-                      <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                      <span>Đổi tên</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-geo-dd-item"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        if (confirm(`Xóa thư mục "${f}"? Các trang bên trong sẽ chuyển về Chưa phân loại.`)) {
-                          onDeleteFolder(f);
-                          if (selectedFolder === f) setSelectedFolder('ALL');
-                        }
-                      }}
-                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px', color: '#ef4444' }}
-                    >
-                      <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
-                      <span>Xóa thư mục</span>
-                    </button>
+                    {!isProtected && (
+                      <>
+                        <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
+                        <button
+                          type="button"
+                          className="studio-geo-dd-item"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            const next = prompt('Đổi tên thư mục:', f);
+                            if (next && next.trim() && next.trim() !== f) {
+                              onRenameFolder(f, next.trim());
+                              if (selectedFolder === f) setSelectedFolder(next.trim());
+                            }
+                          }}
+                          style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
+                        >
+                          <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                          <span>Đổi tên</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="studio-geo-dd-item"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            if (confirm(`Xóa thư mục "${f}"? Các trang bên trong sẽ chuyển về Chưa phân loại.`)) {
+                              onDeleteFolder(f);
+                              if (selectedFolder === f) setSelectedFolder('ALL');
+                            }
+                          }}
+                          style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px', color: '#ef4444' }}
+                        >
+                          <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                          <span>Xóa thư mục</span>
+                        </button>
+                      </>
+                    )}
                   </div>
                 )}
               </div>

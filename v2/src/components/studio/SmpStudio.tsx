@@ -582,7 +582,8 @@ export default function SmpStudio() {
   const [folders, setFolders] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('smp_studio_folders');
-      const parsed: string[] = raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Nháp'];
+      const parsed: string[] = raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Bộ đề', 'Nháp'];
+      if (!parsed.includes('Bộ đề')) parsed.push('Bộ đề');
       if (!parsed.includes('Nháp')) parsed.push('Nháp');
       return parsed;
     } catch {
@@ -758,7 +759,14 @@ export default function SmpStudio() {
   const studioToastTimerRef = useRef<number | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
-  const [cleanProofMode, setCleanProofMode] = useState(false);
+  const [cleanProofMode, setCleanProofMode] = useState<boolean>(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem('smp_studio_prefs_v1') || '{}');
+      return !!p.cleanProofMode;
+    } catch {
+      return false;
+    }
+  });
   const [showConjectures, setShowConjectures] = useState(false);
   const [showTimerChecklist, setShowTimerChecklist] = useState(false);
   const [timerChecks, setTimerChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
@@ -821,13 +829,48 @@ export default function SmpStudio() {
       localStorage.setItem('smp_studio_guide_seen', '1');
     } catch { /* ignore */ }
   }, []);
-  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('white');
-  const [darkUi, setDarkUi] = useState<boolean>(() =>
-    typeof document !== 'undefined' && document.body.classList.contains('dark-mode')
-  );
+  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem('smp_studio_prefs_v1') || '{}');
+      return p.paperPreset === 'cream' || p.paperPreset === 'chalk' || p.paperPreset === 'navy' ? p.paperPreset : 'white';
+    } catch {
+      return 'white';
+    }
+  });
+  const [darkUi, setDarkUi] = useState<boolean>(() => {
+    try {
+      if (typeof window === 'undefined') return false;
+      const saved = localStorage.getItem('smp_studio_theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return document.body.classList.contains('dark-mode');
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('dark-mode', darkUi);
+    document.documentElement.classList.toggle('dark-mode', darkUi);
+  }, [darkUi]);
   const islandRef = useRef<HTMLDivElement | null>(null);
   const [sliderPillY, setSliderPillY] = useState<number | null>(null);
-  const [zoomLocked, setZoomLocked] = useState(false);
+  const [zoomLocked, setZoomLocked] = useState<boolean>(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem('smp_studio_prefs_v1') || '{}');
+      return !!p.zoomLocked;
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'smp_studio_prefs_v1',
+        JSON.stringify({ paperPreset, zoomLocked, cleanProofMode })
+      );
+    } catch {}
+  }, [paperPreset, zoomLocked, cleanProofMode]);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
   const [dragOverPageIdx, setDragOverPageIdx] = useState<number | null>(null);
