@@ -306,10 +306,11 @@ const MathBlockCard: React.FC<{
   block: MathBlock;
   selected: boolean;
   onSelect: () => void;
-  onChange: (patch: Partial<MathBlock>) => void;
+  onChange: (patch: Partial<MathBlock> & { height?: number }) => void;
   onDelete: () => void;
+  onDone?: () => void;
   onDragStart: (e: React.PointerEvent) => void;
-}> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
+}> = ({ block, selected, onSelect, onChange, onDelete, onDone, onDragStart }) => {
   const [editing, setEditing] = useState(!block.latex.trim());
   const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
   const taId = `smp-studio-ve-${block.id}`;
@@ -363,14 +364,32 @@ const MathBlockCard: React.FC<{
     };
   }, [editing, taId]);
 
-  const startResize = (e: React.PointerEvent) => {
+  const startResize = (dir: 'n' | 's' | 'e' | 'w') => (e: React.PointerEvent) => {
     e.stopPropagation();
     e.preventDefault();
     const startX = e.clientX;
-    const startW = block.width || 280;
+    const startY = e.clientY;
+    const origX = block.x;
+    const origY = block.y;
+    const origW = block.width || 280;
+    const cardEl = (e.currentTarget as HTMLElement).parentElement;
+    const origH = (block as MathBlock & { height?: number }).height || cardEl?.getBoundingClientRect().height || 88;
     const onMove = (ev: PointerEvent) => {
-      const nextW = Math.max(160, Math.min(960, Math.round(startW + (ev.clientX - startX))));
-      onChangeRef.current({ width: nextW });
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (dir === 'e') {
+        onChangeRef.current({ width: Math.max(160, Math.min(960, Math.round(origW + dx))) });
+      } else if (dir === 'w') {
+        const nextW = Math.max(160, Math.min(960, Math.round(origW - dx)));
+        const appliedDx = origW - nextW;
+        onChangeRef.current({ x: Math.round(origX + appliedDx), width: nextW });
+      } else if (dir === 's') {
+        onChangeRef.current({ height: Math.max(68, Math.min(720, Math.round(origH + dy))) });
+      } else if (dir === 'n') {
+        const nextH = Math.max(68, Math.min(720, Math.round(origH - dy)));
+        const appliedDy = origH - nextH;
+        onChangeRef.current({ y: Math.round(origY + appliedDy), height: nextH });
+      }
     };
     const onUp = () => {
       window.removeEventListener('pointermove', onMove);
@@ -380,12 +399,14 @@ const MathBlockCard: React.FC<{
     window.addEventListener('pointerup', onUp);
   };
 
+  const blockHeight = (block as MathBlock & { height?: number }).height;
+
   return (
     <div
       className={`studio-math-block ${block.boxKind !== 'none' ? `box-${block.boxKind}` : ''} ${
         selected ? 'selected' : ''
       }`}
-      style={{ left: block.x, top: block.y, width: block.width, minWidth: 160, position: 'absolute' }}
+      style={{ left: block.x, top: block.y, width: block.width, minWidth: 160, minHeight: blockHeight, position: 'absolute', display: 'flex', flexDirection: 'column' }}
       onPointerDown={(e) => {
         e.stopPropagation();
         onSelect();
@@ -394,14 +415,17 @@ const MathBlockCard: React.FC<{
       <div className="studio-math-header" style={{ cursor: 'grab' }} onPointerDown={onDragStart}>
         <span>{block.boxKind !== 'none' ? (block.title || boxLabel[block.boxKind]) : ''}</span>
         <div className="studio-math-actions">
-          {editing && block.latex.trim() && (
+          {editing && (
             <button
               type="button"
               className="studio-math-mini-btn"
-              title="Xong"
+              title="Xong · Chuyển về công cụ Bàn tay"
               style={{ color: '#009eb3', fontWeight: 700 }}
               onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => setEditing(false)}
+              onClick={() => {
+                if (block.latex.trim()) setEditing(false);
+                onDone?.();
+              }}
             >
               ✓
             </button>
@@ -503,12 +527,11 @@ const MathBlockCard: React.FC<{
         />
       )}
 
-      {/* Horizontal Right-Edge Resize Handle (pull left/right freely) */}
-      <div
-        className="studio-math-resize-handle"
-        title="Kéo trái/phải để đổi chiều rộng"
-        onPointerDown={startResize}
-      />
+      {/* 4-direction resize handles (left / right / top / bottom) */}
+      <div className="studio-math-resize-e" title="Kéo phải để đổi chiều rộng" onPointerDown={startResize('e')} />
+      <div className="studio-math-resize-w" title="Kéo trái để đổi chiều rộng" onPointerDown={startResize('w')} />
+      <div className="studio-math-resize-s" title="Kéo xuống để đổi chiều cao" onPointerDown={startResize('s')} />
+      <div className="studio-math-resize-n" title="Kéo lên để đổi chiều cao" onPointerDown={startResize('n')} />
     </div>
   );
 };
@@ -4068,6 +4091,10 @@ export default function SmpStudio() {
                   mathBlocks: prev.mathBlocks.map((m) => (m.id === block.id ? { ...m, ...patch } : m)),
                 }))
               }
+              onDone={() => {
+                setSelectedMathId(null);
+                setTool('select');
+              }}
               onDelete={() => {
                 commitScene((prev) => ({
                   ...prev,

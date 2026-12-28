@@ -1593,32 +1593,54 @@ body.dark-mode .studio-guide-card {
 .studio-math-rich-wrap .cm-content {
   min-height: 36px !important;
 }
-.studio-math-resize-handle {
+.studio-math-resize-e,
+.studio-math-resize-w,
+.studio-math-resize-n,
+.studio-math-resize-s {
   position: absolute;
-  top: 8px;
-  bottom: 8px;
-  right: -5px;
-  width: 10px;
-  cursor: ew-resize !important;
   z-index: 6;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.studio-math-resize-handle::after {
+.studio-math-resize-e { top: 8px; bottom: 8px; right: -5px; width: 10px; cursor: ew-resize !important; }
+.studio-math-resize-w { top: 8px; bottom: 8px; left: -5px; width: 10px; cursor: ew-resize !important; }
+.studio-math-resize-n { left: 10px; right: 10px; top: -5px; height: 10px; cursor: ns-resize !important; }
+.studio-math-resize-s { left: 10px; right: 10px; bottom: -5px; height: 10px; cursor: ns-resize !important; }
+.studio-math-resize-e::after,
+.studio-math-resize-w::after {
   content: '';
   width: 3px;
-  height: 26px;
+  height: 24px;
   border-radius: 999px;
-  background: rgba(0, 158, 179, 0.32);
+  background: rgba(0, 158, 179, 0.34);
   opacity: 0;
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
-.studio-math-block:hover .studio-math-resize-handle::after,
-.studio-math-block.selected .studio-math-resize-handle::after {
+.studio-math-resize-n::after,
+.studio-math-resize-s::after {
+  content: '';
+  height: 3px;
+  width: 28px;
+  border-radius: 999px;
+  background: rgba(0, 158, 179, 0.34);
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.studio-math-block:hover .studio-math-resize-e::after,
+.studio-math-block:hover .studio-math-resize-w::after,
+.studio-math-block:hover .studio-math-resize-n::after,
+.studio-math-block:hover .studio-math-resize-s::after,
+.studio-math-block.selected .studio-math-resize-e::after,
+.studio-math-block.selected .studio-math-resize-w::after,
+.studio-math-block.selected .studio-math-resize-n::after,
+.studio-math-block.selected .studio-math-resize-s::after {
   opacity: 1;
 }
-.studio-math-resize-handle:hover::after {
+.studio-math-resize-e:hover::after,
+.studio-math-resize-w:hover::after,
+.studio-math-resize-n:hover::after,
+.studio-math-resize-s:hover::after {
   background: #009eb3;
 }
 
