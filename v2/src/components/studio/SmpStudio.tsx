@@ -2334,16 +2334,7 @@ export default function SmpStudio() {
           >
             <Icon d="m15 18-6-6 6-6" size={16} />
           </button>
-          <button
-            type="button"
-            className="studio-btn studio-icon-btn"
-            title="Mở thư mục & danh sách trang"
-            aria-label="Mở danh sách sổ tay"
-            onClick={() => setShowNotebooksModal(true)}
-          >
-            <Icon d="M4 6h16M4 12h16M4 18h16" size={16} />
-          </button>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, overflowX: 'auto', scrollbarWidth: 'none', flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 0, overflowX: 'auto', scrollbarWidth: 'none', flex: 1, minWidth: 0 }}>
             {openTabs.map((tab) => {
               const active = tab.id === doc.id;
               return (
@@ -2376,9 +2367,10 @@ export default function SmpStudio() {
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     maxWidth: 180,
-                    background: active ? 'rgba(14,165,233,0.14)' : 'transparent',
-                    color: active ? '#0284c7' : 'var(--text-muted, #64748b)',
-                    border: active ? '1px solid rgba(14,165,233,0.35)' : '1px solid transparent',
+                    background: active ? 'rgba(185,28,28,0.1)' : 'transparent',
+                    color: active ? '#B91C1C' : 'var(--text-muted, #64748b)',
+                    borderRight: '1px solid rgba(128,128,128,0.2)',
+                    borderRadius: active ? 6 : 0,
                     fontWeight: active ? 600 : 400,
                     flexShrink: 0,
                   }}
@@ -3214,31 +3206,30 @@ export default function SmpStudio() {
         </div>
       </div>
 
-      {/* Smart Ink Contextual Revert Chip (3.2s: keep raw ink in 1 click!) */}
+      {/* Smart Ink Simple Bottom-Left Revert Notice */}
       {smartChip && (
         <div
           style={{
             position: 'absolute',
-            bottom: 62,
-            left: '50%',
-            transform: 'translateX(-50%)',
+            bottom: 14,
+            left: 16,
             zIndex: 85,
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            padding: '6px 12px',
-            borderRadius: 999,
-            background: 'rgba(15, 23, 42, 0.92)',
-            color: '#F8FAFC',
-            fontSize: '0.76rem',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
+            padding: '5px 10px',
+            borderRadius: 7,
+            background: 'var(--card-bg, #ffffff)',
+            color: 'var(--text-dark, #0F172A)',
+            border: '1px solid rgba(128,128,128,0.25)',
+            fontSize: '0.73rem',
           }}
         >
-          <span>✦ {smartChip.label}</span>
+          <span>{smartChip.label}</span>
           <span style={{ opacity: 0.35 }}>|</span>
           <button
             type="button"
-            style={{ border: 'none', background: 'rgba(180,138,62,0.28)', color: '#FDE68A', borderRadius: 999, padding: '3px 9px', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600 }}
+            style={{ border: 'none', background: 'transparent', color: '#B91C1C', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600, padding: 0 }}
             onClick={() => {
               const delSet = new Set(smartChip.addedIds);
               commitScene((prev) => ({
@@ -3265,7 +3256,8 @@ export default function SmpStudio() {
         </button>
       )}
 
-      {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
+      {/* Compact Multi-Page Switcher moved cleanly to topbar (no bottom iPad dock overlap!) */}
+      {false && (
       <div
         style={{
           position: 'absolute',
@@ -3377,6 +3369,7 @@ export default function SmpStudio() {
           +
         </button>
       </div>
+      )}
 
       {/* Timer Setup Popover (Exam Countdown / Stopwatch) */}
       {showTimerMenu && (
