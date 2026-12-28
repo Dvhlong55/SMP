@@ -15,17 +15,16 @@ export function invalidateStrokeCache(id?: string) {
 
 export function getPenOptions(tool: PenTool, size: number, isComplete = true): StrokeOptions {
   if (tool === 'fountain') {
-    // Excalidraw-grade Apple Pencil tuning: ease-out sine pressure curve,
-    // streamline 0.5 for Safari jitter elimination, zero start/end needle pinching
+    // Expressive calligraphy thick-thin modulation tuned for Apple Pencil & mouse
     return {
-      size: size * 1.25,
-      thinning: 0.48,
-      smoothing: 0.5,
-      streamline: 0.5,
+      size: size * 1.38,
+      thinning: 0.68,
+      smoothing: 0.56,
+      streamline: 0.46,
       simulatePressure: false,
       easing: (t) => Math.sin((t * Math.PI) / 2),
-      start: { taper: 0, cap: true },
-      end: { taper: 0, cap: true },
+      start: { taper: Math.min(10, size * 1.8), cap: true },
+      end: { taper: Math.min(12, size * 2.2), cap: true },
       last: isComplete,
     };
   }
@@ -91,7 +90,11 @@ export function buildStrokePath2D(stroke: InkStroke): Path2D {
   const input = stroke.points.map((p) => [
     p.x,
     p.y,
-    hasRealPressure ? Math.min(1, 0.36 + (p.pressure || 0.5) * 0.64) : 0.5,
+    hasRealPressure
+      ? stroke.tool === 'fountain'
+        ? Math.min(1, 0.18 + Math.pow(p.pressure || 0.5, 0.9) * 0.9)
+        : Math.min(1, 0.36 + (p.pressure || 0.5) * 0.64)
+      : 0.5,
   ]);
   const outline = getStroke(input, opts);
   const path = new Path2D(getSvgPathFromStrokePoints(outline));

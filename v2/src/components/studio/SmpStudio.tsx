@@ -76,7 +76,7 @@ declare global {
 type ModeTab = 'ink' | 'diagram' | 'geo' | 'math';
 
 const INK_SWATCHES = ['#0F172A', '#B91C1C', '#B48A3E', '#2563EB', '#15803D', '#7E22CE', '#0891B2', '#FFFFFF'];
-const HIGHLIGHT_SWATCHES = ['#fde047', '#67e8f9', '#86efac', '#fda4af', '#d8b4fe'];
+const HIGHLIGHT_SWATCHES = ['#fde047', '#facc15', '#67e8f9', '#86efac', '#fda4af', '#d8b4fe'];
 
 const OLYMPIAD_SNIPPETS: { label: string; insert: string }[] = [
   { label: 'a/b', insert: '\\frac{#?}{#?}' },
@@ -203,7 +203,7 @@ const MAX_PENS = 6;
 const DEFAULT_PENS: PenPreset[] = [
   { id: 'pen-1', type: 'fountain', color: '#0F172A', size: 3.5, opacity: 1 },
   { id: 'pen-2', type: 'ballpoint', color: '#B91C1C', size: 2.5, opacity: 1 },
-  { id: 'pen-3', type: 'highlighter', color: '#FACC15', size: 5, opacity: 0.35 },
+  { id: 'pen-3', type: 'highlighter', color: '#fde047', size: 5, opacity: 0.38 },
 ];
 
 function loadSavedPens(): PenPreset[] {
@@ -252,20 +252,31 @@ const PenStrokePreview: React.FC<{ pen: PenPreset; width?: number; height?: numb
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
+    // Draw sample math text underneath highlighter so user sees real translucency!
+    if (pen.type === 'highlighter') {
+      ctx.save();
+      ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('f(x) = x² + 1', width / 2, height / 2);
+      ctx.restore();
+    }
+
     const padX = 16;
     const midY = height / 2;
-    const amp = pen.type === 'highlighter' ? height * 0.14 : height * 0.24;
-    const steps = 28;
+    const amp = pen.type === 'highlighter' ? 1.5 : height * 0.25;
+    const steps = 32;
     const pts = Array.from({ length: steps + 1 }, (_, i) => {
       const t = i / steps;
       const x = padX + t * (width - padX * 2);
       const y = midY - Math.sin(t * Math.PI * 2) * amp;
       const pressure =
         pen.type === 'fountain'
-          ? 0.2 + 0.78 * Math.pow(Math.sin(t * Math.PI), 0.7)
+          ? 0.14 + 0.84 * Math.pow(Math.abs(Math.sin(t * Math.PI * 1.5)), 1.15)
           : pen.type === 'highlighter'
             ? 0.85
-            : 0.52 + 0.18 * Math.sin(t * Math.PI);
+            : 0.52;
       return { x, y, pressure, t: i * 8 };
     });
 
@@ -275,7 +286,7 @@ const PenStrokePreview: React.FC<{ pen: PenPreset; width?: number; height?: numb
         id: '__preview__',
         tool: pen.type,
         color: pen.color,
-        size: pen.type === 'highlighter' ? Math.min(7, pen.size) : pen.size,
+        size: pen.type === 'highlighter' ? Math.min(6.5, pen.size) : pen.size,
         opacity: pen.opacity,
         points: pts,
       },
@@ -5299,7 +5310,12 @@ export default function SmpStudio() {
                               borderRadius: 99,
                               background: pen.color,
                               opacity: Math.max(0.45, pen.opacity),
-                              border: pen.color.toUpperCase() === '#FFFFFF' ? '0.5px solid rgba(15,23,42,0.35)' : 'none',
+                              border:
+                                pen.color.toUpperCase() === '#FFFFFF' ||
+                                pen.color.toLowerCase() === '#fde047' ||
+                                pen.color.toLowerCase() === '#facc15'
+                                  ? '0.75px solid rgba(15,23,42,0.32)'
+                                  : 'none',
                               boxShadow: isSelectedPen ? '0 0 0 1px rgba(255,255,255,0.6)' : 'none',
                               pointerEvents: 'none',
                             }}
@@ -5307,9 +5323,25 @@ export default function SmpStudio() {
                         </button>
 
                         {diFlyout === `pen-${pen.id}` && (
-                          <div className="studio-di-flyout" style={{ width: 212, gap: 9, padding: 11 }} onClick={(e) => e.stopPropagation()}>
+                          <div className="studio-di-flyout" style={{ width: 214, gap: 9, padding: 11 }} onClick={(e) => e.stopPropagation()}>
+                            {/* 0. Header with pen name + isolated Delete button on top-right */}
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1px' }}>
+                              <span style={{ fontWeight: 700, fontSize: '0.73rem', opacity: 0.78 }}>{PEN_TYPE_META[pen.type]}</span>
+                              {pens.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="studio-btn studio-icon-btn studio-math-close"
+                                  style={{ width: 22, height: 22, minWidth: 22 }}
+                                  title="Xóa cây bút này"
+                                  onClick={() => deletePen(pen.id)}
+                                >
+                                  <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
+                                </button>
+                              )}
+                            </div>
+
                             {/* 1. Live stroke curve rendered by inkEngine.ts */}
-                            <PenStrokePreview pen={pen} width={188} height={48} />
+                            <PenStrokePreview pen={pen} width={190} height={48} />
 
                             {/* 2. Pen type selector with mini sample strokes */}
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 5 }}>
@@ -5323,11 +5355,11 @@ export default function SmpStudio() {
                                     onClick={() => {
                                       const patch: Partial<PenPreset> = { type: pt };
                                       if (pt === 'highlighter') {
-                                        if (pen.opacity > 0.65) patch.opacity = 0.35;
-                                        if (!HIGHLIGHT_SWATCHES.includes(pen.color)) patch.color = '#FACC15';
+                                        if (pen.opacity > 0.65) patch.opacity = 0.38;
+                                        if (!HIGHLIGHT_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase())) patch.color = '#fde047';
                                       } else if (pen.type === 'highlighter') {
                                         patch.opacity = 1;
-                                        if (HIGHLIGHT_SWATCHES.includes(pen.color) && !INK_SWATCHES.includes(pen.color)) {
+                                        if (HIGHLIGHT_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase()) && !INK_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase())) {
                                           patch.color = '#0F172A';
                                         }
                                       }
@@ -5395,28 +5427,31 @@ export default function SmpStudio() {
                               </div>
                             </div>
 
-                            {/* 4. Color swatches */}
+                            {/* 4. Color swatches (case-insensitive active ring) */}
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
-                              {(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
-                                <button
-                                  key={sw}
-                                  type="button"
-                                  onClick={() => updateActivePen({ color: sw })}
-                                  style={{
-                                    width: 22,
-                                    height: 22,
-                                    borderRadius: '50%',
-                                    background: sw,
-                                    border: pen.color === sw ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.2)',
-                                    cursor: 'pointer',
-                                    padding: 0,
-                                    boxShadow: pen.color === sw ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none',
-                                  }}
-                                />
-                              ))}
+                              {(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => {
+                                const isActiveColor = pen.color.toLowerCase() === sw.toLowerCase();
+                                return (
+                                  <button
+                                    key={sw}
+                                    type="button"
+                                    onClick={() => updateActivePen({ color: sw })}
+                                    style={{
+                                      width: 22,
+                                      height: 22,
+                                      borderRadius: '50%',
+                                      background: sw,
+                                      border: isActiveColor ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.22)',
+                                      cursor: 'pointer',
+                                      padding: 0,
+                                      boxShadow: isActiveColor ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none',
+                                    }}
+                                  />
+                                );
+                              })}
                             </div>
 
-                            {/* 5. Layer switch + Hide draft + Delete pen */}
+                            {/* 5. Layer switch + Hide draft (isolated from Delete) */}
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                               <div className="mac-segmented">
                                 <button type="button" className={`mac-seg-btn ${activeLayer === 'clean' ? 'on' : ''}`} onClick={() => setActiveLayer('clean')}>Chính</button>
@@ -5425,17 +5460,6 @@ export default function SmpStudio() {
                               <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
                                 <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
                               </button>
-                              {pens.length > 1 && (
-                                <button
-                                  type="button"
-                                  className="studio-btn studio-icon-btn studio-math-close"
-                                  style={{ width: 24, height: 24, marginLeft: 'auto' }}
-                                  title="Xóa cây bút này"
-                                  onClick={() => deletePen(pen.id)}
-                                >
-                                  <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
-                                </button>
-                              )}
                             </div>
                           </div>
                         )}
