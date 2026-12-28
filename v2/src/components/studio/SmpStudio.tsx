@@ -556,6 +556,17 @@ export default function SmpStudio() {
     });
   }, []);
 
+  // Block Safari iPadOS page-level pinch-zoom (gesturestart/gesturechange) so ONLY the paper zooms!
+  useEffect(() => {
+    const preventSafariZoom = (e: Event) => e.preventDefault();
+    document.addEventListener('gesturestart', preventSafariZoom, { passive: false });
+    document.addEventListener('gesturechange', preventSafariZoom, { passive: false });
+    return () => {
+      document.removeEventListener('gesturestart', preventSafariZoom);
+      document.removeEventListener('gesturechange', preventSafariZoom);
+    };
+  }, []);
+
   // Clear any stuck geometry ghost preview whenever switching tools
   useEffect(() => {
     setGeoPendingIds([]);
@@ -3217,6 +3228,58 @@ export default function SmpStudio() {
         )}
         </div>
       </div>
+
+      {/* Floating Geometry Style Pill (when selecting a line/segment/circle with Hand tool!) */}
+      {selectedGeoIds.length > 0 && !lassoPillPos && (
+        <div
+          className="studio-lasso-pill"
+          style={{ position: 'absolute', bottom: 16, left: '50%', transform: 'translateX(-50%)', zIndex: 82 }}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              const idSet = new Set(selectedGeoIds);
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: prev.geoObjects.map((o) =>
+                  idSet.has(o.id) && 'dashed' in o ? { ...o, dashed: !o.dashed } : o
+                ),
+              }));
+            }}
+          >
+            Liền / Đứt
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const idSet = new Set(selectedGeoIds);
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: prev.geoObjects.map((o) =>
+                  idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
+                ),
+              }));
+              setSelectedGeoIds([]);
+            }}
+          >
+            Ẩn
+          </button>
+          <button
+            type="button"
+            className="danger"
+            onClick={() => {
+              const idSet = new Set(selectedGeoIds);
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: prev.geoObjects.filter((o) => !idSet.has(o.id) && !Object.values(o).some((v) => typeof v === 'string' && idSet.has(v))),
+              }));
+              setSelectedGeoIds([]);
+            }}
+          >
+            Xóa
+          </button>
+        </div>
+      )}
 
       {/* Smart Ink Simple Bottom-Left Revert Notice */}
       {smartChip && (
