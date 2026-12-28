@@ -79,21 +79,24 @@ export function classifySmartInk(
   const snapPtR = 24 / zoom;
   const refLineTol = 15 / zoom;
 
-  // 2. Priority 0: Scribble-to-Erase (zig-zag with >= 3 sharp direction reversals)
-  if (diag >= 24 / zoom && totalLen > diag * 2.4) {
+  // 2. Priority 0: Scribble-to-Erase (wavy/zig-zag stroke with >= 3 direction turns)
+  if (diag >= 24 / zoom && totalLen > diag * 1.55) {
     let reversals = 0;
+    let anchor = rawPoints[0];
     let prevDx = 0, prevDy = 0;
-    for (let i = 3; i < rawPoints.length; i += 3) {
-      const dx = rawPoints[i].x - rawPoints[i - 3].x;
-      const dy = rawPoints[i].y - rawPoints[i - 3].y;
+    const minStep = 5 / zoom;
+    for (let i = 1; i < rawPoints.length; i++) {
+      const dx = rawPoints[i].x - anchor.x;
+      const dy = rawPoints[i].y - anchor.y;
       const mag = Math.hypot(dx, dy);
-      if (mag < 4 / zoom) continue;
+      if (mag < minStep) continue;
       if (prevDx !== 0 || prevDy !== 0) {
         const dot = (dx * prevDx + dy * prevDy) / (mag * Math.hypot(prevDx, prevDy));
-        if (dot < -0.5) reversals++;
+        if (dot < 0.1) reversals++;
       }
       prevDx = dx;
       prevDy = dy;
+      anchor = rawPoints[i];
     }
     if (reversals >= 3) {
       return { kind: 'erase', center, bounds: { minX, minY, maxX, maxY } };
