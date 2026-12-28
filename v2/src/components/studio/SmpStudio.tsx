@@ -3701,7 +3701,14 @@ export default function SmpStudio() {
                               <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 18, height: 18, borderRadius: '50%', background: sw, border: color === sw ? '2px solid #0ea5e9' : '1px solid rgba(128,128,128,0.35)', cursor: 'pointer', padding: 0 }} />
                             ))}
                           </div>
-                          <input type="range" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                            <input type="range" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
+                            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 6px', pointerEvents: 'none' }}>
+                              {[0, 1, 2, 3, 4].map((t) => (
+                                <span key={t} style={{ width: 1, height: 5, background: 'rgba(128,128,128,0.45)' }} />
+                              ))}
+                            </div>
+                          </div>
                           <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                             <button type="button" className={`studio-btn ${activeLayer === 'clean' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('clean')}>Chính</button>
                             <button type="button" className={`studio-btn ${activeLayer === 'draft' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('draft')}>Nháp</button>
