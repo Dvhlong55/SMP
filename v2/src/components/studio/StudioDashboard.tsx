@@ -22,14 +22,14 @@ interface StudioDashboardProps {
   onCloseDashboard: () => void;
 }
 
-const FOLDER_SWATCHES = ['#0284C7', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#0891B2'];
+const FOLDER_SWATCHES = ['#009eb3', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#0891B2'];
 
 // Basic macOS + SMP cover palettes (calm academic tones)
 const COVER_THEMES = [
-  { bg: 'linear-gradient(155deg, #0EA5E9 0%, #0284C7 55%, #0369A1 100%)', brand: '#0284C7', pattern: 'rgba(255,255,255,0.22)' },
+  { bg: 'linear-gradient(155deg, #009eb3 0%, #009eb3 55%, #007d8f 100%)', brand: '#009eb3', pattern: 'rgba(255,255,255,0.22)' },
   { bg: 'linear-gradient(155deg, #334155 0%, #1E293B 55%, #0F172A 100%)', brand: '#0F172A', pattern: 'rgba(255,255,255,0.14)' },
-  { bg: 'linear-gradient(155deg, #38BDF8 0%, #0284C7 100%)', brand: '#0369A1', pattern: 'rgba(255,255,255,0.24)' },
-  { bg: 'linear-gradient(155deg, #F8FAFC 0%, #E2E8F0 100%)', brand: '#0284C7', pattern: 'rgba(15,23,42,0.1)', light: true },
+  { bg: 'linear-gradient(155deg, #009eb3 0%, #009eb3 100%)', brand: '#007d8f', pattern: 'rgba(255,255,255,0.24)' },
+  { bg: 'linear-gradient(155deg, #F8FAFC 0%, #E2E8F0 100%)', brand: '#009eb3', pattern: 'rgba(15,23,42,0.1)', light: true },
 ];
 
 function getCoverTheme(id: string) {
@@ -198,14 +198,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             padding: '10px 14px',
             borderRadius: 999,
             border: 'none',
-            background: '#0284C7',
+            background: '#009eb3',
             color: '#fff',
             fontWeight: 700,
             fontSize: '0.8rem',
             cursor: 'pointer',
             textAlign: 'center',
             fontFamily: 'inherit',
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.28)',
+            boxShadow: '0 4px 12px rgba(0, 158, 179, 0.28)',
             whiteSpace: 'nowrap',
           }}
         >
@@ -231,8 +231,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 padding: '8px 10px',
                 borderRadius: 10,
                 border: 'none',
-                background: selectedFolder === sys.id ? 'rgba(2, 132, 199, 0.12)' : 'transparent',
-                color: selectedFolder === sys.id ? '#0284C7' : '#334155',
+                background: selectedFolder === sys.id ? 'rgba(0, 158, 179, 0.12)' : 'transparent',
+                color: selectedFolder === sys.id ? '#009eb3' : '#334155',
                 fontWeight: selectedFolder === sys.id ? 600 : 400,
                 cursor: 'pointer',
                 textAlign: 'left',
@@ -267,8 +267,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     gap: 8,
                     padding: '7px 8px 7px 10px',
                     borderRadius: 10,
-                    background: selectedFolder === f ? 'rgba(2, 132, 199, 0.12)' : 'transparent',
-                    color: selectedFolder === f ? '#0284C7' : '#334155',
+                    background: selectedFolder === f ? 'rgba(0, 158, 179, 0.12)' : 'transparent',
+                    color: selectedFolder === f ? '#009eb3' : '#334155',
                     fontWeight: selectedFolder === f ? 600 : 400,
                     cursor: 'pointer',
                   }}
@@ -357,7 +357,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                             width: 15,
                             height: 15,
                             borderRadius: '50%',
-                            border: folderColors[f] === sw ? '2px solid #0284C7' : '1px solid rgba(15,23,42,0.18)',
+                            border: folderColors[f] === sw ? '2px solid #009eb3' : '1px solid rgba(15,23,42,0.18)',
                             background: sw,
                             cursor: 'pointer',
                             padding: 0,
@@ -556,8 +556,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         fontWeight: 700,
                         padding: '2px 7px',
                         borderRadius: 999,
-                        background: 'rgba(2,132,199,0.1)',
-                        color: '#0284C7',
+                        background: 'rgba(0, 158, 179,0.1)',
+                        color: '#009eb3',
                         zIndex: 2,
                       }}
                     >

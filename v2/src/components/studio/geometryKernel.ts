@@ -350,7 +350,7 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
           const g = { x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 };
           if (cc) {
             const u = norm(g.x - cc.cx, g.y - cc.cy);
-            if (u) map.set(obj.id, { kind: 'line', p: g, dx: u.dx, dy: u.dy, dashed: obj.dashed ?? true, color: obj.color || '#0ea5e9' });
+            if (u) map.set(obj.id, { kind: 'line', p: g, dx: u.dx, dy: u.dy, dashed: obj.dashed ?? true, color: obj.color || '#009eb3' });
           }
         }
         break;
@@ -522,7 +522,7 @@ export function renderGeoScene(
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = isSel
-      ? '#0ea5e9'
+      ? '#009eb3'
       : geo.dashed
       ? 'rgba(17, 24, 39, 0.65)'
       : geo.kind === 'circle'
@@ -578,10 +578,10 @@ export function renderGeoScene(
     ctx.save();
     ctx.beginPath();
     ctx.arc(geo.x, geo.y, isSel ? 6 : 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? '#0ea5e9' : '#ffffff';
+    ctx.fillStyle = isSel ? '#009eb3' : '#ffffff';
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = isSel ? '#0284c7' : '#111827';
+    ctx.strokeStyle = isSel ? '#009eb3' : '#111827';
     ctx.stroke();
 
     // Smart label offset with clean white halo (lblw) + auto LaTeX subscript/superscript/Greek!

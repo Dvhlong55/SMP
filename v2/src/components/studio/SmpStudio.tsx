@@ -1125,7 +1125,7 @@ export default function SmpStudio() {
       }
       if (Number.isFinite(minX)) {
         ctx.save();
-        ctx.strokeStyle = '#0ea5e9';
+        ctx.strokeStyle = '#009eb3';
         ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
         ctx.lineWidth = 1.5 / camera.zoom;
         ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
@@ -1205,7 +1205,7 @@ export default function SmpStudio() {
 
     if (lassoPolyRef.current.length > 1) {
       ctx.save();
-      ctx.strokeStyle = '#0ea5e9';
+      ctx.strokeStyle = '#009eb3';
       ctx.fillStyle = 'rgba(14, 165, 233, 0.1)';
       ctx.lineWidth = 1.6 / camera.zoom;
       ctx.setLineDash([6 / camera.zoom, 4 / camera.zoom]);
@@ -1230,7 +1230,7 @@ export default function SmpStudio() {
       // Always show magnetic snap ring when hovering near an existing point
       if (snapPt && snapPt.kind === 'point') {
         ctx.save();
-        ctx.strokeStyle = '#0ea5e9';
+        ctx.strokeStyle = '#009eb3';
         ctx.fillStyle = 'rgba(14, 165, 233, 0.18)';
         ctx.lineWidth = 2.2 / camera.zoom;
         ctx.beginPath();
@@ -1275,7 +1275,7 @@ export default function SmpStudio() {
         }
         if (hitCount >= 2) {
           ctx.save();
-          ctx.fillStyle = '#0ea5e9';
+          ctx.fillStyle = '#009eb3';
           ctx.beginPath(); ctx.arc(hoverRaw.x, hoverRaw.y, 5.5 / camera.zoom, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
@@ -2925,9 +2925,8 @@ export default function SmpStudio() {
                     whiteSpace: 'nowrap',
                     maxWidth: 180,
                     background: active ? 'rgba(185,28,28,0.1)' : 'transparent',
-                    color: active ? '#B91C1C' : 'var(--text-muted, #64748b)',
+                    color: active ? '#009eb3' : 'var(--text-muted, #64748b)',
                     borderRight: '1px solid rgba(128,128,128,0.2)',
-                    borderRadius: active ? 6 : 0,
                     fontWeight: active ? 600 : 400,
                     flexShrink: 0,
                   }}
@@ -3526,7 +3525,7 @@ export default function SmpStudio() {
         style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
       >
         {snapPreviewSide === 'left' && (
-          <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #0ea5e9', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#0284c7', fontWeight: 600 }}>
+          <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #009eb3', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#009eb3', fontWeight: 600 }}>
             Thả để chia đôi bên trái
           </div>
         )}
@@ -3727,7 +3726,7 @@ export default function SmpStudio() {
             >
               ⧉
             </button>
-            {['#1e293b', '#0284c7', '#dc2626', '#16a34a'].map((sw) => (
+            {['#1e293b', '#009eb3', '#dc2626', '#16a34a'].map((sw) => (
               <button
                 key={sw}
                 type="button"
@@ -3908,8 +3907,8 @@ export default function SmpStudio() {
                         height: 24,
                         padding: '0 7px',
                         borderRadius: 999,
-                        border: '1px solid rgba(2, 132, 199, 0.35)',
-                        background: 'rgba(2, 132, 199, 0.06)',
+                        border: '1px solid rgba(0, 158, 179, 0.35)',
+                        background: 'rgba(0, 158, 179, 0.06)',
                         color: 'inherit',
                         fontSize: '0.76rem',
                         fontFamily: "'Playfair Display', Georgia, serif",
@@ -4328,7 +4327,7 @@ export default function SmpStudio() {
                   cursor: 'grab',
                   borderRadius: 8,
                   overflow: 'hidden',
-                  border: dragOverPageIdx === idx ? '2px solid #0ea5e9' : '1px solid rgba(128,128,128,0.28)',
+                  border: dragOverPageIdx === idx ? '2px solid #009eb3' : '1px solid rgba(128,128,128,0.28)',
                   transform: dragOverPageIdx === idx ? 'scale(1.04)' : 'scale(1)',
                   transition: 'transform 0.16s ease, border-color 0.16s ease',
                   background: '#fdfbf7',
@@ -4688,7 +4687,7 @@ export default function SmpStudio() {
                           <div style={{ fontWeight: 700, fontSize: '0.74rem', opacity: 0.78 }}>{pen.title}</div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
                             {(pen.id === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
-                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 22, height: 22, borderRadius: '50%', background: sw, border: color === sw ? '2.5px solid #0284c7' : '1px solid rgba(15,23,42,0.2)', cursor: 'pointer', padding: 0, boxShadow: color === sw ? '0 0 0 2px rgba(2,132,199,0.22)' : 'none' }} />
+                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 22, height: 22, borderRadius: '50%', background: sw, border: color === sw ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.2)', cursor: 'pointer', padding: 0, boxShadow: color === sw ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none' }} />
                             ))}
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -5450,7 +5449,7 @@ export default function SmpStudio() {
                           </button>
                           <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                           <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                            {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
+                            {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
                               <button
                                 key={c}
                                 type="button"
@@ -5542,7 +5541,7 @@ export default function SmpStudio() {
                                   }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
                                   <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                                   <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                                    {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
+                                    {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
                                       <button key={c} type="button" style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => { savePageColors({ ...pageColors, [nb.id]: c }); setTreeMenu(null); }} />
                                     ))}
                                   </div>
@@ -5639,7 +5638,7 @@ export default function SmpStudio() {
                         }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
                         <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                         <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                          {['#0ea5e9', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
+                          {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
                             <button key={c} type="button" style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => { savePageColors({ ...pageColors, [nb.id]: c }); setTreeMenu(null); }} />
                           ))}
                         </div>
