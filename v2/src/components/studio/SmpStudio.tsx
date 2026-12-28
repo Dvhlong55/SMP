@@ -201,9 +201,9 @@ type PenPreset = {
 const PEN_STORAGE_KEY = 'smp_studio_pens_v1';
 const MAX_PENS = 6;
 const DEFAULT_PENS: PenPreset[] = [
-  { id: 'pen-1', type: 'fountain', color: '#0F172A', size: 3.5, opacity: 1 },
-  { id: 'pen-2', type: 'ballpoint', color: '#B91C1C', size: 2.5, opacity: 1 },
-  { id: 'pen-3', type: 'highlighter', color: '#fde047', size: 5, opacity: 0.38 },
+  { id: 'pen-1', type: 'fountain', color: '#0F172A', size: 1.8, opacity: 1 },
+  { id: 'pen-2', type: 'ballpoint', color: '#B91C1C', size: 1.2, opacity: 1 },
+  { id: 'pen-3', type: 'highlighter', color: '#fde047', size: 4.8, opacity: 0.38 },
 ];
 
 function loadSavedPens(): PenPreset[] {
@@ -5458,9 +5458,14 @@ export default function SmpStudio() {
                             {/* 3. Discrete Apple-Pencil-friendly Size & Opacity presets (no dragging conflict!) */}
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }} onPointerDown={(e) => e.stopPropagation()}>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                                {[1.8, 3, 4.5, 7, 10].map((sz) => {
-                                  const on = Math.abs(pen.size - sz) < 0.7;
-                                  const dot = Math.max(4, Math.min(14, Math.round(sz * 1.45)));
+                                {[
+                                  { sz: 0.8, dot: 4 },
+                                  { sz: 1.2, dot: 6 },
+                                  { sz: 1.8, dot: 8 },
+                                  { sz: 3, dot: 11 },
+                                  { sz: 4.8, dot: 14 },
+                                ].map(({ sz, dot }) => {
+                                  const on = Math.abs(pen.size - sz) < 0.32;
                                   return (
                                     <button
                                       key={sz}
