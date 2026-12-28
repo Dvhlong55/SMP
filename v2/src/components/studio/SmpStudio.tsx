@@ -3545,7 +3545,7 @@ export default function SmpStudio() {
           <button
             type="button"
             className={`studio-btn studio-icon-btn ${showSettings ? 'active' : ''}`}
-            title="Cài đặt trang & giao diện Studio"
+            title="Cài đặt trang hiện tại"
             aria-label="Cài đặt Studio"
             onClick={() => {
               setShowExportModal(false);
@@ -5112,53 +5112,6 @@ export default function SmpStudio() {
               onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}
             />
           </div>
-          <div className="studio-set-sep" />
-          <div className="studio-set-row">
-            <span>Tự đặt tên điểm</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={smartInkAutoLabel}
-              className={`mac-switch ${smartInkAutoLabel ? 'on' : ''}`}
-              title="Bật: Smart Ink tự gán A, B, C... · Tắt: tự viết tay tên điểm cạnh điểm"
-              onClick={() => {
-                setSmartInkAutoLabel((v) => {
-                  const next = !v;
-                  try { localStorage.setItem('smp_smart_ink_auto_label', next ? '1' : '0'); } catch {}
-                  return next;
-                });
-              }}
-            />
-          </div>
-          <div className="studio-set-row">
-            <span>Giao diện tối</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={darkUi}
-              className={`mac-switch ${darkUi ? 'on' : ''}`}
-              onClick={() => {
-                document.body.classList.toggle('dark-mode');
-                setDarkUi(document.body.classList.contains('dark-mode'));
-                window.dispatchEvent(new Event('resize'));
-              }}
-            />
-          </div>
-          <div className="studio-set-row">
-            <span>Mẹo nhanh</span>
-            <button
-              type="button"
-              className="studio-btn"
-              title="Xem 4 mẹo dùng nhanh SMP Studio"
-              style={{ height: 24, minWidth: 28, padding: '0 8px', fontWeight: 700 }}
-              onClick={() => {
-                setShowSettings(false);
-                setShowQuickGuide(true);
-              }}
-            >
-              ?
-            </button>
-          </div>
         </div>
       )}
 
@@ -6013,6 +5966,27 @@ export default function SmpStudio() {
             if (!folders.includes(name)) saveFolders([...folders, name]);
           }}
           onCloseDashboard={() => setShowDashboard(false)}
+          darkUi={darkUi}
+          onToggleDarkUi={() => {
+            const next = !document.body.classList.contains('dark-mode');
+            document.body.classList.toggle('dark-mode', next);
+            document.documentElement.classList.toggle('dark-mode', next);
+            setDarkUi(next);
+            try { localStorage.setItem('smp_studio_theme', next ? 'dark' : 'light'); } catch {}
+            window.dispatchEvent(new Event('resize'));
+          }}
+          smartInkAutoLabel={smartInkAutoLabel}
+          onToggleSmartInkAutoLabel={() => {
+            setSmartInkAutoLabel((v) => {
+              const next = !v;
+              try { localStorage.setItem('smp_smart_ink_auto_label', next ? '1' : '0'); } catch {}
+              return next;
+            });
+          }}
+          onShowQuickGuide={() => {
+            setShowDashboard(false);
+            setShowQuickGuide(true);
+          }}
           onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);
             if (loaded) {

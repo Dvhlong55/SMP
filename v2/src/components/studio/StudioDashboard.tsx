@@ -20,6 +20,11 @@ interface StudioDashboardProps {
   folderColors: Record<string, string>;
   onChangeFolderColor: (name: string, color: string) => void;
   onCloseDashboard: () => void;
+  darkUi?: boolean;
+  onToggleDarkUi?: () => void;
+  smartInkAutoLabel?: boolean;
+  onToggleSmartInkAutoLabel?: () => void;
+  onShowQuickGuide?: () => void;
 }
 
 const FOLDER_SWATCHES = ['#009eb3', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#0891B2'];
@@ -124,10 +129,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onDeleteFolder,
   folderColors,
   onChangeFolderColor,
+  darkUi = false,
+  onToggleDarkUi,
+  smartInkAutoLabel = false,
+  onToggleSmartInkAutoLabel,
+  onShowQuickGuide,
 }) => {
   const [selectedFolder, setSelectedFolder] = useState<string>('ALL');
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [showGlobalSettings, setShowGlobalSettings] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth > 768 : true
   );
@@ -402,8 +413,33 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           })}
         </div>
 
-        {/* Clean Footer */}
+        {/* Clean Footer: Global Settings above Trash & Home */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(15,23,42,0.08)', fontSize: '0.76rem' }}>
+          <button
+            type="button"
+            onClick={() => setShowGlobalSettings(true)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '7px 10px',
+              borderRadius: 10,
+              border: 'none',
+              background: 'transparent',
+              color: 'inherit',
+              fontFamily: 'inherit',
+              fontSize: 'inherit',
+              cursor: 'pointer',
+              textAlign: 'left',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Cài đặt</span>
+          </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#64748B', whiteSpace: 'nowrap' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
@@ -676,6 +712,103 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           })}
         </div>
       </main>
+
+      {/* Global Studio Settings Modal (Appearance, Smart Ink defaults, Quick Guide) */}
+      {showGlobalSettings && (
+        <div
+          onClick={() => setShowGlobalSettings(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 999995,
+            background: 'rgba(15, 23, 42, 0.34)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+        >
+          <div
+            className="studio-popover"
+            role="dialog"
+            aria-label="Cài đặt Studio"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(360px, 92vw)',
+              borderRadius: 18,
+              padding: '18px 20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>Cài đặt Studio</span>
+              <button
+                type="button"
+                aria-label="Đóng"
+                onClick={() => setShowGlobalSettings(false)}
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(128,128,128,0.25)',
+                  background: 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="studio-set-row">
+              <span>Giao diện tối</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={darkUi}
+                className={`mac-switch ${darkUi ? 'on' : ''}`}
+                onClick={onToggleDarkUi}
+              />
+            </div>
+
+            <div className="studio-set-sep" />
+
+            <div className="studio-set-row">
+              <span>Tự đặt tên điểm</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={smartInkAutoLabel}
+                className={`mac-switch ${smartInkAutoLabel ? 'on' : ''}`}
+                title="Bật: Smart Ink tự gán A, B, C... · Tắt: tự viết tay tên điểm cạnh điểm"
+                onClick={onToggleSmartInkAutoLabel}
+              />
+            </div>
+
+            <div className="studio-set-sep" />
+
+            <div className="studio-set-row">
+              <span>Mẹo nhanh</span>
+              <button
+                type="button"
+                className="studio-btn"
+                style={{ height: 26, minWidth: 32, padding: '0 10px', fontWeight: 700 }}
+                onClick={() => {
+                  setShowGlobalSettings(false);
+                  onShowQuickGuide?.();
+                }}
+              >
+                ?
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
