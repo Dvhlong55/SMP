@@ -410,7 +410,22 @@ export default function SmpStudio() {
       localStorage.setItem('smp_studio_guide_seen', '1');
     } catch { /* ignore */ }
   }, []);
-  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('cream');
+  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('white');
+  const [darkUi, setDarkUi] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.body.classList.contains('dark-mode')
+  );
+  const islandRef = useRef<HTMLDivElement | null>(null);
+  const [sliderPillY, setSliderPillY] = useState<number | null>(null);
+
+  useEffect(() => {
+    const island = islandRef.current;
+    if (!island) { setSliderPillY(null); return; }
+    const activeBtn = island.querySelector<HTMLElement>('[data-di-active="1"]');
+    if (!activeBtn) { setSliderPillY(null); return; }
+    const islandRect = island.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 34) / 2);
+  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos]);
   const [zoomLocked, setZoomLocked] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
@@ -898,7 +913,7 @@ export default function SmpStudio() {
     if (!ctx) return;
 
     const isDark = document.body.classList.contains('dark-mode') || paperPreset === 'chalk' || paperPreset === 'navy';
-    const bgStage = paperPreset === 'navy' ? '#070B14' : paperPreset === 'chalk' ? '#0F172A' : isDark ? '#0B1120' : '#EAE5DA';
+    const bgStage = paperPreset === 'navy' ? '#070B14' : paperPreset === 'chalk' ? '#0F172A' : isDark ? '#0B1120' : '#F4F6F9';
     const bgPaper = paperPreset === 'white' ? '#FFFFFF' : paperPreset === 'chalk' ? '#1E293B' : paperPreset === 'navy' ? '#0B1120' : '#FAF8F2';
     const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
     const axisColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.34)';
@@ -4266,37 +4281,45 @@ export default function SmpStudio() {
           </div>
           <div className="studio-set-row">
             <span>Khóa Zoom</span>
-            <button type="button" className={`studio-btn ${zoomLocked ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => setZoomLocked((v) => !v)}>
-              {zoomLocked ? '🔒 Khóa' : 'Mở'}
-            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={zoomLocked}
+              className={`mac-switch ${zoomLocked ? 'on' : ''}`}
+              onClick={() => setZoomLocked((v) => !v)}
+            />
           </div>
           <div className="studio-set-row">
             <span>Xem song song</span>
             <button
               type="button"
-              className={`studio-btn ${splitView ? 'active' : ''}`}
-              style={{ height: 24, padding: '0 10px' }}
+              role="switch"
+              aria-checked={splitView}
+              className={`mac-switch ${splitView ? 'on' : ''}`}
               onClick={() => {
                 setSplitView((v) => !v);
                 window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
               }}
-            >
-              {splitView ? 'Bật' : 'Tắt'}
-            </button>
+            />
           </div>
           <div className="studio-set-row">
             <span>Trình chiếu</span>
-            <button type="button" className={`studio-btn ${presentationMode ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}>
-              {presentationMode ? 'Bật' : 'Tắt'}
-            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={presentationMode}
+              className={`mac-switch ${presentationMode ? 'on' : ''}`}
+              onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}
+            />
           </div>
           <div className="studio-set-sep" />
           <div className="studio-set-row">
             <span>Tự đặt tên điểm</span>
             <button
               type="button"
-              className={`studio-btn ${smartInkAutoLabel ? 'active' : ''}`}
-              style={{ height: 24, padding: '0 10px' }}
+              role="switch"
+              aria-checked={smartInkAutoLabel}
+              className={`mac-switch ${smartInkAutoLabel ? 'on' : ''}`}
               title="Bật: Smart Ink tự gán A, B, C... · Tắt: tự viết tay tên điểm cạnh điểm"
               onClick={() => {
                 setSmartInkAutoLabel((v) => {
@@ -4305,23 +4328,21 @@ export default function SmpStudio() {
                   return next;
                 });
               }}
-            >
-              {smartInkAutoLabel ? 'Bật' : 'Tắt'}
-            </button>
+            />
           </div>
           <div className="studio-set-row">
-            <span>Giao diện</span>
+            <span>Giao diện tối</span>
             <button
               type="button"
-              className="studio-btn"
-              style={{ height: 24, padding: '0 10px' }}
+              role="switch"
+              aria-checked={darkUi}
+              className={`mac-switch ${darkUi ? 'on' : ''}`}
               onClick={() => {
                 document.body.classList.toggle('dark-mode');
+                setDarkUi(document.body.classList.contains('dark-mode'));
                 window.dispatchEvent(new Event('resize'));
               }}
-            >
-              Sáng / Tối
-            </button>
+            />
           </div>
           <div className="studio-set-row">
             <span>Mẹo nhanh</span>
@@ -4365,18 +4386,22 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* Dynamic Island Floating Pillar + Real Tool Dock (Draggable + Morphs Top/Left/Right) */}
+      {/* Dynamic Island Floating Pillar + Real Tool Dock (Single Sliding SMP Blue Pill!) */}
       {useDynamicIsland && islandDock !== 'top' && (
         <div
+          ref={islandRef}
           className={`studio-dynamic-island dock-${islandDock} ${islandCorner ? `corner-${islandCorner}` : ''} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
           role="toolbar"
           aria-label="Dynamic Island"
           style={islandDragPos ? { left: islandDragPos.x, top: islandDragPos.y, right: 'auto', transform: 'translate(-50%, -50%)' } : undefined}
         >
+          {sliderPillY !== null && islandExpanded && !islandDragPos && (
+            <span className="studio-di-slider-pill" style={{ transform: `translateY(${sliderPillY}px)` }} />
+          )}
           <div className="studio-di-anchor">
           <button
             type="button"
-            className={`studio-btn studio-icon-btn ${tool !== 'select' && tool !== 'pan' ? 'active' : ''}`}
+            className="studio-btn studio-icon-btn mode-pillar"
             style={{ cursor: islandDragPos ? 'grabbing' : 'grab', touchAction: 'none' }}
             title={showDiPillars ? 'Ẩn 4 công cụ lớn' : 'Chọn 4 công cụ lớn · Kéo để di chuyển'}
             onPointerDown={(e) => {
@@ -4464,6 +4489,7 @@ export default function SmpStudio() {
             <>
               <button
                 type="button"
+                data-di-active={tool === 'select' ? '1' : undefined}
                 className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`}
                 title="Bàn tay · Kéo điểm / Hủy chọn cạnh chuẩn"
                 onClick={() => {
@@ -4496,38 +4522,45 @@ export default function SmpStudio() {
                     <div
                       key={pen.id}
                       className="studio-di-anchor"
-                      onMouseEnter={() => setDiFlyout(`pen-${pen.id}`)}
                     >
                       <button
                         type="button"
+                        data-di-active={tool === pen.id ? '1' : undefined}
                         className={`studio-btn studio-icon-btn ${tool === pen.id ? 'active' : ''}`}
-                        title={`${pen.title} (di chuột hoặc bấm để chỉnh nét & màu)`}
+                        title={`${pen.title} (bấm lần 1 để chọn · bấm lại để tùy chỉnh nét & màu)`}
                         onClick={() => {
-                          setTool(pen.id);
-                          setDiFlyout(`pen-${pen.id}`);
+                          if (tool === pen.id) {
+                            setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
+                          } else {
+                            setTool(pen.id);
+                            setDiFlyout((f) => (f?.startsWith('pen-') ? `pen-${pen.id}` : null));
+                          }
                         }}
                       >
                         <Icon d={pen.icon} size={15} />
+                        <span className="studio-ink-dot" style={{ background: color }} />
                       </button>
                       {diFlyout === `pen-${pen.id}` && (
-                        <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
-                          <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7 }}>{pen.title}</div>
-                          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', padding: '2px 0' }}>
+                        <div className="studio-di-flyout" style={{ minWidth: 184, gap: 8, padding: 10 }} onClick={(e) => e.stopPropagation()}>
+                          <div style={{ fontWeight: 700, fontSize: '0.74rem', opacity: 0.78 }}>{pen.title}</div>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
                             {(pen.id === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
-                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 18, height: 18, borderRadius: '50%', background: sw, border: color === sw ? '2px solid #0ea5e9' : '1px solid rgba(128,128,128,0.35)', cursor: 'pointer', padding: 0 }} />
+                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 22, height: 22, borderRadius: '50%', background: sw, border: color === sw ? '2.5px solid #0284c7' : '1px solid rgba(15,23,42,0.2)', cursor: 'pointer', padding: 0, boxShadow: color === sw ? '0 0 0 2px rgba(2,132,199,0.22)' : 'none' }} />
                             ))}
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <input type="range" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
+                            <input type="range" className="mac-slider" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
                             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 6px', pointerEvents: 'none' }}>
                               {[0, 1, 2, 3, 4].map((t) => (
-                                <span key={t} style={{ width: 1, height: 5, background: 'rgba(128,128,128,0.45)' }} />
+                                <span key={t} style={{ width: 1, height: 5, background: 'rgba(128,128,128,0.4)' }} />
                               ))}
                             </div>
                           </div>
-                          <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                            <button type="button" className={`studio-btn ${activeLayer === 'clean' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('clean')}>Chính</button>
-                            <button type="button" className={`studio-btn ${activeLayer === 'draft' ? 'active-soft' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem' }} onClick={() => setActiveLayer('draft')}>Nháp</button>
+                          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                            <div className="mac-segmented">
+                              <button type="button" className={`mac-seg-btn ${activeLayer === 'clean' ? 'on' : ''}`} onClick={() => setActiveLayer('clean')}>Chính</button>
+                              <button type="button" className={`mac-seg-btn ${activeLayer === 'draft' ? 'on' : ''}`} onClick={() => setActiveLayer('draft')}>Nháp</button>
+                            </div>
                             <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
                               <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
                             </button>
@@ -4854,11 +4887,12 @@ export default function SmpStudio() {
 
               <span className="studio-di-divider" />
               {/* Tier 3: Shared Tools (Order: Laser → Lasso → Eraser → Hand) */}
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`} title="Con trỏ Laser (trình chiếu)" onClick={() => { setTool('eraser'); setEraserMode('laser'); setDiFlyout(null); }}><Icon d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" size={15} /></button>
+              <button type="button" data-di-active={tool === 'eraser' && eraserMode === 'laser' ? '1' : undefined} className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`} title="Con trỏ Laser (trình chiếu)" onClick={() => { setTool('eraser'); setEraserMode('laser'); setDiFlyout(null); }}><Icon d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" size={15} /></button>
+              <button type="button" data-di-active={tool === 'lasso' ? '1' : undefined} className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" size={15} /></button>
               <div className="studio-di-anchor">
                 <button
                   type="button"
+                  data-di-active={tool === 'eraser' && eraserMode !== 'laser' ? '1' : undefined}
                   className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode !== 'laser' ? 'active' : ''}`}
                   title="Tẩy (bấm lại để chọn: Quét / Chính xác)"
                   onClick={() => {

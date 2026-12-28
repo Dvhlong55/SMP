@@ -1141,6 +1141,251 @@ body.dark-mode .studio-set-sep {
   background: rgba(255, 255, 255, 0.12);
 }
 
+/* ========================================================
+   Apple HIG / macOS 27 SMP Brand System (White + SMP Blue)
+   ======================================================== */
+:root {
+  --smp-accent: #0284c7;
+  --smp-accent-soft: rgba(2, 132, 199, 0.12);
+  --smp-accent-ring: rgba(2, 132, 199, 0.28);
+}
+
+.studio-btn.active,
+.studio-icon-btn.active,
+.studio-geo-dd-item.active {
+  background: var(--smp-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.studio-btn.active-soft {
+  background: var(--smp-accent-soft) !important;
+  color: var(--smp-accent) !important;
+  border-color: rgba(2, 132, 199, 0.22) !important;
+}
+
+/* Mode Pillar button: soft tint so ONLY the active tool pill is solid blue */
+.studio-btn.mode-pillar {
+  background: var(--smp-accent-soft) !important;
+  color: var(--smp-accent) !important;
+  border-color: rgba(2, 132, 199, 0.18) !important;
+}
+
+/* Balanced macOS 27 Liquid Glass (keeps content primary) */
+.studio-dynamic-island,
+.studio-di-flyout,
+.studio-settings-popover,
+.studio-popover,
+.studio-lasso-pill,
+.studio-guide-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.72) 100%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+}
+html.dark-mode .studio-dynamic-island,
+body.dark-mode .studio-dynamic-island,
+html.dark-mode .studio-di-flyout,
+body.dark-mode .studio-di-flyout,
+html.dark-mode .studio-settings-popover,
+body.dark-mode .studio-settings-popover,
+html.dark-mode .studio-popover,
+body.dark-mode .studio-popover,
+html.dark-mode .studio-lasso-pill,
+body.dark-mode .studio-lasso-pill,
+html.dark-mode .studio-guide-card,
+body.dark-mode .studio-guide-card {
+  background: linear-gradient(155deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
+}
+
+/* Popover blooms from right-center in 180ms */
+.studio-di-flyout {
+  transform-origin: right center;
+  animation: studioFlyoutBloom 0.18s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+@keyframes studioFlyoutBloom {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+/* Single Sliding Active Pill on Dynamic Island */
+.studio-di-slider-pill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: var(--smp-accent);
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.34);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.32s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.18s ease;
+}
+.studio-dynamic-island .studio-icon-btn {
+  position: relative;
+  z-index: 1;
+}
+.studio-dynamic-island .studio-icon-btn[data-di-active="1"] {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Mini ink color dot on pen buttons */
+.studio-ink-dot {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+/* macOS Toggle Switch */
+.mac-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.18);
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+html.dark-mode .mac-switch,
+body.dark-mode .mac-switch {
+  background: rgba(255, 255, 255, 0.22);
+}
+.mac-switch.on {
+  background: var(--smp-accent);
+}
+.mac-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  transition: transform 0.22s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.mac-switch.on::after {
+  transform: translateX(16px);
+}
+
+/* macOS Dropdown Pill (replaces raw browser select focus border) */
+.studio-settings-popover select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 26px;
+  padding: 0 24px 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.studio-settings-popover select:focus {
+  border-color: var(--smp-accent);
+  box-shadow: 0 0 0 3px var(--smp-accent-ring);
+}
+html.dark-mode .studio-settings-popover select,
+body.dark-mode .studio-settings-popover select {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* macOS Custom Range Slider */
+.mac-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.24);
+  outline: none;
+  margin: 6px 0 2px;
+}
+.mac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--smp-accent);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.mac-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+/* macOS Segmented Control */
+.mac-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.07);
+  gap: 2px;
+  flex: 1;
+}
+html.dark-mode .mac-segmented,
+body.dark-mode .mac-segmented {
+  background: rgba(255, 255, 255, 0.1);
+}
+.mac-seg-btn {
+  flex: 1;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+.mac-seg-btn.on {
+  background: #ffffff;
+  color: var(--smp-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+html.dark-mode .mac-seg-btn.on,
+body.dark-mode .mac-seg-btn.on {
+  background: rgba(255, 255, 255, 0.18);
+  color: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-di-slider-pill,
+  .studio-di-flyout,
+  .mac-switch::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 .studio-dynamic-island {
   background: rgba(255, 255, 255, 0.56) !important;
   backdrop-filter: blur(28px) saturate(200%) !important;
