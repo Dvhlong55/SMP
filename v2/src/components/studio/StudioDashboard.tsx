@@ -19,6 +19,18 @@ interface StudioDashboardProps {
   onCreateFolder: (name: string) => void;
   onRenameFolder: (oldName: string, newName: string) => void;
   onDeleteFolder: (name: string) => void;
+  onReorderFolders?: (next: string[]) => void;
+  savedLemmas?: Array<{
+    id: string;
+    title: string;
+    createdAt: number;
+    strokes?: unknown[];
+    diagrams?: unknown[];
+    mathBlocks?: unknown[];
+    geoObjects?: unknown[];
+  }>;
+  onDeleteLemma?: (id: string) => void;
+  onOpenLemma?: (id: string) => void;
   folderColors: Record<string, string>;
   onChangeFolderColor: (name: string, color: string) => void;
   onCloseDashboard: () => void;
@@ -131,6 +143,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onCreateFolder,
   onRenameFolder,
   onDeleteFolder,
+  onReorderFolders,
+  savedLemmas = [],
+  onDeleteLemma,
+  onOpenLemma,
   folderColors,
   onChangeFolderColor,
   darkUi = false,
@@ -192,7 +208,18 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
     });
   }, [notebooks, selectedFolder, search]);
 
-  const sortedFolders = useMemo(() => [...folders].sort((a, b) => a.localeCompare(b, 'vi')), [folders]);
+  const [dragFolder, setDragFolder] = useState<string | null>(null);
+  const [dragOverFolder, setDragOverFolder] = useState<string | null>(null);
+  const orderedFolders = folders;
+
+  const moveFolder = (fromName: string, toIndex: number) => {
+    const idx = folders.indexOf(fromName);
+    if (idx === -1 || toIndex < 0 || toIndex >= folders.length || idx === toIndex) return;
+    const next = [...folders];
+    const [item] = next.splice(idx, 1);
+    next.splice(toIndex, 0, item);
+    onReorderFolders?.(next);
+  };
 
   return (
     <div
@@ -332,15 +359,46 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem', flex: 1 }}>
-          {sortedFolders.map((f) => {
+          {orderedFolders.map((f, fIdx) => {
             const parts = f.split('/');
             const depth = Math.max(0, parts.length - 1);
             const displayName = parts[parts.length - 1];
-            const isProtected = f === 'Nháp' || f === 'Bộ đề' || f === 'Bổ đề';
-            const cnt = notebooks.filter((n) => (n.folder || '') === f || (n.folder || '').startsWith(f + '/')).length;
+            const isProtected = f === 'Nháp' || f === 'Bổ đề';
+            const nbCnt = notebooks.filter((n) => (n.folder || '') === f || (n.folder || '').startsWith(f + '/')).length;
+            const cnt = f === 'Bổ đề' ? nbCnt + savedLemmas.length : nbCnt;
             const isMenuOpen = openMenu?.kind === 'folder' && openMenu.id === f;
             return (
-              <div key={f} style={{ position: 'relative' }}>
+              <div
+                key={f}
+                style={{
+                  position: 'relative',
+                  borderTop: dragOverFolder === f && dragFolder !== f ? '2px solid #009eb3' : '2px solid transparent',
+                }}
+                draggable
+                onDragStart={(e) => {
+                  setDragFolder(f);
+                  e.dataTransfer.effectAllowed = 'move';
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (dragFolder && dragFolder !== f) setDragOverFolder(f);
+                }}
+                onDragLeave={() => {
+                  if (dragOverFolder === f) setDragOverFolder(null);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (dragFolder && dragFolder !== f) {
+                    moveFolder(dragFolder, fIdx);
+                  }
+                  setDragFolder(null);
+                  setDragOverFolder(null);
+                }}
+                onDragEnd={() => {
+                  setDragFolder(null);
+                  setDragOverFolder(null);
+                }}
+              >
                 <div
                   className={`smp-dash-nav-item ${selectedFolder === f ? 'active' : ''}`}
                   onClick={() => {
@@ -420,14 +478,36 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       className="studio-geo-dd-item"
                       onClick={() => {
                         setOpenMenu(null);
-                        const name = prompt(`Tên thư mục con trong "${displayName}":`);
+                        const name = prompt(`Tên thư mục trong "${displayName}":`);
                         if (name && name.trim()) onCreateFolder(`${f}/${name.trim()}`);
                       }}
                       style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
                     >
                       <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
-                      <span>Tạo thư mục con</span>
+                      <span>Tạo thư mục</span>
                     </button>
+                    <div style={{ display: 'flex', gap: 4, padding: '2px 4px' }}>
+                      <button
+                        type="button"
+                        className="studio-geo-dd-item"
+                        disabled={fIdx === 0}
+                        title="Đưa lên trên"
+                        style={{ flex: 1, justifyContent: 'center', padding: '5px 0', opacity: fIdx === 0 ? 0.35 : 1 }}
+                        onClick={() => moveFolder(f, fIdx - 1)}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        className="studio-geo-dd-item"
+                        disabled={fIdx === orderedFolders.length - 1}
+                        title="Đưa xuống dưới"
+                        style={{ flex: 1, justifyContent: 'center', padding: '5px 0', opacity: fIdx === orderedFolders.length - 1 ? 0.35 : 1 }}
+                        onClick={() => moveFolder(f, fIdx + 1)}
+                      >
+                        ↓
+                      </button>
+                    </div>
                     <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 8px', flexWrap: 'wrap' }}>
                       {FOLDER_SWATCHES.map((sw) => (
@@ -670,6 +750,88 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             </button>
           ))}
         </div>
+
+        {/* Saved Lemmas Section when inside "Bổ đề" */}
+        {selectedFolder === 'Bổ đề' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+            <div className="smp-dash-section-label" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em' }}>
+              KHO BỔ ĐỀ ({savedLemmas.length})
+            </div>
+            {savedLemmas.length === 0 ? (
+              <div className="smp-dash-card" style={{ padding: '14px 16px', fontSize: '0.78rem', opacity: 0.72 }}>
+                Chưa có bổ đề nào. Trong sổ tay, dùng <strong>Lasso</strong> khoanh vùng → bấm <strong>Lưu bổ đề</strong> để lưu vào đây.
+              </div>
+            ) : (
+              <div className="smp-dash-grid">
+                {savedLemmas.map((lem) => {
+                  const total =
+                    (lem.strokes?.length || 0) +
+                    (lem.diagrams?.length || 0) +
+                    (lem.mathBlocks?.length || 0) +
+                    (lem.geoObjects?.length || 0);
+                  return (
+                    <div
+                      key={lem.id}
+                      className="smp-dash-card"
+                      style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 8, cursor: 'pointer' }}
+                      onClick={() => onOpenLemma?.(lem.id)}
+                    >
+                      <div className="smp-dash-card-title" style={{ fontWeight: 700, fontSize: '0.84rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {lem.title}
+                      </div>
+                      <div className="smp-dash-card-date" style={{ fontSize: '0.7rem' }}>
+                        {total} mục · {new Date(lem.createdAt).toLocaleDateString('vi-VN')}
+                      </div>
+                      <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenLemma?.(lem.id);
+                          }}
+                          style={{
+                            flex: 1,
+                            height: 28,
+                            borderRadius: 8,
+                            border: 'none',
+                            background: 'rgba(0, 158, 179, 0.14)',
+                            color: '#009eb3',
+                            fontWeight: 600,
+                            fontSize: '0.72rem',
+                            cursor: 'pointer',
+                            fontFamily: 'inherit',
+                          }}
+                        >
+                          Mở vào sổ mới
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDeleteLemma?.(lem.id);
+                          }}
+                          style={{
+                            height: 28,
+                            padding: '0 10px',
+                            borderRadius: 8,
+                            border: '1px solid rgba(239,68,68,0.28)',
+                            background: 'transparent',
+                            color: '#ef4444',
+                            fontSize: '0.72rem',
+                            cursor: 'pointer',
+                            fontFamily: 'inherit',
+                          }}
+                        >
+                          Xóa
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Document Grid with Minimalist macOS + SMP Notebook Covers */}
         <div className="smp-dash-grid">

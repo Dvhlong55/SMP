@@ -582,10 +582,11 @@ export default function SmpStudio() {
   const [folders, setFolders] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('smp_studio_folders');
-      const parsed: string[] = raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Bộ đề', 'Nháp'];
-      if (!parsed.includes('Bộ đề')) parsed.push('Bộ đề');
-      if (!parsed.includes('Nháp')) parsed.push('Nháp');
-      return parsed;
+      const parsed: string[] = raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Bổ đề', 'Nháp'];
+      const migrated = parsed.map((x) => (x === 'Bộ đề' ? 'Bổ đề' : x)).filter((x, i, a) => a.indexOf(x) === i);
+      if (!migrated.includes('Bổ đề')) migrated.push('Bổ đề');
+      if (!migrated.includes('Nháp')) migrated.push('Nháp');
+      return migrated;
     } catch {
       return ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Nháp'];
     }
@@ -6512,6 +6513,25 @@ export default function SmpStudio() {
           folders={folders}
           folderColors={folderColors}
           onChangeFolderColor={(name, c) => saveFolderColors({ ...folderColors, [name]: c })}
+          onReorderFolders={(next) => saveFolders(next)}
+          savedLemmas={savedLemmas}
+          onDeleteLemma={(id) => persistLemmas(savedLemmas.filter((l) => l.id !== id))}
+          onOpenLemma={async (id) => {
+            const lem = savedLemmas.find((l) => l.id === id);
+            if (!lem) return;
+            const nbDoc = createEmptyDocument(lem.title);
+            nbDoc.folder = 'Bổ đề';
+            nbDoc.strokes = lem.strokes.map((s) => ({ ...s, id: uid('ink') }));
+            nbDoc.diagrams = lem.diagrams.map((d) => ({ ...d, id: uid('dg') }));
+            nbDoc.mathBlocks = lem.mathBlocks.map((m) => ({ ...m, id: uid('mb') }));
+            nbDoc.geoObjects = lem.geoObjects;
+            await saveDocument(nbDoc);
+            setNotebooks(await listDocuments());
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            setDoc(nbDoc);
+            setShowDashboard(false);
+          }}
           onCreateFolder={(name) => {
             if (!folders.includes(name)) saveFolders([...folders, name]);
           }}
@@ -6633,7 +6653,8 @@ export default function SmpStudio() {
             setNotebooks(await listDocuments());
           }}
           onDeleteFolder={async (name) => {
-            saveFolders(folders.filter((f) => f !== name));
+            if (name === 'Nháp' || name === 'Bổ đề') return;
+            saveFolders(folders.filter((f) => f !== name && !f.startsWith(name + '/')));
             const all = await listDocuments();
             for (const m of all) {
               if (m.folder === name) {
