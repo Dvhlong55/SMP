@@ -800,10 +800,10 @@ export default function SmpStudio() {
       const margin = 48;
       let x = cam.x;
       let y = cam.y;
-      if (scaledW + margin * 2 <= vw) {
+      if (scaledW <= vw) {
         x = (vw - scaledW) / 2;
       } else {
-        x = Math.min(margin, Math.max(vw - scaledW - margin, x));
+        x = Math.min(0, Math.max(vw - scaledW, x));
       }
       if (scaledH + margin * 2 <= vh) {
         y = (vh - scaledH) / 2;
