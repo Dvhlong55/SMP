@@ -377,9 +377,37 @@ export default function SmpStudio() {
 
   const evaluatedGeo = useMemo(() => evaluateGeoScene(doc.geoObjects), [doc.geoObjects]);
 
-  // ── Load initial notebook & trash from IndexedDB ──
+  // ── Load shared link (#smp=...) OR initial notebook & trash from IndexedDB ──
   useEffect(() => {
     let mounted = true;
+    const hash = typeof window !== 'undefined' ? window.location.hash : '';
+    if (hash.startsWith('#smp=')) {
+      try {
+        const b64 = decodeURIComponent(hash.slice(5));
+        const json = decodeURIComponent(escape(atob(b64)));
+        const shared = JSON.parse(json) as Partial<StudioDocument>;
+        const imported: StudioDocument = {
+          ...createEmptyDocument(shared.title || 'Bài chia sẻ SMP'),
+          pageMode: shared.pageMode || 'a4',
+          paperStyle: shared.paperStyle || 'dot',
+          strokes: shared.strokes || [],
+          diagrams: shared.diagrams || [],
+          geoObjects: shared.geoObjects || [],
+          mathBlocks: shared.mathBlocks || [],
+        };
+        saveDocument(imported).then(async () => {
+          if (!mounted) return;
+          invalidateStrokeCache();
+          setDoc(imported);
+          setNotebooks(await listDocuments());
+          window.history.replaceState(null, '', window.location.pathname);
+          window.smpToast?.('✦ Đã mở bài chia sẻ & lưu bản sao về máy bạn!', 'success');
+        });
+        return () => { mounted = false; };
+      } catch {
+        window.smpToast?.('Link chia sẻ không hợp lệ.', 'error');
+      }
+    }
     Promise.all([listDocuments(), listTrashDocuments()]).then(async ([list, trash]) => {
       if (!mounted) return;
       setNotebooks(list);
@@ -4001,6 +4029,34 @@ export default function SmpStudio() {
                 <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={14} /><span>Tải ảnh PNG</span>
               </button>
               <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
+              <button
+                type="button"
+                className="studio-geo-dd-item"
+                style={{ justifyContent: 'flex-start', gap: 8 }}
+                onClick={() => {
+                  try {
+                    const payload = {
+                      title: doc.title,
+                      pageMode: doc.pageMode,
+                      paperStyle: doc.paperStyle,
+                      strokes: doc.strokes,
+                      diagrams: doc.diagrams,
+                      geoObjects: doc.geoObjects,
+                      mathBlocks: doc.mathBlocks,
+                    };
+                    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+                    const url = `${window.location.origin}${window.location.pathname}#smp=${encodeURIComponent(b64)}`;
+                    navigator.clipboard?.writeText(url);
+                    window.smpToast?.('✓ Đã copy Link chia sẻ bài làm tương tác!', 'success');
+                  } catch {
+                    window.smpToast?.('Bài quá lớn để tạo link trực tiếp, hãy dùng Lưu .smpnote.', 'error');
+                  }
+                  setShowExportModal(false);
+                }}
+              >
+                <Icon d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" size={14} />
+                <span>Chia sẻ Link</span>
+              </button>
               <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json'); setShowExportModal(false); }}>
                 <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={14} /><span>Lưu .smpnote</span>
               </button>
