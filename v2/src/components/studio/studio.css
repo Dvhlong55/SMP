@@ -1316,7 +1316,15 @@ body.dark-mode .mac-switch {
   background: rgba(255, 255, 255, 0.22);
 }
 .mac-switch.on {
-  background: var(--smp-accent);
+  background: var(--smp-accent, #009eb3);
+}
+html.dark-mode .mac-switch.on,
+body.dark-mode .mac-switch.on {
+  background: #5ce1e6;
+}
+html.dark-mode .mac-switch.on::after,
+body.dark-mode .mac-switch.on::after {
+  background: #0f172a;
 }
 .mac-switch::after {
   content: '';
@@ -1534,7 +1542,7 @@ body.dark-mode .studio-dynamic-island {
   position: fixed;
   left: 16px;
   bottom: 16px;
-  z-index: 99992;
+  z-index: 1000010;
   width: min(330px, calc(100vw - 32px));
   padding: 12px 14px;
   border-radius: 14px;
@@ -2338,4 +2346,145 @@ body.dark-mode .smp-dash-card > div:last-child div {
 html.dark-mode .smp-dash-card > div:last-child div:last-child,
 body.dark-mode .smp-dash-card > div:last-child div:last-child {
   color: #94a3b8 !important;
+}
+
+/* Smooth radial View Transition for Dark/Light theme switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999999;
+}
+
+/* Topbar Safari Tabs (Light & High-Contrast Dark Mode) */
+.studio-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 11px;
+  border-radius: 8px;
+  font-size: 0.73rem;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 184px;
+  background: rgba(15, 23, 42, 0.045);
+  color: #475569;
+  border: 1px solid transparent;
+  font-weight: 500;
+  margin-right: 4px;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+.studio-tab.active {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(0, 158, 179, 0.25);
+  font-weight: 600;
+}
+html.dark-mode .studio-tab,
+body.dark-mode .studio-tab {
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+html.dark-mode .studio-tab.active,
+body.dark-mode .studio-tab.active {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: rgba(92, 225, 230, 0.35);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(92, 225, 230, 0.35);
+}
+
+/* Dashboard Sidebar & Footer (Light & High-Contrast Dark Mode) */
+.smp-dash-nav-item {
+  background: transparent;
+  color: #334155;
+}
+.smp-dash-nav-item.active {
+  background: rgba(0, 158, 179, 0.12);
+  color: #009eb3;
+}
+.smp-dash-section-label {
+  color: #64748b;
+}
+.smp-dash-footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+.smp-dash-footer-item {
+  color: #0f172a;
+}
+.smp-dash-footer-muted {
+  color: #64748b;
+}
+.smp-dash-footer-home {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+.smp-dash-card-title {
+  color: #0f172a;
+}
+.smp-dash-card-date,
+.smp-dash-card-dots {
+  color: #64748b;
+}
+
+html.dark-mode .smp-dash-nav-item,
+body.dark-mode .smp-dash-nav-item {
+  color: #e2e8f0;
+}
+html.dark-mode .smp-dash-nav-item:hover,
+body.dark-mode .smp-dash-nav-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+html.dark-mode .smp-dash-nav-item.active,
+body.dark-mode .smp-dash-nav-item.active {
+  background: rgba(92, 225, 230, 0.16);
+  color: #5ce1e6;
+}
+html.dark-mode .smp-dash-section-label,
+body.dark-mode .smp-dash-section-label {
+  color: #94a3b8;
+}
+html.dark-mode .smp-dash-footer,
+body.dark-mode .smp-dash-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+html.dark-mode .smp-dash-footer-item,
+body.dark-mode .smp-dash-footer-item {
+  color: #f1f5f9;
+}
+html.dark-mode .smp-dash-footer-muted,
+body.dark-mode .smp-dash-footer-muted {
+  color: #cbd5e1;
+}
+html.dark-mode .smp-dash-footer-home,
+body.dark-mode .smp-dash-footer-home {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+}
+html.dark-mode .smp-dash-footer-home:hover,
+body.dark-mode .smp-dash-footer-home:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+html.dark-mode .smp-dash-card-title,
+body.dark-mode .smp-dash-card-title {
+  color: #f8fafc;
+}
+html.dark-mode .smp-dash-card-date,
+body.dark-mode .smp-dash-card-date,
+html.dark-mode .smp-dash-card-dots,
+body.dark-mode .smp-dash-card-dots {
+  color: #cbd5e1;
+}
+html.dark-mode .smp-dash-sidebar > div:first-child > span,
+body.dark-mode .smp-dash-sidebar > div:first-child > span {
+  color: #f8fafc !important;
 }

@@ -23,7 +23,7 @@ interface StudioDashboardProps {
   onChangeFolderColor: (name: string, color: string) => void;
   onCloseDashboard: () => void;
   darkUi?: boolean;
-  onToggleDarkUi?: () => void;
+  onToggleDarkUi?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
   smartInkAutoLabel?: boolean;
   onToggleSmartInkAutoLabel?: () => void;
   onShowQuickGuide?: () => void;
@@ -302,6 +302,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             <button
               key={sys.id}
               type="button"
+              className={`smp-dash-nav-item ${selectedFolder === sys.id ? 'active' : ''}`}
               onClick={() => {
                 setSelectedFolder(sys.id);
                 closeSidebarOnMobile();
@@ -313,8 +314,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 padding: '8px 10px',
                 borderRadius: 10,
                 border: 'none',
-                background: selectedFolder === sys.id ? 'rgba(0, 158, 179, 0.12)' : 'transparent',
-                color: selectedFolder === sys.id ? '#009eb3' : '#334155',
                 fontWeight: selectedFolder === sys.id ? 600 : 400,
                 cursor: 'pointer',
                 textAlign: 'left',
@@ -328,7 +327,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           ))}
         </div>
 
-        <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.08em', padding: '4px 10px 0' }}>
+        <div className="smp-dash-section-label" style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', padding: '4px 10px 0' }}>
           THƯ MỤC
         </div>
 
@@ -342,6 +341,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             return (
               <div key={f} style={{ position: 'relative' }}>
                 <div
+                  className={`smp-dash-nav-item ${selectedFolder === f ? 'active' : ''}`}
                   onClick={() => {
                     setSelectedFolder(f);
                     closeSidebarOnMobile();
@@ -352,8 +352,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     gap: 8,
                     padding: `7px 8px 7px ${10 + depth * 16}px`,
                     borderRadius: 10,
-                    background: selectedFolder === f ? 'rgba(0, 158, 179, 0.12)' : 'transparent',
-                    color: selectedFolder === f ? '#009eb3' : '#334155',
                     fontWeight: selectedFolder === f ? 600 : 400,
                     cursor: 'pointer',
                   }}
@@ -388,19 +386,15 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
                 {isMenuOpen && (
                   <div
+                    className="studio-popover smp-dash-folder-menu"
                     onClick={(e) => e.stopPropagation()}
                     style={{
                       position: 'absolute',
                       top: 'calc(100% + 2px)',
                       right: 6,
                       minWidth: 184,
-                      background: 'rgba(255, 255, 255, 0.96)',
-                      backdropFilter: 'blur(24px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-                      border: '1px solid rgba(15,23,42,0.1)',
                       borderRadius: 14,
                       padding: 5,
-                      boxShadow: '0 14px 32px rgba(15,23,42,0.14)',
                       zIndex: 50,
                       display: 'flex',
                       flexDirection: 'column',
@@ -410,23 +404,25 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                   >
                     <button
                       type="button"
+                      className="studio-geo-dd-item"
                       onClick={() => {
                         setOpenMenu(null);
                         onCreateNotebook('a4', f);
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
                     >
                       <MenuIcon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" />
                       <span>Tạo trang mới</span>
                     </button>
                     <button
                       type="button"
+                      className="studio-geo-dd-item"
                       onClick={() => {
                         setOpenMenu(null);
                         const name = prompt(`Tên thư mục con trong "${displayName}":`);
                         if (name && name.trim()) onCreateFolder(`${f}/${name.trim()}`);
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
                     >
                       <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
                       <span>Tạo thư mục con</span>
@@ -478,6 +474,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <button
                       type="button"
+                      className="studio-geo-dd-item"
                       onClick={() => {
                         setOpenMenu(null);
                         const next = prompt('Đổi tên thư mục:', f);
@@ -486,13 +483,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder(next.trim());
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
                     >
                       <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                       <span>Đổi tên</span>
                     </button>
                     <button
                       type="button"
+                      className="studio-geo-dd-item"
                       onClick={() => {
                         setOpenMenu(null);
                         if (confirm(`Xóa thư mục "${f}"? Các trang bên trong sẽ chuyển về Chưa phân loại.`)) {
@@ -500,7 +498,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder('ALL');
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px', color: '#ef4444' }}
                     >
                       <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
                       <span>Xóa thư mục</span>
@@ -513,9 +511,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         </div>
 
         {/* Clean Footer: Global Settings above Trash & Home */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(15,23,42,0.08)', fontSize: '0.76rem' }}>
+        <div className="smp-dash-footer" style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, fontSize: '0.76rem' }}>
           <button
             type="button"
+            className="smp-dash-footer-item"
             onClick={() => setShowGlobalSettings(true)}
             style={{
               display: 'flex',
@@ -525,7 +524,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               borderRadius: 10,
               border: 'none',
               background: 'transparent',
-              color: 'inherit',
               fontFamily: 'inherit',
               fontSize: 'inherit',
               cursor: 'pointer',
@@ -539,7 +537,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             </svg>
             <span>Cài đặt</span>
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#64748B', whiteSpace: 'nowrap' }}>
+          <div className="smp-dash-footer-muted" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', whiteSpace: 'nowrap' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
             </svg>
@@ -547,15 +545,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           </div>
           <a
             href="/"
+            className="smp-dash-footer-home"
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: 8,
               padding: '7px 10px',
               borderRadius: 10,
-              color: '#0F172A',
               textDecoration: 'none',
-              background: 'rgba(15,23,42,0.05)',
               whiteSpace: 'nowrap',
             }}
           >
@@ -731,13 +728,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
                 <div style={{ padding: '10px 10px 10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#0F172A' }}>{nb.title}</div>
-                    <div style={{ fontSize: '0.68rem', color: '#64748B', marginTop: 2 }}>
+                    <div className="smp-dash-card-title" style={{ fontWeight: 600, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</div>
+                    <div className="smp-dash-card-date" style={{ fontSize: '0.68rem', marginTop: 2 }}>
                       {new Date(nb.updatedAt).toLocaleDateString('vi-VN')}
                     </div>
                   </div>
                   <button
                     type="button"
+                    className="smp-dash-card-dots"
                     title="Tùy chọn sổ tay"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -748,8 +746,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       height: 24,
                       borderRadius: 6,
                       border: 'none',
-                      background: isDocMenu ? 'rgba(15,23,42,0.08)' : 'transparent',
-                      color: '#64748B',
+                      background: isDocMenu ? 'rgba(148,163,184,0.2)' : 'transparent',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',

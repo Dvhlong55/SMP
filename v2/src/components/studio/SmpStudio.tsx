@@ -3355,6 +3355,7 @@ export default function SmpStudio() {
               return (
                 <div
                   key={tab.id}
+                  className={`studio-tab ${active ? 'active' : ''}`}
                   draggable
                   onDragStart={(e) => {
                     e.dataTransfer.setData('text/smp-tab-id', tab.id);
@@ -3369,27 +3370,6 @@ export default function SmpStudio() {
                       historyRef.current.clear();
                       setDoc(loaded);
                     }
-                  }}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    height: 28,
-                    padding: '0 8px 0 11px',
-                    borderRadius: 8,
-                    fontSize: '0.73rem',
-                    fontFamily: 'JetBrains Mono, monospace',
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap',
-                    maxWidth: 184,
-                    background: active ? '#ffffff' : 'rgba(15, 23, 42, 0.045)',
-                    color: active ? '#0F172A' : '#64748B',
-                    border: active ? '1px solid rgba(15, 23, 42, 0.1)' : '1px solid transparent',
-                    boxShadow: active ? '0 1px 4px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(0, 158, 179, 0.25)' : 'none',
-                    fontWeight: active ? 600 : 500,
-                    marginRight: 4,
-                    flexShrink: 0,
-                    transition: 'background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease',
                   }}
                 >
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{tab.title}</span>
@@ -5667,21 +5647,21 @@ export default function SmpStudio() {
                     style={
                       smartInkOn
                         ? {
-                            border: '1.5px solid #009eb3',
-                            background: 'rgba(0, 158, 179, 0.08)',
+                            border: darkUi ? '1.5px solid #5ce1e6' : '1.5px solid #009eb3',
+                            background: darkUi ? 'rgba(92, 225, 230, 0.14)' : 'rgba(0, 158, 179, 0.08)',
                             boxShadow: 'none',
                           }
                         : undefined
                     }
                   >
                     <img
-                      src="/assets/smp-mark.png"
+                      src={darkUi ? '/core/image/smp-logo-dark.png' : '/assets/smp-mark.png'}
                       alt="SMP Smart Ink"
                       style={{
                         width: 19,
                         height: 19,
                         objectFit: 'contain',
-                        filter: smartInkOn ? 'none' : 'grayscale(1) opacity(0.75)',
+                        filter: smartInkOn ? 'none' : darkUi ? 'opacity(0.7)' : 'grayscale(1) opacity(0.75)',
                         pointerEvents: 'none',
                       }}
                     />
@@ -6036,13 +6016,31 @@ export default function SmpStudio() {
           }}
           onCloseDashboard={() => setShowDashboard(false)}
           darkUi={darkUi}
-          onToggleDarkUi={() => {
+          onToggleDarkUi={(e) => {
             const next = !document.body.classList.contains('dark-mode');
-            document.body.classList.toggle('dark-mode', next);
-            document.documentElement.classList.toggle('dark-mode', next);
-            setDarkUi(next);
-            try { localStorage.setItem('smp_studio_theme', next ? 'dark' : 'light'); } catch {}
-            window.dispatchEvent(new Event('resize'));
+            const applyTheme = () => {
+              document.body.classList.toggle('dark-mode', next);
+              document.documentElement.classList.toggle('dark-mode', next);
+              setDarkUi(next);
+              try { localStorage.setItem('smp_studio_theme', next ? 'dark' : 'light'); } catch {}
+              window.dispatchEvent(new Event('resize'));
+            };
+            const rect = e?.currentTarget?.getBoundingClientRect();
+            const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+            const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+            const docAny = document as any;
+            if (typeof docAny.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              const vt = docAny.startViewTransition(applyTheme);
+              vt.ready?.then(() => {
+                document.documentElement.animate(
+                  { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+                  { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+                );
+              }).catch(() => {});
+            } else {
+              applyTheme();
+            }
           }}
           smartInkAutoLabel={smartInkAutoLabel}
           onToggleSmartInkAutoLabel={() => {
@@ -6053,7 +6051,6 @@ export default function SmpStudio() {
             });
           }}
           onShowQuickGuide={() => {
-            setShowDashboard(false);
             setShowQuickGuide(true);
           }}
           onShareNotebook={async (id) => {
