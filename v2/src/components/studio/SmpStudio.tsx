@@ -808,7 +808,7 @@ export default function SmpStudio() {
     (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
       const zoom = zoomLocked ? camera.zoom : Math.max(0.25, Math.min(5, cam.zoom));
       if (mode === 'infinite') return { ...cam, zoom };
-      const stage = stageRef.current;
+      const stage = activeCanvasRef.current?.parentElement || stageRef.current;
       if (!stage) return { ...cam, zoom };
       const { w: sheetW, h: sheetH } = getSheetSize(mode);
       const numPages = Math.max(1, doc.pages?.length || 1);
@@ -837,7 +837,7 @@ export default function SmpStudio() {
 
   const getCenteredCamera = useCallback(
     (mode: PageMode = doc.pageMode, zoom = 1): CameraState => {
-      const stage = stageRef.current;
+      const stage = activeCanvasRef.current?.parentElement || stageRef.current;
       if (!stage || mode === 'infinite') return { x: 40, y: 24, zoom };
       const { w: sheetW, h: sheetH } = getSheetSize(mode);
       const fitZoom = Math.min(zoom, Math.max(0.45, (stage.clientWidth - 48) / sheetW));
@@ -853,13 +853,13 @@ export default function SmpStudio() {
     [doc.pageMode, getSheetSize, clampCamera]
   );
 
-  // Center paper on initial mount, when switching/creating a page, or changing pageMode
+  // Center paper on initial mount, switching page, changing pageMode, or toggling Split-View
   useEffect(() => {
     const t = window.setTimeout(() => {
       setCamera(getCenteredCamera(doc.pageMode, 1));
-    }, 30);
+    }, 45);
     return () => window.clearTimeout(t);
-  }, [doc.id, doc.pageMode]);
+  }, [doc.id, doc.pageMode, splitView, splitRatio]);
 
   // ── Coordinate Transforms (uses activeCanvas rect so Split View coordinates are 100% exact!) ──
   const screenToWorld = useCallback(
@@ -3485,11 +3485,11 @@ export default function SmpStudio() {
               <button
                 type="button"
                 className="studio-btn studio-icon-btn"
-                style={{ width: 26, height: 26, flexShrink: 0 }}
+                style={{ width: 32, height: 32, minWidth: 32, fontSize: 17, fontWeight: 700, flexShrink: 0, color: '#0f172a' }}
                 title="Đóng chế độ chia đôi"
                 onClick={() => { setSplitView(false); window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40); }}
               >
-                ×
+                ✕
               </button>
             </div>
             {splitMode === 'article' ? (
@@ -3499,7 +3499,7 @@ export default function SmpStudio() {
                   value={splitArticleUrl}
                   onChange={(e) => setSplitArticleUrl(e.target.value)}
                   placeholder="Dán link bài viết https://smp-math.com/..."
-                  style={{ width: '100%', height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', padding: '0 8px', fontSize: '0.74rem' }}
+                  style={{ width: '100%', height: 32, borderRadius: 8, border: '1px solid rgba(15,23,42,0.22)', background: '#ffffff', color: '#0f172a', padding: '0 10px', fontSize: '0.78rem', fontWeight: 500 }}
                 />
                 <iframe
                   src={splitArticleUrl}
