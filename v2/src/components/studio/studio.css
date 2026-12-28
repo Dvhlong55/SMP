@@ -190,7 +190,7 @@ body.smp-studio-zen-active main {
   z-index: 25;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 6px;
   padding: 6px 12px;
   background: var(--bg-paper, #f6f3ea);

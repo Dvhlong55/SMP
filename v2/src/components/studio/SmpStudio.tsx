@@ -876,11 +876,16 @@ export default function SmpStudio() {
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
   const [showDashboard, setShowDashboard] = useState(() => {
     try {
-      return typeof window !== 'undefined' && window.location.search.includes('view=library');
+      if (typeof window === 'undefined') return false;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('doc')) return false;
+      return params.get('view') === 'library';
     } catch {
       return false;
     }
   });
+  const modePillsRef = useRef<HTMLDivElement | null>(null);
+  const [subbarCenterX, setSubbarCenterX] = useState<number | null>(null);
   const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
   const docRef = useRef(doc);
   docRef.current = doc;
@@ -968,8 +973,16 @@ export default function SmpStudio() {
       if (!mounted) return;
       setNotebooks(list);
       setTrashNotebooks(trash);
-      if (list.length > 0) {
-        const latest = await loadDocument(list[0].id);
+      const urlDocId = (() => {
+        try {
+          return new URLSearchParams(window.location.search).get('doc');
+        } catch {
+          return null;
+        }
+      })();
+      if (list.length > 0 || urlDocId) {
+        const targetId = urlDocId || list[0]?.id;
+        const latest = (targetId ? await loadDocument(targetId) : null) || (list[0] ? await loadDocument(list[0].id) : null);
         if (latest && mounted) {
           invalidateStrokeCache();
           // Ensure paged documents always start with at least 2 seamless pages
@@ -986,6 +999,9 @@ export default function SmpStudio() {
                 }
               : latest;
           setDoc(ensureTwo);
+          if (urlDocId && latest.id === urlDocId) {
+            setShowDashboard(false);
+          }
         }
       } else {
         const res = await saveDocument(docRef.current);
@@ -1002,6 +1018,36 @@ export default function SmpStudio() {
       mounted = false;
     };
   }, []);
+
+  // Keep browser URL synced with current view (?view=library vs ?doc=<id>) so reload stays on exact page
+  useEffect(() => {
+    if (!docLoaded || typeof window === 'undefined') return;
+    if (window.location.hash.startsWith('#smp=')) return;
+    const targetUrl = showDashboard
+      ? `${window.location.pathname}?view=library`
+      : `${window.location.pathname}?doc=${encodeURIComponent(doc.id)}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}`;
+    if (currentUrl !== targetUrl) {
+      window.history.replaceState({ view: showDashboard ? 'library' : 'doc', docId: doc.id }, '', targetUrl);
+    }
+  }, [docLoaded, showDashboard, doc.id]);
+
+  // Measure horizontal center of 4-mode pills so top-docked subbar aligns straight underneath
+  useEffect(() => {
+    if (islandDock !== 'top' || presentationMode || showDashboard) return;
+    const update = () => {
+      const el = modePillsRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0) setSubbarCenterX(r.left + r.width / 2);
+    };
+    const raf = requestAnimationFrame(update);
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', update);
+    };
+  }, [islandDock, presentationMode, showDashboard, openTabs.length, modeTab]);
 
   // Auto-append page (n + 1) seamlessly the moment user writes/places content on the last page n
   const skipAutoAppendRef = useRef(false);
@@ -3516,7 +3562,7 @@ export default function SmpStudio() {
         </div>
 
         {/* 4-Layer Mode Switcher (icon-only, matching Dynamic Island) */}
-        <div className="studio-mode-pills" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
+        <div ref={modePillsRef} className="studio-mode-pills" style={islandDock !== 'top' ? { display: 'none' } : undefined}>
           <button
             type="button"
             className={`studio-mode-pill ${modeTab === 'ink' ? 'active' : ''}`}
@@ -3690,7 +3736,15 @@ export default function SmpStudio() {
       {/* 2. CONTEXTUAL SUB-TOOLBAR PER LAYER */}
       <div
         className="studio-subbar"
-        style={islandDock !== 'top' ? { display: 'none' } : { cursor: 'grab' }}
+        style={
+          islandDock !== 'top'
+            ? { display: 'none' }
+            : {
+                cursor: 'grab',
+                justifyContent: 'center',
+                paddingLeft: subbarCenterX ? Math.max(12, Math.min(subbarCenterX - window.innerWidth * 0.5, window.innerWidth * 0.28) * 2) : 12,
+              }
+        }
         title="Kéo thanh này xuống để biến thành Dynamic Island"
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('button, input, select, label')) return;
