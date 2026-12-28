@@ -8,6 +8,10 @@ interface Props {
   breadcrumbLabel: string;
   extraCss?: string[];
   showLeftRail?: boolean;
+  manifestUrl?: string;
+  appIconUrl?: string;
+  appTitle?: string;
+  themeColor?: string;
 }
 
 const {
@@ -16,10 +20,21 @@ const {
   breadcrumbLabel,
   extraCss = [],
   showLeftRail = true,
+  manifestUrl,
+  appIconUrl,
+  appTitle,
+  themeColor,
 } = Astro.props;
 ---
 
-<BaseLayout title={title} extraCss={['/core/css/post.css', ...extraCss]}>
+<BaseLayout
+  title={title}
+  extraCss={['/core/css/post.css', ...extraCss]}
+  manifestUrl={manifestUrl}
+  appIconUrl={appIconUrl}
+  appTitle={appTitle}
+  themeColor={themeColor}
+>
   <style is:inline>
     #exit-focus-btn { display: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; align-items: center; justify-content: center; }
     body.focus-mode #exit-focus-btn { display: inline-flex !important; }

@@ -10,12 +10,20 @@ interface Props {
   title?: string;
   description?: string;
   extraCss?: string[];
+  manifestUrl?: string;
+  appIconUrl?: string;
+  appTitle?: string;
+  themeColor?: string;
 }
 
 const {
   title = 'SMP — Secrets of Mathematical Principles',
   description = 'Diễn đàn và kho tài liệu toán chuyên sâu, đề thi thử dành cho học sinh ôn luyện thi HSGQG và Olympic Toán.',
   extraCss = [],
+  manifestUrl = '/manifest.json',
+  appIconUrl = '/core/image/favicon-192.png',
+  appTitle = 'SMP',
+  themeColor = '#121212',
 } = Astro.props;
 
 const pathNow = Astro.url.pathname;
@@ -53,8 +61,12 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/core/image/favicon-192.png" />
+    <link rel="manifest" href={manifestUrl} />
+    <link rel="apple-touch-icon" href={appIconUrl} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={appTitle} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content={themeColor} />
     <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png" />
     <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
