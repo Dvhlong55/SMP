@@ -1112,6 +1112,22 @@ body.dark-mode .studio-guide-card {
   animation: studioPopIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.studio-dynamic-island {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+}
+html.dark-mode .studio-dynamic-island,
+body.dark-mode .studio-dynamic-island {
+  background: rgba(15, 23, 42, 0.58) !important;
+}
+.studio-dynamic-island .studio-icon-btn {
+  transition:
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
 .studio-btn,
 .studio-icon-btn {
   transition:

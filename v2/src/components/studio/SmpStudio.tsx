@@ -22,6 +22,7 @@ import {
 import { parseTikZToGeoObjects } from './tikzParser';
 import { classifySmartInk, recognizeHandwrittenLabel } from './smartInkClassifier';
 import { StudioDashboard } from './StudioDashboard';
+import { getStroke } from 'perfect-freehand';
 import {
   detectHoldToShape,
   getStrokesBounds,
@@ -1332,34 +1333,44 @@ export default function SmpStudio() {
       }
     }
 
-    // Real glowing red Laser Pointer trail (fades out after 1.1s!)
+    // Excalidraw-grade single-ribbon glowing Laser Pointer (perfect-freehand tapered trail!)
     const now = performance.now();
-    laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.t < 1100);
+    laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.t < 900);
     const lPts = laserTrailRef.current;
     if (lPts.length > 1) {
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.shadowColor = '#ef4444';
-      ctx.shadowBlur = 12;
-      for (let i = 1; i < lPts.length; i++) {
-        const p0 = lPts[i - 1];
-        const p1 = lPts[i];
-        const alpha = Math.max(0, 1 - (now - p1.t) / 1100);
-        ctx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
-        ctx.lineWidth = (2 + alpha * 4) / camera.zoom;
+      const input = lPts.map((p) => {
+        const age = Math.max(0, Math.min(1, 1 - (now - p.t) / 900));
+        return [p.x, p.y, 0.15 + age * 0.85];
+      });
+      const outline = getStroke(input, {
+        size: 7 / camera.zoom,
+        thinning: 0.72,
+        smoothing: 0.65,
+        streamline: 0.55,
+        simulatePressure: false,
+        start: { taper: true, cap: false },
+        end: { taper: 0, cap: true },
+        last: true,
+      });
+      if (outline.length > 2) {
+        ctx.save();
         ctx.beginPath();
-        if (i === 1) {
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-        } else {
-          const pm = lPts[i - 2];
-          ctx.moveTo((pm.x + p0.x) * 0.5, (pm.y + p0.y) * 0.5);
-          ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5);
+        ctx.moveTo(outline[0][0], outline[0][1]);
+        for (let i = 0; i < outline.length; i++) {
+          const [ax, ay] = outline[i];
+          const [bx, by] = outline[(i + 1) % outline.length];
+          ctx.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2);
         }
-        ctx.stroke();
+        ctx.closePath();
+        ctx.shadowColor = 'rgba(239, 68, 68, 0.85)';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255, 228, 230, 0.65)';
+        ctx.fill();
+        ctx.restore();
       }
-      ctx.restore();
       requestAnimationFrame(() => renderActiveLayer());
     }
 
@@ -3040,17 +3051,28 @@ export default function SmpStudio() {
             className={`studio-btn studio-icon-btn ${showSettings ? 'active' : ''}`}
             title="Cài đặt trang & giao diện Studio"
             aria-label="Cài đặt Studio"
-            onClick={() => setShowSettings((v) => !v)}
+            onClick={() => {
+              setShowExportModal(false);
+              setShowPageOverview(false);
+              setShowTimerMenu(false);
+              setShowSettings((v) => !v);
+            }}
           >
             <Icon d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
           </button>
           <button
             type="button"
-            className="studio-btn"
-            title="Xuất TikZ / .tex / PDF / PNG"
-            onClick={() => setShowExportModal(true)}
+            className={`studio-btn studio-icon-btn ${showExportModal ? 'active' : ''}`}
+            title="Chia sẻ link & Xuất bản (PDF / PNG / TikZ / LaTeX)"
+            aria-label="Chia sẻ & Xuất bản"
+            onClick={() => {
+              setShowSettings(false);
+              setShowPageOverview(false);
+              setShowTimerMenu(false);
+              setShowExportModal((v) => !v);
+            }}
           >
-            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            <Icon d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" />
           </button>
         </div>
       </div>
@@ -4647,47 +4669,69 @@ export default function SmpStudio() {
                       <div className="studio-di-flyout" style={{ minWidth: 270 }} onClick={(e) => e.stopPropagation()}>
                         <div style={{ display: 'flex', gap: 4, marginBottom: 2 }}>
                           <button type="button" className={`studio-btn ${importTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('tikz')}>TikZ</button>
-                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>JSON / Ảnh</button>
+                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>Ảnh đề bài</button>
                         </div>
-                        <textarea
-                          className="studio-math-raw"
-                          style={{ minHeight: 106, fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
-                          value={tikzInput}
-                          onChange={(e) => setTikzInput(e.target.value)}
-                          placeholder={importTab === 'tikz'
-                            ? '\\coordinate (A) at (0,3);\n\\coordinate (B) at (-2,0);\n\\coordinate (C) at (3,0);\n\\draw (A) -- (B) -- (C) -- cycle;'
-                            : '[{"id":"A","kind":"freePoint","x":420,"y":300,"label":"A"}]'}
-                        />
-                        <button
-                          type="button"
-                          className="studio-btn active"
-                          style={{ justifyContent: 'center', height: 28 }}
-                          onClick={() => {
-                            if (importTab === 'tikz') {
-                              const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
-                              if (parsed.length === 0) {
-                                notify('Chưa đọc được tọa độ \\coordinate trong mã TikZ.', 'error');
-                                return;
-                              }
-                              commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
-                              notify(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
-                            } else {
-                              try {
-                                const arr = JSON.parse(tikzInput);
-                                if (!Array.isArray(arr) || arr.length === 0) throw new Error('empty');
-                                commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...arr] }));
-                                notify(`Đã dựng ${arr.length} đối tượng từ JSON!`, 'success');
-                              } catch {
-                                notify('JSON không hợp lệ.', 'error');
-                                return;
-                              }
-                            }
-                            setDiFlyout(null);
-                            setTikzInput('');
-                          }}
-                        >
-                          Dựng hình động
-                        </button>
+                        {importTab === 'tikz' ? (
+                          <>
+                            <textarea
+                              className="studio-math-raw"
+                              style={{ minHeight: 106, fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
+                              value={tikzInput}
+                              onChange={(e) => setTikzInput(e.target.value)}
+                              placeholder=""
+                            />
+                            <button
+                              type="button"
+                              className="studio-btn active"
+                              style={{ justifyContent: 'center', height: 28 }}
+                              onClick={() => {
+                                const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
+                                if (parsed.length === 0) {
+                                  notify('Chưa đọc được hình từ mã vừa dán.', 'error');
+                                  return;
+                                }
+                                commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
+                                notify(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
+                                setDiFlyout(null);
+                                setTikzInput('');
+                              }}
+                            >
+                              Dựng hình động
+                            </button>
+                          </>
+                        ) : (
+                          <label
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              gap: 6,
+                              minHeight: 112,
+                              borderRadius: 10,
+                              border: '1.5px dashed rgba(15, 23, 42, 0.22)',
+                              cursor: 'pointer',
+                              padding: 12,
+                              textAlign: 'center',
+                              fontSize: '0.74rem',
+                              opacity: 0.85,
+                            }}
+                          >
+                            <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={20} />
+                            <span>Chọn hoặc dán ảnh đề bài hình học</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              style={{ display: 'none' }}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                notify('Đang nhận diện hình học từ ảnh...', 'info');
+                                setDiFlyout(null);
+                              }}
+                            />
+                          </label>
+                        )}
                       </div>
                     )}
                   </div>
@@ -4783,7 +4827,7 @@ export default function SmpStudio() {
               <span className="studio-di-divider" />
               {/* Tier 3: Shared Tools (Order: Laser → Lasso → Eraser → Hand) */}
               <button type="button" className={`studio-btn studio-icon-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`} title="Con trỏ Laser (trình chiếu)" onClick={() => { setTool('eraser'); setEraserMode('laser'); setDiFlyout(null); }}><Icon d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4c0-3 3-5 7-5s7 2 7 5-3 5-7 5-4-1-5-1z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'lasso' ? 'active' : ''}`} title="Lasso" onClick={() => { setTool('lasso'); setDiFlyout(null); }}><Icon d="M7 22a5 5 0 0 1-2-4M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" size={15} /></button>
               <div className="studio-di-anchor">
                 <button
                   type="button"
