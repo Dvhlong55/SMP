@@ -430,11 +430,20 @@ const MathBlockCard: React.FC<{
             <button
               type="button"
               className="studio-math-mini-btn"
-              title="Xong · Chuyển về công cụ Bàn tay"
+              title="Xong"
               style={{ color: '#009eb3', fontWeight: 700 }}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => {
-                if (block.latex.trim()) setEditing(false);
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                const api = (window as unknown as {
+                  SMPRichEditor?: { getValue: (id: string) => string };
+                }).SMPRichEditor;
+                const latest = api?.getValue(taId) ?? block.latex;
+                onChangeRef.current({ latex: latest });
+                if (latest.trim()) setEditing(false);
                 onDone?.();
               }}
             >
@@ -518,7 +527,7 @@ const MathBlockCard: React.FC<{
         <div
           className="studio-math-preview"
           title="Kéo để di chuyển · Chạm để sửa"
-          style={{ padding: '8px 12px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'grab', minHeight: 36, overflowWrap: 'anywhere' }}
+          style={{ padding: '2px 2px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.45, cursor: 'grab', minHeight: 22, overflowWrap: 'anywhere' }}
           onPointerDown={(e) => {
             dragOriginRef.current = { x: e.clientX, y: e.clientY };
             onDragStart(e);

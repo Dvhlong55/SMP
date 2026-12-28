@@ -305,51 +305,67 @@ body.smp-studio-zen-active .cursor-outline {
 .studio-math-block {
   position: absolute;
   pointer-events: auto;
-  min-width: 140px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1.5px solid transparent;
+  min-width: 120px;
+  padding: 2px 6px 2px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
   background: transparent;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
 }
 .studio-math-block:hover,
 .studio-math-block.selected {
-  border-color: rgba(14, 165, 233, 0.55);
-  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.12);
+  border-color: rgba(0, 158, 179, 0.45);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 
 .studio-math-block.box-problem {
-  background: rgba(14, 165, 233, 0.06);
-  border-left: 3.5px solid #009eb3;
-  border-color: rgba(0, 158, 179, 0.25);
-  border-left-color: #009eb3;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #009eb3;
+  border-radius: 2px;
 }
 .studio-math-block.box-lemma {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.28);
-  border-left: 3.5px solid #d97706;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #d97706;
+  border-radius: 2px;
 }
 .studio-math-block.box-theorem {
-  background: rgba(0, 158, 179, 0.08);
-  border: 1px solid rgba(0, 158, 179, 0.28);
-  border-left: 3.5px solid #009eb3;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #009eb3;
+  border-radius: 2px;
 }
 .studio-math-block.box-solution {
-  background: rgba(22, 163, 74, 0.06);
-  border: 1px solid rgba(22, 163, 74, 0.26);
-  border-left: 3.5px solid #16a34a;
+  background: transparent;
+  border: none;
+  border-left: 3px solid #16a34a;
+  border-radius: 2px;
+}
+.studio-math-block.box-problem:hover,
+.studio-math-block.box-problem.selected,
+.studio-math-block.box-lemma:hover,
+.studio-math-block.box-lemma.selected,
+.studio-math-block.box-theorem:hover,
+.studio-math-block.box-theorem.selected,
+.studio-math-block.box-solution:hover,
+.studio-math-block.box-solution.selected {
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .studio-math-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 6px;
+  margin-bottom: 0;
+  min-height: 16px;
   cursor: move;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 700;
+  line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted, #64748b);
@@ -1572,26 +1588,31 @@ body.dark-mode .studio-guide-card {
   transform: translateY(-1px);
 }
 
-/* ── Studio MathBlock: SMP CodeMirror 6 Live Visual Editor + Resize Handle ── */
+/* ── Studio MathBlock: SMP CodeMirror 6 Live Visual Editor (Compact, Zero Wasted Space) ── */
+.studio-math-rich-wrap .smp-ve-img-btn {
+  display: none !important;
+}
 .studio-math-rich-wrap .smp-ve-wrap {
-  border-color: rgba(0, 158, 179, 0.25) !important;
-  background: #ffffff !important;
-  border-radius: 10px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 .studio-math-rich-wrap .smp-ve-wrap.is-focused {
-  border-color: #009eb3 !important;
-  box-shadow: 0 0 0 2px rgba(0, 158, 179, 0.14);
+  border: none !important;
+  box-shadow: none !important;
 }
 .studio-math-rich-wrap .cm-scroller,
 .studio-math-rich-wrap .smp-ve-host,
 .studio-math-rich-wrap > textarea.studio-math-raw {
-  min-height: 52px !important;
+  min-height: 24px !important;
 }
 .studio-math-rich-wrap .cm-scroller {
-  padding: 8px 10px !important;
+  padding: 1px 0 !important;
 }
 .studio-math-rich-wrap .cm-content {
-  min-height: 36px !important;
+  min-height: 22px !important;
+  line-height: 1.45 !important;
 }
 .studio-math-resize-e,
 .studio-math-resize-w,
