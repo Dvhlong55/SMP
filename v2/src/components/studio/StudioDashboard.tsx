@@ -1,6 +1,6 @@
 // ========================================================
-//   SMP Studio 2.0 — 2-Column Academic Editorial Dashboard
-//   Sidebar (22%) + Quick Launch & Document Grid (78%)
+//   SMP Studio — 2-Column Academic Library Hub (Mono SMP)
+//   Sidebar (Folder Icons + ⋮ Menu) + Document Grid
 // ========================================================
 import React, { useMemo, useState } from 'react';
 import type { PageMode, StudioMeta } from './types';
@@ -13,8 +13,25 @@ interface StudioDashboardProps {
   onCreateNotebook: (mode: PageMode, folder?: string) => void;
   onImportPdf: () => void;
   onDeleteNotebook: (id: string) => void;
+  onRenameNotebook: (id: string, nextTitle: string) => void;
+  onRenameFolder: (oldName: string, newName: string) => void;
+  onDeleteFolder: (name: string) => void;
   onCloseDashboard: () => void;
 }
+
+const FolderIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+  </svg>
+);
+
+const DotsIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="12" cy="5" r="1.8" />
+    <circle cx="12" cy="12" r="1.8" />
+    <circle cx="12" cy="19" r="1.8" />
+  </svg>
+);
 
 export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   notebooks,
@@ -24,10 +41,14 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onCreateNotebook,
   onImportPdf,
   onDeleteNotebook,
+  onRenameNotebook,
+  onRenameFolder,
+  onDeleteFolder,
   onCloseDashboard,
 }) => {
   const [selectedFolder, setSelectedFolder] = useState<string>('ALL');
   const [search, setSearch] = useState('');
+  const [openMenu, setOpenMenu] = useState<{ kind: 'folder' | 'doc'; id: string } | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase().replace(/^#/, '');
@@ -45,18 +66,19 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
   return (
     <div
+      onClick={() => openMenu && setOpenMenu(null)}
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 999990,
         display: 'grid',
-        gridTemplateColumns: '240px 1fr',
+        gridTemplateColumns: '252px 1fr',
         background: '#FAF8F2',
         color: '#0F172A',
-        fontFamily: "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
+        fontFamily: "'JetBrains Mono', monospace",
       }}
     >
-      {/* Left Sidebar (~22%) */}
+      {/* Left Sidebar */}
       <aside
         style={{
           background: '#0F172A',
@@ -64,20 +86,21 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           padding: '18px 14px',
           display: 'flex',
           flexDirection: 'column',
-          gap: 14,
+          gap: 12,
           overflowY: 'auto',
+          fontFamily: "'JetBrains Mono', monospace",
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: '0.96rem', letterSpacing: '-0.01em' }}>
-            <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#B91C1C' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.94rem', letterSpacing: '0.01em' }}>
+            <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#B91C1C' }} />
             <span>SMP Studio</span>
           </div>
           <button
             type="button"
             onClick={onCloseDashboard}
             title="Quay lại trang đang viết"
-            style={{ border: 'none', background: 'rgba(255,255,255,0.1)', color: '#fff', borderRadius: 6, width: 26, height: 26, cursor: 'pointer' }}
+            style={{ border: 'none', background: 'rgba(255,255,255,0.1)', color: '#fff', borderRadius: 6, width: 26, height: 26, cursor: 'pointer', fontFamily: 'inherit' }}
           >
             ×
           </button>
@@ -94,15 +117,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             background: '#B91C1C',
             color: '#fff',
             fontWeight: 700,
-            fontSize: '0.84rem',
+            fontSize: '0.8rem',
             cursor: 'pointer',
             textAlign: 'center',
+            fontFamily: 'inherit',
           }}
         >
           + Tạo sổ mới (A4)
         </button>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.82rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem' }}>
           {[
             { id: 'ALL', label: 'Tất cả tài liệu', count: notebooks.length },
             { id: 'UNFILED', label: 'Chưa phân loại', count: notebooks.filter((n) => !n.folder).length },
@@ -114,6 +138,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
+                alignItems: 'center',
                 padding: '8px 10px',
                 borderRadius: 8,
                 border: 'none',
@@ -122,6 +147,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 fontWeight: selectedFolder === sys.id ? 600 : 400,
                 cursor: 'pointer',
                 textAlign: 'left',
+                fontFamily: 'inherit',
               }}
             >
               <span>{sys.label}</span>
@@ -130,46 +156,154 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           ))}
         </div>
 
-        <div style={{ fontSize: '0.7rem', fontWeight: 700, opacity: 0.5, letterSpacing: '0.06em', padding: '0 10px' }}>
+        <div style={{ fontSize: '0.68rem', fontWeight: 700, opacity: 0.5, letterSpacing: '0.08em', padding: '4px 10px 0' }}>
           THƯ MỤC
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.82rem', flex: 1 }}>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem', flex: 1 }}>
           {folders.map((f) => {
             const cnt = notebooks.filter((n) => (n.folder || '') === f).length;
+            const isMenuOpen = openMenu?.kind === 'folder' && openMenu.id === f;
             return (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setSelectedFolder(f)}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 10px',
-                  borderRadius: 8,
-                  border: 'none',
-                  background: selectedFolder === f ? 'rgba(180,138,62,0.22)' : 'transparent',
-                  color: selectedFolder === f ? '#FDE68A' : '#CBD5E1',
-                  fontWeight: selectedFolder === f ? 600 : 400,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                }}
-              >
-                <span>{f}</span>
-                <span style={{ opacity: 0.65 }}>{cnt}</span>
-              </button>
+              <div key={f} style={{ position: 'relative' }}>
+                <div
+                  onClick={() => setSelectedFolder(f)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '7px 8px 7px 10px',
+                    borderRadius: 8,
+                    background: selectedFolder === f ? 'rgba(180,138,62,0.22)' : 'transparent',
+                    color: selectedFolder === f ? '#FDE68A' : '#CBD5E1',
+                    fontWeight: selectedFolder === f ? 600 : 400,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FolderIcon />
+                  <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f}</span>
+                  <span style={{ opacity: 0.6, fontSize: '0.72rem' }}>{cnt}</span>
+                  <button
+                    type="button"
+                    title="Tùy chọn thư mục"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenMenu(isMenuOpen ? null : { kind: 'folder', id: f });
+                    }}
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 5,
+                      border: 'none',
+                      background: isMenuOpen ? 'rgba(255,255,255,0.16)' : 'transparent',
+                      color: 'inherit',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <DotsIcon />
+                  </button>
+                </div>
+
+                {isMenuOpen && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    style={{
+                      position: 'absolute',
+                      top: 'calc(100% + 2px)',
+                      right: 6,
+                      minWidth: 164,
+                      background: '#1E293B',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                      borderRadius: 9,
+                      padding: 4,
+                      boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
+                      zIndex: 50,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 2,
+                      fontSize: '0.74rem',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        onCreateNotebook('a4', f);
+                      }}
+                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      + Tạo trang mới
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        const next = prompt('Đổi tên thư mục:', f);
+                        if (next && next.trim() && next.trim() !== f) {
+                          onRenameFolder(f, next.trim());
+                          if (selectedFolder === f) setSelectedFolder(next.trim());
+                        }
+                      }}
+                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      Đổi tên
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        if (confirm(`Xóa thư mục "${f}"? Các trang bên trong sẽ chuyển về Chưa phân loại.`)) {
+                          onDeleteFolder(f);
+                          if (selectedFolder === f) setSelectedFolder('ALL');
+                        }
+                      }}
+                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#FCA5A5', cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      Xóa thư mục
+                    </button>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
 
-        <div style={{ fontSize: '0.74rem', opacity: 0.6, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          Thùng rác: {trashCount} · Local IndexedDB
+        {/* Clean Footer: Trash (no Local IndexedDB label) + Back to Home */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '0.76rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#CBD5E1', opacity: 0.85 }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+            </svg>
+            <span>Thùng rác ({trashCount})</span>
+          </div>
+          <a
+            href="/"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '7px 10px',
+              borderRadius: 8,
+              color: '#F8FAFC',
+              textDecoration: 'none',
+              background: 'rgba(255,255,255,0.06)',
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z" />
+            </svg>
+            <span>Về Trang chủ</span>
+          </a>
         </div>
       </aside>
 
-      {/* Right Main Workspace (~78%) */}
-      <main style={{ padding: '22px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      {/* Right Main Workspace */}
+      <main style={{ padding: '22px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 20, fontFamily: "'JetBrains Mono', monospace" }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-          <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700 }}>
             {selectedFolder === 'ALL' ? 'Tất cả tài liệu' : selectedFolder === 'UNFILED' ? 'Chưa phân loại' : selectedFolder}
           </h2>
           <input
@@ -184,7 +318,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               borderRadius: 10,
               border: '1px solid rgba(15,23,42,0.14)',
               background: '#fff',
-              fontSize: '0.84rem',
+              fontSize: '0.8rem',
+              fontFamily: 'inherit',
             }}
           />
         </div>
@@ -211,63 +346,129 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 4,
+                fontFamily: 'inherit',
                 boxShadow: '0 2px 8px rgba(15,23,42,0.04)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0F172A' }}>{c.title}</span>
-                <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: 'rgba(180,138,62,0.16)', color: '#92400E' }}>{c.badge}</span>
+                <span style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0F172A' }}>{c.title}</span>
+                <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: 'rgba(180,138,62,0.16)', color: '#92400E' }}>{c.badge}</span>
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#64748B' }}>{c.sub}</span>
+              <span style={{ fontSize: '0.72rem', color: '#64748B' }}>{c.sub}</span>
             </button>
           ))}
         </div>
 
         {/* Document Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 14 }}>
-          {filtered.map((nb) => (
-            <div
-              key={nb.id}
-              onClick={() => onOpenNotebook(nb.id)}
-              style={{
-                borderRadius: 12,
-                border: '1px solid rgba(15,23,42,0.1)',
-                background: '#fff',
-                overflow: 'hidden',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: '0 4px 12px rgba(15,23,42,0.05)',
-              }}
-            >
-              <div style={{ height: 130, background: '#FAF8F2', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
-                <span style={{ fontSize: '0.72rem', opacity: 0.35, fontWeight: 600 }}>SMP NOTE</span>
-                {nb.folder && (
-                  <span style={{ position: 'absolute', top: 8, right: 8, fontSize: '0.64rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: '#0F172A', color: '#fff' }}>
-                    {nb.folder}
-                  </span>
-                )}
-              </div>
-              <div style={{ padding: '10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.84rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</div>
-                  <div style={{ fontSize: '0.7rem', color: '#64748B', marginTop: 2 }}>
-                    {new Date(nb.updatedAt).toLocaleDateString('vi-VN')}
-                  </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(195px, 1fr))', gap: 14 }}>
+          {filtered.map((nb) => {
+            const isDocMenu = openMenu?.kind === 'doc' && openMenu.id === nb.id;
+            return (
+              <div
+                key={nb.id}
+                onClick={() => onOpenNotebook(nb.id)}
+                style={{
+                  position: 'relative',
+                  borderRadius: 12,
+                  border: '1px solid rgba(15,23,42,0.1)',
+                  background: '#fff',
+                  overflow: 'visible',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  boxShadow: '0 4px 12px rgba(15,23,42,0.05)',
+                }}
+              >
+                <div style={{ height: 124, background: '#FAF8F2', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
+                  <span style={{ fontSize: '0.68rem', opacity: 0.35, fontWeight: 600 }}>SMP NOTE</span>
+                  {nb.folder && (
+                    <span style={{ position: 'absolute', top: 8, right: 8, fontSize: '0.62rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: '#0F172A', color: '#fff' }}>
+                      {nb.folder}
+                    </span>
+                  )}
                 </div>
-                {notebooks.length > 1 && (
+                <div style={{ padding: '10px 10px 10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</div>
+                    <div style={{ fontSize: '0.68rem', color: '#64748B', marginTop: 2 }}>
+                      {new Date(nb.updatedAt).toLocaleDateString('vi-VN')}
+                    </div>
+                  </div>
                   <button
                     type="button"
-                    title="Chuyển vào Thùng rác"
-                    onClick={(e) => { e.stopPropagation(); onDeleteNotebook(nb.id); }}
-                    style={{ border: 'none', background: 'transparent', color: '#94A3B8', cursor: 'pointer', fontSize: '0.82rem' }}
+                    title="Tùy chọn sổ tay"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenMenu(isDocMenu ? null : { kind: 'doc', id: nb.id });
+                    }}
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 6,
+                      border: 'none',
+                      background: isDocMenu ? 'rgba(15,23,42,0.08)' : 'transparent',
+                      color: '#64748B',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      flexShrink: 0,
+                    }}
                   >
-                    ✕
+                    <DotsIcon />
                   </button>
+                </div>
+
+                {isDocMenu && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    style={{
+                      position: 'absolute',
+                      right: 8,
+                      bottom: 40,
+                      minWidth: 140,
+                      background: '#fff',
+                      border: '1px solid rgba(15,23,42,0.14)',
+                      borderRadius: 9,
+                      padding: 4,
+                      boxShadow: '0 12px 30px rgba(15,23,42,0.18)',
+                      zIndex: 50,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 2,
+                      fontSize: '0.74rem',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        const next = prompt('Đổi tên sổ tay:', nb.title);
+                        if (next && next.trim() && next.trim() !== nb.title) {
+                          onRenameNotebook(nb.id, next.trim());
+                        }
+                      }}
+                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      Đổi tên
+                    </button>
+                    {notebooks.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          onDeleteNotebook(nb.id);
+                        }}
+                        style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
+                      >
+                        Xóa
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>

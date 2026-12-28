@@ -457,14 +457,14 @@ export default function SmpStudio() {
   // Modals
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
-  const [showNotebooksModal, setShowNotebooksModal] = useState(() => {
+  const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(() => {
     try {
       return typeof window !== 'undefined' && window.location.search.includes('view=library');
     } catch {
       return false;
     }
   });
-  const [showDashboard, setShowDashboard] = useState(false);
   const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
   const docRef = useRef(doc);
   docRef.current = doc;
@@ -4773,6 +4773,39 @@ export default function SmpStudio() {
           onImportPdf={() => {
             setShowDashboard(false);
             setShowNotebooksModal(true);
+          }}
+          onRenameNotebook={async (id, nextTitle) => {
+            const target = await loadDocument(id);
+            if (!target) return;
+            target.title = nextTitle;
+            await saveDocument(target);
+            if (id === doc.id) setDoc((prev) => ({ ...prev, title: nextTitle }));
+            setNotebooks(await listDocuments());
+          }}
+          onRenameFolder={async (oldName, newName) => {
+            if (folders.includes(newName)) return;
+            saveFolders(folders.map((f) => (f === oldName ? newName : f)));
+            const all = await listDocuments();
+            for (const m of all) {
+              if (m.folder === oldName) {
+                const full = await loadDocument(m.id);
+                if (full) { full.folder = newName; await saveDocument(full); }
+              }
+            }
+            if (doc.folder === oldName) setDoc((prev) => ({ ...prev, folder: newName }));
+            setNotebooks(await listDocuments());
+          }}
+          onDeleteFolder={async (name) => {
+            saveFolders(folders.filter((f) => f !== name));
+            const all = await listDocuments();
+            for (const m of all) {
+              if (m.folder === name) {
+                const full = await loadDocument(m.id);
+                if (full) { full.folder = ''; await saveDocument(full); }
+              }
+            }
+            if (doc.folder === name) setDoc((prev) => ({ ...prev, folder: '' }));
+            setNotebooks(await listDocuments());
           }}
           onDeleteNotebook={async (id) => {
             await softDeleteDocument(id);
