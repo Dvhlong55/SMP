@@ -762,6 +762,21 @@ export default function SmpStudio() {
   const [showConjectures, setShowConjectures] = useState(false);
   const [showTimerChecklist, setShowTimerChecklist] = useState(false);
   const [timerChecks, setTimerChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [nbPins, setNbPins] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_pins_v1');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+  const saveNbPin = useCallback((docId: string, text: string) => {
+    setNbPins((prev) => {
+      const next = { ...prev, [docId]: text };
+      try { localStorage.setItem('smp_studio_pins_v1', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }, []);
   const [savedLemmas, setSavedLemmas] = useState<Array<{
     id: string;
     title: string;
@@ -4514,6 +4529,44 @@ export default function SmpStudio() {
                 <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
               </button>
             )}
+            {selObj.kind === 'segment' && (
+              <>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  style={{ height: 28, minWidth: 32, padding: '0 7px', borderRadius: 999, fontSize: '0.72rem', fontWeight: 700 }}
+                  title="Vạch bằng nhau (0 → 1 → 2 → 3)"
+                  onClick={() => {
+                    const cur = selObj.tickMarks || 0;
+                    const nextTick = ((cur + 1) % 4) as 0 | 1 | 2 | 3;
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.map((o) =>
+                        o.id === selId && o.kind === 'segment' ? { ...o, tickMarks: nextTick } : o
+                      ),
+                    }));
+                  }}
+                >
+                  {(selObj.tickMarks || 0) === 0 ? '—' : '|'.repeat(selObj.tickMarks || 0)}
+                </button>
+                <button
+                  type="button"
+                  className={`studio-btn studio-icon-btn ${selObj.parallelArrow ? 'active' : ''}`}
+                  style={{ width: 28, height: 28, borderRadius: '50%' }}
+                  title="Mũi tên song song"
+                  onClick={() => {
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.map((o) =>
+                        o.id === selId && o.kind === 'segment' ? { ...o, parallelArrow: !o.parallelArrow } : o
+                      ),
+                    }));
+                  }}
+                >
+                  <Icon d="M9 6l6 6-6 6" size={14} />
+                </button>
+              </>
+            )}
             <button
               type="button"
               className="studio-btn studio-icon-btn"
@@ -5313,6 +5366,28 @@ export default function SmpStudio() {
               aria-checked={presentationMode}
               className={`mac-switch ${presentationMode ? 'on' : ''}`}
               onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}
+            />
+          </div>
+          <div className="studio-set-sep" />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <span style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.72 }}>Ý tưởng then chốt</span>
+            <input
+              type="text"
+              value={nbPins[doc.id] || ''}
+              onChange={(e) => saveNbPin(doc.id, e.target.value)}
+              style={{
+                width: '100%',
+                height: 28,
+                padding: '0 9px',
+                borderRadius: 8,
+                border: '1px solid rgba(128,128,128,0.24)',
+                background: 'rgba(128,128,128,0.08)',
+                color: 'inherit',
+                fontSize: '0.74rem',
+                fontFamily: 'inherit',
+                outline: 'none',
+                boxSizing: 'border-box',
+              }}
             />
           </div>
         </div>

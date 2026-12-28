@@ -6,7 +6,7 @@ import type { GeoObject, Point2D } from './types';
 
 export type EvaluatedGeo =
   | { kind: 'point'; x: number; y: number; label: string; isFree: boolean; color: string }
-  | { kind: 'segment'; a: Point2D; b: Point2D; dashed: boolean; color: string }
+  | { kind: 'segment'; a: Point2D; b: Point2D; dashed: boolean; color: string; tickMarks?: 0 | 1 | 2 | 3; parallelArrow?: boolean }
   | {
       kind: 'line';
       p: Point2D;
@@ -229,7 +229,15 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);
         if (a && b) {
-          map.set(obj.id, { kind: 'segment', a, b, dashed: !!obj.dashed, color });
+          map.set(obj.id, {
+            kind: 'segment',
+            a,
+            b,
+            dashed: !!obj.dashed,
+            color,
+            tickMarks: obj.tickMarks,
+            parallelArrow: obj.parallelArrow,
+          });
         }
         break;
       }
@@ -538,6 +546,47 @@ export function renderGeoScene(
       ctx.moveTo(geo.a.x, geo.a.y);
       ctx.lineTo(geo.b.x, geo.b.y);
       ctx.stroke();
+
+      // Dynamic equal-length tick marks & parallel chevron arrow at midpoint
+      const dx = geo.b.x - geo.a.x;
+      const dy = geo.b.y - geo.a.y;
+      const len = Math.hypot(dx, dy);
+      if (len > 22 && ((geo.tickMarks && geo.tickMarks > 0) || geo.parallelArrow)) {
+        const ux = dx / len;
+        const uy = dy / len;
+        const nx = -uy;
+        const ny = ux;
+        const mx = (geo.a.x + geo.b.x) / 2;
+        const my = (geo.a.y + geo.b.y) / 2;
+        ctx.setLineDash([]);
+        ctx.lineWidth = isSel ? 1.8 : 1.35;
+        if (geo.tickMarks && geo.tickMarks > 0) {
+          const n = geo.tickMarks;
+          const gap = 5;
+          const halfH = 6;
+          for (let i = 0; i < n; i++) {
+            const off = (i - (n - 1) / 2) * gap;
+            const cx = mx + ux * off;
+            const cy = my + uy * off;
+            ctx.beginPath();
+            ctx.moveTo(cx - nx * halfH, cy - ny * halfH);
+            ctx.lineTo(cx + nx * halfH, cy + ny * halfH);
+            ctx.stroke();
+          }
+        }
+        if (geo.parallelArrow) {
+          const shift = geo.tickMarks && geo.tickMarks > 0 ? 18 : 0;
+          const px = mx + ux * shift;
+          const py = my + uy * shift;
+          const aLen = 6;
+          const aWid = 5;
+          ctx.beginPath();
+          ctx.moveTo(px - ux * aLen + nx * aWid, py - uy * aLen + ny * aWid);
+          ctx.lineTo(px + ux * 1.5, py + uy * 1.5);
+          ctx.lineTo(px - ux * aLen - nx * aWid, py - uy * aLen - ny * aWid);
+          ctx.stroke();
+        }
+      }
     } else if (geo.kind === 'line') {
       ctx.beginPath();
       ctx.moveTo(geo.p.x - geo.dx * EXTENT, geo.p.y - geo.dy * EXTENT);
