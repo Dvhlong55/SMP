@@ -15,15 +15,17 @@ export function invalidateStrokeCache(id?: string) {
 
 export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
   if (tool === 'fountain') {
+    // Excalidraw-grade Apple Pencil tuning: ease-out sine pressure curve,
+    // streamline 0.5 for Safari jitter elimination, zero start/end needle pinching
     return {
-      size,
-      thinning: 0.48,
-      smoothing: 0.65,
-      streamline: 0.35,
+      size: size * 1.25,
+      thinning: 0.6,
+      smoothing: 0.5,
+      streamline: 0.5,
       simulatePressure: false,
-      easing: (t) => t,
-      start: { taper: size * 0.9, cap: true },
-      end: { taper: size * 1.1, cap: true },
+      easing: (t) => Math.sin((t * Math.PI) / 2),
+      start: { taper: 0, cap: true },
+      end: { taper: 0, cap: true },
       last: true,
     };
   }
@@ -39,13 +41,14 @@ export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
       last: true,
     };
   }
-  // ballpoint — tuned for crisp math writing & Vietnamese diacritics
+  // ballpoint — tuned for crisp math writing & Vietnamese diacritics (Excalidraw feel)
   return {
-    size,
-    thinning: 0.14,
-    smoothing: 0.62,
-    streamline: 0.3,
+    size: size * 1.15,
+    thinning: 0.35,
+    smoothing: 0.5,
+    streamline: 0.5,
     simulatePressure: false,
+    easing: (t) => Math.sin((t * Math.PI) / 2),
     start: { cap: true, taper: 0 },
     end: { cap: true, taper: 0 },
     last: true,
@@ -80,7 +83,13 @@ export function buildStrokePath2D(stroke: InkStroke): Path2D {
   const opts = getPenOptions(stroke.tool, stroke.size);
   opts.simulatePressure = !hasRealPressure;
 
-  const input = stroke.points.map((p) => [p.x, p.y, p.pressure || 0.5]);
+  // Lift ultra-light Safari Apple Pencil initial contact pressure (0.05..0.15)
+  // so short math strokes & Vietnamese accents never turn into jagged hairlines
+  const input = stroke.points.map((p) => [
+    p.x,
+    p.y,
+    hasRealPressure ? Math.min(1, 0.28 + (p.pressure || 0.5) * 0.72) : 0.5,
+  ]);
   const outline = getStroke(input, opts);
   const path = new Path2D(getSvgPathFromStrokePoints(outline));
   if (stroke.id && stroke.id !== '__active__') {
