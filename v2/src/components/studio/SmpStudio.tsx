@@ -482,6 +482,7 @@ export default function SmpStudio() {
 
   const activeStrokeRef = useRef<InkStroke | null>(null);
   const activePenIdRef = useRef<number | null>(null);
+  const prevToolBeforeEraserRef = useRef<StudioTool>('fountain');
   const activeRafRef = useRef<number | null>(null);
   const isSafariOrIPadRef = useRef<boolean>(
     typeof navigator !== 'undefined' &&
@@ -1645,6 +1646,18 @@ export default function SmpStudio() {
   // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
+    // Support stylus barrel button / eraser end (PointerEvent button 5 / buttons & 32 / pen button 2)
+    if (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0 || e.button === 2)) {
+      if (tool !== 'eraser') {
+        prevToolBeforeEraserRef.current = tool;
+        setTool('eraser');
+        notify('Đã chuyển sang Tẩy', 'info');
+      } else {
+        setTool(prevToolBeforeEraserRef.current || 'fountain');
+        notify('Đã quay lại bút vẽ', 'info');
+      }
+      return;
+    }
     // Skip setPointerCapture for Apple Pencil on Safari/iPadOS (known WebKit pointercancel bug)
     if (!(isSafariOrIPadRef.current && e.pointerType === 'pen')) {
       try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
