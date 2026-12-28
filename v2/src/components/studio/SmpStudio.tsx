@@ -3572,7 +3572,24 @@ export default function SmpStudio() {
                 <iframe
                   src={splitArticleUrl}
                   title="SMP Split-Study Reader"
-                  style={{ flex: 1, width: '100%', minHeight: 420, border: '1px solid rgba(128,128,128,0.2)', borderRadius: 8, background: '#fff' }}
+                  style={{ flex: 1, width: '100%', minHeight: 420, border: '1px solid rgba(128,128,128,0.2)', borderRadius: 8, background: '#fff', cursor: 'auto' }}
+                  onLoad={(e) => {
+                    try {
+                      const docIframe = e.currentTarget.contentDocument;
+                      if (!docIframe || docIframe.getElementById('smp-split-cursor-fix')) return;
+                      const st = docIframe.createElement('style');
+                      st.id = 'smp-split-cursor-fix';
+                      st.textContent = `
+                        html, body, *, *::before, *::after { cursor: auto !important; }
+                        a, button, [role="button"], summary, select, label { cursor: pointer !important; }
+                        input, textarea, [contenteditable="true"] { cursor: text !important; }
+                        .custom-cursor, #custom-cursor, .cursor-dot, .cursor-outline { display: none !important; opacity: 0 !important; }
+                      `;
+                      docIframe.head?.appendChild(st);
+                    } catch {
+                      // cross-origin iframe
+                    }
+                  }}
                 />
               </>
             ) : (
@@ -3587,10 +3604,22 @@ export default function SmpStudio() {
                     setSplitDocPages(imgs);
                     setSplitDocBg(loaded?.bgImageDataUrl || imgs[0] || null);
                   }}
-                  style={{ width: '100%', height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
+                  style={{
+                    width: '100%',
+                    height: 32,
+                    borderRadius: 10,
+                    border: '1px solid rgba(15, 23, 42, 0.16)',
+                    background: '#ffffff',
+                    color: '#0f172a',
+                    fontSize: '0.76rem',
+                    fontWeight: 500,
+                    fontFamily: 'JetBrains Mono, monospace',
+                    padding: '0 10px',
+                    outline: 'none',
+                  }}
                 >
                   {notebooks.map((nb) => (
-                    <option key={nb.id} value={nb.id}>{nb.title}</option>
+                    <option key={nb.id} value={nb.id} style={{ color: '#0f172a', background: '#ffffff' }}>{nb.title}</option>
                   ))}
                 </select>
                 {(splitDocPages.length > 0 ? splitDocPages : (splitDocBg || (!splitDocId && doc.bgImageDataUrl) ? [splitDocBg || doc.bgImageDataUrl!] : [])).length > 0 ? (

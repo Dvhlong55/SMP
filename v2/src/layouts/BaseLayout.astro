@@ -67,6 +67,17 @@ try {
     <meta name="apple-mobile-web-app-title" content={appTitle} />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content={themeColor} />
+    <script is:inline>
+      if (window.self !== window.top) {
+        document.documentElement.classList.add('smp-embedded');
+      }
+    </script>
+    <style is:inline>
+      html.smp-embedded, html.smp-embedded body, html.smp-embedded * { cursor: auto !important; }
+      html.smp-embedded a, html.smp-embedded button, html.smp-embedded [role="button"], html.smp-embedded summary, html.smp-embedded select, html.smp-embedded label { cursor: pointer !important; }
+      html.smp-embedded input, html.smp-embedded textarea, html.smp-embedded [contenteditable="true"] { cursor: text !important; }
+      html.smp-embedded .custom-cursor, html.smp-embedded #custom-cursor, html.smp-embedded .cursor-dot, html.smp-embedded .cursor-outline { display: none !important; opacity: 0 !important; }
+    </style>
     <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png" />
     <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
