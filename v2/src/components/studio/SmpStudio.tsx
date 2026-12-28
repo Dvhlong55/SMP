@@ -294,6 +294,8 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [zoomLocked, setZoomLocked] = useState(false);
+  const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
   const [dragOverPageIdx, setDragOverPageIdx] = useState<number | null>(null);
   const [showTimerMenu, setShowTimerMenu] = useState(false);
@@ -620,7 +622,7 @@ export default function SmpStudio() {
 
   const clampCamera = useCallback(
     (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
-      const zoom = Math.max(0.25, Math.min(5, cam.zoom));
+      const zoom = zoomLocked ? camera.zoom : Math.max(0.25, Math.min(5, cam.zoom));
       if (mode === 'infinite') return { ...cam, zoom };
       const stage = stageRef.current;
       if (!stage) return { ...cam, zoom };
@@ -2286,8 +2288,8 @@ export default function SmpStudio() {
 
   return (
     <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
-      {/* 1. TOP COMPACT TOOLBAR */}
-      <div className="studio-topbar">
+      {/* 1. TOP COMPACT TOOLBAR (hidden in Presentation Mode) */}
+      <div className="studio-topbar" style={presentationMode ? { display: 'none' } : undefined}>
         <div className="studio-group" style={{ flex: 1, minWidth: 0, overflow: 'hidden', gap: 4 }}>
           <button
             type="button"
@@ -3196,6 +3198,17 @@ export default function SmpStudio() {
         </div>
       )}
 
+      {presentationMode && (
+        <button
+          type="button"
+          className="studio-btn active"
+          style={{ position: 'absolute', top: 12, right: 12, zIndex: 99, height: 30, padding: '0 12px', borderRadius: 999 }}
+          onClick={() => setPresentationMode(false)}
+        >
+          Thoát trình chiếu
+        </button>
+      )}
+
       {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
       <div
         style={{
@@ -3455,6 +3468,18 @@ export default function SmpStudio() {
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
             </div>
+          </div>
+          <div className="studio-set-row">
+            <span>Khóa Zoom</span>
+            <button type="button" className={`studio-btn ${zoomLocked ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => setZoomLocked((v) => !v)}>
+              {zoomLocked ? '🔒 Khóa' : 'Mở'}
+            </button>
+          </div>
+          <div className="studio-set-row">
+            <span>Trình chiếu</span>
+            <button type="button" className={`studio-btn ${presentationMode ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}>
+              {presentationMode ? 'Bật' : 'Tắt'}
+            </button>
           </div>
           <div className="studio-set-row">
             <span>Xem song song</span>
