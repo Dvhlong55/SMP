@@ -1743,42 +1743,41 @@ export default function SmpStudio() {
 
     // Excalidraw-grade single-ribbon glowing Laser Pointer (perfect-freehand tapered trail!)
     const now = performance.now();
-    laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.t < 900);
+    // Ultra-fast 120fps Laser ribbon (zero getStroke / zero shadowBlur for instant Apple Pencil response)
+    laserTrailRef.current = laserTrailRef.current.filter((p) => now - p.t < 650).slice(-42);
     const lPts = laserTrailRef.current;
     if (lPts.length > 1) {
-      const input = lPts.map((p) => {
-        const age = Math.max(0, Math.min(1, 1 - (now - p.t) / 900));
-        return [p.x, p.y, 0.15 + age * 0.85];
-      });
-      const outline = getStroke(input, {
-        size: 7 / camera.zoom,
-        thinning: 0.72,
-        smoothing: 0.65,
-        streamline: 0.55,
-        simulatePressure: false,
-        start: { taper: true, cap: false },
-        end: { taper: 0, cap: true },
-        last: true,
-      });
-      if (outline.length > 2) {
-        ctx.save();
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const invZ = 1 / Math.max(0.25, camera.zoom);
+      for (let i = 1; i < lPts.length; i++) {
+        const p0 = lPts[i - 1];
+        const p1 = lPts[i];
+        const life = Math.max(0, 1 - (now - p1.t) / 650);
+        const w = (1.5 + life * 6.5) * invZ;
+        // Soft outer red glow (no expensive shadowBlur pass!)
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(life * 0.28).toFixed(3)})`;
+        ctx.lineWidth = w * 2.4;
         ctx.beginPath();
-        ctx.moveTo(outline[0][0], outline[0][1]);
-        for (let i = 0; i < outline.length; i++) {
-          const [ax, ay] = outline[i];
-          const [bx, by] = outline[(i + 1) % outline.length];
-          ctx.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2);
-        }
-        ctx.closePath();
-        ctx.shadowColor = 'rgba(239, 68, 68, 0.85)';
-        ctx.shadowBlur = 14;
-        ctx.fillStyle = '#ef4444';
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255, 228, 230, 0.65)';
-        ctx.fill();
-        ctx.restore();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+        // Crisp bright core
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(0.2 + life * 0.8).toFixed(3)})`;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
       }
+      // Bright white-hot laser tip
+      const head = lPts[lPts.length - 1];
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 3.2 * invZ, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
       requestAnimationFrame(() => renderActiveLayer());
     }
 
@@ -3340,20 +3339,21 @@ export default function SmpStudio() {
                     alignItems: 'center',
                     gap: 6,
                     height: 28,
-                    padding: '0 8px 0 10px',
-                    borderRadius: 7,
-                    fontSize: '0.74rem',
+                    padding: '0 8px 0 11px',
+                    borderRadius: 8,
+                    fontSize: '0.73rem',
                     fontFamily: 'JetBrains Mono, monospace',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
-                    maxWidth: 180,
-                    background: active ? 'rgba(0,158,179,0.12)' : 'rgba(255,255,255,0.72)',
-                    color: active ? '#009eb3' : 'var(--text-muted, #475569)',
-                    border: active ? '1px solid rgba(0,158,179,0.32)' : '1px solid rgba(15,23,42,0.1)',
-                    boxShadow: active ? '0 2px 6px rgba(0,158,179,0.14)' : '0 1px 2px rgba(15,23,42,0.04)',
-                    fontWeight: active ? 700 : 500,
+                    maxWidth: 184,
+                    background: active ? '#ffffff' : 'rgba(15, 23, 42, 0.045)',
+                    color: active ? '#0F172A' : '#64748B',
+                    border: active ? '1px solid rgba(15, 23, 42, 0.1)' : '1px solid transparent',
+                    boxShadow: active ? '0 1px 4px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(0, 158, 179, 0.25)' : 'none',
+                    fontWeight: active ? 600 : 500,
                     marginRight: 4,
                     flexShrink: 0,
+                    transition: 'background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease',
                   }}
                 >
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{tab.title}</span>
@@ -5308,12 +5308,6 @@ export default function SmpStudio() {
                       <div
                         key={pen.id}
                         className="studio-di-anchor"
-                        draggable
-                        onDragStart={(e) => {
-                          setDragPenId(pen.id);
-                          e.dataTransfer.effectAllowed = 'move';
-                          e.dataTransfer.setData('text/smp-pen-id', pen.id);
-                        }}
                         onDragOver={(e) => {
                           e.preventDefault();
                           if (dragPenId && dragPenId !== pen.id) setDragOverPenId(pen.id);
@@ -5328,10 +5322,6 @@ export default function SmpStudio() {
                           setDragPenId(null);
                           setDragOverPenId(null);
                         }}
-                        onDragEnd={() => {
-                          setDragPenId(null);
-                          setDragOverPenId(null);
-                        }}
                         style={{
                           opacity: dragPenId === pen.id ? 0.45 : 1,
                           boxShadow: isDropTarget ? '0 -2.5px 0 0 #009eb3' : 'none',
@@ -5341,6 +5331,16 @@ export default function SmpStudio() {
                       >
                         <button
                           type="button"
+                          draggable
+                          onDragStart={(e) => {
+                            setDragPenId(pen.id);
+                            e.dataTransfer.effectAllowed = 'move';
+                            e.dataTransfer.setData('text/smp-pen-id', pen.id);
+                          }}
+                          onDragEnd={() => {
+                            setDragPenId(null);
+                            setDragOverPenId(null);
+                          }}
                           data-di-active={isSelectedPen ? '1' : undefined}
                           className={`studio-btn studio-icon-btn ${isSelectedPen ? 'active' : ''}`}
                           style={{ flexDirection: 'column', gap: 1, padding: 0 }}
@@ -5492,33 +5492,70 @@ export default function SmpStudio() {
                               })}
                             </div>
 
-                            {/* 3. Size & Opacity sliders */}
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <span style={{ fontSize: '0.68rem', opacity: 0.72, width: 42 }}>Độ dày</span>
-                                <input
-                                  type="range"
-                                  className="mac-slider"
-                                  min={1}
-                                  max={14}
-                                  step={0.5}
-                                  value={pen.size}
-                                  onChange={(e) => updateActivePen({ size: Number(e.target.value) })}
-                                  style={{ flex: 1 }}
-                                />
+                            {/* 3. Discrete Apple-Pencil-friendly Size & Opacity presets (no dragging conflict!) */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }} onPointerDown={(e) => e.stopPropagation()}>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+                                {[1.8, 3, 4.5, 7, 10].map((sz) => {
+                                  const on = Math.abs(pen.size - sz) < 0.7;
+                                  const dot = Math.max(4, Math.min(14, Math.round(sz * 1.45)));
+                                  return (
+                                    <button
+                                      key={sz}
+                                      type="button"
+                                      title={`Cỡ nét ${sz}px`}
+                                      onClick={() => updateActivePen({ size: sz })}
+                                      style={{
+                                        flex: 1,
+                                        height: 28,
+                                        borderRadius: 8,
+                                        border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.08)',
+                                        background: on ? 'rgba(0,158,179,0.1)' : 'rgba(15,23,42,0.03)',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        cursor: 'pointer',
+                                        padding: 0,
+                                      }}
+                                    >
+                                      <span
+                                        style={{
+                                          width: dot,
+                                          height: dot,
+                                          borderRadius: '50%',
+                                          background: on ? '#009eb3' : '#334155',
+                                          display: 'block',
+                                        }}
+                                      />
+                                    </button>
+                                  );
+                                })}
                               </div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <span style={{ fontSize: '0.68rem', opacity: 0.72, width: 42 }}>Độ đậm</span>
-                                <input
-                                  type="range"
-                                  className="mac-slider"
-                                  min={0.15}
-                                  max={1}
-                                  step={0.05}
-                                  value={pen.opacity}
-                                  onChange={(e) => updateActivePen({ opacity: Number(e.target.value) })}
-                                  style={{ flex: 1 }}
-                                />
+                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
+                                {[0.3, 0.55, 0.8, 1].map((op) => {
+                                  const on = Math.abs(pen.opacity - op) < 0.12;
+                                  return (
+                                    <button
+                                      key={op}
+                                      type="button"
+                                      title={`Độ đậm ${Math.round(op * 100)}%`}
+                                      onClick={() => updateActivePen({ opacity: op })}
+                                      style={{
+                                        height: 24,
+                                        borderRadius: 7,
+                                        border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.08)',
+                                        background: on ? 'rgba(0,158,179,0.1)' : 'rgba(15,23,42,0.03)',
+                                        color: on ? '#009eb3' : '#475569',
+                                        fontSize: '0.64rem',
+                                        fontWeight: on ? 700 : 500,
+                                        fontFamily: 'inherit',
+                                        cursor: 'pointer',
+                                        padding: 0,
+                                      }}
+                                    >
+                                      {Math.round(op * 100)}%
+                                    </button>
+                                  );
+                                })}
                               </div>
                             </div>
 
