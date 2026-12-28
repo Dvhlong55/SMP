@@ -391,6 +391,7 @@ export default function SmpStudio() {
       return false;
     }
   });
+  const [labelingPointId, setLabelingPointId] = useState<string | null>(null);
   const pendingLabelRef = useRef<{ pointId: string; strokes: { id: string; pts: Point2D[] }[]; ts: number } | null>(null);
   const [showQuickGuide, setShowQuickGuide] = useState(() => {
     try {
@@ -2221,6 +2222,38 @@ export default function SmpStudio() {
       renderActiveLayer();
 
       if (smartInkOn) {
+        // Dedicated Point-Labeling Mode: triggered when user swirled/tapped an existing point!
+        // Routes the next stroke(s) directly to handwritten letter recognition so A/O/I never become segments/circles.
+        if (labelingPointId) {
+          const now = Date.now();
+          const prevPend = pendingLabelRef.current;
+          const chain =
+            prevPend && prevPend.pointId === labelingPointId && now - prevPend.ts < 1200
+              ? [...prevPend.strokes, { id: finalStroke.id, pts: finalStroke.points }]
+              : [{ id: finalStroke.id, pts: finalStroke.points }];
+          const letter = recognizeHandwrittenLabel(chain.map((c) => c.pts));
+          if (letter && (chain.length >= 2 || !['A', 'H', 'T', 'X'].includes(letter))) {
+            const removeIds = new Set(chain.map((c) => c.id));
+            const targetId = labelingPointId;
+            pendingLabelRef.current = null;
+            setLabelingPointId(null);
+            commitScene((prev) => ({
+              ...prev,
+              strokes: prev.strokes.filter((s) => !removeIds.has(s.id)),
+              geoObjects: prev.geoObjects.map((o) => (o.id === targetId ? { ...o, label: letter } : o)),
+            }));
+            notify(`Đã đặt nhãn điểm ${letter} (quay lại Smart Ink)`, 'success');
+            return;
+          }
+          if (chain.length >= 3) {
+            pendingLabelRef.current = null;
+            setLabelingPointId(null);
+          } else {
+            pendingLabelRef.current = { pointId: labelingPointId, strokes: chain, ts: now };
+          }
+          // Fall through to commit temporary ink stroke while waiting for 2nd stroke of A/H/T/X
+        }
+
         const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineId);
         const showRevertChip = (label: string, addedIds: string[]) => {
           setSmartChip({ label, rawStroke: finalStroke, addedIds });
@@ -2249,7 +2282,55 @@ export default function SmpStudio() {
           return;
         }
         if (res.kind === 'point') {
+          // 1. Swirl/tap on an EXISTING point → enter dedicated Point-Labeling Mode!
+          const hitExistingPt = hitTestGeoPoint({ x: res.x, y: res.y }, evaluatedGeo, 24 / camera.zoom);
+          if (hitExistingPt) {
+            setLabelingPointId(hitExistingPt);
+            setSelectedGeoIds([hitExistingPt]);
+            pendingLabelRef.current = null;
+            notify('Đang đặt tên điểm — hãy viết chữ cái (A, B, C...) để gắn nhãn', 'info');
+            return;
+          }
+
+          // 2. Swirl near the intersection of 2 curves (line/segment/circle) → dynamic intersection!
+          const tol = 22 / camera.zoom;
+          const curvesNear: string[] = [];
+          for (const [cid, g] of evaluatedGeo.entries()) {
+            if (g.kind === 'segment') {
+              const dx = g.b.x - g.a.x, dy = g.b.y - g.a.y;
+              const l2 = dx * dx + dy * dy;
+              const t = l2 > 1e-6 ? Math.max(0, Math.min(1, ((res.x - g.a.x) * dx + (res.y - g.a.y) * dy) / l2)) : 0;
+              if (Math.hypot(res.x - (g.a.x + t * dx), res.y - (g.a.y + t * dy)) <= tol) curvesNear.push(cid);
+            } else if (g.kind === 'line') {
+              const d = Math.abs((res.x - g.p.x) * -g.dy + (res.y - g.p.y) * g.dx);
+              if (d <= tol) curvesNear.push(cid);
+            } else if (g.kind === 'circle') {
+              const d = Math.abs(Math.hypot(res.x - g.cx, res.y - g.cy) - g.r);
+              if (d <= tol) curvesNear.push(cid);
+            }
+            if (curvesNear.length === 2) break;
+          }
+
           const lbl = smartInkAutoLabel ? nextPointLabel(doc.geoObjects) : '';
+          if (curvesNear.length === 2) {
+            const intId = uid('int');
+            // Pick branch 0 or 1 closest to (res.x, res.y) by evaluating both
+            const test0 = evaluateGeoScene([...doc.geoObjects, { id: intId, kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch: 0, label: lbl }]).get(intId);
+            const test1 = evaluateGeoScene([...doc.geoObjects, { id: intId, kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch: 1, label: lbl }]).get(intId);
+            let branch: 0 | 1 = 0;
+            if (test0?.kind === 'point' && test1?.kind === 'point') {
+              const d0 = Math.hypot(test0.x - res.x, test0.y - res.y);
+              const d1 = Math.hypot(test1.x - res.x, test1.y - res.y);
+              branch = d1 < d0 ? 1 : 0;
+            }
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: [...prev.geoObjects, { id: intId, kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch, label: lbl }],
+            }));
+            showRevertChip(lbl ? `Giao điểm ${lbl}` : 'Giao điểm động', [intId]);
+            return;
+          }
+
           const pid = uid('pt');
           commitScene((prev) => ({
             ...prev,
