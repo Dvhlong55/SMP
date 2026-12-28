@@ -12,6 +12,7 @@ import {
   exportToTikZ,
 } from './exporters';
 import {
+  detectConjectures,
   evaluateGeoScene,
   hitTestGeoCurve,
   hitTestGeoLabel,
@@ -757,6 +758,30 @@ export default function SmpStudio() {
   const studioToastTimerRef = useRef<number | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
+  const [cleanProofMode, setCleanProofMode] = useState(false);
+  const [showConjectures, setShowConjectures] = useState(false);
+  const [showTimerChecklist, setShowTimerChecklist] = useState(false);
+  const [timerChecks, setTimerChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [savedLemmas, setSavedLemmas] = useState<Array<{
+    id: string;
+    title: string;
+    createdAt: number;
+    strokes: Stroke[];
+    diagrams: DiagramElement[];
+    mathBlocks: MathBlock[];
+    geoObjects: GeoObject[];
+  }>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_lemmas_v1');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+  const persistLemmas = useCallback((next: typeof savedLemmas) => {
+    setSavedLemmas(next);
+    try { localStorage.setItem('smp_studio_lemmas_v1', JSON.stringify(next)); } catch {}
+  }, []);
   const [showSettings, setShowSettings] = useState(false);
   const [smartInkAutoLabel, setSmartInkAutoLabel] = useState<boolean>(() => {
     try {
@@ -902,6 +927,10 @@ export default function SmpStudio() {
   const touchTapRef = useRef<{ startTime: number; maxTouches: number } | null>(null);
 
   const evaluatedGeo = useMemo(() => evaluateGeoScene(doc.geoObjects), [doc.geoObjects]);
+  const conjectures = useMemo(() => {
+    if (doc.geoObjects.length < 3) return [];
+    return detectConjectures(evaluatedGeo, 6);
+  }, [evaluatedGeo, doc.geoObjects.length]);
 
   // ── Load shared link (#smp=...) OR initial notebook & trash from IndexedDB ──
   useEffect(() => {
@@ -1037,6 +1066,8 @@ export default function SmpStudio() {
         if (timerCountdown) {
           if (s <= 1) {
             setTimerRunning(false);
+            setTimerChecks([false, false, false]);
+            setShowTimerChecklist(true);
             notify('⏰ Hết giờ làm bài!', 'info');
             return 0;
           }
@@ -1537,10 +1568,10 @@ export default function SmpStudio() {
         labelOffsets.set(o.id, { dx: o.labelDx ?? 8, dy: o.labelDy ?? -6 });
       }
     }
-    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets);
+    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets, cleanProofMode);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, lassoDiagramIds, lassoMathIds, hideDraft, paperPreset]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, lassoDiagramIds, lassoMathIds, hideDraft, cleanProofMode, paperPreset]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -4263,6 +4294,31 @@ export default function SmpStudio() {
             </button>
             <button
               type="button"
+              title="Lưu vùng chọn vào Kho Bổ đề cá nhân"
+              onClick={() => {
+                const name = prompt('Đặt tên Bổ đề:');
+                if (!name || !name.trim()) return;
+                const sSet = new Set(lassoStrokeIds);
+                const dSet = new Set(lassoDiagramIds);
+                const mSet = new Set(lassoMathIds);
+                const gSet = new Set(selectedGeoIds);
+                const item = {
+                  id: uid('lem'),
+                  title: name.trim(),
+                  createdAt: Date.now(),
+                  strokes: doc.strokes.filter((s) => sSet.has(s.id)),
+                  diagrams: doc.diagrams.filter((d) => dSet.has(d.id)),
+                  mathBlocks: doc.mathBlocks.filter((m) => mSet.has(m.id)),
+                  geoObjects: doc.geoObjects.filter((g) => gSet.has(g.id)),
+                };
+                persistLemmas([item, ...savedLemmas].slice(0, 30));
+                notify(`Đã lưu bổ đề "${item.title}"`, 'success');
+              }}
+            >
+              Lưu bổ đề
+            </button>
+            <button
+              type="button"
               title="Nhân bản nét đã chọn"
               onClick={() => {
                 const idSet = new Set(lassoStrokeIds);
@@ -5186,6 +5242,16 @@ export default function SmpStudio() {
             />
           </div>
           <div className="studio-set-row">
+            <span>Hình sạch (ẩn đường phụ)</span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={cleanProofMode}
+              className={`mac-switch ${cleanProofMode ? 'on' : ''}`}
+              onClick={() => setCleanProofMode((v) => !v)}
+            />
+          </div>
+          <div className="studio-set-row">
             <span>Trình chiếu</span>
             <button
               type="button"
@@ -5195,6 +5261,149 @@ export default function SmpStudio() {
               onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}
             />
           </div>
+        </div>
+      )}
+
+      {showTimerChecklist && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000020,
+            background: 'rgba(15, 23, 42, 0.35)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+          onClick={() => setShowTimerChecklist(false)}
+        >
+          <div
+            className="studio-popover"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(340px, 92vw)',
+              borderRadius: 18,
+              padding: '18px 20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>Rà soát trước khi nộp</span>
+              <button type="button" className="studio-btn" style={{ width: 26, height: 26, padding: 0 }} onClick={() => setShowTimerChecklist(false)}>×</button>
+            </div>
+            {[
+              'Đã kiểm tra trường hợp biên / suy biến?',
+              'Điều kiện xảy ra dấu = rõ chưa?',
+              'Câu kết luận & ký hiệu chuẩn chưa?',
+            ].map((label, idx) => (
+              <label key={label} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.78rem', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={timerChecks[idx]}
+                  onChange={() => setTimerChecks((prev) => {
+                    const next: [boolean, boolean, boolean] = [...prev] as [boolean, boolean, boolean];
+                    next[idx] = !next[idx];
+                    return next;
+                  })}
+                  style={{ accentColor: darkUi ? '#5ce1e6' : '#009eb3', width: 15, height: 15 }}
+                />
+                <span style={{ opacity: timerChecks[idx] ? 0.55 : 1, textDecoration: timerChecks[idx] ? 'line-through' : 'none' }}>{label}</span>
+              </label>
+            ))}
+            <button
+              type="button"
+              onClick={() => setShowTimerChecklist(false)}
+              style={{
+                height: 34,
+                borderRadius: 10,
+                border: 'none',
+                background: darkUi ? '#5ce1e6' : '#009eb3',
+                color: darkUi ? '#0f172a' : '#fff',
+                fontWeight: 700,
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              Xong
+            </button>
+          </div>
+        </div>
+      )}
+
+      {conjectures.length > 0 && !showDashboard && !presentationMode && (
+        <div
+          style={{
+            position: 'fixed',
+            left: 16,
+            bottom: 16,
+            zIndex: 99980,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 6,
+            fontFamily: "'JetBrains Mono', monospace",
+          }}
+        >
+          {showConjectures && (
+            <div
+              className="studio-popover"
+              style={{
+                width: 'min(270px, 82vw)',
+                borderRadius: 14,
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 6,
+                fontSize: '0.74rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700, opacity: 0.85 }}>
+                <span>Giả thuyết phát hiện</span>
+                <button type="button" style={{ border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: '0.9rem' }} onClick={() => setShowConjectures(false)}>×</button>
+              </div>
+              {conjectures.map((c) => (
+                <div
+                  key={c.id}
+                  style={{
+                    padding: '5px 8px',
+                    borderRadius: 8,
+                    background: darkUi ? 'rgba(92,225,230,0.12)' : 'rgba(0,158,179,0.08)',
+                    borderLeft: `2px solid ${darkUi ? '#5ce1e6' : '#009eb3'}`,
+                  }}
+                >
+                  {c.text}
+                </div>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            className="studio-popover"
+            title="Phát hiện giả thuyết hình học gần đúng"
+            onClick={() => setShowConjectures((v) => !v)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              height: 28,
+              padding: '0 10px',
+              borderRadius: 999,
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+            }}
+          >
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: darkUi ? '#5ce1e6' : '#009eb3', display: 'inline-block' }} />
+            <span>{conjectures.length} giả thuyết</span>
+          </button>
         </div>
       )}
 
@@ -6038,6 +6247,43 @@ export default function SmpStudio() {
                             </button>
                           ))}
                         </div>
+                        <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '6px 4px' }} />
+                        <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Kho bổ đề ({savedLemmas.length})</div>
+                        {savedLemmas.length === 0 ? (
+                          <div style={{ fontSize: '0.68rem', opacity: 0.55, padding: '2px 6px 4px' }}>Khoanh Lasso → bấm &ldquo;Lưu bổ đề&rdquo;.</div>
+                        ) : (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, maxHeight: 160, overflowY: 'auto', padding: '0 2px' }}>
+                            {savedLemmas.map((lem) => (
+                              <div key={lem.id} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <button
+                                  type="button"
+                                  className="studio-geo-dd-item"
+                                  style={{ flex: 1, justifyContent: 'flex-start', padding: '5px 7px', fontSize: '0.72rem' }}
+                                  onClick={() => {
+                                    commitScene((prev) => ({
+                                      ...prev,
+                                      strokes: [...prev.strokes, ...lem.strokes.map((s) => ({ ...s, id: uid('ink'), points: s.points.map((p) => ({ ...p, x: p.x + 30, y: p.y + 30 })) }))],
+                                      diagrams: [...prev.diagrams, ...lem.diagrams.map((d) => ({ ...d, id: uid('dg'), x: d.x + 30, y: d.y + 30 }))],
+                                      mathBlocks: [...prev.mathBlocks, ...lem.mathBlocks.map((m) => ({ ...m, id: uid('mb'), x: m.x + 30, y: m.y + 30 }))],
+                                    }));
+                                    setDiFlyout(null);
+                                    notify(`Đã chèn bổ đề "${lem.title}"`, 'success');
+                                  }}
+                                >
+                                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{lem.title}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  title="Xóa bổ đề"
+                                  style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontSize: '0.8rem', padding: '2px 5px' }}
+                                  onClick={() => persistLemmas(savedLemmas.filter((x) => x.id !== lem.id))}
+                                >
+                                  ×
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

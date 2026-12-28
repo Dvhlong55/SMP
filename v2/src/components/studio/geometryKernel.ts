@@ -506,7 +506,8 @@ export function renderGeoScene(
   evaluated: Map<string, EvaluatedGeo>,
   selectedIds: string[],
   pendingIds: string[],
-  labelOffsets?: Map<string, { dx: number; dy: number }>
+  labelOffsets?: Map<string, { dx: number; dy: number }>,
+  cleanProofMode = false
 ) {
   ctx.save();
   ctx.lineCap = 'round';
@@ -517,6 +518,7 @@ export function renderGeoScene(
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind === 'point') continue;
     if ((geo as { hidden?: boolean }).hidden) continue;
+    if (cleanProofMode && geo.dashed) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
     ctx.lineCap = 'round';
@@ -657,4 +659,102 @@ export function renderGeoScene(
   }
 
   ctx.restore();
+}
+
+export interface GeoConjecture {
+  id: string;
+  kind: 'collinear' | 'concyclic' | 'parallel' | 'perp';
+  text: string;
+  objIds: string[];
+}
+
+/**
+ * Silent Olympiad Conjecture Detector:
+ * Finds visually near-exact collinear triples, concyclic quadruples, parallel & perpendicular lines.
+ * Purely geometric & fast (capped to keep 60fps smooth).
+ */
+export function detectConjectures(evaluated: Map<string, EvaluatedGeo>, maxResults = 6): GeoConjecture[] {
+  const results: GeoConjecture[] = [];
+  const pts: { id: string; x: number; y: number; label: string }[] = [];
+  const lines: { id: string; label: string; dx: number; dy: number }[] = [];
+
+  for (const [id, g] of evaluated.entries()) {
+    if ((g as { hidden?: boolean }).hidden) continue;
+    if (g.kind === 'point' && g.label && g.label.trim()) {
+      pts.push({ id, x: g.x, y: g.y, label: g.label.trim() });
+    } else if (g.kind === 'segment') {
+      const dx = g.b.x - g.a.x;
+      const dy = g.b.y - g.a.y;
+      const len = Math.hypot(dx, dy);
+      if (len > 15) lines.push({ id, label: `${pts.find((p) => Math.hypot(p.x - g.a.x, p.y - g.a.y) < 3)?.label || ''}${pts.find((p) => Math.hypot(p.x - g.b.x, p.y - g.b.y) < 3)?.label || ''}`, dx: dx / len, dy: dy / len });
+    } else if (g.kind === 'line') {
+      const len = Math.hypot(g.dx, g.dy);
+      if (len > 0.01) lines.push({ id, label: '', dx: g.dx / len, dy: g.dy / len });
+    }
+  }
+
+  // 1. Parallel & Perpendicular pairs (segments with clear vertex labels)
+  const namedLines = lines.filter((l) => l.label.length >= 2);
+  for (let i = 0; i < namedLines.length && results.length < maxResults; i++) {
+    for (let j = i + 1; j < namedLines.length && results.length < maxResults; j++) {
+      const l1 = namedLines[i];
+      const l2 = namedLines[j];
+      if (l1.label === l2.label) continue;
+      const cross = Math.abs(l1.dx * l2.dy - l1.dy * l2.dx);
+      const dot = Math.abs(l1.dx * l2.dx + l1.dy * l2.dy);
+      if (cross < 0.025) {
+        results.push({ id: `par_${l1.id}_${l2.id}`, kind: 'parallel', text: `${l1.label} ∥ ${l2.label}`, objIds: [l1.id, l2.id] });
+      } else if (dot < 0.025) {
+        results.push({ id: `perp_${l1.id}_${l2.id}`, kind: 'perp', text: `${l1.label} ⊥ ${l2.label}`, objIds: [l1.id, l2.id] });
+      }
+    }
+  }
+
+  // 2. Collinear triples (cap search to first 14 named points for instant perf)
+  const pCap = pts.slice(0, 14);
+  for (let i = 0; i < pCap.length && results.length < maxResults; i++) {
+    for (let j = i + 1; j < pCap.length && results.length < maxResults; j++) {
+      for (let k = j + 1; k < pCap.length && results.length < maxResults; k++) {
+        const a = pCap[i], b = pCap[j], c = pCap[k];
+        const ab = Math.hypot(b.x - a.x, b.y - a.y);
+        const bc = Math.hypot(c.x - b.x, c.y - b.y);
+        const ca = Math.hypot(a.x - c.x, a.y - c.y);
+        const maxSide = Math.max(ab, bc, ca);
+        if (maxSide < 40 || Math.min(ab, bc, ca) < 8) continue;
+        const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+        const height = area2 / maxSide;
+        if (height < 2.2) {
+          results.push({ id: `col_${a.id}_${b.id}_${c.id}`, kind: 'collinear', text: `${a.label}, ${b.label}, ${c.label} thẳng hàng`, objIds: [a.id, b.id, c.id] });
+        }
+      }
+    }
+  }
+
+  // 3. Concyclic quadruples (cap search to first 10 named points)
+  const qCap = pts.slice(0, 10);
+  for (let i = 0; i < qCap.length && results.length < maxResults; i++) {
+    for (let j = i + 1; j < qCap.length && results.length < maxResults; j++) {
+      for (let k = j + 1; k < qCap.length && results.length < maxResults; k++) {
+        const a = qCap[i], b = qCap[j], c = qCap[k];
+        const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+        if (Math.abs(d) < 400) continue;
+        const a2 = a.x * a.x + a.y * a.y;
+        const b2 = b.x * b.x + b.y * b.y;
+        const c2 = c.x * c.x + c.y * c.y;
+        const cx = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d;
+        const cy = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d;
+        const r = Math.hypot(a.x - cx, a.y - cy);
+        if (r > 1800 || r < 12) continue;
+        for (let m = k + 1; m < qCap.length && results.length < maxResults; m++) {
+          const p = qCap[m];
+          const dr = Math.abs(Math.hypot(p.x - cx, p.y - cy) - r);
+          if (dr < 2.6) {
+            results.push({ id: `ccy_${a.id}_${b.id}_${c.id}_${p.id}`, kind: 'concyclic', text: `${a.label}, ${b.label}, ${c.label}, ${p.label} đồng viên`, objIds: [a.id, b.id, c.id, p.id] });
+          }
+        }
+      }
+    }
+  }
+
+  return results;
 }
