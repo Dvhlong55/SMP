@@ -472,6 +472,7 @@ export default function SmpStudio() {
   const [historyTick, setHistoryTick] = useState(0);
 
   const activeStrokeRef = useRef<InkStroke | null>(null);
+  const activePenIdRef = useRef<number | null>(null);
   const predictedPtRef = useRef<Point2D | null>(null);
   const geoHoverPtRef = useRef<Point2D | null>(null);
   const laserTrailRef = useRef<{ x: number; y: number; t: number }[]>([]);
@@ -1655,8 +1656,11 @@ export default function SmpStudio() {
       return;
     }
 
-    // Palm Rejection: if Apple Pencil is active, touch gestures pan instead of drawing
+    // Palm Rejection: if Apple Pencil is actively drawing, completely ignore palm/touch events!
     const isInkTool = tool === 'fountain' || tool === 'ballpoint' || tool === 'highlighter';
+    if (activeStrokeRef.current && e.pointerType === 'touch') {
+      return;
+    }
     if (applePencilOnly && isInkTool && e.pointerType === 'touch') {
       dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
       return;
@@ -1826,6 +1830,8 @@ export default function SmpStudio() {
 
     // GoodNotes 120Hz Ink Start (zero React re-render — toggle DOM class directly!)
     if (isInkTool) {
+      dragStateRef.current = null;
+      activePenIdRef.current = e.pointerId;
       shellRef.current?.classList.add('is-drawing');
       const pt: InkPoint = {
         x: worldPt.x,
@@ -1848,11 +1854,15 @@ export default function SmpStudio() {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    // While actively drawing a stroke, ignore all other pointers (e.g. resting palm!)
+    if (activeStrokeRef.current && activePenIdRef.current !== null && e.pointerId !== activePenIdRef.current) {
+      return;
+    }
     if (activePointersRef.current.has(e.pointerId)) {
       activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     }
 
-    // 2-finger Pinch Zoom & Pan
+    // 2-finger Pinch Zoom & Pan (strictly clamped so A4/Beamer stays centered!)
     if (activePointersRef.current.size === 2 && pinchStartRef.current) {
       const pts = Array.from(activePointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
@@ -1864,11 +1874,13 @@ export default function SmpStudio() {
       if (rect) {
         const worldMidX = (startMid.x - rect.left - startCam.x) / startCam.zoom;
         const worldMidY = (startMid.y - rect.top - startCam.y) / startCam.zoom;
-        setCamera({
-          zoom: nextZoom,
-          x: mid.x - rect.left - worldMidX * nextZoom,
-          y: mid.y - rect.top - worldMidY * nextZoom,
-        });
+        setCamera(
+          clampCamera({
+            zoom: nextZoom,
+            x: mid.x - rect.left - worldMidX * nextZoom,
+            y: mid.y - rect.top - worldMidY * nextZoom,
+          })
+        );
       }
       return;
     }
@@ -2196,10 +2208,14 @@ export default function SmpStudio() {
       return;
     }
 
-    // Commit Ink Stroke (or Smart Ink dynamic geometry conversion!)
+    // Commit Ink Stroke (ONLY when the active pen pointer itself lifts — never when a resting palm lifts!)
     if (activeStrokeRef.current) {
+      if (activePenIdRef.current !== null && e.pointerId !== activePenIdRef.current) {
+        return;
+      }
       const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink'), layer: activeLayer };
       activeStrokeRef.current = null;
+      activePenIdRef.current = null;
       predictedPtRef.current = null;
       shellRef.current?.classList.remove('is-drawing');
       renderActiveLayer();
