@@ -325,9 +325,11 @@ export default function SmpStudio() {
   const [folders, setFolders] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('smp_studio_folders');
-      return raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp'];
+      const parsed: string[] = raw ? JSON.parse(raw) : ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Nháp'];
+      if (!parsed.includes('Nháp')) parsed.push('Nháp');
+      return parsed;
     } catch {
-      return ['Số học', 'Hình học', 'Đại số', 'Tổ hợp'];
+      return ['Số học', 'Hình học', 'Đại số', 'Tổ hợp', 'Nháp'];
     }
   });
   const [folderColors, setFolderColors] = useState<Record<string, string>>(() => {
@@ -455,7 +457,13 @@ export default function SmpStudio() {
   // Modals
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
-  const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const [showNotebooksModal, setShowNotebooksModal] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.search.includes('view=library');
+    } catch {
+      return false;
+    }
+  });
   const [showDashboard, setShowDashboard] = useState(false);
   const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
   const docRef = useRef(doc);
