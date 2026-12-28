@@ -1765,10 +1765,53 @@ export default function SmpStudio() {
         return;
       }
 
-      // Intersection of 2 curves (creates BOTH intersection points for circle-line / circle-circle!)
+      // Intersection of 2 curves: supports BOTH 1-click directly on crossing AND 2-click fallback!
       if (geoTool === 'geo-intersect') {
+        if (geoPendingIds.length === 0) {
+          const nearTol = 20 / camera.zoom;
+          const nearCurves: { id: string; dist: number }[] = [];
+          for (const [cid, cg] of evaluatedGeo.entries()) {
+            if (cg.kind === 'point') continue;
+            let d = Infinity;
+            if (cg.kind === 'segment') {
+              const vx = cg.b.x - cg.a.x;
+              const vy = cg.b.y - cg.a.y;
+              const l2 = vx * vx + vy * vy || 1;
+              const t = Math.max(0, Math.min(1, ((worldPt.x - cg.a.x) * vx + (worldPt.y - cg.a.y) * vy) / l2));
+              d = Math.hypot(worldPt.x - (cg.a.x + t * vx), worldPt.y - (cg.a.y + t * vy));
+            } else if (cg.kind === 'line') {
+              d = Math.abs((worldPt.x - cg.p.x) * cg.dy - (worldPt.y - cg.p.y) * cg.dx);
+            } else if (cg.kind === 'circle') {
+              d = Math.abs(Math.hypot(worldPt.x - cg.cx, worldPt.y - cg.cy) - cg.r);
+            }
+            if (d <= nearTol) nearCurves.push({ id: cid, dist: d });
+          }
+          nearCurves.sort((a, b) => a.dist - b.dist);
+          if (nearCurves.length >= 2) {
+            const obj1Id = nearCurves[0].id;
+            const obj2Id = nearCurves[1].id;
+            const lbl = nextPointLabel(doc.geoObjects);
+            // Pick closest branch to the clicked crossing
+            const test0: GeoObject = { id: '__t0', kind: 'intersection', obj1Id, obj2Id, branch: 0, label: '' };
+            const test1: GeoObject = { id: '__t1', kind: 'intersection', obj1Id, obj2Id, branch: 1, label: '' };
+            const ev0 = evaluateGeoScene([...doc.geoObjects, test0]).get('__t0');
+            const ev1 = evaluateGeoScene([...doc.geoObjects, test1]).get('__t1');
+            const d0 = ev0 && ev0.kind === 'point' ? Math.hypot(ev0.x - worldPt.x, ev0.y - worldPt.y) : Infinity;
+            const d1 = ev1 && ev1.kind === 'point' ? Math.hypot(ev1.x - worldPt.x, ev1.y - worldPt.y) : Infinity;
+            const branch: 0 | 1 = d1 < d0 ? 1 : 0;
+            if (Math.min(d0, d1) < 60 / camera.zoom) {
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: [...prev.geoObjects, { id: uid('int'), kind: 'intersection', obj1Id, obj2Id, branch, label: lbl }],
+              }));
+              setGeoPendingIds([]);
+              notify(`Đã lấy giao điểm ${lbl}`, 'success');
+              return;
+            }
+          }
+        }
         if (!hitCurveId) {
-          notify('Chạm vào đường thẳng, đoạn thẳng hoặc đường tròn.', 'info');
+          notify('Chạm thẳng vào chỗ cắt nhau (hoặc chọn lần lượt 2 đường).', 'info');
           return;
         }
         if (geoPendingIds.length === 0) {
@@ -1962,6 +2005,22 @@ export default function SmpStudio() {
     }
 
     const worldPt = screenToWorld(e.clientX, e.clientY);
+
+    // Right-click on canvas (mouse) triggers quick Undo (Ctrl+Z)
+    if (e.pointerType === 'mouse' && e.button === 2) {
+      handleUndo();
+      return;
+    }
+
+    // Prevent drawing / placing objects outside the paper bounds on paged modes (A4 / Beamer)
+    if (doc.pageMode !== 'infinite' && tool !== 'pan' && tool !== 'select') {
+      const { w: sheetW, h: sheetH } = getSheetSize(doc.pageMode);
+      const numPages = Math.max(1, doc.pages?.length || 1);
+      const totalH = numPages * sheetH + (numPages - 1) * 28;
+      if (worldPt.x < 0 || worldPt.x > sheetW || worldPt.y < 0 || worldPt.y > totalH) {
+        return;
+      }
+    }
 
     // Pan tool or middle mouse button
     if (tool === 'pan' || e.button === 1) {
@@ -2196,6 +2255,7 @@ export default function SmpStudio() {
         return;
       }
       const worldPt = screenToWorld(e.clientX, e.clientY);
+
       if (drag.kind === 'geoPoint') {
         setDoc((prev) => ({
           ...prev,
@@ -2257,6 +2317,7 @@ export default function SmpStudio() {
     // Continuous Eraser sweep (supports stroke, pixel split, & laser pointer!)
     if (tool === 'eraser' && e.buttons > 0) {
       const worldPt = screenToWorld(e.clientX, e.clientY);
+
       if (eraserMode === 'laser') {
         const nativeEv = e.nativeEvent;
         const list =
@@ -2331,6 +2392,7 @@ export default function SmpStudio() {
     // Diagram rubber-band preview
     if (activeDiagramRef.current && activeDiagramRef.current.kind !== 'node') {
       const worldPt = screenToWorld(e.clientX, e.clientY);
+
       activeDiagramRef.current.w = worldPt.x - activeDiagramRef.current.x;
       activeDiagramRef.current.h = worldPt.y - activeDiagramRef.current.y;
       if (activeDiagramRef.current.kind === 'arrow' || activeDiagramRef.current.kind === 'line') {
@@ -3863,8 +3925,10 @@ export default function SmpStudio() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onContextMenu={(e) => e.preventDefault()}
           onDoubleClick={(e) => {
             const worldPt = screenToWorld(e.clientX, e.clientY);
+
             const curLabelOffsets = new Map<string, { dx: number; dy: number }>();
             for (const o of doc.geoObjects) {
               if ('labelDx' in o || 'labelDy' in o) {
