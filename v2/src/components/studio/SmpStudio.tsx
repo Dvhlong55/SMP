@@ -3244,57 +3244,93 @@ export default function SmpStudio() {
         </div>
       </div>
 
-      {/* Floating Geometry Style Pill (when selecting a line/segment/circle with Hand tool!) */}
-      {selectedGeoIds.length > 0 && !lassoPillPos && (
-        <div
-          className="studio-lasso-pill"
-          style={{ position: 'absolute', bottom: 16, left: '50%', transform: 'translateX(-50%)', zIndex: 82 }}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              const idSet = new Set(selectedGeoIds);
-              commitScene((prev) => ({
-                ...prev,
-                geoObjects: prev.geoObjects.map((o) =>
-                  idSet.has(o.id) && 'dashed' in o ? { ...o, dashed: !o.dashed } : o
-                ),
-              }));
+      {/* Floating Geometry Style Pill (100% icons, 2-tone Light/Dark, positioned right above selected object!) */}
+      {selectedGeoIds.length > 0 && !lassoPillPos && (() => {
+        const g = evaluatedGeo.get(selectedGeoIds[0]);
+        let wx = 420, wy = 240;
+        if (g?.kind === 'point') { wx = g.x; wy = g.y; }
+        else if (g?.kind === 'segment') { wx = (g.a.x + g.b.x) / 2; wy = Math.min(g.a.y, g.b.y); }
+        else if (g?.kind === 'line') { wx = g.p.x; wy = g.p.y; }
+        else if (g?.kind === 'circle') { wx = g.cx; wy = g.cy - g.r; }
+        const rect = activeCanvasRef.current?.getBoundingClientRect();
+        const shellRect = shellRef.current?.getBoundingClientRect();
+        const offX = rect && shellRect ? rect.left - shellRect.left : 0;
+        const offY = rect && shellRect ? rect.top - shellRect.top : 0;
+        const sx = Math.max(24, Math.min((shellRect?.width || 800) - 160, offX + wx * camera.zoom + camera.x));
+        const sy = Math.max(58, offY + wy * camera.zoom + camera.y - 48);
+        return (
+          <div
+            style={{
+              position: 'absolute',
+              left: sx,
+              top: sy,
+              transform: 'translateX(-50%)',
+              zIndex: 82,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              padding: '4px 6px',
+              borderRadius: 999,
+              background: 'var(--card-bg, #ffffff)',
+              color: 'var(--text-dark, #0F172A)',
+              border: '1px solid var(--border-light, rgba(15, 23, 42, 0.16))',
+              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.16)',
             }}
           >
-            Liền / Đứt
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              const idSet = new Set(selectedGeoIds);
-              commitScene((prev) => ({
-                ...prev,
-                geoObjects: prev.geoObjects.map((o) =>
-                  idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
-                ),
-              }));
-              setSelectedGeoIds([]);
-            }}
-          >
-            Ẩn
-          </button>
-          <button
-            type="button"
-            className="danger"
-            onClick={() => {
-              const idSet = new Set(selectedGeoIds);
-              commitScene((prev) => ({
-                ...prev,
-                geoObjects: prev.geoObjects.filter((o) => !idSet.has(o.id) && !Object.values(o).some((v) => typeof v === 'string' && idSet.has(v))),
-              }));
-              setSelectedGeoIds([]);
-            }}
-          >
-            Xóa
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn"
+              style={{ width: 28, height: 28, borderRadius: '50%' }}
+              title="Đổi nét liền / nét đứt"
+              onClick={() => {
+                const idSet = new Set(selectedGeoIds);
+                commitScene((prev) => ({
+                  ...prev,
+                  geoObjects: prev.geoObjects.map((o) =>
+                    idSet.has(o.id) && 'dashed' in o ? { ...o, dashed: !o.dashed } : o
+                  ),
+                }));
+              }}
+            >
+              <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
+            </button>
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn"
+              style={{ width: 28, height: 28, borderRadius: '50%' }}
+              title="Ẩn đối tượng (Ctrl+H)"
+              onClick={() => {
+                const idSet = new Set(selectedGeoIds);
+                commitScene((prev) => ({
+                  ...prev,
+                  geoObjects: prev.geoObjects.map((o) =>
+                    idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
+                  ),
+                }));
+                setSelectedGeoIds([]);
+              }}
+            >
+              <Icon d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M1 1l22 22" size={14} />
+            </button>
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn studio-math-close"
+              style={{ width: 28, height: 28, borderRadius: '50%' }}
+              title="Xóa đối tượng (Delete)"
+              onClick={() => {
+                const idSet = new Set(selectedGeoIds);
+                commitScene((prev) => ({
+                  ...prev,
+                  geoObjects: prev.geoObjects.filter((o) => !idSet.has(o.id) && !Object.values(o).some((v) => typeof v === 'string' && idSet.has(v))),
+                }));
+                setSelectedGeoIds([]);
+              }}
+            >
+              <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={14} />
+            </button>
+          </div>
+        );
+      })()}
 
       {/* Minimalist Bottom-Left Studio Toast (replaces centered cyan site toast) */}
       {studioToast && !smartChip && (
