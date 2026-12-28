@@ -434,6 +434,7 @@ export default function SmpStudio() {
   const [diFlyout, setDiFlyout] = useState<string | null>(null);
   const [tikzInput, setTikzInput] = useState('');
   const [importTab, setImportTab] = useState<'tikz' | 'json'>('tikz');
+  const [geoProblemImg, setGeoProblemImg] = useState<string | null>(null);
   const [eraserMode, setEraserMode] = useState<'stroke' | 'pixel' | 'laser'>('stroke');
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top' | 'bottom'>('right');
   const [islandCorner, setIslandCorner] = useState<'tl' | 'tr' | 'bl' | 'br' | null>(null);
@@ -4666,25 +4667,75 @@ export default function SmpStudio() {
                       <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} />
                     </button>
                     {diFlyout === 'tikz-in' && (
-                      <div className="studio-di-flyout" style={{ minWidth: 270 }} onClick={(e) => e.stopPropagation()}>
-                        <div style={{ display: 'flex', gap: 4, marginBottom: 2 }}>
-                          <button type="button" className={`studio-btn ${importTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('tikz')}>TikZ</button>
-                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>Ảnh đề bài</button>
+                      <div className="studio-di-flyout" style={{ minWidth: 290 }} onClick={(e) => e.stopPropagation()}>
+                        <div style={{ display: 'flex', gap: 4, marginBottom: 4 }}>
+                          <button type="button" className={`studio-btn ${importTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('tikz')}>TeX</button>
+                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>Đề bài / Ảnh</button>
                         </div>
-                        {importTab === 'tikz' ? (
-                          <>
-                            <textarea
-                              className="studio-math-raw"
-                              style={{ minHeight: 106, fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
-                              value={tikzInput}
-                              onChange={(e) => setTikzInput(e.target.value)}
-                              placeholder=""
-                            />
+                        {geoProblemImg && importTab === 'json' && (
+                          <div style={{ position: 'relative', marginBottom: 6, borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(15,23,42,0.14)' }}>
+                            <img src={geoProblemImg} alt="Ảnh đề bài" style={{ width: '100%', maxHeight: 110, objectFit: 'contain', display: 'block', background: 'rgba(255,255,255,0.6)' }} />
                             <button
                               type="button"
-                              className="studio-btn active"
-                              style={{ justifyContent: 'center', height: 28 }}
-                              onClick={() => {
+                              className="studio-btn studio-icon-btn"
+                              style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, minWidth: 22, padding: 0, fontSize: 12 }}
+                              onClick={() => setGeoProblemImg(null)}
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        )}
+                        <textarea
+                          className="studio-math-raw"
+                          style={{ minHeight: 96, fontSize: '0.75rem', fontFamily: importTab === 'tikz' ? 'JetBrains Mono, monospace' : 'inherit' }}
+                          value={tikzInput}
+                          onChange={(e) => setTikzInput(e.target.value)}
+                          onPaste={(e) => {
+                            if (importTab !== 'json') return;
+                            const items = e.clipboardData?.items;
+                            if (!items) return;
+                            for (const it of Array.from(items)) {
+                              if (it.type.startsWith('image/')) {
+                                const file = it.getAsFile();
+                                if (!file) continue;
+                                const reader = new FileReader();
+                                reader.onload = () => setGeoProblemImg(String(reader.result || ''));
+                                reader.readAsDataURL(file);
+                                e.preventDefault();
+                                break;
+                              }
+                            }
+                          }}
+                          placeholder=""
+                        />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
+                          {importTab === 'json' && (
+                            <label
+                              className="studio-btn studio-icon-btn"
+                              title="Đính kèm ảnh đề bài"
+                              style={{ width: 30, height: 28, minWidth: 30, cursor: 'pointer' }}
+                            >
+                              <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={15} />
+                              <input
+                                type="file"
+                                accept="image/*"
+                                style={{ display: 'none' }}
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file) return;
+                                  const reader = new FileReader();
+                                  reader.onload = () => setGeoProblemImg(String(reader.result || ''));
+                                  reader.readAsDataURL(file);
+                                }}
+                              />
+                            </label>
+                          )}
+                          <button
+                            type="button"
+                            className="studio-btn active"
+                            style={{ flex: 1, justifyContent: 'center', height: 28 }}
+                            onClick={() => {
+                              if (importTab === 'tikz') {
                                 const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
                                 if (parsed.length === 0) {
                                   notify('Chưa đọc được hình từ mã vừa dán.', 'error');
@@ -4692,46 +4743,21 @@ export default function SmpStudio() {
                                 }
                                 commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
                                 notify(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
-                                setDiFlyout(null);
-                                setTikzInput('');
-                              }}
-                            >
-                              Dựng hình động
-                            </button>
-                          </>
-                        ) : (
-                          <label
-                            style={{
-                              display: 'flex',
-                              flexDirection: 'column',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: 6,
-                              minHeight: 112,
-                              borderRadius: 10,
-                              border: '1.5px dashed rgba(15, 23, 42, 0.22)',
-                              cursor: 'pointer',
-                              padding: 12,
-                              textAlign: 'center',
-                              fontSize: '0.74rem',
-                              opacity: 0.85,
+                              } else {
+                                if (!tikzInput.trim() && !geoProblemImg) {
+                                  notify('Hãy nhập đề bài hoặc đính kèm ảnh trước nhé.', 'info');
+                                  return;
+                                }
+                                notify('Đang phân tích và dựng hình động...', 'info');
+                              }
+                              setDiFlyout(null);
+                              setTikzInput('');
+                              setGeoProblemImg(null);
                             }}
                           >
-                            <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={20} />
-                            <span>Chọn hoặc dán ảnh đề bài hình học</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              style={{ display: 'none' }}
-                              onChange={(e) => {
-                                const file = e.target.files?.[0];
-                                if (!file) return;
-                                notify('Đang nhận diện hình học từ ảnh...', 'info');
-                                setDiFlyout(null);
-                              }}
-                            />
-                          </label>
-                        )}
+                            Dựng hình động
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>
