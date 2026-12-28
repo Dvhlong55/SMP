@@ -848,6 +848,7 @@ export default function SmpStudio() {
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
   const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const pdfInputRef = useRef<HTMLInputElement | null>(null);
   const [showDashboard, setShowDashboard] = useState(() => {
     try {
       return typeof window !== 'undefined' && window.location.search.includes('view=library');
@@ -1867,11 +1868,20 @@ export default function SmpStudio() {
           if (curvesNear.length === 2) break;
         }
         if (curvesNear.length === 2) {
+          const obj1Id = curvesNear[0];
+          const obj2Id = curvesNear[1];
+          const test0: GeoObject = { id: '__t0', kind: 'intersection', obj1Id, obj2Id, branch: 0, label: '' };
+          const test1: GeoObject = { id: '__t1', kind: 'intersection', obj1Id, obj2Id, branch: 1, label: '' };
+          const ev0 = evaluateGeoScene([...doc.geoObjects, test0]).get('__t0');
+          const ev1 = evaluateGeoScene([...doc.geoObjects, test1]).get('__t1');
+          const d0 = ev0 && ev0.kind === 'point' ? Math.hypot(ev0.x - worldPt.x, ev0.y - worldPt.y) : Infinity;
+          const d1 = ev1 && ev1.kind === 'point' ? Math.hypot(ev1.x - worldPt.x, ev1.y - worldPt.y) : Infinity;
+          const branch: 0 | 1 = d1 < d0 ? 1 : 0;
           commitScene((prev) => ({
             ...prev,
             geoObjects: [
               ...prev.geoObjects,
-              { id: uid('int'), kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch: 0, label },
+              { id: uid('int'), kind: 'intersection', obj1Id, obj2Id, branch, label },
             ],
           }));
           notify(`Đã tạo giao điểm động ${label}`, 'success');
@@ -3328,6 +3338,7 @@ export default function SmpStudio() {
       historyRef.current.clear();
       setDoc(nbDoc);
       setShowNotebooksModal(false);
+      setShowDashboard(false);
       notify(`Đã nhập "${baseName}" (${pdfPages.length} trang trong 1 sổ)!`, 'success');
     } catch (err) {
       console.warn('[SMP Studio] PDF import error:', err);
@@ -3337,6 +3348,13 @@ export default function SmpStudio() {
 
   return (
     <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
+      <input
+        ref={pdfInputRef}
+        type="file"
+        accept="application/pdf,.pdf"
+        style={{ display: 'none' }}
+        onChange={handleImportPdf}
+      />
       {/* 1. TOP COMPACT TOOLBAR (hidden in Presentation Mode) */}
       <div className="studio-topbar" style={presentationMode ? { display: 'none' } : undefined}>
         <div className="studio-group" style={{ flex: 1, minWidth: 0, overflow: 'hidden', gap: 4 }}>
@@ -6108,8 +6126,7 @@ export default function SmpStudio() {
             setShowDashboard(false);
           }}
           onImportPdf={() => {
-            setShowDashboard(false);
-            setShowNotebooksModal(true);
+            pdfInputRef.current?.click();
           }}
           onRenameNotebook={async (id, nextTitle) => {
             const target = await loadDocument(id);
