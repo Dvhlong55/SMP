@@ -9,6 +9,9 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   vite: {
+    build: {
+      sourcemap: false,
+    },
     server: {
       proxy: {
         '/api': {

@@ -20,6 +20,8 @@ import {
   renderGeoScene,
 } from './geometryKernel';
 import { parseTikZToGeoObjects } from './tikzParser';
+import { classifySmartInk } from './smartInkClassifier';
+import { StudioDashboard } from './StudioDashboard';
 import {
   detectHoldToShape,
   getStrokesBounds,
@@ -72,7 +74,7 @@ declare global {
 
 type ModeTab = 'ink' | 'diagram' | 'geo' | 'math';
 
-const INK_SWATCHES = ['#1e293b', '#0284c7', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#f8fafc'];
+const INK_SWATCHES = ['#0F172A', '#B91C1C', '#B48A3E', '#2563EB', '#15803D', '#7E22CE', '#0891B2', '#FFFFFF'];
 const HIGHLIGHT_SWATCHES = ['#fde047', '#67e8f9', '#86efac', '#fda4af', '#d8b4fe'];
 
 const OLYMPIAD_SNIPPETS: { label: string; insert: string }[] = [
@@ -280,14 +282,21 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
 
-  // Ink / Diagram styling
-  const [color, setColor] = useState('#1e293b');
+  // Ink / Diagram styling (SMP Academic Editorial default: Deep Navy #0F172A)
+  const [color, setColor] = useState('#0F172A');
   const [strokeSize, setStrokeSize] = useState(4);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
+  const [smartInkOn, setSmartInkOn] = useState(false);
+  const [activeRefLineId, setActiveRefLineId] = useState<string | null>(null);
+  const [smartChip, setSmartChip] = useState<{ label: string; rawStroke: InkStroke; addedIds: string[] } | null>(null);
+  const smartChipTimerRef = useRef<number | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('cream');
+  const [zoomLocked, setZoomLocked] = useState(false);
+  const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
   const [dragOverPageIdx, setDragOverPageIdx] = useState<number | null>(null);
   const [showTimerMenu, setShowTimerMenu] = useState(false);
@@ -329,6 +338,7 @@ export default function SmpStudio() {
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
   const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
   const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
   const docRef = useRef(doc);
   docRef.current = doc;
@@ -613,7 +623,7 @@ export default function SmpStudio() {
 
   const clampCamera = useCallback(
     (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
-      const zoom = Math.max(0.25, Math.min(5, cam.zoom));
+      const zoom = zoomLocked ? camera.zoom : Math.max(0.25, Math.min(5, cam.zoom));
       if (mode === 'infinite') return { ...cam, zoom };
       const stage = stageRef.current;
       if (!stage) return { ...cam, zoom };
@@ -703,9 +713,9 @@ export default function SmpStudio() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isDark = document.body.classList.contains('dark-mode');
-    const bgStage = isDark ? '#14171c' : '#e7e2d5';
-    const bgPaper = isDark ? '#1d222a' : '#fdfbf7';
+    const isDark = document.body.classList.contains('dark-mode') || paperPreset === 'chalk' || paperPreset === 'navy';
+    const bgStage = paperPreset === 'navy' ? '#070B14' : paperPreset === 'chalk' ? '#0F172A' : isDark ? '#0B1120' : '#EAE5DA';
+    const bgPaper = paperPreset === 'white' ? '#FFFFFF' : paperPreset === 'chalk' ? '#1E293B' : paperPreset === 'navy' ? '#0B1120' : '#FAF8F2';
     const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
     const axisColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.34)';
 
@@ -867,7 +877,7 @@ export default function SmpStudio() {
     renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft, paperPreset]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -1953,13 +1963,100 @@ export default function SmpStudio() {
       return;
     }
 
-    // Commit Ink Stroke
+    // Commit Ink Stroke (or Smart Ink dynamic geometry conversion!)
     if (activeStrokeRef.current) {
       const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink'), layer: activeLayer };
       activeStrokeRef.current = null;
       predictedPtRef.current = null;
       setIsActivelyDrawing(false);
       renderActiveLayer();
+
+      if (smartInkOn) {
+        const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineId);
+        const showRevertChip = (label: string, addedIds: string[]) => {
+          setSmartChip({ label, rawStroke: finalStroke, addedIds });
+          if (smartChipTimerRef.current) window.clearTimeout(smartChipTimerRef.current);
+          smartChipTimerRef.current = window.setTimeout(() => setSmartChip(null), 3200);
+        };
+        if (res.kind === 'erase') {
+          const { minX, minY, maxX, maxY } = res.bounds;
+          commitScene((prev) => ({
+            ...prev,
+            strokes: prev.strokes.filter((s) => !s.points.some((p) => p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY)),
+            geoObjects: prev.geoObjects.filter((o) => {
+              const g = evaluatedGeo.get(o.id);
+              return !(g?.kind === 'point' && g.x >= minX && g.x <= maxX && g.y >= minY && g.y <= maxY);
+            }),
+          }));
+          window.smpToast?.('✦ Đã xóa nhanh bằng cử chỉ gạch zíc-zắc', 'info');
+          return;
+        }
+        if (res.kind === 'reference') {
+          setActiveRefLineId(res.lineId);
+          setSelectedGeoIds([res.lineId]);
+          window.smpToast?.('✦ Đã chọn đường chuẩn (kéo nét tiếp để bắt // hoặc ⊥)', 'info');
+          return;
+        }
+        if (res.kind === 'point') {
+          const lbl = nextPointLabel(doc.geoObjects);
+          const pid = uid('pt');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: pid, kind: 'freePoint', x: res.x, y: res.y, label: lbl }],
+          }));
+          showRevertChip(`Điểm ${lbl}`, [pid]);
+          return;
+        }
+        if (res.kind === 'circumcircle') {
+          const ccId = uid('cc');
+          const oId = uid('O');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: ccId, kind: 'circumcircle', aId: res.aId, bId: res.bId, cId: res.cId },
+              { id: oId, kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: 'O' },
+            ],
+          }));
+          showRevertChip('Ngoại tiếp (O)', [ccId, oId]);
+          return;
+        }
+        if (res.kind === 'parallel' || res.kind === 'perp') {
+          const newObjs: GeoObject[] = [];
+          let ptId = res.pointId;
+          if (!ptId) {
+            ptId = uid('pt');
+            newObjs.push({ id: ptId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+          }
+          const lId = uid(res.kind === 'perp' ? 'perp' : 'par');
+          newObjs.push(
+            res.kind === 'perp'
+              ? { id: lId, kind: 'perpLine', pointId: ptId, lineId: res.refLineId, rightAngle: true, dashed: false }
+              : { id: lId, kind: 'parallelLine', pointId: ptId, lineId: res.refLineId, dashed: false }
+          );
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
+          showRevertChip(res.kind === 'perp' ? 'Vuông góc (⊥)' : 'Song song (//)', newObjs.map((o) => o.id));
+          return;
+        }
+        if (res.kind === 'segment') {
+          const newObjs: GeoObject[] = [];
+          let aId = res.aId;
+          let bId = res.bId;
+          if (!aId) {
+            aId = uid('pt');
+            newObjs.push({ id: aId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+          }
+          if (!bId) {
+            bId = uid('pt');
+            newObjs.push({ id: bId, kind: 'freePoint', x: res.end.x, y: res.end.y, label: nextPointLabel([...doc.geoObjects, ...newObjs]) });
+          }
+          newObjs.push({ id: uid('seg'), kind: 'segment', aId, bId });
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
+          showRevertChip('Đoạn thẳng', newObjs.map((o) => o.id));
+          return;
+        }
+      }
+
       commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, finalStroke] }));
     }
   };
@@ -2192,9 +2289,18 @@ export default function SmpStudio() {
 
   return (
     <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
-      {/* 1. TOP COMPACT TOOLBAR */}
-      <div className="studio-topbar">
+      {/* 1. TOP COMPACT TOOLBAR (hidden in Presentation Mode) */}
+      <div className="studio-topbar" style={presentationMode ? { display: 'none' } : undefined}>
         <div className="studio-group" style={{ flex: 1, minWidth: 0, overflow: 'hidden', gap: 4 }}>
+          <button
+            type="button"
+            className="studio-btn studio-icon-btn"
+            title="Màn hình Quản lý Tài liệu (Dashboard)"
+            aria-label="Mở Dashboard"
+            onClick={() => setShowDashboard(true)}
+          >
+            <Icon d="m15 18-6-6 6-6" size={16} />
+          </button>
           <button
             type="button"
             className="studio-btn studio-icon-btn"
@@ -3053,6 +3159,57 @@ export default function SmpStudio() {
         </div>
       </div>
 
+      {/* Smart Ink Contextual Revert Chip (3.2s: keep raw ink in 1 click!) */}
+      {smartChip && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 62,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 85,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '6px 12px',
+            borderRadius: 999,
+            background: 'rgba(15, 23, 42, 0.92)',
+            color: '#F8FAFC',
+            fontSize: '0.76rem',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
+          }}
+        >
+          <span>✦ {smartChip.label}</span>
+          <span style={{ opacity: 0.35 }}>|</span>
+          <button
+            type="button"
+            style={{ border: 'none', background: 'rgba(180,138,62,0.28)', color: '#FDE68A', borderRadius: 999, padding: '3px 9px', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600 }}
+            onClick={() => {
+              const delSet = new Set(smartChip.addedIds);
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: prev.geoObjects.filter((o) => !delSet.has(o.id)),
+                strokes: [...prev.strokes, smartChip.rawStroke],
+              }));
+              setSmartChip(null);
+            }}
+          >
+            Giữ nét gốc
+          </button>
+        </div>
+      )}
+
+      {presentationMode && (
+        <button
+          type="button"
+          className="studio-btn active"
+          style={{ position: 'absolute', top: 12, right: 12, zIndex: 99, height: 30, padding: '0 12px', borderRadius: 999 }}
+          onClick={() => setPresentationMode(false)}
+        >
+          Thoát trình chiếu
+        </button>
+      )}
+
       {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
       <div
         style={{
@@ -3314,6 +3471,27 @@ export default function SmpStudio() {
             </div>
           </div>
           <div className="studio-set-row">
+            <span>Màu giấy</span>
+            <select value={paperPreset} onChange={(e) => setPaperPreset(e.target.value as 'cream' | 'white' | 'chalk' | 'navy')}>
+              <option value="cream">Warm Cream</option>
+              <option value="white">Trắng tinh</option>
+              <option value="chalk">Bảng đen</option>
+              <option value="navy">Midnight Navy</option>
+            </select>
+          </div>
+          <div className="studio-set-row">
+            <span>Khóa Zoom</span>
+            <button type="button" className={`studio-btn ${zoomLocked ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => setZoomLocked((v) => !v)}>
+              {zoomLocked ? '🔒 Khóa' : 'Mở'}
+            </button>
+          </div>
+          <div className="studio-set-row">
+            <span>Trình chiếu</span>
+            <button type="button" className={`studio-btn ${presentationMode ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}>
+              {presentationMode ? 'Bật' : 'Tắt'}
+            </button>
+          </div>
+          <div className="studio-set-row">
             <span>Xem song song</span>
             <button
               type="button"
@@ -3461,6 +3639,17 @@ export default function SmpStudio() {
                       )}
                     </div>
                   ))}
+                  <button
+                    type="button"
+                    className={`studio-btn studio-icon-btn ${smartInkOn ? 'active' : ''}`}
+                    title="Smart Ink — Tự nhận diện Điểm, Đường tròn ngoại tiếp, //, ⊥"
+                    onClick={() => {
+                      setSmartInkOn((v) => !v);
+                      window.smpToast?.(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink', 'info');
+                    }}
+                  >
+                    <span style={{ fontSize: '0.95rem', lineHeight: 1 }}>✦</span>
+                  </button>
                 </>
               )}
 
@@ -3752,65 +3941,83 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* 4. COMPACT 1-CLICK EXPORT POPOVER (PDF · PNG · .tex · .smpnote) */}
+      {showDashboard && (
+        <StudioDashboard
+          notebooks={notebooks}
+          trashCount={trashNotebooks.length}
+          folders={folders}
+          onCloseDashboard={() => setShowDashboard(false)}
+          onOpenNotebook={async (id) => {
+            const loaded = await loadDocument(id);
+            if (loaded) {
+              invalidateStrokeCache();
+              historyRef.current.clear();
+              setDoc(loaded);
+              setShowDashboard(false);
+            }
+          }}
+          onCreateNotebook={async (mode, folder) => {
+            const fresh = createEmptyDocument(`Sổ mới ${notebooks.length + 1}`);
+            fresh.pageMode = mode;
+            if (folder) fresh.folder = folder;
+            await saveDocument(fresh);
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            setDoc(fresh);
+            setNotebooks(await listDocuments());
+            setShowDashboard(false);
+          }}
+          onImportPdf={() => {
+            setShowDashboard(false);
+            setShowNotebooksModal(true);
+          }}
+          onDeleteNotebook={async (id) => {
+            await softDeleteDocument(id);
+            const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+            setNotebooks(rest);
+            setTrashNotebooks(trash);
+          }}
+        />
+      )}
+
+      {/* 4. 2-TAB PUBLISHING HUB POPOVER (Tài liệu | Mã nguồn) */}
       {showExportModal && (
         <div
           className="studio-settings-popover"
           role="dialog"
-          aria-label="Tải xuống"
-          style={{ width: 200, padding: '8px', gap: 4 }}
+          aria-label="Xuất bản"
+          style={{ width: 235, padding: 10, gap: 6 }}
         >
-          <button
-            type="button"
-            className="studio-geo-dd-item"
-            style={{ justifyContent: 'flex-start', gap: 8 }}
-            onClick={() => {
-              if (staticCanvasRef.current)
-                exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
-              setShowExportModal(false);
-            }}
-          >
-            <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} />
-            <span>Tải PDF</span>
-          </button>
-          <button
-            type="button"
-            className="studio-geo-dd-item"
-            style={{ justifyContent: 'flex-start', gap: 8 }}
-            onClick={() => {
-              if (staticCanvasRef.current)
-                exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`);
-              setShowExportModal(false);
-            }}
-          >
-            <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={14} />
-            <span>Tải ảnh PNG</span>
-          </button>
-          <button
-            type="button"
-            className="studio-geo-dd-item"
-            style={{ justifyContent: 'flex-start', gap: 8 }}
-            onClick={() => {
-              downloadTextFile(exportToFullTex(doc), `${doc.title || 'smp-studio'}.tex`);
-              setShowExportModal(false);
-            }}
-          >
-            <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} />
-            <span>Tải file .tex</span>
-          </button>
-          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 6px' }} />
-          <button
-            type="button"
-            className="studio-geo-dd-item"
-            style={{ justifyContent: 'flex-start', gap: 8 }}
-            onClick={() => {
-              downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json');
-              setShowExportModal(false);
-            }}
-          >
-            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={14} />
-            <span>Lưu .smpnote</span>
-          </button>
+          <div style={{ display: 'flex', gap: 4 }}>
+            <button type="button" className={`studio-btn ${exportTab === 'tex' ? 'active' : ''}`} style={{ flex: 1, height: 26, fontSize: '0.72rem', justifyContent: 'center' }} onClick={() => setExportTab('tex')}>Tài liệu</button>
+            <button type="button" className={`studio-btn ${exportTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 26, fontSize: '0.72rem', justifyContent: 'center' }} onClick={() => setExportTab('tikz')}>Mã nguồn</button>
+          </div>
+          {exportTab === 'tex' ? (
+            <>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer'); setShowExportModal(false); }}>
+                <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} /><span>Tải PDF</span>
+              </button>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`); setShowExportModal(false); }}>
+                <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={14} /><span>Tải ảnh PNG</span>
+              </button>
+              <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { downloadTextFile(JSON.stringify(doc, null, 2), `${doc.title || 'smp-note'}.smpnote`, 'application/json'); setShowExportModal(false); }}>
+                <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={14} /><span>Lưu .smpnote</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(exportToTikZ(doc)); window.smpToast?.('✓ Đã copy mã TikZ!', 'success'); setShowExportModal(false); }}>
+                <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} /><span>Copy TikZ</span>
+              </button>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(doc.mathBlocks.map((m) => m.latex).filter(Boolean).join('\n')); window.smpToast?.('✓ Đã copy LaTeX / MathType!', 'success'); setShowExportModal(false); }}>
+                <Icon d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" size={14} /><span>Copy MathType / LaTeX</span>
+              </button>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { downloadTextFile(exportToFullTex(doc), `${doc.title || 'smp-studio'}.tex`); setShowExportModal(false); }}>
+                <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={14} /><span>Tải file .tex</span>
+              </button>
+            </>
+          )}
         </div>
       )}
 
