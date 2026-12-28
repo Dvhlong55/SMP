@@ -307,6 +307,8 @@ export default function SmpStudio() {
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
   const [splitDocPages, setSplitDocPages] = useState<string[]>([]);
+  const [splitMode, setSplitMode] = useState<'pdf' | 'article'>('pdf');
+  const [splitArticleUrl, setSplitArticleUrl] = useState<string>('https://smp-math.com/');
   const [splitRatio, setSplitRatio] = useState<number>(42);
   const [snapPreviewSide, setSnapPreviewSide] = useState<'left' | null>(null);
   const [useDynamicIsland, setUseDynamicIsland] = useState(true);
@@ -2979,44 +2981,66 @@ export default function SmpStudio() {
         )}
         {splitView && (
           <>
-          <div style={{ height: '100%', overflowY: 'auto', background: '#f1f5f9', padding: 12, zIndex: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10, position: 'sticky', top: 0, background: '#f1f5f9', paddingBottom: 6, zIndex: 2 }}>
-              <select
-                value={splitDocId || doc.id}
-                onChange={async (e) => {
-                  const id = e.target.value;
-                  setSplitDocId(id);
-                  const loaded = await loadDocument(id);
-                  const imgs = (loaded?.pages || []).map((p) => p.bgImageDataUrl).filter(Boolean) as string[];
-                  setSplitDocPages(imgs);
-                  setSplitDocBg(loaded?.bgImageDataUrl || imgs[0] || null);
-                }}
-                style={{ flex: 1, height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
-              >
-                {notebooks.map((nb) => (
-                  <option key={nb.id} value={nb.id}>{nb.title}</option>
-                ))}
-              </select>
+          <div style={{ height: '100%', overflowY: 'auto', background: '#f1f5f9', padding: 12, zIndex: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, position: 'sticky', top: 0, background: '#f1f5f9', paddingBottom: 4, zIndex: 2 }}>
+              <button type="button" className={`studio-btn ${splitMode === 'pdf' ? 'active' : ''}`} style={{ height: 26, padding: '0 8px', fontSize: '0.7rem' }} onClick={() => setSplitMode('pdf')}>PDF</button>
+              <button type="button" className={`studio-btn ${splitMode === 'article' ? 'active' : ''}`} style={{ height: 26, padding: '0 8px', fontSize: '0.7rem' }} onClick={() => setSplitMode('article')}>Bài viết SMP</button>
+              <div style={{ flex: 1 }} />
               <button
                 type="button"
                 className="studio-btn studio-icon-btn"
-                style={{ width: 28, height: 28, flexShrink: 0 }}
+                style={{ width: 26, height: 26, flexShrink: 0 }}
                 title="Đóng chế độ chia đôi"
                 onClick={() => { setSplitView(false); window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40); }}
               >
                 ×
               </button>
             </div>
-            {(splitDocPages.length > 0 ? splitDocPages : (splitDocBg || (!splitDocId && doc.bgImageDataUrl) ? [splitDocBg || doc.bgImageDataUrl!] : [])).length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {(splitDocPages.length > 0 ? splitDocPages : [splitDocBg || doc.bgImageDataUrl!]).map((src, idx) => (
-                  <img key={idx} src={src} alt={`Trang ${idx + 1}`} style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.1)', background: '#fff' }} />
-                ))}
-              </div>
+            {splitMode === 'article' ? (
+              <>
+                <input
+                  type="url"
+                  value={splitArticleUrl}
+                  onChange={(e) => setSplitArticleUrl(e.target.value)}
+                  placeholder="Dán link bài viết https://smp-math.com/..."
+                  style={{ width: '100%', height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', padding: '0 8px', fontSize: '0.74rem' }}
+                />
+                <iframe
+                  src={splitArticleUrl}
+                  title="SMP Split-Study Reader"
+                  style={{ flex: 1, width: '100%', minHeight: 420, border: '1px solid rgba(128,128,128,0.2)', borderRadius: 8, background: '#fff' }}
+                />
+              </>
             ) : (
-              <div style={{ fontSize: '0.78rem', opacity: 0.6, padding: 16, textAlign: 'center' }}>
-                Chọn 1 sổ PDF ở menu phía trên để cuộn liên tục đề bài bên trái.
-              </div>
+              <>
+                <select
+                  value={splitDocId || doc.id}
+                  onChange={async (e) => {
+                    const id = e.target.value;
+                    setSplitDocId(id);
+                    const loaded = await loadDocument(id);
+                    const imgs = (loaded?.pages || []).map((p) => p.bgImageDataUrl).filter(Boolean) as string[];
+                    setSplitDocPages(imgs);
+                    setSplitDocBg(loaded?.bgImageDataUrl || imgs[0] || null);
+                  }}
+                  style={{ width: '100%', height: 28, borderRadius: 6, border: '1px solid rgba(128,128,128,0.3)', background: '#fff', fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', padding: '0 6px' }}
+                >
+                  {notebooks.map((nb) => (
+                    <option key={nb.id} value={nb.id}>{nb.title}</option>
+                  ))}
+                </select>
+                {(splitDocPages.length > 0 ? splitDocPages : (splitDocBg || (!splitDocId && doc.bgImageDataUrl) ? [splitDocBg || doc.bgImageDataUrl!] : [])).length > 0 ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {(splitDocPages.length > 0 ? splitDocPages : [splitDocBg || doc.bgImageDataUrl!]).map((src, idx) => (
+                      <img key={idx} src={src} alt={`Trang ${idx + 1}`} style={{ width: '100%', borderRadius: 6, boxShadow: '0 2px 10px rgba(0,0,0,0.1)', background: '#fff' }} />
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ fontSize: '0.78rem', opacity: 0.6, padding: 16, textAlign: 'center' }}>
+                    Chọn 1 sổ PDF ở menu phía trên để cuộn liên tục đề bài bên trái.
+                  </div>
+                )}
+              </>
             )}
           </div>
           <div
