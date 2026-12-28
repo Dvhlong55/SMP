@@ -519,11 +519,11 @@ export default function SmpStudio() {
           setDoc(imported);
           setNotebooks(await listDocuments());
           window.history.replaceState(null, '', window.location.pathname);
-          window.smpToast?.('✦ Đã mở bài chia sẻ & lưu bản sao về máy bạn!', 'success');
+          notify('✦ Đã mở bài chia sẻ & lưu bản sao về máy bạn!', 'success');
         });
         return () => { mounted = false; };
       } catch {
-        window.smpToast?.('Link chia sẻ không hợp lệ.', 'error');
+        notify('Link chia sẻ không hợp lệ.', 'error');
       }
     }
     Promise.all([listDocuments(), listTrashDocuments()]).then(async ([list, trash]) => {
@@ -540,7 +540,7 @@ export default function SmpStudio() {
         const res = await saveDocument(docRef.current);
         if (!res.ok && mounted) {
           setSaveIndicator('error');
-          window.smpToast?.(res.error || 'Lỗi lưu dữ liệu.', 'error');
+          notify(res.error || 'Lỗi lưu dữ liệu.', 'error');
         }
         const refreshed = await listDocuments();
         if (mounted) setNotebooks(refreshed);
@@ -573,7 +573,7 @@ export default function SmpStudio() {
         if (timerCountdown) {
           if (s <= 1) {
             setTimerRunning(false);
-            window.smpToast?.('⏰ Hết giờ làm bài!', 'info');
+            notify('⏰ Hết giờ làm bài!', 'info');
             return 0;
           }
           return s - 1;
@@ -591,7 +591,7 @@ export default function SmpStudio() {
       const res = await saveDocument(doc);
       if (!res.ok) {
         setSaveIndicator('error');
-        window.smpToast?.(res.error || 'Lỗi lưu dữ liệu.', 'error');
+        notify(res.error || 'Lỗi lưu dữ liệu.', 'error');
         return;
       }
       setSaveIndicator('saved');
@@ -751,7 +751,7 @@ export default function SmpStudio() {
             points: s.points.map((p) => ({ ...p, x: p.x + 28, y: p.y + 28 })),
           }));
           commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, ...clones] }));
-          window.smpToast?.(`Đã dán ${clones.length} nét từ trang trước`, 'success');
+          notify(`Đã dán ${clones.length} nét từ trang trước`, 'success');
         } catch {}
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
         e.preventDefault();
@@ -763,7 +763,7 @@ export default function SmpStudio() {
               o.id === targetId ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
             ),
           }));
-          window.smpToast?.('Đã ẩn/hiện đối tượng (Ctrl+H)', 'info');
+          notify('Đã ẩn/hiện đối tượng (Ctrl+H)', 'info');
         }
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
         const k = e.key.toLowerCase();
@@ -1399,7 +1399,7 @@ export default function SmpStudio() {
               { id: uid('int'), kind: 'intersection', obj1Id: curvesNear[0], obj2Id: curvesNear[1], branch: 0, label },
             ],
           }));
-          window.smpToast?.(`Đã tạo giao điểm động ${label}`, 'success');
+          notify(`Đã tạo giao điểm động ${label}`, 'success');
           return;
         }
         if (curvesNear.length === 1) {
@@ -1466,7 +1466,7 @@ export default function SmpStudio() {
         if (geoPendingIds.length === 0) {
           const picked = hitPtId || hitCurveId;
           if (!picked) {
-            window.smpToast?.('Hãy chạm chọn 1 điểm hoặc 1 đường/đoạn thẳng.', 'info');
+            notify('Hãy chạm chọn 1 điểm hoặc 1 đường/đoạn thẳng.', 'info');
             return;
           }
           setGeoPendingIds([picked]);
@@ -1477,7 +1477,7 @@ export default function SmpStudio() {
           const pointId = firstIsPoint ? firstId : hitPtId;
           const lineId = firstIsPoint ? hitCurveId : firstId;
           if (!pointId || !lineId) {
-            window.smpToast?.(
+            notify(
               firstIsPoint ? 'Hãy chạm chọn 1 đoạn thẳng hoặc đường thẳng.' : 'Hãy chạm chọn 1 điểm.',
               'info'
             );
@@ -1496,7 +1496,7 @@ export default function SmpStudio() {
       // Intersection of 2 curves (creates BOTH intersection points for circle-line / circle-circle!)
       if (geoTool === 'geo-intersect') {
         if (!hitCurveId) {
-          window.smpToast?.('Chạm vào đường thẳng, đoạn thẳng hoặc đường tròn.', 'info');
+          notify('Chạm vào đường thẳng, đoạn thẳng hoặc đường tròn.', 'info');
           return;
         }
         if (geoPendingIds.length === 0) {
@@ -1528,18 +1528,18 @@ export default function SmpStudio() {
       if (geoTool === 'geo-invert') {
         if (geoPendingIds.length === 0) {
           if (!hitPtId) {
-            window.smpToast?.('Chạm chọn 1 điểm cần nghịch đảo.', 'info');
+            notify('Chạm chọn 1 điểm cần nghịch đảo.', 'info');
             return;
           }
           setGeoPendingIds([hitPtId]);
         } else {
           if (!hitCurveId) {
-            window.smpToast?.('Chạm chọn đường tròn nghịch đảo.', 'info');
+            notify('Chạm chọn đường tròn nghịch đảo.', 'info');
             return;
           }
           const g = evaluatedGeo.get(hitCurveId);
           if (!g || g.kind !== 'circle') {
-            window.smpToast?.('Cần chọn 1 đường tròn.', 'info');
+            notify('Cần chọn 1 đường tròn.', 'info');
             return;
           }
           const srcPt = evaluatedGeo.get(geoPendingIds[0]);
@@ -1559,12 +1559,12 @@ export default function SmpStudio() {
       // Radical axis of 2 circles
       if (geoTool === 'geo-radicalaxis') {
         if (!hitCurveId) {
-          window.smpToast?.('Chạm chọn 1 đường tròn.', 'info');
+          notify('Chạm chọn 1 đường tròn.', 'info');
           return;
         }
         const g = evaluatedGeo.get(hitCurveId);
         if (!g || g.kind !== 'circle') {
-          window.smpToast?.('Trục đẳng phương cần chọn 2 đường tròn.', 'info');
+          notify('Trục đẳng phương cần chọn 2 đường tròn.', 'info');
           return;
         }
         if (geoPendingIds.length === 0) {
@@ -2102,10 +2102,10 @@ export default function SmpStudio() {
       if (performance.now() - startTime < 260) {
         if (maxTouches === 2) {
           handleUndo();
-          window.smpToast?.('↶ Hoàn tác', 'info');
+          notify('↶ Hoàn tác', 'info');
         } else if (maxTouches === 3) {
           handleRedo();
-          window.smpToast?.('↷ Làm lại', 'info');
+          notify('↷ Làm lại', 'info');
         }
       }
     }
@@ -2239,13 +2239,13 @@ export default function SmpStudio() {
               return !(g?.kind === 'point' && g.x >= minX && g.x <= maxX && g.y >= minY && g.y <= maxY);
             }),
           }));
-          window.smpToast?.('✦ Đã xóa nhanh bằng cử chỉ quẹt zíc-zắc', 'info');
+          notify('✦ Đã xóa nhanh bằng cử chỉ quẹt zíc-zắc', 'info');
           return;
         }
         if (res.kind === 'reference') {
           setActiveRefLineId(res.lineId);
           setSelectedGeoIds([res.lineId]);
-          window.smpToast?.('✦ Đã chọn đường chuẩn (kéo nét tiếp để bắt // hoặc ⊥)', 'info');
+          notify('✦ Đã chọn đường chuẩn (kéo nét tiếp để bắt // hoặc ⊥)', 'info');
           return;
         }
         if (res.kind === 'point') {
@@ -2502,10 +2502,10 @@ export default function SmpStudio() {
       setLassoStrokeIds([]);
       setLassoPillPos(null);
       setSelectedMathId(newMath.id);
-      window.smpToast?.('✓ Đã chuyển nét viết tay sang công thức LaTeX!', 'success');
+      notify('✓ Đã chuyển nét viết tay sang công thức LaTeX!', 'success');
     } catch (err) {
       console.error('[SMP Studio OCR]', err);
-      window.smpToast?.('Không thể nhận diện lúc này — hãy thử lại sau giây lát.', 'error');
+      notify('Không thể nhận diện lúc này — hãy thử lại sau giây lát.', 'error');
     } finally {
       setIsOcrLoading(false);
     }
@@ -2533,7 +2533,7 @@ export default function SmpStudio() {
     ];
     commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...demo] }));
     setTool('select');
-    window.smpToast?.('Đã dựng ΔABC động — kéo đỉnh A, B, C để xem (O) và H cập nhật 60fps!', 'info');
+    notify('Đã dựng ΔABC động — kéo đỉnh A, B, C để xem (O) và H cập nhật 60fps!', 'info');
   };
 
   // ── Insert Olympiad Math Snippet into selected MathBlock ──
@@ -2603,10 +2603,10 @@ export default function SmpStudio() {
           historyRef.current.clear();
           setDoc({ ...parsed, id: uid('doc'), updatedAt: Date.now() });
           setShowNotebooksModal(false);
-          window.smpToast?.('✓ Đã nhập sổ tay .smpnote thành công!', 'success');
+          notify('✓ Đã nhập sổ tay .smpnote thành công!', 'success');
         }
       } catch {
-        window.smpToast?.('File .smpnote không hợp lệ.', 'error');
+        notify('File .smpnote không hợp lệ.', 'error');
       }
     };
     reader.readAsText(file);
@@ -2617,7 +2617,7 @@ export default function SmpStudio() {
     if (!file) return;
     e.target.value = '';
     try {
-      window.smpToast?.('Đang tách trang PDF...', 'info');
+      notify('Đang tách trang PDF...', 'info');
       const pdfjs = await import('pdfjs-dist');
       pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
       const buf = await file.arrayBuffer();
@@ -2643,7 +2643,7 @@ export default function SmpStudio() {
         });
       }
       if (pdfPages.length === 0) {
-        window.smpToast?.('File PDF không có trang hợp lệ.', 'error');
+        notify('File PDF không có trang hợp lệ.', 'error');
         return;
       }
       const nbDoc = createEmptyDocument(baseName);
@@ -2657,10 +2657,10 @@ export default function SmpStudio() {
       historyRef.current.clear();
       setDoc(nbDoc);
       setShowNotebooksModal(false);
-      window.smpToast?.(`Đã nhập "${baseName}" (${pdfPages.length} trang trong 1 sổ)!`, 'success');
+      notify(`Đã nhập "${baseName}" (${pdfPages.length} trang trong 1 sổ)!`, 'success');
     } catch (err) {
       console.warn('[SMP Studio] PDF import error:', err);
-      window.smpToast?.('Không thể đọc file PDF này.', 'error');
+      notify('Không thể đọc file PDF này.', 'error');
     }
   };
 
@@ -2840,7 +2840,7 @@ export default function SmpStudio() {
                 mathBlocks: prev.mathBlocks.map((m) => (m.y >= cutoffY ? { ...m, y: m.y + stepH } : m)),
               }));
               invalidateStrokeCache();
-              window.smpToast?.(`Đã chèn Trang ${curIdx + 2} ngay bên dưới Trang ${curIdx + 1}`, 'success');
+              notify(`Đã chèn Trang ${curIdx + 2} ngay bên dưới Trang ${curIdx + 1}`, 'success');
             }}
           >
             <Icon d="M12 5v14M5 12h14" size={15} />
@@ -3303,12 +3303,12 @@ export default function SmpStudio() {
             setSplitDocBg(loaded.bgImageDataUrl || imgs[0] || null);
             setSplitView(true);
             window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
-            window.smpToast?.('Đã ghim tab sang bên trái!', 'success');
+            notify('Đã ghim tab sang bên trái!', 'success');
           } else {
             invalidateStrokeCache();
             historyRef.current.clear();
             setDoc(loaded);
-            window.smpToast?.('Đã mở tab ở khung bên phải!', 'success');
+            notify('Đã mở tab ở khung bên phải!', 'success');
           }
         }}
         style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
@@ -4242,7 +4242,7 @@ export default function SmpStudio() {
               setTool('fountain');
               setShowDiPillars(false);
               setDiFlyout(null);
-              window.smpToast?.('Đã chuyển nhanh về Bút máy', 'info');
+              notify('Đã chuyển nhanh về Bút máy', 'info');
             }}
             onPointerUp={(e) => {
               const st = islandDragRef.current;
@@ -4510,19 +4510,19 @@ export default function SmpStudio() {
                             if (importTab === 'tikz') {
                               const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
                               if (parsed.length === 0) {
-                                window.smpToast?.('Chưa đọc được tọa độ \\coordinate trong mã TikZ.', 'error');
+                                notify('Chưa đọc được tọa độ \\coordinate trong mã TikZ.', 'error');
                                 return;
                               }
                               commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
-                              window.smpToast?.(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
+                              notify(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
                             } else {
                               try {
                                 const arr = JSON.parse(tikzInput);
                                 if (!Array.isArray(arr) || arr.length === 0) throw new Error('empty');
                                 commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...arr] }));
-                                window.smpToast?.(`Đã dựng ${arr.length} đối tượng từ JSON!`, 'success');
+                                notify(`Đã dựng ${arr.length} đối tượng từ JSON!`, 'success');
                               } catch {
-                                window.smpToast?.('JSON không hợp lệ.', 'error');
+                                notify('JSON không hợp lệ.', 'error');
                                 return;
                               }
                             }
@@ -4745,9 +4745,9 @@ export default function SmpStudio() {
                     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
                     const url = `${window.location.origin}${window.location.pathname}#smp=${encodeURIComponent(b64)}`;
                     navigator.clipboard?.writeText(url);
-                    window.smpToast?.('✓ Đã copy Link chia sẻ bài làm tương tác!', 'success');
+                    notify('✓ Đã copy Link chia sẻ bài làm tương tác!', 'success');
                   } catch {
-                    window.smpToast?.('Bài quá lớn để tạo link trực tiếp, hãy dùng Lưu .smpnote.', 'error');
+                    notify('Bài quá lớn để tạo link trực tiếp, hãy dùng Lưu .smpnote.', 'error');
                   }
                   setShowExportModal(false);
                 }}
@@ -4761,10 +4761,10 @@ export default function SmpStudio() {
             </>
           ) : (
             <>
-              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(exportToTikZ(doc)); window.smpToast?.('✓ Đã copy mã TikZ!', 'success'); setShowExportModal(false); }}>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(exportToTikZ(doc)); notify('✓ Đã copy mã TikZ!', 'success'); setShowExportModal(false); }}>
                 <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} /><span>Copy TikZ</span>
               </button>
-              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(doc.mathBlocks.map((m) => m.latex).filter(Boolean).join('\n')); window.smpToast?.('✓ Đã copy LaTeX / MathType!', 'success'); setShowExportModal(false); }}>
+              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { navigator.clipboard?.writeText(doc.mathBlocks.map((m) => m.latex).filter(Boolean).join('\n')); notify('✓ Đã copy LaTeX / MathType!', 'success'); setShowExportModal(false); }}>
                 <Icon d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" size={14} /><span>Copy MathType / LaTeX</span>
               </button>
               <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { downloadTextFile(exportToFullTex(doc), `${doc.title || 'smp-studio'}.tex`); setShowExportModal(false); }}>
@@ -4805,7 +4805,7 @@ export default function SmpStudio() {
                     const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
                     const res = await saveDocument(fresh);
                     if (!res.ok) {
-                      window.smpToast?.(res.error || 'Lỗi tạo trang.', 'error');
+                      notify(res.error || 'Lỗi tạo trang.', 'error');
                       return;
                     }
                     invalidateStrokeCache();
@@ -4860,7 +4860,7 @@ export default function SmpStudio() {
                   await saveDocument(target);
                   if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: '' }));
                   setNotebooks(await listDocuments());
-                  window.smpToast?.('Đã chuyển trang ra ngoài gốc', 'success');
+                  notify('Đã chuyển trang ra ngoài gốc', 'success');
                 }}
               >
                 <div style={{ display: 'flex', gap: 4, alignItems: 'center', marginBottom: 6 }}>
@@ -4914,7 +4914,7 @@ export default function SmpStudio() {
                           if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: folderName }));
                           setNotebooks(await listDocuments());
                           setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
-                          window.smpToast?.(`Đã chuyển vào ${folderName}`, 'success');
+                          notify(`Đã chuyển vào ${folderName}`, 'success');
                         }}
                       >
                         <span style={{ width: 16, fontSize: '0.95rem', lineHeight: 1, opacity: 0.75, textAlign: 'center' }}>{isOpen ? '▾' : '▸'}</span>
@@ -5000,7 +5000,7 @@ export default function SmpStudio() {
                                 `${folderName}.smpfolder.json`,
                                 'application/json'
                               );
-                              window.smpToast?.(`Đã tải thư mục ${folderName} (${fullDocs.length} trang)`, 'success');
+                              notify(`Đã tải thư mục ${folderName} (${fullDocs.length} trang)`, 'success');
                             }}
                           >
                             <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} />
@@ -5096,7 +5096,7 @@ export default function SmpStudio() {
                                     const full = await loadDocument(nb.id);
                                     if (!full) return;
                                     downloadTextFile(JSON.stringify(full, null, 2), `${full.title || 'smp-note'}.smpnote`, 'application/json');
-                                    window.smpToast?.('Đã tải xuống file .smpnote', 'success');
+                                    notify('Đã tải xuống file .smpnote', 'success');
                                   }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
                                   <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                                   <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
@@ -5193,7 +5193,7 @@ export default function SmpStudio() {
                           const full = await loadDocument(nb.id);
                           if (!full) return;
                           downloadTextFile(JSON.stringify(full, null, 2), `${full.title || 'smp-note'}.smpnote`, 'application/json');
-                          window.smpToast?.('Đã tải xuống file .smpnote', 'success');
+                          notify('Đã tải xuống file .smpnote', 'success');
                         }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
                         <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
                         <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
