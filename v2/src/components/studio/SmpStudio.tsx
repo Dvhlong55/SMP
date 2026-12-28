@@ -708,10 +708,10 @@ export default function SmpStudio() {
     return () => window.clearTimeout(t);
   }, [doc.id, doc.pageMode]);
 
-  // ── Coordinate Transforms ──
+  // ── Coordinate Transforms (uses activeCanvas rect so Split View coordinates are 100% exact!) ──
   const screenToWorld = useCallback(
     (clientX: number, clientY: number): Point2D => {
-      const rect = stageRef.current?.getBoundingClientRect();
+      const rect = activeCanvasRef.current?.getBoundingClientRect() || stageRef.current?.getBoundingClientRect();
       if (!rect) return { x: 0, y: 0 };
       return {
         x: (clientX - rect.left - camera.x) / camera.zoom,
@@ -724,12 +724,12 @@ export default function SmpStudio() {
   // ── Layer 0–3 Static Canvas Renderer ──
   const renderStaticCanvas = useCallback(() => {
     const canvas = staticCanvasRef.current;
-    const stage = stageRef.current;
-    if (!canvas || !stage) return;
+    const container = canvas?.parentElement || stageRef.current;
+    if (!canvas || !container) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = stage.clientWidth;
-    const h = stage.clientHeight;
+    const w = container.clientWidth;
+    const h = container.clientHeight;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
