@@ -1824,9 +1824,9 @@ export default function SmpStudio() {
       return;
     }
 
-    // GoodNotes 120Hz Ink Start
+    // GoodNotes 120Hz Ink Start (zero React re-render — toggle DOM class directly!)
     if (isInkTool) {
-      setIsActivelyDrawing(true);
+      shellRef.current?.classList.add('is-drawing');
       const pt: InkPoint = {
         x: worldPt.x,
         y: worldPt.y,
@@ -2201,7 +2201,7 @@ export default function SmpStudio() {
       const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink'), layer: activeLayer };
       activeStrokeRef.current = null;
       predictedPtRef.current = null;
-      setIsActivelyDrawing(false);
+      shellRef.current?.classList.remove('is-drawing');
       renderActiveLayer();
 
       if (smartInkOn) {
@@ -2429,6 +2429,22 @@ export default function SmpStudio() {
     window.addEventListener('wheel', onNativeWheel, { passive: false });
     return () => window.removeEventListener('wheel', onNativeWheel);
   }, [zoomLocked, clampCamera]);
+
+  // Block iPadOS Safari Apple Pencil Scribble & palm-touch hijacking (prevents mid-stroke pointercancel)
+  useEffect(() => {
+    const canvas = activeCanvasRef.current;
+    if (!canvas) return;
+    const blockTouch = (e: TouchEvent) => {
+      // Prevent Safari Scribble / scroll / text-selection from firing pointercancel mid-stroke
+      if (e.cancelable) e.preventDefault();
+    };
+    canvas.addEventListener('touchstart', blockTouch, { passive: false });
+    canvas.addEventListener('touchmove', blockTouch, { passive: false });
+    return () => {
+      canvas.removeEventListener('touchstart', blockTouch);
+      canvas.removeEventListener('touchmove', blockTouch);
+    };
+  }, []);
 
   // ── Lasso Ink → SMP LaTeX-OCR Bridge ──
   const handleLassoToLatex = async () => {
