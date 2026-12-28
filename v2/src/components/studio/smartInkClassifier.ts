@@ -10,9 +10,13 @@ import type { InkPoint, Point2D } from './types';
 export type SmartInkResult =
   | { kind: 'erase'; center: Point2D; bounds: { minX: number; minY: number; maxX: number; maxY: number } }
   | { kind: 'point'; x: number; y: number }
+  | { kind: 'midpoint'; aId: string; bId: string }
   | { kind: 'circumcircle'; aId: string; bId: string; cId: string }
+  | { kind: 'incircle'; aId: string; bId: string; cId: string }
+  | { kind: 'circleCenterPoint'; centerId: string; throughId: string }
   | { kind: 'circle2pt'; aId: string; bId: string }
   | { kind: 'circleFree'; cx: number; cy: number; r: number }
+  | { kind: 'angleBisector'; vertexId: string; bId: string; cId: string }
   | { kind: 'reference'; lineId: string }
   | { kind: 'segment'; aId?: string; bId?: string; start: Point2D; end: Point2D }
   | { kind: 'parallel'; pointId?: string; start: Point2D; refLineId: string }
@@ -124,12 +128,83 @@ export function classifySmartInk(
       if (nearPts.length >= 3) {
         return { kind: 'circumcircle', aId: nearPts[0].id, bId: nearPts[1].id, cId: nearPts[2].id };
       }
+
+      // Check Circle by Center + Through-Point (center near existing point O, rim near point A)
+      let centerPtId: string | null = null;
+      let bestCenterD = 26 / zoom;
+      for (const [id, geo] of evaluatedGeo.entries()) {
+        if (geo.kind !== 'point') continue;
+        const dc = dist(center, geo);
+        if (dc < bestCenterD) { bestCenterD = dc; centerPtId = id; }
+      }
+      if (centerPtId) {
+        const rimPt = nearPts.find((np) => np.id !== centerPtId);
+        if (rimPt) {
+          return { kind: 'circleCenterPoint', centerId: centerPtId, throughId: rimPt.id };
+        }
+      }
+
+      // Check Incircle: loop sits inside a triangle of 3 existing points and touches its 3 sides
+      let sumR = 0;
+      for (const p of rawPoints) sumR += dist(p, center);
+      const avgR = sumR / rawPoints.length;
+      const allPts: { id: string; x: number; y: number }[] = [];
+      for (const [id, geo] of evaluatedGeo.entries()) {
+        if (geo.kind === 'point') allPts.push({ id, x: geo.x, y: geo.y });
+      }
+      if (allPts.length >= 3 && allPts.length <= 24) {
+        for (let i = 0; i < allPts.length; i++) {
+          for (let j = i + 1; j < allPts.length; j++) {
+            for (let k = j + 1; k < allPts.length; k++) {
+              const A = allPts[i], B = allPts[j], C = allPts[k];
+              const a = dist(B, C), b = dist(C, A), c = dist(A, B);
+              const perim = a + b + c;
+              if (perim < 30) continue;
+              const ix = (a * A.x + b * B.x + c * C.x) / perim;
+              const iy = (a * A.y + b * B.y + c * C.y) / perim;
+              const area2 = Math.abs((B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x));
+              const inR = area2 / perim;
+              if (inR > 12 && dist(center, { x: ix, y: iy }) < inR * 0.45 && Math.abs(avgR - inR) < inR * 0.4) {
+                return { kind: 'incircle', aId: A.id, bId: B.id, cId: C.id };
+              }
+            }
+          }
+        }
+      }
+
       if (nearPts.length === 2) {
         return { kind: 'circle2pt', aId: nearPts[0].id, bId: nearPts[1].id };
       }
-      let sumR = 0;
-      for (const p of rawPoints) sumR += dist(p, center);
-      return { kind: 'circleFree', cx: center.x, cy: center.y, r: sumR / rawPoints.length };
+      return { kind: 'circleFree', cx: center.x, cy: center.y, r: avgR };
+    }
+  }
+
+  // 4.5. Midpoint tick/cross gesture across the center of an existing segment
+  if (totalLen < 52 / zoom && endDist > 6 / zoom && endDist < 42 / zoom) {
+    const sdx = (last.x - first.x) / endDist;
+    const sdy = (last.y - first.y) / endDist;
+    const allPts: { id: string; x: number; y: number }[] = [];
+    for (const [id, geo] of evaluatedGeo.entries()) {
+      if (geo.kind === 'point') allPts.push({ id, x: geo.x, y: geo.y });
+    }
+    for (const [, geo] of evaluatedGeo.entries()) {
+      if (geo.kind !== 'segment') continue;
+      const mx = (geo.a.x + geo.b.x) / 2;
+      const my = (geo.a.y + geo.b.y) / 2;
+      const segLen = dist(geo.a, geo.b);
+      if (segLen < 28 / zoom) continue;
+      if (dist(center, { x: mx, y: my }) < 20 / zoom) {
+        const edx = (geo.b.x - geo.a.x) / segLen;
+        const edy = (geo.b.y - geo.a.y) / segLen;
+        // Must cross the segment (not trace along it)
+        if (Math.abs(sdx * edx + sdy * edy) < 0.78) {
+          const pA = allPts.find((p) => dist(p, geo.a) < 4);
+          const pB = allPts.find((p) => dist(p, geo.b) < 4);
+          if (pA && pB && pA.id !== pB.id) {
+            return { kind: 'midpoint', aId: pA.id, bId: pB.id };
+          }
+        }
+      }
     }
   }
 
@@ -170,6 +245,46 @@ export function classifySmartInk(
 
     if (aId && bId && aId !== bId) {
       return { kind: 'segment', aId, bId, start: first, end: last };
+    }
+
+    // Check Angle Bisector: ray starting from vertex aId going midway between 2 incident segments
+    if (aId && !bId) {
+      const vGeo = evaluatedGeo.get(aId);
+      if (vGeo?.kind === 'point') {
+        const allPts: { id: string; x: number; y: number }[] = [];
+        for (const [id, geo] of evaluatedGeo.entries()) {
+          if (geo.kind === 'point' && id !== aId) allPts.push({ id, x: geo.x, y: geo.y });
+        }
+        const neighbors: { id: string; ux: number; uy: number }[] = [];
+        for (const [, geo] of evaluatedGeo.entries()) {
+          if (geo.kind !== 'segment') continue;
+          let other: Point2D | null = null;
+          if (dist(geo.a, vGeo) < 4) other = geo.b;
+          else if (dist(geo.b, vGeo) < 4) other = geo.a;
+          if (!other) continue;
+          const nbPt = allPts.find((p) => dist(p, other!) < 4);
+          const L = dist(vGeo, other);
+          if (nbPt && L > 10 && !neighbors.some((n) => n.id === nbPt.id)) {
+            neighbors.push({ id: nbPt.id, ux: (other.x - vGeo.x) / L, uy: (other.y - vGeo.y) / L });
+          }
+        }
+        if (neighbors.length >= 2) {
+          const sdx = (last.x - first.x) / endDist;
+          const sdy = (last.y - first.y) / endDist;
+          for (let i = 0; i < neighbors.length; i++) {
+            for (let j = i + 1; j < neighbors.length; j++) {
+              const bx = neighbors[i].ux + neighbors[j].ux;
+              const by = neighbors[i].uy + neighbors[j].uy;
+              const bLen = Math.hypot(bx, by);
+              if (bLen < 0.05) continue;
+              const dot = (sdx * bx + sdy * by) / bLen;
+              if (dot > Math.cos((12 * Math.PI) / 180)) {
+                return { kind: 'angleBisector', vertexId: aId, bId: neighbors[i].id, cId: neighbors[j].id };
+              }
+            }
+          }
+        }
+      }
     }
 
     // Check angle against Active Reference Line (±8°)

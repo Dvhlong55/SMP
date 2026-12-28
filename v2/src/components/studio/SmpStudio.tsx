@@ -2242,6 +2242,53 @@ export default function SmpStudio() {
           showRevertChip(lbl ? `Điểm ${lbl}` : 'Điểm mới', [pid]);
           return;
         }
+        if (res.kind === 'midpoint') {
+          const lbl = smartInkAutoLabel ? nextPointLabel(doc.geoObjects) : '';
+          const midId = uid('mid');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: midId, kind: 'midpoint', aId: res.aId, bId: res.bId, label: lbl }],
+          }));
+          showRevertChip(lbl ? `Trung điểm ${lbl}` : 'Trung điểm', [midId]);
+          return;
+        }
+        if (res.kind === 'incircle') {
+          const icId = uid('ic');
+          const iId = uid('I');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: icId, kind: 'incircle', aId: res.aId, bId: res.bId, cId: res.cId },
+              { id: iId, kind: 'specialPoint', special: 'incenter', aId: res.aId, bId: res.bId, cId: res.cId, label: smartInkAutoLabel ? 'I' : '' },
+            ],
+          }));
+          showRevertChip('Nội tiếp (I)', [icId, iId]);
+          return;
+        }
+        if (res.kind === 'circleCenterPoint') {
+          const cId = uid('cir');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: cId, kind: 'circleCenterPoint', centerId: res.centerId, throughId: res.throughId }],
+          }));
+          showRevertChip('Đường tròn (tâm-điểm)', [cId]);
+          return;
+        }
+        if (res.kind === 'angleBisector') {
+          const iId = uid('bisPt');
+          const lId = uid('bis');
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: iId, kind: 'specialPoint', special: 'incenter', aId: res.vertexId, bId: res.bId, cId: res.cId, label: '' },
+              { id: lId, kind: 'line', aId: res.vertexId, bId: iId, dashed: false },
+            ],
+          }));
+          showRevertChip('Phân giác', [iId, lId]);
+          return;
+        }
         if (res.kind === 'circumcircle') {
           const ccId = uid('cc');
           const oId = uid('O');
