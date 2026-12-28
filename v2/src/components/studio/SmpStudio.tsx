@@ -350,6 +350,8 @@ export default function SmpStudio() {
   const [selectedGeoIds, setSelectedGeoIds] = useState<string[]>([]);
   const [geoPendingIds, setGeoPendingIds] = useState<string[]>([]);
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
+  const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
+  const [lassoMathIds, setLassoMathIds] = useState<string[]>([]);
   const [lassoPillPos, setLassoPillPos] = useState<Point2D | null>(null);
   const [isOcrLoading, setIsOcrLoading] = useState(false);
 
@@ -913,8 +915,13 @@ export default function SmpStudio() {
       renderInkStroke(ctx, stroke, isDark);
     }
 
-    // Lasso selection highlight box (covers BOTH ink strokes AND lassoed geometry points!)
-    if (lassoStrokeIds.length > 0 || (lassoPillPos && selectedGeoIds.length > 0)) {
+    // Lasso selection highlight box (covers Ink, Geometry, Diagrams, and LaTeX blocks!)
+    if (
+      lassoStrokeIds.length > 0 ||
+      lassoDiagramIds.length > 0 ||
+      lassoMathIds.length > 0 ||
+      (lassoPillPos && selectedGeoIds.length > 0)
+    ) {
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       if (lassoStrokeIds.length > 0) {
         const b = getStrokesBounds(doc.strokes.filter((s) => lassoStrokeIds.includes(s.id)));
@@ -925,6 +932,24 @@ export default function SmpStudio() {
         if (g?.kind === 'point') {
           minX = Math.min(minX, g.x - 14); minY = Math.min(minY, g.y - 14);
           maxX = Math.max(maxX, g.x + 14); maxY = Math.max(maxY, g.y + 14);
+        }
+      }
+      for (const did of lassoDiagramIds) {
+        const d = doc.diagrams.find((el) => el.id === did);
+        if (d) {
+          minX = Math.min(minX, Math.min(d.x, d.x + d.w));
+          minY = Math.min(minY, Math.min(d.y, d.y + d.h));
+          maxX = Math.max(maxX, Math.max(d.x, d.x + d.w));
+          maxY = Math.max(maxY, Math.max(d.y, d.y + d.h));
+        }
+      }
+      for (const mid of lassoMathIds) {
+        const m = doc.mathBlocks.find((mb) => mb.id === mid);
+        if (m) {
+          minX = Math.min(minX, m.x);
+          minY = Math.min(minY, m.y);
+          maxX = Math.max(maxX, m.x + 180);
+          maxY = Math.max(maxY, m.y + 52);
         }
       }
       if (Number.isFinite(minX)) {
@@ -954,7 +979,7 @@ export default function SmpStudio() {
     renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft, paperPreset]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, lassoDiagramIds, lassoMathIds, hideDraft, paperPreset]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -1671,6 +1696,9 @@ export default function SmpStudio() {
     if (tool === 'lasso') {
       lassoPolyRef.current = [worldPt];
       setLassoStrokeIds([]);
+      setSelectedGeoIds([]);
+      setLassoDiagramIds([]);
+      setLassoMathIds([]);
       setLassoPillPos(null);
       renderActiveLayer();
       return;
@@ -1986,7 +2014,7 @@ export default function SmpStudio() {
       dragStateRef.current = null;
     }
 
-    // Commit Lasso selection (selects BOTH ink strokes AND geometry points inside loop!)
+    // Commit Lasso selection (selects Ink strokes, Geometry, Diagrams, and LaTeX blocks inside loop!)
     if (tool === 'lasso' && lassoPolyRef.current.length > 2) {
       const poly = lassoPolyRef.current;
       const selectedIds = doc.strokes
@@ -1998,12 +2026,26 @@ export default function SmpStudio() {
           selectedGeo.push(id);
         }
       }
-      if (selectedGeo.length > 0) setSelectedGeoIds(selectedGeo);
-      const hitDiagram = doc.diagrams.find((d) => pointInPolygon({ x: d.x + d.w / 2, y: d.y + d.h / 2 }, poly));
-      if (hitDiagram) setSelectedDiagramId(hitDiagram.id);
+      const selectedDiagrams = doc.diagrams
+        .filter((d) =>
+          pointInPolygon({ x: d.x + d.w / 2, y: d.y + d.h / 2 }, poly) ||
+          pointInPolygon({ x: d.x, y: d.y }, poly)
+        )
+        .map((d) => d.id);
+      const selectedMaths = doc.mathBlocks
+        .filter((m) =>
+          pointInPolygon({ x: m.x + 70, y: m.y + 22 }, poly) ||
+          pointInPolygon({ x: m.x, y: m.y }, poly)
+        )
+        .map((m) => m.id);
+
+      setSelectedGeoIds(selectedGeo);
+      setLassoDiagramIds(selectedDiagrams);
+      setLassoMathIds(selectedMaths);
+      if (selectedDiagrams.length > 0) setSelectedDiagramId(selectedDiagrams[0]);
       lassoPolyRef.current = [];
       renderActiveLayer();
-      if (selectedIds.length > 0 || selectedGeo.length > 0) {
+      if (selectedIds.length > 0 || selectedGeo.length > 0 || selectedDiagrams.length > 0 || selectedMaths.length > 0) {
         setLassoStrokeIds(selectedIds);
         const rect = stageRef.current?.getBoundingClientRect();
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -2016,6 +2058,24 @@ export default function SmpStudio() {
           if (g?.kind === 'point') {
             minX = Math.min(minX, g.x - 16); minY = Math.min(minY, g.y - 16);
             maxX = Math.max(maxX, g.x + 16); maxY = Math.max(maxY, g.y + 16);
+          }
+        }
+        for (const did of selectedDiagrams) {
+          const d = doc.diagrams.find((el) => el.id === did);
+          if (d) {
+            minX = Math.min(minX, Math.min(d.x, d.x + d.w));
+            minY = Math.min(minY, Math.min(d.y, d.y + d.h));
+            maxX = Math.max(maxX, Math.max(d.x, d.x + d.w));
+            maxY = Math.max(maxY, Math.max(d.y, d.y + d.h));
+          }
+        }
+        for (const mid of selectedMaths) {
+          const m = doc.mathBlocks.find((mb) => mb.id === mid);
+          if (m) {
+            minX = Math.min(minX, m.x);
+            minY = Math.min(minY, m.y);
+            maxX = Math.max(maxX, m.x + 180);
+            maxY = Math.max(maxY, m.y + 52);
           }
         }
         if (Number.isFinite(minX) && rect) {
@@ -3184,10 +3244,10 @@ export default function SmpStudio() {
           ))}
         </div>
 
-        {/* Lasso Floating Action Pill (Ink + Geo → LaTeX-OCR + Color + Duplicate + Delete) */}
-        {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0) && lassoPillPos && (
+        {/* Lasso Floating Action Pill (Ink + Geo + Diagrams + LaTeX → OCR + Color + Duplicate + Delete) */}
+        {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0 || lassoDiagramIds.length > 0 || lassoMathIds.length > 0) && lassoPillPos && (
           <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y, flexWrap: 'wrap' }}>
-            <span>{lassoStrokeIds.length + selectedGeoIds.length} mục</span>
+            <span>{lassoStrokeIds.length + selectedGeoIds.length + lassoDiagramIds.length + lassoMathIds.length} mục</span>
             <button type="button" onClick={handleLassoToLatex} disabled={isOcrLoading}>
               {isOcrLoading ? 'Đang quét...' : '✦ LaTeX'}
             </button>
@@ -3235,10 +3295,12 @@ export default function SmpStudio() {
                 onClick={() => {
                   const strokeSet = new Set(lassoStrokeIds);
                   const geoSet = new Set(selectedGeoIds);
+                  const diagSet = new Set(lassoDiagramIds);
                   commitScene((prev) => ({
                     ...prev,
                     strokes: prev.strokes.map((s) => (strokeSet.has(s.id) ? { ...s, color: sw } : s)),
                     geoObjects: prev.geoObjects.map((g) => (geoSet.has(g.id) ? { ...g, color: sw } : g)),
+                    diagrams: prev.diagrams.map((d) => (diagSet.has(d.id) ? { ...d, strokeColor: sw } : d)),
                   }));
                 }}
               />
@@ -3249,13 +3311,19 @@ export default function SmpStudio() {
               onClick={() => {
                 const strokeSet = new Set(lassoStrokeIds);
                 const geoSet = new Set(selectedGeoIds);
+                const diagSet = new Set(lassoDiagramIds);
+                const mathSet = new Set(lassoMathIds);
                 commitScene((prev) => ({
                   ...prev,
                   strokes: prev.strokes.filter((s) => !strokeSet.has(s.id)),
                   geoObjects: prev.geoObjects.filter((g) => !geoSet.has(g.id)),
+                  diagrams: prev.diagrams.filter((d) => !diagSet.has(d.id)),
+                  mathBlocks: prev.mathBlocks.filter((m) => !mathSet.has(m.id)),
                 }));
                 setLassoStrokeIds([]);
                 setSelectedGeoIds([]);
+                setLassoDiagramIds([]);
+                setLassoMathIds([]);
                 setLassoPillPos(null);
               }}
             >
