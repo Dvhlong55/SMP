@@ -189,6 +189,118 @@ const SMP_MATH_AUTO_SNIPPETS: { t: string; r: string; back?: number; w: boolean 
   { t: '@O', r: '\\Omega', w: false },
 ];
 
+type PenPreset = {
+  id: string;
+  type: PenTool;
+  color: string;
+  size: number;
+  opacity: number;
+};
+
+const PEN_STORAGE_KEY = 'smp_studio_pens_v1';
+const MAX_PENS = 6;
+const DEFAULT_PENS: PenPreset[] = [
+  { id: 'pen-1', type: 'fountain', color: '#0F172A', size: 3.5, opacity: 1 },
+  { id: 'pen-2', type: 'ballpoint', color: '#B91C1C', size: 2.5, opacity: 1 },
+  { id: 'pen-3', type: 'highlighter', color: '#FACC15', size: 5, opacity: 0.35 },
+];
+
+function loadSavedPens(): PenPreset[] {
+  try {
+    if (typeof window === 'undefined') return DEFAULT_PENS;
+    const raw = localStorage.getItem(PEN_STORAGE_KEY);
+    if (!raw) return DEFAULT_PENS;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0 && parsed.length <= MAX_PENS) {
+      return parsed.filter(
+        (p: PenPreset) =>
+          p &&
+          typeof p.id === 'string' &&
+          (p.type === 'fountain' || p.type === 'ballpoint' || p.type === 'highlighter') &&
+          typeof p.color === 'string' &&
+          typeof p.size === 'number' &&
+          typeof p.opacity === 'number'
+      );
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_PENS;
+}
+
+const PEN_TYPE_META: Record<PenTool, string> = {
+  fountain: 'Bút máy',
+  ballpoint: 'Bút bi',
+  highlighter: 'Dạ quang',
+};
+
+const PenStrokePreview: React.FC<{ pen: PenPreset; width?: number; height?: number }> = ({
+  pen,
+  width = 188,
+  height = 48,
+}) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = width * dpr;
+    c.height = height * dpr;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const padX = 16;
+    const midY = height / 2;
+    const amp = pen.type === 'highlighter' ? height * 0.14 : height * 0.24;
+    const steps = 28;
+    const pts = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps;
+      const x = padX + t * (width - padX * 2);
+      const y = midY - Math.sin(t * Math.PI * 2) * amp;
+      const pressure =
+        pen.type === 'fountain'
+          ? 0.2 + 0.78 * Math.pow(Math.sin(t * Math.PI), 0.7)
+          : pen.type === 'highlighter'
+            ? 0.85
+            : 0.52 + 0.18 * Math.sin(t * Math.PI);
+      return { x, y, pressure, t: i * 8 };
+    });
+
+    renderInkStroke(
+      ctx,
+      {
+        id: '__preview__',
+        tool: pen.type,
+        color: pen.color,
+        size: pen.type === 'highlighter' ? Math.min(7, pen.size) : pen.size,
+        opacity: pen.opacity,
+        points: pts,
+      },
+      false
+    );
+  }, [pen.type, pen.color, pen.size, pen.opacity, width, height]);
+
+  return (
+    <div
+      style={{
+        width: '100%',
+        height,
+        borderRadius: 10,
+        background: 'rgba(15, 23, 42, 0.04)',
+        border: '1px solid rgba(15, 23, 42, 0.06)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+      }}
+    >
+      <canvas ref={canvasRef} style={{ width, height, display: 'block' }} />
+    </div>
+  );
+};
+
 const MathBlockCard: React.FC<{
   block: MathBlock;
   selected: boolean;
@@ -412,9 +524,77 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
 
-  // Ink / Diagram styling (SMP Academic Editorial default: Deep Navy #0F172A)
-  const [color, setColor] = useState('#0F172A');
-  const [strokeSize, setStrokeSize] = useState(4);
+  // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
+  const [pens, setPens] = useState<PenPreset[]>(loadSavedPens);
+  const [activePenId, setActivePenId] = useState<string>(() => {
+    const initial = loadSavedPens();
+    return initial[0]?.id || 'pen-1';
+  });
+  const activePen = useMemo(
+    () => pens.find((p) => p.id === activePenId) || pens[0] || DEFAULT_PENS[0],
+    [pens, activePenId]
+  );
+
+  // Ink / Diagram styling synced with the active personal pen
+  const [color, setColor] = useState<string>(() => loadSavedPens()[0]?.color || '#0F172A');
+  const [strokeSize, setStrokeSize] = useState<number>(() => loadSavedPens()[0]?.size || 3.5);
+  const [inkOpacity, setInkOpacity] = useState<number>(() => loadSavedPens()[0]?.opacity ?? 1);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PEN_STORAGE_KEY, JSON.stringify(pens));
+    } catch {
+      // ignore storage errors
+    }
+  }, [pens]);
+
+  const selectPen = useCallback((pen: PenPreset) => {
+    setActivePenId(pen.id);
+    setTool(pen.type);
+    setColor(pen.color);
+    setStrokeSize(pen.size);
+    setInkOpacity(pen.opacity);
+  }, []);
+
+  const updateActivePen = useCallback((patch: Partial<PenPreset>) => {
+    setPens((prev) =>
+      prev.map((p) => (p.id === activePenId ? { ...p, ...patch } : p))
+    );
+    if (patch.type !== undefined) setTool(patch.type);
+    if (patch.color !== undefined) setColor(patch.color);
+    if (patch.size !== undefined) setStrokeSize(patch.size);
+    if (patch.opacity !== undefined) setInkOpacity(patch.opacity);
+  }, [activePenId]);
+
+  const duplicateActivePen = useCallback(() => {
+    if (pens.length >= MAX_PENS) return;
+    const base = activePen;
+    const cloneId = `pen-${Date.now().toString(36)}`;
+    const clone: PenPreset = { ...base, id: cloneId };
+    setPens((prev) => [...prev, clone]);
+    setActivePenId(cloneId);
+    setTool(clone.type);
+    setColor(clone.color);
+    setStrokeSize(clone.size);
+    setInkOpacity(clone.opacity);
+    setDiFlyout(`pen-${cloneId}`);
+  }, [pens.length, activePen]);
+
+  const deletePen = useCallback((penId: string) => {
+    setPens((prev) => {
+      if (prev.length <= 1) return prev;
+      const next = prev.filter((p) => p.id !== penId);
+      if (activePenId === penId && next[0]) {
+        setActivePenId(next[0].id);
+        setTool(next[0].type);
+        setColor(next[0].color);
+        setStrokeSize(next[0].size);
+        setInkOpacity(next[0].opacity);
+      }
+      return next;
+    });
+    setDiFlyout(null);
+  }, [activePenId]);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
   const [smartInkOn, setSmartInkOn] = useState(false);
@@ -494,7 +674,7 @@ export default function SmpStudio() {
     const islandRect = island.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
     setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 40) / 2);
-  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos]);
+  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos, activePenId, pens.length]);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
@@ -1952,7 +2132,7 @@ export default function SmpStudio() {
         tool: tool as PenTool,
         color,
         size: strokeSize,
-        opacity: tool === 'highlighter' ? 0.36 : 1,
+        opacity: tool === 'highlighter' ? Math.min(0.65, inkOpacity) : inkOpacity,
         points: [pt],
       };
       renderActiveLayer();
@@ -4867,90 +5047,233 @@ export default function SmpStudio() {
               </button>
               <span className="studio-di-divider" />
 
-              {/* Context-Sensitive Real Tools */}
+              {/* Context-Sensitive Personal Pen Case */}
               {modeTab === 'ink' && (
                 <>
-                  {([
-                    { id: 'fountain', title: 'Bút máy', icon: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' },
-                    { id: 'ballpoint', title: 'Bút bi', icon: 'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' },
-                    { id: 'highlighter', title: 'Dạ quang', icon: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4' },
-                  ] as const).map((pen) => (
-                    <div
-                      key={pen.id}
-                      className="studio-di-anchor"
-                    >
-                      <button
-                        type="button"
-                        data-di-active={tool === pen.id ? '1' : undefined}
-                        className={`studio-btn studio-icon-btn ${tool === pen.id ? 'active' : ''}`}
-                        title={`${pen.title} (bấm lần 1 để chọn · bấm lại để tùy chỉnh nét & màu)`}
-                        onClick={() => {
-                          if (tool === pen.id) {
-                            setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
-                          } else {
-                            setTool(pen.id);
-                            setDiFlyout((f) => (f?.startsWith('pen-') ? `pen-${pen.id}` : null));
-                          }
-                        }}
-                      >
-                        {pen.id === 'fountain' && (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 19l7-7 3 3-7 7-3-3z" />
-                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-                            <path d="M2 2l7.586 7.586" stroke={color} strokeWidth="2.2" />
-                            <circle cx="11" cy="11" r="2" fill={color} stroke={tool === pen.id ? '#fff' : color} strokeWidth="1" />
-                          </svg>
-                        )}
-                        {pen.id === 'ballpoint' && (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                            <path d="M3.5 16.5L7.5 20.5L2 22Z" fill={color} stroke={color} strokeWidth="1" />
-                          </svg>
-                        )}
-                        {pen.id === 'highlighter' && (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
-                            <path d="m9 11-6 6v3h9l3-3" fill={color} fillOpacity="0.85" stroke={tool === pen.id ? '#fff' : color} strokeWidth="1.4" />
-                          </svg>
-                        )}
-                      </button>
-                      {diFlyout === `pen-${pen.id}` && (
-                        <div className="studio-di-flyout" style={{ minWidth: 184, gap: 8, padding: 10 }} onClick={(e) => e.stopPropagation()}>
-                          <div style={{ fontWeight: 700, fontSize: '0.74rem', opacity: 0.78 }}>{pen.title}</div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
-                            {(pen.id === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
-                              <button key={sw} type="button" onClick={() => setColor(sw)} style={{ width: 22, height: 22, borderRadius: '50%', background: sw, border: color === sw ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.2)', cursor: 'pointer', padding: 0, boxShadow: color === sw ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none' }} />
-                            ))}
-                          </div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            <input type="range" className="mac-slider" min={1} max={14} value={strokeSize} onChange={(e) => setStrokeSize(Number(e.target.value))} />
-                            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 6px', pointerEvents: 'none' }}>
-                              {[0, 1, 2, 3, 4].map((t) => (
-                                <span key={t} style={{ width: 1, height: 5, background: 'rgba(128,128,128,0.4)' }} />
+                  {pens.map((pen) => {
+                    const isSelectedPen =
+                      (tool === 'fountain' || tool === 'ballpoint' || tool === 'highlighter') &&
+                      activePenId === pen.id;
+                    const barThickness = Math.max(2, Math.min(5, Math.round(pen.size * 0.42)));
+                    return (
+                      <div key={pen.id} className="studio-di-anchor">
+                        <button
+                          type="button"
+                          data-di-active={isSelectedPen ? '1' : undefined}
+                          className={`studio-btn studio-icon-btn ${isSelectedPen ? 'active' : ''}`}
+                          style={{ flexDirection: 'column', gap: 1, padding: 0 }}
+                          title={`${PEN_TYPE_META[pen.type]} (bấm lần 1 để chọn · bấm lại để chỉnh nét & màu)`}
+                          onClick={() => {
+                            if (isSelectedPen) {
+                              setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
+                            } else {
+                              selectPen(pen);
+                              setDiFlyout((f) => (f?.startsWith('pen-') ? `pen-${pen.id}` : null));
+                            }
+                          }}
+                        >
+                          {pen.type === 'fountain' && (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                              <path d="M2 2l7.586 7.586" stroke={pen.color} strokeWidth="2.2" />
+                              <circle cx="11" cy="11" r="2" fill={pen.color} stroke={isSelectedPen ? '#fff' : pen.color} strokeWidth="1" />
+                            </svg>
+                          )}
+                          {pen.type === 'ballpoint' && (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                              <path d="M3.5 16.5L7.5 20.5L2 22Z" fill={pen.color} stroke={pen.color} strokeWidth="1" />
+                            </svg>
+                          )}
+                          {pen.type === 'highlighter' && (
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+                              <path d="m9 11-6 6v3h9l3-3" fill={pen.color} fillOpacity="0.85" stroke={isSelectedPen ? '#fff' : pen.color} strokeWidth="1.4" />
+                            </svg>
+                          )}
+                          <span
+                            style={{
+                              width: 16,
+                              height: barThickness,
+                              borderRadius: 99,
+                              background: pen.color,
+                              opacity: Math.max(0.45, pen.opacity),
+                              border: pen.color.toUpperCase() === '#FFFFFF' ? '0.5px solid rgba(15,23,42,0.35)' : 'none',
+                              boxShadow: isSelectedPen ? '0 0 0 1px rgba(255,255,255,0.6)' : 'none',
+                              pointerEvents: 'none',
+                            }}
+                          />
+                        </button>
+
+                        {diFlyout === `pen-${pen.id}` && (
+                          <div className="studio-di-flyout" style={{ width: 212, gap: 9, padding: 11 }} onClick={(e) => e.stopPropagation()}>
+                            {/* 1. Live stroke curve rendered by inkEngine.ts */}
+                            <PenStrokePreview pen={pen} width={188} height={48} />
+
+                            {/* 2. Pen type selector with mini sample strokes */}
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 5 }}>
+                              {(['fountain', 'ballpoint', 'highlighter'] as PenTool[]).map((pt) => {
+                                const on = pen.type === pt;
+                                return (
+                                  <button
+                                    key={pt}
+                                    type="button"
+                                    title={PEN_TYPE_META[pt]}
+                                    onClick={() => {
+                                      const patch: Partial<PenPreset> = { type: pt };
+                                      if (pt === 'highlighter') {
+                                        if (pen.opacity > 0.65) patch.opacity = 0.35;
+                                        if (!HIGHLIGHT_SWATCHES.includes(pen.color)) patch.color = '#FACC15';
+                                      } else if (pen.type === 'highlighter') {
+                                        patch.opacity = 1;
+                                        if (HIGHLIGHT_SWATCHES.includes(pen.color) && !INK_SWATCHES.includes(pen.color)) {
+                                          patch.color = '#0F172A';
+                                        }
+                                      }
+                                      updateActivePen(patch);
+                                    }}
+                                    style={{
+                                      height: 30,
+                                      borderRadius: 8,
+                                      border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.1)',
+                                      background: on ? 'rgba(0,158,179,0.1)' : 'rgba(255,255,255,0.6)',
+                                      cursor: 'pointer',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      padding: '0 4px',
+                                    }}
+                                  >
+                                    {pt === 'fountain' && (
+                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+                                        <path d="M2 10 C9 1, 22 14, 32 4" stroke={on ? '#009eb3' : '#334155'} strokeWidth="2.8" strokeLinecap="round" />
+                                      </svg>
+                                    )}
+                                    {pt === 'ballpoint' && (
+                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+                                        <path d="M2 10 C9 2, 22 13, 32 4" stroke={on ? '#009eb3' : '#334155'} strokeWidth="1.5" strokeLinecap="round" />
+                                      </svg>
+                                    )}
+                                    {pt === 'highlighter' && (
+                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+                                        <path d="M3 7 L31 7" stroke={on ? '#009eb3' : '#334155'} strokeOpacity="0.45" strokeWidth="7" strokeLinecap="square" />
+                                      </svg>
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {/* 3. Size & Opacity sliders */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                <span style={{ fontSize: '0.68rem', opacity: 0.72, width: 42 }}>Độ dày</span>
+                                <input
+                                  type="range"
+                                  className="mac-slider"
+                                  min={1}
+                                  max={14}
+                                  step={0.5}
+                                  value={pen.size}
+                                  onChange={(e) => updateActivePen({ size: Number(e.target.value) })}
+                                  style={{ flex: 1 }}
+                                />
+                              </div>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                <span style={{ fontSize: '0.68rem', opacity: 0.72, width: 42 }}>Độ đậm</span>
+                                <input
+                                  type="range"
+                                  className="mac-slider"
+                                  min={0.15}
+                                  max={1}
+                                  step={0.05}
+                                  value={pen.opacity}
+                                  onChange={(e) => updateActivePen({ opacity: Number(e.target.value) })}
+                                  style={{ flex: 1 }}
+                                />
+                              </div>
+                            </div>
+
+                            {/* 4. Color swatches */}
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
+                              {(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => (
+                                <button
+                                  key={sw}
+                                  type="button"
+                                  onClick={() => updateActivePen({ color: sw })}
+                                  style={{
+                                    width: 22,
+                                    height: 22,
+                                    borderRadius: '50%',
+                                    background: sw,
+                                    border: pen.color === sw ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.2)',
+                                    cursor: 'pointer',
+                                    padding: 0,
+                                    boxShadow: pen.color === sw ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none',
+                                  }}
+                                />
                               ))}
                             </div>
-                          </div>
-                          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                            <div className="mac-segmented">
-                              <button type="button" className={`mac-seg-btn ${activeLayer === 'clean' ? 'on' : ''}`} onClick={() => setActiveLayer('clean')}>Chính</button>
-                              <button type="button" className={`mac-seg-btn ${activeLayer === 'draft' ? 'on' : ''}`} onClick={() => setActiveLayer('draft')}>Nháp</button>
+
+                            {/* 5. Layer switch + Hide draft + Delete pen */}
+                            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                              <div className="mac-segmented">
+                                <button type="button" className={`mac-seg-btn ${activeLayer === 'clean' ? 'on' : ''}`} onClick={() => setActiveLayer('clean')}>Chính</button>
+                                <button type="button" className={`mac-seg-btn ${activeLayer === 'draft' ? 'on' : ''}`} onClick={() => setActiveLayer('draft')}>Nháp</button>
+                              </div>
+                              <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
+                                <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
+                              </button>
+                              {pens.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="studio-btn studio-icon-btn studio-math-close"
+                                  style={{ width: 24, height: 24, marginLeft: 'auto' }}
+                                  title="Xóa cây bút này"
+                                  onClick={() => deletePen(pen.id)}
+                                >
+                                  <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
+                                </button>
+                              )}
                             </div>
-                            <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
-                              <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
-                            </button>
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                        )}
+                      </div>
+                    );
+                  })}
+
+                  {/* + Button to duplicate active pen (up to 6 pens) */}
+                  {pens.length < MAX_PENS && (
+                    <button
+                      type="button"
+                      className="studio-btn studio-icon-btn"
+                      title="Thêm bút mới (nhân bản cây đang chọn)"
+                      onClick={duplicateActivePen}
+                      style={{ color: '#475569' }}
+                    >
+                      <Icon d="M12 5v14M5 12h14" size={15} />
+                    </button>
+                  )}
+
+                  {/* Smart Ink toggle: outlined pill so it never looks like a second active pen */}
                   <button
                     type="button"
-                    className={`studio-btn studio-icon-btn ${smartInkOn ? 'active' : ''}`}
+                    className="studio-btn studio-icon-btn"
                     title="Smart Ink — Tự nhận diện Điểm, Đường tròn ngoại tiếp, //, ⊥"
                     onClick={() => {
                       setSmartInkOn((v) => !v);
                       notify(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink');
                     }}
+                    style={
+                      smartInkOn
+                        ? {
+                            border: '1.5px solid #009eb3',
+                            background: 'rgba(0, 158, 179, 0.08)',
+                            boxShadow: 'none',
+                          }
+                        : undefined
+                    }
                   >
                     <img
                       src="/assets/smp-mark.png"
@@ -4959,7 +5282,7 @@ export default function SmpStudio() {
                         width: 19,
                         height: 19,
                         objectFit: 'contain',
-                        filter: smartInkOn ? 'brightness(0) invert(1)' : 'none',
+                        filter: smartInkOn ? 'none' : 'grayscale(1) opacity(0.75)',
                         pointerEvents: 'none',
                       }}
                     />
