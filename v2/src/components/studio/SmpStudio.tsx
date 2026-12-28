@@ -736,6 +736,34 @@ export default function SmpStudio() {
     });
     setDiFlyout(null);
   }, [activePenId]);
+
+  const [dragPenId, setDragPenId] = useState<string | null>(null);
+  const [dragOverPenId, setDragOverPenId] = useState<string | null>(null);
+
+  const reorderPens = useCallback((fromId: string, toId: string) => {
+    if (fromId === toId) return;
+    setPens((prev) => {
+      const fromIdx = prev.findIndex((p) => p.id === fromId);
+      const toIdx = prev.findIndex((p) => p.id === toId);
+      if (fromIdx < 0 || toIdx < 0) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      return next;
+    });
+  }, []);
+
+  const movePen = useCallback((penId: string, dir: -1 | 1) => {
+    setPens((prev) => {
+      const idx = prev.findIndex((p) => p.id === penId);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(idx, 1);
+      next.splice(target, 0, moved);
+      return next;
+    });
+  }, []);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
   const [smartInkOn, setSmartInkOn] = useState(false);
@@ -815,7 +843,7 @@ export default function SmpStudio() {
     const islandRect = island.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
     setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 40) / 2);
-  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos, activePenId, pens.length]);
+  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos, activePenId, pens]);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
@@ -5270,19 +5298,53 @@ export default function SmpStudio() {
               {/* Context-Sensitive Personal Pen Case */}
               {modeTab === 'ink' && (
                 <>
-                  {pens.map((pen) => {
+                  {pens.map((pen, penIdx) => {
                     const isSelectedPen =
                       (tool === 'fountain' || tool === 'ballpoint' || tool === 'highlighter') &&
                       activePenId === pen.id;
                     const barThickness = Math.max(2, Math.min(5, Math.round(pen.size * 0.42)));
+                    const isDropTarget = dragOverPenId === pen.id && dragPenId && dragPenId !== pen.id;
                     return (
-                      <div key={pen.id} className="studio-di-anchor">
+                      <div
+                        key={pen.id}
+                        className="studio-di-anchor"
+                        draggable
+                        onDragStart={(e) => {
+                          setDragPenId(pen.id);
+                          e.dataTransfer.effectAllowed = 'move';
+                          e.dataTransfer.setData('text/smp-pen-id', pen.id);
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          if (dragPenId && dragPenId !== pen.id) setDragOverPenId(pen.id);
+                        }}
+                        onDragLeave={() => {
+                          if (dragOverPenId === pen.id) setDragOverPenId(null);
+                        }}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const fromId = e.dataTransfer.getData('text/smp-pen-id') || dragPenId;
+                          if (fromId) reorderPens(fromId, pen.id);
+                          setDragPenId(null);
+                          setDragOverPenId(null);
+                        }}
+                        onDragEnd={() => {
+                          setDragPenId(null);
+                          setDragOverPenId(null);
+                        }}
+                        style={{
+                          opacity: dragPenId === pen.id ? 0.45 : 1,
+                          boxShadow: isDropTarget ? '0 -2.5px 0 0 #009eb3' : 'none',
+                          borderRadius: 999,
+                          transition: 'opacity 0.15s ease, box-shadow 0.12s ease',
+                        }}
+                      >
                         <button
                           type="button"
                           data-di-active={isSelectedPen ? '1' : undefined}
                           className={`studio-btn studio-icon-btn ${isSelectedPen ? 'active' : ''}`}
                           style={{ flexDirection: 'column', gap: 1, padding: 0 }}
-                          title={`${PEN_TYPE_META[pen.type]} (bấm lần 1 để chọn · bấm lại để chỉnh nét & màu)`}
+                          title={`${PEN_TYPE_META[pen.type]} (kéo để đổi vị trí · bấm lại để chỉnh nét & màu)`}
                           onClick={() => {
                             if (isSelectedPen) {
                               setDiFlyout((f) => (f === `pen-${pen.id}` ? null : `pen-${pen.id}`));
@@ -5333,20 +5395,44 @@ export default function SmpStudio() {
 
                         {diFlyout === `pen-${pen.id}` && (
                           <div className="studio-di-flyout" style={{ width: 214, gap: 9, padding: 11 }} onClick={(e) => e.stopPropagation()}>
-                            {/* 0. Header with pen name + isolated Delete button on top-right */}
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1px' }}>
+                            {/* 0. Header with pen name + Up/Down reorder arrows + isolated Delete button */}
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1px', gap: 4 }}>
                               <span style={{ fontWeight: 700, fontSize: '0.73rem', opacity: 0.78 }}>{PEN_TYPE_META[pen.type]}</span>
-                              {pens.length > 1 && (
-                                <button
-                                  type="button"
-                                  className="studio-btn studio-icon-btn studio-math-close"
-                                  style={{ width: 22, height: 22, minWidth: 22 }}
-                                  title="Xóa cây bút này"
-                                  onClick={() => deletePen(pen.id)}
-                                >
-                                  <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
-                                </button>
-                              )}
+                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                                {pens.length > 1 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="studio-btn studio-icon-btn"
+                                      style={{ width: 22, height: 22, minWidth: 22, opacity: penIdx === 0 ? 0.3 : 0.8 }}
+                                      disabled={penIdx === 0}
+                                      title="Đẩy cây bút lên"
+                                      onClick={() => movePen(pen.id, -1)}
+                                    >
+                                      <Icon d="M18 15l-6-6-6 6" size={12} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="studio-btn studio-icon-btn"
+                                      style={{ width: 22, height: 22, minWidth: 22, opacity: penIdx === pens.length - 1 ? 0.3 : 0.8 }}
+                                      disabled={penIdx === pens.length - 1}
+                                      title="Đẩy cây bút xuống"
+                                      onClick={() => movePen(pen.id, 1)}
+                                    >
+                                      <Icon d="M6 9l6 6 6-6" size={12} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="studio-btn studio-icon-btn studio-math-close"
+                                      style={{ width: 22, height: 22, minWidth: 22, marginLeft: 3 }}
+                                      title="Xóa cây bút này"
+                                      onClick={() => deletePen(pen.id)}
+                                    >
+                                      <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
+                                    </button>
+                                  </>
+                                )}
+                              </div>
                             </div>
 
                             {/* 1. Live stroke curve rendered by inkEngine.ts */}
