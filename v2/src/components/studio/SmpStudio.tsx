@@ -304,6 +304,45 @@ const MathBlockCard: React.FC<{
   );
 };
 
+const MacSelect: React.FC<{
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (val: string) => void;
+}> = ({ value, options, onChange }) => {
+  const [open, setOpen] = useState(false);
+  const cur = options.find((o) => o.value === value)?.label || value;
+  return (
+    <div style={{ position: 'relative' }}>
+      <button
+        type="button"
+        className="mac-select-trigger"
+        onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
+      >
+        <span>{cur}</span>
+        <span style={{ fontSize: 10, opacity: 0.6 }}>▾</span>
+      </button>
+      {open && (
+        <div
+          className="studio-popover mac-select-menu"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {options.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              className={`mac-select-item ${opt.value === value ? 'on' : ''}`}
+              onClick={() => { onChange(opt.value); setOpen(false); }}
+            >
+              <span style={{ width: 12, textAlign: 'center', fontSize: 11 }}>{opt.value === value ? '✓' : ''}</span>
+              <span>{opt.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
 // ========================================================
 //   MAIN SMP STUDIO COMPONENT
 // ========================================================
@@ -4239,36 +4278,42 @@ export default function SmpStudio() {
         <div className="studio-settings-popover" role="dialog" aria-label="Cài đặt SMP Studio">
           <div className="studio-set-row">
             <span>Khổ giấy</span>
-            <select
+            <MacSelect
               value={doc.pageMode}
-              onChange={(e) => setDoc((prev) => ({ ...prev, pageMode: e.target.value as PageMode }))}
-            >
-              <option value="a4">A4</option>
-              <option value="infinite">Vô hạn</option>
-              <option value="beamer">Beamer 16:9</option>
-            </select>
+              options={[
+                { value: 'a4', label: 'A4' },
+                { value: 'infinite', label: 'Vô hạn' },
+                { value: 'beamer', label: 'Beamer 16:9' },
+              ]}
+              onChange={(v) => setDoc((prev) => ({ ...prev, pageMode: v as PageMode }))}
+            />
           </div>
           <div className="studio-set-row">
             <span>Nền giấy</span>
-            <select
+            <MacSelect
               value={doc.paperStyle}
-              onChange={(e) => setDoc((prev) => ({ ...prev, paperStyle: e.target.value as PaperStyle }))}
-            >
-              <option value="dot">Chấm bi</option>
-              <option value="grid">Ô ly</option>
-              <option value="ruled">Kẻ ngang</option>
-              <option value="oxy">Hệ trục Oxy</option>
-              <option value="blank">Giấy trắng</option>
-            </select>
+              options={[
+                { value: 'dot', label: 'Chấm bi' },
+                { value: 'grid', label: 'Ô ly' },
+                { value: 'ruled', label: 'Kẻ ngang' },
+                { value: 'oxy', label: 'Hệ trục Oxy' },
+                { value: 'blank', label: 'Giấy trắng' },
+              ]}
+              onChange={(v) => setDoc((prev) => ({ ...prev, paperStyle: v as PaperStyle }))}
+            />
           </div>
           <div className="studio-set-row">
             <span>Màu giấy</span>
-            <select value={paperPreset} onChange={(e) => setPaperPreset(e.target.value as 'cream' | 'white' | 'chalk' | 'navy')}>
-              <option value="cream">Warm Cream</option>
-              <option value="white">Trắng tinh</option>
-              <option value="chalk">Bảng đen</option>
-              <option value="navy">Midnight Navy</option>
-            </select>
+            <MacSelect
+              value={paperPreset}
+              options={[
+                { value: 'white', label: 'Trắng tinh' },
+                { value: 'cream', label: 'Warm Cream' },
+                { value: 'chalk', label: 'Bảng đen' },
+                { value: 'navy', label: 'Midnight Navy' },
+              ]}
+              onChange={(v) => setPaperPreset(v as 'cream' | 'white' | 'chalk' | 'navy')}
+            />
           </div>
           <div className="studio-set-sep" />
           <div className="studio-set-row">
