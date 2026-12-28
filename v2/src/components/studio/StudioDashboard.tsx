@@ -14,6 +14,8 @@ interface StudioDashboardProps {
   onImportPdf: () => void;
   onDeleteNotebook: (id: string) => void;
   onRenameNotebook: (id: string, nextTitle: string) => void;
+  onShareNotebook?: (id: string) => void;
+  onExportNotebookPdf?: (id: string) => void;
   onCreateFolder: (name: string) => void;
   onRenameFolder: (oldName: string, newName: string) => void;
   onDeleteFolder: (name: string) => void;
@@ -124,6 +126,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onImportPdf,
   onDeleteNotebook,
   onRenameNotebook,
+  onShareNotebook,
+  onExportNotebookPdf,
   onCreateFolder,
   onRenameFolder,
   onDeleteFolder,
@@ -140,6 +144,21 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const [searchOpen, setSearchOpen] = useState(false);
   const [showGlobalSettings, setShowGlobalSettings] = useState(false);
   const [showCreateMenu, setShowCreateMenu] = useState(false);
+  const [nbColors, setNbColors] = useState<Record<string, string>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_nb_colors_v1');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+  const saveNbColor = (nbId: string, hex: string) => {
+    setNbColors((prev) => {
+      const next = { ...prev, [nbId]: hex };
+      try { localStorage.setItem('smp_studio_nb_colors_v1', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth > 768 : true
   );
@@ -161,16 +180,19 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase().replace(/^#/, '');
     return notebooks.filter((nb) => {
-      if (selectedFolder === 'UNFILED' && nb.folder) return false;
-      if (selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' && (nb.folder || '') !== selectedFolder) return false;
+      const nf = nb.folder || '';
+      if (selectedFolder === 'UNFILED' && nf) return false;
+      if (selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' && nf !== selectedFolder && !nf.startsWith(selectedFolder + '/')) return false;
       if (!q) return true;
       return (
         nb.title.toLowerCase().includes(q) ||
-        (nb.folder || '').toLowerCase().includes(q) ||
+        nf.toLowerCase().includes(q) ||
         (nb.tags || []).some((t) => t.toLowerCase().includes(q))
       );
     });
   }, [notebooks, selectedFolder, search]);
+
+  const sortedFolders = useMemo(() => [...folders].sort((a, b) => a.localeCompare(b, 'vi')), [folders]);
 
   return (
     <div
@@ -311,8 +333,11 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem', flex: 1 }}>
-          {folders.map((f) => {
-            const cnt = notebooks.filter((n) => (n.folder || '') === f).length;
+          {sortedFolders.map((f) => {
+            const parts = f.split('/');
+            const depth = Math.max(0, parts.length - 1);
+            const displayName = parts[parts.length - 1];
+            const cnt = notebooks.filter((n) => (n.folder || '') === f || (n.folder || '').startsWith(f + '/')).length;
             const isMenuOpen = openMenu?.kind === 'folder' && openMenu.id === f;
             return (
               <div key={f} style={{ position: 'relative' }}>
@@ -325,7 +350,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
-                    padding: '7px 8px 7px 10px',
+                    padding: `7px 8px 7px ${10 + depth * 16}px`,
                     borderRadius: 10,
                     background: selectedFolder === f ? 'rgba(0, 158, 179, 0.12)' : 'transparent',
                     color: selectedFolder === f ? '#009eb3' : '#334155',
@@ -333,8 +358,9 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     cursor: 'pointer',
                   }}
                 >
+                  {depth > 0 && <span style={{ width: 6, height: 1, background: 'rgba(148,163,184,0.6)', flexShrink: 0 }} />}
                   <FolderIcon color={folderColors[f]} />
-                  <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f}</span>
+                  <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
                   <span style={{ opacity: 0.6, fontSize: '0.72rem' }}>{cnt}</span>
                   <button
                     type="button"
@@ -397,16 +423,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       type="button"
                       onClick={() => {
                         setOpenMenu(null);
-                        const name = prompt('Tên thư mục mới:');
-                        if (name && name.trim()) onCreateFolder(name.trim());
+                        const name = prompt(`Tên thư mục con trong "${displayName}":`);
+                        if (name && name.trim()) onCreateFolder(`${f}/${name.trim()}`);
                       }}
                       style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
-                      <span>Tạo thư mục</span>
+                      <span>Tạo thư mục con</span>
                     </button>
                     <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 9px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 8px', flexWrap: 'wrap' }}>
                       {FOLDER_SWATCHES.map((sw) => (
                         <button
                           key={sw}
@@ -414,8 +440,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           title="Đổi màu thư mục"
                           onClick={() => onChangeFolderColor(f, sw)}
                           style={{
-                            width: 15,
-                            height: 15,
+                            width: 16,
+                            height: 16,
                             borderRadius: '50%',
                             border: folderColors[f] === sw ? '2px solid #009eb3' : '1px solid rgba(15,23,42,0.18)',
                             background: sw,
@@ -424,6 +450,30 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           }}
                         />
                       ))}
+                      <label
+                        title="Tự chọn màu khác"
+                        style={{
+                          position: 'relative',
+                          width: 16,
+                          height: 16,
+                          borderRadius: '50%',
+                          background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)',
+                          padding: 1.5,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxSizing: 'border-box',
+                        }}
+                      >
+                        <span style={{ width: '100%', height: '100%', borderRadius: '50%', background: '#fff', color: '#0f172a', fontSize: 10, fontWeight: 700, lineHeight: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>+</span>
+                        <input
+                          type="color"
+                          value={/^#[0-9a-f]{6}$/i.test(folderColors[f] || '') ? folderColors[f] : '#009eb3'}
+                          onChange={(e) => onChangeFolderColor(f, e.target.value)}
+                          style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer', border: 'none', padding: 0 }}
+                        />
+                      </label>
                     </div>
                     <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <button
@@ -623,7 +673,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         <div className="smp-dash-grid">
           {filtered.map((nb) => {
             const isDocMenu = openMenu?.kind === 'doc' && openMenu.id === nb.id;
-            const cover = getCoverTheme(nb.id || nb.title);
+            const customCoverColor = nbColors[nb.id];
+            const baseCover = getCoverTheme(nb.id || nb.title);
+            const cover = customCoverColor
+              ? {
+                  bg: customCoverColor,
+                  brand: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff' ? '#009eb3' : customCoverColor,
+                  pattern: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff' ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.22)',
+                  light: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff',
+                }
+              : baseCover;
             return (
               <div
                 key={nb.id}
@@ -704,19 +763,15 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
                 {isDocMenu && (
                   <div
+                    className="studio-popover"
                     onClick={(e) => e.stopPropagation()}
                     style={{
                       position: 'absolute',
                       right: 8,
                       bottom: 40,
-                      minWidth: 140,
-                      background: 'rgba(255,255,255,0.96)',
-                      backdropFilter: 'blur(24px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-                      border: '1px solid rgba(15,23,42,0.1)',
-                      borderRadius: 12,
-                      padding: 4,
-                      boxShadow: '0 12px 30px rgba(15,23,42,0.16)',
+                      minWidth: 192,
+                      borderRadius: 14,
+                      padding: 6,
                       zIndex: 50,
                       display: 'flex',
                       flexDirection: 'column',
@@ -726,6 +781,77 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                   >
                     <button
                       type="button"
+                      className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
+                      onClick={() => {
+                        setOpenMenu(null);
+                        onExportNotebookPdf?.(nb.id);
+                      }}
+                    >
+                      <MenuIcon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 18v-6M9 15l3 3 3-3" />
+                      <span>Tải xuống PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
+                      onClick={() => {
+                        setOpenMenu(null);
+                        onShareNotebook?.(nb.id);
+                      }}
+                    >
+                      <MenuIcon d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                      <span>Chia sẻ link</span>
+                    </button>
+                    <div style={{ height: 1, background: 'rgba(128,128,128,0.16)', margin: '3px 4px' }} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '4px 8px', flexWrap: 'wrap' }}>
+                      {['#009eb3', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#F8FAFC'].map((sw) => (
+                        <button
+                          key={sw}
+                          type="button"
+                          title="Đổi màu bìa sổ"
+                          onClick={() => saveNbColor(nb.id, sw)}
+                          style={{
+                            width: 17,
+                            height: 17,
+                            borderRadius: '50%',
+                            border: nbColors[nb.id] === sw ? '2px solid #009eb3' : '1px solid rgba(15,23,42,0.2)',
+                            background: sw,
+                            cursor: 'pointer',
+                            padding: 0,
+                          }}
+                        />
+                      ))}
+                      <label
+                        title="Tự chọn màu bìa"
+                        style={{
+                          position: 'relative',
+                          width: 17,
+                          height: 17,
+                          borderRadius: '50%',
+                          background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)',
+                          padding: 1.5,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxSizing: 'border-box',
+                        }}
+                      >
+                        <span style={{ width: '100%', height: '100%', borderRadius: '50%', background: '#fff', color: '#0f172a', fontSize: 11, fontWeight: 700, lineHeight: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>+</span>
+                        <input
+                          type="color"
+                          value={/^#[0-9a-f]{6}$/i.test(nbColors[nb.id] || '') ? nbColors[nb.id] : '#009eb3'}
+                          onChange={(e) => saveNbColor(nb.id, e.target.value)}
+                          style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer', border: 'none', padding: 0 }}
+                        />
+                      </label>
+                    </div>
+                    <div style={{ height: 1, background: 'rgba(128,128,128,0.16)', margin: '3px 4px' }} />
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8, padding: '7px 9px' }}
                       onClick={() => {
                         setOpenMenu(null);
                         const next = prompt('Đổi tên sổ tay:', nb.title);
@@ -733,7 +859,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           onRenameNotebook(nb.id, next.trim());
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                       <span>Đổi tên</span>

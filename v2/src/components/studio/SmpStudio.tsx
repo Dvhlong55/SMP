@@ -6056,6 +6056,40 @@ export default function SmpStudio() {
             setShowDashboard(false);
             setShowQuickGuide(true);
           }}
+          onShareNotebook={async (id) => {
+            const loaded = await loadDocument(id);
+            if (!loaded) return;
+            try {
+              const payload = {
+                title: loaded.title,
+                pageMode: loaded.pageMode,
+                paperStyle: loaded.paperStyle,
+                strokes: loaded.strokes,
+                diagrams: loaded.diagrams,
+                geoObjects: loaded.geoObjects,
+                mathBlocks: loaded.mathBlocks,
+              };
+              const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+              const url = `${window.location.origin}${window.location.pathname}#smp=${encodeURIComponent(b64)}`;
+              await navigator.clipboard.writeText(url);
+              notify(`Đã copy link chia sẻ "${loaded.title}"!`, 'success');
+            } catch {
+              notify('Không thể tạo link chia sẻ.', 'error');
+            }
+          }}
+          onExportNotebookPdf={async (id) => {
+            const loaded = await loadDocument(id);
+            if (!loaded) return;
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            setDoc(loaded);
+            setShowDashboard(false);
+            window.setTimeout(() => {
+              if (staticCanvasRef.current) {
+                exportCanvasToPDF(staticCanvasRef.current, `${loaded.title || 'smp-studio'}.pdf`, loaded.pageMode === 'beamer');
+              }
+            }, 320);
+          }}
           onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);
             if (loaded) {
