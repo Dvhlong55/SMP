@@ -459,7 +459,8 @@ const MacSelect: React.FC<{
 //   MAIN SMP STUDIO COMPONENT
 // ========================================================
 export default function SmpStudio() {
-  const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ tay SMP Studio'));
+  const [doc, setDoc] = useState<StudioDocument>(() => createEmptyDocument('Sổ mới 1'));
+  const [docLoaded, setDocLoaded] = useState(false);
   const [notebooks, setNotebooks] = useState<StudioMeta[]>([]);
   const [openTabs, setOpenTabs] = useState<{ id: string; title: string }[]>([]);
   const [trashNotebooks, setTrashNotebooks] = useState<StudioMeta[]>([]);
@@ -772,6 +773,7 @@ export default function SmpStudio() {
           if (!mounted) return;
           invalidateStrokeCache();
           setDoc(imported);
+          setDocLoaded(true);
           setNotebooks(await listDocuments());
           window.history.replaceState(null, '', window.location.pathname);
           notify('✦ Đã mở bài chia sẻ & lưu bản sao về máy bạn!', 'success');
@@ -800,14 +802,16 @@ export default function SmpStudio() {
         const refreshed = await listDocuments();
         if (mounted) setNotebooks(refreshed);
       }
+      if (mounted) setDocLoaded(true);
     });
     return () => {
       mounted = false;
     };
   }, []);
 
-  // Keep active document registered inside the topbar tabs list
+  // Keep active document registered inside the topbar tabs list (only after real doc loads)
   useEffect(() => {
+    if (!docLoaded) return;
     setOpenTabs((prev) => {
       const idx = prev.findIndex((t) => t.id === doc.id);
       if (idx >= 0) {
@@ -818,7 +822,7 @@ export default function SmpStudio() {
       }
       return [...prev, { id: doc.id, title: doc.title }];
     });
-  }, [doc.id, doc.title]);
+  }, [docLoaded, doc.id, doc.title]);
 
   // Practice / Exam timer tick (supports both countdown & stopwatch!)
   useEffect(() => {
