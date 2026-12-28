@@ -21,6 +21,7 @@ import {
 } from './geometryKernel';
 import { parseTikZToGeoObjects } from './tikzParser';
 import { classifySmartInk } from './smartInkClassifier';
+import { StudioDashboard } from './StudioDashboard';
 import {
   detectHoldToShape,
   getStrokesBounds,
@@ -332,6 +333,7 @@ export default function SmpStudio() {
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
   const [showNotebooksModal, setShowNotebooksModal] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
   const [saveIndicator, setSaveIndicator] = useState<'saved' | 'saving' | 'error'>('saved');
   const docRef = useRef(doc);
   docRef.current = doc;
@@ -2265,6 +2267,15 @@ export default function SmpStudio() {
           <button
             type="button"
             className="studio-btn studio-icon-btn"
+            title="Màn hình Quản lý Tài liệu (Dashboard)"
+            aria-label="Mở Dashboard"
+            onClick={() => setShowDashboard(true)}
+          >
+            <Icon d="m15 18-6-6 6-6" size={16} />
+          </button>
+          <button
+            type="button"
+            className="studio-btn studio-icon-btn"
             title="Mở thư mục & danh sách trang"
             aria-label="Mở danh sách sổ tay"
             onClick={() => setShowNotebooksModal(true)}
@@ -3828,6 +3839,45 @@ export default function SmpStudio() {
             </>
           )}
         </div>
+      )}
+
+      {showDashboard && (
+        <StudioDashboard
+          notebooks={notebooks}
+          trashCount={trashNotebooks.length}
+          folders={folders}
+          onCloseDashboard={() => setShowDashboard(false)}
+          onOpenNotebook={async (id) => {
+            const loaded = await loadDocument(id);
+            if (loaded) {
+              invalidateStrokeCache();
+              historyRef.current.clear();
+              setDoc(loaded);
+              setShowDashboard(false);
+            }
+          }}
+          onCreateNotebook={async (mode, folder) => {
+            const fresh = createEmptyDocument(`Sổ mới ${notebooks.length + 1}`);
+            fresh.pageMode = mode;
+            if (folder) fresh.folder = folder;
+            await saveDocument(fresh);
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            setDoc(fresh);
+            setNotebooks(await listDocuments());
+            setShowDashboard(false);
+          }}
+          onImportPdf={() => {
+            setShowDashboard(false);
+            setShowNotebooksModal(true);
+          }}
+          onDeleteNotebook={async (id) => {
+            await softDeleteDocument(id);
+            const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
+            setNotebooks(rest);
+            setTrashNotebooks(trash);
+          }}
+        />
       )}
 
       {/* 4. COMPACT 1-CLICK EXPORT POPOVER (PDF · PNG · .tex · .smpnote) */}
