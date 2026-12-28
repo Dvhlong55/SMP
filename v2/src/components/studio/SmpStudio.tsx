@@ -296,6 +296,19 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showQuickGuide, setShowQuickGuide] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && localStorage.getItem('smp_studio_guide_seen') !== '1';
+    } catch {
+      return false;
+    }
+  });
+  const dismissQuickGuide = useCallback(() => {
+    setShowQuickGuide(false);
+    try {
+      localStorage.setItem('smp_studio_guide_seen', '1');
+    } catch { /* ignore */ }
+  }, []);
   const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('cream');
   const [zoomLocked, setZoomLocked] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
@@ -3708,6 +3721,45 @@ export default function SmpStudio() {
               Sáng / Tối
             </button>
           </div>
+          <div className="studio-set-row">
+            <span>Mẹo nhanh</span>
+            <button
+              type="button"
+              className="studio-btn"
+              title="Xem 4 mẹo dùng nhanh SMP Studio"
+              style={{ height: 24, minWidth: 28, padding: '0 8px', fontWeight: 700 }}
+              onClick={() => {
+                setShowSettings(false);
+                setShowQuickGuide(true);
+              }}
+            >
+              ?
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showQuickGuide && (
+        <div className="studio-guide-card" role="dialog" aria-label="Mẹo dùng nhanh SMP Studio">
+          <div className="studio-guide-header">
+            <span>Mẹo nhanh SMP Studio</span>
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn"
+              style={{ width: 24, height: 24, minWidth: 24, padding: 0 }}
+              title="Đóng"
+              aria-label="Đóng hướng dẫn"
+              onClick={dismissQuickGuide}
+            >
+              ✕
+            </button>
+          </div>
+          <ul className="studio-guide-list">
+            <li><span className="studio-guide-dot" /><span><strong>Smart Ink (logo SMP):</strong> Xoáy chấm tạo điểm, khoanh vòng dựng đường tròn, gạch zíc-zắc để xóa.</span></li>
+            <li><span className="studio-guide-dot" /><span><strong>Kéo tab chia đôi:</strong> Kéo tab sang mép trái/phải để mở Split-View song song.</span></li>
+            <li><span className="studio-guide-dot" /><span><strong>2 ngón Undo:</strong> Chạm 2 ngón hoàn tác, 3 ngón làm lại trên iPad.</span></li>
+            <li><span className="studio-guide-dot" /><span><strong>Nháy đúp đổi tên điểm:</strong> Double-click vào điểm hình học để sửa nhãn nhanh.</span></li>
+          </ul>
         </div>
       )}
 
