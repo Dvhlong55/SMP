@@ -1896,12 +1896,20 @@ export default function SmpStudio() {
     e.preventDefault();
     // Support stylus barrel button / eraser end (PointerEvent button 5 / buttons & 32 / pen button 2)
     if (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0 || e.button === 2)) {
-      if (tool !== 'eraser') {
+      if (tool !== 'eraser' || eraserMode === 'laser') {
         prevToolBeforeEraserRef.current = tool;
+        setEraserMode('stroke');
         setTool('eraser');
+        setDiFlyout(null);
         notify('Đã chuyển sang Tẩy', 'info');
       } else {
-        setTool(prevToolBeforeEraserRef.current || 'fountain');
+        const restore = prevToolBeforeEraserRef.current;
+        if (restore === 'fountain' || restore === 'ballpoint' || restore === 'highlighter') {
+          selectPen(activePen);
+        } else {
+          setTool(restore || activePen.type);
+        }
+        setDiFlyout(null);
         notify('Đã quay lại bút vẽ', 'info');
       }
       return;
