@@ -2139,29 +2139,38 @@ export default function SmpStudio() {
     }
   };
 
-  // Mouse wheel zoom (Ctrl+Wheel) & pan
+  // Mouse wheel pan (Ctrl/Meta+Wheel pinch-zoom is handled by non-passive native listener below)
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (e.ctrlKey || e.metaKey) {
+    if (e.ctrlKey || e.metaKey) return;
+    setCamera((c) => clampCamera({ ...c, x: c.x - e.deltaX, y: c.y - e.deltaY }));
+  };
+
+  // Block Chrome/Desktop trackpad 2-finger pinch-zoom (ctrlKey+wheel) from zooming the browser tab
+  useEffect(() => {
+    const onNativeWheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
       e.preventDefault();
+      if (zoomLocked) return;
       const rect = stageRef.current?.getBoundingClientRect();
       if (!rect) return;
-      const factor = e.deltaY < 0 ? 1.1 : 0.9;
-      const nextZoom = Math.max(0.25, Math.min(5, camera.zoom * factor));
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      const wx = (mx - camera.x) / camera.zoom;
-      const wy = (my - camera.y) / camera.zoom;
-      setCamera(
-        clampCamera({
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      setCamera((cam) => {
+        const nextZoom = Math.max(0.25, Math.min(5, cam.zoom * factor));
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const wx = (mx - cam.x) / cam.zoom;
+        const wy = (my - cam.y) / cam.zoom;
+        return clampCamera({
           zoom: nextZoom,
           x: mx - wx * nextZoom,
           y: my - wy * nextZoom,
-        })
-      );
-    } else {
-      setCamera((c) => clampCamera({ ...c, x: c.x - e.deltaX, y: c.y - e.deltaY }));
-    }
-  };
+        });
+      });
+    };
+    window.addEventListener('wheel', onNativeWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onNativeWheel);
+  }, [zoomLocked, clampCamera]);
 
   // ── Lasso Ink → SMP LaTeX-OCR Bridge ──
   const handleLassoToLatex = async () => {
@@ -3223,10 +3232,12 @@ export default function SmpStudio() {
                 title={`Đổi màu ${sw}`}
                 style={{ width: 16, height: 16, minWidth: 16, padding: 0, borderRadius: '50%', background: sw, border: '1.5px solid #fff' }}
                 onClick={() => {
-                  const idSet = new Set(lassoStrokeIds);
+                  const strokeSet = new Set(lassoStrokeIds);
+                  const geoSet = new Set(selectedGeoIds);
                   commitScene((prev) => ({
                     ...prev,
-                    strokes: prev.strokes.map((s) => (idSet.has(s.id) ? { ...s, color: sw } : s)),
+                    strokes: prev.strokes.map((s) => (strokeSet.has(s.id) ? { ...s, color: sw } : s)),
+                    geoObjects: prev.geoObjects.map((g) => (geoSet.has(g.id) ? { ...g, color: sw } : g)),
                   }));
                 }}
               />
@@ -3235,12 +3246,15 @@ export default function SmpStudio() {
               type="button"
               className="danger"
               onClick={() => {
-                const idSet = new Set(lassoStrokeIds);
+                const strokeSet = new Set(lassoStrokeIds);
+                const geoSet = new Set(selectedGeoIds);
                 commitScene((prev) => ({
                   ...prev,
-                  strokes: prev.strokes.filter((s) => !idSet.has(s.id)),
+                  strokes: prev.strokes.filter((s) => !strokeSet.has(s.id)),
+                  geoObjects: prev.geoObjects.filter((g) => !geoSet.has(g.id)),
                 }));
                 setLassoStrokeIds([]);
+                setSelectedGeoIds([]);
                 setLassoPillPos(null);
               }}
             >

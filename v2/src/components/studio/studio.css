@@ -945,14 +945,6 @@ body.dark-mode .studio-dynamic-island {
   padding: 8px 10px;
   border-top: 1px solid var(--border-light, rgba(0, 0, 0, 0.1));
 }
-  position: fixed;
-  inset: 0;
-  z-index: 99995;
-  background: rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(2px);
-  display: flex;
-  justify-content: flex-start;
-}
 .studio-sidebar-drawer {
   width: min(520px, 94vw);
   height: 100%;
