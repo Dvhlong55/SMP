@@ -922,7 +922,20 @@ export default function SmpStudio() {
         const latest = await loadDocument(list[0].id);
         if (latest && mounted) {
           invalidateStrokeCache();
-          setDoc(latest);
+          // Ensure paged documents always start with at least 2 seamless pages
+          const ensureTwo =
+            latest.pageMode !== 'infinite' && (!latest.pages || latest.pages.length < 2)
+              ? {
+                  ...latest,
+                  pages: [
+                    ...(latest.pages && latest.pages.length > 0
+                      ? latest.pages
+                      : [{ id: uid('pg'), bgImageDataUrl: latest.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }]),
+                    { id: uid('pg'), strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] },
+                  ],
+                }
+              : latest;
+          setDoc(ensureTwo);
         }
       } else {
         const res = await saveDocument(docRef.current);
@@ -939,6 +952,46 @@ export default function SmpStudio() {
       mounted = false;
     };
   }, []);
+
+  // Auto-append page (n + 1) seamlessly the moment user writes/places content on the last page n
+  const skipAutoAppendRef = useRef(false);
+  useEffect(() => {
+    if (!docLoaded || doc.pageMode === 'infinite' || skipAutoAppendRef.current) return;
+    const { h: sheetH } = getSheetSize(doc.pageMode);
+    if (!sheetH) return;
+    const stepH = sheetH + 28;
+    const pages = doc.pages && doc.pages.length > 0
+      ? doc.pages
+      : [{ id: uid('pg'), bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }];
+
+    let maxY = -1;
+    for (const s of doc.strokes) {
+      for (const p of s.points) if (p.y > maxY) maxY = p.y;
+    }
+    for (const d of doc.diagrams) {
+      const by = d.y + Math.max(0, d.h);
+      if (by > maxY) maxY = by;
+    }
+    for (const m of doc.mathBlocks) {
+      if (m.y > maxY) maxY = m.y;
+    }
+    for (const g of doc.geoObjects) {
+      if (g.kind === 'freePoint' && g.y > maxY) maxY = g.y;
+    }
+
+    const touchedIdx = maxY >= 0 ? Math.floor(maxY / stepH) : -1;
+    const needPages = Math.max(2, touchedIdx + 2);
+    if (pages.length < needPages) {
+      const extras = Array.from({ length: needPages - pages.length }, () => ({
+        id: uid('pg'),
+        strokes: [],
+        diagrams: [],
+        geoObjects: [],
+        mathBlocks: [],
+      }));
+      setDoc((prev) => ({ ...prev, pages: [...pages, ...extras] }));
+    }
+  }, [docLoaded, doc.pageMode, doc.strokes, doc.diagrams, doc.mathBlocks, doc.geoObjects]);
 
   // Keep active document registered inside the topbar tabs list (only after real doc loads)
   useEffect(() => {
@@ -6041,7 +6094,42 @@ export default function SmpStudio() {
           <div style={{ height: 1, background: 'rgba(15, 23, 42, 0.1)', margin: '3px 2px' }} />
           {exportTab === 'tex' ? (
             <>
-              <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer'); setShowExportModal(false); }}>
+              <button
+                type="button"
+                className="studio-geo-dd-item"
+                style={{ justifyContent: 'flex-start', gap: 8 }}
+                onClick={() => {
+                  // Auto-remove unused blank pages when publishing PDF
+                  const { h: sH } = getSheetSize(doc.pageMode);
+                  if (doc.pageMode !== 'infinite' && sH && doc.pages && doc.pages.length > 1) {
+                    const stepH = sH + 28;
+                    const kept = doc.pages.filter((pg, idx) => {
+                      if (pg.bgImageDataUrl) return true;
+                      const y0 = idx * stepH;
+                      const y1 = y0 + sH;
+                      const hasStroke = doc.strokes.some((st) => st.points.some((pt) => pt.y >= y0 && pt.y <= y1));
+                      const hasDiag = doc.diagrams.some((dg) => dg.y + dg.h >= y0 && dg.y <= y1);
+                      const hasMath = doc.mathBlocks.some((mb) => mb.y >= y0 && mb.y <= y1);
+                      const hasGeo = doc.geoObjects.some((g) => g.kind === 'freePoint' && g.y >= y0 && g.y <= y1);
+                      return hasStroke || hasDiag || hasMath || hasGeo;
+                    });
+                    const finalPages = kept.length > 0 ? kept : [doc.pages[0]];
+                    const removed = doc.pages.length - finalPages.length;
+                    if (removed > 0) {
+                      skipAutoAppendRef.current = true;
+                      setDoc((prev) => ({ ...prev, pages: finalPages }));
+                      notify(`Đã tự bỏ ${removed} trang trắng thừa khi xuất PDF`, 'info');
+                    }
+                  }
+                  window.setTimeout(() => {
+                    if (staticCanvasRef.current) {
+                      exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
+                    }
+                    skipAutoAppendRef.current = false;
+                  }, 120);
+                  setShowExportModal(false);
+                }}
+              >
                 <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} /><span>Tải PDF</span>
               </button>
               <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`); setShowExportModal(false); }}>

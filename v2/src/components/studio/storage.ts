@@ -41,6 +41,10 @@ export function createEmptyDocument(
     diagrams: [],
     geoObjects: [],
     mathBlocks: [],
+    pages: [
+      { id: 'pg_0_' + Math.random().toString(36).slice(2, 6), strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] },
+      { id: 'pg_1_' + Math.random().toString(36).slice(2, 6), strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] },
+    ],
   };
 }
 
