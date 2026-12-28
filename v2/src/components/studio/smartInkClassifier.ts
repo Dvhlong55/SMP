@@ -70,8 +70,8 @@ export function classifySmartInk(
   const last = rawPoints[rawPoints.length - 1];
   const endDist = dist(first, last);
 
-  // Zoom-invariant thresholds
-  const ptDiagMax = 18 / zoom;
+  // Zoom-invariant thresholds (34px handles natural Apple Pencil / mouse swirls cleanly)
+  const ptDiagMax = 34 / zoom;
   const snapPtR = 24 / zoom;
   const refLineTol = 15 / zoom;
 
