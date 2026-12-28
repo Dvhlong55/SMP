@@ -20,7 +20,7 @@ import {
   renderGeoScene,
 } from './geometryKernel';
 import { parseTikZToGeoObjects } from './tikzParser';
-import { classifySmartInk } from './smartInkClassifier';
+import { classifySmartInk, recognizeHandwrittenLabel } from './smartInkClassifier';
 import { StudioDashboard } from './StudioDashboard';
 import {
   detectHoldToShape,
@@ -384,6 +384,14 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [smartInkAutoLabel, setSmartInkAutoLabel] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && localStorage.getItem('smp_smart_ink_auto_label') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const pendingLabelRef = useRef<{ pointId: string; strokes: { id: string; pts: Point2D[] }[]; ts: number } | null>(null);
   const [showQuickGuide, setShowQuickGuide] = useState(() => {
     try {
       return typeof window !== 'undefined' && localStorage.getItem('smp_studio_guide_seen') !== '1';
@@ -2225,13 +2233,13 @@ export default function SmpStudio() {
           return;
         }
         if (res.kind === 'point') {
-          const lbl = nextPointLabel(doc.geoObjects);
+          const lbl = smartInkAutoLabel ? nextPointLabel(doc.geoObjects) : '';
           const pid = uid('pt');
           commitScene((prev) => ({
             ...prev,
             geoObjects: [...prev.geoObjects, { id: pid, kind: 'freePoint', x: res.x, y: res.y, label: lbl }],
           }));
-          showRevertChip(`Điểm ${lbl}`, [pid]);
+          showRevertChip(lbl ? `Điểm ${lbl}` : 'Điểm mới', [pid]);
           return;
         }
         if (res.kind === 'circumcircle') {
@@ -2281,6 +2289,60 @@ export default function SmpStudio() {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
           showRevertChip('Đoạn thẳng', newObjs.map((o) => o.id));
           return;
+        }
+
+        // Handwritten point label recognition when Smart Ink auto-labeling is OFF
+        if (res.kind === 'ink' && !smartInkAutoLabel) {
+          const pts = finalStroke.points;
+          let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          for (const p of pts) {
+            if (p.x < minX) minX = p.x;
+            if (p.y < minY) minY = p.y;
+            if (p.x > maxX) maxX = p.x;
+            if (p.y > maxY) maxY = p.y;
+          }
+          const bw = maxX - minX;
+          const bh = maxY - minY;
+          const maxLetterSize = 78 / camera.zoom;
+          if (bw < maxLetterSize && bh < maxLetterSize && Math.max(bw, bh) > 8 / camera.zoom) {
+            const cx = (minX + maxX) / 2;
+            const cy = (minY + maxY) / 2;
+            const snapDist = 72 / camera.zoom;
+            let nearestId: string | null = null;
+            let nearestD = snapDist;
+            for (const o of doc.geoObjects) {
+              const g = evaluatedGeo.get(o.id);
+              if (g?.kind !== 'point') continue;
+              const d = Math.hypot(g.x - cx, g.y - cy);
+              const isUnlabeled = !('label' in o && o.label);
+              const effD = isUnlabeled ? d * 0.7 : d;
+              if (effD < nearestD) {
+                nearestD = effD;
+                nearestId = o.id;
+              }
+            }
+            if (nearestId) {
+              const now = Date.now();
+              const prevPend = pendingLabelRef.current;
+              const chain =
+                prevPend && prevPend.pointId === nearestId && now - prevPend.ts < 900
+                  ? [...prevPend.strokes, { id: finalStroke.id, pts }]
+                  : [{ id: finalStroke.id, pts }];
+              const letter = recognizeHandwrittenLabel(chain.map((c) => c.pts));
+              if (letter && (chain.length >= 2 || !['A', 'H', 'T', 'X'].includes(letter))) {
+                const removeIds = new Set(chain.map((c) => c.id));
+                pendingLabelRef.current = null;
+                commitScene((prev) => ({
+                  ...prev,
+                  strokes: prev.strokes.filter((s) => !removeIds.has(s.id)),
+                  geoObjects: prev.geoObjects.map((o) => (o.id === nearestId ? { ...o, label: letter } : o)),
+                }));
+                notify(`Đã đặt nhãn điểm ${letter}`, 'success');
+                return;
+              }
+              pendingLabelRef.current = { pointId: nearestId, strokes: chain, ts: now };
+            }
+          }
         }
       }
 
@@ -3963,6 +4025,24 @@ export default function SmpStudio() {
               <option value="chalk">Bảng đen</option>
               <option value="navy">Midnight Navy</option>
             </select>
+          </div>
+          <div className="studio-set-row">
+            <span>Tự đặt tên điểm</span>
+            <button
+              type="button"
+              className={`studio-btn ${smartInkAutoLabel ? 'active' : ''}`}
+              style={{ height: 24, padding: '0 10px' }}
+              title="Bật: Smart Ink tự gán A, B, C... · Tắt: tự viết tay tên điểm cạnh điểm"
+              onClick={() => {
+                setSmartInkAutoLabel((v) => {
+                  const next = !v;
+                  try { localStorage.setItem('smp_smart_ink_auto_label', next ? '1' : '0'); } catch {}
+                  return next;
+                });
+              }}
+            >
+              {smartInkAutoLabel ? 'Bật' : 'Tắt'}
+            </button>
           </div>
           <div className="studio-set-row">
             <span>Khóa Zoom</span>

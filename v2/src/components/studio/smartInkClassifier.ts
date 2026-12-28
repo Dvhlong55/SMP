@@ -201,3 +201,153 @@ export function classifySmartInk(
 
   return { kind: 'ink' };
 }
+
+// ========================================================
+//   Handwritten Math Point Label Recognizer (A-Z, 1-2 strokes)
+//   Zero-dependency normalized template & structural matcher
+// ========================================================
+function resamplePts(pts: Point2D[], n = 24): Point2D[] {
+  if (pts.length === 0) return [];
+  if (pts.length === 1) return Array.from({ length: n }, () => ({ ...pts[0] }));
+  let totalLen = 0;
+  for (let i = 1; i < pts.length; i++) totalLen += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+  if (totalLen < 1e-4) return Array.from({ length: n }, () => ({ ...pts[0] }));
+  const step = totalLen / (n - 1);
+  const out: Point2D[] = [{ ...pts[0] }];
+  let accum = 0;
+  const src = pts.map((p) => ({ ...p }));
+  for (let i = 1; i < src.length && out.length < n; i++) {
+    const d = Math.hypot(src[i].x - src[i - 1].x, src[i].y - src[i - 1].y);
+    if (accum + d >= step) {
+      const t = (step - accum) / Math.max(d, 1e-6);
+      const q = { x: src[i - 1].x + t * (src[i].x - src[i - 1].x), y: src[i - 1].y + t * (src[i].y - src[i - 1].y) };
+      out.push(q);
+      src.splice(i, 0, q);
+      accum = 0;
+    } else {
+      accum += d;
+    }
+  }
+  while (out.length < n) out.push({ ...pts[pts.length - 1] });
+  return out;
+}
+
+function normalizePts(pts: Point2D[]): Point2D[] {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const p of pts) {
+    if (p.x < minX) minX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const scale = Math.max(maxX - minX, maxY - minY, 1e-4);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  return pts.map((p) => ({ x: (p.x - cx) / scale, y: (p.y - cy) / scale }));
+}
+
+function pathDist(a: Point2D[], b: Point2D[]): number {
+  let sum = 0;
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) sum += Math.hypot(a[i].x - b[i].x, a[i].y - b[i].y);
+  return sum / Math.max(1, n);
+}
+
+const SINGLE_TEMPLATES: { label: string; pts: Point2D[] }[] = [
+  { label: 'C', pts: [{ x: 1, y: 0.15 }, { x: 0.5, y: 0 }, { x: 0, y: 0.5 }, { x: 0.5, y: 1 }, { x: 1, y: 0.85 }] },
+  { label: 'O', pts: [{ x: 0.5, y: 0 }, { x: 0, y: 0.5 }, { x: 0.5, y: 1 }, { x: 1, y: 0.5 }, { x: 0.5, y: 0 }] },
+  { label: 'L', pts: [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0.9, y: 1 }] },
+  { label: 'M', pts: [{ x: 0, y: 1 }, { x: 0, y: 0 }, { x: 0.5, y: 0.65 }, { x: 1, y: 0 }, { x: 1, y: 1 }] },
+  { label: 'N', pts: [{ x: 0, y: 1 }, { x: 0, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 0 }] },
+  { label: 'S', pts: [{ x: 1, y: 0.1 }, { x: 0.3, y: 0 }, { x: 0.1, y: 0.35 }, { x: 0.9, y: 0.65 }, { x: 0.7, y: 1 }, { x: 0, y: 0.9 }] },
+  { label: 'U', pts: [{ x: 0, y: 0 }, { x: 0, y: 0.85 }, { x: 0.5, y: 1 }, { x: 1, y: 0.85 }, { x: 1, y: 0 }] },
+  { label: 'V', pts: [{ x: 0, y: 0 }, { x: 0.5, y: 1 }, { x: 1, y: 0 }] },
+  { label: 'W', pts: [{ x: 0, y: 0 }, { x: 0.25, y: 1 }, { x: 0.5, y: 0.4 }, { x: 0.75, y: 1 }, { x: 1, y: 0 }] },
+  { label: 'Z', pts: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }] },
+  { label: 'D', pts: [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0.7, y: 0.9 }, { x: 1, y: 0.5 }, { x: 0.7, y: 0.1 }, { x: 0, y: 0 }] },
+  { label: 'P', pts: [{ x: 0, y: 1 }, { x: 0, y: 0 }, { x: 0.8, y: 0.1 }, { x: 0.8, y: 0.45 }, { x: 0, y: 0.5 }] },
+  { label: 'B', pts: [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0.8, y: 0.9 }, { x: 0.8, y: 0.55 }, { x: 0, y: 0.5 }, { x: 0.75, y: 0.4 }, { x: 0.75, y: 0.1 }, { x: 0, y: 0 }] },
+  { label: 'I', pts: [{ x: 0.5, y: 0 }, { x: 0.5, y: 1 }] },
+  { label: 'A', pts: [{ x: 0, y: 1 }, { x: 0.5, y: 0 }, { x: 1, y: 1 }, { x: 0.2, y: 0.6 }, { x: 0.8, y: 0.6 }] },
+].map((t) => ({ label: t.label, pts: normalizePts(resamplePts(t.pts, 24)) }));
+
+export function recognizeHandwrittenLabel(strokes: Point2D[][]): string | null {
+  if (strokes.length === 0) return null;
+
+  // Multi-stroke common geometry letters: A, H, T, X, F, E, K, D, P, B
+  if (strokes.length === 2) {
+    const s1 = strokes[0];
+    const s2 = strokes[1];
+    const b1 = getBounds(s1);
+    const b2 = getBounds(s2);
+    const w1 = b1.maxX - b1.minX;
+    const h1 = b1.maxY - b1.minY;
+    const w2 = b2.maxX - b2.minX;
+    const h2 = b2.maxY - b2.minY;
+    const s2Horiz = w2 > h2 * 1.6;
+    const s1Vert = h1 > w1 * 1.6;
+
+    // A: stroke 1 is inverted-V (starts low, peaks high, ends low), stroke 2 is horizontal bar near middle
+    if (s2Horiz && s1.length >= 3) {
+      const startY = s1[0].y;
+      const endY = s1[s1.length - 1].y;
+      const midY = (b1.minY + b1.maxY) / 2;
+      if (startY > midY && endY > midY && b1.minY < midY - h1 * 0.25) {
+        return 'A';
+      }
+    }
+    // T: one vertical + one top horizontal
+    if (s1Vert && s2Horiz && (b2.minY + b2.maxY) / 2 < b1.minY + h1 * 0.35) return 'T';
+    if (w1 > h1 * 1.6 && h2 > w2 * 1.6 && (b1.minY + b1.maxY) / 2 < b2.minY + h2 * 0.35) return 'T';
+    // X: two diagonal strokes with opposite slopes
+    const dx1 = s1[s1.length - 1].x - s1[0].x;
+    const dy1 = s1[s1.length - 1].y - s1[0].y;
+    const dx2 = s2[s2.length - 1].x - s2[0].x;
+    const dy2 = s2[s2.length - 1].y - s2[0].y;
+    if (Math.abs(dx1) > 4 && Math.abs(dy1) > 4 && Math.abs(dx2) > 4 && Math.abs(dy2) > 4) {
+      if ((dx1 * dy1) * (dx2 * dy2) < 0) return 'X';
+    }
+    // D / P / B: vertical stem + curved loop on right
+    if (s1Vert && b2.maxX > b1.maxX + 3) {
+      const loopH = h2 / Math.max(h1, 1);
+      if (loopH < 0.65 && (b2.minY + b2.maxY) / 2 < b1.minY + h1 * 0.55) return 'P';
+      return 'D';
+    }
+  }
+
+  // 3-stroke H or A or E
+  if (strokes.length === 3) {
+    const horizCount = strokes.filter((s) => {
+      const b = getBounds(s);
+      return (b.maxX - b.minX) > (b.maxY - b.minY) * 1.5;
+    }).length;
+    if (horizCount === 1) {
+      const b0 = getBounds(strokes[0]);
+      const b1 = getBounds(strokes[1]);
+      const topDist = Math.abs(strokes[0][0].x - strokes[1][0].x);
+      const botDist = Math.abs(strokes[0][strokes[0].length - 1].x - strokes[1][strokes[1].length - 1].x);
+      if (topDist < botDist * 0.65 && Math.abs(b0.minY - b1.minY) < 15) return 'A';
+      return 'H';
+    }
+  }
+
+  // Single-stroke template matching
+  const raw = strokes[strokes.length - 1];
+  if (raw.length < 3) return null;
+  const b = getBounds(raw);
+  const w = b.maxX - b.minX;
+  const h = b.maxY - b.minY;
+  if (h > w * 2.8 && h > 10) return 'I';
+
+  const norm = normalizePts(resamplePts(raw, 24));
+  let bestLabel: string | null = null;
+  let bestScore = 0.28; // strict enough to avoid random scribbles
+  for (const tpl of SINGLE_TEMPLATES) {
+    const d = pathDist(norm, tpl.pts);
+    if (d < bestScore) {
+      bestScore = d;
+      bestLabel = tpl.label;
+    }
+  }
+  return bestLabel;
+}
