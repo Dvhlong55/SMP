@@ -2994,7 +2994,7 @@ export default function SmpStudio() {
               setTool('geo-point');
             }}
           >
-            <Icon d="M12 2 2 20h20L12 2z" size={15} />
+            <Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={18} />
           </button>
           <button
             type="button"
@@ -4517,14 +4517,14 @@ export default function SmpStudio() {
           >
             {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
             {modeTab === 'diagram' && <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />}
-            {modeTab === 'geo' && <Icon d="M12 12m-8.5 0a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M8 4.5l12 6.5-15.5 5z" size={15} />}
+            {modeTab === 'geo' && <Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={18} />}
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
           </button>
           {showDiPillars && !islandDragPos && (
             <div className="studio-di-flyout" style={{ flexDirection: 'row', minWidth: 'auto', gap: 6, padding: '6px 8px' }} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
               <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 2 2 20h20L12 2z" size={15} /></button>
+              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={18} /></button>
               <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}><span style={{ fontWeight: 700 }}>∑</span></button>
             </div>
           )}
