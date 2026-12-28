@@ -22,10 +22,10 @@ interface StudioDashboardProps {
   onCloseDashboard: () => void;
 }
 
-const FOLDER_SWATCHES = ['#F8FAFC', '#38BDF8', '#F59E0B', '#F87171', '#4ADE80', '#C084FC'];
+const FOLDER_SWATCHES = ['#0284C7', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#0891B2'];
 
 const FolderIcon = ({ color }: { color?: string }) => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill={color && color !== '#F8FAFC' ? color : 'none'} stroke={color || 'currentColor'} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={color && color !== '#0F172A' && color !== '#F8FAFC' ? color : 'none'} stroke={color && color !== '#F8FAFC' ? color : 'currentColor'} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
   </svg>
 );
@@ -87,16 +87,19 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         zIndex: 999990,
         display: 'grid',
         gridTemplateColumns: '252px 1fr',
-        background: '#FAF8F2',
+        background: '#F4F6F9',
         color: '#0F172A',
         fontFamily: "'JetBrains Mono', monospace",
       }}
     >
-      {/* Left Sidebar */}
+      {/* Left Sidebar (macOS Light Frosted) */}
       <aside
         style={{
-          background: '#0F172A',
-          color: '#F8FAFC',
+          background: 'rgba(255, 255, 255, 0.86)',
+          backdropFilter: 'blur(24px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+          borderRight: '1px solid rgba(15, 23, 42, 0.08)',
+          color: '#0F172A',
           padding: '18px 14px',
           display: 'flex',
           flexDirection: 'column',
@@ -106,15 +109,15 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.94rem', letterSpacing: '0.01em' }}>
-            <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#B91C1C' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.94rem', letterSpacing: '0.01em', color: '#0F172A' }}>
+            <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#0284C7', boxShadow: '0 0 0 3px rgba(2,132,199,0.16)' }} />
             <span>SMP Studio</span>
           </div>
           <button
             type="button"
             onClick={onCloseDashboard}
             title="Quay lại trang đang viết"
-            style={{ border: 'none', background: 'rgba(255,255,255,0.1)', color: '#fff', borderRadius: 6, width: 26, height: 26, cursor: 'pointer', fontFamily: 'inherit' }}
+            style={{ border: '1px solid rgba(15,23,42,0.08)', background: 'rgba(15,23,42,0.05)', color: '#334155', borderRadius: 999, width: 26, height: 26, cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
           >
             ×
           </button>
@@ -125,16 +128,17 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           onClick={() => onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined)}
           style={{
             width: '100%',
-            padding: '10px 12px',
-            borderRadius: 10,
+            padding: '10px 14px',
+            borderRadius: 999,
             border: 'none',
-            background: '#B91C1C',
+            background: '#0284C7',
             color: '#fff',
             fontWeight: 700,
             fontSize: '0.8rem',
             cursor: 'pointer',
             textAlign: 'center',
             fontFamily: 'inherit',
+            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.28)',
           }}
         >
           + Tạo sổ mới (A4)
@@ -154,10 +158,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '8px 10px',
-                borderRadius: 8,
+                borderRadius: 10,
                 border: 'none',
-                background: selectedFolder === sys.id ? 'rgba(185,28,28,0.22)' : 'transparent',
-                color: selectedFolder === sys.id ? '#fff' : '#CBD5E1',
+                background: selectedFolder === sys.id ? 'rgba(2, 132, 199, 0.12)' : 'transparent',
+                color: selectedFolder === sys.id ? '#0284C7' : '#334155',
                 fontWeight: selectedFolder === sys.id ? 600 : 400,
                 cursor: 'pointer',
                 textAlign: 'left',
@@ -170,7 +174,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           ))}
         </div>
 
-        <div style={{ fontSize: '0.68rem', fontWeight: 700, opacity: 0.5, letterSpacing: '0.08em', padding: '4px 10px 0' }}>
+        <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.08em', padding: '4px 10px 0' }}>
           THƯ MỤC
         </div>
 
@@ -187,9 +191,9 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     alignItems: 'center',
                     gap: 8,
                     padding: '7px 8px 7px 10px',
-                    borderRadius: 8,
-                    background: selectedFolder === f ? 'rgba(180,138,62,0.22)' : 'transparent',
-                    color: selectedFolder === f ? '#FDE68A' : '#CBD5E1',
+                    borderRadius: 10,
+                    background: selectedFolder === f ? 'rgba(2, 132, 199, 0.12)' : 'transparent',
+                    color: selectedFolder === f ? '#0284C7' : '#334155',
                     fontWeight: selectedFolder === f ? 600 : 400,
                     cursor: 'pointer',
                   }}
@@ -207,9 +211,9 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     style={{
                       width: 22,
                       height: 22,
-                      borderRadius: 5,
+                      borderRadius: 6,
                       border: 'none',
-                      background: isMenuOpen ? 'rgba(255,255,255,0.16)' : 'transparent',
+                      background: isMenuOpen ? 'rgba(15,23,42,0.08)' : 'transparent',
                       color: 'inherit',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -229,11 +233,13 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       top: 'calc(100% + 2px)',
                       right: 6,
                       minWidth: 184,
-                      background: '#1E293B',
-                      border: '1px solid rgba(255,255,255,0.14)',
-                      borderRadius: 10,
+                      background: 'rgba(255, 255, 255, 0.94)',
+                      backdropFilter: 'blur(24px) saturate(180%)',
+                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                      border: '1px solid rgba(15,23,42,0.1)',
+                      borderRadius: 14,
                       padding: 5,
-                      boxShadow: '0 14px 32px rgba(0,0,0,0.4)',
+                      boxShadow: '0 14px 32px rgba(15,23,42,0.14)',
                       zIndex: 50,
                       display: 'flex',
                       flexDirection: 'column',
@@ -247,7 +253,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         setOpenMenu(null);
                         onCreateNotebook('a4', f);
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" />
                       <span>Tạo trang mới</span>
@@ -259,12 +265,12 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         const name = prompt('Tên thư mục mới:');
                         if (name && name.trim()) onCreateFolder(name.trim());
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
                       <span>Tạo thư mục</span>
                     </button>
-                    <div style={{ height: 1, background: 'rgba(255,255,255,0.1)', margin: '3px 4px' }} />
+                    <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 9px' }}>
                       {FOLDER_SWATCHES.map((sw) => (
                         <button
@@ -276,7 +282,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                             width: 15,
                             height: 15,
                             borderRadius: '50%',
-                            border: folderColors[f] === sw ? '2px solid #fff' : '1px solid rgba(255,255,255,0.25)',
+                            border: folderColors[f] === sw ? '2px solid #0284C7' : '1px solid rgba(15,23,42,0.18)',
                             background: sw,
                             cursor: 'pointer',
                             padding: 0,
@@ -284,7 +290,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         />
                       ))}
                     </div>
-                    <div style={{ height: 1, background: 'rgba(255,255,255,0.1)', margin: '3px 4px' }} />
+                    <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <button
                       type="button"
                       onClick={() => {
@@ -295,7 +301,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder(next.trim());
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                       <span>Đổi tên</span>
@@ -309,7 +315,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder('ALL');
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#FCA5A5', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
                       <span>Xóa thư mục</span>
@@ -321,9 +327,9 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           })}
         </div>
 
-        {/* Clean Footer: Trash (no Local IndexedDB label) + Back to Home */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '0.76rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#CBD5E1', opacity: 0.85 }}>
+        {/* Clean Footer: Trash + Back to Home */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(15,23,42,0.08)', fontSize: '0.76rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#64748B' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
             </svg>
@@ -336,10 +342,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               alignItems: 'center',
               gap: 8,
               padding: '7px 10px',
-              borderRadius: 8,
-              color: '#F8FAFC',
+              borderRadius: 10,
+              color: '#0F172A',
               textDecoration: 'none',
-              background: 'rgba(255,255,255,0.06)',
+              background: 'rgba(15,23,42,0.05)',
             }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
@@ -364,10 +370,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             style={{
               width: 280,
               height: 36,
-              padding: '0 12px',
-              borderRadius: 10,
-              border: '1px solid rgba(15,23,42,0.14)',
-              background: '#fff',
+              padding: '0 14px',
+              borderRadius: 999,
+              border: '1px solid rgba(15,23,42,0.1)',
+              background: 'rgba(255,255,255,0.9)',
               fontSize: '0.8rem',
               fontFamily: 'inherit',
             }}
@@ -377,7 +383,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         {/* Quick Launch Strip (4 Cards) */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
           {[
-            { title: 'Blank A4', sub: 'Giấy chấm bi Cream', badge: 'A4', onClick: () => onCreateNotebook('a4') },
+            { title: 'Blank A4', sub: 'Giấy chấm bi Trắng', badge: 'A4', onClick: () => onCreateNotebook('a4') },
             { title: 'Beamer 16:9', sub: 'Slide giảng dạy', badge: '16:9', onClick: () => onCreateNotebook('beamer') },
             { title: 'Whiteboard', sub: 'Bảng vẽ vô hạn', badge: 'WB', onClick: () => onCreateNotebook('infinite') },
             { title: 'Import PDF', sub: 'Giải đề trực tiếp', badge: 'PDF', onClick: onImportPdf },
@@ -388,8 +394,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               onClick={c.onClick}
               style={{
                 padding: '14px 16px',
-                borderRadius: 12,
-                border: '1px solid rgba(15,23,42,0.1)',
+                borderRadius: 14,
+                border: '1px solid rgba(15,23,42,0.08)',
                 background: '#fff',
                 textAlign: 'left',
                 cursor: 'pointer',
@@ -402,7 +408,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0F172A' }}>{c.title}</span>
-                <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: 'rgba(180,138,62,0.16)', color: '#92400E' }}>{c.badge}</span>
+                <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999, background: 'rgba(2,132,199,0.1)', color: '#0284C7' }}>{c.badge}</span>
               </div>
               <span style={{ fontSize: '0.72rem', color: '#64748B' }}>{c.sub}</span>
             </button>
@@ -419,20 +425,20 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 onClick={() => onOpenNotebook(nb.id)}
                 style={{
                   position: 'relative',
-                  borderRadius: 12,
-                  border: '1px solid rgba(15,23,42,0.1)',
+                  borderRadius: 14,
+                  border: '1px solid rgba(15,23,42,0.08)',
                   background: '#fff',
                   overflow: 'visible',
                   cursor: 'pointer',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 4px 12px rgba(15,23,42,0.05)',
+                  boxShadow: '0 4px 12px rgba(15,23,42,0.04)',
                 }}
               >
-                <div style={{ height: 124, background: '#FAF8F2', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
-                  <span style={{ fontSize: '0.68rem', opacity: 0.35, fontWeight: 600 }}>SMP NOTE</span>
+                <div style={{ height: 124, background: '#FFFFFF', backgroundImage: 'radial-gradient(rgba(15,23,42,0.09) 1px, transparent 1px)', backgroundSize: '14px 14px', borderRadius: '14px 14px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
+                  <span style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 600 }}>SMP NOTE</span>
                   {nb.folder && (
-                    <span style={{ position: 'absolute', top: 8, right: 8, fontSize: '0.62rem', fontWeight: 700, padding: '2px 6px', borderRadius: 6, background: '#0F172A', color: '#fff' }}>
+                    <span style={{ position: 'absolute', top: 8, right: 8, fontSize: '0.62rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999, background: 'rgba(2,132,199,0.12)', color: '#0284C7' }}>
                       {nb.folder}
                     </span>
                   )}
