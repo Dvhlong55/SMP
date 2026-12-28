@@ -14,6 +14,7 @@ interface Props {
   appIconUrl?: string;
   appTitle?: string;
   themeColor?: string;
+  faviconUrl?: string;
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   appIconUrl = '/core/image/favicon-192.png',
   appTitle = 'SMP',
   themeColor = '#121212',
+  faviconUrl,
 } = Astro.props;
 
 const pathNow = Astro.url.pathname;
@@ -78,8 +80,14 @@ try {
       html.smp-embedded input, html.smp-embedded textarea, html.smp-embedded [contenteditable="true"] { cursor: text !important; }
       html.smp-embedded .custom-cursor, html.smp-embedded #custom-cursor, html.smp-embedded .cursor-dot, html.smp-embedded .cursor-outline { display: none !important; opacity: 0 !important; }
     </style>
-    <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png" />
-    <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png" />
+    {faviconUrl ? (
+      <link rel="icon" type="image/png" href={faviconUrl} />
+    ) : (
+      <>
+        <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="/core/image/favicon.png" />
+        <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="/core/image/favicon-dark.png" />
+      </>
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
