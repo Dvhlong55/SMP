@@ -2924,7 +2924,7 @@ export default function SmpStudio() {
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     maxWidth: 180,
-                    background: active ? 'rgba(185,28,28,0.1)' : 'transparent',
+                    background: active ? 'rgba(0,158,179,0.12)' : 'transparent',
                     color: active ? '#009eb3' : 'var(--text-muted, #64748b)',
                     borderRight: '1px solid rgba(128,128,128,0.2)',
                     fontWeight: active ? 600 : 400,
@@ -3986,7 +3986,7 @@ export default function SmpStudio() {
           <span style={{ opacity: 0.35 }}>|</span>
           <button
             type="button"
-            style={{ border: 'none', background: 'transparent', color: '#B91C1C', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600, padding: 0 }}
+            style={{ border: 'none', background: 'transparent', color: '#009eb3', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600, padding: 0 }}
             onClick={() => {
               const delSet = new Set(smartChip.addedIds);
               commitScene((prev) => ({
@@ -4182,7 +4182,7 @@ export default function SmpStudio() {
                 padding: '10px 0',
                 borderRadius: 10,
                 background: 'rgba(15, 23, 42, 0.05)',
-                color: timerRunning ? '#B91C1C' : 'inherit',
+                color: timerRunning ? '#009eb3' : 'inherit',
               }}
             >
               {(() => {

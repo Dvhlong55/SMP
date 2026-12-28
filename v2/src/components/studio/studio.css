@@ -330,9 +330,9 @@ body.smp-studio-zen-active .cursor-outline {
   border-left: 3.5px solid #d97706;
 }
 .studio-math-block.box-theorem {
-  background: rgba(185, 28, 28, 0.06);
-  border: 1px solid rgba(185, 28, 28, 0.28);
-  border-left: 3.5px solid #b91c1c;
+  background: rgba(0, 158, 179, 0.08);
+  border: 1px solid rgba(0, 158, 179, 0.28);
+  border-left: 3.5px solid #009eb3;
 }
 .studio-math-block.box-solution {
   background: rgba(22, 163, 74, 0.06);
@@ -1044,7 +1044,7 @@ body.dark-mode .studio-dynamic-island {
 .studio-topbar,
 .studio-dock,
 .studio-subbar {
-  background: rgba(250, 248, 242, 0.74) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
   backdrop-filter: blur(36px) saturate(200%) !important;
   -webkit-backdrop-filter: blur(36px) saturate(200%) !important;
   border-color: rgba(15, 23, 42, 0.09) !important;
