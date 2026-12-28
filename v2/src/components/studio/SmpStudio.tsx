@@ -2925,10 +2925,12 @@ export default function SmpStudio() {
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     maxWidth: 180,
-                    background: active ? 'rgba(0,158,179,0.12)' : 'transparent',
-                    color: active ? '#009eb3' : 'var(--text-muted, #64748b)',
-                    borderRight: '1px solid rgba(128,128,128,0.2)',
-                    fontWeight: active ? 600 : 400,
+                    background: active ? 'rgba(0,158,179,0.12)' : 'rgba(255,255,255,0.72)',
+                    color: active ? '#009eb3' : 'var(--text-muted, #475569)',
+                    border: active ? '1px solid rgba(0,158,179,0.32)' : '1px solid rgba(15,23,42,0.1)',
+                    boxShadow: active ? '0 2px 6px rgba(0,158,179,0.14)' : '0 1px 2px rgba(15,23,42,0.04)',
+                    fontWeight: active ? 700 : 500,
+                    marginRight: 4,
                     flexShrink: 0,
                   }}
                 >
@@ -3319,46 +3321,53 @@ export default function SmpStudio() {
             {(
               [
                 {
-                  id: 'basic',
-                  label: 'Cơ bản',
+                  id: 'pts',
+                  label: 'Điểm',
+                  icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
                   items: [
-                    ['geo-point', 'Điểm', 'P'],
-                    ['geo-intersect', 'Giao điểm', 'I'],
-                    ['geo-delete', 'Xóa đối tượng', 'Del'],
+                    ['geo-point', 'Điểm tự do', 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+                    ['geo-midpoint', 'Trung điểm', 'M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0'],
+                    ['geo-intersect', 'Giao điểm', 'M4 20 20 4M4 4l16 16'],
                   ],
                 },
                 {
                   id: 'lines',
-                  label: 'Đường',
+                  label: 'Đường thẳng',
+                  icon: 'M4 20 20 4',
                   items: [
-                    ['geo-segment', 'Đoạn thẳng', 'S'],
-                    ['geo-line', 'Đường thẳng', 'L'],
-                    ['geo-midpoint', 'Trung điểm', 'M'],
-                    ['geo-perp', 'Vuông góc', 'H'],
-                    ['geo-parallel', 'Song song', 'K'],
-                    ['geo-bisector', 'Trung trực', 'B'],
+                    ['geo-segment', 'Đoạn thẳng', 'M4 20 20 4'],
+                    ['geo-line', 'Đường thẳng', 'M2 22 22 2'],
+                    ['geo-perp', 'Vuông góc', 'M12 3v18M4 18h16M12 14h4v4'],
+                    ['geo-parallel', 'Song song', 'M4 17 18 3M6 21 20 7'],
+                    ['geo-bisector', 'Trung trực', 'M4 18h16M12 3v15'],
                   ],
                 },
                 {
                   id: 'circles',
                   label: 'Đường tròn',
+                  icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0',
                   items: [
-                    ['geo-circle', 'Tâm & 1 điểm', 'C'],
-                    ['geo-circumcircle', 'Ngoại tiếp (O)', 'O'],
-                    ['geo-incircle', 'Nội tiếp (I)', ''],
+                    ['geo-circle', 'Tâm & điểm', 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0'],
+                    ['geo-circumcircle', 'Ngoại tiếp (O)', 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z'],
+                    ['geo-incircle', 'Nội tiếp (I)', 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
+                    ['geo-ninepoint', '9 điểm Euler', 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0'],
+                    ['geo-radicalaxis', 'Trục đẳng phương', 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19'],
+                    ['geo-invert', 'Nghịch đảo điểm', 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
                   ],
                 },
                 {
-                  id: 'olympiad',
-                  label: 'Tâm Olympiad',
+                  id: 'centers',
+                  label: 'Tâm tam giác',
+                  icon: 'M12 3l9 16H3z',
                   items: [
-                    ['geo-circumcircle', 'Tâm ngoại tiếp (O)', ''],
-                    ['geo-incircle', 'Đường tròn nội tiếp (I)', ''],
-                    ['geo-orthocenter', 'Trực tâm (H)', ''],
-                    ['geo-centroid', 'Trọng tâm (G)', ''],
+                    ['geo-orthocenter', 'Trực tâm H', 'M12 3l9 16H3zM12 3v16'],
+                    ['geo-centroid', 'Trọng tâm G', 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
+                    ['geo-lemoine', 'Điểm Lemoine K', 'M12 3l9 16H3zM12 11l3 6H9z'],
+                    ['geo-ninepointcenter', 'Tâm 9 điểm N', 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0'],
+                    ['geo-eulerline', 'Đường Euler', 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0'],
                   ],
                 },
-              ] as { id: string; label: string; items: [GeoTool, string, string][] }[]
+              ] as { id: string; label: string; icon: string; items: [GeoTool, string, string][] }[]
             ).map((grp) => {
               const activeItem = grp.items.find(([gt]) => gt === tool);
               const isOpen = openGeoGroup === grp.id;
@@ -3367,27 +3376,30 @@ export default function SmpStudio() {
                   <button
                     type="button"
                     className={`studio-btn ${activeItem ? 'active' : ''}`}
+                    style={{ gap: 5 }}
                     onClick={() => setOpenGeoGroup(isOpen ? null : grp.id)}
                   >
+                    <Icon d={activeItem ? activeItem[2] : grp.icon} size={14} />
                     <span>{activeItem ? activeItem[1] : grp.label}</span>
-                    <span style={{ opacity: 0.7, fontSize: '0.7rem', marginLeft: 3 }}>▾</span>
+                    <span style={{ opacity: 0.7, fontSize: '0.7rem', marginLeft: 2 }}>▾</span>
                   </button>
                   {isOpen && (
                     <div className="studio-geo-dd-menu" role="menu">
-                      {grp.items.map(([gt, lbl, key]) => (
+                      {grp.items.map(([gt, lbl, ic]) => (
                         <button
                           key={gt + lbl}
                           type="button"
                           role="menuitem"
                           className={`studio-geo-dd-item ${tool === gt ? 'active' : ''}`}
+                          style={{ justifyContent: 'flex-start', gap: 8 }}
                           onClick={() => {
                             setTool(gt);
                             setGeoPendingIds([]);
                             setOpenGeoGroup(null);
                           }}
                         >
+                          <Icon d={ic} size={14} />
                           <span>{lbl}</span>
-                          {key && <kbd>{key}</kbd>}
                         </button>
                       ))}
                     </div>
@@ -4489,12 +4501,50 @@ export default function SmpStudio() {
                   flexDirection: 'column',
                 }}
               >
-                <div style={{ aspectRatio: '840 / 1188', width: '100%', background: '#fdfbf7', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                  {pg.bgImageDataUrl ? (
-                    <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
-                  ) : (
-                    <span style={{ fontSize: '0.7rem', opacity: 0.35 }}>A4</span>
+                <div style={{ aspectRatio: '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
+                  {pg.bgImageDataUrl && (
+                    <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
                   )}
+                  {(() => {
+                    const { w: sW, h: sH } = getSheetSize(doc.pageMode);
+                    const pW = sW || 840;
+                    const pH = sH || 1188;
+                    const y0 = idx * (pH + 28);
+                    const y1 = y0 + pH;
+                    const pStrokes = doc.strokes.filter((st) => st.points.some((pt) => pt.y >= y0 && pt.y <= y1));
+                    const pDiagrams = doc.diagrams.filter((dg) => dg.y + dg.h >= y0 && dg.y <= y1);
+                    const pMath = doc.mathBlocks.filter((mb) => mb.y >= y0 && mb.y <= y1);
+                    const hasContent = pStrokes.length > 0 || pDiagrams.length > 0 || pMath.length > 0 || (idx === 0 && doc.geoObjects.length > 0);
+                    if (!hasContent && !pg.bgImageDataUrl) {
+                      return <span style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Trang trống</span>;
+                    }
+                    return (
+                      <svg viewBox={`0 ${y0} ${pW} ${pH}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+                        {pStrokes.map((st) => (
+                          <polyline
+                            key={st.id}
+                            fill="none"
+                            stroke={st.color}
+                            strokeWidth={Math.max(4, st.size * 1.4)}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            opacity={st.opacity ?? 1}
+                            points={st.points.map((pt) => `${pt.x},${pt.y}`).join(' ')}
+                          />
+                        ))}
+                        {pDiagrams.map((dg) =>
+                          dg.kind === 'ellipse' ? (
+                            <ellipse key={dg.id} cx={dg.x + dg.w / 2} cy={dg.y + dg.h / 2} rx={Math.abs(dg.w) / 2} ry={Math.abs(dg.h) / 2} fill="none" stroke={dg.strokeColor || '#0F172A'} strokeWidth={5} />
+                          ) : (
+                            <rect key={dg.id} x={dg.x} y={dg.y} width={Math.max(10, dg.w)} height={Math.max(10, dg.h)} fill="none" stroke={dg.strokeColor || '#0F172A'} strokeWidth={5} />
+                          )
+                        )}
+                        {pMath.map((mb) => (
+                          <rect key={mb.id} x={mb.x} y={mb.y} width={140} height={36} rx={6} fill="rgba(0,158,179,0.18)" stroke="#009eb3" strokeWidth={3} />
+                        ))}
+                      </svg>
+                    );
+                  })()}
                 </div>
                 <div style={{ padding: '4px 6px', fontSize: '0.7rem', fontWeight: 600, textAlign: 'center', background: 'var(--card-bg, #fff)', borderTop: '1px solid rgba(128,128,128,0.16)' }}>
                   Trang {idx + 1}
@@ -5312,6 +5362,7 @@ export default function SmpStudio() {
             <button type="button" className={`studio-btn ${exportTab === 'tex' ? 'active' : ''}`} style={{ flex: 1, height: 26, fontSize: '0.72rem', justifyContent: 'center' }} onClick={() => setExportTab('tex')}>Tài liệu</button>
             <button type="button" className={`studio-btn ${exportTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 26, fontSize: '0.72rem', justifyContent: 'center' }} onClick={() => setExportTab('tikz')}>Mã nguồn</button>
           </div>
+          <div style={{ height: 1, background: 'rgba(15, 23, 42, 0.1)', margin: '3px 2px' }} />
           {exportTab === 'tex' ? (
             <>
               <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer'); setShowExportModal(false); }}>

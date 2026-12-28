@@ -546,25 +546,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 onClick={() => onOpenNotebook(nb.id)}
               >
                 <div className="smp-dash-cover-stage">
-                  {nb.folder && (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: 8,
-                        right: 8,
-                        fontSize: '0.6rem',
-                        fontWeight: 700,
-                        padding: '2px 7px',
-                        borderRadius: 999,
-                        background: 'rgba(0, 158, 179,0.1)',
-                        color: '#009eb3',
-                        zIndex: 2,
-                      }}
-                    >
-                      {nb.folder}
-                    </span>
-                  )}
-
                   {/* Basic macOS + SMP Notebook Cover */}
                   <div
                     className="smp-notebook-cover"
