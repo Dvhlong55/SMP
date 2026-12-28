@@ -2044,22 +2044,29 @@ export default function SmpStudio() {
       return;
     }
 
-    // 120Hz Coalesced Ink Capture + Hold-to-Shape Timer
+    // 120Hz Coalesced Ink Capture (Excalidraw-grade Safari Apple Pencil pressure stabilization)
     if (activeStrokeRef.current) {
       const nativeEv = e.nativeEvent;
       const coalesced =
         typeof nativeEv.getCoalescedEvents === 'function' ? nativeEv.getCoalescedEvents() : [nativeEv];
       const list = coalesced.length > 0 ? coalesced : [nativeEv];
+      const fallbackPressure = nativeEv.pressure > 0 ? nativeEv.pressure : 0.5;
 
       for (const ev of list) {
+        // Guard against WebKit/Safari iPadOS coalesced events with (0, 0) coordinates
+        if (ev.clientX === 0 && ev.clientY === 0 && (nativeEv.clientX !== 0 || nativeEv.clientY !== 0)) continue;
         const wp = screenToWorld(ev.clientX, ev.clientY);
         const pts = activeStrokeRef.current.points;
         const last = pts[pts.length - 1];
-        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 0.4) {
+        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 0.6) {
+          // Safari iPadOS often reports pressure=0 on intermediate coalesced pen events:
+          // fall back to main event pressure and low-pass smooth to prevent micro-gaps!
+          const rawP = ev.pressure > 0 ? ev.pressure : fallbackPressure;
+          const smoothP = last ? last.pressure * 0.65 + rawP * 0.35 : rawP;
           pts.push({
             x: wp.x,
             y: wp.y,
-            pressure: ev.pointerType === 'pen' ? Math.max(0.05, ev.pressure) : (ev.pressure || 0.5),
+            pressure: smoothP,
             tiltX: ev.tiltX,
             tiltY: ev.tiltY,
             t: ev.timeStamp,
@@ -2067,15 +2074,8 @@ export default function SmpStudio() {
         }
       }
 
-      // Capture predicted nib point (Safari/Chrome Apple Pencil low-latency prediction)
-      const predList =
-        typeof nativeEv.getPredictedEvents === 'function' ? nativeEv.getPredictedEvents() : [];
-      if (predList.length > 0) {
-        const lastPred = predList[predList.length - 1];
-        predictedPtRef.current = screenToWorld(lastPred.clientX, lastPred.clientY);
-      } else {
-        predictedPtRef.current = null;
-      }
+      // Do not use getPredictedEvents() on Safari iPadOS (causes forward/backward nib jitter)
+      predictedPtRef.current = null;
 
       // Reset Hold-to-Shape timer (420ms stillness snaps freehand line/circle/polygon)
       if (activeStrokeRef.current.snapped) {
