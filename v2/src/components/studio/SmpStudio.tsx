@@ -416,16 +416,6 @@ export default function SmpStudio() {
   );
   const islandRef = useRef<HTMLDivElement | null>(null);
   const [sliderPillY, setSliderPillY] = useState<number | null>(null);
-
-  useEffect(() => {
-    const island = islandRef.current;
-    if (!island) { setSliderPillY(null); return; }
-    const activeBtn = island.querySelector<HTMLElement>('[data-di-active="1"]');
-    if (!activeBtn) { setSliderPillY(null); return; }
-    const islandRect = island.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 34) / 2);
-  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos]);
   const [zoomLocked, setZoomLocked] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
@@ -455,6 +445,16 @@ export default function SmpStudio() {
   const [islandCorner, setIslandCorner] = useState<'tl' | 'tr' | 'bl' | 'br' | null>(null);
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
+
+  useEffect(() => {
+    const island = islandRef.current;
+    if (!island) { setSliderPillY(null); return; }
+    const activeBtn = island.querySelector<HTMLElement>('[data-di-active="1"]');
+    if (!activeBtn) { setSliderPillY(null); return; }
+    const islandRect = island.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 34) / 2);
+  }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos]);
 
   // Viewport & Fullscreen Zen
   const [camera, setCamera] = useState<CameraState>({ x: 40, y: 24, zoom: 1 });
