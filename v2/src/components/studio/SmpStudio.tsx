@@ -4247,14 +4247,6 @@ export default function SmpStudio() {
             </select>
           </div>
           <div className="studio-set-row">
-            <span>Zoom</span>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera(getCenteredCamera(doc.pageMode, 1))}>{Math.round(camera.zoom * 100)}%</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
-            </div>
-          </div>
-          <div className="studio-set-row">
             <span>Màu giấy</span>
             <select value={paperPreset} onChange={(e) => setPaperPreset(e.target.value as 'cream' | 'white' | 'chalk' | 'navy')}>
               <option value="cream">Warm Cream</option>
@@ -4263,6 +4255,42 @@ export default function SmpStudio() {
               <option value="navy">Midnight Navy</option>
             </select>
           </div>
+          <div className="studio-set-sep" />
+          <div className="studio-set-row">
+            <span>Zoom</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera(getCenteredCamera(doc.pageMode, 1))}>{Math.round(camera.zoom * 100)}%</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
+            </div>
+          </div>
+          <div className="studio-set-row">
+            <span>Khóa Zoom</span>
+            <button type="button" className={`studio-btn ${zoomLocked ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => setZoomLocked((v) => !v)}>
+              {zoomLocked ? '🔒 Khóa' : 'Mở'}
+            </button>
+          </div>
+          <div className="studio-set-row">
+            <span>Xem song song</span>
+            <button
+              type="button"
+              className={`studio-btn ${splitView ? 'active' : ''}`}
+              style={{ height: 24, padding: '0 10px' }}
+              onClick={() => {
+                setSplitView((v) => !v);
+                window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+              }}
+            >
+              {splitView ? 'Bật' : 'Tắt'}
+            </button>
+          </div>
+          <div className="studio-set-row">
+            <span>Trình chiếu</span>
+            <button type="button" className={`studio-btn ${presentationMode ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}>
+              {presentationMode ? 'Bật' : 'Tắt'}
+            </button>
+          </div>
+          <div className="studio-set-sep" />
           <div className="studio-set-row">
             <span>Tự đặt tên điểm</span>
             <button
@@ -4279,32 +4307,6 @@ export default function SmpStudio() {
               }}
             >
               {smartInkAutoLabel ? 'Bật' : 'Tắt'}
-            </button>
-          </div>
-          <div className="studio-set-row">
-            <span>Khóa Zoom</span>
-            <button type="button" className={`studio-btn ${zoomLocked ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => setZoomLocked((v) => !v)}>
-              {zoomLocked ? '🔒 Khóa' : 'Mở'}
-            </button>
-          </div>
-          <div className="studio-set-row">
-            <span>Trình chiếu</span>
-            <button type="button" className={`studio-btn ${presentationMode ? 'active' : ''}`} style={{ height: 24, padding: '0 10px' }} onClick={() => { setPresentationMode((v) => !v); setShowSettings(false); }}>
-              {presentationMode ? 'Bật' : 'Tắt'}
-            </button>
-          </div>
-          <div className="studio-set-row">
-            <span>Xem song song</span>
-            <button
-              type="button"
-              className={`studio-btn ${splitView ? 'active' : ''}`}
-              style={{ height: 24, padding: '0 10px' }}
-              onClick={() => {
-                setSplitView((v) => !v);
-                window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
-              }}
-            >
-              {splitView ? 'Bật' : 'Tắt'}
             </button>
           </div>
           <div className="studio-set-row">

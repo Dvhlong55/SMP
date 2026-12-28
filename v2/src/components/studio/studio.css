@@ -1109,11 +1109,36 @@ body.dark-mode .studio-guide-card {
   -webkit-backdrop-filter: none;
 }
 
-.studio-di-flyout,
+@keyframes studioFlyoutIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 4px)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.studio-di-flyout {
+  animation: studioFlyoutIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .studio-settings-popover,
 .studio-popover,
 .studio-guide-card {
   animation: studioPopIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.studio-set-sep {
+  height: 1px;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.09);
+  margin: 4px 0;
+}
+html.dark-mode .studio-set-sep,
+body.dark-mode .studio-set-sep {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .studio-dynamic-island {
