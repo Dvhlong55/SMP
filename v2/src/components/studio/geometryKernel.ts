@@ -564,6 +564,7 @@ export function renderGeoScene(
   // 2. Draw points & Smart Labels on top
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point') continue;
+    if ((geo as { hidden?: boolean }).hidden) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
 
     ctx.save();

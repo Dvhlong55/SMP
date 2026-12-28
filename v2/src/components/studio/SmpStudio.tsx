@@ -3287,7 +3287,7 @@ export default function SmpStudio() {
                 commitScene((prev) => ({
                   ...prev,
                   geoObjects: prev.geoObjects.map((o) =>
-                    idSet.has(o.id) && 'dashed' in o ? { ...o, dashed: !o.dashed } : o
+                    idSet.has(o.id) ? ({ ...o, dashed: !(o as { dashed?: boolean }).dashed } as GeoObject) : o
                   ),
                 }));
               }}
