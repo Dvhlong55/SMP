@@ -3605,6 +3605,14 @@ export default function SmpStudio() {
                 }
               }
             }}
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              setModeTab('ink');
+              setTool('fountain');
+              setShowDiPillars(false);
+              setDiFlyout(null);
+              window.smpToast?.('Đã chuyển nhanh về Bút máy', 'info');
+            }}
             onPointerUp={(e) => {
               const st = islandDragRef.current;
               islandDragRef.current = null;
@@ -3614,13 +3622,26 @@ export default function SmpStudio() {
                 if (rect) {
                   const rx = e.clientX - rect.left;
                   const ry = e.clientY - rect.top;
-                  if (ry < 110) setIslandDock('top');
-                  else if (ry > rect.height - 90) setIslandDock('bottom');
-                  else if (rx < rect.width / 2) setIslandDock('left');
-                  else setIslandDock('right');
+                  const nearLeft = rx < 96;
+                  const nearRight = rx > rect.width - 96;
+                  const nearTop = ry < 110;
+                  const nearBottom = ry > rect.height - 96;
+                  const inCorner = (nearLeft || nearRight) && (nearTop || nearBottom);
+                  if (inCorner) {
+                    setIslandDock(nearLeft ? 'left' : 'right');
+                    setIslandExpanded(false);
+                  } else if (nearTop) {
+                    setIslandDock('top');
+                    setIslandExpanded(true);
+                  } else if (nearBottom) {
+                    setIslandDock('bottom');
+                    setIslandExpanded(true);
+                  } else {
+                    setIslandDock(rx < rect.width / 2 ? 'left' : 'right');
+                    setIslandExpanded(true);
+                  }
                 }
                 setIslandDragPos(null);
-                setIslandExpanded(true);
               } else {
                 setShowDiPillars((v) => !v);
                 setDiFlyout(null);
