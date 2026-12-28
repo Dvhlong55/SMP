@@ -294,6 +294,7 @@ export default function SmpStudio() {
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [paperPreset, setPaperPreset] = useState<'cream' | 'white' | 'chalk' | 'navy'>('cream');
   const [zoomLocked, setZoomLocked] = useState(false);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
@@ -712,9 +713,9 @@ export default function SmpStudio() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isDark = document.body.classList.contains('dark-mode');
-    const bgStage = isDark ? '#0B1120' : '#EAE5DA';
-    const bgPaper = isDark ? '#1E293B' : '#FAF8F2';
+    const isDark = document.body.classList.contains('dark-mode') || paperPreset === 'chalk' || paperPreset === 'navy';
+    const bgStage = paperPreset === 'navy' ? '#070B14' : paperPreset === 'chalk' ? '#0F172A' : isDark ? '#0B1120' : '#EAE5DA';
+    const bgPaper = paperPreset === 'white' ? '#FFFFFF' : paperPreset === 'chalk' ? '#1E293B' : paperPreset === 'navy' ? '#0B1120' : '#FAF8F2';
     const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
     const axisColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.34)';
 
@@ -876,7 +877,7 @@ export default function SmpStudio() {
     renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, hideDraft, paperPreset]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -3468,6 +3469,15 @@ export default function SmpStudio() {
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
               <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
             </div>
+          </div>
+          <div className="studio-set-row">
+            <span>Màu giấy</span>
+            <select value={paperPreset} onChange={(e) => setPaperPreset(e.target.value as 'cream' | 'white' | 'chalk' | 'navy')}>
+              <option value="cream">Warm Cream</option>
+              <option value="white">Trắng tinh</option>
+              <option value="chalk">Bảng đen</option>
+              <option value="navy">Midnight Navy</option>
+            </select>
           </div>
           <div className="studio-set-row">
             <span>Khóa Zoom</span>
