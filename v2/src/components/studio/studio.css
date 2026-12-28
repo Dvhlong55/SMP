@@ -1550,3 +1550,471 @@ body.dark-mode .studio-guide-card {
   flex-shrink: 0;
   transform: translateY(-1px);
 }
+
+/* ── Studio Dashboard: macOS + SMP Light Theme & Mobile Optimization ── */
+.smp-dash {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  display: flex;
+  background: #F4F6F9;
+  color: #0F172A;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+}
+
+.smp-dash-backdrop {
+  display: none;
+}
+
+.smp-dash-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease,
+              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 40;
+}
+
+.smp-dash-sidebar.collapsed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.smp-dash-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 18px 26px 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.smp-dash-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.smp-dash-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.smp-dash-hamburger {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0F172A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.smp-dash-hamburger:hover {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.28);
+  color: #0284C7;
+}
+.smp-dash-hamburger:active {
+  transform: scale(0.94);
+}
+
+.smp-dash-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', 'STIX Two Text', Georgia, serif;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Expandable Search Pill (expands smoothly to the LEFT from icon) */
+.smp-dash-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 36px;
+  width: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.18s ease,
+              box-shadow 0.18s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.smp-dash-search.open {
+  width: 260px;
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12), 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.smp-dash-search-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.smp-dash-search-btn:hover {
+  color: #0284C7;
+}
+
+.smp-dash-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  padding: 0 4px 0 14px;
+  font-size: 0.8rem;
+  color: #0F172A;
+  font-family: inherit;
+}
+.smp-dash-search-input::placeholder {
+  color: #94A3B8;
+}
+
+.smp-dash-search-clear {
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.07);
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.78rem;
+  line-height: 1;
+  padding: 0;
+}
+.smp-dash-search-clear:hover {
+  background: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+}
+
+/* Quick Launch Cards (no redundant corner badges) */
+.smp-dash-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.smp-dash-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.16s ease,
+              box-shadow 0.16s ease,
+              background-color 0.16s ease;
+  min-width: 0;
+}
+.smp-dash-quick-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(2, 132, 199, 0.28);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  background: #ffffff;
+}
+.smp-dash-quick-card:active {
+  transform: scale(0.98);
+}
+
+.smp-dash-quick-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0284C7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.smp-dash-quick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.smp-dash-quick-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.smp-dash-quick-sub {
+  font-size: 0.7rem;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Notebook Grid & Minimalist macOS + SMP Covers */
+.smp-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.smp-dash-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  overflow: visible;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.18s ease,
+              border-color 0.18s ease;
+}
+.smp-dash-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(2, 132, 199, 0.25);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+}
+
+.smp-dash-cover-stage {
+  height: 152px;
+  padding: 14px 18px 12px;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.smp-notebook-cover {
+  position: relative;
+  width: 96px;
+  height: 126px;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset,
+              -2px 6px 14px rgba(15, 23, 42, 0.18),
+              2px 0 0 rgba(255,255,255,0.92),
+              3px 2px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 10px 10px 16px;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.smp-dash-card:hover .smp-notebook-cover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.smp-notebook-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: rgba(15, 23, 42, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.smp-notebook-crease {
+  position: absolute;
+  left: 13px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.smp-notebook-label {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 3px;
+  padding: 5px 6px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.smp-notebook-label-brand {
+  font-family: 'Playfair Display', 'STIX Two Text', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: #0284C7;
+  line-height: 1;
+}
+
+.smp-notebook-label-rule {
+  height: 1px;
+  background: rgba(15, 23, 42, 0.14);
+  margin: 2px 0 1px;
+}
+
+.smp-notebook-label-line {
+  height: 2px;
+  width: 72%;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .smp-dash-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(15, 23, 42, 0.26);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .smp-dash-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(272px, 82vw);
+    box-shadow: 12px 0 36px rgba(15, 23, 42, 0.16);
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .smp-dash-sidebar.collapsed {
+    width: min(272px, 82vw);
+    padding: 18px 14px;
+    transform: translateX(-105%);
+    opacity: 1;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .smp-dash-main {
+    padding: 14px 14px 28px;
+    gap: 14px;
+  }
+
+  .smp-dash-heading {
+    font-size: 1.05rem;
+  }
+
+  .smp-dash-search.open {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(100% - 46px);
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .smp-dash-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .smp-dash-quick-card {
+    padding: 11px 11px;
+    gap: 9px;
+  }
+
+  .smp-dash-quick-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .smp-dash-quick-title {
+    font-size: 0.78rem;
+  }
+
+  .smp-dash-quick-sub {
+    font-size: 0.66rem;
+  }
+
+  .smp-dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .smp-dash-cover-stage {
+    height: 136px;
+    padding: 12px 10px 10px;
+  }
+
+  .smp-notebook-cover {
+    width: 82px;
+    height: 110px;
+    padding: 10px 8px 8px 14px;
+  }
+}

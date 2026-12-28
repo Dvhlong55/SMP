@@ -1,8 +1,8 @@
 // ========================================================
-//   SMP Studio — 2-Column Academic Library Hub (Mono SMP)
-//   Sidebar (Folder Icons + ⋮ Menu) + Document Grid
+//   SMP Studio — 2-Column Academic Library Hub (macOS + SMP)
+//   Collapsible Sidebar · Expandable Search · Minimal Covers
 // ========================================================
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { PageMode, StudioMeta } from './types';
 
 interface StudioDashboardProps {
@@ -24,6 +24,20 @@ interface StudioDashboardProps {
 
 const FOLDER_SWATCHES = ['#0284C7', '#0F172A', '#2563EB', '#15803D', '#7E22CE', '#0891B2'];
 
+// Basic macOS + SMP cover palettes (calm academic tones)
+const COVER_THEMES = [
+  { bg: 'linear-gradient(155deg, #0EA5E9 0%, #0284C7 55%, #0369A1 100%)', brand: '#0284C7', pattern: 'rgba(255,255,255,0.22)' },
+  { bg: 'linear-gradient(155deg, #334155 0%, #1E293B 55%, #0F172A 100%)', brand: '#0F172A', pattern: 'rgba(255,255,255,0.14)' },
+  { bg: 'linear-gradient(155deg, #38BDF8 0%, #0284C7 100%)', brand: '#0369A1', pattern: 'rgba(255,255,255,0.24)' },
+  { bg: 'linear-gradient(155deg, #F8FAFC 0%, #E2E8F0 100%)', brand: '#0284C7', pattern: 'rgba(15,23,42,0.1)', light: true },
+];
+
+function getCoverTheme(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  return COVER_THEMES[hash % COVER_THEMES.length];
+}
+
 const FolderIcon = ({ color }: { color?: string }) => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill={color && color !== '#0F172A' && color !== '#F8FAFC' ? color : 'none'} stroke={color && color !== '#F8FAFC' ? color : 'currentColor'} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
@@ -44,6 +58,58 @@ const DotsIcon = () => (
   </svg>
 );
 
+const HamburgerIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <line x1="4" y1="6.5" x2="20" y2="6.5" />
+    <line x1="4" y1="12" x2="20" y2="12" />
+    <line x1="4" y1="17.5" x2="20" y2="17.5" />
+  </svg>
+);
+
+const SearchIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="11" cy="11" r="7" />
+    <line x1="20" y1="20" x2="16.2" y2="16.2" />
+  </svg>
+);
+
+const QuickIcon = ({ kind }: { kind: 'a4' | 'beamer' | 'whiteboard' | 'pdf' }) => {
+  if (kind === 'a4') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="8" y1="13" x2="16" y2="13" />
+        <line x1="8" y1="17" x2="13" y2="17" />
+      </svg>
+    );
+  }
+  if (kind === 'beamer') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="4" width="20" height="13" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+    );
+  }
+  if (kind === 'whiteboard') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 19l7-7 3 3-7 7-3-3z" />
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </svg>
+  );
+};
+
 export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   notebooks,
   trashCount,
@@ -58,11 +124,27 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onDeleteFolder,
   folderColors,
   onChangeFolderColor,
-  onCloseDashboard,
 }) => {
   const [selectedFolder, setSelectedFolder] = useState<string>('ALL');
   const [search, setSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 768 : true
+  );
   const [openMenu, setOpenMenu] = useState<{ kind: 'folder' | 'doc'; id: string } | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (searchOpen) {
+      requestAnimationFrame(() => searchInputRef.current?.focus());
+    }
+  }, [searchOpen]);
+
+  const closeSidebarOnMobile = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setSidebarOpen(false);
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase().replace(/^#/, '');
@@ -80,52 +162,37 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
   return (
     <div
+      className="smp-dash"
       onClick={() => openMenu && setOpenMenu(null)}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 999990,
-        display: 'grid',
-        gridTemplateColumns: '252px 1fr',
-        background: '#F4F6F9',
-        color: '#0F172A',
-        fontFamily: "'JetBrains Mono', monospace",
-      }}
     >
-      {/* Left Sidebar (macOS Light Frosted) */}
-      <aside
-        style={{
-          background: 'rgba(255, 255, 255, 0.86)',
-          backdropFilter: 'blur(24px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-          borderRight: '1px solid rgba(15, 23, 42, 0.08)',
-          color: '#0F172A',
-          padding: '18px 14px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 12,
-          overflowY: 'auto',
-          fontFamily: "'JetBrains Mono', monospace",
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.94rem', letterSpacing: '0.01em', color: '#0F172A' }}>
-            <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: '#0284C7', boxShadow: '0 0 0 3px rgba(2,132,199,0.16)' }} />
-            <span>SMP Studio</span>
-          </div>
-          <button
-            type="button"
-            onClick={onCloseDashboard}
-            title="Quay lại trang đang viết"
-            style={{ border: '1px solid rgba(15,23,42,0.08)', background: 'rgba(15,23,42,0.05)', color: '#334155', borderRadius: 999, width: 26, height: 26, cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+      {/* Mobile Backdrop */}
+      <div
+        className={`smp-dash-backdrop ${sidebarOpen ? 'open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+      />
+
+      {/* Left Sidebar (macOS Light Frosted, Collapsible) */}
+      <aside className={`smp-dash-sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 2px' }}>
+          <span
+            style={{
+              fontWeight: 700,
+              fontSize: '1.12rem',
+              letterSpacing: '-0.01em',
+              color: '#0F172A',
+              fontFamily: "'Playfair Display', 'STIX Two Text', Georgia, serif",
+            }}
           >
-            ×
-          </button>
+            Studio
+          </span>
         </div>
 
         <button
           type="button"
-          onClick={() => onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined)}
+          onClick={() => {
+            onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined);
+            closeSidebarOnMobile();
+          }}
           style={{
             width: '100%',
             padding: '10px 14px',
@@ -139,9 +206,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             textAlign: 'center',
             fontFamily: 'inherit',
             boxShadow: '0 4px 12px rgba(2, 132, 199, 0.28)',
+            whiteSpace: 'nowrap',
           }}
         >
-          + Tạo sổ mới (A4)
+          + Tạo sổ mới
         </button>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem' }}>
@@ -152,7 +220,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             <button
               key={sys.id}
               type="button"
-              onClick={() => setSelectedFolder(sys.id)}
+              onClick={() => {
+                setSelectedFolder(sys.id);
+                closeSidebarOnMobile();
+              }}
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -166,6 +237,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 cursor: 'pointer',
                 textAlign: 'left',
                 fontFamily: 'inherit',
+                whiteSpace: 'nowrap',
               }}
             >
               <span>{sys.label}</span>
@@ -185,7 +257,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             return (
               <div key={f} style={{ position: 'relative' }}>
                 <div
-                  onClick={() => setSelectedFolder(f)}
+                  onClick={() => {
+                    setSelectedFolder(f);
+                    closeSidebarOnMobile();
+                  }}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -233,7 +308,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       top: 'calc(100% + 2px)',
                       right: 6,
                       minWidth: 184,
-                      background: 'rgba(255, 255, 255, 0.94)',
+                      background: 'rgba(255, 255, 255, 0.96)',
                       backdropFilter: 'blur(24px) saturate(180%)',
                       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
                       border: '1px solid rgba(15,23,42,0.1)',
@@ -327,9 +402,9 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           })}
         </div>
 
-        {/* Clean Footer: Trash + Back to Home */}
+        {/* Clean Footer */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10, borderTop: '1px solid rgba(15,23,42,0.08)', fontSize: '0.76rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#64748B' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', color: '#64748B', whiteSpace: 'nowrap' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
             </svg>
@@ -346,6 +421,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               color: '#0F172A',
               textDecoration: 'none',
               background: 'rgba(15,23,42,0.05)',
+              whiteSpace: 'nowrap',
             }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
@@ -357,95 +433,180 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
       </aside>
 
       {/* Right Main Workspace */}
-      <main style={{ padding: '22px 28px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 20, fontFamily: "'JetBrains Mono', monospace" }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700 }}>
-            {selectedFolder === 'ALL' ? 'Tất cả tài liệu' : selectedFolder === 'UNFILED' ? 'Chưa phân loại' : selectedFolder}
-          </h2>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="⌕ Tìm tên tài liệu, #thẻ..."
-            style={{
-              width: 280,
-              height: 36,
-              padding: '0 14px',
-              borderRadius: 999,
-              border: '1px solid rgba(15,23,42,0.1)',
-              background: 'rgba(255,255,255,0.9)',
-              fontSize: '0.8rem',
-              fontFamily: 'inherit',
-            }}
-          />
+      <main className="smp-dash-main">
+        <div className="smp-dash-topbar">
+          <div className="smp-dash-title-wrap">
+            <button
+              type="button"
+              className="smp-dash-hamburger"
+              aria-label={sidebarOpen ? 'Thu gọn thanh bên' : 'Mở thanh bên'}
+              title={sidebarOpen ? 'Thu gọn thanh bên' : 'Mở thanh bên'}
+              onClick={() => setSidebarOpen((v) => !v)}
+            >
+              <HamburgerIcon />
+            </button>
+            <h2 className="smp-dash-heading">
+              {selectedFolder === 'ALL' ? 'Tất cả tài liệu' : selectedFolder === 'UNFILED' ? 'Chưa phân loại' : selectedFolder}
+            </h2>
+          </div>
+
+          {/* Expandable Search Icon -> Horizontal Pill Expanding Left */}
+          <div className={`smp-dash-search ${searchOpen ? 'open' : ''}`}>
+            {searchOpen && (
+              <>
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  className="smp-dash-search-input"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      if (search) setSearch('');
+                      else setSearchOpen(false);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (!search.trim()) setSearchOpen(false);
+                  }}
+                  placeholder="Tìm tài liệu, #thẻ..."
+                />
+                {search && (
+                  <button
+                    type="button"
+                    className="smp-dash-search-clear"
+                    aria-label="Xóa tìm kiếm"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setSearch('');
+                      searchInputRef.current?.focus();
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+              </>
+            )}
+            <button
+              type="button"
+              className="smp-dash-search-btn"
+              aria-label="Tìm kiếm"
+              title="Tìm kiếm"
+              onMouseDown={(e) => {
+                if (searchOpen) e.preventDefault();
+              }}
+              onClick={() => {
+                if (searchOpen && !search.trim()) {
+                  setSearchOpen(false);
+                } else {
+                  setSearchOpen(true);
+                  requestAnimationFrame(() => searchInputRef.current?.focus());
+                }
+              }}
+            >
+              <SearchIcon />
+            </button>
+          </div>
         </div>
 
-        {/* Quick Launch Strip (4 Cards) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
-          {[
-            { title: 'Blank A4', sub: 'Giấy chấm bi Trắng', badge: 'A4', onClick: () => onCreateNotebook('a4') },
-            { title: 'Beamer 16:9', sub: 'Slide giảng dạy', badge: '16:9', onClick: () => onCreateNotebook('beamer') },
-            { title: 'Whiteboard', sub: 'Bảng vẽ vô hạn', badge: 'WB', onClick: () => onCreateNotebook('infinite') },
-            { title: 'Import PDF', sub: 'Giải đề trực tiếp', badge: 'PDF', onClick: onImportPdf },
-          ].map((c) => (
+        {/* Quick Launch Strip (4 Clean Cards, Responsive 2x2 on Mobile, No Redundant Badges) */}
+        <div className="smp-dash-quick">
+          {([
+            { kind: 'a4', title: 'Sổ A4', sub: 'Giấy chấm bi', onClick: () => onCreateNotebook('a4') },
+            { kind: 'beamer', title: 'Beamer 16:9', sub: 'Slide giảng dạy', onClick: () => onCreateNotebook('beamer') },
+            { kind: 'whiteboard', title: 'Whiteboard', sub: 'Bảng vô hạn', onClick: () => onCreateNotebook('infinite') },
+            { kind: 'pdf', title: 'Import PDF', sub: 'Giải đề trực tiếp', onClick: onImportPdf },
+          ] as const).map((c) => (
             <button
               key={c.title}
               type="button"
+              className="smp-dash-quick-card"
               onClick={c.onClick}
-              style={{
-                padding: '14px 16px',
-                borderRadius: 14,
-                border: '1px solid rgba(15,23,42,0.08)',
-                background: '#fff',
-                textAlign: 'left',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 4,
-                fontFamily: 'inherit',
-                boxShadow: '0 2px 8px rgba(15,23,42,0.04)',
-              }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0F172A' }}>{c.title}</span>
-                <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999, background: 'rgba(2,132,199,0.1)', color: '#0284C7' }}>{c.badge}</span>
-              </div>
-              <span style={{ fontSize: '0.72rem', color: '#64748B' }}>{c.sub}</span>
+              <span className="smp-dash-quick-icon">
+                <QuickIcon kind={c.kind} />
+              </span>
+              <span className="smp-dash-quick-text">
+                <span className="smp-dash-quick-title">{c.title}</span>
+                <span className="smp-dash-quick-sub">{c.sub}</span>
+              </span>
             </button>
           ))}
         </div>
 
-        {/* Document Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(195px, 1fr))', gap: 14 }}>
+        {/* Document Grid with Minimalist macOS + SMP Notebook Covers */}
+        <div className="smp-dash-grid">
           {filtered.map((nb) => {
             const isDocMenu = openMenu?.kind === 'doc' && openMenu.id === nb.id;
+            const cover = getCoverTheme(nb.id || nb.title);
             return (
               <div
                 key={nb.id}
+                className="smp-dash-card"
                 onClick={() => onOpenNotebook(nb.id)}
-                style={{
-                  position: 'relative',
-                  borderRadius: 14,
-                  border: '1px solid rgba(15,23,42,0.08)',
-                  background: '#fff',
-                  overflow: 'visible',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: '0 4px 12px rgba(15,23,42,0.04)',
-                }}
               >
-                <div style={{ height: 124, background: '#FFFFFF', backgroundImage: 'radial-gradient(rgba(15,23,42,0.09) 1px, transparent 1px)', backgroundSize: '14px 14px', borderRadius: '14px 14px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
-                  <span style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 600 }}>SMP NOTE</span>
+                <div className="smp-dash-cover-stage">
                   {nb.folder && (
-                    <span style={{ position: 'absolute', top: 8, right: 8, fontSize: '0.62rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999, background: 'rgba(2,132,199,0.12)', color: '#0284C7' }}>
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        fontSize: '0.6rem',
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        background: 'rgba(2,132,199,0.1)',
+                        color: '#0284C7',
+                        zIndex: 2,
+                      }}
+                    >
                       {nb.folder}
                     </span>
                   )}
+
+                  {/* Basic macOS + SMP Notebook Cover */}
+                  <div
+                    className="smp-notebook-cover"
+                    style={{
+                      background: cover.bg,
+                      border: cover.light ? '1px solid rgba(15,23,42,0.12)' : 'none',
+                    }}
+                  >
+                    <span
+                      className="smp-notebook-spine"
+                      style={{
+                        background: cover.light ? 'rgba(15,23,42,0.08)' : 'rgba(15,23,42,0.22)',
+                      }}
+                    />
+                    <span className="smp-notebook-crease" />
+
+                    {/* Top Minimal Editorial Label */}
+                    <div className="smp-notebook-label">
+                      <span className="smp-notebook-label-brand" style={{ color: cover.brand }}>SMP</span>
+                      <span className="smp-notebook-label-rule" />
+                      <span className="smp-notebook-label-line" />
+                    </div>
+
+                    {/* Subtle Geometric Watermark at bottom-right */}
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke={cover.pattern}
+                      strokeWidth="1.2"
+                      style={{ alignSelf: 'flex-end', position: 'relative', zIndex: 1 }}
+                    >
+                      <circle cx="12" cy="12" r="9.5" />
+                      <path d="M7.25 3.77L4.22 17.45L21.46 12.83Z" />
+                    </svg>
+                  </div>
                 </div>
+
                 <div style={{ padding: '10px 10px 10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#0F172A' }}>{nb.title}</div>
                     <div style={{ fontSize: '0.68rem', color: '#64748B', marginTop: 2 }}>
                       {new Date(nb.updatedAt).toLocaleDateString('vi-VN')}
                     </div>
@@ -483,11 +644,13 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       right: 8,
                       bottom: 40,
                       minWidth: 140,
-                      background: '#fff',
-                      border: '1px solid rgba(15,23,42,0.14)',
-                      borderRadius: 9,
+                      background: 'rgba(255,255,255,0.96)',
+                      backdropFilter: 'blur(24px) saturate(180%)',
+                      WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+                      border: '1px solid rgba(15,23,42,0.1)',
+                      borderRadius: 12,
                       padding: 4,
-                      boxShadow: '0 12px 30px rgba(15,23,42,0.18)',
+                      boxShadow: '0 12px 30px rgba(15,23,42,0.16)',
                       zIndex: 50,
                       display: 'flex',
                       flexDirection: 'column',
@@ -504,21 +667,21 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           onRenameNotebook(nb.id, next.trim());
                         }
                       }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
                       <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
                       <span>Đổi tên</span>
                     </button>
                     {notebooks.length > 1 && (
                       <>
-                        <div style={{ height: 1, background: 'rgba(15,23,42,0.1)', margin: '2px 4px' }} />
+                        <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '2px 4px' }} />
                         <button
                           type="button"
                           onClick={() => {
                             setOpenMenu(null);
                             onDeleteNotebook(nb.id);
                           }}
-                          style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
+                          style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 8, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
                         >
                           <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
                           <span>Xóa</span>
