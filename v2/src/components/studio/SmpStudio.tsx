@@ -1798,6 +1798,9 @@ export default function SmpStudio() {
       setSelectedDiagramId(null);
       setSelectedMathId(null);
       setSelectedGeoIds([]);
+      // Hand tool grabs & pans the paper smoothly when dragging empty space
+      dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
+      return;
       return;
     }
 
@@ -4223,9 +4226,9 @@ export default function SmpStudio() {
           <div className="studio-set-row">
             <span>Zoom</span>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera({ x: 40, y: 24, zoom: 1 })}>{Math.round(camera.zoom * 100)}%</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => ({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera(getCenteredCamera(doc.pageMode, 1))}>{Math.round(camera.zoom * 100)}%</button>
+              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
             </div>
           </div>
           <div className="studio-set-row">
@@ -4348,7 +4351,7 @@ export default function SmpStudio() {
           <div className="studio-di-anchor">
           <button
             type="button"
-            className="studio-btn studio-icon-btn active"
+            className={`studio-btn studio-icon-btn ${tool !== 'select' && tool !== 'pan' ? 'active' : ''}`}
             style={{ cursor: islandDragPos ? 'grabbing' : 'grab', touchAction: 'none' }}
             title={showDiPillars ? 'Ẩn 4 công cụ lớn' : 'Chọn 4 công cụ lớn · Kéo để di chuyển'}
             onPointerDown={(e) => {
@@ -4814,7 +4817,6 @@ export default function SmpStudio() {
                   </div>
                 )}
               </div>
-              <button type="button" className={`studio-btn studio-icon-btn ${tool === 'pan' || tool === 'select' ? 'active' : ''}`} title="Bàn tay (Kéo trang, điểm & nhãn)" onClick={() => { setTool('select'); setDiFlyout(null); }}><Icon d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8l-1.7-1.7a2 2 0 0 0-2.8 2.8L6 20a6 6 0 0 0 12 0v-7" size={15} /></button>
             </>
           )}
         </div>
