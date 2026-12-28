@@ -3775,9 +3775,13 @@ export default function SmpStudio() {
         </div>
       </div>
 
-      {/* Floating Geometry Style Pill (100% icons, 2-tone Light/Dark, positioned right above selected object!) */}
+      {/* Floating Geometry Style Pill (macOS Liquid Glass, Eye-Off icon, Point Label Switch + Auto-LaTeX Input) */}
       {selectedGeoIds.length > 0 && !lassoPillPos && (() => {
-        const g = evaluatedGeo.get(selectedGeoIds[0]);
+        const selId = selectedGeoIds[0];
+        const g = evaluatedGeo.get(selId);
+        const rawObj = doc.geoObjects.find((o) => o.id === selId) as (GeoObject & { label?: string; hideLabel?: boolean; dashed?: boolean; hidden?: boolean }) | undefined;
+        const isPoint = g?.kind === 'point';
+        const showLabel = isPoint && !rawObj?.hideLabel;
         let wx = 420, wy = 240;
         if (g?.kind === 'point') { wx = g.x; wy = g.y; }
         else if (g?.kind === 'segment') { wx = (g.a.x + g.b.x) / 2; wy = Math.min(g.a.y, g.b.y); }
@@ -3787,10 +3791,12 @@ export default function SmpStudio() {
         const shellRect = shellRef.current?.getBoundingClientRect();
         const offX = rect && shellRect ? rect.left - shellRect.left : 0;
         const offY = rect && shellRect ? rect.top - shellRect.top : 0;
-        const sx = Math.max(24, Math.min((shellRect?.width || 800) - 160, offX + wx * camera.zoom + camera.x));
-        const sy = Math.max(58, offY + wy * camera.zoom + camera.y - 48);
+        const sx = Math.max(24, Math.min((shellRect?.width || 800) - 180, offX + wx * camera.zoom + camera.x));
+        const sy = Math.max(58, offY + wy * camera.zoom + camera.y - 50);
         return (
           <div
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
             style={{
               position: 'absolute',
               left: sx,
@@ -3799,32 +3805,36 @@ export default function SmpStudio() {
               zIndex: 82,
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 4,
-              padding: '4px 6px',
+              gap: 6,
+              padding: '5px 8px',
               borderRadius: 999,
-              background: 'var(--card-bg, #ffffff)',
-              color: 'var(--text-dark, #0F172A)',
-              border: '1px solid var(--border-light, rgba(15, 23, 42, 0.16))',
-              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.16)',
+              background: 'var(--glass-bg)',
+              backdropFilter: 'blur(24px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+              color: 'var(--studio-ink)',
+              border: '1px solid var(--glass-border)',
+              boxShadow: 'var(--glass-shadow)',
             }}
           >
-            <button
-              type="button"
-              className="studio-btn studio-icon-btn"
-              style={{ width: 28, height: 28, borderRadius: '50%' }}
-              title="Đổi nét liền / nét đứt"
-              onClick={() => {
-                const idSet = new Set(selectedGeoIds);
-                commitScene((prev) => ({
-                  ...prev,
-                  geoObjects: prev.geoObjects.map((o) =>
-                    idSet.has(o.id) ? ({ ...o, dashed: !(o as { dashed?: boolean }).dashed } as GeoObject) : o
-                  ),
-                }));
-              }}
-            >
-              <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
-            </button>
+            {!isPoint && (
+              <button
+                type="button"
+                className="studio-btn studio-icon-btn"
+                style={{ width: 28, height: 28, borderRadius: '50%' }}
+                title="Đổi nét liền / nét đứt"
+                onClick={() => {
+                  const idSet = new Set(selectedGeoIds);
+                  commitScene((prev) => ({
+                    ...prev,
+                    geoObjects: prev.geoObjects.map((o) =>
+                      idSet.has(o.id) ? ({ ...o, dashed: !(o as { dashed?: boolean }).dashed } as GeoObject) : o
+                    ),
+                  }));
+                }}
+              >
+                <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
+              </button>
+            )}
             <button
               type="button"
               className="studio-btn studio-icon-btn"
@@ -3841,8 +3851,78 @@ export default function SmpStudio() {
                 setSelectedGeoIds([]);
               }}
             >
-              <Icon d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M1 1l22 22" size={14} />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
             </button>
+            {isPoint && (
+              <>
+                <span style={{ width: 1, height: 16, background: 'rgba(128,128,128,0.22)' }} />
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.72, userSelect: 'none' }}>Tên</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={showLabel}
+                    className={`mac-switch ${showLabel ? 'on' : ''}`}
+                    title={showLabel ? 'Ẩn tên điểm' : 'Hiện tên điểm'}
+                    onClick={() => {
+                      commitScene((prev) => ({
+                        ...prev,
+                        geoObjects: prev.geoObjects.map((o) =>
+                          o.id === selId
+                            ? ({
+                                ...o,
+                                hideLabel: showLabel,
+                                label: !showLabel && !(o as { label?: string }).label ? nextPointLabel(prev.geoObjects) : (o as { label?: string }).label,
+                              } as GeoObject)
+                            : o
+                        ),
+                      }));
+                    }}
+                  />
+                  {showLabel && (
+                    <input
+                      type="text"
+                      value={rawObj?.label || ''}
+                      placeholder="A_1"
+                      title="Nhập tên điểm (tự động hiển thị LaTeX, vd: A_1, O', \alpha)"
+                      onKeyDown={(e) => {
+                        e.stopPropagation();
+                        if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur();
+                      }}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: prev.geoObjects.map((o) =>
+                            o.id === selId ? ({ ...o, label: val, hideLabel: false } as GeoObject) : o
+                          ),
+                        }));
+                      }}
+                      style={{
+                        width: 58,
+                        height: 24,
+                        padding: '0 7px',
+                        borderRadius: 999,
+                        border: '1px solid rgba(2, 132, 199, 0.35)',
+                        background: 'rgba(2, 132, 199, 0.06)',
+                        color: 'inherit',
+                        fontSize: '0.76rem',
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                        fontStyle: 'italic',
+                        fontWeight: 600,
+                        outline: 'none',
+                      }}
+                    />
+                  )}
+                </div>
+              </>
+            )}
+            <span style={{ width: 1, height: 16, background: 'rgba(128,128,128,0.22)' }} />
             <button
               type="button"
               className="studio-btn studio-icon-btn studio-math-close"
@@ -4582,8 +4662,26 @@ export default function SmpStudio() {
                           }
                         }}
                       >
-                        <Icon d={pen.icon} size={15} />
-                        <span className="studio-ink-dot" style={{ background: color }} />
+                        {pen.id === 'fountain' && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                            <path d="M2 2l7.586 7.586" stroke={color} strokeWidth="2.2" />
+                            <circle cx="11" cy="11" r="2" fill={color} stroke={tool === pen.id ? '#fff' : color} strokeWidth="1" />
+                          </svg>
+                        )}
+                        {pen.id === 'ballpoint' && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                            <path d="M3.5 16.5L7.5 20.5L2 22Z" fill={color} stroke={color} strokeWidth="1" />
+                          </svg>
+                        )}
+                        {pen.id === 'highlighter' && (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+                            <path d="m9 11-6 6v3h9l3-3" fill={color} fillOpacity="0.85" stroke={tool === pen.id ? '#fff' : color} strokeWidth="1.4" />
+                          </svg>
+                        )}
                       </button>
                       {diFlyout === `pen-${pen.id}` && (
                         <div className="studio-di-flyout" style={{ minWidth: 184, gap: 8, padding: 10 }} onClick={(e) => e.stopPropagation()}>

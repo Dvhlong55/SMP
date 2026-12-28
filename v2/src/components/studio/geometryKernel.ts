@@ -425,6 +425,10 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
       const ev = map.get(obj.id);
       if (ev) (ev as { hidden?: boolean }).hidden = true;
     }
+    if ((obj as { hideLabel?: boolean }).hideLabel) {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { hideLabel?: boolean }).hideLabel = true;
+    }
   }
 
   return map;
@@ -580,20 +584,74 @@ export function renderGeoScene(
     ctx.strokeStyle = isSel ? '#0284c7' : '#111827';
     ctx.stroke();
 
-    // Smart label offset with clean white halo (lblw) so labels never collide with lines!
-    if (geo.label) {
+    // Smart label offset with clean white halo (lblw) + auto LaTeX subscript/superscript/Greek!
+    if (geo.label && !(geo as { hideLabel?: boolean }).hideLabel) {
       const off = labelOffsets?.get(id);
       const lx = geo.x + (off?.dx ?? 8);
       const ly = geo.y + (off?.dy ?? -6);
-      ctx.font = 'italic 600 15px "Playfair Display", Georgia, serif';
+      const cleaned = geo.label
+        .replace(/^\$+|\$+$/g, '')
+        .replace(/\\alpha/g, 'α')
+        .replace(/\\beta/g, 'β')
+        .replace(/\\gamma/g, 'γ')
+        .replace(/\\delta/g, 'δ')
+        .replace(/\\theta/g, 'θ')
+        .replace(/\\lambda/g, 'λ')
+        .replace(/\\mu/g, 'μ')
+        .replace(/\\pi/g, 'π')
+        .replace(/\\sigma/g, 'σ')
+        .replace(/\\omega/g, 'ω')
+        .replace(/\\Omega/g, 'Ω')
+        .replace(/\\Gamma/g, 'Γ')
+        .replace(/\\Delta/g, 'Δ')
+        .replace(/\\Sigma/g, 'Σ')
+        .replace(/\\infty/g, '∞')
+        .replace(/\\prime/g, '′')
+        .replace(/'/g, '′');
+
+      // Tokenize base, _{sub} / _x, ^{sup} / ^x
+      const tokens: { text: string; script?: 'sub' | 'sup' }[] = [];
+      let i = 0;
+      while (i < cleaned.length) {
+        const ch = cleaned[i];
+        if ((ch === '_' || ch === '^') && i + 1 < cleaned.length) {
+          const script: 'sub' | 'sup' = ch === '_' ? 'sub' : 'sup';
+          i++;
+          if (cleaned[i] === '{') {
+            const close = cleaned.indexOf('}', i + 1);
+            if (close !== -1) {
+              tokens.push({ text: cleaned.slice(i + 1, close), script });
+              i = close + 1;
+              continue;
+            }
+          }
+          tokens.push({ text: cleaned[i], script });
+          i++;
+        } else {
+          let j = i + 1;
+          while (j < cleaned.length && cleaned[j] !== '_' && cleaned[j] !== '^') j++;
+          tokens.push({ text: cleaned.slice(i, j) });
+          i = j;
+        }
+      }
+
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
       ctx.lineWidth = 3.5;
       ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
-      ctx.strokeText(geo.label, lx, ly);
       ctx.fillStyle = '#111827';
-      ctx.fillText(geo.label, lx, ly);
+      let curX = lx;
+      for (const tk of tokens) {
+        const isScript = tk.script === 'sub' || tk.script === 'sup';
+        ctx.font = isScript
+          ? 'italic 600 10.5px "Playfair Display", Georgia, serif'
+          : 'italic 600 15px "Playfair Display", Georgia, serif';
+        const dy = tk.script === 'sub' ? 3.5 : tk.script === 'sup' ? -6.5 : 0;
+        ctx.strokeText(tk.text, curX, ly + dy);
+        ctx.fillText(tk.text, curX, ly + dy);
+        curX += ctx.measureText(tk.text).width;
+      }
     }
     ctx.restore();
   }
