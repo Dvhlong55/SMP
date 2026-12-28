@@ -2127,3 +2127,215 @@ body.dark-mode .studio-guide-card {
     padding: 10px 8px 8px 14px;
   }
 }
+
+/* ========================================================
+   Comprehensive macOS Dark Mode (High Contrast + SMP #5ce1e6)
+   Prevents black-on-black text across Editor, Popovers & Dashboard
+   ======================================================== */
+html.dark-mode .smp-studio-shell,
+body.dark-mode .smp-studio-shell {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+  --smp-accent: #5ce1e6;
+  --smp-accent-soft: rgba(92, 225, 230, 0.14);
+  --smp-accent-ring: rgba(92, 225, 230, 0.32);
+  --studio-ink: #f1f5f9;
+  --glass-bg: rgba(30, 41, 59, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+html.dark-mode .smp-studio-shell .studio-topbar,
+body.dark-mode .smp-studio-shell .studio-topbar,
+html.dark-mode .smp-studio-shell .studio-subbar,
+body.dark-mode .smp-studio-shell .studio-subbar {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark-mode .smp-studio-shell .studio-btn,
+body.dark-mode .smp-studio-shell .studio-btn,
+html.dark-mode .smp-studio-shell .studio-icon-btn,
+body.dark-mode .smp-studio-shell .studio-icon-btn {
+  color: #e2e8f0;
+}
+
+html.dark-mode .smp-studio-shell .studio-btn:hover,
+body.dark-mode .smp-studio-shell .studio-btn:hover,
+html.dark-mode .smp-studio-shell .studio-icon-btn:hover,
+body.dark-mode .smp-studio-shell .studio-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+html.dark-mode .smp-studio-shell .studio-btn.active,
+body.dark-mode .smp-studio-shell .studio-btn.active,
+html.dark-mode .smp-studio-shell .studio-icon-btn.active,
+body.dark-mode .smp-studio-shell .studio-icon-btn.active,
+html.dark-mode .smp-studio-shell .studio-geo-dd-item.active,
+body.dark-mode .smp-studio-shell .studio-geo-dd-item.active {
+  background: #5ce1e6 !important;
+  color: #0f172a !important;
+}
+
+html.dark-mode .studio-di-slider-pill,
+body.dark-mode .studio-di-slider-pill {
+  background: #5ce1e6 !important;
+  box-shadow: 0 3px 14px rgba(92, 225, 230, 0.36) !important;
+}
+
+html.dark-mode .smp-studio-shell .studio-divider,
+body.dark-mode .smp-studio-shell .studio-divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html.dark-mode .studio-stage,
+body.dark-mode .studio-stage {
+  background: #0b1120 !important;
+}
+
+html.dark-mode .studio-dynamic-island,
+body.dark-mode .studio-dynamic-island,
+html.dark-mode .studio-di-flyout,
+body.dark-mode .studio-di-flyout,
+html.dark-mode .studio-settings-popover,
+body.dark-mode .studio-settings-popover,
+html.dark-mode .studio-popover,
+body.dark-mode .studio-popover,
+html.dark-mode .studio-geo-dd-menu,
+body.dark-mode .studio-geo-dd-menu,
+html.dark-mode .studio-lasso-pill,
+body.dark-mode .studio-lasso-pill,
+html.dark-mode .studio-guide-card,
+body.dark-mode .studio-guide-card {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48) !important;
+}
+
+html.dark-mode .studio-geo-dd-item,
+body.dark-mode .studio-geo-dd-item,
+html.dark-mode .mac-select-trigger,
+body.dark-mode .mac-select-trigger,
+html.dark-mode .mac-select-item,
+body.dark-mode .mac-select-item,
+html.dark-mode .studio-lasso-pill button,
+body.dark-mode .studio-lasso-pill button {
+  color: #e2e8f0 !important;
+}
+
+html.dark-mode .mac-select-trigger,
+body.dark-mode .mac-select-trigger {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.dark-mode .mac-segmented,
+body.dark-mode .mac-segmented {
+  background: rgba(15, 23, 42, 0.55) !important;
+}
+
+html.dark-mode .mac-seg-btn,
+body.dark-mode .mac-seg-btn {
+  color: #94a3b8 !important;
+}
+
+html.dark-mode .mac-seg-btn.on,
+body.dark-mode .mac-seg-btn.on {
+  background: #334155 !important;
+  color: #5ce1e6 !important;
+}
+
+html.dark-mode .studio-math-block .studio-math-mini-btn,
+body.dark-mode .studio-math-block .studio-math-mini-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+html.dark-mode .studio-math-block:hover,
+body.dark-mode .studio-math-block:hover,
+html.dark-mode .studio-math-block.selected,
+body.dark-mode .studio-math-block.selected {
+  background: rgba(30, 41, 59, 0.72) !important;
+}
+
+html.dark-mode .studio-math-rich-wrap .cm-editor,
+body.dark-mode .studio-math-rich-wrap .cm-editor,
+html.dark-mode .studio-math-rich-wrap textarea.studio-math-raw,
+body.dark-mode .studio-math-rich-wrap textarea.studio-math-raw {
+  color: #f1f5f9 !important;
+}
+
+/* Dashboard Dark Mode */
+html.dark-mode .smp-dash,
+body.dark-mode .smp-dash {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .smp-dash-sidebar,
+body.dark-mode .smp-dash-sidebar {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-right-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark-mode .smp-dash-sidebar span,
+body.dark-mode .smp-dash-sidebar span,
+html.dark-mode .smp-dash-heading,
+body.dark-mode .smp-dash-heading {
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .smp-dash-hamburger,
+body.dark-mode .smp-dash-hamburger,
+html.dark-mode .smp-dash-search,
+body.dark-mode .smp-dash-search {
+  background: rgba(30, 41, 59, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark-mode .smp-dash-search-btn,
+body.dark-mode .smp-dash-search-btn,
+html.dark-mode .smp-dash-search-input,
+body.dark-mode .smp-dash-search-input {
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .smp-dash-quick-card,
+body.dark-mode .smp-dash-quick-card,
+html.dark-mode .smp-dash-card,
+body.dark-mode .smp-dash-card {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .smp-dash-quick-title,
+body.dark-mode .smp-dash-quick-title {
+  color: #f8fafc !important;
+}
+
+html.dark-mode .smp-dash-quick-sub,
+body.dark-mode .smp-dash-quick-sub {
+  color: #94a3b8 !important;
+}
+
+html.dark-mode .smp-dash-cover-stage,
+body.dark-mode .smp-dash-cover-stage {
+  background: linear-gradient(180deg, #0f172a 0%, #172033 100%) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.dark-mode .smp-dash-card > div:last-child div,
+body.dark-mode .smp-dash-card > div:last-child div {
+  color: #f1f5f9;
+}
+
+html.dark-mode .smp-dash-card > div:last-child div:last-child,
+body.dark-mode .smp-dash-card > div:last-child div:last-child {
+  color: #94a3b8 !important;
+}
