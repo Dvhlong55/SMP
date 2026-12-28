@@ -3729,7 +3729,17 @@ export default function SmpStudio() {
                       window.smpToast?.(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink', 'info');
                     }}
                   >
-                    <span style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1 }}>SMP</span>
+                    <img
+                      src="/assets/smp-mark.png"
+                      alt="SMP Smart Ink"
+                      style={{
+                        width: 19,
+                        height: 19,
+                        objectFit: 'contain',
+                        filter: smartInkOn ? 'brightness(0) invert(1)' : 'none',
+                        pointerEvents: 'none',
+                      }}
+                    />
                   </button>
                 </>
               )}
