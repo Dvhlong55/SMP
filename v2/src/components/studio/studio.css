@@ -805,7 +805,7 @@ body.dark-mode .studio-di-flyout {
 .smp-studio-shell {
   --studio-navy: #0F172A;
   --studio-cream: #FAF8F2;
-  --studio-red: #B91C1C;
+  --studio-red: #0284c7;
   --studio-gold: #B48A3E;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -1232,7 +1232,24 @@ body.dark-mode .studio-guide-card {
   position: relative;
   z-index: 1;
 }
-.studio-dynamic-island .studio-icon-btn[data-di-active="1"] {
+.studio-lasso-pill {
+  color: #0f172a !important;
+}
+.studio-lasso-pill button {
+  color: #0f172a !important;
+}
+.studio-lasso-pill button.danger {
+  color: #dc2626 !important;
+}
+html.dark-mode .studio-lasso-pill,
+body.dark-mode .studio-lasso-pill,
+html.dark-mode .studio-lasso-pill button,
+body.dark-mode .studio-lasso-pill button {
+  color: #f1f5f9 !important;
+}
+
+.studio-dynamic-island .studio-icon-btn[data-di-active="1"],
+.studio-dynamic-island .studio-icon-btn[data-di-active="1"].active {
   background: transparent !important;
   color: #ffffff !important;
 }
@@ -1465,7 +1482,7 @@ body.dark-mode .studio-guide-card {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #b91c1c;
+  background: #0284c7;
   flex-shrink: 0;
   transform: translateY(-1px);
 }
