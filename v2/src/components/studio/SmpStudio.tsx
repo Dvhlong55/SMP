@@ -4764,6 +4764,11 @@ export default function SmpStudio() {
           notebooks={notebooks}
           trashCount={trashNotebooks.length}
           folders={folders}
+          folderColors={folderColors}
+          onChangeFolderColor={(name, c) => saveFolderColors({ ...folderColors, [name]: c })}
+          onCreateFolder={(name) => {
+            if (!folders.includes(name)) saveFolders([...folders, name]);
+          }}
           onCloseDashboard={() => setShowDashboard(false)}
           onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);

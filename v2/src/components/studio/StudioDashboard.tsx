@@ -14,14 +14,25 @@ interface StudioDashboardProps {
   onImportPdf: () => void;
   onDeleteNotebook: (id: string) => void;
   onRenameNotebook: (id: string, nextTitle: string) => void;
+  onCreateFolder: (name: string) => void;
   onRenameFolder: (oldName: string, newName: string) => void;
   onDeleteFolder: (name: string) => void;
+  folderColors: Record<string, string>;
+  onChangeFolderColor: (name: string, color: string) => void;
   onCloseDashboard: () => void;
 }
 
-const FolderIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+const FOLDER_SWATCHES = ['#F8FAFC', '#38BDF8', '#F59E0B', '#F87171', '#4ADE80', '#C084FC'];
+
+const FolderIcon = ({ color }: { color?: string }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={color && color !== '#F8FAFC' ? color : 'none'} stroke={color || 'currentColor'} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+  </svg>
+);
+
+const MenuIcon = ({ d }: { d: string }) => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+    <path d={d} />
   </svg>
 );
 
@@ -42,8 +53,11 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onImportPdf,
   onDeleteNotebook,
   onRenameNotebook,
+  onCreateFolder,
   onRenameFolder,
   onDeleteFolder,
+  folderColors,
+  onChangeFolderColor,
   onCloseDashboard,
 }) => {
   const [selectedFolder, setSelectedFolder] = useState<string>('ALL');
@@ -180,7 +194,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  <FolderIcon />
+                  <FolderIcon color={folderColors[f]} />
                   <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f}</span>
                   <span style={{ opacity: 0.6, fontSize: '0.72rem' }}>{cnt}</span>
                   <button
@@ -214,12 +228,12 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       position: 'absolute',
                       top: 'calc(100% + 2px)',
                       right: 6,
-                      minWidth: 164,
+                      minWidth: 184,
                       background: '#1E293B',
                       border: '1px solid rgba(255,255,255,0.14)',
-                      borderRadius: 9,
-                      padding: 4,
-                      boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
+                      borderRadius: 10,
+                      padding: 5,
+                      boxShadow: '0 14px 32px rgba(0,0,0,0.4)',
                       zIndex: 50,
                       display: 'flex',
                       flexDirection: 'column',
@@ -233,10 +247,44 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         setOpenMenu(null);
                         onCreateNotebook('a4', f);
                       }}
-                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
-                      + Tạo trang mới
+                      <MenuIcon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" />
+                      <span>Tạo trang mới</span>
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        const name = prompt('Tên thư mục mới:');
+                        if (name && name.trim()) onCreateFolder(name.trim());
+                      }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
+                      <span>Tạo thư mục</span>
+                    </button>
+                    <div style={{ height: 1, background: 'rgba(255,255,255,0.1)', margin: '3px 4px' }} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 9px' }}>
+                      {FOLDER_SWATCHES.map((sw) => (
+                        <button
+                          key={sw}
+                          type="button"
+                          title="Đổi màu thư mục"
+                          onClick={() => onChangeFolderColor(f, sw)}
+                          style={{
+                            width: 15,
+                            height: 15,
+                            borderRadius: '50%',
+                            border: folderColors[f] === sw ? '2px solid #fff' : '1px solid rgba(255,255,255,0.25)',
+                            background: sw,
+                            cursor: 'pointer',
+                            padding: 0,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div style={{ height: 1, background: 'rgba(255,255,255,0.1)', margin: '3px 4px' }} />
                     <button
                       type="button"
                       onClick={() => {
@@ -247,9 +295,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder(next.trim());
                         }
                       }}
-                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#F8FAFC', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
-                      Đổi tên
+                      <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                      <span>Đổi tên</span>
                     </button>
                     <button
                       type="button"
@@ -260,9 +309,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           if (selectedFolder === f) setSelectedFolder('ALL');
                         }
                       }}
-                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#FCA5A5', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#FCA5A5', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
-                      Xóa thư mục
+                      <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                      <span>Xóa thư mục</span>
                     </button>
                   </div>
                 )}
@@ -448,21 +498,26 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                           onRenameNotebook(nb.id, next.trim());
                         }
                       }}
-                      style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#0F172A', cursor: 'pointer', fontFamily: 'inherit' }}
                     >
-                      Đổi tên
+                      <MenuIcon d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                      <span>Đổi tên</span>
                     </button>
                     {notebooks.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          onDeleteNotebook(nb.id);
-                        }}
-                        style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
-                      >
-                        Xóa
-                      </button>
+                      <>
+                        <div style={{ height: 1, background: 'rgba(15,23,42,0.1)', margin: '2px 4px' }} />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            onDeleteNotebook(nb.id);
+                          }}
+                          style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', padding: '7px 9px', borderRadius: 6, border: 'none', background: 'transparent', color: '#DC2626', cursor: 'pointer', fontFamily: 'inherit' }}
+                        >
+                          <MenuIcon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                          <span>Xóa</span>
+                        </button>
+                      </>
                     )}
                   </div>
                 )}
