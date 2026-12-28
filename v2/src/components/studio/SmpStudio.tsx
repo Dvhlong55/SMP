@@ -319,6 +319,7 @@ export default function SmpStudio() {
   const [importTab, setImportTab] = useState<'tikz' | 'json'>('tikz');
   const [eraserMode, setEraserMode] = useState<'stroke' | 'pixel' | 'laser'>('stroke');
   const [islandDock, setIslandDock] = useState<'right' | 'left' | 'top' | 'bottom'>('right');
+  const [islandCorner, setIslandCorner] = useState<'tl' | 'tr' | 'bl' | 'br' | null>(null);
   const [islandDragPos, setIslandDragPos] = useState<Point2D | null>(null);
   const islandDragRef = useRef<{ startX: number; startY: number; moved: boolean } | null>(null);
 
@@ -3577,7 +3578,7 @@ export default function SmpStudio() {
       {/* Dynamic Island Floating Pillar + Real Tool Dock (Draggable + Morphs Top/Left/Right) */}
       {useDynamicIsland && islandDock !== 'top' && (
         <div
-          className={`studio-dynamic-island dock-${islandDock} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
+          className={`studio-dynamic-island dock-${islandDock} ${islandCorner ? `corner-${islandCorner}` : ''} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
           role="toolbar"
           aria-label="Dynamic Island"
           style={islandDragPos ? { left: islandDragPos.x, top: islandDragPos.y, right: 'auto', transform: 'translate(-50%, -50%)' } : undefined}
@@ -3629,20 +3630,25 @@ export default function SmpStudio() {
                   const inCorner = (nearLeft || nearRight) && (nearTop || nearBottom);
                   if (inCorner) {
                     setIslandDock(nearLeft ? 'left' : 'right');
+                    setIslandCorner(nearTop ? (nearLeft ? 'tl' : 'tr') : (nearLeft ? 'bl' : 'br'));
                     setIslandExpanded(false);
                   } else if (nearTop) {
+                    setIslandCorner(null);
                     setIslandDock('top');
                     setIslandExpanded(true);
                   } else if (nearBottom) {
+                    setIslandCorner(null);
                     setIslandDock('bottom');
                     setIslandExpanded(true);
                   } else {
+                    setIslandCorner(null);
                     setIslandDock(rx < rect.width / 2 ? 'left' : 'right');
                     setIslandExpanded(true);
                   }
                 }
                 setIslandDragPos(null);
               } else {
+                setIslandCorner(null);
                 setShowDiPillars((v) => !v);
                 setDiFlyout(null);
                 setIslandExpanded(true);

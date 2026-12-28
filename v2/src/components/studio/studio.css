@@ -778,6 +778,10 @@ body.dark-mode .studio-di-flyout {
   height: 20px;
   margin: 0 2px;
 }
+.studio-dynamic-island.corner-tl { top: 56px; bottom: auto; left: 14px; right: auto; transform: none; }
+.studio-dynamic-island.corner-tr { top: 56px; bottom: auto; right: 14px; left: auto; transform: none; }
+.studio-dynamic-island.corner-bl { bottom: 14px; top: auto; left: 14px; right: auto; transform: none; }
+.studio-dynamic-island.corner-br { bottom: 14px; top: auto; right: 14px; left: auto; transform: none; }
 .studio-dynamic-island:not(.expanded),
 .studio-dynamic-island.dragging {
   width: 44px;
