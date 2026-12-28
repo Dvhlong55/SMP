@@ -395,6 +395,7 @@ export default function SmpStudio() {
   });
   const [labelingPointId, setLabelingPointId] = useState<string | null>(null);
   const pendingLabelRef = useRef<{ pointId: string; strokes: { id: string; pts: Point2D[] }[]; ts: number } | null>(null);
+  const labelCommitTimerRef = useRef<number | null>(null);
   const [showQuickGuide, setShowQuickGuide] = useState(() => {
     try {
       return typeof window !== 'undefined' && localStorage.getItem('smp_studio_guide_seen') !== '1';
@@ -2261,35 +2262,44 @@ export default function SmpStudio() {
 
       if (smartInkOn) {
         // Dedicated Point-Labeling Mode: triggered when user swirled/tapped an existing point!
-        // Routes the next stroke(s) directly to handwritten letter recognition so A/O/I never become segments/circles.
+        // Keeps strokes visible while writing multi-stroke letters (A, H, T, X) and commits after 550ms pause.
         if (labelingPointId) {
+          const targetId = labelingPointId;
           const now = Date.now();
           const prevPend = pendingLabelRef.current;
           const chain =
-            prevPend && prevPend.pointId === labelingPointId && now - prevPend.ts < 1200
+            prevPend && prevPend.pointId === targetId && now - prevPend.ts < 1800
               ? [...prevPend.strokes, { id: finalStroke.id, pts: finalStroke.points }]
               : [{ id: finalStroke.id, pts: finalStroke.points }];
-          const letter = recognizeHandwrittenLabel(chain.map((c) => c.pts));
-          if (letter && (chain.length >= 2 || !['A', 'H', 'T', 'X'].includes(letter))) {
-            const removeIds = new Set(chain.map((c) => c.id));
-            const targetId = labelingPointId;
+          pendingLabelRef.current = { pointId: targetId, strokes: chain, ts: now };
+
+          // Keep the stroke visible on canvas while user finishes writing 2nd/3rd stroke
+          commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, finalStroke] }));
+
+          if (labelCommitTimerRef.current) window.clearTimeout(labelCommitTimerRef.current);
+          labelCommitTimerRef.current = window.setTimeout(() => {
+            const pend = pendingLabelRef.current;
+            if (!pend || pend.pointId !== targetId) return;
+            const letter = recognizeHandwrittenLabel(pend.strokes.map((c) => c.pts));
+            const removeIds = new Set(pend.strokes.map((c) => c.id));
             pendingLabelRef.current = null;
             setLabelingPointId(null);
-            commitScene((prev) => ({
-              ...prev,
-              strokes: prev.strokes.filter((s) => !removeIds.has(s.id)),
-              geoObjects: prev.geoObjects.map((o) => (o.id === targetId ? { ...o, label: letter } : o)),
-            }));
-            notify(`Đã đặt nhãn điểm ${letter} (quay lại Smart Ink)`, 'success');
-            return;
-          }
-          if (chain.length >= 3) {
-            pendingLabelRef.current = null;
-            setLabelingPointId(null);
-          } else {
-            pendingLabelRef.current = { pointId: labelingPointId, strokes: chain, ts: now };
-          }
-          // Fall through to commit temporary ink stroke while waiting for 2nd stroke of A/H/T/X
+            if (letter) {
+              commitScene((prev) => ({
+                ...prev,
+                strokes: prev.strokes.filter((s) => !removeIds.has(s.id)),
+                geoObjects: prev.geoObjects.map((o) => (o.id === targetId ? { ...o, label: letter } : o)),
+              }));
+              notify(`Đã đặt nhãn điểm ${letter}`, 'success');
+            } else {
+              commitScene((prev) => ({
+                ...prev,
+                strokes: prev.strokes.filter((s) => !removeIds.has(s.id)),
+              }));
+              notify('Chưa nhận diện được chữ cái — thử viết lại rõ hơn nhé', 'info');
+            }
+          }, 550);
+          return;
         }
 
         const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineIds);
@@ -4424,6 +4434,27 @@ export default function SmpStudio() {
 
           {islandExpanded && !islandDragPos && (
             <>
+              <button
+                type="button"
+                className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`}
+                title="Bàn tay · Kéo điểm / Hủy chọn cạnh chuẩn"
+                onClick={() => {
+                  setTool('select');
+                  setDiFlyout(null);
+                  setShowDiPillars(false);
+                  if (activeRefLineIds.length > 0) {
+                    setActiveRefLineIds([]);
+                    setSelectedGeoIds([]);
+                    notify('Đã hủy chọn cạnh chuẩn', 'info');
+                  }
+                  if (labelingPointId) {
+                    setLabelingPointId(null);
+                    pendingLabelRef.current = null;
+                  }
+                }}
+              >
+                <Icon d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" size={16} />
+              </button>
               <span className="studio-di-divider" />
 
               {/* Context-Sensitive Real Tools */}
