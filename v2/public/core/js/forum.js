@@ -432,10 +432,14 @@ function getForumTagIcon(tag) {
     return map[tag] || '<span class="chip-latex">\\(\\cdot\\)</span>';
 }
 
+let _forumTypesetTimer = null;
 function typesetForumEl(el) {
-    if (el && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    if (!el || !window.MathJax || typeof window.MathJax.typesetPromise !== 'function') return;
+    if (_forumTypesetTimer) clearTimeout(_forumTypesetTimer);
+    _forumTypesetTimer = setTimeout(() => {
+        _forumTypesetTimer = null;
         window.MathJax.typesetPromise([el]).catch(() => {});
-    }
+    }, 60);
 }
 
 function getTagStyle(tag) {
@@ -785,9 +789,9 @@ function applyFilters() {
 
     if (threads.length === 0) {
         container.innerHTML = `
-            <div style="text-align:center; padding:60px; border:1px dashed var(--border-light); border-radius:8px;">
-                <p style="color:var(--text-muted); font-size:1.1rem;">Không tìm thấy chủ đề nào phù hợp.</p>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:8px;">Hãy tạo chủ đề mới hoặc thử từ khóa khác.</p>
+            <div style="grid-column: 1 / -1; width: 100%; box-sizing: border-box; text-align:center; padding:56px 24px; border:1px dashed var(--border-light); border-radius:12px;">
+                <p style="color:var(--text-muted); font-size:1.05rem; margin:0;">Không tìm thấy chủ đề nào phù hợp.</p>
+                <p style="color:var(--text-muted); font-size:0.84rem; margin:8px 0 0; opacity:0.85;">Hãy tạo chủ đề mới hoặc thử từ khóa khác.</p>
             </div>`;
         return;
     }
