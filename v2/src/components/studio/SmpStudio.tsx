@@ -290,7 +290,9 @@ export default function SmpStudio() {
   const [smartInkOn, setSmartInkOn] = useState(false);
   const [activeRefLineId, setActiveRefLineId] = useState<string | null>(null);
   const [smartChip, setSmartChip] = useState<{ label: string; rawStroke: InkStroke; addedIds: string[] } | null>(null);
+  const [studioToast, setStudioToast] = useState<string | null>(null);
   const smartChipTimerRef = useRef<number | null>(null);
+  const studioToastTimerRef = useRef<number | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -554,6 +556,19 @@ export default function SmpStudio() {
       setHistoryTick((t) => t + 1);
       return { ...prev, ...restored };
     });
+  }, []);
+
+  // Route all Studio notices to a clean bottom-left toast (never center cyan pill!)
+  useEffect(() => {
+    const prevToast = window.smpToast;
+    window.smpToast = (msg: string) => {
+      setStudioToast(msg);
+      if (studioToastTimerRef.current) window.clearTimeout(studioToastTimerRef.current);
+      studioToastTimerRef.current = window.setTimeout(() => setStudioToast(null), 2400);
+    };
+    return () => {
+      window.smpToast = prevToast;
+    };
   }, []);
 
   // Block Safari iPadOS page-level pinch-zoom (gesturestart/gesturechange) so ONLY the paper zooms!
@@ -3278,6 +3293,27 @@ export default function SmpStudio() {
           >
             Xóa
           </button>
+        </div>
+      )}
+
+      {/* Minimalist Bottom-Left Studio Toast (replaces centered cyan site toast) */}
+      {studioToast && !smartChip && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 14,
+            left: 16,
+            zIndex: 86,
+            padding: '5px 10px',
+            borderRadius: 7,
+            background: 'var(--card-bg, #ffffff)',
+            color: 'var(--text-dark, #0F172A)',
+            border: '1px solid rgba(128,128,128,0.25)',
+            fontSize: '0.73rem',
+            pointerEvents: 'none',
+          }}
+        >
+          {studioToast}
         </div>
       )}
 
