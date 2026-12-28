@@ -2986,18 +2986,6 @@ export default function SmpStudio() {
           >
             <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
           </button>
-          <button
-            type="button"
-            className={`studio-btn ${isZen ? 'active spin-close' : ''}`}
-            title={isZen ? 'Thoát Toàn màn hình (Esc)' : 'Phóng to Toàn màn hình (Zen)'}
-            onClick={toggleFullscreenZen}
-          >
-            {isZen ? (
-              <Icon d="M18 6 6 18M6 6l12 12" />
-            ) : (
-              <Icon d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
-            )}
-          </button>
         </div>
       </div>
 
@@ -5339,7 +5327,7 @@ export default function SmpStudio() {
               </div>
             )}
 
-            <div className="studio-tree-footer">
+            <div className="studio-tree-footer" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <button
                 type="button"
                 className={`studio-tree-row ${showTrashTab ? 'active' : ''}`}
@@ -5351,6 +5339,15 @@ export default function SmpStudio() {
                   {showTrashTab ? 'Quay lại cây thư mục' : `Thùng rác (${trashNotebooks.length})`}
                 </span>
               </button>
+              <a
+                href="/"
+                className="studio-tree-row"
+                style={{ width: '100%', border: 'none', fontFamily: 'inherit', background: 'transparent', textDecoration: 'none', color: 'inherit' }}
+                title="Thoát SMP Studio về Trang chủ"
+              >
+                <Icon d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z" size={14} />
+                <span style={{ flex: 1, textAlign: 'left' }}>Về Trang chủ</span>
+              </a>
             </div>
           </aside>
         </div>
