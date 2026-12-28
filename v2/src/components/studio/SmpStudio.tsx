@@ -1914,10 +1914,71 @@ export default function SmpStudio() {
         return;
       }
 
-      // Helper: ensure clicked location has a point (either existing or auto-create free point)
-      const ensurePoint = (): { ptId: string; newObj?: GeoObject } => {
+      // Helper: ensure clicked location has a point — GeoGebra snapping hierarchy:
+      // 1) Existing point  2) Dynamic intersection of 2 nearby curves (nearest branch)
+      // 3) Dynamic pointOnObject locked onto nearest curve (line / segment / circle)
+      // 4) Free point on empty canvas
+      const ensurePoint = (): { ptId: string; newObj?: GeoObject; snappedKind?: 'intersection' | 'curve' } => {
         if (hitPtId) return { ptId: hitPtId };
         const label = nextPointLabel(doc.geoObjects);
+        const snapTol = 16 / camera.zoom;
+        const nearCurves: { id: string; dist: number }[] = [];
+        for (const [id, geo] of evaluatedGeo.entries()) {
+          if (geo.kind === 'point') continue;
+          let d = Infinity;
+          if (geo.kind === 'segment') {
+            const dx = geo.b.x - geo.a.x;
+            const dy = geo.b.y - geo.a.y;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq > 1) {
+              const t = Math.max(0, Math.min(1, ((worldPt.x - geo.a.x) * dx + (worldPt.y - geo.a.y) * dy) / lenSq));
+              d = Math.hypot(worldPt.x - (geo.a.x + t * dx), worldPt.y - (geo.a.y + t * dy));
+            }
+          } else if (geo.kind === 'line') {
+            d = Math.abs((worldPt.x - geo.p.x) * -geo.dy + (worldPt.y - geo.p.y) * geo.dx);
+          } else if (geo.kind === 'circle') {
+            d = Math.abs(Math.hypot(worldPt.x - geo.cx, worldPt.y - geo.cy) - geo.r);
+          }
+          if (d <= snapTol) nearCurves.push({ id, dist: d });
+        }
+        nearCurves.sort((a, b) => a.dist - b.dist);
+
+        // 2 curves nearby → snap to nearest crossing (intersection)
+        if (nearCurves.length >= 2) {
+          const obj1Id = nearCurves[0].id;
+          const obj2Id = nearCurves[1].id;
+          const test0: GeoObject = { id: '__t0', kind: 'intersection', obj1Id, obj2Id, branch: 0, label: '' };
+          const test1: GeoObject = { id: '__t1', kind: 'intersection', obj1Id, obj2Id, branch: 1, label: '' };
+          const ev0 = evaluateGeoScene([...doc.geoObjects, test0]).get('__t0');
+          const ev1 = evaluateGeoScene([...doc.geoObjects, test1]).get('__t1');
+          const d0 = ev0 && ev0.kind === 'point' ? Math.hypot(ev0.x - worldPt.x, ev0.y - worldPt.y) : Infinity;
+          const d1 = ev1 && ev1.kind === 'point' ? Math.hypot(ev1.x - worldPt.x, ev1.y - worldPt.y) : Infinity;
+          if (Math.min(d0, d1) < 36 / camera.zoom) {
+            const branch: 0 | 1 = d1 < d0 ? 1 : 0;
+            const intPt: GeoObject = { id: uid('int'), kind: 'intersection', obj1Id, obj2Id, branch, label };
+            return { ptId: intPt.id, newObj: intPt, snappedKind: 'intersection' };
+          }
+        }
+
+        // 1 curve nearby → lock strictly onto that curve (pointOnObject)
+        if (nearCurves.length >= 1) {
+          const cid = nearCurves[0].id;
+          const cg = evaluatedGeo.get(cid);
+          let param = 0.5;
+          if (cg?.kind === 'segment') {
+            const dx = cg.b.x - cg.a.x;
+            const dy = cg.b.y - cg.a.y;
+            const lenSq = dx * dx + dy * dy;
+            param = lenSq > 1 ? Math.max(0, Math.min(1, ((worldPt.x - cg.a.x) * dx + (worldPt.y - cg.a.y) * dy) / lenSq)) : 0.5;
+          } else if (cg?.kind === 'line') {
+            param = (worldPt.x - cg.p.x) * cg.dx + (worldPt.y - cg.p.y) * cg.dy;
+          } else if (cg?.kind === 'circle') {
+            param = Math.atan2(worldPt.y - cg.cy, worldPt.x - cg.cx);
+          }
+          const ponPt: GeoObject = { id: uid('pon'), kind: 'pointOnObject', targetId: cid, param, label };
+          return { ptId: ponPt.id, newObj: ponPt, snappedKind: 'curve' };
+        }
+
         const newPt: GeoObject = { id: uid('pt'), kind: 'freePoint', x: worldPt.x, y: worldPt.y, label };
         return { ptId: newPt.id, newObj: newPt };
       };
@@ -1925,22 +1986,26 @@ export default function SmpStudio() {
       // Two-point tools: segment, line, circle, midpoint, perpBisector
       if (['geo-segment', 'geo-line', 'geo-circle', 'geo-midpoint', 'geo-bisector'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
-        if (newObj) {
-          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
-        }
         if (geoPendingIds.length === 0) {
+          if (newObj) {
+            commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+          }
           setGeoPendingIds([ptId]);
         } else {
           const aId = geoPendingIds[0];
           if (aId === ptId) return;
+          const nextLbl = nextPointLabel(newObj ? [...doc.geoObjects, newObj] : doc.geoObjects);
           let created: GeoObject;
           if (geoTool === 'geo-segment') created = { id: uid('seg'), kind: 'segment', aId, bId: ptId };
           else if (geoTool === 'geo-line') created = { id: uid('ln'), kind: 'line', aId, bId: ptId };
           else if (geoTool === 'geo-circle') created = { id: uid('cir'), kind: 'circleCenterPoint', centerId: aId, throughId: ptId };
           else if (geoTool === 'geo-bisector') created = { id: uid('pb'), kind: 'perpBisector', aId, bId: ptId, dashed: false };
-          else created = { id: uid('mid'), kind: 'midpoint', aId, bId: ptId, label: nextPointLabel(doc.geoObjects) };
+          else created = { id: uid('mid'), kind: 'midpoint', aId, bId: ptId, label: nextLbl };
 
-          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, created] }));
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, ...(newObj ? [newObj] : []), created],
+          }));
           setGeoPendingIds([]);
         }
         return;
