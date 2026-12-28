@@ -455,7 +455,8 @@ async function loadTagsConfig() {
         
         // Listeners for keyword search
         const searchInput = document.getElementById('forum-search-input');
-        if (searchInput) {
+        if (searchInput && !searchInput._smpBound) {
+            searchInput._smpBound = true;
             let debounceTimer;
             searchInput.addEventListener('input', (e) => {
                 clearTimeout(debounceTimer);
@@ -467,7 +468,8 @@ async function loadTagsConfig() {
         }
         // Custom tags input
         const customInput = document.getElementById('thread-custom-tags');
-        if (customInput) {
+        if (customInput && !customInput._smpBound) {
+            customInput._smpBound = true;
             customInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ',') {
                     e.preventDefault();
@@ -1328,6 +1330,10 @@ function showForumList(skipPushState = false) {
 
 // ─── Form Handlers ────────────────────────────────────────────────────────
 function setupFormHandlers() {
+    const createBtn = document.getElementById('btn-show-create');
+    if (createBtn && createBtn._smpBound) return;
+    if (createBtn) createBtn._smpBound = true;
+
     // Back button
     document.getElementById('btn-back-to-list').addEventListener('click', () => showForumList(false));
 
