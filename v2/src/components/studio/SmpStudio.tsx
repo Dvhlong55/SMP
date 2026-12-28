@@ -324,6 +324,7 @@ const MathBlockCard: React.FC<{
 }> = ({ block, selected, onSelect, onChange, onDelete, onDone, onDragStart }) => {
   const [editing, setEditing] = useState(!block.latex.trim());
   const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
+  const richHostRef = useRef<HTMLDivElement | null>(null);
   const taId = `smp-studio-ve-${block.id}`;
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -336,42 +337,52 @@ const MathBlockCard: React.FC<{
     solution: 'Lời giải',
   };
 
-  // Attach SMP's exact CodeMirror 6 Live Visual Engine (from Challenge 4 / Forum)
+  // Mount SMP's CodeMirror 6 Live Visual Engine inside an isolated imperative container
+  // so SMPRichEditor's wrap.appendChild(textarea) never conflicts with React reconciliation!
   useEffect(() => {
     if (!editing) return;
+    const host = richHostRef.current;
+    if (!host) return;
+
+    host.innerHTML = '';
+    const ta = document.createElement('textarea');
+    ta.id = taId;
+    ta.className = 'studio-math-raw';
+    ta.value = block.latex || '';
+    ta.placeholder = '';
+    host.appendChild(ta);
+
     let cancelled = false;
     let pollTimer: number | null = null;
+    const syncHandler = () => {
+      const api = (window as unknown as {
+        SMPRichEditor?: { getValue: (id: string) => string };
+      }).SMPRichEditor;
+      const nextVal = api ? api.getValue(taId) : ta.value;
+      onChangeRef.current({ latex: nextVal });
+    };
+    ta.addEventListener('input', syncHandler);
+    ta.addEventListener('change', syncHandler);
+
     const attachEditor = () => {
       if (cancelled) return;
       const api = (window as unknown as {
-        SMPRichEditor?: {
-          attach: (id: string, opts?: Record<string, unknown>) => unknown;
-          getValue: (id: string) => string;
-          setValue: (id: string, v: string) => void;
-        };
+        SMPRichEditor?: { attach: (id: string, opts?: Record<string, unknown>) => unknown };
       }).SMPRichEditor;
-      const el = document.getElementById(taId) as HTMLTextAreaElement | null;
-      if (!api || !el) {
+      if (!api) {
         pollTimer = window.setTimeout(attachEditor, 120);
         return;
       }
       api.attach(taId, { placeholder: '' });
-      const syncHandler = () => {
-        const nextVal = api.getValue(taId);
-        onChangeRef.current({ latex: nextVal });
-      };
-      el.addEventListener('input', syncHandler);
-      el.addEventListener('change', syncHandler);
-      return () => {
-        el.removeEventListener('input', syncHandler);
-        el.removeEventListener('change', syncHandler);
-      };
     };
-    const cleanup = attachEditor();
+    attachEditor();
+
     return () => {
       cancelled = true;
       if (pollTimer !== null) window.clearTimeout(pollTimer);
-      if (typeof cleanup === 'function') cleanup();
+      ta.removeEventListener('input', syncHandler);
+      ta.removeEventListener('change', syncHandler);
+      host.innerHTML = '';
     };
   }, [editing, taId]);
 
@@ -464,65 +475,17 @@ const MathBlockCard: React.FC<{
 
       {editing ? (
         <div
+          ref={richHostRef}
           className="studio-math-rich-wrap"
           onPointerDown={(e) => e.stopPropagation()}
           onKeyDown={(e) => {
             e.stopPropagation();
-            if (e.key === 'Escape' && block.latex.trim()) setEditing(false);
-          }}
-        >
-          <textarea
-            id={taId}
-            className="studio-math-raw"
-            defaultValue={block.latex}
-            placeholder=""
-            onInput={(e) => {
-              onChange({ latex: (e.currentTarget as HTMLTextAreaElement).value });
-            }}
-            onChange={(e) => {
-              const ta = e.currentTarget;
-              const val = ta.value;
-              const pos = ta.selectionStart ?? val.length;
-              const before = val.slice(0, pos);
-              for (const sn of SMP_MATH_AUTO_SNIPPETS) {
-                if (before.endsWith(sn.t)) {
-                  const replaceFrom = pos - sn.t.length;
-                  if (sn.w && replaceFrom > 0 && /[a-zA-Z\\]/.test(val[replaceFrom - 1])) continue;
-                  const nextVal = val.slice(0, replaceFrom) + sn.r + val.slice(pos);
-                  const nextPos = replaceFrom + sn.r.length - (sn.back || 0);
-                  onChange({ latex: nextVal });
-                  ta.value = nextVal;
-                  window.requestAnimationFrame(() => {
-                    ta.selectionStart = ta.selectionEnd = nextPos;
-                  });
-                  return;
-                }
-              }
-              onChange({ latex: val });
-            }}
-            onKeyDown={(e) => {
-              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && block.latex.trim()) {
-                e.preventDefault();
-                setEditing(false);
-                return;
-              }
-              const pairs: Record<string, string> = { '{': '}', '(': ')', '[': ']', '$': '$' };
-              const close = pairs[e.key];
-              if (!close) return;
-              const ta = e.currentTarget;
-              const start = ta.selectionStart;
-              const end = ta.selectionEnd;
+            if ((e.key === 'Escape' || ((e.ctrlKey || e.metaKey) && e.key === 'Enter')) && block.latex.trim()) {
               e.preventDefault();
-              const val = ta.value;
-              const next = val.slice(0, start) + e.key + val.slice(start, end) + close + val.slice(end);
-              ta.value = next;
-              onChange({ latex: next });
-              window.requestAnimationFrame(() => {
-                ta.selectionStart = ta.selectionEnd = start + 1;
-              });
-            }}
-          />
-        </div>
+              setEditing(false);
+            }
+          }}
+        />
       ) : (
         <div
           className="studio-math-preview"
