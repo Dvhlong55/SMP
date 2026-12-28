@@ -72,7 +72,7 @@ declare global {
 
 type ModeTab = 'ink' | 'diagram' | 'geo' | 'math';
 
-const INK_SWATCHES = ['#1e293b', '#0284c7', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#f8fafc'];
+const INK_SWATCHES = ['#0F172A', '#B91C1C', '#B48A3E', '#2563EB', '#15803D', '#7E22CE', '#0891B2', '#FFFFFF'];
 const HIGHLIGHT_SWATCHES = ['#fde047', '#67e8f9', '#86efac', '#fda4af', '#d8b4fe'];
 
 const OLYMPIAD_SNIPPETS: { label: string; insert: string }[] = [
@@ -280,8 +280,8 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
 
-  // Ink / Diagram styling
-  const [color, setColor] = useState('#1e293b');
+  // Ink / Diagram styling (SMP Academic Editorial default: Deep Navy #0F172A)
+  const [color, setColor] = useState('#0F172A');
   const [strokeSize, setStrokeSize] = useState(4);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
@@ -704,8 +704,8 @@ export default function SmpStudio() {
     if (!ctx) return;
 
     const isDark = document.body.classList.contains('dark-mode');
-    const bgStage = isDark ? '#14171c' : '#e7e2d5';
-    const bgPaper = isDark ? '#1d222a' : '#fdfbf7';
+    const bgStage = isDark ? '#0B1120' : '#EAE5DA';
+    const bgPaper = isDark ? '#1E293B' : '#FAF8F2';
     const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
     const axisColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.34)';
 

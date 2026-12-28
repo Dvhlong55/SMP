@@ -796,6 +796,41 @@ body.dark-mode .studio-di-flyout {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+/* ── SMP Studio 2.0: Academic Editorial Design Tokens ── */
+.smp-studio-shell {
+  --studio-navy: #0F172A;
+  --studio-cream: #FAF8F2;
+  --studio-red: #B91C1C;
+  --studio-gold: #B48A3E;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+.smp-studio-shell .studio-btn.active,
+.smp-studio-shell .studio-mode-pill.active,
+.smp-studio-shell .studio-dynamic-island .studio-icon-btn.active {
+  background: var(--studio-red) !important;
+  border-color: var(--studio-red) !important;
+  color: #ffffff !important;
+}
+.smp-studio-shell .studio-btn.active-soft {
+  background: rgba(185, 28, 28, 0.12) !important;
+  border-color: rgba(185, 28, 28, 0.35) !important;
+  color: var(--studio-red) !important;
+}
+.studio-dynamic-island .studio-icon-btn {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+}
+html.dark-mode .studio-dynamic-island,
+body.dark-mode .studio-dynamic-island,
+html.dark-mode .studio-di-flyout,
+body.dark-mode .studio-di-flyout,
+html.dark-mode .studio-settings-popover,
+body.dark-mode .studio-settings-popover {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(12px);
+}
 .studio-math-close:hover {
   color: #ef4444 !important;
   background: rgba(239, 68, 68, 0.12) !important;
