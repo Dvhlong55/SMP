@@ -13,20 +13,20 @@ export function invalidateStrokeCache(id?: string) {
   else pathCache.clear();
 }
 
-export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
+export function getPenOptions(tool: PenTool, size: number, isComplete = true): StrokeOptions {
   if (tool === 'fountain') {
     // Excalidraw-grade Apple Pencil tuning: ease-out sine pressure curve,
     // streamline 0.5 for Safari jitter elimination, zero start/end needle pinching
     return {
       size: size * 1.25,
-      thinning: 0.6,
+      thinning: 0.48,
       smoothing: 0.5,
       streamline: 0.5,
       simulatePressure: false,
       easing: (t) => Math.sin((t * Math.PI) / 2),
       start: { taper: 0, cap: true },
       end: { taper: 0, cap: true },
-      last: true,
+      last: isComplete,
     };
   }
   if (tool === 'highlighter') {
@@ -38,20 +38,20 @@ export function getPenOptions(tool: PenTool, size: number): StrokeOptions {
       simulatePressure: false,
       start: { cap: false, taper: 0 },
       end: { cap: false, taper: 0 },
-      last: true,
+      last: isComplete,
     };
   }
   // ballpoint — tuned for crisp math writing & Vietnamese diacritics (Excalidraw feel)
   return {
     size: size * 1.15,
-    thinning: 0.35,
+    thinning: 0.3,
     smoothing: 0.5,
     streamline: 0.5,
     simulatePressure: false,
     easing: (t) => Math.sin((t * Math.PI) / 2),
     start: { cap: true, taper: 0 },
     end: { cap: true, taper: 0 },
-    last: true,
+    last: isComplete,
   };
 }
 
@@ -76,11 +76,14 @@ function getSvgPathFromStrokePoints(points: number[][]): string {
 }
 
 export function buildStrokePath2D(stroke: InkStroke): Path2D {
-  const cached = pathCache.get(stroke.id);
-  if (cached) return cached;
+  const isComplete = stroke.id !== '__active__';
+  if (isComplete) {
+    const cached = pathCache.get(stroke.id);
+    if (cached) return cached;
+  }
 
   const hasRealPressure = stroke.points.some((p) => p.pressure > 0 && p.pressure !== 0.5);
-  const opts = getPenOptions(stroke.tool, stroke.size);
+  const opts = getPenOptions(stroke.tool, stroke.size, isComplete);
   opts.simulatePressure = !hasRealPressure;
 
   // Lift ultra-light Safari Apple Pencil initial contact pressure (0.05..0.15)
@@ -88,11 +91,11 @@ export function buildStrokePath2D(stroke: InkStroke): Path2D {
   const input = stroke.points.map((p) => [
     p.x,
     p.y,
-    hasRealPressure ? Math.min(1, 0.28 + (p.pressure || 0.5) * 0.72) : 0.5,
+    hasRealPressure ? Math.min(1, 0.36 + (p.pressure || 0.5) * 0.64) : 0.5,
   ]);
   const outline = getStroke(input, opts);
   const path = new Path2D(getSvgPathFromStrokePoints(outline));
-  if (stroke.id && stroke.id !== '__active__') {
+  if (isComplete && stroke.id) {
     pathCache.set(stroke.id, path);
   }
   return path;

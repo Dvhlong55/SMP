@@ -482,6 +482,13 @@ export default function SmpStudio() {
 
   const activeStrokeRef = useRef<InkStroke | null>(null);
   const activePenIdRef = useRef<number | null>(null);
+  const activeRafRef = useRef<number | null>(null);
+  const isSafariOrIPadRef = useRef<boolean>(
+    typeof navigator !== 'undefined' &&
+      (/iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+        (/Safari/i.test(navigator.userAgent) && !/Chrome|CriOS|Edg/i.test(navigator.userAgent)))
+  );
   const predictedPtRef = useRef<Point2D | null>(null);
   const geoHoverPtRef = useRef<Point2D | null>(null);
   const laserTrailRef = useRef<{ x: number; y: number; t: number }[]>([]);
@@ -1100,11 +1107,14 @@ export default function SmpStudio() {
     return () => window.removeEventListener('resize', onResize);
   }, [renderStaticCanvas, clampCamera]);
 
-  // ── Active Stroke Canvas Renderer (120Hz Low-Latency) ──
+  // ── Active Stroke Canvas Renderer (Excalidraw-grade Safari-safe 2D Context) ──
   const renderActiveLayer = useCallback(() => {
     const canvas = activeCanvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
+    // Never pass { desynchronized: true } on Safari/iPadOS (unsupported & causes compositing drops)
+    const ctx = isSafariOrIPadRef.current
+      ? canvas.getContext('2d')
+      : canvas.getContext('2d', { desynchronized: true } as CanvasRenderingContext2DSettings);
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1635,7 +1645,10 @@ export default function SmpStudio() {
   // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // Skip setPointerCapture for Apple Pencil on Safari/iPadOS (known WebKit pointercancel bug)
+    if (!(isSafariOrIPadRef.current && e.pointerType === 'pen')) {
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+    }
     // Auto-enable Apple Pencil Only (palm rejection) the moment a real pen touches the screen
     if (e.pointerType === 'pen' && !applePencilOnly) {
       setApplePencilOnly(true);
@@ -2052,25 +2065,24 @@ export default function SmpStudio() {
       return;
     }
 
-    // 120Hz Coalesced Ink Capture (Excalidraw-grade Safari Apple Pencil pressure stabilization)
+    // Ink Capture (Excalidraw-grade: skip buggy WebKit getCoalescedEvents on Safari/iPadOS!)
     if (activeStrokeRef.current) {
       const nativeEv = e.nativeEvent;
       const coalesced =
-        typeof nativeEv.getCoalescedEvents === 'function' ? nativeEv.getCoalescedEvents() : [nativeEv];
+        !isSafariOrIPadRef.current && typeof nativeEv.getCoalescedEvents === 'function'
+          ? nativeEv.getCoalescedEvents()
+          : [nativeEv];
       const list = coalesced.length > 0 ? coalesced : [nativeEv];
       const fallbackPressure = nativeEv.pressure > 0 ? nativeEv.pressure : 0.5;
 
       for (const ev of list) {
-        // Guard against WebKit/Safari iPadOS coalesced events with (0, 0) coordinates
         if (ev.clientX === 0 && ev.clientY === 0 && (nativeEv.clientX !== 0 || nativeEv.clientY !== 0)) continue;
         const wp = screenToWorld(ev.clientX, ev.clientY);
         const pts = activeStrokeRef.current.points;
         const last = pts[pts.length - 1];
-        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 0.6) {
-          // Safari iPadOS often reports pressure=0 on intermediate coalesced pen events:
-          // fall back to main event pressure and low-pass smooth to prevent micro-gaps!
+        if (!last || Math.hypot(wp.x - last.x, wp.y - last.y) >= 0.5) {
           const rawP = ev.pressure > 0 ? ev.pressure : fallbackPressure;
-          const smoothP = last ? last.pressure * 0.65 + rawP * 0.35 : rawP;
+          const smoothP = last ? last.pressure * 0.6 + rawP * 0.4 : rawP;
           pts.push({
             x: wp.x,
             y: wp.y,
@@ -2082,7 +2094,6 @@ export default function SmpStudio() {
         }
       }
 
-      // Do not use getPredictedEvents() on Safari iPadOS (causes forward/backward nib jitter)
       predictedPtRef.current = null;
 
       // Reset Hold-to-Shape timer (420ms stillness snaps freehand line/circle/polygon)
@@ -2099,7 +2110,13 @@ export default function SmpStudio() {
         }
       }, 420);
 
-      requestAnimationFrame(() => renderActiveLayer());
+      // Single-RAF coalesced paint (prevents stacking duplicate redraws per frame on 120Hz ProMotion)
+      if (activeRafRef.current === null) {
+        activeRafRef.current = window.requestAnimationFrame(() => {
+          activeRafRef.current = null;
+          renderActiveLayer();
+        });
+      }
     }
   };
 
@@ -2535,19 +2552,17 @@ export default function SmpStudio() {
     return () => window.removeEventListener('wheel', onNativeWheel);
   }, [zoomLocked, clampCamera]);
 
-  // Block iPadOS Safari Apple Pencil Scribble & palm-touch hijacking (prevents mid-stroke pointercancel)
+  // Block iPadOS Safari scroll/gesture hijacking on touchmove ONLY (never prevent touchstart on stylus,
+  // which conflicts with WebKit Pointer Event synthesis and fires premature pointercancel!)
   useEffect(() => {
     const canvas = activeCanvasRef.current;
     if (!canvas) return;
-    const blockTouch = (e: TouchEvent) => {
-      // Prevent Safari Scribble / scroll / text-selection from firing pointercancel mid-stroke
+    const blockTouchMove = (e: TouchEvent) => {
       if (e.cancelable) e.preventDefault();
     };
-    canvas.addEventListener('touchstart', blockTouch, { passive: false });
-    canvas.addEventListener('touchmove', blockTouch, { passive: false });
+    canvas.addEventListener('touchmove', blockTouchMove, { passive: false });
     return () => {
-      canvas.removeEventListener('touchstart', blockTouch);
-      canvas.removeEventListener('touchmove', blockTouch);
+      canvas.removeEventListener('touchmove', blockTouchMove);
     };
   }, []);
 
