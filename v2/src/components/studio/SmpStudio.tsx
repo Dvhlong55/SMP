@@ -20,6 +20,7 @@ import {
   renderGeoScene,
 } from './geometryKernel';
 import { parseTikZToGeoObjects } from './tikzParser';
+import { classifySmartInk } from './smartInkClassifier';
 import {
   detectHoldToShape,
   getStrokesBounds,
@@ -285,6 +286,8 @@ export default function SmpStudio() {
   const [strokeSize, setStrokeSize] = useState(4);
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
+  const [smartInkOn, setSmartInkOn] = useState(false);
+  const [activeRefLineId, setActiveRefLineId] = useState<string | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -1953,13 +1956,77 @@ export default function SmpStudio() {
       return;
     }
 
-    // Commit Ink Stroke
+    // Commit Ink Stroke (or Smart Ink dynamic geometry conversion!)
     if (activeStrokeRef.current) {
       const finalStroke: InkStroke = { ...activeStrokeRef.current, id: uid('ink'), layer: activeLayer };
       activeStrokeRef.current = null;
       predictedPtRef.current = null;
       setIsActivelyDrawing(false);
       renderActiveLayer();
+
+      if (smartInkOn) {
+        const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineId);
+        if (res.kind === 'reference') {
+          setActiveRefLineId(res.lineId);
+          setSelectedGeoIds([res.lineId]);
+          window.smpToast?.('✦ Đã chọn đường chuẩn (kéo nét tiếp để bắt // hoặc ⊥)', 'info');
+          return;
+        }
+        if (res.kind === 'point') {
+          const lbl = nextPointLabel(doc.geoObjects);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('pt'), kind: 'freePoint', x: res.x, y: res.y, label: lbl }],
+          }));
+          window.smpToast?.(`✦ Đã dựng điểm ${lbl}`, 'success');
+          return;
+        }
+        if (res.kind === 'circumcircle') {
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('cc'), kind: 'circumcircle', aId: res.aId, bId: res.bId, cId: res.cId },
+              { id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: 'O' },
+            ],
+          }));
+          window.smpToast?.('✦ Đã dựng đường tròn ngoại tiếp (O)', 'success');
+          return;
+        }
+        if (res.kind === 'parallel' || res.kind === 'perp') {
+          const newObjs: GeoObject[] = [];
+          let ptId = res.pointId;
+          if (!ptId) {
+            ptId = uid('pt');
+            newObjs.push({ id: ptId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+          }
+          newObjs.push(
+            res.kind === 'perp'
+              ? { id: uid('perp'), kind: 'perpLine', pointId: ptId, lineId: res.refLineId, rightAngle: true, dashed: false }
+              : { id: uid('par'), kind: 'parallelLine', pointId: ptId, lineId: res.refLineId, dashed: false }
+          );
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
+          window.smpToast?.(res.kind === 'perp' ? '✦ Đã khóa đường vuông góc (⊥)' : '✦ Đã khóa đường song song (//)', 'success');
+          return;
+        }
+        if (res.kind === 'segment') {
+          const newObjs: GeoObject[] = [];
+          let aId = res.aId;
+          let bId = res.bId;
+          if (!aId) {
+            aId = uid('pt');
+            newObjs.push({ id: aId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+          }
+          if (!bId) {
+            bId = uid('pt');
+            newObjs.push({ id: bId, kind: 'freePoint', x: res.end.x, y: res.end.y, label: nextPointLabel([...doc.geoObjects, ...newObjs]) });
+          }
+          newObjs.push({ id: uid('seg'), kind: 'segment', aId, bId });
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
+          return;
+        }
+      }
+
       commitScene((prev) => ({ ...prev, strokes: [...prev.strokes, finalStroke] }));
     }
   };
@@ -3461,6 +3528,17 @@ export default function SmpStudio() {
                       )}
                     </div>
                   ))}
+                  <button
+                    type="button"
+                    className={`studio-btn studio-icon-btn ${smartInkOn ? 'active' : ''}`}
+                    title="Smart Ink — Tự nhận diện Điểm, Đường tròn ngoại tiếp, //, ⊥"
+                    onClick={() => {
+                      setSmartInkOn((v) => !v);
+                      window.smpToast?.(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink', 'info');
+                    }}
+                  >
+                    <span style={{ fontSize: '0.95rem', lineHeight: 1 }}>✦</span>
+                  </button>
                 </>
               )}
 
