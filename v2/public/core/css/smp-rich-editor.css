@@ -120,16 +120,20 @@ body.parchment-mode .cm-smp-math-cmd {
 
 /* Live Visual Math Widget (khi con trỏ rời khỏi công thức) */
 .smp-math-widget {
-    display: inline-block;
-    vertical-align: middle;
-    padding: 1px 5px;
-    margin: 0 2px;
-    border-radius: 4px;
+    display: inline;
+    vertical-align: baseline;
+    padding: 0 1px;
+    margin: 0;
+    border-radius: 3px;
     cursor: text;
     transition: background-color 0.15s ease;
     max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: visible;
+}
+.smp-math-widget:not(.is-block) mjx-container {
+    display: inline !important;
+    margin: 0 !important;
+    vertical-align: baseline !important;
 }
 
 .smp-math-widget:hover {
