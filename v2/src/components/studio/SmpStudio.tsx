@@ -463,7 +463,8 @@ export default function SmpStudio() {
   const [timerSec, setTimerSec] = useState(0);
   const [timerCountdown, setTimerCountdown] = useState(false);
   const [timerRunning, setTimerRunning] = useState(false);
-  const [customTimerMin, setCustomTimerMin] = useState('30');
+  const [customTimerMin, setCustomTimerMin] = useState('180');
+  const [timerModeTab, setTimerModeTab] = useState<'exam' | 'practice'>('exam');
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
@@ -492,7 +493,7 @@ export default function SmpStudio() {
     if (!activeBtn) { setSliderPillY(null); return; }
     const islandRect = island.getBoundingClientRect();
     const btnRect = activeBtn.getBoundingClientRect();
-    setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 34) / 2);
+    setSliderPillY(btnRect.top - islandRect.top + (btnRect.height - 40) / 2);
   }, [tool, modeTab, eraserMode, islandExpanded, islandDock, islandDragPos]);
 
   // Viewport & Fullscreen Zen
@@ -3069,7 +3070,8 @@ export default function SmpStudio() {
             id="smp-exam-mode-btn"
             type="button"
             className={`studio-btn ${timerRunning ? 'active-soft' : ''}`}
-            title="Bộ đếm giờ & Phòng thi"
+            title="Đồng hồ"
+            style={timerRunning ? { background: 'rgba(0, 158, 179, 0.12)', borderColor: 'rgba(0, 158, 179, 0.32)', color: '#009eb3' } : undefined}
             onClick={() => setShowTimerMenu((v) => !v)}
           >
             <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z" size={14} />
@@ -4148,140 +4150,291 @@ export default function SmpStudio() {
           <div
             className="studio-popover"
             role="dialog"
-            aria-label="Đồng hồ SMP"
+            aria-label="Đồng hồ"
             style={{
-              width: 'min(360px, 92vw)',
-              padding: '18px 20px',
-              borderRadius: 16,
+              width: 'min(420px, 92vw)',
+              padding: '20px 22px',
+              borderRadius: 20,
               display: 'flex',
               flexDirection: 'column',
               gap: 14,
               fontFamily: "'JetBrains Mono', monospace",
+              background: '#ffffff',
+              border: '1px solid rgba(15, 23, 42, 0.08)',
+              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.18)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontWeight: 700, fontSize: '0.88rem', letterSpacing: '0.02em' }}>⏱ Đồng hồ SMP</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.96rem', color: '#0F172A' }}>
+                <span style={{ color: '#009eb3', display: 'inline-flex' }}>
+                  <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9 2h6" size={17} />
+                </span>
+                Đồng hồ
+              </span>
               <button
                 type="button"
-                className="studio-btn studio-icon-btn"
-                style={{ width: 26, height: 26, minWidth: 26, padding: 0 }}
                 aria-label="Đóng"
                 onClick={() => setShowTimerMenu(false)}
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(15, 23, 42, 0.12)',
+                  background: '#ffffff',
+                  color: '#475569',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  fontSize: '0.8rem',
+                }}
               >
                 ✕
               </button>
             </div>
 
-            <div
-              style={{
-                textAlign: 'center',
-                fontSize: '2.1rem',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                padding: '10px 0',
-                borderRadius: 10,
-                background: 'rgba(15, 23, 42, 0.05)',
-                color: timerRunning ? '#009eb3' : 'inherit',
-              }}
-            >
-              {(() => {
-                const h = Math.floor(timerSec / 3600);
-                const m = Math.floor((timerSec % 3600) / 60);
-                const s = timerSec % 60;
-                return h > 0
-                  ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-                  : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-              })()}
-            </div>
+            {timerRunning || timerSec > 0 ? (
+              <>
+                <div
+                  style={{
+                    textAlign: 'center',
+                    fontSize: '2.35rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    padding: '14px 0',
+                    borderRadius: 12,
+                    background: 'rgba(15, 23, 42, 0.05)',
+                    color: '#dc2626',
+                  }}
+                >
+                  {(() => {
+                    const h = Math.floor(timerSec / 3600);
+                    const m = Math.floor((timerSec % 3600) / 60);
+                    const s = timerSec % 60;
+                    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                  })()}
+                </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <button
-                type="button"
-                className="studio-btn"
-                style={{ height: 34, justifyContent: 'center', fontSize: '0.76rem' }}
-                onClick={() => {
-                  setTimerCountdown(true);
-                  setTimerSec(180 * 60);
-                  setTimerRunning(true);
-                  setShowTimerMenu(false);
-                }}
-              >
-                Thi thật (180p)
-              </button>
-              <button
-                type="button"
-                className="studio-btn"
-                style={{ height: 34, justifyContent: 'center', fontSize: '0.76rem' }}
-                onClick={() => {
-                  setTimerCountdown(false);
-                  setTimerSec(0);
-                  setTimerRunning(true);
-                  setShowTimerMenu(false);
-                }}
-              >
-                Tự luyện (Đếm lên)
-              </button>
-            </div>
+                <div style={{ display: 'flex', gap: 10 }}>
+                  <button
+                    type="button"
+                    style={{
+                      flex: 1,
+                      height: 38,
+                      borderRadius: 10,
+                      border: '1px solid rgba(0, 158, 179, 0.28)',
+                      background: 'rgba(0, 158, 179, 0.12)',
+                      color: '#009eb3',
+                      fontFamily: 'inherit',
+                      fontWeight: 700,
+                      fontSize: '0.82rem',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => setTimerRunning((r) => !r)}
+                  >
+                    {timerRunning ? 'Tạm dừng' : 'Tiếp tục'}
+                  </button>
+                  <button
+                    type="button"
+                    style={{
+                      height: 38,
+                      padding: '0 18px',
+                      borderRadius: 10,
+                      border: '1px solid rgba(15, 23, 42, 0.14)',
+                      background: '#ffffff',
+                      color: '#334155',
+                      fontFamily: 'inherit',
+                      fontWeight: 600,
+                      fontSize: '0.82rem',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => {
+                      setTimerRunning(false);
+                      setTimerSec(0);
+                    }}
+                  >
+                    Đặt lại
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Segmented Mode Control (matches SMP article timer modal) */}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    padding: 4,
+                    borderRadius: 12,
+                    background: 'rgba(15, 23, 42, 0.06)',
+                    gap: 4,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setTimerModeTab('exam')}
+                    style={{
+                      height: 34,
+                      borderRadius: 9,
+                      border: 'none',
+                      background: timerModeTab === 'exam' ? '#ffffff' : 'transparent',
+                      color: timerModeTab === 'exam' ? '#0F172A' : '#64748B',
+                      fontWeight: timerModeTab === 'exam' ? 700 : 500,
+                      fontSize: '0.82rem',
+                      fontFamily: 'inherit',
+                      cursor: 'pointer',
+                      boxShadow: timerModeTab === 'exam' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+                    }}
+                  >
+                    Thi thật
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTimerModeTab('practice')}
+                    style={{
+                      height: 34,
+                      borderRadius: 9,
+                      border: 'none',
+                      background: timerModeTab === 'practice' ? '#ffffff' : 'transparent',
+                      color: timerModeTab === 'practice' ? '#0F172A' : '#64748B',
+                      fontWeight: timerModeTab === 'practice' ? 700 : 500,
+                      fontSize: '0.82rem',
+                      fontFamily: 'inherit',
+                      cursor: 'pointer',
+                      boxShadow: timerModeTab === 'practice' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+                    }}
+                  >
+                    Tự luyện
+                  </button>
+                </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <input
-                type="number"
-                min={1}
-                max={600}
-                value={customTimerMin}
-                onChange={(e) => setCustomTimerMin(e.target.value)}
-                placeholder="Số phút..."
-                style={{
-                  flex: 1,
-                  height: 34,
-                  padding: '0 10px',
-                  borderRadius: 8,
-                  border: '1px solid rgba(15, 23, 42, 0.16)',
-                  background: 'transparent',
-                  color: 'inherit',
-                  fontFamily: 'inherit',
-                  fontSize: '0.78rem',
-                  outline: 'none',
-                }}
-              />
-              <button
-                type="button"
-                className="studio-btn active"
-                style={{ height: 34, padding: '0 14px', fontSize: '0.76rem', fontWeight: 600 }}
-                onClick={() => {
-                  const mins = Math.max(1, Math.min(600, parseInt(customTimerMin, 10) || 30));
-                  setTimerCountdown(true);
-                  setTimerSec(mins * 60);
-                  setTimerRunning(true);
-                  setShowTimerMenu(false);
-                }}
-              >
-                Tự hẹn giờ (phút)
-              </button>
-            </div>
+                {timerModeTab === 'exam' ? (
+                  <>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                      {[
+                        { label: 'Chuyên / HSG 9', mins: 150 },
+                        { label: 'VMO', mins: 180 },
+                        { label: 'HSG Tỉnh', mins: 180 },
+                        { label: 'OTSV', mins: 180 },
+                        { label: 'TST', mins: 270 },
+                        { label: 'IMO', mins: 270 },
+                        { label: 'IGO', mins: 270 },
+                        { label: 'Đề ngắn', mins: 90 },
+                      ].map((preset) => {
+                        const selected = Number(customTimerMin) === preset.mins && (preset.mins !== 180 || preset.label === 'VMO') && (preset.mins !== 270 || preset.label === 'TST');
+                        return (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() => setCustomTimerMin(String(preset.mins))}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              height: 38,
+                              padding: '0 12px',
+                              borderRadius: 10,
+                              border: selected ? '1.5px solid #009eb3' : '1px solid rgba(15, 23, 42, 0.12)',
+                              background: selected ? 'rgba(0, 158, 179, 0.08)' : '#ffffff',
+                              color: '#0F172A',
+                              fontSize: '0.78rem',
+                              fontFamily: 'inherit',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <span>{preset.label}</span>
+                            <span style={{ color: '#009eb3', fontWeight: 700 }}>{preset.mins}p</span>
+                          </button>
+                        );
+                      })}
+                    </div>
 
-            <div style={{ display: 'flex', gap: 8, paddingTop: 2 }}>
-              <button
-                type="button"
-                className="studio-btn active-soft"
-                style={{ flex: 1, height: 32, justifyContent: 'center', fontSize: '0.76rem' }}
-                onClick={() => setTimerRunning((r) => !r)}
-              >
-                {timerRunning ? 'Tạm dừng' : 'Tiếp tục'}
-              </button>
-              <button
-                type="button"
-                className="studio-btn"
-                style={{ height: 32, padding: '0 14px', fontSize: '0.76rem' }}
-                onClick={() => {
-                  setTimerRunning(false);
-                  setTimerSec(0);
-                }}
-              >
-                Đặt lại
-              </button>
-            </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 2 }}>
+                      <span style={{ fontSize: '0.82rem', color: '#475569' }}>Thời gian (phút)</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={600}
+                        value={customTimerMin}
+                        onChange={(e) => setCustomTimerMin(e.target.value)}
+                        style={{
+                          width: 96,
+                          height: 36,
+                          padding: '0 10px',
+                          borderRadius: 10,
+                          border: '1px solid rgba(15, 23, 42, 0.16)',
+                          background: '#ffffff',
+                          color: '#0F172A',
+                          textAlign: 'center',
+                          fontFamily: 'inherit',
+                          fontSize: '0.84rem',
+                          fontWeight: 600,
+                          outline: 'none',
+                        }}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 2 }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const mins = Math.max(1, Math.min(600, parseInt(customTimerMin, 10) || 180));
+                          setTimerCountdown(true);
+                          setTimerSec(mins * 60);
+                          setTimerRunning(true);
+                          setShowTimerMenu(false);
+                        }}
+                        style={{
+                          height: 38,
+                          padding: '0 22px',
+                          borderRadius: 10,
+                          border: 'none',
+                          background: '#009eb3',
+                          color: '#ffffff',
+                          fontFamily: 'inherit',
+                          fontWeight: 700,
+                          fontSize: '0.84rem',
+                          cursor: 'pointer',
+                          boxShadow: '0 4px 12px rgba(0, 158, 179, 0.28)',
+                        }}
+                      >
+                        Bắt đầu
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 4 }}>
+                    <div style={{ fontSize: '0.78rem', color: '#64748B', textAlign: 'center' }}>
+                      Đồng hồ bấm giờ đếm lên từ 00:00:00
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTimerCountdown(false);
+                        setTimerSec(0);
+                        setTimerRunning(true);
+                        setShowTimerMenu(false);
+                      }}
+                      style={{
+                        height: 38,
+                        borderRadius: 10,
+                        border: 'none',
+                        background: '#009eb3',
+                        color: '#ffffff',
+                        fontFamily: 'inherit',
+                        fontWeight: 700,
+                        fontSize: '0.84rem',
+                        cursor: 'pointer',
+                        boxShadow: '0 4px 12px rgba(0, 158, 179, 0.28)',
+                      }}
+                    >
+                      Bắt đầu
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       )}
