@@ -130,6 +130,64 @@ const Icon = ({ d, size = 16 }: { d: string; size?: number }) => (
 );
 
 // ── MathLive / Fallback Editable Block ──────────────────
+// Inherited 100% from SMP Forum & Comments (smp-rich-editor.js MATH_AUTO_SNIPPETS)
+const SMP_MATH_AUTO_SNIPPETS: { t: string; r: string; back?: number; w: boolean }[] = [
+  { t: '<=>', r: '\\iff ', w: false },
+  { t: '<->', r: '\\leftrightarrow ', w: false },
+  { t: '===', r: '\\equiv ', w: false },
+  { t: '...', r: '\\dots ', w: false },
+  { t: 'notin', r: '\\not\\in ', w: true },
+  { t: 'floor', r: '\\lfloor  \\rfloor', back: 8, w: true },
+  { t: 'ceil', r: '\\lceil  \\rceil', back: 7, w: true },
+  { t: 'eset', r: '\\emptyset ', w: true },
+  { t: 'invs', r: '^{-1}', w: true },
+  { t: 'sub=', r: '\\subseteq ', w: true },
+  { t: 'sup=', r: '\\supseteq ', w: true },
+  { t: '@eta', r: '\\eta', w: false },
+  { t: 'ooo', r: '\\infty ', w: true },
+  { t: 'inn', r: '\\in ', w: true },
+  { t: '=>', r: '\\implies ', w: false },
+  { t: '=<', r: '\\impliedby ', w: false },
+  { t: '->', r: '\\to ', w: false },
+  { t: '!>', r: '\\mapsto ', w: false },
+  { t: '!=', r: '\\neq ', w: false },
+  { t: '<=', r: '\\leq ', w: false },
+  { t: '>=', r: '\\geq ', w: false },
+  { t: '+-', r: '\\pm ', w: false },
+  { t: '-+', r: '\\mp ', w: false },
+  { t: '>>', r: '\\gg ', w: false },
+  { t: '<<', r: '\\ll ', w: false },
+  { t: '//', r: '\\frac{}{}', back: 3, w: false },
+  { t: '**', r: '\\cdot ', w: false },
+  { t: 'xx', r: '\\times ', w: true },
+  { t: 'sq', r: '\\sqrt{}', back: 1, w: true },
+  { t: 'sr', r: '^{2}', w: true },
+  { t: 'cb', r: '^{3}', w: true },
+  { t: 'lr', r: '\\left(  \\right)', back: 8, w: true },
+  { t: 'RR', r: '\\mathbb{R}', w: true },
+  { t: 'NN', r: '\\mathbb{N}', w: true },
+  { t: 'ZZ', r: '\\mathbb{Z}', w: true },
+  { t: 'CC', r: '\\mathbb{C}', w: true },
+  { t: '@a', r: '\\alpha', w: false },
+  { t: '@b', r: '\\beta', w: false },
+  { t: '@g', r: '\\gamma', w: false },
+  { t: '@G', r: '\\Gamma', w: false },
+  { t: '@d', r: '\\delta', w: false },
+  { t: '@D', r: '\\Delta', w: false },
+  { t: '@e', r: '\\epsilon', w: false },
+  { t: ':e', r: '\\varepsilon', w: false },
+  { t: '@z', r: '\\zeta', w: false },
+  { t: '@t', r: '\\theta', w: false },
+  { t: '@T', r: '\\Theta', w: false },
+  { t: '@k', r: '\\kappa', w: false },
+  { t: '@l', r: '\\lambda', w: false },
+  { t: '@L', r: '\\Lambda', w: false },
+  { t: '@s', r: '\\sigma', w: false },
+  { t: '@S', r: '\\Sigma', w: false },
+  { t: '@o', r: '\\omega', w: false },
+  { t: '@O', r: '\\Omega', w: false },
+];
+
 const MathBlockCard: React.FC<{
   block: MathBlock;
   selected: boolean;
@@ -139,6 +197,7 @@ const MathBlockCard: React.FC<{
   onDragStart: (e: React.PointerEvent) => void;
 }> = ({ block, selected, onSelect, onChange, onDelete, onDragStart }) => {
   const [editing, setEditing] = useState(!block.latex.trim());
+  const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
 
   const boxLabel: Record<MathBlock['boxKind'], string> = {
     none: 'LaTeX',
@@ -159,13 +218,14 @@ const MathBlockCard: React.FC<{
         onSelect();
       }}
     >
-      <div className="studio-math-header" onPointerDown={onDragStart}>
+      <div className="studio-math-header" style={{ cursor: 'grab' }} onPointerDown={onDragStart}>
         <span>{block.boxKind !== 'none' ? (block.title || boxLabel[block.boxKind]) : ''}</span>
         <div className="studio-math-actions">
           <button
             type="button"
             className="studio-math-mini-btn studio-math-close"
             title="Xóa khối"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={onDelete}
           >
             ✕
@@ -178,7 +238,26 @@ const MathBlockCard: React.FC<{
           autoFocus
           className="studio-math-raw"
           value={block.latex}
-          onChange={(e) => onChange({ latex: e.target.value })}
+          onChange={(e) => {
+            const ta = e.currentTarget;
+            const val = ta.value;
+            const pos = ta.selectionStart ?? val.length;
+            const before = val.slice(0, pos);
+            for (const sn of SMP_MATH_AUTO_SNIPPETS) {
+              if (before.endsWith(sn.t)) {
+                const replaceFrom = pos - sn.t.length;
+                if (sn.w && replaceFrom > 0 && /[a-zA-Z\\]/.test(val[replaceFrom - 1])) continue;
+                const nextVal = val.slice(0, replaceFrom) + sn.r + val.slice(pos);
+                const nextPos = replaceFrom + sn.r.length - (sn.back || 0);
+                onChange({ latex: nextVal });
+                window.requestAnimationFrame(() => {
+                  ta.selectionStart = ta.selectionEnd = nextPos;
+                });
+                return;
+              }
+            }
+            onChange({ latex: val });
+          }}
           onKeyDown={(e) => {
             const pairs: Record<string, string> = { '{': '}', '(': ')', '[': ']', '$': '$' };
             const close = pairs[e.key];
@@ -195,14 +274,23 @@ const MathBlockCard: React.FC<{
             });
           }}
           onBlur={() => { if (block.latex.trim()) setEditing(false); }}
-          placeholder="Nhập lời giải tiếng Việt kèm $LaTeX$... (rời ô để render)"
+          placeholder="Gõ LaTeX (=> thành \implies, // thành \frac{}{}, $...$)..."
         />
       ) : (
         <div
           className="studio-math-preview"
-          title="Chạm để sửa"
-          style={{ padding: '8px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'text', minHeight: 36 }}
-          onClick={() => setEditing(true)}
+          title="Kéo để di chuyển · Chạm để sửa"
+          style={{ padding: '8px 10px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.55, cursor: 'grab', minHeight: 36 }}
+          onPointerDown={(e) => {
+            dragOriginRef.current = { x: e.clientX, y: e.clientY };
+            onDragStart(e);
+          }}
+          onClick={(e) => {
+            const orig = dragOriginRef.current;
+            dragOriginRef.current = null;
+            if (orig && Math.hypot(e.clientX - orig.x, e.clientY - orig.y) > 4) return;
+            setEditing(true);
+          }}
           ref={(el) => {
             if (el) {
               el.textContent = block.latex;
@@ -1582,7 +1670,7 @@ export default function SmpStudio() {
         x: worldPt.x,
         y: worldPt.y,
         width: tool === 'theorem' ? 340 : 240,
-        latex: tool === 'theorem' ? 'a^2 + b^2 \\ge 2ab' : 'x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}',
+        latex: '',
         fontSize: 19,
         color,
         boxKind: tool === 'theorem' ? 'theorem' : 'none',
