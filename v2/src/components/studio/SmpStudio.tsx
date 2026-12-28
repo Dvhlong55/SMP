@@ -643,6 +643,15 @@ export default function SmpStudio() {
   const [color, setColor] = useState<string>(() => loadSavedPens()[0]?.color || '#0F172A');
   const [strokeSize, setStrokeSize] = useState<number>(() => loadSavedPens()[0]?.size || 3.5);
   const [inkOpacity, setInkOpacity] = useState<number>(() => loadSavedPens()[0]?.opacity ?? 1);
+  const [customColors, setCustomColors] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_custom_colors_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((c) => typeof c === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
 
   useEffect(() => {
     try {
@@ -669,6 +678,17 @@ export default function SmpStudio() {
     if (patch.size !== undefined) setStrokeSize(patch.size);
     if (patch.opacity !== undefined) setInkOpacity(patch.opacity);
   }, [activePenId]);
+
+  const addCustomColor = useCallback((hex: string) => {
+    const clean = hex.toLowerCase();
+    setCustomColors((prev) => {
+      if (prev.some((c) => c.toLowerCase() === clean)) return prev;
+      const next = [...prev.slice(-7), clean];
+      try { localStorage.setItem('smp_studio_custom_colors_v1', JSON.stringify(next)); } catch {}
+      return next;
+    });
+    updateActivePen({ color: clean });
+  }, [updateActivePen]);
 
   const duplicateActivePen = useCallback(() => {
     if (pens.length >= MAX_PENS) return;
@@ -5533,9 +5553,9 @@ export default function SmpStudio() {
                               </div>
                             </div>
 
-                            {/* 4. Color swatches (case-insensitive active ring) */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }}>
-                              {(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES).map((sw) => {
+                            {/* 4. Color swatches + saved custom colors + Apple-style rainbow + picker */}
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }} onPointerDown={(e) => e.stopPropagation()}>
+                              {[...(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES), ...customColors].map((sw) => {
                                 const isActiveColor = pen.color.toLowerCase() === sw.toLowerCase();
                                 return (
                                   <button
@@ -5555,6 +5575,55 @@ export default function SmpStudio() {
                                   />
                                 );
                               })}
+                              <label
+                                title="Thêm màu tùy chỉnh (Bảng màu đầy đủ)"
+                                style={{
+                                  position: 'relative',
+                                  width: 22,
+                                  height: 22,
+                                  borderRadius: '50%',
+                                  background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)',
+                                  padding: 2,
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  boxSizing: 'border-box',
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    borderRadius: '50%',
+                                    background: '#ffffff',
+                                    color: '#0f172a',
+                                    fontSize: 13,
+                                    fontWeight: 700,
+                                    lineHeight: 1,
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                  }}
+                                >
+                                  +
+                                </span>
+                                <input
+                                  type="color"
+                                  value={/^#[0-9a-f]{6}$/i.test(pen.color) ? pen.color : '#009eb3'}
+                                  onChange={(e) => addCustomColor(e.target.value)}
+                                  style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    opacity: 0,
+                                    width: '100%',
+                                    height: '100%',
+                                    cursor: 'pointer',
+                                    border: 'none',
+                                    padding: 0,
+                                  }}
+                                />
+                              </label>
                             </div>
 
                             {/* 5. Layer switch + Hide draft (isolated from Delete) */}
@@ -6158,514 +6227,7 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* 5. VS CODE STYLE SINGLE-COLUMN FOLDER TREE EXPLORER */}
-      {showNotebooksModal && (
-        <div className="studio-sidebar-backdrop" onClick={() => setShowNotebooksModal(false)}>
-          <aside className="studio-tree-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="studio-tree-header">
-              <span>SMP STUDIO</span>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <button
-                  type="button"
-                  className="studio-btn studio-icon-btn"
-                  title="Tạo thư mục mới"
-                  onClick={() => {
-                    const name = window.prompt('Tên thư mục mới:');
-                    if (!name || !name.trim()) return;
-                    const clean = name.trim();
-                    if (folders.includes(clean)) return;
-                    saveFolders([...folders, clean]);
-                    setOpenFolders((prev) => ({ ...prev, [clean]: true }));
-                  }}
-                >
-                  <Icon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" size={14} />
-                </button>
-                <button
-                  type="button"
-                  className="studio-btn studio-icon-btn"
-                  title="Tạo trang mới"
-                  onClick={async () => {
-                    const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
-                    const res = await saveDocument(fresh);
-                    if (!res.ok) {
-                      notify(res.error || 'Lỗi tạo trang.', 'error');
-                      return;
-                    }
-                    invalidateStrokeCache();
-                    historyRef.current.clear();
-                    setDoc(fresh);
-                    setNotebooks(await listDocuments());
-                    setShowTrashTab(false);
-                    setShowNotebooksModal(false);
-                  }}
-                >
-                  <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" size={14} />
-                </button>
-                <label className="studio-btn studio-icon-btn" style={{ cursor: 'pointer' }} title="Nhập file (PDF hoặc .smpnote)">
-                  <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" size={14} />
-                  <input
-                    type="file"
-                    accept=".pdf,.smpnote,.json,application/pdf,application/json"
-                    style={{ display: 'none' }}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (!f) return;
-                      if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
-                        void handleImportPdf(e);
-                      } else {
-                        handleImportSmpNote(e);
-                      }
-                    }}
-                  />
-                </label>
-                <button
-                  type="button"
-                  className="studio-btn studio-icon-btn spin-close"
-                  onClick={() => setShowNotebooksModal(false)}
-                  aria-label="Đóng"
-                >
-                  <Icon d="M18 6 6 18M6 6l12 12" size={14} />
-                </button>
-              </div>
-            </div>
-
-            {!showTrashTab ? (
-              <div
-                className="studio-tree-body"
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={async (e) => {
-                  e.preventDefault();
-                  const movedId = e.dataTransfer.getData('text/smp-page-id');
-                  if (!movedId) return;
-                  const target = await loadDocument(movedId);
-                  if (!target || !target.folder) return;
-                  target.folder = '';
-                  await saveDocument(target);
-                  if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: '' }));
-                  setNotebooks(await listDocuments());
-                  notify('Đã chuyển trang ra ngoài gốc', 'success');
-                }}
-              >
-                <div style={{ display: 'flex', gap: 4, alignItems: 'center', marginBottom: 6 }}>
-                  <input
-                    type="text"
-                    className="studio-math-raw"
-                    style={{ flex: 1, minHeight: 30, height: 30, padding: '4px 10px', fontSize: '0.78rem' }}
-                    placeholder="⌕ Tìm tên, #thẻ..."
-                    value={nbSearch}
-                    onChange={(e) => setNbSearch(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="studio-btn studio-icon-btn"
-                    style={{ width: 30, height: 30, flexShrink: 0 }}
-                    title="Thu gọn tất cả thư mục"
-                    onClick={() => {
-                      setOpenFolders({});
-                      try { localStorage.setItem('smp_studio_open_folders', '{}'); } catch {}
-                    }}
-                  >
-                    <Icon d="m7 15 5-5 5 5M7 9l5-5 5 5" size={14} />
-                  </button>
-                </div>
-
-                {folders.map((folderName) => {
-                  const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
-                  const items = notebooks.filter((nb) => {
-                    if ((nb.folder || '') !== folderName) return false;
-                    if (!q) return true;
-                    return nb.title.toLowerCase().includes(q) || (nb.tags || []).some((t) => t.toLowerCase().includes(q));
-                  });
-                  const isOpen = !!openFolders[folderName] || !!q;
-                  const fColor = folderColors[folderName] || 'currentColor';
-                  const isMenuOpen = treeMenu?.kind === 'folder' && treeMenu.id === folderName;
-                  return (
-                    <div key={folderName} style={{ position: 'relative' }}>
-                      <div
-                        className="studio-tree-row"
-                        onClick={() => toggleFolder(folderName)}
-                        onDragOver={(e) => e.preventDefault()}
-                        onDrop={async (e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          const movedId = e.dataTransfer.getData('text/smp-page-id');
-                          if (!movedId) return;
-                          const target = await loadDocument(movedId);
-                          if (!target || target.folder === folderName) return;
-                          target.folder = folderName;
-                          await saveDocument(target);
-                          if (movedId === doc.id) setDoc((prev) => ({ ...prev, folder: folderName }));
-                          setNotebooks(await listDocuments());
-                          setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
-                          notify(`Đã chuyển vào ${folderName}`, 'success');
-                        }}
-                      >
-                        <span style={{ width: 16, fontSize: '0.95rem', lineHeight: 1, opacity: 0.75, textAlign: 'center' }}>{isOpen ? '▾' : '▸'}</span>
-                        <span style={{ display: 'inline-flex', color: folderColors[folderName] || 'currentColor' }}>
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill={folderColors[folderName] || 'none'} stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                          </svg>
-                        </span>
-                        <span style={{ flex: 1 }}>{folderName}</span>
-                        <button
-                          type="button"
-                          className="studio-btn studio-icon-btn"
-                          style={{ width: 22, height: 22, fontSize: '0.9rem' }}
-                          title="Tùy chọn thư mục"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setTreeMenu(isMenuOpen ? null : { kind: 'folder', id: folderName });
-                          }}
-                        >
-                          ⋮
-                        </button>
-                      </div>
-                      {isMenuOpen && (
-                        <div
-                          className="studio-geo-dd-menu"
-                          style={{ right: 6, left: 'auto', top: 30, minWidth: 160, zIndex: 99 }}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <button
-                            type="button"
-                            className="studio-geo-dd-item"
-                            style={{ justifyContent: 'flex-start', gap: 8 }}
-                            onClick={async () => {
-                              setTreeMenu(null);
-                              const fresh = createEmptyDocument(`Trang mới ${notebooks.length + 1}`);
-                              fresh.folder = folderName;
-                              const res = await saveDocument(fresh);
-                              if (!res.ok) return;
-                              invalidateStrokeCache();
-                              historyRef.current.clear();
-                              setDoc(fresh);
-                              setNotebooks(await listDocuments());
-                              setOpenFolders((prev) => ({ ...prev, [folderName]: true }));
-                              setShowNotebooksModal(false);
-                            }}
-                          >
-                            <Icon d="M12 5v14M5 12h14" size={13} />
-                            <span>Tạo trang mới</span>
-                          </button>
-                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                          <button
-                            type="button"
-                            className="studio-geo-dd-item"
-                            style={{ justifyContent: 'flex-start', gap: 8 }}
-                            onClick={() => {
-                              setTreeMenu(null);
-                              const nextName = window.prompt('Đổi tên thư mục:', folderName)?.trim();
-                              if (!nextName || nextName === folderName || folders.includes(nextName)) return;
-                              saveFolders(folders.map((f) => (f === folderName ? nextName : f)));
-                              if (folderColors[folderName]) {
-                                const nc = { ...folderColors, [nextName]: folderColors[folderName] };
-                                delete nc[folderName];
-                                saveFolderColors(nc);
-                              }
-                            }}
-                          >
-                            <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={13} />
-                            <span>Đổi tên</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="studio-geo-dd-item"
-                            style={{ justifyContent: 'flex-start', gap: 8 }}
-                            onClick={async () => {
-                              setTreeMenu(null);
-                              const fullDocs: StudioDocument[] = [];
-                              for (const m of items) {
-                                const loaded = await loadDocument(m.id);
-                                if (loaded) fullDocs.push(loaded);
-                              }
-                              downloadTextFile(
-                                JSON.stringify({ folder: folderName, count: fullDocs.length, documents: fullDocs }, null, 2),
-                                `${folderName}.smpfolder.json`,
-                                'application/json'
-                              );
-                              notify(`Đã tải thư mục ${folderName} (${fullDocs.length} trang)`, 'success');
-                            }}
-                          >
-                            <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} />
-                            <span>Tải xuống</span>
-                          </button>
-                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                          <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                            {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
-                              <button
-                                key={c}
-                                type="button"
-                                style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }}
-                                onClick={() => {
-                                  saveFolderColors({ ...folderColors, [folderName]: c });
-                                  setTreeMenu(null);
-                                }}
-                              />
-                            ))}
-                          </div>
-                          <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                          <button
-                            type="button"
-                            className="studio-geo-dd-item"
-                            style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }}
-                            onClick={() => {
-                              setTreeMenu(null);
-                              saveFolders(folders.filter((f) => f !== folderName));
-                            }}
-                          >
-                            <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={13} />
-                            <span>Xóa thư mục</span>
-                          </button>
-                        </div>
-                      )}
-                      {isOpen && (
-                        <div style={{ paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 1 }}>
-                          {items.length === 0 ? (
-                            <div style={{ padding: '4px 8px', fontSize: '0.72rem', opacity: 0.45 }}>Trống</div>
-                          ) : (
-                            items.map((nb) => {
-                              const pColor = pageColors[nb.id] || '';
-                              const isPMenuOpen = treeMenu?.kind === 'page' && treeMenu.id === nb.id;
-                              return (
-                              <div key={nb.id} style={{ position: 'relative' }}>
-                              <div
-                                draggable
-                                onDragStart={(e) => e.dataTransfer.setData('text/smp-page-id', nb.id)}
-                                className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
-                                onClick={async () => {
-                                  const loaded = await loadDocument(nb.id);
-                                  if (loaded) {
-                                    invalidateStrokeCache();
-                                    historyRef.current.clear();
-                                    setDoc(loaded);
-                                    setShowNotebooksModal(false);
-                                  }
-                                }}
-                              >
-                                <span style={{ display: 'inline-flex', color: pColor || 'currentColor' }}>
-                                  <svg width="13" height="13" viewBox="0 0 24 24" fill={pColor || 'none'} stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                  </svg>
-                                </span>
-                                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
-                                <button
-                                  type="button"
-                                  className="studio-btn studio-icon-btn"
-                                  style={{ width: 22, height: 22, fontSize: '0.9rem' }}
-                                  title="Tùy chọn trang"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setTreeMenu(isPMenuOpen ? null : { kind: 'page', id: nb.id });
-                                  }}
-                                >
-                                  ⋮
-                                </button>
-                              </div>
-                              {isPMenuOpen && (
-                                <div className="studio-geo-dd-menu" style={{ right: 6, left: 'auto', top: 30, minWidth: 160, zIndex: 99 }} onClick={(e) => e.stopPropagation()}>
-                                  <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                                    setTreeMenu(null);
-                                    const nextTitle = window.prompt('Đổi tên trang:', nb.title)?.trim();
-                                    if (!nextTitle || nextTitle === nb.title) return;
-                                    const full = await loadDocument(nb.id);
-                                    if (!full) return;
-                                    full.title = nextTitle;
-                                    await saveDocument(full);
-                                    if (nb.id === doc.id) setDoc((prev) => ({ ...prev, title: nextTitle }));
-                                    setNotebooks(await listDocuments());
-                                  }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={13} /><span>Đổi tên</span></button>
-                                  <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                                    setTreeMenu(null);
-                                    const full = await loadDocument(nb.id);
-                                    if (!full) return;
-                                    downloadTextFile(JSON.stringify(full, null, 2), `${full.title || 'smp-note'}.smpnote`, 'application/json');
-                                    notify('Đã tải xuống file .smpnote', 'success');
-                                  }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
-                                  <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                                  <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                                    {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
-                                      <button key={c} type="button" style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => { savePageColors({ ...pageColors, [nb.id]: c }); setTreeMenu(null); }} />
-                                    ))}
-                                  </div>
-                                  {notebooks.length > 1 && (
-                                    <>
-                                      <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                                      <button type="button" className="studio-geo-dd-item" style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                                        setTreeMenu(null);
-                                        await softDeleteDocument(nb.id);
-                                        const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
-                                        setNotebooks(rest);
-                                        setTrashNotebooks(trash);
-                                        if (nb.id === doc.id && rest[0]) { const loaded = await loadDocument(rest[0].id); if (loaded) setDoc(loaded); }
-                                      }}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={13} /><span>Xóa trang</span></button>
-                                    </>
-                                  )}
-                                </div>
-                              )}
-                              </div>
-                              );
-                            })
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {/* Root pages (no folder) */}
-                {notebooks
-                  .filter((nb) => {
-                    if (nb.folder) return false;
-                    const q = nbSearch.trim().toLowerCase().replace(/^#/, '');
-                    if (!q) return true;
-                    return nb.title.toLowerCase().includes(q) || (nb.tags || []).some((t) => t.toLowerCase().includes(q));
-                  })
-                  .map((nb) => {
-                    const pColor = pageColors[nb.id] || '';
-                    const isPMenuOpen = treeMenu?.kind === 'page' && treeMenu.id === nb.id;
-                    return (
-                    <div key={nb.id} style={{ position: 'relative' }}>
-                    <div
-                      draggable
-                      onDragStart={(e) => e.dataTransfer.setData('text/smp-page-id', nb.id)}
-                      className={`studio-tree-row ${nb.id === doc.id ? 'active' : ''}`}
-                      onClick={async () => {
-                        const loaded = await loadDocument(nb.id);
-                        if (loaded) {
-                          invalidateStrokeCache();
-                          historyRef.current.clear();
-                          setDoc(loaded);
-                          setShowNotebooksModal(false);
-                        }
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', color: pColor || 'currentColor' }}>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill={pColor || 'none'} stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        </svg>
-                      </span>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
-                      <button
-                        type="button"
-                        className="studio-btn studio-icon-btn"
-                        style={{ width: 22, height: 22, fontSize: '0.9rem' }}
-                        title="Tùy chọn trang"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setTreeMenu(isPMenuOpen ? null : { kind: 'page', id: nb.id });
-                        }}
-                      >
-                        ⋮
-                      </button>
-                    </div>
-                    {isPMenuOpen && (
-                      <div className="studio-geo-dd-menu" style={{ right: 6, left: 'auto', top: 30, minWidth: 160, zIndex: 99 }} onClick={(e) => e.stopPropagation()}>
-                        <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                          setTreeMenu(null);
-                          const nextTitle = window.prompt('Đổi tên trang:', nb.title)?.trim();
-                          if (!nextTitle || nextTitle === nb.title) return;
-                          const full = await loadDocument(nb.id);
-                          if (!full) return;
-                          full.title = nextTitle;
-                          await saveDocument(full);
-                          if (nb.id === doc.id) setDoc((prev) => ({ ...prev, title: nextTitle }));
-                          setNotebooks(await listDocuments());
-                        }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={13} /><span>Đổi tên</span></button>
-                        <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                          setTreeMenu(null);
-                          const full = await loadDocument(nb.id);
-                          if (!full) return;
-                          downloadTextFile(JSON.stringify(full, null, 2), `${full.title || 'smp-note'}.smpnote`, 'application/json');
-                          notify('Đã tải xuống file .smpnote', 'success');
-                        }}><Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" size={13} /><span>Tải xuống</span></button>
-                        <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                        <div style={{ display: 'flex', gap: 6, padding: '5px 10px', justifyContent: 'space-between' }}>
-                          {['#009eb3', '#14b8a6', '#f97316', '#8b5cf6', '#ec4899', '#ef4444'].map((c) => (
-                            <button key={c} type="button" style={{ width: 14, height: 14, borderRadius: '50%', background: c, border: 'none', cursor: 'pointer', padding: 0 }} onClick={() => { savePageColors({ ...pageColors, [nb.id]: c }); setTreeMenu(null); }} />
-                          ))}
-                        </div>
-                        {notebooks.length > 1 && (
-                          <>
-                            <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '3px 6px' }} />
-                            <button type="button" className="studio-geo-dd-item" style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }} onClick={async () => {
-                              setTreeMenu(null);
-                              await softDeleteDocument(nb.id);
-                              const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
-                              setNotebooks(rest);
-                              setTrashNotebooks(trash);
-                              if (nb.id === doc.id && rest[0]) { const loaded = await loadDocument(rest[0].id); if (loaded) setDoc(loaded); }
-                            }}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={13} /><span>Xóa trang</span></button>
-                          </>
-                        )}
-                      </div>
-                    )}
-                    </div>
-                    );
-                  })}
-              </div>
-            ) : (
-              <div className="studio-tree-body">
-                {trashNotebooks.length === 0 ? (
-                  <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: '0.78rem', opacity: 0.6 }}>Thùng rác trống.</div>
-                ) : (
-                  trashNotebooks.map((nb) => (
-                    <div key={nb.id} className="studio-tree-row" style={{ flexWrap: 'wrap' }}>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nb.title}</span>
-                      <button
-                        type="button"
-                        className="studio-btn active-soft"
-                        style={{ height: 22, padding: '0 6px', fontSize: '0.68rem' }}
-                        onClick={async () => {
-                          await restoreDocument(nb.id);
-                          const [rest, trash] = await Promise.all([listDocuments(), listTrashDocuments()]);
-                          setNotebooks(rest);
-                          setTrashNotebooks(trash);
-                        }}
-                      >
-                        Khôi phục
-                      </button>
-                      <button
-                        type="button"
-                        className="studio-btn"
-                        style={{ height: 22, padding: '0 6px', fontSize: '0.68rem' }}
-                        onClick={async () => {
-                          await deleteDocument(nb.id);
-                          setTrashNotebooks(await listTrashDocuments());
-                        }}
-                      >
-                        Xóa hẳn
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-
-            <div className="studio-tree-footer" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <button
-                type="button"
-                className={`studio-tree-row ${showTrashTab ? 'active' : ''}`}
-                style={{ width: '100%', border: 'none', fontFamily: 'inherit', background: showTrashTab ? undefined : 'transparent' }}
-                onClick={() => setShowTrashTab((v) => !v)}
-              >
-                <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={14} />
-                <span style={{ flex: 1, textAlign: 'left' }}>
-                  {showTrashTab ? 'Quay lại cây thư mục' : `Thùng rác (${trashNotebooks.length})`}
-                </span>
-              </button>
-              <a
-                href="/"
-                className="studio-tree-row"
-                style={{ width: '100%', border: 'none', fontFamily: 'inherit', background: 'transparent', textDecoration: 'none', color: 'inherit' }}
-                title="Thoát SMP Studio về Trang chủ"
-              >
-                <Icon d="M3 10.5 12 3l9 7.5V19.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5z" size={14} />
-                <span style={{ flex: 1, textAlign: 'left' }}>Về Trang chủ</span>
-              </a>
-            </div>
-          </aside>
-        </div>
-      )}
+      
     </div>
   );
 }

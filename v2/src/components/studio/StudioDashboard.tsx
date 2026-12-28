@@ -139,6 +139,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [showGlobalSettings, setShowGlobalSettings] = useState(false);
+  const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth > 768 : true
   );
@@ -198,30 +199,78 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined);
-            closeSidebarOnMobile();
-          }}
-          style={{
-            width: '100%',
-            padding: '10px 14px',
-            borderRadius: 999,
-            border: 'none',
-            background: '#009eb3',
-            color: '#fff',
-            fontWeight: 700,
-            fontSize: '0.8rem',
-            cursor: 'pointer',
-            textAlign: 'center',
-            fontFamily: 'inherit',
-            boxShadow: '0 4px 12px rgba(0, 158, 179, 0.28)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          + Tạo sổ mới
-        </button>
+        <div style={{ position: 'relative' }}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowCreateMenu((v) => !v);
+            }}
+            style={{
+              width: '100%',
+              padding: '10px 14px',
+              borderRadius: 999,
+              border: 'none',
+              background: '#009eb3',
+              color: '#fff',
+              fontWeight: 700,
+              fontSize: '0.84rem',
+              cursor: 'pointer',
+              textAlign: 'center',
+              fontFamily: 'inherit',
+              boxShadow: '0 4px 12px rgba(0, 158, 179, 0.28)',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            + Tạo
+          </button>
+          {showCreateMenu && (
+            <div
+              className="studio-popover"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 6px)',
+                left: 0,
+                right: 0,
+                borderRadius: 14,
+                padding: 5,
+                zIndex: 60,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2,
+                fontSize: '0.78rem',
+              }}
+            >
+              <button
+                type="button"
+                className="studio-geo-dd-item"
+                style={{ justifyContent: 'flex-start', gap: 8, padding: '8px 10px' }}
+                onClick={() => {
+                  setShowCreateMenu(false);
+                  onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined);
+                  closeSidebarOnMobile();
+                }}
+              >
+                <MenuIcon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM12 11v6M9 14h6" />
+                <span>Tạo sổ mới</span>
+              </button>
+              <button
+                type="button"
+                className="studio-geo-dd-item"
+                style={{ justifyContent: 'flex-start', gap: 8, padding: '8px 10px' }}
+                onClick={() => {
+                  setShowCreateMenu(false);
+                  const name = prompt('Tên thư mục mới:');
+                  if (name && name.trim()) onCreateFolder(name.trim());
+                }}
+              >
+                <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
+                <span>Tạo thư mục mới</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.78rem' }}>
           {[
