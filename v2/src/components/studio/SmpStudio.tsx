@@ -660,7 +660,7 @@ export default function SmpStudio() {
       if (!stage) return { ...cam, zoom };
       const { w: sheetW, h: sheetH } = getSheetSize(mode);
       const numPages = Math.max(1, doc.pages?.length || 1);
-      const totalH = numPages * sheetH + (numPages - 1) * 28;
+      const totalH = numPages * sheetH;
       const vw = stage.clientWidth;
       const vh = stage.clientHeight;
       const scaledW = sheetW * zoom;
@@ -770,24 +770,25 @@ export default function SmpStudio() {
       sheetH = 630;
     }
 
-    const PAGE_GAP = 28;
+    const PAGE_GAP = 0;
     const numPages = Math.max(1, doc.pages?.length || 1);
-    const totalH = numPages * sheetH + (numPages - 1) * PAGE_GAP;
+    const totalH = numPages * sheetH;
 
     if (doc.pageMode !== 'infinite') {
-      for (let pi = 0; pi < numPages; pi++) {
-        const py = pi * (sheetH + PAGE_GAP);
-        ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.16)';
-        ctx.shadowBlur = 22;
-        ctx.shadowOffsetY = 6;
-        ctx.fillStyle = bgPaper;
-        ctx.fillRect(0, py, sheetW, sheetH);
-        ctx.restore();
-        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
-        ctx.lineWidth = 1 / camera.zoom;
-        ctx.strokeRect(0, py, sheetW, sheetH);
+      // Seamless continuous sheet with single outer shadow + subtle dashed page-break hairlines
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.16)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = bgPaper;
+      ctx.fillRect(0, 0, sheetW, totalH);
+      ctx.restore();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+      ctx.lineWidth = 1 / camera.zoom;
+      ctx.strokeRect(0, 0, sheetW, totalH);
 
+      for (let pi = 0; pi < numPages; pi++) {
+        const py = pi * sheetH;
         const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
         if (pageBg) {
           let im = pageImgCacheRef.current.get(pageBg);
@@ -800,6 +801,17 @@ export default function SmpStudio() {
           if (im.complete && im.naturalWidth > 0) {
             ctx.drawImage(im, 0, py, sheetW, sheetH);
           }
+        }
+        if (pi > 0) {
+          ctx.save();
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.16)';
+          ctx.lineWidth = 1 / camera.zoom;
+          ctx.setLineDash([6 / camera.zoom, 6 / camera.zoom]);
+          ctx.beginPath();
+          ctx.moveTo(0, py);
+          ctx.lineTo(sheetW, py);
+          ctx.stroke();
+          ctx.restore();
         }
       }
       // Clip all ink, grid, diagrams & geometry inside the continuous multi-page stack
