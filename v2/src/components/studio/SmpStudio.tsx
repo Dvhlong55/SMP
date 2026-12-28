@@ -2313,7 +2313,7 @@ export default function SmpStudio() {
             geoObjects: [
               ...prev.geoObjects,
               { id: ccId, kind: 'circumcircle', aId: res.aId, bId: res.bId, cId: res.cId },
-              { id: oId, kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: 'O' },
+              { id: oId, kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: smartInkAutoLabel ? 'O' : '' },
             ],
           }));
           showRevertChip('Ngoại tiếp (O)', [ccId, oId]);
@@ -2324,7 +2324,7 @@ export default function SmpStudio() {
           let ptId = res.pointId;
           if (!ptId) {
             ptId = uid('pt');
-            newObjs.push({ id: ptId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+            newObjs.push({ id: ptId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: smartInkAutoLabel ? nextPointLabel(doc.geoObjects) : '' });
           }
           const lId = uid(res.kind === 'perp' ? 'perp' : 'par');
           newObjs.push(
@@ -2342,11 +2342,11 @@ export default function SmpStudio() {
           let bId = res.bId;
           if (!aId) {
             aId = uid('pt');
-            newObjs.push({ id: aId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
+            newObjs.push({ id: aId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: smartInkAutoLabel ? nextPointLabel(doc.geoObjects) : '' });
           }
           if (!bId) {
             bId = uid('pt');
-            newObjs.push({ id: bId, kind: 'freePoint', x: res.end.x, y: res.end.y, label: nextPointLabel([...doc.geoObjects, ...newObjs]) });
+            newObjs.push({ id: bId, kind: 'freePoint', x: res.end.x, y: res.end.y, label: smartInkAutoLabel ? nextPointLabel([...doc.geoObjects, ...newObjs]) : '' });
           }
           newObjs.push({ id: uid('seg'), kind: 'segment', aId, bId });
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
