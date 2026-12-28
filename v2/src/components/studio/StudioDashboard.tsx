@@ -24,12 +24,14 @@ interface StudioDashboardProps {
     id: string;
     title: string;
     createdAt: number;
+    previewDataUrl?: string;
     strokes?: unknown[];
     diagrams?: unknown[];
     mathBlocks?: unknown[];
     geoObjects?: unknown[];
   }>;
   onDeleteLemma?: (id: string) => void;
+  onRenameLemma?: (id: string, title: string) => void;
   onOpenLemma?: (id: string) => void;
   folderColors: Record<string, string>;
   onChangeFolderColor: (name: string, color: string) => void;
@@ -146,6 +148,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   onReorderFolders,
   savedLemmas = [],
   onDeleteLemma,
+  onRenameLemma,
   onOpenLemma,
   folderColors,
   onChangeFolderColor,
@@ -210,6 +213,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
 
   const [dragFolder, setDragFolder] = useState<string | null>(null);
   const [dragOverFolder, setDragOverFolder] = useState<string | null>(null);
+  const [quickLookLemmaId, setQuickLookLemmaId] = useState<string | null>(null);
+  const quickLookLemma = quickLookLemmaId ? savedLemmas.find((l) => l.id === quickLookLemmaId) || null : null;
   const orderedFolders = folders;
 
   const moveFolder = (fromName: string, toIndex: number) => {
@@ -751,83 +756,72 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           ))}
         </div>
 
-        {/* Saved Lemmas Section when inside "Bổ đề" */}
+        {/* Saved Lemmas Section as Sticky Note Cards when inside "Bổ đề" */}
         {selectedFolder === 'Bổ đề' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 18 }}>
             <div className="smp-dash-section-label" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em' }}>
-              KHO BỔ ĐỀ ({savedLemmas.length})
+              GIẤY NOTE BỔ ĐỀ ({savedLemmas.length})
             </div>
             {savedLemmas.length === 0 ? (
-              <div className="smp-dash-card" style={{ padding: '14px 16px', fontSize: '0.78rem', opacity: 0.72 }}>
-                Chưa có bổ đề nào. Trong sổ tay, dùng <strong>Lasso</strong> khoanh vùng → bấm <strong>Lưu bổ đề</strong> để lưu vào đây.
+              <div className="smp-dash-card" style={{ padding: '16px 18px', fontSize: '0.78rem', opacity: 0.72 }}>
+                Khoanh <strong>Lasso</strong> vào hình hoặc công thức → bấm icon <strong>bookmark</strong> để cắt lưu thành giấy note ở đây.
               </div>
             ) : (
               <div className="smp-dash-grid">
-                {savedLemmas.map((lem) => {
-                  const total =
-                    (lem.strokes?.length || 0) +
-                    (lem.diagrams?.length || 0) +
-                    (lem.mathBlocks?.length || 0) +
-                    (lem.geoObjects?.length || 0);
-                  return (
+                {savedLemmas.map((lem) => (
+                  <button
+                    key={lem.id}
+                    type="button"
+                    onClick={() => setQuickLookLemmaId(lem.id)}
+                    style={{
+                      padding: 0,
+                      border: '1px solid rgba(15,23,42,0.08)',
+                      borderRadius: 16,
+                      overflow: 'hidden',
+                      background: '#fffdf7',
+                      boxShadow: '0 6px 18px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.04)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      fontFamily: 'inherit',
+                      transition: 'transform 0.16s ease, box-shadow 0.16s ease',
+                    }}
+                  >
                     <div
-                      key={lem.id}
-                      className="smp-dash-card"
-                      style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 8, cursor: 'pointer' }}
-                      onClick={() => onOpenLemma?.(lem.id)}
+                      style={{
+                        height: 142,
+                        width: '100%',
+                        background: '#fffdf7',
+                        borderBottom: '1px dashed rgba(15,23,42,0.1)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: 8,
+                        boxSizing: 'border-box',
+                        overflow: 'hidden',
+                      }}
                     >
-                      <div className="smp-dash-card-title" style={{ fontWeight: 700, fontSize: '0.84rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {lem.previewDataUrl ? (
+                        <img
+                          src={lem.previewDataUrl}
+                          alt={lem.title}
+                          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 6 }}
+                        />
+                      ) : (
+                        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Bổ đề</span>
+                      )}
+                    </div>
+                    <div style={{ padding: '9px 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {lem.title}
                       </div>
-                      <div className="smp-dash-card-date" style={{ fontSize: '0.7rem' }}>
-                        {total} mục · {new Date(lem.createdAt).toLocaleDateString('vi-VN')}
-                      </div>
-                      <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onOpenLemma?.(lem.id);
-                          }}
-                          style={{
-                            flex: 1,
-                            height: 28,
-                            borderRadius: 8,
-                            border: 'none',
-                            background: 'rgba(0, 158, 179, 0.14)',
-                            color: '#009eb3',
-                            fontWeight: 600,
-                            fontSize: '0.72rem',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit',
-                          }}
-                        >
-                          Mở vào sổ mới
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onDeleteLemma?.(lem.id);
-                          }}
-                          style={{
-                            height: 28,
-                            padding: '0 10px',
-                            borderRadius: 8,
-                            border: '1px solid rgba(239,68,68,0.28)',
-                            background: 'transparent',
-                            color: '#ef4444',
-                            fontSize: '0.72rem',
-                            cursor: 'pointer',
-                            fontFamily: 'inherit',
-                          }}
-                        >
-                          Xóa
-                        </button>
+                      <div style={{ fontSize: '0.67rem', color: '#64748b' }}>
+                        {new Date(lem.createdAt).toLocaleDateString('vi-VN')}
                       </div>
                     </div>
-                  );
-                })}
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -1050,6 +1044,154 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
           })}
         </div>
       </main>
+
+      {/* macOS Quick Look Modal for Sticky Note Lemma */}
+      {quickLookLemma && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000010,
+            background: 'rgba(15, 23, 42, 0.42)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 18,
+          }}
+          onClick={() => setQuickLookLemmaId(null)}
+        >
+          <div
+            className="studio-popover"
+            role="dialog"
+            aria-label="Xem nhanh bổ đề"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(540px, 94vw)',
+              maxHeight: '88vh',
+              borderRadius: 20,
+              padding: 16,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <input
+                type="text"
+                value={quickLookLemma.title}
+                onChange={(e) => onRenameLemma?.(quickLookLemma.id, e.target.value)}
+                style={{
+                  flex: 1,
+                  height: 32,
+                  padding: '0 10px',
+                  borderRadius: 8,
+                  border: '1px solid rgba(128,128,128,0.2)',
+                  background: 'rgba(128,128,128,0.06)',
+                  color: 'inherit',
+                  fontWeight: 700,
+                  fontSize: '0.88rem',
+                  fontFamily: 'inherit',
+                  outline: 'none',
+                }}
+              />
+              <button
+                type="button"
+                aria-label="Đóng"
+                onClick={() => setQuickLookLemmaId(null)}
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(128,128,128,0.24)',
+                  background: 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  fontSize: '1.05rem',
+                }}
+              >
+                ×
+              </button>
+            </div>
+            <div
+              style={{
+                background: '#fffdf7',
+                borderRadius: 14,
+                border: '1px solid rgba(15,23,42,0.08)',
+                padding: 14,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: 220,
+                maxHeight: '56vh',
+                overflow: 'auto',
+              }}
+            >
+              {quickLookLemma.previewDataUrl ? (
+                <img
+                  src={quickLookLemma.previewDataUrl}
+                  alt={quickLookLemma.title}
+                  style={{ maxWidth: '100%', maxHeight: '50vh', objectFit: 'contain', borderRadius: 8 }}
+                />
+              ) : (
+                <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Không có ảnh xem trước</span>
+              )}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span style={{ fontSize: '0.72rem', opacity: 0.65 }}>
+                {new Date(quickLookLemma.createdAt).toLocaleString('vi-VN')}
+              </span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onDeleteLemma?.(quickLookLemma.id);
+                    setQuickLookLemmaId(null);
+                  }}
+                  style={{
+                    height: 32,
+                    padding: '0 12px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(239,68,68,0.3)',
+                    background: 'transparent',
+                    color: '#ef4444',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  Xóa
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const id = quickLookLemma.id;
+                    setQuickLookLemmaId(null);
+                    onOpenLemma?.(id);
+                  }}
+                  style={{
+                    height: 32,
+                    padding: '0 14px',
+                    borderRadius: 10,
+                    border: 'none',
+                    background: darkUi ? '#5ce1e6' : '#009eb3',
+                    color: darkUi ? '#0f172a' : '#fff',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  Mở vào sổ mới
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Global Studio Settings Modal (Appearance, Smart Ink defaults, Quick Guide) */}
       {showGlobalSettings && (

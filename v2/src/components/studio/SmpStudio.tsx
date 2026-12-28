@@ -790,6 +790,7 @@ export default function SmpStudio() {
     id: string;
     title: string;
     createdAt: number;
+    previewDataUrl?: string;
     strokes: Stroke[];
     diagrams: DiagramElement[];
     mathBlocks: MathBlock[];
@@ -4407,28 +4408,78 @@ export default function SmpStudio() {
             </button>
             <button
               type="button"
-              title="Lưu vùng chọn vào Kho Bổ đề cá nhân"
+              title="Cắt lưu thành giấy note Bổ đề"
               onClick={() => {
-                const name = prompt('Đặt tên Bổ đề:');
-                if (!name || !name.trim()) return;
                 const sSet = new Set(lassoStrokeIds);
                 const dSet = new Set(lassoDiagramIds);
                 const mSet = new Set(lassoMathIds);
                 const gSet = new Set(selectedGeoIds);
+                const selStrokes = doc.strokes.filter((s) => sSet.has(s.id));
+                const selDiagrams = doc.diagrams.filter((d) => dSet.has(d.id));
+                const selMath = doc.mathBlocks.filter((m) => mSet.has(m.id));
+                const selGeo = doc.geoObjects.filter((g) => gSet.has(g.id));
+
+                // Capture clean cropped snapshot directly from static canvas
+                let previewDataUrl: string | undefined;
+                const src = staticCanvasRef.current;
+                if (src) {
+                  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                  const addPt = (wx: number, wy: number) => {
+                    if (wx < minX) minX = wx;
+                    if (wy < minY) minY = wy;
+                    if (wx > maxX) maxX = wx;
+                    if (wy > maxY) maxY = wy;
+                  };
+                  selStrokes.forEach((s) => s.points.forEach((p) => addPt(p.x, p.y)));
+                  selDiagrams.forEach((d) => { addPt(d.x, d.y); addPt(d.x + d.w, d.y + d.h); });
+                  selGeo.forEach((g) => {
+                    const ev = evaluatedGeo.get(g.id);
+                    if (!ev) return;
+                    if (ev.kind === 'point') addPt(ev.x, ev.y);
+                    else if (ev.kind === 'segment') { addPt(ev.a.x, ev.a.y); addPt(ev.b.x, ev.b.y); }
+                    else if (ev.kind === 'circle') { addPt(ev.cx - ev.r, ev.cy - ev.r); addPt(ev.cx + ev.r, ev.cy + ev.r); }
+                  });
+                  if (Number.isFinite(minX)) {
+                    const dpr = src.width / (src.clientWidth || src.width);
+                    const pad = 24;
+                    const sx = Math.max(0, (minX * camera.zoom + camera.x - pad) * dpr);
+                    const sy = Math.max(0, (minY * camera.zoom + camera.y - pad) * dpr);
+                    const ex = Math.min(src.width, (maxX * camera.zoom + camera.x + pad) * dpr);
+                    const ey = Math.min(src.height, (maxY * camera.zoom + camera.y + pad) * dpr);
+                    const sw = Math.max(40, ex - sx);
+                    const sh = Math.max(40, ey - sy);
+                    const scale = Math.min(1, 640 / Math.max(sw, sh));
+                    const out = document.createElement('canvas');
+                    out.width = Math.round(sw * scale);
+                    out.height = Math.round(sh * scale);
+                    const octx = out.getContext('2d');
+                    if (octx) {
+                      octx.fillStyle = '#fffdf7';
+                      octx.fillRect(0, 0, out.width, out.height);
+                      octx.drawImage(src, sx, sy, sw, sh, 0, 0, out.width, out.height);
+                      try { previewDataUrl = out.toDataURL('image/jpeg', 0.85); } catch {}
+                    }
+                  }
+                }
+
+                const title = `Bổ đề ${savedLemmas.length + 1}`;
                 const item = {
                   id: uid('lem'),
-                  title: name.trim(),
+                  title,
                   createdAt: Date.now(),
-                  strokes: doc.strokes.filter((s) => sSet.has(s.id)),
-                  diagrams: doc.diagrams.filter((d) => dSet.has(d.id)),
-                  mathBlocks: doc.mathBlocks.filter((m) => mSet.has(m.id)),
-                  geoObjects: doc.geoObjects.filter((g) => gSet.has(g.id)),
+                  previewDataUrl,
+                  strokes: selStrokes,
+                  diagrams: selDiagrams,
+                  mathBlocks: selMath,
+                  geoObjects: selGeo,
                 };
                 persistLemmas([item, ...savedLemmas].slice(0, 30));
-                notify(`Đã lưu bổ đề "${item.title}"`, 'success');
+                notify(`Đã ghim "${title}" vào thư mục Bổ đề`, 'success');
               }}
             >
-              Lưu bổ đề
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
             </button>
             <button
               type="button"
@@ -6420,43 +6471,6 @@ export default function SmpStudio() {
                             </button>
                           ))}
                         </div>
-                        <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '6px 4px' }} />
-                        <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Kho bổ đề ({savedLemmas.length})</div>
-                        {savedLemmas.length === 0 ? (
-                          <div style={{ fontSize: '0.68rem', opacity: 0.55, padding: '2px 6px 4px' }}>Khoanh Lasso → bấm &ldquo;Lưu bổ đề&rdquo;.</div>
-                        ) : (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, maxHeight: 160, overflowY: 'auto', padding: '0 2px' }}>
-                            {savedLemmas.map((lem) => (
-                              <div key={lem.id} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <button
-                                  type="button"
-                                  className="studio-geo-dd-item"
-                                  style={{ flex: 1, justifyContent: 'flex-start', padding: '5px 7px', fontSize: '0.72rem' }}
-                                  onClick={() => {
-                                    commitScene((prev) => ({
-                                      ...prev,
-                                      strokes: [...prev.strokes, ...lem.strokes.map((s) => ({ ...s, id: uid('ink'), points: s.points.map((p) => ({ ...p, x: p.x + 30, y: p.y + 30 })) }))],
-                                      diagrams: [...prev.diagrams, ...lem.diagrams.map((d) => ({ ...d, id: uid('dg'), x: d.x + 30, y: d.y + 30 }))],
-                                      mathBlocks: [...prev.mathBlocks, ...lem.mathBlocks.map((m) => ({ ...m, id: uid('mb'), x: m.x + 30, y: m.y + 30 }))],
-                                    }));
-                                    setDiFlyout(null);
-                                    notify(`Đã chèn bổ đề "${lem.title}"`, 'success');
-                                  }}
-                                >
-                                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{lem.title}</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  title="Xóa bổ đề"
-                                  style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontSize: '0.8rem', padding: '2px 5px' }}
-                                  onClick={() => persistLemmas(savedLemmas.filter((x) => x.id !== lem.id))}
-                                >
-                                  ×
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
                       </div>
                     )}
                   </div>
@@ -6516,6 +6530,7 @@ export default function SmpStudio() {
           onReorderFolders={(next) => saveFolders(next)}
           savedLemmas={savedLemmas}
           onDeleteLemma={(id) => persistLemmas(savedLemmas.filter((l) => l.id !== id))}
+          onRenameLemma={(id, title) => persistLemmas(savedLemmas.map((l) => (l.id === id ? { ...l, title } : l)))}
           onOpenLemma={async (id) => {
             const lem = savedLemmas.find((l) => l.id === id);
             if (!lem) return;
