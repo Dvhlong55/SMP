@@ -318,6 +318,7 @@ export default function SmpStudio() {
   const [timerSec, setTimerSec] = useState(0);
   const [timerCountdown, setTimerCountdown] = useState(false);
   const [timerRunning, setTimerRunning] = useState(false);
+  const [customTimerMin, setCustomTimerMin] = useState('30');
   const [splitView, setSplitView] = useState(false);
   const [splitDocBg, setSplitDocBg] = useState<string | null>(null);
   const [splitDocId, setSplitDocId] = useState<string>('');
@@ -837,9 +838,9 @@ export default function SmpStudio() {
         }
         if (pi > 0) {
           ctx.save();
-          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.16)';
-          ctx.lineWidth = 1 / camera.zoom;
-          ctx.setLineDash([6 / camera.zoom, 6 / camera.zoom]);
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.38)' : 'rgba(15,23,42,0.42)';
+          ctx.lineWidth = 1.6 / camera.zoom;
+          ctx.setLineDash([8 / camera.zoom, 6 / camera.zoom]);
           ctx.beginPath();
           ctx.moveTo(0, py);
           ctx.lineTo(sheetW, py);
@@ -3539,48 +3540,160 @@ export default function SmpStudio() {
       </div>
       )}
 
-      {/* Timer Setup Popover (Exam Countdown / Stopwatch) */}
+      {/* Centered SMP Exam Timer Dashboard Modal (with Custom Countdown) */}
       {showTimerMenu && (
-        <div className="studio-settings-popover" role="dialog" aria-label="Thiết lập đồng hồ" style={{ width: 230, padding: 12, gap: 8 }}>
-          <div style={{ fontWeight: 700, fontSize: '0.76rem' }}>Thiết lập giờ thi / tự luyện</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-            {[15, 45, 90, 180].map((min) => (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99996,
+            background: 'rgba(15, 23, 42, 0.36)',
+            backdropFilter: 'blur(4px)',
+            WebkitBackdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+          onClick={() => setShowTimerMenu(false)}
+        >
+          <div
+            className="studio-popover"
+            role="dialog"
+            aria-label="Đồng hồ SMP"
+            style={{
+              width: 'min(360px, 92vw)',
+              padding: '18px 20px',
+              borderRadius: 16,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 700, fontSize: '0.88rem', letterSpacing: '0.02em' }}>⏱ Đồng hồ SMP</span>
               <button
-                key={min}
+                type="button"
+                className="studio-btn studio-icon-btn"
+                style={{ width: 26, height: 26, minWidth: 26, padding: 0 }}
+                aria-label="Đóng"
+                onClick={() => setShowTimerMenu(false)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div
+              style={{
+                textAlign: 'center',
+                fontSize: '2.1rem',
+                fontWeight: 700,
+                letterSpacing: '0.06em',
+                padding: '10px 0',
+                borderRadius: 10,
+                background: 'rgba(15, 23, 42, 0.05)',
+                color: timerRunning ? '#B91C1C' : 'inherit',
+              }}
+            >
+              {(() => {
+                const h = Math.floor(timerSec / 3600);
+                const m = Math.floor((timerSec % 3600) / 60);
+                const s = timerSec % 60;
+                return h > 0
+                  ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+                  : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+              })()}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <button
                 type="button"
                 className="studio-btn"
-                style={{ height: 26, padding: '0 8px', fontSize: '0.72rem' }}
+                style={{ height: 34, justifyContent: 'center', fontSize: '0.76rem' }}
                 onClick={() => {
                   setTimerCountdown(true);
-                  setTimerSec(min * 60);
+                  setTimerSec(180 * 60);
                   setTimerRunning(true);
                   setShowTimerMenu(false);
                 }}
               >
-                {min}p
+                Thi thật (180p)
               </button>
-            ))}
-            <button
-              type="button"
-              className="studio-btn"
-              style={{ height: 26, padding: '0 8px', fontSize: '0.72rem' }}
-              onClick={() => {
-                setTimerCountdown(false);
-                setTimerSec(0);
-                setTimerRunning(true);
-                setShowTimerMenu(false);
-              }}
-            >
-              Tự đếm
-            </button>
-          </div>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <button type="button" className="studio-btn active-soft" style={{ flex: 1, height: 26, justifyContent: 'center' }} onClick={() => setTimerRunning((r) => !r)}>
-              {timerRunning ? 'Tạm dừng' : 'Tiếp tục'}
-            </button>
-            <button type="button" className="studio-btn" style={{ height: 26, padding: '0 10px' }} onClick={() => { setTimerRunning(false); setTimerSec(0); }}>
-              Đặt lại
-            </button>
+              <button
+                type="button"
+                className="studio-btn"
+                style={{ height: 34, justifyContent: 'center', fontSize: '0.76rem' }}
+                onClick={() => {
+                  setTimerCountdown(false);
+                  setTimerSec(0);
+                  setTimerRunning(true);
+                  setShowTimerMenu(false);
+                }}
+              >
+                Tự luyện (Đếm lên)
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <input
+                type="number"
+                min={1}
+                max={600}
+                value={customTimerMin}
+                onChange={(e) => setCustomTimerMin(e.target.value)}
+                placeholder="Số phút..."
+                style={{
+                  flex: 1,
+                  height: 34,
+                  padding: '0 10px',
+                  borderRadius: 8,
+                  border: '1px solid rgba(15, 23, 42, 0.16)',
+                  background: 'transparent',
+                  color: 'inherit',
+                  fontFamily: 'inherit',
+                  fontSize: '0.78rem',
+                  outline: 'none',
+                }}
+              />
+              <button
+                type="button"
+                className="studio-btn active"
+                style={{ height: 34, padding: '0 14px', fontSize: '0.76rem', fontWeight: 600 }}
+                onClick={() => {
+                  const mins = Math.max(1, Math.min(600, parseInt(customTimerMin, 10) || 30));
+                  setTimerCountdown(true);
+                  setTimerSec(mins * 60);
+                  setTimerRunning(true);
+                  setShowTimerMenu(false);
+                }}
+              >
+                Tự hẹn giờ (phút)
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, paddingTop: 2 }}>
+              <button
+                type="button"
+                className="studio-btn active-soft"
+                style={{ flex: 1, height: 32, justifyContent: 'center', fontSize: '0.76rem' }}
+                onClick={() => setTimerRunning((r) => !r)}
+              >
+                {timerRunning ? 'Tạm dừng' : 'Tiếp tục'}
+              </button>
+              <button
+                type="button"
+                className="studio-btn"
+                style={{ height: 32, padding: '0 14px', fontSize: '0.76rem' }}
+                onClick={() => {
+                  setTimerRunning(false);
+                  setTimerSec(0);
+                }}
+              >
+                Đặt lại
+              </button>
+            </div>
           </div>
         </div>
       )}
