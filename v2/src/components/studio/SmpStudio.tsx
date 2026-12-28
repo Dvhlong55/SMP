@@ -2011,15 +2011,17 @@ export default function SmpStudio() {
         };
         if (res.kind === 'erase') {
           const { minX, minY, maxX, maxY } = res.bounds;
+          const hitCurve = hitTestGeoCurve(res.center, evaluatedGeo, Math.max(22, Math.hypot(maxX - minX, maxY - minY) * 0.45));
           commitScene((prev) => ({
             ...prev,
             strokes: prev.strokes.filter((s) => !s.points.some((p) => p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY)),
             geoObjects: prev.geoObjects.filter((o) => {
+              if (hitCurve && o.id === hitCurve) return false;
               const g = evaluatedGeo.get(o.id);
               return !(g?.kind === 'point' && g.x >= minX && g.x <= maxX && g.y >= minY && g.y <= maxY);
             }),
           }));
-          window.smpToast?.('✦ Đã xóa nhanh bằng cử chỉ gạch zíc-zắc', 'info');
+          window.smpToast?.('✦ Đã xóa nhanh bằng cử chỉ quẹt zíc-zắc', 'info');
           return;
         }
         if (res.kind === 'reference') {
