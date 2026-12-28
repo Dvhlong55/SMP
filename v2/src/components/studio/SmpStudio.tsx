@@ -558,17 +558,11 @@ export default function SmpStudio() {
     });
   }, []);
 
-  // Route all Studio notices to a clean bottom-left toast (never center cyan pill!)
-  useEffect(() => {
-    const prevToast = window.smpToast;
-    window.smpToast = (msg: string) => {
-      setStudioToast(msg);
-      if (studioToastTimerRef.current) window.clearTimeout(studioToastTimerRef.current);
-      studioToastTimerRef.current = window.setTimeout(() => setStudioToast(null), 2400);
-    };
-    return () => {
-      window.smpToast = prevToast;
-    };
+  // Studio-native bottom-left notice (never hijacked by shared.js!)
+  const notify = useCallback((msg: string) => {
+    setStudioToast(msg);
+    if (studioToastTimerRef.current) window.clearTimeout(studioToastTimerRef.current);
+    studioToastTimerRef.current = window.setTimeout(() => setStudioToast(null), 2400);
   }, []);
 
   // Block Safari iPadOS page-level pinch-zoom (gesturestart/gesturechange) so ONLY the paper zooms!
@@ -3873,7 +3867,7 @@ export default function SmpStudio() {
                     title="Smart Ink — Tự nhận diện Điểm, Đường tròn ngoại tiếp, //, ⊥"
                     onClick={() => {
                       setSmartInkOn((v) => !v);
-                      window.smpToast?.(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink', 'info');
+                      notify(!smartInkOn ? '✦ Đã bật Smart Ink (vẽ tay → hình động)' : 'Đã tắt Smart Ink');
                     }}
                   >
                     <img
