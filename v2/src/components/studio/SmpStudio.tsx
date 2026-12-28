@@ -378,7 +378,7 @@ export default function SmpStudio() {
   const [diagramStyle, setDiagramStyle] = useState<DiagramStyle>('sketchy');
   const [applePencilOnly, setApplePencilOnly] = useState(false);
   const [smartInkOn, setSmartInkOn] = useState(false);
-  const [activeRefLineId, setActiveRefLineId] = useState<string | null>(null);
+  const [activeRefLineIds, setActiveRefLineIds] = useState<string[]>([]);
   const [smartChip, setSmartChip] = useState<{ label: string; rawStroke: InkStroke; addedIds: string[] } | null>(null);
   const [studioToast, setStudioToast] = useState<string | null>(null);
   const smartChipTimerRef = useRef<number | null>(null);
@@ -2292,7 +2292,7 @@ export default function SmpStudio() {
           // Fall through to commit temporary ink stroke while waiting for 2nd stroke of A/H/T/X
         }
 
-        const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineId);
+        const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineIds);
         const showRevertChip = (label: string, addedIds: string[]) => {
           setSmartChip({ label, rawStroke: finalStroke, addedIds });
           if (smartChipTimerRef.current) window.clearTimeout(smartChipTimerRef.current);
@@ -2300,23 +2300,39 @@ export default function SmpStudio() {
         };
         if (res.kind === 'erase') {
           const { minX, minY, maxX, maxY } = res.bounds;
-          const hitCurve = hitTestGeoCurve(res.center, evaluatedGeo, Math.max(22, Math.hypot(maxX - minX, maxY - minY) * 0.45));
+          const eraseTol = 18 / camera.zoom;
+          const hitCurveIds = new Set<string>();
+          const step = Math.max(1, Math.floor(finalStroke.points.length / 12));
+          for (let i = 0; i < finalStroke.points.length; i += step) {
+            const hc = hitTestGeoCurve(finalStroke.points[i], evaluatedGeo, eraseTol);
+            if (hc) hitCurveIds.add(hc);
+          }
+          const hcCenter = hitTestGeoCurve(res.center, evaluatedGeo, eraseTol * 1.4);
+          if (hcCenter) hitCurveIds.add(hcCenter);
           commitScene((prev) => ({
             ...prev,
             strokes: prev.strokes.filter((s) => !s.points.some((p) => p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY)),
             geoObjects: prev.geoObjects.filter((o) => {
-              if (hitCurve && o.id === hitCurve) return false;
+              if (hitCurveIds.has(o.id)) return false;
               const g = evaluatedGeo.get(o.id);
               return !(g?.kind === 'point' && g.x >= minX && g.x <= maxX && g.y >= minY && g.y <= maxY);
             }),
           }));
-          notify('✦ Đã xóa nhanh bằng cử chỉ quẹt zíc-zắc', 'info');
+          notify('Đã xóa nhanh bằng cử chỉ quẹt zíc-zắc', 'info');
           return;
         }
         if (res.kind === 'reference') {
-          setActiveRefLineId(res.lineId);
-          setSelectedGeoIds([res.lineId]);
-          notify('✦ Đã chọn đường chuẩn (kéo nét tiếp để bắt // hoặc ⊥)', 'info');
+          const nextRefs = activeRefLineIds.includes(res.lineId)
+            ? activeRefLineIds
+            : [...activeRefLineIds.slice(-1), res.lineId];
+          setActiveRefLineIds(nextRefs);
+          setSelectedGeoIds(nextRefs);
+          notify(
+            nextRefs.length === 2
+              ? 'Đã chọn 2 cạnh chuẩn — kéo tia ở giữa để dựng phân giác'
+              : 'Đã chọn cạnh chuẩn (kéo // hoặc ⊥, hoặc quét thêm cạnh thứ 2 cho phân giác)',
+            'info'
+          );
           return;
         }
         if (res.kind === 'point') {
@@ -2422,6 +2438,7 @@ export default function SmpStudio() {
             ],
           }));
           showRevertChip('Phân giác', [iId, lId]);
+          setActiveRefLineIds([]);
           return;
         }
         if (res.kind === 'circumcircle') {

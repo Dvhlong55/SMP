@@ -49,7 +49,7 @@ export function classifySmartInk(
   rawPoints: InkPoint[],
   evaluatedGeo: Map<string, EvaluatedGeo>,
   zoom = 1,
-  activeRefLineId?: string | null
+  activeRefLineIds: string[] = []
 ): SmartInkResult {
   if (rawPoints.length < 3) return { kind: 'ink' };
 
@@ -247,40 +247,34 @@ export function classifySmartInk(
       return { kind: 'segment', aId, bId, start: first, end: last };
     }
 
-    // Check Angle Bisector: ray starting from vertex aId going midway between 2 incident segments
-    if (aId && !bId) {
+    // Check Angle Bisector ONLY when user primed 2 edges sharing vertex aId!
+    // (Prevents accidentally triggering bisector when drawing altitudes/medians/cevians)
+    if (aId && !bId && activeRefLineIds.length === 2) {
       const vGeo = evaluatedGeo.get(aId);
-      if (vGeo?.kind === 'point') {
+      const r1 = evaluatedGeo.get(activeRefLineIds[0]);
+      const r2 = evaluatedGeo.get(activeRefLineIds[1]);
+      if (vGeo?.kind === 'point' && r1?.kind === 'segment' && r2?.kind === 'segment') {
         const allPts: { id: string; x: number; y: number }[] = [];
         for (const [id, geo] of evaluatedGeo.entries()) {
           if (geo.kind === 'point' && id !== aId) allPts.push({ id, x: geo.x, y: geo.y });
         }
-        const neighbors: { id: string; ux: number; uy: number }[] = [];
-        for (const [, geo] of evaluatedGeo.entries()) {
-          if (geo.kind !== 'segment') continue;
-          let other: Point2D | null = null;
-          if (dist(geo.a, vGeo) < 4) other = geo.b;
-          else if (dist(geo.b, vGeo) < 4) other = geo.a;
-          if (!other) continue;
-          const nbPt = allPts.find((p) => dist(p, other!) < 4);
-          const L = dist(vGeo, other);
-          if (nbPt && L > 10 && !neighbors.some((n) => n.id === nbPt.id)) {
-            neighbors.push({ id: nbPt.id, ux: (other.x - vGeo.x) / L, uy: (other.y - vGeo.y) / L });
-          }
-        }
-        if (neighbors.length >= 2) {
-          const sdx = (last.x - first.x) / endDist;
-          const sdy = (last.y - first.y) / endDist;
-          for (let i = 0; i < neighbors.length; i++) {
-            for (let j = i + 1; j < neighbors.length; j++) {
-              const bx = neighbors[i].ux + neighbors[j].ux;
-              const by = neighbors[i].uy + neighbors[j].uy;
-              const bLen = Math.hypot(bx, by);
-              if (bLen < 0.05) continue;
-              const dot = (sdx * bx + sdy * by) / bLen;
-              if (dot > Math.cos((12 * Math.PI) / 180)) {
-                return { kind: 'angleBisector', vertexId: aId, bId: neighbors[i].id, cId: neighbors[j].id };
-              }
+        const otherOf = (seg: { a: Point2D; b: Point2D }) => {
+          if (dist(seg.a, vGeo) < 6) return allPts.find((p) => dist(p, seg.b) < 6);
+          if (dist(seg.b, vGeo) < 6) return allPts.find((p) => dist(p, seg.a) < 6);
+          return undefined;
+        };
+        const p1 = otherOf(r1);
+        const p2 = otherOf(r2);
+        if (p1 && p2 && p1.id !== p2.id) {
+          const L1 = dist(vGeo, p1), L2 = dist(vGeo, p2);
+          if (L1 > 8 && L2 > 8) {
+            const bx = (p1.x - vGeo.x) / L1 + (p2.x - vGeo.x) / L2;
+            const by = (p1.y - vGeo.y) / L1 + (p2.y - vGeo.y) / L2;
+            const bLen = Math.hypot(bx, by);
+            const sdx = (last.x - first.x) / endDist;
+            const sdy = (last.y - first.y) / endDist;
+            if (bLen > 0.05 && (sdx * bx + sdy * by) / bLen > Math.cos((25 * Math.PI) / 180)) {
+              return { kind: 'angleBisector', vertexId: aId, bId: p1.id, cId: p2.id };
             }
           }
         }
@@ -288,8 +282,9 @@ export function classifySmartInk(
     }
 
     // Check angle against Active Reference Line (±8°)
-    if (activeRefLineId) {
-      const ref = evaluatedGeo.get(activeRefLineId);
+    const primaryRefId = activeRefLineIds[activeRefLineIds.length - 1];
+    if (primaryRefId) {
+      const ref = evaluatedGeo.get(primaryRefId);
       let rdx = 0, rdy = 0;
       if (ref?.kind === 'segment') {
         const len = dist(ref.a, ref.b);
@@ -303,10 +298,10 @@ export function classifySmartInk(
         const cosA = Math.abs(sdx * rdx + sdy * rdy);
         const angleDeg = (Math.acos(Math.min(1, cosA)) * 180) / Math.PI;
         if (angleDeg < 8) {
-          return { kind: 'parallel', pointId: aId, start: first, refLineId: activeRefLineId };
+          return { kind: 'parallel', pointId: aId, start: first, refLineId: primaryRefId };
         }
         if (Math.abs(angleDeg - 90) < 8) {
-          return { kind: 'perp', pointId: aId, start: first, refLineId: activeRefLineId };
+          return { kind: 'perp', pointId: aId, start: first, refLineId: primaryRefId };
         }
       }
     }
