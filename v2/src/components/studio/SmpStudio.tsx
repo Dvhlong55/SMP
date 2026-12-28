@@ -289,6 +289,8 @@ export default function SmpStudio() {
   const [applePencilOnly, setApplePencilOnly] = useState(false);
   const [smartInkOn, setSmartInkOn] = useState(false);
   const [activeRefLineId, setActiveRefLineId] = useState<string | null>(null);
+  const [smartChip, setSmartChip] = useState<{ label: string; rawStroke: InkStroke; addedIds: string[] } | null>(null);
+  const smartChipTimerRef = useRef<number | null>(null);
   const [activeLayer, setActiveLayer] = useState<'clean' | 'draft'>('clean');
   const [hideDraft, setHideDraft] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -1968,6 +1970,24 @@ export default function SmpStudio() {
 
       if (smartInkOn) {
         const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineId);
+        const showRevertChip = (label: string, addedIds: string[]) => {
+          setSmartChip({ label, rawStroke: finalStroke, addedIds });
+          if (smartChipTimerRef.current) window.clearTimeout(smartChipTimerRef.current);
+          smartChipTimerRef.current = window.setTimeout(() => setSmartChip(null), 3200);
+        };
+        if (res.kind === 'erase') {
+          const { minX, minY, maxX, maxY } = res.bounds;
+          commitScene((prev) => ({
+            ...prev,
+            strokes: prev.strokes.filter((s) => !s.points.some((p) => p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY)),
+            geoObjects: prev.geoObjects.filter((o) => {
+              const g = evaluatedGeo.get(o.id);
+              return !(g?.kind === 'point' && g.x >= minX && g.x <= maxX && g.y >= minY && g.y <= maxY);
+            }),
+          }));
+          window.smpToast?.('✦ Đã xóa nhanh bằng cử chỉ gạch zíc-zắc', 'info');
+          return;
+        }
         if (res.kind === 'reference') {
           setActiveRefLineId(res.lineId);
           setSelectedGeoIds([res.lineId]);
@@ -1976,23 +1996,26 @@ export default function SmpStudio() {
         }
         if (res.kind === 'point') {
           const lbl = nextPointLabel(doc.geoObjects);
+          const pid = uid('pt');
           commitScene((prev) => ({
             ...prev,
-            geoObjects: [...prev.geoObjects, { id: uid('pt'), kind: 'freePoint', x: res.x, y: res.y, label: lbl }],
+            geoObjects: [...prev.geoObjects, { id: pid, kind: 'freePoint', x: res.x, y: res.y, label: lbl }],
           }));
-          window.smpToast?.(`✦ Đã dựng điểm ${lbl}`, 'success');
+          showRevertChip(`Điểm ${lbl}`, [pid]);
           return;
         }
         if (res.kind === 'circumcircle') {
+          const ccId = uid('cc');
+          const oId = uid('O');
           commitScene((prev) => ({
             ...prev,
             geoObjects: [
               ...prev.geoObjects,
-              { id: uid('cc'), kind: 'circumcircle', aId: res.aId, bId: res.bId, cId: res.cId },
-              { id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: 'O' },
+              { id: ccId, kind: 'circumcircle', aId: res.aId, bId: res.bId, cId: res.cId },
+              { id: oId, kind: 'specialPoint', special: 'circumcenter', aId: res.aId, bId: res.bId, cId: res.cId, label: 'O' },
             ],
           }));
-          window.smpToast?.('✦ Đã dựng đường tròn ngoại tiếp (O)', 'success');
+          showRevertChip('Ngoại tiếp (O)', [ccId, oId]);
           return;
         }
         if (res.kind === 'parallel' || res.kind === 'perp') {
@@ -2002,13 +2025,14 @@ export default function SmpStudio() {
             ptId = uid('pt');
             newObjs.push({ id: ptId, kind: 'freePoint', x: res.start.x, y: res.start.y, label: nextPointLabel(doc.geoObjects) });
           }
+          const lId = uid(res.kind === 'perp' ? 'perp' : 'par');
           newObjs.push(
             res.kind === 'perp'
-              ? { id: uid('perp'), kind: 'perpLine', pointId: ptId, lineId: res.refLineId, rightAngle: true, dashed: false }
-              : { id: uid('par'), kind: 'parallelLine', pointId: ptId, lineId: res.refLineId, dashed: false }
+              ? { id: lId, kind: 'perpLine', pointId: ptId, lineId: res.refLineId, rightAngle: true, dashed: false }
+              : { id: lId, kind: 'parallelLine', pointId: ptId, lineId: res.refLineId, dashed: false }
           );
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
-          window.smpToast?.(res.kind === 'perp' ? '✦ Đã khóa đường vuông góc (⊥)' : '✦ Đã khóa đường song song (//)', 'success');
+          showRevertChip(res.kind === 'perp' ? 'Vuông góc (⊥)' : 'Song song (//)', newObjs.map((o) => o.id));
           return;
         }
         if (res.kind === 'segment') {
@@ -2025,6 +2049,7 @@ export default function SmpStudio() {
           }
           newObjs.push({ id: uid('seg'), kind: 'segment', aId, bId });
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...newObjs] }));
+          showRevertChip('Đoạn thẳng', newObjs.map((o) => o.id));
           return;
         }
       }
@@ -3130,6 +3155,46 @@ export default function SmpStudio() {
         )}
         </div>
       </div>
+
+      {/* Smart Ink Contextual Revert Chip (3.2s: keep raw ink in 1 click!) */}
+      {smartChip && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 62,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 85,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '6px 12px',
+            borderRadius: 999,
+            background: 'rgba(15, 23, 42, 0.92)',
+            color: '#F8FAFC',
+            fontSize: '0.76rem',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
+          }}
+        >
+          <span>✦ {smartChip.label}</span>
+          <span style={{ opacity: 0.35 }}>|</span>
+          <button
+            type="button"
+            style={{ border: 'none', background: 'rgba(180,138,62,0.28)', color: '#FDE68A', borderRadius: 999, padding: '3px 9px', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 600 }}
+            onClick={() => {
+              const delSet = new Set(smartChip.addedIds);
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: prev.geoObjects.filter((o) => !delSet.has(o.id)),
+                strokes: [...prev.strokes, smartChip.rawStroke],
+              }));
+              setSmartChip(null);
+            }}
+          >
+            Giữ nét gốc
+          </button>
+        </div>
+      )}
 
       {/* 3b. COMPACT MULTI-PAGE SWITCHER (‹ 1 / N › | +) */}
       <div
