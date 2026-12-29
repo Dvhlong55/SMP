@@ -935,6 +935,8 @@ export default function SmpStudio() {
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
   const [lassoMathIds, setLassoMathIds] = useState<string[]>([]);
   const [lassoPillPos, setLassoPillPos] = useState<Point2D | null>(null);
+  const [lassoSub, setLassoSub] = useState<'color' | 'size' | 'more' | null>(null);
+  const [lassoColor, setLassoColor] = useState<string>('#1d2638');
   const [isOcrLoading, setIsOcrLoading] = useState(false);
 
   // Modals
@@ -991,6 +993,7 @@ export default function SmpStudio() {
     | { kind: 'geoPoint'; id: string }
     | { kind: 'geoLabel'; id: string; ptX: number; ptY: number }
     | { kind: 'math'; id: string; startScreen: Point2D; origX: number; origY: number }
+    | { kind: 'lassoMove'; lastWorld: Point2D }
     | null
   >(null);
 
@@ -2734,14 +2737,45 @@ export default function SmpStudio() {
       return;
     }
 
-    // Lasso selection
+    // Lasso selection OR direct drag inside existing Lasso bounding box
     if (tool === 'lasso') {
+      const hasSel = lassoStrokeIds.length > 0 || lassoDiagramIds.length > 0 || lassoMathIds.length > 0 || selectedGeoIds.length > 0;
+      if (hasSel) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        const addPt = (x: number, y: number) => {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        };
+        const sSet = new Set(lassoStrokeIds);
+        const dSet = new Set(lassoDiagramIds);
+        const mSet = new Set(lassoMathIds);
+        doc.strokes.forEach((s) => { if (sSet.has(s.id)) s.points.forEach((p) => addPt(p.x, p.y)); });
+        doc.diagrams.forEach((d) => { if (dSet.has(d.id)) { addPt(d.x, d.y); addPt(d.x + d.w, d.y + d.h); } });
+        doc.mathBlocks.forEach((m) => { if (mSet.has(m.id)) { addPt(m.x, m.y); addPt(m.x + m.w, m.y + m.h); } });
+        selectedGeoIds.forEach((gid) => {
+          const g = evaluatedGeo.get(gid);
+          if (!g) return;
+          if (g.kind === 'point') addPt(g.x, g.y);
+          else if (g.kind === 'segment') { addPt(g.a.x, g.a.y); addPt(g.b.x, g.b.y); }
+          else if (g.kind === 'circle') { addPt(g.cx - g.r, g.cy - g.r); addPt(g.cx + g.r, g.cy + g.r); }
+        });
+        const pad = 18 / camera.zoom;
+        if (Number.isFinite(minX) && worldPt.x >= minX - pad && worldPt.x <= maxX + pad && worldPt.y >= minY - pad && worldPt.y <= maxY + pad) {
+          historyRef.current.push(snapshotOf(doc));
+          dragStateRef.current = { kind: 'lassoMove', lastWorld: worldPt };
+          setLassoSub(null);
+          return;
+        }
+      }
       lassoPolyRef.current = [worldPt];
       setLassoStrokeIds([]);
       setSelectedGeoIds([]);
       setLassoDiagramIds([]);
       setLassoMathIds([]);
       setLassoPillPos(null);
+      setLassoSub(null);
       renderActiveLayer();
       return;
     }
@@ -2963,6 +2997,48 @@ export default function SmpStudio() {
           commitScene((prev) => ({ ...prev, diagrams: prev.diagrams.filter((d) => d.id !== delId) }));
           return;
         }
+      }
+      return;
+    }
+
+    // Direct Lasso bounding-box drag (moves strokes, diagrams, mathBlocks, and free points together!)
+    if (dragStateRef.current?.kind === 'lassoMove') {
+      const curWorld = screenToWorld(e.clientX, e.clientY);
+      const dx = curWorld.x - dragStateRef.current.lastWorld.x;
+      const dy = curWorld.y - dragStateRef.current.lastWorld.y;
+      dragStateRef.current.lastWorld = curWorld;
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+        const sSet = new Set(lassoStrokeIds);
+        const dSet = new Set(lassoDiagramIds);
+        const mSet = new Set(lassoMathIds);
+        const gSet = new Set(selectedGeoIds);
+        invalidateStrokeCache();
+        setDoc((prev) => ({
+          ...prev,
+          updatedAt: Date.now(),
+          strokes: prev.strokes.map((s) =>
+            sSet.has(s.id)
+              ? {
+                  ...s,
+                  points: s.points.map((p) => ({ ...p, x: p.x + dx, y: p.y + dy })),
+                  snapped: s.snapped
+                    ? {
+                        ...s.snapped,
+                        cx: s.snapped.cx !== undefined ? s.snapped.cx + dx : undefined,
+                        cy: s.snapped.cy !== undefined ? s.snapped.cy + dy : undefined,
+                        points: s.snapped.points?.map((p) => ({ x: p.x + dx, y: p.y + dy })),
+                      }
+                    : undefined,
+                }
+              : s
+          ),
+          diagrams: prev.diagrams.map((d) => (dSet.has(d.id) ? { ...d, x: d.x + dx, y: d.y + dy } : d)),
+          mathBlocks: prev.mathBlocks.map((m) => (mSet.has(m.id) ? { ...m, x: m.x + dx, y: m.y + dy } : m)),
+          geoObjects: prev.geoObjects.map((g) =>
+            gSet.has(g.id) && g.kind === 'freePoint' ? { ...g, x: g.x + dx, y: g.y + dy } : g
+          ),
+        }));
+        setLassoPillPos((pos) => (pos ? { x: pos.x + dx * camera.zoom, y: pos.y + dy * camera.zoom } : pos));
       }
       return;
     }
@@ -4575,166 +4651,255 @@ export default function SmpStudio() {
           ))}
         </div>
 
-        {/* Lasso Floating Action Pill (Ink + Geo + Diagrams + LaTeX → OCR + Color + Duplicate + Delete) */}
+        {/* macOS Frosted Lasso Bar (Color · Thickness | Duplicate · More ⋯ | Delete) */}
         {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0 || lassoDiagramIds.length > 0 || lassoMathIds.length > 0) && lassoPillPos && (
-          <div className="studio-lasso-pill" style={{ left: lassoPillPos.x, top: lassoPillPos.y, flexWrap: 'wrap' }}>
-            <span>{lassoStrokeIds.length + selectedGeoIds.length + lassoDiagramIds.length + lassoMathIds.length} mục</span>
-            <button type="button" onClick={handleLassoToLatex} disabled={isOcrLoading}>
-              {isOcrLoading ? 'Đang quét...' : '✦ LaTeX'}
-            </button>
-            <button
-              type="button"
-              title="Cắt lưu thành giấy note Bổ đề"
-              onClick={() => {
-                const sSet = new Set(lassoStrokeIds);
-                const dSet = new Set(lassoDiagramIds);
-                const mSet = new Set(lassoMathIds);
-                const gSet = new Set(selectedGeoIds);
-                const selStrokes = doc.strokes.filter((s) => sSet.has(s.id));
-                const selDiagrams = doc.diagrams.filter((d) => dSet.has(d.id));
-                const selMath = doc.mathBlocks.filter((m) => mSet.has(m.id));
-                const selGeo = doc.geoObjects.filter((g) => gSet.has(g.id));
+          <div
+            className="studio-geo-bar-wrap"
+            style={{ left: lassoPillPos.x, top: lassoPillPos.y, transform: 'translate(-50%, -100%)' }}
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            {lassoSub === 'color' && (
+              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 10, padding: '10px 12px', minWidth: 0, borderRadius: 16 }}>
+                {['#1d2638', '#0891a8', '#d92d2d', '#16874a', '#eab308', '#7e22ce'].map((sw) => (
+                  <button
+                    key={sw}
+                    type="button"
+                    title="Đổi màu"
+                    onClick={() => {
+                      const strokeSet = new Set(lassoStrokeIds);
+                      const geoSet = new Set(selectedGeoIds);
+                      const diagSet = new Set(lassoDiagramIds);
+                      setLassoColor(sw);
+                      commitScene((prev) => ({
+                        ...prev,
+                        strokes: prev.strokes.map((s) => (strokeSet.has(s.id) ? { ...s, color: sw } : s)),
+                        geoObjects: prev.geoObjects.map((g) => (geoSet.has(g.id) ? { ...g, color: sw } : g)),
+                        diagrams: prev.diagrams.map((d) => (diagSet.has(d.id) ? { ...d, strokeColor: sw } : d)),
+                      }));
+                      setLassoSub(null);
+                    }}
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: '50%',
+                      background: sw,
+                      border: lassoColor === sw ? '2px solid #009eb3' : '1px solid rgba(128,128,128,0.25)',
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  />
+                ))}
+              </div>
+            )}
 
-                // Capture clean cropped snapshot directly from static canvas
-                let previewDataUrl: string | undefined;
-                const src = staticCanvasRef.current;
-                if (src) {
-                  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-                  const addPt = (wx: number, wy: number) => {
-                    if (wx < minX) minX = wx;
-                    if (wy < minY) minY = wy;
-                    if (wx > maxX) maxX = wx;
-                    if (wy > maxY) maxY = wy;
-                  };
-                  selStrokes.forEach((s) => s.points.forEach((p) => addPt(p.x, p.y)));
-                  selDiagrams.forEach((d) => { addPt(d.x, d.y); addPt(d.x + d.w, d.y + d.h); });
-                  selGeo.forEach((g) => {
-                    const ev = evaluatedGeo.get(g.id);
-                    if (!ev) return;
-                    if (ev.kind === 'point') addPt(ev.x, ev.y);
-                    else if (ev.kind === 'segment') { addPt(ev.a.x, ev.a.y); addPt(ev.b.x, ev.b.y); }
-                    else if (ev.kind === 'circle') { addPt(ev.cx - ev.r, ev.cy - ev.r); addPt(ev.cx + ev.r, ev.cy + ev.r); }
-                  });
-                  if (Number.isFinite(minX)) {
-                    const dpr = src.width / (src.clientWidth || src.width);
-                    const pad = 24;
-                    const sx = Math.max(0, (minX * camera.zoom + camera.x - pad) * dpr);
-                    const sy = Math.max(0, (minY * camera.zoom + camera.y - pad) * dpr);
-                    const ex = Math.min(src.width, (maxX * camera.zoom + camera.x + pad) * dpr);
-                    const ey = Math.min(src.height, (maxY * camera.zoom + camera.y + pad) * dpr);
-                    const sw = Math.max(40, ex - sx);
-                    const sh = Math.max(40, ey - sy);
-                    const scale = Math.min(1, 640 / Math.max(sw, sh));
-                    const out = document.createElement('canvas');
-                    out.width = Math.round(sw * scale);
-                    out.height = Math.round(sh * scale);
-                    const octx = out.getContext('2d');
-                    if (octx) {
-                      octx.fillStyle = '#fffdf7';
-                      octx.fillRect(0, 0, out.width, out.height);
-                      octx.drawImage(src, sx, sy, sw, sh, 0, 0, out.width, out.height);
-                      try { previewDataUrl = out.toDataURL('image/jpeg', 0.85); } catch {}
-                    }
-                  }
-                }
+            {lassoSub === 'size' && (
+              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 6, padding: '8px 10px', minWidth: 0, borderRadius: 14 }}>
+                {[1.2, 1.8, 3, 4.8].map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    className="studio-geo-dd-item"
+                    style={{ padding: '5px 10px', justifyContent: 'center' }}
+                    onClick={() => {
+                      const strokeSet = new Set(lassoStrokeIds);
+                      const diagSet = new Set(lassoDiagramIds);
+                      commitScene((prev) => ({
+                        ...prev,
+                        strokes: prev.strokes.map((s) => (strokeSet.has(s.id) ? { ...s, size: sz } : s)),
+                        diagrams: prev.diagrams.map((d) => (diagSet.has(d.id) ? { ...d, strokeWidth: sz } : d)),
+                      }));
+                      setLassoSub(null);
+                    }}
+                  >
+                    {sz}px
+                  </button>
+                ))}
+              </div>
+            )}
 
-                const title = `Bổ đề ${savedLemmas.length + 1}`;
-                const item = {
-                  id: uid('lem'),
-                  title,
-                  createdAt: Date.now(),
-                  previewDataUrl,
-                  strokes: selStrokes,
-                  diagrams: selDiagrams,
-                  mathBlocks: selMath,
-                  geoObjects: selGeo,
-                };
-                persistLemmas([item, ...savedLemmas].slice(0, 30));
-                notify(`Đã ghim "${title}" vào thư mục Bổ đề`, 'success');
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              title="Nhân bản nét đã chọn"
-              onClick={() => {
-                const idSet = new Set(lassoStrokeIds);
-                const newIds: string[] = [];
-                commitScene((prev) => {
-                  const clones = prev.strokes
-                    .filter((s) => idSet.has(s.id))
-                    .map((s) => {
-                      const nid = uid('ink');
-                      newIds.push(nid);
-                      return {
-                        ...s,
-                        id: nid,
-                        points: s.points.map((p) => ({ ...p, x: p.x + 24, y: p.y + 24 })),
-                        snapped: s.snapped
-                          ? {
-                              ...s.snapped,
-                              cx: s.snapped.cx !== undefined ? s.snapped.cx + 24 : undefined,
-                              cy: s.snapped.cy !== undefined ? s.snapped.cy + 24 : undefined,
-                              points: s.snapped.points?.map((p) => ({ x: p.x + 24, y: p.y + 24 })),
-                            }
-                          : undefined,
+            {lassoSub === 'more' && (
+              <div className="studio-geo-bar-t2" style={{ minWidth: 190, borderRadius: 12, padding: 6 }}>
+                <button
+                  type="button"
+                  className="studio-geo-dd-item"
+                  onClick={() => {
+                    const sSet = new Set(lassoStrokeIds);
+                    const dSet = new Set(lassoDiagramIds);
+                    const mSet = new Set(lassoMathIds);
+                    const gSet = new Set(selectedGeoIds);
+                    const selStrokes = doc.strokes.filter((s) => sSet.has(s.id));
+                    const selDiagrams = doc.diagrams.filter((d) => dSet.has(d.id));
+                    const selMath = doc.mathBlocks.filter((m) => mSet.has(m.id));
+                    const selGeo = doc.geoObjects.filter((g) => gSet.has(g.id));
+                    let previewDataUrl: string | undefined;
+                    const src = staticCanvasRef.current;
+                    if (src) {
+                      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                      const addPt = (wx: number, wy: number) => {
+                        if (wx < minX) minX = wx;
+                        if (wy < minY) minY = wy;
+                        if (wx > maxX) maxX = wx;
+                        if (wy > maxY) maxY = wy;
                       };
-                    });
-                  try { localStorage.setItem('smp_studio_clipboard', JSON.stringify({ strokes: clones })); } catch {}
-                  return { ...prev, strokes: [...prev.strokes, ...clones] };
-                });
-                setLassoStrokeIds(newIds);
-                setLassoPillPos((pos) => (pos ? { x: pos.x + 24, y: pos.y + 24 } : pos));
-              }}
-            >
-              ⧉
-            </button>
-            {['#1e293b', '#009eb3', '#dc2626', '#16a34a'].map((sw) => (
+                      selStrokes.forEach((s) => s.points.forEach((p) => addPt(p.x, p.y)));
+                      selDiagrams.forEach((d) => { addPt(d.x, d.y); addPt(d.x + d.w, d.y + d.h); });
+                      selGeo.forEach((g) => {
+                        const ev = evaluatedGeo.get(g.id);
+                        if (!ev) return;
+                        if (ev.kind === 'point') addPt(ev.x, ev.y);
+                        else if (ev.kind === 'segment') { addPt(ev.a.x, ev.a.y); addPt(ev.b.x, ev.b.y); }
+                        else if (ev.kind === 'circle') { addPt(ev.cx - ev.r, ev.cy - ev.r); addPt(ev.cx + ev.r, ev.cy + ev.r); }
+                      });
+                      if (Number.isFinite(minX)) {
+                        const dpr = src.width / (src.clientWidth || src.width);
+                        const pad = 24;
+                        const sx = Math.max(0, (minX * camera.zoom + camera.x - pad) * dpr);
+                        const sy = Math.max(0, (minY * camera.zoom + camera.y - pad) * dpr);
+                        const ex = Math.min(src.width, (maxX * camera.zoom + camera.x + pad) * dpr);
+                        const ey = Math.min(src.height, (maxY * camera.zoom + camera.y + pad) * dpr);
+                        const sw = Math.max(40, ex - sx);
+                        const sh = Math.max(40, ey - sy);
+                        const scale = Math.min(1, 640 / Math.max(sw, sh));
+                        const out = document.createElement('canvas');
+                        out.width = Math.round(sw * scale);
+                        out.height = Math.round(sh * scale);
+                        const octx = out.getContext('2d');
+                        if (octx) {
+                          octx.fillStyle = '#fffdf7';
+                          octx.fillRect(0, 0, out.width, out.height);
+                          octx.drawImage(src, sx, sy, sw, sh, 0, 0, out.width, out.height);
+                          try { previewDataUrl = out.toDataURL('image/jpeg', 0.85); } catch {}
+                        }
+                      }
+                    }
+                    const title = `Bổ đề ${savedLemmas.length + 1}`;
+                    persistLemmas([{ id: uid('lem'), title, createdAt: Date.now(), previewDataUrl, strokes: selStrokes, diagrams: selDiagrams, mathBlocks: selMath, geoObjects: selGeo }, ...savedLemmas].slice(0, 30));
+                    setLassoSub(null);
+                    notify(`Đã ghim "${title}" vào thư mục Bổ đề`, 'success');
+                  }}
+                >
+                  Lưu vào Bổ đề
+                </button>
+                <button
+                  type="button"
+                  className="studio-geo-dd-item"
+                  disabled={isOcrLoading}
+                  onClick={() => {
+                    setLassoSub(null);
+                    handleLassoToLatex();
+                  }}
+                >
+                  {isOcrLoading ? 'Đang quét LaTeX...' : '✦ Chuyển sang LaTeX'}
+                </button>
+              </div>
+            )}
+
+            <div className="studio-geo-bar-t1" style={{ height: 50, borderRadius: 18, padding: '0 6px', gap: 2 }}>
               <button
-                key={sw}
                 type="button"
-                title={`Đổi màu ${sw}`}
-                style={{ width: 16, height: 16, minWidth: 16, padding: 0, borderRadius: '50%', background: sw, border: '1.5px solid #fff' }}
+                className={`studio-geo-bar-btn ${lassoSub === 'color' ? 'on' : ''}`}
+                title="Màu mực"
+                style={{ width: 42, height: 42, borderRadius: 12 }}
+                onClick={() => setLassoSub((s) => (s === 'color' ? null : 'color'))}
+              >
+                <span style={{ width: 19, height: 19, borderRadius: '50%', background: lassoColor, boxShadow: '0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.2)' }} />
+              </button>
+              <button
+                type="button"
+                className={`studio-geo-bar-btn ${lassoSub === 'size' ? 'on' : ''}`}
+                title="Độ dày nét"
+                style={{ width: 42, height: 42, borderRadius: 12 }}
+                onClick={() => setLassoSub((s) => (s === 'size' ? null : 'size'))}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round">
+                  <path d="M4 6h16" strokeWidth="1.2" />
+                  <path d="M4 12h16" strokeWidth="2.4" />
+                  <path d="M4 18h16" strokeWidth="4" />
+                </svg>
+              </button>
+              <span style={{ width: 1, height: 20, background: 'rgba(128,128,128,0.2)', margin: '0 3px' }} />
+              <button
+                type="button"
+                className="studio-geo-bar-btn"
+                title="Nhân bản"
+                style={{ width: 42, height: 42, borderRadius: 12 }}
+                onClick={() => {
+                  const idSet = new Set(lassoStrokeIds);
+                  const newIds: string[] = [];
+                  commitScene((prev) => {
+                    const clones = prev.strokes
+                      .filter((s) => idSet.has(s.id))
+                      .map((s) => {
+                        const nid = uid('ink');
+                        newIds.push(nid);
+                        return {
+                          ...s,
+                          id: nid,
+                          points: s.points.map((p) => ({ ...p, x: p.x + 24, y: p.y + 24 })),
+                          snapped: s.snapped
+                            ? {
+                                ...s.snapped,
+                                cx: s.snapped.cx !== undefined ? s.snapped.cx + 24 : undefined,
+                                cy: s.snapped.cy !== undefined ? s.snapped.cy + 24 : undefined,
+                                points: s.snapped.points?.map((p) => ({ x: p.x + 24, y: p.y + 24 })),
+                              }
+                            : undefined,
+                        };
+                      });
+                    return { ...prev, strokes: [...prev.strokes, ...clones] };
+                  });
+                  setLassoStrokeIds(newIds);
+                  setLassoPillPos((pos) => (pos ? { x: pos.x + 24, y: pos.y + 24 } : pos));
+                }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="8" y="8" width="12" height="12" rx="3" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={`studio-geo-bar-btn ${lassoSub === 'more' ? 'on' : ''}`}
+                title="Thêm"
+                style={{ width: 42, height: 42, borderRadius: 12 }}
+                onClick={() => setLassoSub((s) => (s === 'more' ? null : 'more'))}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+                  <path d="M5 12h.01M12 12h.01M19 12h.01" />
+                </svg>
+              </button>
+              <span style={{ width: 1, height: 20, background: 'rgba(128,128,128,0.2)', margin: '0 3px' }} />
+              <button
+                type="button"
+                className="studio-geo-bar-btn"
+                title="Xóa"
+                style={{ width: 42, height: 42, borderRadius: 12, color: '#dc2626' }}
                 onClick={() => {
                   const strokeSet = new Set(lassoStrokeIds);
                   const geoSet = new Set(selectedGeoIds);
                   const diagSet = new Set(lassoDiagramIds);
+                  const mathSet = new Set(lassoMathIds);
                   commitScene((prev) => ({
                     ...prev,
-                    strokes: prev.strokes.map((s) => (strokeSet.has(s.id) ? { ...s, color: sw } : s)),
-                    geoObjects: prev.geoObjects.map((g) => (geoSet.has(g.id) ? { ...g, color: sw } : g)),
-                    diagrams: prev.diagrams.map((d) => (diagSet.has(d.id) ? { ...d, strokeColor: sw } : d)),
+                    strokes: prev.strokes.filter((s) => !strokeSet.has(s.id)),
+                    geoObjects: prev.geoObjects.filter((g) => !geoSet.has(g.id)),
+                    diagrams: prev.diagrams.filter((d) => !diagSet.has(d.id)),
+                    mathBlocks: prev.mathBlocks.filter((m) => !mathSet.has(m.id)),
                   }));
+                  setLassoStrokeIds([]);
+                  setSelectedGeoIds([]);
+                  setLassoDiagramIds([]);
+                  setLassoMathIds([]);
+                  setLassoPillPos(null);
+                  setLassoSub(null);
                 }}
-              />
-            ))}
-            <button
-              type="button"
-              className="danger"
-              onClick={() => {
-                const strokeSet = new Set(lassoStrokeIds);
-                const geoSet = new Set(selectedGeoIds);
-                const diagSet = new Set(lassoDiagramIds);
-                const mathSet = new Set(lassoMathIds);
-                commitScene((prev) => ({
-                  ...prev,
-                  strokes: prev.strokes.filter((s) => !strokeSet.has(s.id)),
-                  geoObjects: prev.geoObjects.filter((g) => !geoSet.has(g.id)),
-                  diagrams: prev.diagrams.filter((d) => !diagSet.has(d.id)),
-                  mathBlocks: prev.mathBlocks.filter((m) => !mathSet.has(m.id)),
-                }));
-                setLassoStrokeIds([]);
-                setSelectedGeoIds([]);
-                setLassoDiagramIds([]);
-                setLassoMathIds([]);
-                setLassoPillPos(null);
-              }}
-            >
-              Xóa
-            </button>
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+                </svg>
+              </button>
+            </div>
           </div>
         )}
         </div>
