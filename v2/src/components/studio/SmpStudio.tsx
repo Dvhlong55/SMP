@@ -6403,259 +6403,109 @@ export default function SmpStudio() {
                         </button>
 
                         {diFlyout === `pen-${pen.id}` && (
-                          <div className="studio-di-flyout" style={{ width: 214, gap: 9, padding: 11 }} onClick={(e) => e.stopPropagation()}>
-                            {/* 0. Header with pen name + Up/Down reorder arrows + isolated Delete button */}
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1px', gap: 4 }}>
-                              <span style={{ fontWeight: 700, fontSize: '0.73rem', opacity: 0.78 }}>{PEN_TYPE_META[pen.type]}</span>
-                              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                          <div
+                            className="studio-pen-flyout-stack"
+                            onClick={(e) => e.stopPropagation()}
+                            onPointerDown={(e) => e.stopPropagation()}
+                          >
+                            <div className="studio-pen-card">
+                              {/* Header: Pen name + clean trash icon */}
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                                <span style={{ fontWeight: 700, fontSize: '0.95rem', letterSpacing: '-0.01em' }}>
+                                  {PEN_TYPE_META[pen.type]}
+                                </span>
                                 {pens.length > 1 && (
-                                  <>
-                                    <button
-                                      type="button"
-                                      className="studio-btn studio-icon-btn"
-                                      style={{ width: 22, height: 22, minWidth: 22, opacity: penIdx === 0 ? 0.3 : 0.8 }}
-                                      disabled={penIdx === 0}
-                                      title="Đẩy cây bút lên"
-                                      onClick={() => movePen(pen.id, -1)}
-                                    >
-                                      <Icon d="M18 15l-6-6-6 6" size={12} />
-                                    </button>
-                                    <button
-                                      type="button"
-                                      className="studio-btn studio-icon-btn"
-                                      style={{ width: 22, height: 22, minWidth: 22, opacity: penIdx === pens.length - 1 ? 0.3 : 0.8 }}
-                                      disabled={penIdx === pens.length - 1}
-                                      title="Đẩy cây bút xuống"
-                                      onClick={() => movePen(pen.id, 1)}
-                                    >
-                                      <Icon d="M6 9l6 6 6-6" size={12} />
-                                    </button>
-                                    <button
-                                      type="button"
-                                      className="studio-btn studio-icon-btn studio-math-close"
-                                      style={{ width: 22, height: 22, minWidth: 22, marginLeft: 3 }}
-                                      title="Xóa cây bút này"
-                                      onClick={() => deletePen(pen.id)}
-                                    >
-                                      <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={12} />
-                                    </button>
-                                  </>
+                                  <button
+                                    type="button"
+                                    className="studio-btn studio-icon-btn"
+                                    style={{ width: 28, height: 28, minWidth: 28, opacity: 0.72 }}
+                                    title="Xóa cây bút này"
+                                    onClick={() => deletePen(pen.id)}
+                                  >
+                                    <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={16} />
+                                  </button>
                                 )}
                               </div>
-                            </div>
 
-                            {/* 1. Live stroke curve rendered by inkEngine.ts */}
-                            <PenStrokePreview pen={pen} width={190} height={48} />
+                              {/* Live stroke preview box */}
+                              <div className="studio-pen-preview-box">
+                                <PenStrokePreview pen={pen} width={212} height={54} />
+                              </div>
 
-                            {/* 2. Pen type selector with mini sample strokes */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 5 }}>
-                              {(['fountain', 'ballpoint', 'highlighter'] as PenTool[]).map((pt) => {
-                                const on = pen.type === pt;
-                                return (
-                                  <button
-                                    key={pt}
-                                    type="button"
-                                    title={PEN_TYPE_META[pt]}
-                                    onClick={() => {
-                                      const patch: Partial<PenPreset> = { type: pt };
-                                      if (pt === 'highlighter') {
-                                        if (pen.opacity > 0.65) patch.opacity = 0.38;
-                                        if (!HIGHLIGHT_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase())) patch.color = '#fde047';
-                                      } else if (pen.type === 'highlighter') {
-                                        patch.opacity = 1;
-                                        if (HIGHLIGHT_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase()) && !INK_SWATCHES.some((s) => s.toLowerCase() === pen.color.toLowerCase())) {
-                                          patch.color = '#0F172A';
-                                        }
-                                      }
-                                      updateActivePen(patch);
-                                    }}
-                                    style={{
-                                      height: 30,
-                                      borderRadius: 8,
-                                      border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.1)',
-                                      background: on ? 'rgba(0,158,179,0.1)' : 'rgba(255,255,255,0.6)',
-                                      cursor: 'pointer',
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'center',
-                                      padding: '0 4px',
-                                    }}
-                                  >
-                                    {pt === 'fountain' && (
-                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
-                                        <path d="M2 10 C9 1, 22 14, 32 4" stroke={on ? '#009eb3' : '#334155'} strokeWidth="2.8" strokeLinecap="round" />
-                                      </svg>
-                                    )}
-                                    {pt === 'ballpoint' && (
-                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
-                                        <path d="M2 10 C9 2, 22 13, 32 4" stroke={on ? '#009eb3' : '#334155'} strokeWidth="1.5" strokeLinecap="round" />
-                                      </svg>
-                                    )}
-                                    {pt === 'highlighter' && (
-                                      <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
-                                        <path d="M3 7 L31 7" stroke={on ? '#009eb3' : '#334155'} strokeOpacity="0.45" strokeWidth="7" strokeLinecap="square" />
-                                      </svg>
-                                    )}
-                                  </button>
-                                );
-                              })}
-                            </div>
+                              {/* Clean Apple-style size slider (small dot → slider → big dot) */}
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                                <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'currentColor', opacity: 0.75, flexShrink: 0 }} />
+                                <input
+                                  type="range"
+                                  className="studio-pen-slider"
+                                  min={pen.type === 'highlighter' ? 6 : 0.6}
+                                  max={pen.type === 'highlighter' ? 24 : 5.5}
+                                  step={0.1}
+                                  value={pen.size}
+                                  onChange={(e) => updateActivePen({ size: parseFloat(e.target.value) })}
+                                />
+                                <span style={{ width: 12, height: 12, borderRadius: '50%', background: 'currentColor', opacity: 0.85, flexShrink: 0 }} />
+                              </div>
 
-                            {/* 3. Discrete Apple-Pencil-friendly Size & Opacity presets (no dragging conflict!) */}
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }} onPointerDown={(e) => e.stopPropagation()}>
-                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                                {[
-                                  { sz: 0.8, dot: 4 },
-                                  { sz: 1.2, dot: 6 },
-                                  { sz: 1.8, dot: 8 },
-                                  { sz: 3, dot: 11 },
-                                  { sz: 4.8, dot: 14 },
-                                ].map(({ sz, dot }) => {
-                                  const on = Math.abs(pen.size - sz) < 0.32;
+                              {/* 4×2 Color Grid (7 swatches + rainbow wheel) */}
+                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 30px)', gap: '12px 16px', justifyContent: 'space-between', padding: '4px 4px 2px' }}>
+                                {['#0f172a', '#b91c1c', '#a87c32', '#2563eb', '#15803d', '#7e22ce', '#facc15'].map((sw) => {
+                                  const isActiveColor = pen.color.toLowerCase() === sw.toLowerCase();
                                   return (
                                     <button
-                                      key={sz}
+                                      key={sw}
                                       type="button"
-                                      title={`Cỡ nét ${sz}px`}
-                                      onClick={() => updateActivePen({ size: sz })}
+                                      onClick={() => updateActivePen({ color: sw })}
                                       style={{
-                                        flex: 1,
-                                        height: 28,
-                                        borderRadius: 8,
-                                        border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.08)',
-                                        background: on ? 'rgba(0,158,179,0.1)' : 'rgba(15,23,42,0.03)',
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
+                                        width: 30,
+                                        height: 30,
+                                        borderRadius: '50%',
+                                        background: sw,
+                                        border: sw === '#facc15' ? '1px solid rgba(180,130,0,0.28)' : 'none',
                                         cursor: 'pointer',
                                         padding: 0,
+                                        boxShadow: isActiveColor
+                                          ? `0 0 0 2.5px ${darkUi ? '#1e293b' : '#ffffff'}, 0 0 0 4.5px ${darkUi ? '#5ce1e6' : '#009eb3'}`
+                                          : 'none',
+                                        transition: 'transform 0.12s ease, box-shadow 0.14s ease',
                                       }}
-                                    >
-                                      <span
-                                        style={{
-                                          width: dot,
-                                          height: dot,
-                                          borderRadius: '50%',
-                                          background: on ? '#009eb3' : '#334155',
-                                          display: 'block',
-                                        }}
-                                      />
-                                    </button>
+                                    />
                                   );
                                 })}
-                              </div>
-                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
-                                {[0.3, 0.55, 0.8, 1].map((op) => {
-                                  const on = Math.abs(pen.opacity - op) < 0.12;
-                                  return (
-                                    <button
-                                      key={op}
-                                      type="button"
-                                      title={`Độ đậm ${Math.round(op * 100)}%`}
-                                      onClick={() => updateActivePen({ opacity: op })}
-                                      style={{
-                                        height: 24,
-                                        borderRadius: 7,
-                                        border: on ? '1.5px solid #009eb3' : '1px solid rgba(15,23,42,0.08)',
-                                        background: on ? 'rgba(0,158,179,0.1)' : 'rgba(15,23,42,0.03)',
-                                        color: on ? '#009eb3' : '#475569',
-                                        fontSize: '0.64rem',
-                                        fontWeight: on ? 700 : 500,
-                                        fontFamily: 'inherit',
-                                        cursor: 'pointer',
-                                        padding: 0,
-                                      }}
-                                    >
-                                      {Math.round(op * 100)}%
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
-
-                            {/* 4. Color swatches + saved custom colors + Apple-style rainbow + picker */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 24px)', gap: 8, justifyContent: 'space-between', padding: '2px 0' }} onPointerDown={(e) => e.stopPropagation()}>
-                              {[...(pen.type === 'highlighter' ? HIGHLIGHT_SWATCHES : INK_SWATCHES), ...customColors].map((sw) => {
-                                const isActiveColor = pen.color.toLowerCase() === sw.toLowerCase();
-                                return (
-                                  <button
-                                    key={sw}
-                                    type="button"
-                                    onClick={() => updateActivePen({ color: sw })}
-                                    style={{
-                                      width: 22,
-                                      height: 22,
-                                      borderRadius: '50%',
-                                      background: sw,
-                                      border: isActiveColor ? '2.5px solid #009eb3' : '1px solid rgba(15,23,42,0.22)',
-                                      cursor: 'pointer',
-                                      padding: 0,
-                                      boxShadow: isActiveColor ? '0 0 0 2px rgba(0, 158, 179,0.22)' : 'none',
-                                    }}
-                                  />
-                                );
-                              })}
-                              <label
-                                title="Thêm màu tùy chỉnh (Bảng màu đầy đủ)"
-                                style={{
-                                  position: 'relative',
-                                  width: 22,
-                                  height: 22,
-                                  borderRadius: '50%',
-                                  background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)',
-                                  padding: 2,
-                                  cursor: 'pointer',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  boxSizing: 'border-box',
-                                }}
-                              >
-                                <span
+                                <label
+                                  title="Chọn màu tùy ý"
                                   style={{
-                                    width: '100%',
-                                    height: '100%',
+                                    position: 'relative',
+                                    width: 30,
+                                    height: 30,
                                     borderRadius: '50%',
-                                    background: '#ffffff',
-                                    color: '#0f172a',
-                                    fontSize: 13,
-                                    fontWeight: 700,
-                                    lineHeight: 1,
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
+                                    background: 'conic-gradient(#ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)',
+                                    cursor: 'pointer',
+                                    display: 'inline-block',
+                                    boxShadow: !['#0f172a', '#b91c1c', '#a87c32', '#2563eb', '#15803d', '#7e22ce', '#facc15'].includes(pen.color.toLowerCase())
+                                      ? `0 0 0 2.5px ${darkUi ? '#1e293b' : '#ffffff'}, 0 0 0 4.5px ${darkUi ? '#5ce1e6' : '#009eb3'}`
+                                      : 'none',
                                   }}
                                 >
-                                  +
-                                </span>
-                                <input
-                                  type="color"
-                                  value={/^#[0-9a-f]{6}$/i.test(pen.color) ? pen.color : '#009eb3'}
-                                  onChange={(e) => addCustomColor(e.target.value)}
-                                  style={{
-                                    position: 'absolute',
-                                    inset: 0,
-                                    opacity: 0,
-                                    width: '100%',
-                                    height: '100%',
-                                    cursor: 'pointer',
-                                    border: 'none',
-                                    padding: 0,
-                                  }}
-                                />
-                              </label>
+                                  <input
+                                    type="color"
+                                    value={/^#[0-9a-f]{6}$/i.test(pen.color) ? pen.color : '#009eb3'}
+                                    onChange={(e) => addCustomColor(e.target.value)}
+                                    style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer', border: 'none', padding: 0 }}
+                                  />
+                                </label>
+                              </div>
                             </div>
 
-                            {/* 5. Layer switch + Hide draft (isolated from Delete) */}
-                            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <div className="mac-segmented">
-                                <button type="button" className={`mac-seg-btn ${activeLayer === 'clean' ? 'on' : ''}`} onClick={() => setActiveLayer('clean')}>Chính</button>
-                                <button type="button" className={`mac-seg-btn ${activeLayer === 'draft' ? 'on' : ''}`} onClick={() => setActiveLayer('draft')}>Nháp</button>
-                              </div>
-                              <button type="button" className={`studio-btn studio-icon-btn ${hideDraft ? 'active' : ''}`} style={{ width: 24, height: 24 }} title="Ẩn/hiện lớp Nháp" onClick={() => setHideDraft((v) => !v)}>
-                                <Icon d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={13} />
+                            {pens.length < 6 && (
+                              <button
+                                type="button"
+                                className="studio-pen-add-pill"
+                                onClick={duplicateActivePen}
+                              >
+                                + Thêm bút
                               </button>
-                            </div>
+                            )}
                           </div>
                         )}
                       </div>
