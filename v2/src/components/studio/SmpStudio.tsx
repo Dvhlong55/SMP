@@ -11,6 +11,7 @@ import {
   exportDocumentToMultiPagePDF,
   exportToFullTex,
   exportToTikZ,
+  renderPageThumbnails,
 } from './exporters';
 import {
   detectConjectures,
@@ -920,6 +921,19 @@ export default function SmpStudio() {
   }, [paperPreset, zoomLocked, cleanProofMode]);
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
+  const [overviewThumbs, setOverviewThumbs] = useState<string[]>([]);
+  const pendingTouchGeoRef = useRef<{ pointerId: number; screenX: number; screenY: number; worldPt: Point2D } | null>(null);
+
+  useEffect(() => {
+    if (!showPageOverview) return;
+    let alive = true;
+    renderPageThumbnails(doc, { hideDraft, thumbWidth: doc.pageMode === 'beamer' ? 280 : 210 }).then((urls) => {
+      if (alive) setOverviewThumbs(urls);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [showPageOverview, doc, hideDraft]);
   const [dragOverPageIdx, setDragOverPageIdx] = useState<number | null>(null);
   const [showTimerMenu, setShowTimerMenu] = useState(false);
   const [timerSec, setTimerSec] = useState(0);
@@ -2817,6 +2831,7 @@ export default function SmpStudio() {
 
     // 2-finger pinch zoom start (ONLY when NOT actively writing with Apple Pencil)
     if (!activeStrokeRef.current && e.pointerType === 'touch' && activePointersRef.current.size === 2) {
+      pendingTouchGeoRef.current = null;
       const pts = Array.from(activePointersRef.current.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
@@ -2877,9 +2892,13 @@ export default function SmpStudio() {
       return;
     }
 
-    // GeoGebra tools
+    // GeoGebra tools (for touch, wait for single-finger tap on pointerUp so 2-finger pinch-zoom never drops a stray point)
     if (tool.startsWith('geo-')) {
-      handleGeoClick(worldPt);
+      if (e.pointerType === 'touch') {
+        pendingTouchGeoRef.current = { pointerId: e.pointerId, screenX: e.clientX, screenY: e.clientY, worldPt };
+      } else {
+        handleGeoClick(worldPt);
+      }
       return;
     }
 
@@ -3375,6 +3394,15 @@ export default function SmpStudio() {
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     activePointersRef.current.delete(e.pointerId);
+    if (e.pointerType === 'touch' && pendingTouchGeoRef.current?.pointerId === e.pointerId) {
+      const pending = pendingTouchGeoRef.current;
+      pendingTouchGeoRef.current = null;
+      const moved = Math.hypot(e.clientX - pending.screenX, e.clientY - pending.screenY);
+      const maxT = touchTapRef.current?.maxTouches || 1;
+      if (moved < 10 && maxT === 1 && !pinchStartRef.current) {
+        handleGeoClick(pending.worldPt);
+      }
+    }
     if (e.pointerType === 'touch' && activePointersRef.current.size === 0 && touchTapRef.current) {
       const { startTime, maxTouches } = touchTapRef.current;
       touchTapRef.current = null;
@@ -4447,14 +4475,6 @@ export default function SmpStudio() {
               title={`Cỡ nét: ${strokeSize}px`}
             />
             <span className="studio-divider" />
-            <button
-              type="button"
-              className={`studio-btn ${applePencilOnly ? 'active-soft' : ''}`}
-              title="Chống tì tay (Apple Pencil Only — ngón tay chỉ dùng để cuộn/zoom)"
-              onClick={() => setApplePencilOnly((v) => !v)}
-            >
-              {applePencilOnly ? '✎ Chỉ Apple Pencil' : '✎ Bút & Tay'}
-            </button>
           </>
         )}
 
@@ -4480,14 +4500,6 @@ export default function SmpStudio() {
               </button>
             ))}
             <span className="studio-divider" />
-            <button
-              type="button"
-              className={`studio-btn ${diagramStyle === 'sketchy' ? 'active-soft' : ''}`}
-              title="Chuyển nét Excalidraw vẽ tay / Học thuật sắc nét"
-              onClick={() => setDiagramStyle((s) => (s === 'sketchy' ? 'academic' : 'sketchy'))}
-            >
-              {diagramStyle === 'sketchy' ? '✎ Sketchy (Excalidraw)' : '📐 Academic Clean'}
-            </button>
           </>
         )}
 
@@ -6101,55 +6113,18 @@ export default function SmpStudio() {
                   flexDirection: 'column',
                 }}
               >
-                <div style={{ aspectRatio: doc.pageMode === 'beamer' ? '16 / 10' : '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
-                  {!pg.bgImageDataUrl && (
-                    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-                      <PaperPatternSvg style={doc.paperStyle} idPrefix={`ov_${idx}`} />
-                    </div>
-                  )}
-                  {pg.bgImageDataUrl && (
+                <div style={{ aspectRatio: doc.pageMode === 'beamer' ? '16 / 9' : '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
+                  {overviewThumbs[idx] ? (
+                    <img
+                      src={overviewThumbs[idx]}
+                      alt={`Trang ${idx + 1}`}
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none', display: 'block' }}
+                    />
+                  ) : pg.bgImageDataUrl ? (
                     <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
+                  ) : (
+                    <span style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Đang tải...</span>
                   )}
-                  {(() => {
-                    const { w: sW, h: sH } = getSheetSize(doc.pageMode);
-                    const pW = sW || 840;
-                    const pH = sH || 1188;
-                    const y0 = idx * (pH + 28);
-                    const y1 = y0 + pH;
-                    const pStrokes = doc.strokes.filter((st) => st.points.some((pt) => pt.y >= y0 && pt.y <= y1));
-                    const pDiagrams = doc.diagrams.filter((dg) => dg.y + dg.h >= y0 && dg.y <= y1);
-                    const pMath = doc.mathBlocks.filter((mb) => mb.y >= y0 && mb.y <= y1);
-                    const hasContent = pStrokes.length > 0 || pDiagrams.length > 0 || pMath.length > 0 || (idx === 0 && doc.geoObjects.length > 0);
-                    if (!hasContent && !pg.bgImageDataUrl) {
-                      return <span style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Trang trống</span>;
-                    }
-                    return (
-                      <svg viewBox={`0 ${y0} ${pW} ${pH}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
-                        {pStrokes.map((st) => (
-                          <polyline
-                            key={st.id}
-                            fill="none"
-                            stroke={st.color}
-                            strokeWidth={Math.max(4, st.size * 1.4)}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            opacity={st.opacity ?? 1}
-                            points={st.points.map((pt) => `${pt.x},${pt.y}`).join(' ')}
-                          />
-                        ))}
-                        {pDiagrams.map((dg) =>
-                          dg.kind === 'ellipse' ? (
-                            <ellipse key={dg.id} cx={dg.x + dg.w / 2} cy={dg.y + dg.h / 2} rx={Math.abs(dg.w) / 2} ry={Math.abs(dg.h) / 2} fill="none" stroke={dg.strokeColor || '#0F172A'} strokeWidth={5} />
-                          ) : (
-                            <rect key={dg.id} x={dg.x} y={dg.y} width={Math.max(10, dg.w)} height={Math.max(10, dg.h)} fill="none" stroke={dg.strokeColor || '#0F172A'} strokeWidth={5} />
-                          )
-                        )}
-                        {pMath.map((mb) => (
-                          <rect key={mb.id} x={mb.x} y={mb.y} width={140} height={36} rx={6} fill="rgba(0,158,179,0.18)" stroke="#009eb3" strokeWidth={3} />
-                        ))}
-                      </svg>
-                    );
-                  })()}
                 </div>
                 <div style={{ padding: '4px 6px', fontSize: '0.7rem', fontWeight: 600, textAlign: 'center', background: 'var(--card-bg, #fff)', borderTop: '1px solid rgba(128,128,128,0.16)' }}>
                   Trang {idx + 1}

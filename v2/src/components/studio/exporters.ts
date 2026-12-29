@@ -340,6 +340,89 @@ function drawPaperPatternForExport(
   }
 }
 
+export async function renderPageThumbnails(
+  doc: StudioDocument,
+  opts?: { hideDraft?: boolean; thumbWidth?: number }
+): Promise<string[]> {
+  const isBeamer = doc.pageMode === 'beamer';
+  const sheetW = isBeamer ? 1120 : 840;
+  const sheetH = isBeamer ? 630 : 1188;
+  const thumbW = opts?.thumbWidth || (isBeamer ? 260 : 200);
+  const scale = thumbW / sheetW;
+  const thumbH = Math.round(sheetH * scale);
+  const totalPages = Math.max(1, doc.pages?.length || 1);
+  const hideDraft = !!opts?.hideDraft;
+  const evaluatedGeo = evaluateGeoScene(doc.geoObjects);
+
+  const off = document.createElement('canvas');
+  off.width = thumbW;
+  off.height = thumbH;
+  const ctx = off.getContext('2d');
+  if (!ctx) return [];
+
+  const urls: string[] = [];
+  for (let pi = 0; pi < totalPages; pi++) {
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, sheetW, sheetH);
+
+    const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
+    if (pageBg) {
+      const img = await loadImageAsync(pageBg);
+      if (img) ctx.drawImage(img, 0, 0, sheetW, sheetH);
+    } else {
+      drawPaperPatternForExport(ctx, doc.paperStyle, sheetW, sheetH);
+    }
+
+    ctx.beginPath();
+    ctx.rect(0, 0, sheetW, sheetH);
+    ctx.clip();
+    ctx.translate(0, -pi * sheetH);
+
+    for (const stroke of doc.strokes) {
+      if (hideDraft && stroke.layer === 'draft') continue;
+      renderInkStroke(ctx, stroke, false);
+    }
+    for (const el of doc.diagrams) {
+      renderDiagramElement(ctx, el, doc.diagrams, false);
+    }
+    if (doc.geoObjects.length > 0) {
+      renderGeoScene(ctx, evaluatedGeo, doc.geoObjects, {
+        isDark: false,
+        selectedIds: [],
+        pendingIds: [],
+        zoom: 1,
+      });
+    }
+    const y0 = pi * sheetH;
+    const y1 = y0 + sheetH;
+    for (const mb of doc.mathBlocks) {
+      if (mb.y < y0 - 40 || mb.y > y1) continue;
+      const txt = (mb.latex || '').trim();
+      if (!txt && !mb.boxKind) continue;
+      ctx.save();
+      if (mb.boxKind) {
+        ctx.strokeStyle = '#009eb3';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(mb.x, mb.y);
+        ctx.lineTo(mb.x, mb.y + 64);
+        ctx.stroke();
+      }
+      ctx.fillStyle = mb.color || '#0f172a';
+      ctx.font = `500 ${mb.fontSize || 18}px Georgia, serif`;
+      txt.split('\n').forEach((ln, li) => {
+        ctx.fillText(ln, mb.x + (mb.boxKind ? 14 : 4), mb.y + 24 + li * ((mb.fontSize || 18) * 1.4), (mb.width || 360) - 16);
+      });
+      ctx.restore();
+    }
+    ctx.restore();
+    urls.push(off.toDataURL('image/jpeg', 0.82));
+  }
+  return urls;
+}
+
 export async function exportDocumentToMultiPagePDF(
   doc: StudioDocument,
   filename: string,

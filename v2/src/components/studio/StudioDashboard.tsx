@@ -524,29 +524,6 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       <MenuIcon d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2zM12 11v6M9 14h6" />
                       <span>Tạo thư mục</span>
                     </button>
-                    <div style={{ display: 'flex', gap: 4, padding: '2px 4px' }}>
-                      <button
-                        type="button"
-                        className="studio-geo-dd-item"
-                        disabled={fIdx === 0}
-                        title="Đưa lên trên"
-                        style={{ flex: 1, justifyContent: 'center', padding: '5px 0', opacity: fIdx === 0 ? 0.35 : 1 }}
-                        onClick={() => moveFolder(f, fIdx - 1)}
-                      >
-                        ↑
-                      </button>
-                      <button
-                        type="button"
-                        className="studio-geo-dd-item"
-                        disabled={fIdx === orderedFolders.length - 1}
-                        title="Đưa xuống dưới"
-                        style={{ flex: 1, justifyContent: 'center', padding: '5px 0', opacity: fIdx === orderedFolders.length - 1 ? 0.35 : 1 }}
-                        onClick={() => moveFolder(f, fIdx + 1)}
-                      >
-                        ↓
-                      </button>
-                    </div>
-                    <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '3px 4px' }} />
                     <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 8px', flexWrap: 'wrap' }}>
                       {FOLDER_SWATCHES.map((sw) => (
                         <button

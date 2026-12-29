@@ -2808,9 +2808,9 @@ body.dark-mode .studio-di-mode-item.active {
 
 .studio-geo-hint-bar {
   position: fixed;
-  left: 50%;
+  left: 18px;
   bottom: 18px;
-  transform: translateX(-50%);
+  transform: none;
   z-index: 82;
   display: inline-flex;
   align-items: center;
