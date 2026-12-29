@@ -896,23 +896,11 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       )}
                     </span>
                   )}
-                  {beamerMeta && beamerTheme ? (
-                    <div className="smp-dash-beamer-cover">
-                      <div style={{ height: 5, width: '100%', background: beamerTheme.bar }} />
-                      <div className="smp-dash-beamer-title" style={{ background: beamerTheme.accent, color: beamerTheme.barText }}>
-                        {nb.title || beamerMeta.title || 'Bài giảng mới'}
-                      </div>
-                      <div className="smp-dash-beamer-meta">
-                        <div style={{ fontWeight: 700 }}>{beamerMeta.author}</div>
-                        <div>{beamerMeta.org}</div>
-                        {beamerMeta.date && <div style={{ opacity: 0.7 }}>{beamerMeta.date}</div>}
-                      </div>
-                    </div>
-                  ) : page1Thumbs[nb.id]?.imgDataUrl ? (
+                  {page1Thumbs[nb.id]?.imgDataUrl ? (
                     <div
                       style={{
                         width: page1Thumbs[nb.id].pageMode === 'beamer' ? 148 : 114,
-                        aspectRatio: page1Thumbs[nb.id].pageMode === 'beamer' ? '16 / 10' : '840 / 1188',
+                        aspectRatio: page1Thumbs[nb.id].pageMode === 'beamer' ? '16 / 9' : '840 / 1188',
                         borderRadius: 7,
                         overflow: 'hidden',
                         background: '#ffffff',
@@ -925,6 +913,18 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         alt={nb.title}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
                       />
+                    </div>
+                  ) : beamerMeta && beamerTheme ? (
+                    <div className="smp-dash-beamer-cover">
+                      <div style={{ height: 5, width: '100%', background: beamerTheme.bar }} />
+                      <div className="smp-dash-beamer-title" style={{ background: beamerTheme.accent, color: beamerTheme.barText }}>
+                        {nb.title || beamerMeta.title || 'Bài giảng mới'}
+                      </div>
+                      <div className="smp-dash-beamer-meta">
+                        <div style={{ fontWeight: 700 }}>{beamerMeta.author}</div>
+                        <div>{beamerMeta.org}</div>
+                        {beamerMeta.date && <div style={{ opacity: 0.7 }}>{beamerMeta.date}</div>}
+                      </div>
                     </div>
                   ) : (
                     /* Basic macOS + SMP Notebook Cover */

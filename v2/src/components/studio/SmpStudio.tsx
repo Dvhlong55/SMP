@@ -922,7 +922,69 @@ export default function SmpStudio() {
   const [presentationMode, setPresentationMode] = useState(false);
   const [showPageOverview, setShowPageOverview] = useState(false);
   const [overviewThumbs, setOverviewThumbs] = useState<string[]>([]);
+  const [overviewDeleteIdx, setOverviewDeleteIdx] = useState<number | null>(null);
+  const overviewLongPressRef = useRef<number | null>(null);
   const pendingTouchGeoRef = useRef<{ pointerId: number; screenX: number; screenY: number; worldPt: Point2D } | null>(null);
+
+  const deletePageAt = useCallback(
+    (idx: number) => {
+      const pages = doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }];
+      if (pages.length <= 1) {
+        notify('Không thể xóa trang duy nhất', 'info');
+        setOverviewDeleteIdx(null);
+        return;
+      }
+      const { h: rawH } = getSheetSize(doc.pageMode);
+      const sheetH = rawH || 1188;
+      const y0 = idx * sheetH;
+      const y1 = y0 + sheetH;
+      const nextPages = pages.filter((_, i) => i !== idx);
+      const nextStrokes = doc.strokes
+        .filter((st) => !st.points.every((pt) => pt.y >= y0 && pt.y < y1))
+        .map((st) => ({
+          ...st,
+          points: st.points.map((pt) => (pt.y >= y1 ? { ...pt, y: pt.y - sheetH } : pt)),
+        }));
+      const nextDiagrams = doc.diagrams
+        .filter((dg) => !(dg.y >= y0 && dg.y < y1))
+        .map((dg) => (dg.y >= y1 ? { ...dg, y: dg.y - sheetH } : dg));
+      const nextMath = doc.mathBlocks
+        .filter((mb) => !(mb.y >= y0 && mb.y < y1))
+        .map((mb) => (mb.y >= y1 ? { ...mb, y: mb.y - sheetH } : mb));
+      const nextGeo = doc.geoObjects.map((g) =>
+        g.kind === 'freePoint' && g.y >= y1 ? { ...g, y: g.y - sheetH } : g
+      );
+      const nextDoc: StudioDocument = {
+        ...doc,
+        pages: nextPages,
+        bgImageDataUrl: idx === 0 ? nextPages[0]?.bgImageDataUrl : doc.bgImageDataUrl,
+        activePageIndex: Math.min(doc.activePageIndex || 0, nextPages.length - 1),
+        strokes: nextStrokes,
+        diagrams: nextDiagrams,
+        mathBlocks: nextMath,
+        geoObjects: nextGeo,
+      };
+      skipAutoAppendRef.current = true;
+      commitScene(() => nextDoc);
+      setOverviewDeleteIdx(null);
+      notify(`Đã xóa Trang ${idx + 1}`, 'info');
+      window.setTimeout(() => {
+        skipAutoAppendRef.current = false;
+      }, 250);
+      renderPageThumbnails(nextDoc, { hideDraft, thumbWidth: nextDoc.pageMode === 'beamer' ? 280 : 210 }).then((urls) => {
+        setOverviewThumbs(urls);
+        if (urls[0]) {
+          try {
+            const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+            const mapT = rawT ? JSON.parse(rawT) : {};
+            mapT[nextDoc.id] = { imgDataUrl: urls[0], paperStyle: nextDoc.paperStyle, pageMode: nextDoc.pageMode };
+            localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+          } catch {}
+        }
+      });
+    },
+    [doc, getSheetSize, commitScene, notify, hideDraft]
+  );
 
   useEffect(() => {
     if (!showPageOverview) return;
@@ -6083,6 +6145,28 @@ export default function SmpStudio() {
                 onDragStart={(e) => e.dataTransfer.setData('text/smp-pg-idx', String(idx))}
                 onDragOver={(e) => { e.preventDefault(); setDragOverPageIdx(idx); }}
                 onDragLeave={() => setDragOverPageIdx(null)}
+                onPointerDown={() => {
+                  if (overviewLongPressRef.current) window.clearTimeout(overviewLongPressRef.current);
+                  overviewLongPressRef.current = window.setTimeout(() => {
+                    setOverviewDeleteIdx(idx);
+                  }, 420);
+                }}
+                onPointerUp={() => {
+                  if (overviewLongPressRef.current) {
+                    window.clearTimeout(overviewLongPressRef.current);
+                    overviewLongPressRef.current = null;
+                  }
+                }}
+                onPointerLeave={() => {
+                  if (overviewLongPressRef.current) {
+                    window.clearTimeout(overviewLongPressRef.current);
+                    overviewLongPressRef.current = null;
+                  }
+                }}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setOverviewDeleteIdx(idx);
+                }}
                 onDrop={(e) => {
                   e.preventDefault();
                   setDragOverPageIdx(null);
@@ -6095,8 +6179,13 @@ export default function SmpStudio() {
                 }}
                 onDragEnd={() => setDragOverPageIdx(null)}
                 onClick={() => {
+                  if (overviewDeleteIdx === idx) return;
+                  if (overviewDeleteIdx !== null) {
+                    setOverviewDeleteIdx(null);
+                    return;
+                  }
                   const { h: sheetH } = getSheetSize(doc.pageMode);
-                  const py = idx * ((sheetH || 1188) + 28);
+                  const py = idx * (sheetH || 1188);
                   setCamera((c) => clampCamera({ ...c, y: 20 - py * c.zoom }));
                   setShowPageOverview(false);
                 }}
@@ -6104,13 +6193,14 @@ export default function SmpStudio() {
                   cursor: 'grab',
                   borderRadius: 8,
                   overflow: 'hidden',
-                  border: dragOverPageIdx === idx ? '2px solid #009eb3' : '1px solid rgba(128,128,128,0.28)',
+                  border: overviewDeleteIdx === idx ? '2px solid #dc2626' : dragOverPageIdx === idx ? '2px solid #009eb3' : '1px solid rgba(128,128,128,0.28)',
                   transform: dragOverPageIdx === idx ? 'scale(1.04)' : 'scale(1)',
                   transition: 'transform 0.16s ease, border-color 0.16s ease',
                   background: '#fdfbf7',
                   boxShadow: dragOverPageIdx === idx ? '0 8px 20px rgba(14,165,233,0.25)' : '0 3px 10px rgba(0,0,0,0.08)',
                   display: 'flex',
                   flexDirection: 'column',
+                  position: 'relative',
                 }}
               >
                 <div style={{ aspectRatio: doc.pageMode === 'beamer' ? '16 / 9' : '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
@@ -6124,6 +6214,59 @@ export default function SmpStudio() {
                     <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
                   ) : (
                     <span style={{ fontSize: '0.68rem', color: '#94A3B8' }}>Đang tải...</span>
+                  )}
+                  {overviewDeleteIdx === idx && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'rgba(15, 23, 42, 0.56)',
+                        backdropFilter: 'blur(3px)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 8,
+                        zIndex: 5,
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => deletePageAt(idx)}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: 999,
+                          border: 'none',
+                          background: '#dc2626',
+                          color: '#ffffff',
+                          fontFamily: "'JetBrains Mono', monospace",
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          boxShadow: '0 4px 12px rgba(220,38,38,0.4)',
+                        }}
+                      >
+                        Xóa trang
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setOverviewDeleteIdx(null)}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: 999,
+                          border: '1px solid rgba(255,255,255,0.35)',
+                          background: 'rgba(255,255,255,0.16)',
+                          color: '#ffffff',
+                          fontFamily: "'JetBrains Mono', monospace",
+                          fontSize: '0.66rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Hủy
+                      </button>
+                    </div>
                   )}
                 </div>
                 <div style={{ padding: '4px 6px', fontSize: '0.7rem', fontWeight: 600, textAlign: 'center', background: 'var(--card-bg, #fff)', borderTop: '1px solid rgba(128,128,128,0.16)' }}>
