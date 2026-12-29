@@ -970,6 +970,75 @@ export default function SmpStudio() {
   const [isDraggingGeo, setIsDraggingGeo] = useState(false);
   const [geoPendingIds, setGeoPendingIds] = useState<string[]>([]);
   const [lastGeoToolByGroup, setLastGeoToolByGroup] = useState<Record<string, GeoTool>>({});
+  const [presentMode, setPresentMode] = useState(false);
+  const [presentSlideIdx, setPresentSlideIdx] = useState(0);
+  const [beamerThemeId, setBeamerThemeId] = useState<'madrid' | 'berlin' | 'metropolis' | 'cambridge' | 'smp'>('smp');
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_beamer_meta_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const t = parsed?.[doc.id]?.theme;
+        if (t) setBeamerThemeId(t);
+      }
+    } catch {}
+  }, [doc.id]);
+
+  const enterPresentMode = useCallback(() => {
+    setPresentMode(true);
+    setPresentSlideIdx(doc.activePageIndex || 0);
+    setDiFlyout(null);
+    setShowDiPillars(false);
+    setShowSettings(false);
+    setShowExportModal(false);
+    try {
+      const el = shellRef.current;
+      if (el && el.requestFullscreen && !document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+      }
+    } catch {}
+  }, [doc.activePageIndex]);
+
+  const exitPresentMode = useCallback(() => {
+    setPresentMode(false);
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!presentMode) return;
+    const onFsChange = () => {
+      if (!document.fullscreenElement) setPresentMode(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        exitPresentMode();
+      } else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        setPresentSlideIdx((i) => Math.min((doc.pages?.length || 1) - 1, i + 1));
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        setPresentSlideIdx((i) => Math.max(0, i - 1));
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [presentMode, doc.pages?.length, exitPresentMode]);
+
+  useEffect(() => {
+    if (!presentMode) return;
+    const sheetH = doc.pageMode === 'beamer' ? 540 : 1122;
+    const targetY = presentSlideIdx * (sheetH + 40);
+    setCamera((c) => ({ ...c, y: -targetY * c.zoom + 32 }));
+  }, [presentMode, presentSlideIdx, doc.pageMode]);
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
   const [lassoMathIds, setLassoMathIds] = useState<string[]>([]);
@@ -3914,7 +3983,7 @@ export default function SmpStudio() {
   };
 
   return (
-    <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''}`}>
+    <div ref={shellRef} className={`smp-studio-shell ${isZen ? 'is-zen' : ''} ${isActivelyDrawing ? 'is-drawing' : ''} ${presentMode ? 'present-mode' : ''}`} data-beamer-theme={beamerThemeId}>
       <input
         ref={pdfInputRef}
         type="file"
@@ -4090,6 +4159,14 @@ export default function SmpStudio() {
             onClick={() => setShowPageOverview((v) => !v)}
           >
             <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
+          </button>
+          <button
+            type="button"
+            className={`studio-btn ${presentMode ? 'active' : ''}`}
+            title="Trình chiếu toàn màn hình (Slide / Bảng)"
+            onClick={enterPresentMode}
+          >
+            <Icon d="M6 4l14 8-14 8V4z" size={14} />
           </button>
           <button
             id="smp-exam-mode-btn"
@@ -6824,15 +6901,105 @@ export default function SmpStudio() {
 
               {modeTab === 'math' && (
                 <>
-                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức LaTeX" onClick={() => { setTool('math'); setDiFlyout(null); }}><span style={{ fontWeight: 700 }}>fx</span></button>
+                  <button type="button" className={`studio-btn studio-icon-btn ${tool === 'math' ? 'active' : ''}`} title="Chèn công thức / đoạn LaTeX (gõ như comment SMP)" onClick={() => { setTool('math'); setDiFlyout(null); }}><span style={{ fontWeight: 700 }}>fx</span></button>
+                  <div className="studio-di-anchor">
+                    <button
+                      type="button"
+                      className={`studio-btn studio-icon-btn ${diFlyout === 'math-layout' ? 'active' : ''}`}
+                      title="Bố cục slide 1 chạm (PowerPoint / Beamer)"
+                      onClick={() => setDiFlyout((f) => (f === 'math-layout' ? null : 'math-layout'))}
+                    >
+                      <Icon d="M3 5h18v14H3zM3 10h18M12 10v9" size={15} />
+                      <span className="studio-di-corner-caret" />
+                    </button>
+                    {diFlyout === 'math-layout' && (
+                      <div className="studio-di-flyout" style={{ minWidth: 210 }} onClick={(e) => e.stopPropagation()}>
+                        <div style={{ fontWeight: 700, fontSize: '0.7rem', opacity: 0.65, padding: '2px 8px', textTransform: 'uppercase' }}>Bố cục slide</div>
+                        {([
+                          { id: 'title', label: 'Trang bìa', desc: 'Tiêu đề lớn + tác giả' },
+                          { id: '1col', label: '1 cột nội dung', desc: 'Định lý & chứng minh' },
+                          { id: '2col', label: '2 cột (Chữ + Hình)', desc: 'Chia đôi slide 16:9' },
+                          { id: 'compare', label: '2 hộp song song', desc: 'So sánh 2 bổ đề / cách giải' },
+                        ] as const).map((lay) => (
+                          <button
+                            key={lay.id}
+                            type="button"
+                            className="studio-geo-dd-item"
+                            style={{ justifyContent: 'space-between', gap: 8 }}
+                            onClick={() => {
+                              const baseY = Math.max(40, -camera.y / camera.zoom + 48);
+                              const blocks: MathBlock[] =
+                                lay.id === 'title'
+                                  ? [
+                                      { id: uid('math'), x: 90, y: baseY + 60, width: 760, latex: `\\textbf{${doc.title || 'Bài giảng mới'}}`, fontSize: 28, color: '#009eb3', boxKind: 'theorem' },
+                                      { id: uid('math'), x: 90, y: baseY + 170, width: 420, latex: 'SMP · Olympiad Mathematics', fontSize: 16, color: '#475569' },
+                                    ]
+                                  : lay.id === '1col'
+                                  ? [
+                                      { id: uid('math'), x: 60, y: baseY + 20, width: 820, latex: '', fontSize: 18, color, boxKind: 'theorem' },
+                                      { id: uid('math'), x: 60, y: baseY + 180, width: 820, latex: '', fontSize: 17, color, boxKind: 'solution' },
+                                    ]
+                                  : lay.id === '2col'
+                                  ? [
+                                      { id: uid('math'), x: 50, y: baseY + 20, width: 410, latex: '', fontSize: 17, color, boxKind: 'problem' },
+                                      { id: uid('math'), x: 485, y: baseY + 20, width: 410, latex: '', fontSize: 17, color, boxKind: 'solution' },
+                                    ]
+                                  : [
+                                      { id: uid('math'), x: 50, y: baseY + 20, width: 410, latex: '', fontSize: 17, color, boxKind: 'lemma' },
+                                      { id: uid('math'), x: 485, y: baseY + 20, width: 410, latex: '', fontSize: 17, color, boxKind: 'theorem' },
+                                    ];
+                              commitScene((prev) => ({ ...prev, mathBlocks: [...prev.mathBlocks, ...blocks] }));
+                              setSelectedMathId(blocks[0].id);
+                              setDiFlyout(null);
+                              notify(`Đã áp dụng bố cục: ${lay.label}`, 'success');
+                            }}
+                          >
+                            <span>{lay.label}</span>
+                          </button>
+                        ))}
+                        <div style={{ height: 1, background: 'rgba(15,23,42,0.08)', margin: '4px 0' }} />
+                        <div style={{ fontWeight: 700, fontSize: '0.7rem', opacity: 0.65, padding: '2px 8px', textTransform: 'uppercase' }}>Theme Beamer</div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '2px 6px 4px' }}>
+                          {([
+                            { id: 'smp', label: 'SMP', c: '#009eb3' },
+                            { id: 'madrid', label: 'Madrid', c: '#3b42c4' },
+                            { id: 'berlin', label: 'Berlin', c: '#2b328a' },
+                            { id: 'metropolis', label: 'Metropolis', c: '#eb811b' },
+                            { id: 'cambridge', label: 'Cambridge', c: '#a81d1d' },
+                          ] as const).map((th) => (
+                            <button
+                              key={th.id}
+                              type="button"
+                              className={`studio-btn ${beamerThemeId === th.id ? 'active' : ''}`}
+                              style={{ height: 24, fontSize: '0.68rem', padding: '0 8px', gap: 5 }}
+                              onClick={() => {
+                                setBeamerThemeId(th.id);
+                                try {
+                                  const raw = localStorage.getItem('smp_studio_beamer_meta_v1');
+                                  const parsed = raw ? JSON.parse(raw) : {};
+                                  parsed[doc.id] = { ...(parsed[doc.id] || { title: doc.title, author: 'SMP Author', org: 'SMP', date: '' }), theme: th.id };
+                                  localStorage.setItem('smp_studio_beamer_meta_v1', JSON.stringify(parsed));
+                                } catch {}
+                                notify(`Đã đổi Theme: ${th.label}`, 'info');
+                              }}
+                            >
+                              <span style={{ width: 8, height: 8, borderRadius: '50%', background: th.c, display: 'inline-block' }} />
+                              <span>{th.label}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                   <div className="studio-di-anchor">
                     <button
                       type="button"
                       className={`studio-btn studio-icon-btn ${tool === 'theorem' ? 'active' : ''}`}
-                      title="Hộp học thuật (Bài toán / Bổ đề / Định lý / Lời giải)"
+                      title="Khối Beamer (Bài toán / Bổ đề / Định lý / Lời giải)"
                       onClick={() => setDiFlyout((f) => (f === 'math-box' ? null : 'math-box'))}
                     >
                       <Icon d="M4 4h16v16H4zM8 9h8M8 13h8" size={15} />
+                      <span className="studio-di-corner-caret" />
                     </button>
                     {diFlyout === 'math-box' && (
                       <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
@@ -7258,7 +7425,7 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {modeTab === 'geo' && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
+      {modeTab === 'geo' && !presentMode && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
         <div className="studio-geo-hint-bar" role="status" aria-live="polite">
           <span className="hint-dot" />
           <span>{GEO_HINTS[tool as GeoTool]}</span>
@@ -7268,6 +7435,66 @@ export default function SmpStudio() {
             </span>
           )}
         </div>
+      )}
+
+      {presentMode && (
+        <>
+          <div className="smp-present-exit-zone">
+            <button
+              type="button"
+              className="smp-present-exit-btn"
+              title="Thoát trình chiếu (Esc)"
+              aria-label="Thoát trình chiếu"
+              onClick={exitPresentMode}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="smp-present-bottom-zone">
+            <div className="smp-present-dock">
+              <button
+                type="button"
+                className="smp-present-dock-btn"
+                disabled={presentSlideIdx <= 0}
+                title="Slide trước (←)"
+                onClick={() => setPresentSlideIdx((i) => Math.max(0, i - 1))}
+              >
+                ←
+              </button>
+              <span className="smp-present-counter">
+                {presentSlideIdx + 1} / {Math.max(1, doc.pages?.length || 1)}
+              </span>
+              <button
+                type="button"
+                className="smp-present-dock-btn"
+                disabled={presentSlideIdx >= Math.max(1, doc.pages?.length || 1) - 1}
+                title="Slide tiếp (→)"
+                onClick={() => setPresentSlideIdx((i) => Math.min(Math.max(1, doc.pages?.length || 1) - 1, i + 1))}
+              >
+                →
+              </button>
+              <span className="smp-present-sep" />
+              <button
+                type="button"
+                className={`smp-present-dock-btn ${tool === 'fountain' ? 'active' : ''}`}
+                title="Bút viết giảng bài"
+                onClick={() => { setModeTab('ink'); setTool('fountain'); }}
+              >
+                ✎
+              </button>
+              <button
+                type="button"
+                className={`smp-present-dock-btn ${tool === 'eraser' && eraserMode === 'laser' ? 'active' : ''}`}
+                title="Tia Laser trình chiếu"
+                onClick={() => { setEraserMode('laser'); setTool('eraser'); }}
+              >
+                ✦
+              </button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
