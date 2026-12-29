@@ -3611,7 +3611,7 @@ body.dark-mode .smp-ios-bar-btn.danger {
   }
 }
 
-/* Flying Hero Book Morph (Apple Books / GoodNotes style) */
+/* Flying Hero Book Morph — GPU Compositor Only (60/120fps, zero layout thrash) */
 .smp-book-morph {
   position: fixed;
   z-index: 1000060;
@@ -3620,16 +3620,11 @@ body.dark-mode .smp-ios-bar-btn.danger {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
-  will-change: top, left, width, height, border-radius, opacity;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  will-change: transform, opacity;
   transition:
-    top 0.36s var(--smp-ease-spring),
-    left 0.36s var(--smp-ease-spring),
-    width 0.36s var(--smp-ease-spring),
-    height 0.36s var(--smp-ease-spring),
-    border-radius 0.36s var(--smp-ease-spring),
-    background-color 0.28s ease,
-    opacity 0.34s ease;
+    transform 0.32s var(--smp-ease-spring),
+    opacity 0.28s ease;
 }
 .smp-book-morph-img {
   width: 100%;

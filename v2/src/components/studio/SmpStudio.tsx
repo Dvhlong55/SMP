@@ -1320,45 +1320,28 @@ export default function SmpStudio() {
     return () => window.removeEventListener('popstate', onPop);
   }, [doc.id]);
 
-  // Save real pixel-accurate Page-1 canvas snapshot (includes Geometry, Ink, Diagrams & Paper) for Dashboard cards
+  // Save exact Page-1 thumbnail (same renderer as Page Overview: cover + ink + geometry + diagrams + math) for Dashboard cards
   useEffect(() => {
     if (!docLoaded || !doc.id || showDashboard) return;
+    let cancelled = false;
     const t = window.setTimeout(() => {
-      try {
-        const srcCanvas = canvasRef.current;
-        if (!srcCanvas || srcCanvas.width < 10 || srcCanvas.height < 10) return;
-        const { w: sW, h: sH } = getSheetSize(doc.pageMode);
-        const pW = sW || 840;
-        const pH = sH || 1188;
-        const dpr = window.devicePixelRatio || 1;
-        // Compute Page 1 bounding box in physical canvas pixels
-        const sx = Math.max(0, Math.round(camera.x * dpr));
-        const sy = Math.max(0, Math.round(camera.y * dpr));
-        const sw = Math.min(srcCanvas.width - sx, Math.round(pW * camera.zoom * dpr));
-        const sh = Math.min(srcCanvas.height - sy, Math.round(pH * camera.zoom * dpr));
-        let imgDataUrl = '';
-        if (sw > 40 && sh > 40) {
-          const outW = doc.pageMode === 'beamer' ? 320 : 240;
-          const outH = Math.round(outW * (pH / pW));
-          const off = document.createElement('canvas');
-          off.width = outW;
-          off.height = outH;
-          const octx = off.getContext('2d');
-          if (octx) {
-            octx.fillStyle = '#ffffff';
-            octx.fillRect(0, 0, outW, outH);
-            octx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, outW, Math.min(outH, Math.round(outW * (sh / sw))));
-            imgDataUrl = off.toDataURL('image/jpeg', 0.8);
-          }
-        }
-        const raw = localStorage.getItem('smp_studio_page1_thumbs_v1');
-        const map = raw ? JSON.parse(raw) : {};
-        map[doc.id] = { imgDataUrl, paperStyle: doc.paperStyle, pageMode: doc.pageMode };
-        localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(map));
-      } catch {}
-    }, 450);
-    return () => window.clearTimeout(t);
-  }, [docLoaded, showDashboard, doc.id, doc.paperStyle, doc.pageMode, doc.strokes, doc.geoObjects, doc.diagrams, doc.mathBlocks, camera.x, camera.y, camera.zoom]);
+      renderPageThumbnails(doc, { hideDraft, thumbWidth: doc.pageMode === 'beamer' ? 280 : 220 })
+        .then((urls) => {
+          if (cancelled || !urls[0]) return;
+          try {
+            const raw = localStorage.getItem('smp_studio_page1_thumbs_v1');
+            const map = raw ? JSON.parse(raw) : {};
+            map[doc.id] = { imgDataUrl: urls[0], paperStyle: doc.paperStyle, pageMode: doc.pageMode };
+            localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(map));
+          } catch {}
+        })
+        .catch(() => {});
+    }, 300);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(t);
+    };
+  }, [docLoaded, showDashboard, doc, hideDraft]);
 
   // Measure horizontal center of 4-mode pills so top-docked subbar aligns straight underneath
   useEffect(() => {
@@ -4226,6 +4209,18 @@ export default function SmpStudio() {
             onClick={() => {
               if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
               const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              // Always capture freshest Page 1 snapshot immediately before leaving editor
+              renderPageThumbnails(doc, { hideDraft, thumbWidth: doc.pageMode === 'beamer' ? 280 : 220 })
+                .then((urls) => {
+                  if (!urls[0]) return;
+                  try {
+                    const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+                    const mapT = rawT ? JSON.parse(rawT) : {};
+                    mapT[doc.id] = { imgDataUrl: urls[0], paperStyle: doc.paperStyle, pageMode: doc.pageMode };
+                    localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+                  } catch {}
+                })
+                .catch(() => {});
               if (reduced) {
                 setShowDashboard(true);
                 return;
@@ -4237,35 +4232,32 @@ export default function SmpStudio() {
                 const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
                 if (rawT) coverUrl = JSON.parse(rawT)?.[doc.id]?.imgDataUrl;
               } catch {}
-              // On next frame, locate the card on Dashboard to shrink smoothly back into it
               requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  const cardEl = document.querySelector(`[data-nb-id="${doc.id}"] .smp-dash-cover-stage`) as HTMLElement | null;
-                  if (cardEl) {
-                    const r = cardEl.getBoundingClientRect();
-                    if (r.width > 20 && r.bottom > 0 && r.top < window.innerHeight) {
-                      setBookMorph({
-                        mode: 'close',
-                        rect: { top: r.top, left: r.left, width: r.width, height: r.height },
-                        expanded: true,
-                        coverUrl,
-                        coverBg: '#ffffff',
-                        title: doc.title,
-                      });
-                      requestAnimationFrame(() => {
-                        setBookMorph((prev) => (prev ? { ...prev, expanded: false } : null));
-                      });
-                      bookMorphTimerRef.current = window.setTimeout(() => {
-                        setBookMorph(null);
-                        setDashSlideIn(false);
-                      }, 380);
-                      return;
-                    }
+                const cardEl = document.querySelector(`[data-nb-id="${doc.id}"] .smp-dash-cover-stage`) as HTMLElement | null;
+                if (cardEl) {
+                  const r = cardEl.getBoundingClientRect();
+                  if (r.width > 20 && r.bottom > 0 && r.top < window.innerHeight) {
+                    setBookMorph({
+                      mode: 'close',
+                      rect: { top: r.top, left: r.left, width: r.width, height: r.height },
+                      expanded: true,
+                      coverUrl,
+                      coverBg: '#ffffff',
+                      title: doc.title,
+                    });
+                    requestAnimationFrame(() => {
+                      setBookMorph((prev) => (prev ? { ...prev, expanded: false } : null));
+                    });
+                    bookMorphTimerRef.current = window.setTimeout(() => {
+                      setBookMorph(null);
+                      setDashSlideIn(false);
+                    }, 340);
+                    return;
                   }
-                  bookMorphTimerRef.current = window.setTimeout(() => {
-                    setDashSlideIn(false);
-                  }, 320);
-                });
+                }
+                bookMorphTimerRef.current = window.setTimeout(() => {
+                  setDashSlideIn(false);
+                }, 280);
               });
             }}
           >
@@ -7824,30 +7816,39 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {bookMorph && (
-        <div
-          className={`smp-book-morph ${bookMorph.expanded ? 'is-expanded' : ''}`}
-          style={{
-            top: bookMorph.expanded ? 0 : `${bookMorph.rect.top}px`,
-            left: bookMorph.expanded ? 0 : `${bookMorph.rect.left}px`,
-            width: bookMorph.expanded ? '100vw' : `${bookMorph.rect.width}px`,
-            height: bookMorph.expanded ? '100dvh' : `${bookMorph.rect.height}px`,
-            borderRadius: bookMorph.expanded ? '0px' : '12px',
-            background: bookMorph.expanded ? (darkUi ? '#0f172a' : '#f1f5f9') : bookMorph.coverBg,
-            opacity: bookMorph.mode === 'close' && !bookMorph.expanded ? 0.12 : 1,
-          }}
-          aria-hidden="true"
-        >
-          {bookMorph.coverUrl && (
-            <img
-              src={bookMorph.coverUrl}
-              alt=""
-              className="smp-book-morph-img"
-              style={{ opacity: bookMorph.expanded ? 0 : 1 }}
-            />
-          )}
-        </div>
-      )}
+      {bookMorph && (() => {
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+        const sx = Math.max(0.05, bookMorph.rect.width / vw);
+        const sy = Math.max(0.05, bookMorph.rect.height / vh);
+        const collapsedTransform = `translate3d(${bookMorph.rect.left}px, ${bookMorph.rect.top}px, 0) scale(${sx}, ${sy})`;
+        return (
+          <div
+            className={`smp-book-morph ${bookMorph.expanded ? 'is-expanded' : ''}`}
+            style={{
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100dvh',
+              transformOrigin: 'top left',
+              transform: bookMorph.expanded ? 'translate3d(0, 0, 0) scale(1, 1)' : collapsedTransform,
+              borderRadius: bookMorph.expanded ? '0px' : '24px',
+              background: bookMorph.expanded ? (darkUi ? '#0f172a' : '#f1f5f9') : bookMorph.coverBg,
+              opacity: bookMorph.mode === 'close' && !bookMorph.expanded ? 0.08 : 1,
+            }}
+            aria-hidden="true"
+          >
+            {bookMorph.coverUrl && (
+              <img
+                src={bookMorph.coverUrl}
+                alt=""
+                className="smp-book-morph-img"
+                style={{ opacity: bookMorph.expanded ? 0 : 1 }}
+              />
+            )}
+          </div>
+        );
+      })()}
 
       {/* 4. 2-TAB PUBLISHING HUB POPOVER (Tài liệu | Mã nguồn) */}
       {showExportModal && (
