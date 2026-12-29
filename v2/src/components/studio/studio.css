@@ -3805,3 +3805,28 @@ body.dark-mode .smp-ios-bar-btn.danger {
 .smp-traffic-dot.web.is-on { background: #009eb3; color: #ffffff; }
 .smp-traffic-dot.swap { background: #28c840; }
 .smp-traffic-dot:active { transform: scale(1.1) !important; filter: brightness(0.92); }
+
+/* ── Top-Safe Pen Popover (never clips past top edge of viewport) ── */
+.studio-pen-flyout-stack.studio-di-flyout-top-safe,
+.studio-di-flyout.studio-di-flyout-top-safe {
+  top: -8px !important;
+  bottom: auto !important;
+  transform: none !important;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  animation: smpPenPopSafe 0.2s var(--smp-ease-spring) both !important;
+}
+.studio-pen-flyout-stack.studio-di-flyout-top-safe .studio-pen-card,
+.studio-di-flyout.studio-di-flyout-top-safe .studio-pen-card {
+  animation: none !important;
+}
+@keyframes smpPenPopSafe {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

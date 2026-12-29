@@ -809,6 +809,25 @@ export default function SmpStudio() {
     setDiFlyout(`pen-${cloneId}`);
   }, [pens.length, activePen]);
 
+  const addPenOfType = useCallback((type: PenTool) => {
+    if (pens.length >= MAX_PENS) return;
+    const defaults: Record<PenTool, { color: string; size: number; opacity: number }> = {
+      fountain: { color: '#0f172a', size: 2.0, opacity: 1 },
+      ballpoint: { color: '#2563eb', size: 1.5, opacity: 1 },
+      highlighter: { color: '#facc15', size: 14, opacity: 0.35 },
+    };
+    const d = defaults[type];
+    const newId = `pen-${Date.now().toString(36)}`;
+    const nextPen: PenPreset = { id: newId, type, color: d.color, size: d.size, opacity: d.opacity };
+    setPens((prev) => [...prev, nextPen]);
+    setActivePenId(newId);
+    setTool(nextPen.type);
+    setColor(nextPen.color);
+    setStrokeSize(nextPen.size);
+    setInkOpacity(nextPen.opacity);
+    setDiFlyout(`pen-${newId}`);
+  }, [pens.length]);
+
   const deletePen = useCallback((penId: string) => {
     setPens((prev) => {
       if (prev.length <= 1) return prev;
@@ -6929,7 +6948,7 @@ export default function SmpStudio() {
 
                         {diFlyout === `pen-${pen.id}` && (
                           <div
-                            className="studio-pen-flyout-stack"
+                            className="studio-pen-flyout-stack studio-di-flyout-top-safe"
                             onClick={(e) => e.stopPropagation()}
                             onPointerDown={(e) => e.stopPropagation()}
                           >
@@ -6955,45 +6974,6 @@ export default function SmpStudio() {
                               {/* Live stroke preview box */}
                               <div className="studio-pen-preview-box">
                                 <PenStrokePreview pen={pen} width={212} height={54} />
-                              </div>
-
-                              {/* 3-Type Pen Switcher (Bút máy / Bút bi / Dạ quang) */}
-                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, padding: 3, borderRadius: 10, background: darkUi ? 'rgba(255,255,255,0.06)' : '#f1f3f6' }}>
-                                {([
-                                  { t: 'fountain' as PenTool, label: 'Bút máy', size: 2.0, op: 1 },
-                                  { t: 'ballpoint' as PenTool, label: 'Bút bi', size: 1.5, op: 1 },
-                                  { t: 'highlighter' as PenTool, label: 'Dạ quang', size: 14, op: 0.35 },
-                                ]).map((opt) => {
-                                  const on = pen.type === opt.t;
-                                  return (
-                                    <button
-                                      key={opt.t}
-                                      type="button"
-                                      onClick={() => {
-                                        const switchingHl = (pen.type === 'highlighter') !== (opt.t === 'highlighter');
-                                        updateActivePen({
-                                          type: opt.t,
-                                          ...(switchingHl ? { size: opt.size, opacity: opt.op } : {}),
-                                        });
-                                      }}
-                                      style={{
-                                        height: 26,
-                                        border: 'none',
-                                        borderRadius: 7,
-                                        fontSize: '0.68rem',
-                                        fontFamily: 'JetBrains Mono, monospace',
-                                        fontWeight: on ? 700 : 500,
-                                        cursor: 'pointer',
-                                        background: on ? (darkUi ? '#334155' : '#ffffff') : 'transparent',
-                                        color: on ? (darkUi ? '#5ce1e6' : '#008294') : 'inherit',
-                                        boxShadow: on ? '0 1px 4px rgba(15,23,42,0.1)' : 'none',
-                                        transition: 'all 0.14s ease',
-                                      }}
-                                    >
-                                      {opt.label}
-                                    </button>
-                                  );
-                                })}
                               </div>
 
                               {/* Clean Apple-style size slider (small dot → slider → big dot) */}
@@ -7068,15 +7048,38 @@ export default function SmpStudio() {
 
                   {/* + Button to duplicate active pen (up to 6 pens) */}
                   {pens.length < MAX_PENS && (
-                    <button
-                      type="button"
-                      className="studio-btn studio-icon-btn"
-                      title="Thêm bút mới (nhân bản cây đang chọn)"
-                      onClick={duplicateActivePen}
-                      style={{ color: '#475569' }}
-                    >
-                      <Icon d="M12 5v14M5 12h14" size={15} />
-                    </button>
+                    <div className="studio-di-anchor">
+                      <button
+                        type="button"
+                        className={`studio-btn studio-icon-btn ${diFlyout === 'add-pen' ? 'active' : ''}`}
+                        title="Thêm bút mới"
+                        onClick={() => setDiFlyout((f) => (f === 'add-pen' ? null : 'add-pen'))}
+                        style={diFlyout === 'add-pen' ? undefined : { color: '#475569' }}
+                      >
+                        <Icon d="M12 5v14M5 12h14" size={15} />
+                      </button>
+                      {diFlyout === 'add-pen' && (
+                        <div className="studio-di-flyout" style={{ minWidth: 164 }} onClick={(e) => e.stopPropagation()}>
+                          <div style={{ fontWeight: 700, fontSize: '0.7rem', opacity: 0.65, padding: '2px 8px' }}>Thêm bút</div>
+                          {([
+                            { t: 'fountain' as PenTool, label: 'Bút máy', d: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586' },
+                            { t: 'ballpoint' as PenTool, label: 'Bút bi', d: 'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z' },
+                            { t: 'highlighter' as PenTool, label: 'Dạ quang', d: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4' },
+                          ]).map((opt) => (
+                            <button
+                              key={opt.t}
+                              type="button"
+                              className="studio-geo-dd-item"
+                              style={{ justifyContent: 'flex-start', gap: 8 }}
+                              onClick={() => addPenOfType(opt.t)}
+                            >
+                              <Icon d={opt.d} size={14} />
+                              <span>{opt.label}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {/* Smart Ink toggle: outlined pill so it never looks like a second active pen */}
