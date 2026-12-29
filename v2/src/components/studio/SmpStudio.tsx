@@ -23,6 +23,7 @@ import {
 import { parseTikZToGeoObjects } from './tikzParser';
 import { classifySmartInk, recognizeHandwrittenLabel } from './smartInkClassifier';
 import { StudioDashboard } from './StudioDashboard';
+import { PaperPatternSvg } from './CreateNotebookModals';
 import { getStroke } from 'perfect-freehand';
 import {
   detectHoldToShape,
@@ -1207,9 +1208,65 @@ export default function SmpStudio() {
       : `${window.location.pathname}?doc=${encodeURIComponent(doc.id)}`;
     const currentUrl = `${window.location.pathname}${window.location.search}`;
     if (currentUrl !== targetUrl) {
-      window.history.replaceState({ view: showDashboard ? 'library' : 'doc', docId: doc.id }, '', targetUrl);
+      if (!showDashboard && window.location.search.includes('view=library')) {
+        window.history.pushState({ view: 'doc', docId: doc.id }, '', targetUrl);
+      } else {
+        window.history.replaceState({ view: showDashboard ? 'library' : 'doc', docId: doc.id }, '', targetUrl);
+      }
     }
   }, [docLoaded, showDashboard, doc.id]);
+
+  // Browser Back button returns to Dashboard instead of leaving Studio for Home
+  useEffect(() => {
+    const onPop = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const targetDoc = sp.get('doc');
+      if (sp.get('view') === 'library' || !targetDoc) {
+        setShowDashboard(true);
+      } else if (targetDoc && targetDoc !== doc.id) {
+        loadDocument(targetDoc).then((loaded) => {
+          if (loaded) {
+            setDoc(loaded);
+            setShowDashboard(false);
+          }
+        });
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [doc.id]);
+
+  // Save lightweight Page-1 thumbnail preview for Dashboard cards
+  useEffect(() => {
+    if (!docLoaded || !doc.id) return;
+    const t = window.setTimeout(() => {
+      try {
+        const { w: sW, h: sH } = getSheetSize(doc.pageMode);
+        const pW = sW || 840;
+        const pH = sH || 1188;
+        const p1Strokes = doc.strokes
+          .filter((st) => st.points.some((pt) => pt.y >= 0 && pt.y <= pH))
+          .slice(0, 60)
+          .map((st) => ({
+            c: st.color,
+            s: st.size,
+            p: st.points
+              .filter((_, i) => i % Math.max(1, Math.floor(st.points.length / 28)) === 0 || i === st.points.length - 1)
+              .map((pt) => `${Math.round(pt.x)},${Math.round(pt.y)}`)
+              .join(' '),
+          }));
+        const p1Math = doc.mathBlocks
+          .filter((mb) => mb.y >= 0 && mb.y <= pH)
+          .slice(0, 8)
+          .map((mb) => ({ x: Math.round(mb.x), y: Math.round(mb.y), w: Math.round(mb.width || 300), t: (mb.latex || '').slice(0, 48), k: mb.boxKind || '' }));
+        const raw = localStorage.getItem('smp_studio_page1_thumbs_v1');
+        const map = raw ? JSON.parse(raw) : {};
+        map[doc.id] = { paperStyle: doc.paperStyle, pageMode: doc.pageMode, pW, pH, strokes: p1Strokes, math: p1Math };
+        localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(map));
+      } catch {}
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, [docLoaded, doc.id, doc.paperStyle, doc.pageMode, doc.strokes, doc.mathBlocks]);
 
   // Measure horizontal center of 4-mode pills so top-docked subbar aligns straight underneath
   useEffect(() => {
@@ -6034,7 +6091,12 @@ export default function SmpStudio() {
                   flexDirection: 'column',
                 }}
               >
-                <div style={{ aspectRatio: '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
+                <div style={{ aspectRatio: doc.pageMode === 'beamer' ? '16 / 10' : '840 / 1188', width: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }}>
+                  {!pg.bgImageDataUrl && (
+                    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                      <PaperPatternSvg style={doc.paperStyle} idPrefix={`ov_${idx}`} />
+                    </div>
+                  )}
                   {pg.bgImageDataUrl && (
                     <img src={pg.bgImageDataUrl} alt={`Trang ${idx + 1}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }} />
                   )}
@@ -7238,12 +7300,40 @@ export default function SmpStudio() {
             else if (mode === 'beamer') fresh.paperStyle = 'blank';
             if (folder) fresh.folder = folder;
             if (mode === 'beamer' && opts?.beamerOutline) {
-              const slideCount = opts.beamerOutline === 'lecture' ? 6 : 5;
-              fresh.pages = Array.from({ length: slideCount }, (_, i) => ({
+              const outlineSlides =
+                opts.beamerOutline === 'lecture'
+                  ? ['Trang bìa', 'Mục lục', 'Định nghĩa', 'Định lý & chứng minh', 'Ví dụ', 'Bài tập']
+                  : opts.beamerOutline === 'solutions'
+                  ? ['Trang bìa', 'Đề bài', 'Phân tích ý tưởng', 'Lời giải chi tiết', 'Mở rộng']
+                  : ['Trang bìa', 'Đặt vấn đề', 'Kết quả chính', 'Chứng minh', 'Kết luận'];
+              fresh.pages = outlineSlides.map((label, i) => ({
                 id: uid(`slide_${i}`),
-                label: `Slide ${i + 1}`,
+                label: `${i + 1}. ${label}`,
               }));
               fresh.activePageIndex = 0;
+              const slideStepY = 540 + 28;
+              const accentHex = opts.coverColor || '#009eb3';
+              const authorLine = [opts.beamerAuthor || 'SMP Author', opts.beamerOrg || 'SMP', opts.beamerDate || ''].filter(Boolean).join(' · ');
+              fresh.mathBlocks = outlineSlides.flatMap((secTitle, idx) => {
+                const y0 = idx * slideStepY;
+                if (idx === 0) {
+                  return [
+                    { id: uid('mb'), x: 80, y: y0 + 130, width: 780, latex: `\\textbf{\\Large ${fresh.title}}`, fontSize: 26, color: accentHex, boxKind: 'theorem' as const },
+                    { id: uid('mb'), x: 80, y: y0 + 260, width: 640, latex: authorLine, fontSize: 16, color: '#475569' },
+                  ];
+                }
+                if (idx === 1 && opts.beamerOutline === 'lecture') {
+                  const toc = outlineSlides.slice(1).map((s, k) => `${k + 1}.\\ \\text{${s}}`).join(' \\\\ ');
+                  return [
+                    { id: uid('mb'), x: 64, y: y0 + 44, width: 810, latex: `\\textbf{${secTitle}}`, fontSize: 22, color: accentHex },
+                    { id: uid('mb'), x: 64, y: y0 + 110, width: 810, latex: toc, fontSize: 17, color: '#0f172a', boxKind: 'lemma' as const },
+                  ];
+                }
+                return [
+                  { id: uid('mb'), x: 64, y: y0 + 44, width: 810, latex: `\\textbf{${idx + 1}. ${secTitle}}`, fontSize: 22, color: accentHex },
+                  { id: uid('mb'), x: 64, y: y0 + 115, width: 810, latex: '', fontSize: 17, color: '#0f172a', boxKind: (idx === 3 ? 'theorem' : 'solution') as const },
+                ];
+              });
             }
             if (opts?.coverColor) {
               try {

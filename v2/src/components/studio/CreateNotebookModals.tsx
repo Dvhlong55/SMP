@@ -49,7 +49,7 @@ export const BEAMER_OUTLINES = [
   },
 ];
 
-function PaperPatternSvg({ style, idPrefix }: { style: PaperStyle; idPrefix: string }) {
+export function PaperPatternSvg({ style, idPrefix }: { style: PaperStyle; idPrefix: string }) {
   const pid = `${idPrefix}_${style}`;
   return (
     <svg viewBox="0 0 100 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: 'block' }}>
