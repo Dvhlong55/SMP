@@ -173,7 +173,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
       return {};
     }
   });
-  const [page1Thumbs, setPage1Thumbs] = useState<Record<string, { paperStyle: any; pageMode: string; pW: number; pH: number; strokes: { c: string; s: number; p: string }[]; math: { x: number; y: number; w: number; t: string; k: string }[] }>>(() => {
+  const [page1Thumbs, setPage1Thumbs] = useState<Record<string, { imgDataUrl?: string; paperStyle?: any; pageMode?: string }>>(() => {
     try {
       const raw = localStorage.getItem('smp_studio_page1_thumbs_v1');
       return raw ? JSON.parse(raw) : {};
@@ -931,51 +931,23 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                         {beamerMeta.date && <div style={{ opacity: 0.7 }}>{beamerMeta.date}</div>}
                       </div>
                     </div>
-                  ) : page1Thumbs[nb.id] ? (
+                  ) : page1Thumbs[nb.id]?.imgDataUrl ? (
                     <div
                       style={{
-                        width: page1Thumbs[nb.id].pageMode === 'beamer' ? 148 : 112,
+                        width: page1Thumbs[nb.id].pageMode === 'beamer' ? 148 : 114,
                         aspectRatio: page1Thumbs[nb.id].pageMode === 'beamer' ? '16 / 10' : '840 / 1188',
                         borderRadius: 7,
                         overflow: 'hidden',
                         background: '#ffffff',
                         border: '1px solid rgba(15,23,42,0.12)',
-                        boxShadow: '0 8px 20px rgba(15,23,42,0.1)',
-                        position: 'relative',
+                        boxShadow: '0 8px 20px rgba(15,23,42,0.12)',
                       }}
                     >
-                      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-                        <PaperPatternSvg style={page1Thumbs[nb.id].paperStyle || 'dot'} idPrefix={`dash_${nb.id}`} />
-                      </div>
-                      <svg
-                        viewBox={`0 0 ${page1Thumbs[nb.id].pW || 840} ${page1Thumbs[nb.id].pH || 1188}`}
-                        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-                      >
-                        {(page1Thumbs[nb.id].strokes || []).map((st, si) => (
-                          <polyline
-                            key={si}
-                            fill="none"
-                            stroke={st.c || '#0f172a'}
-                            strokeWidth={Math.max(5, (st.s || 2) * 1.8)}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            points={st.p}
-                          />
-                        ))}
-                        {(page1Thumbs[nb.id].math || []).map((mb, mi) => (
-                          <rect
-                            key={mi}
-                            x={mb.x}
-                            y={mb.y}
-                            width={Math.max(160, mb.w)}
-                            height={44}
-                            rx={8}
-                            fill="rgba(0,158,179,0.16)"
-                            stroke="#009eb3"
-                            strokeWidth={3}
-                          />
-                        ))}
-                      </svg>
+                      <img
+                        src={page1Thumbs[nb.id].imgDataUrl}
+                        alt={nb.title}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
+                      />
                     </div>
                   ) : (
                     /* Basic macOS + SMP Notebook Cover */

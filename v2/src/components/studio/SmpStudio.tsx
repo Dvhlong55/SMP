@@ -1236,37 +1236,45 @@ export default function SmpStudio() {
     return () => window.removeEventListener('popstate', onPop);
   }, [doc.id]);
 
-  // Save lightweight Page-1 thumbnail preview for Dashboard cards
+  // Save real pixel-accurate Page-1 canvas snapshot (includes Geometry, Ink, Diagrams & Paper) for Dashboard cards
   useEffect(() => {
-    if (!docLoaded || !doc.id) return;
+    if (!docLoaded || !doc.id || showDashboard) return;
     const t = window.setTimeout(() => {
       try {
+        const srcCanvas = canvasRef.current;
+        if (!srcCanvas || srcCanvas.width < 10 || srcCanvas.height < 10) return;
         const { w: sW, h: sH } = getSheetSize(doc.pageMode);
         const pW = sW || 840;
         const pH = sH || 1188;
-        const p1Strokes = doc.strokes
-          .filter((st) => st.points.some((pt) => pt.y >= 0 && pt.y <= pH))
-          .slice(0, 60)
-          .map((st) => ({
-            c: st.color,
-            s: st.size,
-            p: st.points
-              .filter((_, i) => i % Math.max(1, Math.floor(st.points.length / 28)) === 0 || i === st.points.length - 1)
-              .map((pt) => `${Math.round(pt.x)},${Math.round(pt.y)}`)
-              .join(' '),
-          }));
-        const p1Math = doc.mathBlocks
-          .filter((mb) => mb.y >= 0 && mb.y <= pH)
-          .slice(0, 8)
-          .map((mb) => ({ x: Math.round(mb.x), y: Math.round(mb.y), w: Math.round(mb.width || 300), t: (mb.latex || '').slice(0, 48), k: mb.boxKind || '' }));
+        const dpr = window.devicePixelRatio || 1;
+        // Compute Page 1 bounding box in physical canvas pixels
+        const sx = Math.max(0, Math.round(camera.x * dpr));
+        const sy = Math.max(0, Math.round(camera.y * dpr));
+        const sw = Math.min(srcCanvas.width - sx, Math.round(pW * camera.zoom * dpr));
+        const sh = Math.min(srcCanvas.height - sy, Math.round(pH * camera.zoom * dpr));
+        let imgDataUrl = '';
+        if (sw > 40 && sh > 40) {
+          const outW = doc.pageMode === 'beamer' ? 320 : 240;
+          const outH = Math.round(outW * (pH / pW));
+          const off = document.createElement('canvas');
+          off.width = outW;
+          off.height = outH;
+          const octx = off.getContext('2d');
+          if (octx) {
+            octx.fillStyle = '#ffffff';
+            octx.fillRect(0, 0, outW, outH);
+            octx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, outW, Math.min(outH, Math.round(outW * (sh / sw))));
+            imgDataUrl = off.toDataURL('image/jpeg', 0.8);
+          }
+        }
         const raw = localStorage.getItem('smp_studio_page1_thumbs_v1');
         const map = raw ? JSON.parse(raw) : {};
-        map[doc.id] = { paperStyle: doc.paperStyle, pageMode: doc.pageMode, pW, pH, strokes: p1Strokes, math: p1Math };
+        map[doc.id] = { imgDataUrl, paperStyle: doc.paperStyle, pageMode: doc.pageMode };
         localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(map));
       } catch {}
-    }, 350);
+    }, 450);
     return () => window.clearTimeout(t);
-  }, [docLoaded, doc.id, doc.paperStyle, doc.pageMode, doc.strokes, doc.mathBlocks]);
+  }, [docLoaded, showDashboard, doc.id, doc.paperStyle, doc.pageMode, doc.strokes, doc.geoObjects, doc.diagrams, doc.mathBlocks, camera.x, camera.y, camera.zoom]);
 
   // Measure horizontal center of 4-mode pills so top-docked subbar aligns straight underneath
   useEffect(() => {
