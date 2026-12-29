@@ -966,26 +966,22 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                       />
                       <span className="smp-notebook-crease" />
 
-                      {/* Top Minimal Editorial Label */}
-                      <div className="smp-notebook-label">
-                        <span className="smp-notebook-label-brand" style={{ color: cover.brand }}>SMP</span>
-                        <span className="smp-notebook-label-rule" />
-                        <span className="smp-notebook-label-line" />
-                      </div>
-
-                      {/* Subtle Geometric Watermark at bottom-right */}
-                      <svg
-                        width="34"
-                        height="34"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke={cover.pattern}
-                        strokeWidth="1.2"
-                        style={{ alignSelf: 'flex-end', position: 'relative', zIndex: 1 }}
+                      {/* Minimal Title on Cover (matches Create Notebook modal) */}
+                      <div
+                        style={{
+                          position: 'relative',
+                          zIndex: 1,
+                          padding: '6px 6px 0 10px',
+                          fontFamily: "'JetBrains Mono', monospace",
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          lineHeight: 1.35,
+                          color: cover.light ? '#009eb3' : '#ffffff',
+                          wordBreak: 'break-word',
+                        }}
                       >
-                        <circle cx="12" cy="12" r="9.5" />
-                        <path d="M7.25 3.77L4.22 17.45L21.46 12.83Z" />
-                      </svg>
+                        {nb.title}
+                      </div>
                     </div>
                   )}
                 </div>

@@ -7382,6 +7382,29 @@ export default function SmpStudio() {
                 ];
               });
             }
+            if (mode === 'a4' && opts?.coverColor) {
+              const bgHex = opts.coverColor;
+              const isLight = ['#f1f5f9', '#f8fafc', '#ffffff'].includes(bgHex.toLowerCase());
+              const spineHex = isLight ? '#e2e8f0' : 'rgba(15,23,42,0.28)';
+              const textHex = isLight ? '#009eb3' : '#ffffff';
+              const safeTitle = (fresh.title || 'Sổ mới')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+              const coverSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1188" viewBox="0 0 840 1188"><rect width="840" height="1188" fill="${bgHex}"/><rect x="0" y="0" width="76" height="1188" fill="${spineHex}"/><line x1="76" y1="0" x2="76" y2="1188" stroke="rgba(15,23,42,0.12)" stroke-width="2"/><text x="136" y="210" font-family="JetBrains Mono, monospace" font-size="44" font-weight="700" fill="${textHex}">${safeTitle}</text></svg>`;
+              const coverDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(coverSvg)}`;
+              fresh.pages = [
+                { id: uid('pg_cover'), label: 'Trang bìa', bgImageDataUrl: coverDataUrl },
+                { id: uid('pg_1'), label: 'Trang 2' },
+              ];
+              fresh.activePageIndex = 0;
+              try {
+                const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+                const mapT = rawT ? JSON.parse(rawT) : {};
+                mapT[fresh.id] = { imgDataUrl: coverDataUrl, paperStyle: fresh.paperStyle, pageMode: 'a4' };
+                localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+              } catch {}
+            }
             if (opts?.coverColor) {
               try {
                 const raw = localStorage.getItem('smp_studio_nb_colors_v1');
