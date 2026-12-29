@@ -22,8 +22,30 @@ export interface CameraState {
   zoom: number; // 0.25 to 5.0
 }
 
-export type PaperStyle = 'blank' | 'ruled' | 'grid' | 'dot' | 'oxy';
+export type PaperStyle =
+  | 'blank'
+  | 'ruled'
+  | 'grid'
+  | 'graph'
+  | 'dot'
+  | 'margin-left'
+  | 'margin-right'
+  | 'margin-both'
+  | 'cornell'
+  | 'isometric'
+  | 'oxy';
 export type PageMode = 'infinite' | 'a4' | 'beamer';
+
+export interface CreateNotebookOptions {
+  title?: string;
+  paperStyle?: PaperStyle;
+  coverColor?: string;
+  beamerTheme?: 'madrid' | 'berlin' | 'metropolis' | 'cambridge' | 'smp';
+  beamerAuthor?: string;
+  beamerOrg?: string;
+  beamerDate?: string;
+  beamerOutline?: 'lecture' | 'solutions' | 'report';
+}
 
 export type PenTool = 'fountain' | 'ballpoint' | 'highlighter';
 export type InkLayer = 'clean' | 'draft';

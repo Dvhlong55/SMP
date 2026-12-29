@@ -3,14 +3,15 @@
 //   Collapsible Sidebar · Expandable Search · Minimal Covers
 // ========================================================
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { PageMode, StudioMeta } from './types';
+import type { CreateNotebookOptions, PageMode, StudioMeta } from './types';
+import { CreateA4NotebookModal, CreateBeamerModal } from './CreateNotebookModals';
 
 interface StudioDashboardProps {
   notebooks: StudioMeta[];
   trashCount: number;
   folders: string[];
   onOpenNotebook: (id: string) => void;
-  onCreateNotebook: (mode: PageMode, folder?: string) => void;
+  onCreateNotebook: (mode: PageMode, folder?: string, opts?: CreateNotebookOptions) => void;
   onImportPdf: () => void;
   onDeleteNotebook: (id: string) => void;
   onRenameNotebook: (id: string, nextTitle: string) => void;
@@ -161,6 +162,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const [selectedFolder, setSelectedFolder] = useState<string>('ALL');
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [createModal, setCreateModal] = useState<{ kind: 'a4' | 'beamer'; folder?: string } | null>(null);
   const [showGlobalSettings, setShowGlobalSettings] = useState(false);
   const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [nbColors, setNbColors] = useState<Record<string, string>>(() => {
@@ -302,7 +304,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 style={{ justifyContent: 'flex-start', gap: 8, padding: '8px 10px' }}
                 onClick={() => {
                   setShowCreateMenu(false);
-                  onCreateNotebook('a4', selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined);
+                  setCreateModal({
+                    kind: 'a4',
+                    folder: selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined,
+                  });
                   closeSidebarOnMobile();
                 }}
               >
@@ -734,8 +739,8 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         {/* Quick Launch Strip (4 Clean Cards, Responsive 2x2 on Mobile, No Redundant Badges) */}
         <div className="smp-dash-quick">
           {([
-            { kind: 'a4', title: 'Sổ A4', sub: 'Giấy chấm bi', onClick: () => onCreateNotebook('a4') },
-            { kind: 'beamer', title: 'Beamer 16:9', sub: 'Slide giảng dạy', onClick: () => onCreateNotebook('beamer') },
+            { kind: 'a4', title: 'Sổ A4', sub: 'Chọn bìa & mẫu giấy', onClick: () => setCreateModal({ kind: 'a4', folder: selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined }) },
+            { kind: 'beamer', title: 'Beamer 16:9', sub: 'Slide giảng dạy', onClick: () => setCreateModal({ kind: 'beamer', folder: selectedFolder !== 'ALL' && selectedFolder !== 'UNFILED' ? selectedFolder : undefined }) },
             { kind: 'whiteboard', title: 'Whiteboard', sub: 'Bảng vô hạn', onClick: () => onCreateNotebook('infinite') },
             { kind: 'pdf', title: 'Import PDF', sub: 'Giải đề trực tiếp', onClick: onImportPdf },
           ] as const).map((c) => (
@@ -1290,6 +1295,27 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             </div>
           </div>
         </div>
+      )}
+      {createModal?.kind === 'a4' && (
+        <CreateA4NotebookModal
+          defaultTitle={`Sổ mới ${notebooks.length + 1}`}
+          onClose={() => setCreateModal(null)}
+          onCreate={(opts) => {
+            const folder = createModal.folder;
+            setCreateModal(null);
+            onCreateNotebook('a4', folder, opts);
+          }}
+        />
+      )}
+      {createModal?.kind === 'beamer' && (
+        <CreateBeamerModal
+          onClose={() => setCreateModal(null)}
+          onCreate={(opts) => {
+            const folder = createModal.folder;
+            setCreateModal(null);
+            onCreateNotebook('beamer', folder, opts);
+          }}
+        />
       )}
     </div>
   );

@@ -1646,13 +1646,84 @@ export default function SmpStudio() {
         ctx.lineTo(ox, maxY);
         ctx.stroke();
       }
-    } else if (doc.paperStyle === 'ruled') {
+    } else if (doc.paperStyle === 'graph') {
+      const subStep = step / 4;
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.10)';
+      ctx.lineWidth = 0.7 / camera.zoom;
+      ctx.beginPath();
+      for (let gx = minX; gx <= maxX; gx += subStep) {
+        ctx.moveTo(gx, minY);
+        ctx.lineTo(gx, maxY);
+      }
+      for (let gy = minY; gy <= maxY; gy += subStep) {
+        ctx.moveTo(minX, gy);
+        ctx.lineTo(maxX, gy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(59,130,246,0.24)';
+      ctx.lineWidth = 1.1 / camera.zoom;
+      ctx.beginPath();
+      for (let gx = minX; gx <= maxX; gx += step) {
+        ctx.moveTo(gx, minY);
+        ctx.lineTo(gx, maxY);
+      }
+      for (let gy = minY; gy <= maxY; gy += step) {
+        ctx.moveTo(minX, gy);
+        ctx.lineTo(maxX, gy);
+      }
+      ctx.stroke();
+    } else if (doc.paperStyle === 'ruled' || doc.paperStyle === 'margin-left' || doc.paperStyle === 'margin-right' || doc.paperStyle === 'margin-both' || doc.paperStyle === 'cornell') {
       ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1 / camera.zoom;
       ctx.beginPath();
       for (let gy = minY + step * 2; gy <= maxY; gy += step) {
         ctx.moveTo(minX, gy);
         ctx.lineTo(maxX, gy);
+      }
+      ctx.stroke();
+
+      const marginColor = isDark ? 'rgba(248,113,113,0.42)' : 'rgba(220,38,38,0.42)';
+      ctx.strokeStyle = marginColor;
+      ctx.lineWidth = 1.25 / camera.zoom;
+      const leftMarginX = doc.pageMode === 'infinite' ? minX + step * 4 : Math.round(sheetW * 0.14);
+      const rightMarginX = doc.pageMode === 'infinite' ? maxX - step * 4 : Math.round(sheetW * 0.86);
+      ctx.beginPath();
+      if (doc.paperStyle === 'margin-left' || doc.paperStyle === 'margin-both' || doc.paperStyle === 'cornell') {
+        const lx = doc.paperStyle === 'cornell' && doc.pageMode !== 'infinite' ? Math.round(sheetW * 0.28) : leftMarginX;
+        ctx.moveTo(lx, minY);
+        ctx.lineTo(lx, maxY);
+      }
+      if (doc.paperStyle === 'margin-right' || doc.paperStyle === 'margin-both') {
+        ctx.moveTo(rightMarginX, minY);
+        ctx.lineTo(rightMarginX, maxY);
+      }
+      if (doc.paperStyle === 'cornell') {
+        const pageCount = Math.max(1, doc.pages?.length || 1);
+        for (let pIdx = 0; pIdx < pageCount; pIdx++) {
+          const sumY = pIdx * (sheetH + PAGE_GAP) + Math.round(sheetH * 0.84);
+          ctx.moveTo(minX, sumY);
+          ctx.lineTo(maxX, sumY);
+        }
+      }
+      ctx.stroke();
+    } else if (doc.paperStyle === 'isometric') {
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.10)';
+      ctx.lineWidth = 0.9 / camera.zoom;
+      const isoStep = step * 1.15;
+      const hStep = isoStep * Math.sin(Math.PI / 3);
+      const slope = Math.tan(Math.PI / 3);
+      ctx.beginPath();
+      for (let gy = minY; gy <= maxY; gy += hStep) {
+        ctx.moveTo(minX, gy);
+        ctx.lineTo(maxX, gy);
+      }
+      const spanY = maxY - minY;
+      const dxSpan = spanY / slope;
+      for (let gx = minX - dxSpan; gx <= maxX + dxSpan; gx += isoStep) {
+        ctx.moveTo(gx, minY);
+        ctx.lineTo(gx + dxSpan, maxY);
+        ctx.moveTo(gx, minY);
+        ctx.lineTo(gx - dxSpan, maxY);
       }
       ctx.stroke();
     }
@@ -5961,10 +6032,16 @@ export default function SmpStudio() {
               value={doc.paperStyle}
               options={[
                 { value: 'dot', label: 'Chấm bi' },
-                { value: 'grid', label: 'Ô ly' },
+                { value: 'blank', label: 'Trơn' },
                 { value: 'ruled', label: 'Kẻ ngang' },
+                { value: 'grid', label: 'Ô vuông' },
+                { value: 'graph', label: 'Ô li' },
+                { value: 'margin-left', label: 'Lề trái' },
+                { value: 'margin-right', label: 'Lề phải' },
+                { value: 'margin-both', label: 'Lề hai bên' },
+                { value: 'cornell', label: 'Cornell' },
+                { value: 'isometric', label: 'Đẳng cự' },
                 { value: 'oxy', label: 'Hệ trục Oxy' },
-                { value: 'blank', label: 'Giấy trắng' },
               ]}
               onChange={(v) => setDoc((prev) => ({ ...prev, paperStyle: v as PaperStyle }))}
             />
@@ -6986,10 +7063,29 @@ export default function SmpStudio() {
               setShowDashboard(false);
             }
           }}
-          onCreateNotebook={async (mode, folder) => {
-            const fresh = createEmptyDocument(`Sổ mới ${notebooks.length + 1}`);
+          onCreateNotebook={async (mode, folder, opts) => {
+            const defaultTitle = mode === 'beamer' ? `Bài giảng mới ${notebooks.length + 1}` : `Sổ mới ${notebooks.length + 1}`;
+            const fresh = createEmptyDocument(opts?.title?.trim() || defaultTitle);
             fresh.pageMode = mode;
+            if (opts?.paperStyle) fresh.paperStyle = opts.paperStyle;
+            else if (mode === 'beamer') fresh.paperStyle = 'blank';
             if (folder) fresh.folder = folder;
+            if (mode === 'beamer' && opts?.beamerOutline) {
+              const slideCount = opts.beamerOutline === 'lecture' ? 6 : 5;
+              fresh.pages = Array.from({ length: slideCount }, (_, i) => ({
+                id: uid(`slide_${i}`),
+                label: `Slide ${i + 1}`,
+              }));
+              fresh.activePageIndex = 0;
+            }
+            if (opts?.coverColor) {
+              try {
+                const raw = localStorage.getItem('smp_studio_nb_colors_v1');
+                const parsed = raw ? JSON.parse(raw) : {};
+                parsed[fresh.id] = opts.coverColor;
+                localStorage.setItem('smp_studio_nb_colors_v1', JSON.stringify(parsed));
+              } catch {}
+            }
             await saveDocument(fresh);
             invalidateStrokeCache();
             historyRef.current.clear();
