@@ -6712,6 +6712,45 @@ export default function SmpStudio() {
                                 <PenStrokePreview pen={pen} width={212} height={54} />
                               </div>
 
+                              {/* 3-Type Pen Switcher (Bút máy / Bút bi / Dạ quang) */}
+                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, padding: 3, borderRadius: 10, background: darkUi ? 'rgba(255,255,255,0.06)' : '#f1f3f6' }}>
+                                {([
+                                  { t: 'fountain' as PenTool, label: 'Bút máy', size: 2.0, op: 1 },
+                                  { t: 'ballpoint' as PenTool, label: 'Bút bi', size: 1.5, op: 1 },
+                                  { t: 'highlighter' as PenTool, label: 'Dạ quang', size: 14, op: 0.35 },
+                                ]).map((opt) => {
+                                  const on = pen.type === opt.t;
+                                  return (
+                                    <button
+                                      key={opt.t}
+                                      type="button"
+                                      onClick={() => {
+                                        const switchingHl = (pen.type === 'highlighter') !== (opt.t === 'highlighter');
+                                        updateActivePen({
+                                          type: opt.t,
+                                          ...(switchingHl ? { size: opt.size, opacity: opt.op } : {}),
+                                        });
+                                      }}
+                                      style={{
+                                        height: 26,
+                                        border: 'none',
+                                        borderRadius: 7,
+                                        fontSize: '0.68rem',
+                                        fontFamily: 'JetBrains Mono, monospace',
+                                        fontWeight: on ? 700 : 500,
+                                        cursor: 'pointer',
+                                        background: on ? (darkUi ? '#334155' : '#ffffff') : 'transparent',
+                                        color: on ? (darkUi ? '#5ce1e6' : '#008294') : 'inherit',
+                                        boxShadow: on ? '0 1px 4px rgba(15,23,42,0.1)' : 'none',
+                                        transition: 'all 0.14s ease',
+                                      }}
+                                    >
+                                      {opt.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+
                               {/* Clean Apple-style size slider (small dot → slider → big dot) */}
                               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'currentColor', opacity: 0.75, flexShrink: 0 }} />
