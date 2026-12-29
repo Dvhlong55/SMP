@@ -3287,3 +3287,158 @@ body.dark-mode .smp-create-btn-cancel {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── iOS Multi-Select Mode & Beamer Dashboard Cover ── */
+.smp-ios-select-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-line, rgba(15, 23, 42, 0.12));
+  background: var(--studio-surface, rgba(255, 255, 255, 0.92));
+  color: var(--studio-text, #0f172a);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.smp-ios-select-toggle:hover {
+  border-color: #009eb3;
+  color: #009eb3;
+}
+.smp-ios-select-toggle.active {
+  background: #009eb3;
+  border-color: #009eb3;
+  color: #ffffff;
+}
+.smp-dash-card.ios-selected {
+  box-shadow: 0 0 0 2.5px #009eb3 !important;
+}
+.smp-ios-check-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+}
+.smp-ios-check-badge.checked {
+  background: #009eb3;
+  border-color: #009eb3;
+}
+.smp-ios-select-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 1000015;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--studio-surface, rgba(255, 255, 255, 0.96));
+  border: 0.5px solid var(--studio-line, rgba(15, 23, 42, 0.14));
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: 'JetBrains Mono', monospace;
+}
+.smp-ios-select-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--studio-text, #0f172a);
+  white-space: nowrap;
+}
+.smp-ios-select-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.smp-ios-bar-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: none;
+  background: var(--studio-field, #f1f5f9);
+  color: var(--studio-text, #0f172a);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.smp-ios-bar-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.smp-ios-bar-btn.danger {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+.smp-dash-beamer-cover {
+  width: 148px;
+  aspect-ratio: 16 / 10;
+  background: #ffffff;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  color: #0f172a;
+}
+.smp-dash-beamer-title {
+  margin: 10px 10px 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smp-dash-beamer-meta {
+  padding: 0 10px;
+  font-size: 0.54rem;
+  line-height: 1.45;
+  color: #334155;
+}
+html.dark-mode .smp-ios-select-toggle,
+body.dark-mode .smp-ios-select-toggle {
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html.dark-mode .smp-ios-select-bar,
+body.dark-mode .smp-ios-select-bar {
+  background: rgba(20, 28, 40, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html.dark-mode .smp-ios-select-count,
+body.dark-mode .smp-ios-select-count {
+  color: #f1f5f9;
+}
+html.dark-mode .smp-ios-bar-btn,
+body.dark-mode .smp-ios-bar-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+html.dark-mode .smp-ios-bar-btn.danger,
+body.dark-mode .smp-ios-bar-btn.danger {
+  background: rgba(248, 113, 113, 0.18);
+  color: #f87171;
+}

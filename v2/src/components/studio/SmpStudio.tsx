@@ -7086,6 +7086,20 @@ export default function SmpStudio() {
                 localStorage.setItem('smp_studio_nb_colors_v1', JSON.stringify(parsed));
               } catch {}
             }
+            if (mode === 'beamer') {
+              try {
+                const raw = localStorage.getItem('smp_studio_beamer_meta_v1');
+                const parsed = raw ? JSON.parse(raw) : {};
+                parsed[fresh.id] = {
+                  theme: opts?.beamerTheme || 'smp',
+                  title: fresh.title,
+                  author: opts?.beamerAuthor || 'SMP Author',
+                  org: opts?.beamerOrg || 'SMP',
+                  date: opts?.beamerDate || '',
+                };
+                localStorage.setItem('smp_studio_beamer_meta_v1', JSON.stringify(parsed));
+              } catch {}
+            }
             await saveDocument(fresh);
             invalidateStrokeCache();
             historyRef.current.clear();

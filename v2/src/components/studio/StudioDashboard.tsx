@@ -4,7 +4,7 @@
 // ========================================================
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CreateNotebookOptions, PageMode, StudioMeta } from './types';
-import { CreateA4NotebookModal, CreateBeamerModal } from './CreateNotebookModals';
+import { BEAMER_THEMES, CreateA4NotebookModal, CreateBeamerModal } from './CreateNotebookModals';
 
 interface StudioDashboardProps {
   notebooks: StudioMeta[];
@@ -163,6 +163,24 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [createModal, setCreateModal] = useState<{ kind: 'a4' | 'beamer'; folder?: string } | null>(null);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [beamerMetaMap, setBeamerMetaMap] = useState<Record<string, { theme: string; title: string; author: string; org: string; date: string }>>(() => {
+    try {
+      const raw = localStorage.getItem('smp_studio_beamer_meta_v1');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      const rawC = localStorage.getItem('smp_studio_nb_colors_v1');
+      if (rawC) setNbColors(JSON.parse(rawC));
+      const rawB = localStorage.getItem('smp_studio_beamer_meta_v1');
+      if (rawB) setBeamerMetaMap(JSON.parse(rawB));
+    } catch {}
+  }, [notebooks]);
   const [showGlobalSettings, setShowGlobalSettings] = useState(false);
   const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [nbColors, setNbColors] = useState<Record<string, string>>(() => {
@@ -734,6 +752,23 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               <SearchIcon />
             </button>
           </div>
+          <button
+            type="button"
+            className={`smp-ios-select-toggle ${selectMode ? 'active' : ''}`}
+            title={selectMode ? 'Thoát chế độ chọn' : 'Chọn nhiều sổ (iOS)'}
+            onClick={() => {
+              setSelectMode((v) => {
+                if (v) setSelectedIds([]);
+                return !v;
+              });
+            }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M8.5 12.2l2.3 2.3 4.8-5" />
+            </svg>
+            <span>{selectMode ? 'Xong' : 'Chọn'}</span>
+          </button>
         </div>
 
         {/* Quick Launch Strip (4 Clean Cards, Responsive 2x2 on Mobile, No Redundant Badges) */}
@@ -838,60 +873,93 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         <div className="smp-dash-grid">
           {filtered.map((nb) => {
             const isDocMenu = openMenu?.kind === 'doc' && openMenu.id === nb.id;
+            const isSelected = selectedIds.includes(nb.id);
             const customCoverColor = nbColors[nb.id];
+            const isLightColor = !!customCoverColor && ['#f8fafc', '#ffffff', '#f1f5f9'].includes(customCoverColor.toLowerCase());
             const baseCover = getCoverTheme(nb.id || nb.title);
             const cover = customCoverColor
               ? {
                   bg: customCoverColor,
-                  brand: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff' ? '#009eb3' : customCoverColor,
-                  pattern: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff' ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.22)',
-                  light: customCoverColor.toLowerCase() === '#f8fafc' || customCoverColor.toLowerCase() === '#ffffff',
+                  brand: isLightColor ? '#009eb3' : customCoverColor,
+                  pattern: isLightColor ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.22)',
+                  light: isLightColor,
                 }
               : baseCover;
+            const beamerMeta = beamerMetaMap[nb.id];
+            const beamerTheme = beamerMeta ? (BEAMER_THEMES.find((t) => t.id === beamerMeta.theme) || BEAMER_THEMES[4]) : null;
             return (
               <div
                 key={nb.id}
-                className="smp-dash-card"
-                onClick={() => onOpenNotebook(nb.id)}
+                className={`smp-dash-card ${isSelected ? 'ios-selected' : ''}`}
+                onClick={() => {
+                  if (selectMode) {
+                    setSelectedIds((prev) => (prev.includes(nb.id) ? prev.filter((x) => x !== nb.id) : [...prev, nb.id]));
+                    return;
+                  }
+                  onOpenNotebook(nb.id);
+                }}
               >
-                <div className="smp-dash-cover-stage">
-                  {/* Basic macOS + SMP Notebook Cover */}
-                  <div
-                    className="smp-notebook-cover"
-                    style={{
-                      background: cover.bg,
-                      border: cover.light ? '1px solid rgba(15,23,42,0.12)' : 'none',
-                    }}
-                  >
-                    <span
-                      className="smp-notebook-spine"
-                      style={{
-                        background: cover.light ? 'rgba(15,23,42,0.08)' : 'rgba(15,23,42,0.22)',
-                      }}
-                    />
-                    <span className="smp-notebook-crease" />
-
-                    {/* Top Minimal Editorial Label */}
-                    <div className="smp-notebook-label">
-                      <span className="smp-notebook-label-brand" style={{ color: cover.brand }}>SMP</span>
-                      <span className="smp-notebook-label-rule" />
-                      <span className="smp-notebook-label-line" />
+                <div className="smp-dash-cover-stage" style={{ position: 'relative' }}>
+                  {selectMode && (
+                    <span className={`smp-ios-check-badge ${isSelected ? 'checked' : ''}`} aria-hidden="true">
+                      {isSelected && (
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M5 12.5l4.5 4.5 9.5-9.5" />
+                        </svg>
+                      )}
+                    </span>
+                  )}
+                  {beamerMeta && beamerTheme ? (
+                    <div className="smp-dash-beamer-cover">
+                      <div style={{ height: 5, width: '100%', background: beamerTheme.bar }} />
+                      <div className="smp-dash-beamer-title" style={{ background: beamerTheme.accent, color: beamerTheme.barText }}>
+                        {nb.title || beamerMeta.title || 'Bài giảng mới'}
+                      </div>
+                      <div className="smp-dash-beamer-meta">
+                        <div style={{ fontWeight: 700 }}>{beamerMeta.author}</div>
+                        <div>{beamerMeta.org}</div>
+                        {beamerMeta.date && <div style={{ opacity: 0.7 }}>{beamerMeta.date}</div>}
+                      </div>
                     </div>
-
-                    {/* Subtle Geometric Watermark at bottom-right */}
-                    <svg
-                      width="34"
-                      height="34"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke={cover.pattern}
-                      strokeWidth="1.2"
-                      style={{ alignSelf: 'flex-end', position: 'relative', zIndex: 1 }}
+                  ) : (
+                    /* Basic macOS + SMP Notebook Cover */
+                    <div
+                      className="smp-notebook-cover"
+                      style={{
+                        background: cover.bg,
+                        border: cover.light ? '1px solid rgba(15,23,42,0.12)' : 'none',
+                      }}
                     >
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M7.25 3.77L4.22 17.45L21.46 12.83Z" />
-                    </svg>
-                  </div>
+                      <span
+                        className="smp-notebook-spine"
+                        style={{
+                          background: cover.light ? 'rgba(15,23,42,0.08)' : 'rgba(15,23,42,0.22)',
+                        }}
+                      />
+                      <span className="smp-notebook-crease" />
+
+                      {/* Top Minimal Editorial Label */}
+                      <div className="smp-notebook-label">
+                        <span className="smp-notebook-label-brand" style={{ color: cover.brand }}>SMP</span>
+                        <span className="smp-notebook-label-rule" />
+                        <span className="smp-notebook-label-line" />
+                      </div>
+
+                      {/* Subtle Geometric Watermark at bottom-right */}
+                      <svg
+                        width="34"
+                        height="34"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke={cover.pattern}
+                        strokeWidth="1.2"
+                        style={{ alignSelf: 'flex-end', position: 'relative', zIndex: 1 }}
+                      >
+                        <circle cx="12" cy="12" r="9.5" />
+                        <path d="M7.25 3.77L4.22 17.45L21.46 12.83Z" />
+                      </svg>
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ padding: '10px 10px 10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
@@ -1293,6 +1361,47 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
                 ?
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {selectMode && (
+        <div className="smp-ios-select-bar">
+          <span className="smp-ios-select-count">
+            {selectedIds.length > 0 ? `Đã chọn ${selectedIds.length}` : 'Chạm vào sổ để chọn'}
+          </span>
+          <div className="smp-ios-select-actions">
+            <button
+              type="button"
+              className="smp-ios-bar-btn"
+              onClick={() => {
+                if (selectedIds.length === filtered.length) setSelectedIds([]);
+                else setSelectedIds(filtered.map((n) => n.id));
+              }}
+            >
+              {selectedIds.length === filtered.length && filtered.length > 0 ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
+            </button>
+            <button
+              type="button"
+              className="smp-ios-bar-btn"
+              disabled={selectedIds.length === 0}
+              onClick={() => {
+                selectedIds.forEach((id) => onExportNotebookPdf?.(id));
+              }}
+            >
+              Tải xuống PDF
+            </button>
+            <button
+              type="button"
+              className="smp-ios-bar-btn danger"
+              disabled={selectedIds.length === 0}
+              onClick={() => {
+                selectedIds.forEach((id) => onDeleteNotebook(id));
+                setSelectedIds([]);
+                setSelectMode(false);
+              }}
+            >
+              Xóa
+            </button>
           </div>
         </div>
       )}
