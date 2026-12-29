@@ -980,14 +980,6 @@ export default function SmpStudio() {
   const [overviewThumbs, setOverviewThumbs] = useState<string[]>([]);
   const [overviewDeleteIdx, setOverviewDeleteIdx] = useState<number | null>(null);
   const overviewLongPressRef = useRef<number | null>(null);
-  const [bookMorph, setBookMorph] = useState<{
-    mode: 'open' | 'close';
-    rect: { top: number; left: number; width: number; height: number };
-    expanded: boolean;
-    coverUrl?: string;
-    coverBg: string;
-    title: string;
-  } | null>(null);
   const bookMorphTimerRef = useRef<number | null>(null);
   const [dashReceding, setDashReceding] = useState(false);
   const [dashSlideIn, setDashSlideIn] = useState(false);
@@ -4208,7 +4200,6 @@ export default function SmpStudio() {
             aria-label="Mở Dashboard"
             onClick={() => {
               if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
-              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
               // Always capture freshest Page 1 snapshot immediately before leaving editor
               renderPageThumbnails(doc, { hideDraft, thumbWidth: doc.pageMode === 'beamer' ? 280 : 220 })
                 .then((urls) => {
@@ -4221,44 +4212,12 @@ export default function SmpStudio() {
                   } catch {}
                 })
                 .catch(() => {});
-              if (reduced) {
-                setShowDashboard(true);
-                return;
-              }
+              setDashReceding(false);
               setDashSlideIn(true);
               setShowDashboard(true);
-              let coverUrl: string | undefined;
-              try {
-                const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
-                if (rawT) coverUrl = JSON.parse(rawT)?.[doc.id]?.imgDataUrl;
-              } catch {}
-              requestAnimationFrame(() => {
-                const cardEl = document.querySelector(`[data-nb-id="${doc.id}"] .smp-dash-cover-stage`) as HTMLElement | null;
-                if (cardEl) {
-                  const r = cardEl.getBoundingClientRect();
-                  if (r.width > 20 && r.bottom > 0 && r.top < window.innerHeight) {
-                    setBookMorph({
-                      mode: 'close',
-                      rect: { top: r.top, left: r.left, width: r.width, height: r.height },
-                      expanded: true,
-                      coverUrl,
-                      coverBg: '#ffffff',
-                      title: doc.title,
-                    });
-                    requestAnimationFrame(() => {
-                      setBookMorph((prev) => (prev ? { ...prev, expanded: false } : null));
-                    });
-                    bookMorphTimerRef.current = window.setTimeout(() => {
-                      setBookMorph(null);
-                      setDashSlideIn(false);
-                    }, 340);
-                    return;
-                  }
-                }
-                bookMorphTimerRef.current = window.setTimeout(() => {
-                  setDashSlideIn(false);
-                }, 280);
-              });
+              bookMorphTimerRef.current = window.setTimeout(() => {
+                setDashSlideIn(false);
+              }, 260);
             }}
           >
             <Icon d="m15 18-6-6 6-6" size={16} />
@@ -7569,43 +7528,24 @@ export default function SmpStudio() {
             await exportDocumentToMultiPagePDF(loaded, `${loaded.title || 'smp-studio'}.pdf`, { hideDraft });
             notify('✓ Đã tải xuống PDF theo từng trang!', 'success');
           }}
-          onOpenNotebook={async (id, meta) => {
+          onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);
             if (!loaded) return;
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             invalidateStrokeCache();
             historyRef.current.clear();
-            if (!reduced && meta?.rect && meta.rect.width > 20) {
-              if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
-              setDashReceding(true);
-              setBookMorph({
-                mode: 'open',
-                rect: {
-                  top: meta.rect.top,
-                  left: meta.rect.left,
-                  width: meta.rect.width,
-                  height: meta.rect.height,
-                },
-                expanded: false,
-                coverUrl: meta.coverUrl,
-                coverBg: meta.coverBg || '#ffffff',
-                title: meta.title || loaded.title,
-              });
-              setDoc(loaded);
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  setBookMorph((prev) => (prev ? { ...prev, expanded: true } : null));
-                });
-              });
-              bookMorphTimerRef.current = window.setTimeout(() => {
-                setShowDashboard(false);
-                setDashReceding(false);
-                setBookMorph(null);
-              }, 370);
-            } else {
-              setDoc(loaded);
+            setDoc(loaded);
+            if (reduced) {
               setShowDashboard(false);
+              return;
             }
+            if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
+            setDashSlideIn(false);
+            setDashReceding(true);
+            bookMorphTimerRef.current = window.setTimeout(() => {
+              setShowDashboard(false);
+              setDashReceding(false);
+            }, 220);
           }}
           onCreateNotebook={async (mode, folder, opts) => {
             const defaultTitle = mode === 'beamer' ? `Bài giảng mới ${notebooks.length + 1}` : `Sổ mới ${notebooks.length + 1}`;
@@ -7815,40 +7755,6 @@ export default function SmpStudio() {
         />
         </div>
       )}
-
-      {bookMorph && (() => {
-        const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
-        const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
-        const sx = Math.max(0.05, bookMorph.rect.width / vw);
-        const sy = Math.max(0.05, bookMorph.rect.height / vh);
-        const collapsedTransform = `translate3d(${bookMorph.rect.left}px, ${bookMorph.rect.top}px, 0) scale(${sx}, ${sy})`;
-        return (
-          <div
-            className={`smp-book-morph ${bookMorph.expanded ? 'is-expanded' : ''}`}
-            style={{
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100dvh',
-              transformOrigin: 'top left',
-              transform: bookMorph.expanded ? 'translate3d(0, 0, 0) scale(1, 1)' : collapsedTransform,
-              borderRadius: bookMorph.expanded ? '0px' : '24px',
-              background: bookMorph.expanded ? (darkUi ? '#0f172a' : '#f1f5f9') : bookMorph.coverBg,
-              opacity: bookMorph.mode === 'close' && !bookMorph.expanded ? 0.08 : 1,
-            }}
-            aria-hidden="true"
-          >
-            {bookMorph.coverUrl && (
-              <img
-                src={bookMorph.coverUrl}
-                alt=""
-                className="smp-book-morph-img"
-                style={{ opacity: bookMorph.expanded ? 0 : 1 }}
-              />
-            )}
-          </div>
-        );
-      })()}
 
       {/* 4. 2-TAB PUBLISHING HUB POPOVER (Tài liệu | Mã nguồn) */}
       {showExportModal && (
