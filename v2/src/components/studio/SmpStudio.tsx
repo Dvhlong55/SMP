@@ -7001,8 +7001,8 @@ export default function SmpStudio() {
                               const blocks: MathBlock[] =
                                 lay.id === 'title'
                                   ? [
-                                      { id: uid('math'), x: 90, y: baseY + 60, width: 760, latex: `\\textbf{${doc.title || 'Bài giảng mới'}}`, fontSize: 28, color: '#009eb3', boxKind: 'theorem' },
-                                      { id: uid('math'), x: 90, y: baseY + 170, width: 420, latex: 'SMP · Olympiad Mathematics', fontSize: 16, color: '#475569' },
+                                      { id: uid('math'), x: 80, y: baseY + 80, width: 760, latex: doc.title || 'Bài giảng mới', fontSize: 30, color: '#009eb3' },
+                                      { id: uid('math'), x: 80, y: baseY + 165, width: 480, latex: 'SMP · Olympiad Mathematics', fontSize: 16, color: '#475569' },
                                     ]
                                   : lay.id === '1col'
                                   ? [
@@ -7326,20 +7326,20 @@ export default function SmpStudio() {
                 const y0 = idx * slideStepY;
                 if (idx === 0) {
                   return [
-                    { id: uid('mb'), x: 80, y: y0 + 130, width: 780, latex: `\\textbf{\\Large ${fresh.title}}`, fontSize: 26, color: accentHex, boxKind: 'theorem' as const },
-                    { id: uid('mb'), x: 80, y: y0 + 260, width: 640, latex: authorLine, fontSize: 16, color: '#475569' },
+                    { id: uid('mb'), x: 80, y: y0 + 145, width: 780, latex: fresh.title, fontSize: 32, color: accentHex },
+                    { id: uid('mb'), x: 80, y: y0 + 230, width: 640, latex: authorLine, fontSize: 16, color: '#475569' },
                   ];
                 }
                 if (idx === 1 && opts.beamerOutline === 'lecture') {
-                  const toc = outlineSlides.slice(1).map((s, k) => `${k + 1}.\\ \\text{${s}}`).join(' \\\\ ');
+                  const toc = outlineSlides.slice(1).map((s, k) => `${k + 1}. ${s}`).join('\n');
                   return [
-                    { id: uid('mb'), x: 64, y: y0 + 44, width: 810, latex: `\\textbf{${secTitle}}`, fontSize: 22, color: accentHex },
-                    { id: uid('mb'), x: 64, y: y0 + 110, width: 810, latex: toc, fontSize: 17, color: '#0f172a', boxKind: 'lemma' as const },
+                    { id: uid('mb'), x: 64, y: y0 + 40, width: 810, latex: secTitle, fontSize: 24, color: accentHex },
+                    { id: uid('mb'), x: 64, y: y0 + 108, width: 810, latex: toc, fontSize: 18, color: '#0f172a' },
                   ];
                 }
                 return [
-                  { id: uid('mb'), x: 64, y: y0 + 44, width: 810, latex: `\\textbf{${idx + 1}. ${secTitle}}`, fontSize: 22, color: accentHex },
-                  { id: uid('mb'), x: 64, y: y0 + 115, width: 810, latex: '', fontSize: 17, color: '#0f172a', boxKind: (idx === 3 ? 'theorem' : 'solution') as const },
+                  { id: uid('mb'), x: 64, y: y0 + 40, width: 810, latex: `${idx + 1}. ${secTitle}`, fontSize: 24, color: accentHex },
+                  { id: uid('mb'), x: 64, y: y0 + 112, width: 810, latex: '', fontSize: 17, color: '#0f172a', boxKind: idx === 3 ? ('theorem' as const) : undefined },
                 ];
               });
             }
