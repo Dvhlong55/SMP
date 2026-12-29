@@ -763,8 +763,10 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               GIẤY NOTE BỔ ĐỀ ({savedLemmas.length})
             </div>
             {savedLemmas.length === 0 ? (
-              <div className="smp-dash-card" style={{ padding: '16px 18px', fontSize: '0.78rem', opacity: 0.72 }}>
-                Khoanh <strong>Lasso</strong> vào hình hoặc công thức → bấm icon <strong>bookmark</strong> để cắt lưu thành giấy note ở đây.
+              <div className="smp-dash-card" style={{ padding: '16px 18px', fontSize: '0.78rem', opacity: 0.78 }}>
+                <p style={{ margin: 0, lineHeight: 1.55 }}>
+                  Khoanh <strong>Lasso</strong> vào hình hoặc công thức → bấm icon <strong>bookmark</strong> để cắt lưu thành giấy note ở đây.
+                </p>
               </div>
             ) : (
               <div className="smp-dash-grid">

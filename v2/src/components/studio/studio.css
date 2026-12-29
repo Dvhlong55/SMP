@@ -2676,3 +2676,62 @@ html.dark-mode .studio-pen-slider,
 body.dark-mode .studio-pen-slider {
   background: rgba(255, 255, 255, 0.22);
 }
+
+/* ── Unified SMP Studio Surface Tokens (v558) ── */
+:root {
+  --studio-surface: rgba(255, 255, 255, 0.96);
+  --studio-field: #f1f3f6;
+  --studio-text: #0f172a;
+  --studio-muted: #64748b;
+  --studio-line: rgba(15, 23, 42, 0.1);
+}
+html.dark-mode,
+body.dark-mode {
+  --studio-surface: rgba(30, 41, 59, 0.96);
+  --studio-field: #273449;
+  --studio-text: #f1f5f9;
+  --studio-muted: #94a3b8;
+  --studio-line: rgba(255, 255, 255, 0.12);
+}
+.studio-popover,
+.studio-settings-popover,
+.studio-di-flyout,
+.studio-pen-card {
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+  border: 1px solid var(--studio-line) !important;
+}
+.studio-popover button,
+.studio-settings-popover button,
+.studio-popover input,
+.studio-settings-popover input,
+.studio-set-row span {
+  color: var(--studio-text);
+}
+html.dark-mode .studio-popover [style*="background: #f8fafc"],
+html.dark-mode .studio-popover [style*="background: rgb(248, 250, 252)"],
+html.dark-mode .studio-popover [style*="background: #fff"],
+html.dark-mode .studio-popover [style*="background: rgb(255, 255, 255)"],
+body.dark-mode .studio-popover [style*="background: #fff"],
+body.dark-mode .studio-popover [style*="background: rgb(255, 255, 255)"] {
+  background: var(--studio-field) !important;
+  color: var(--studio-text) !important;
+  border-color: var(--studio-line) !important;
+}
+.studio-pen-flyout-stack {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.studio-topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid var(--studio-line) !important;
+}
+html.dark-mode .studio-topbar,
+body.dark-mode .studio-topbar {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-bottom-color: var(--studio-line) !important;
+}
+.smp-studio-shell .studio-divider {
+  width: 1px !important;
+  height: 18px !important;
+  background: var(--studio-line) !important;
+}

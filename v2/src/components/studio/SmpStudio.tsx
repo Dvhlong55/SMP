@@ -6487,27 +6487,17 @@ export default function SmpStudio() {
                                       : 'none',
                                   }}
                                 >
-                                  <input
-                                    type="color"
-                                    value={/^#[0-9a-f]{6}$/i.test(pen.color) ? pen.color : '#009eb3'}
-                                    onChange={(e) => addCustomColor(e.target.value)}
-                                    style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer', border: 'none', padding: 0 }}
-                                  />
-                                </label>
-                              </div>
+                                <input
+                                  type="color"
+                                  value={/^#[0-9a-f]{6}$/i.test(pen.color) ? pen.color : '#009eb3'}
+                                  onChange={(e) => addCustomColor(e.target.value)}
+                                  style={{ position: 'absolute', inset: 0, opacity: 0, width: '100%', height: '100%', cursor: 'pointer', border: 'none', padding: 0 }}
+                                />
+                              </label>
                             </div>
-
-                            {pens.length < 6 && (
-                              <button
-                                type="button"
-                                className="studio-pen-add-pill"
-                                onClick={duplicateActivePen}
-                              >
-                                + Thêm bút
-                              </button>
-                            )}
                           </div>
-                        )}
+                        </div>
+                      )}
                       </div>
                     );
                   })}
@@ -6877,7 +6867,7 @@ export default function SmpStudio() {
                   <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
                     <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>Chế độ Tẩy</div>
                     {([
-                      { m: 'stroke', label: 'Quét nguyên đối tượng', icon: 'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7' },
+                      { m: 'stroke', label: 'Xóa cả nét', icon: 'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7' },
                       { m: 'pixel', label: 'Tẩy chính xác', icon: 'M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0' },
                     ] as const).map((it) => (
                       <button
