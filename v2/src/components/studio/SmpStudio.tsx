@@ -1740,9 +1740,10 @@ export default function SmpStudio() {
 
     // Layer 0: Paper Grid / Ruled / Dot / Oxy
     const step = 32;
+    const hasPage1Cover = doc.pageMode !== 'infinite' && !!doc.pages?.[0]?.bgImageDataUrl;
     const minX = doc.pageMode === 'infinite' ? Math.floor(-camera.x / camera.zoom / step) * step - step : 0;
     const maxX = doc.pageMode === 'infinite' ? Math.ceil((w - camera.x) / camera.zoom / step) * step + step : sheetW;
-    const minY = doc.pageMode === 'infinite' ? Math.floor(-camera.y / camera.zoom / step) * step - step : 0;
+    const minY = doc.pageMode === 'infinite' ? Math.floor(-camera.y / camera.zoom / step) * step - step : (hasPage1Cover ? sheetH : 0);
     const maxY = doc.pageMode === 'infinite' ? Math.ceil((h - camera.y) / camera.zoom / step) * step + step : totalH;
 
     if (doc.paperStyle === 'dot') {
@@ -7385,14 +7386,29 @@ export default function SmpStudio() {
             if (mode === 'a4' && opts?.coverColor) {
               const bgHex = opts.coverColor;
               const isLight = ['#f1f5f9', '#f8fafc', '#ffffff'].includes(bgHex.toLowerCase());
-              const spineHex = isLight ? '#e2e8f0' : 'rgba(15,23,42,0.28)';
+              const spineHex = isLight ? '#e2e8f0' : 'rgba(15,23,42,0.34)';
               const textHex = isLight ? '#009eb3' : '#ffffff';
-              const safeTitle = (fresh.title || 'Sổ mới')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-              const coverSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1188" viewBox="0 0 840 1188"><rect width="840" height="1188" fill="${bgHex}"/><rect x="0" y="0" width="76" height="1188" fill="${spineHex}"/><line x1="76" y1="0" x2="76" y2="1188" stroke="rgba(15,23,42,0.12)" stroke-width="2"/><text x="136" y="210" font-family="JetBrains Mono, monospace" font-size="44" font-weight="700" fill="${textHex}">${safeTitle}</text></svg>`;
-              const coverDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(coverSvg)}`;
+              const off = document.createElement('canvas');
+              off.width = 840;
+              off.height = 1188;
+              const octx = off.getContext('2d');
+              let coverDataUrl = '';
+              if (octx) {
+                octx.fillStyle = bgHex;
+                octx.fillRect(0, 0, 840, 1188);
+                octx.fillStyle = spineHex;
+                octx.fillRect(0, 0, 76, 1188);
+                octx.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.14)';
+                octx.lineWidth = 2;
+                octx.beginPath();
+                octx.moveTo(76, 0);
+                octx.lineTo(76, 1188);
+                octx.stroke();
+                octx.fillStyle = textHex;
+                octx.font = '700 46px "JetBrains Mono", monospace';
+                octx.fillText(fresh.title || 'Sổ mới', 132, 220, 640);
+                coverDataUrl = off.toDataURL('image/png');
+              }
               fresh.pages = [
                 { id: uid('pg_cover'), label: 'Trang bìa', bgImageDataUrl: coverDataUrl },
                 { id: uid('pg_1'), label: 'Trang 2' },
