@@ -98,8 +98,9 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-point': 'Chạm để đặt điểm tự do A, B, C...',
   'geo-segment': 'Chọn 2 điểm để dựng đoạn thẳng',
   'geo-line': 'Chọn 2 điểm để dựng đường thẳng',
+  'geo-ray': 'Chọn gốc tia và 1 điểm định hướng',
   'geo-circle': 'Chọn tâm, rồi chọn 1 điểm trên đường tròn',
-  'geo-midpoint': 'Chọn 2 điểm để dựng trung điểm',
+  'geo-midpoint': 'Chọn 2 điểm, 1 đoạn thẳng (trung điểm), hoặc 1 đường tròn (tâm)',
   'geo-perp': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường vuông góc',
   'geo-parallel': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường song song',
   'geo-bisector': 'Chọn 2 điểm để dựng đường trung trực',
@@ -1865,7 +1866,7 @@ export default function SmpStudio() {
             ctx.beginPath();
             ctx.arc((a.x + hover.x) / 2, (a.y + hover.y) / 2, 4 / camera.zoom, 0, Math.PI * 2);
             ctx.fill();
-          } else if (tool === 'geo-line') {
+          } else if (tool === 'geo-line' || tool === 'geo-ray') {
             const dx = hover.x - a.x;
             const dy = hover.y - a.y;
             const len = Math.hypot(dx, dy);
@@ -1874,8 +1875,13 @@ export default function SmpStudio() {
               const uy = dy / len;
               const span = 1200;
               ctx.beginPath();
-              ctx.moveTo(a.x - ux * span, a.y - uy * span);
-              ctx.lineTo(a.x + ux * span, a.y + uy * span);
+              if (tool === 'geo-ray') {
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(a.x + ux * span, a.y + uy * span);
+              } else {
+                ctx.moveTo(a.x - ux * span, a.y - uy * span);
+                ctx.lineTo(a.x + ux * span, a.y + uy * span);
+              }
               ctx.stroke();
             }
           } else if (tool === 'geo-circumcircle' && pendingPts.length === 2) {
@@ -2120,8 +2126,32 @@ export default function SmpStudio() {
         return { ptId: newPt.id, newObj: newPt };
       };
 
-      // Two-point tools: segment, line, circle, midpoint, perpBisector
-      if (['geo-segment', 'geo-line', 'geo-circle', 'geo-midpoint', 'geo-bisector'].includes(geoTool)) {
+      // Midpoint / Center shortcut: click directly on a segment → midpoint, or on a circle → center!
+      if (geoTool === 'geo-midpoint' && geoPendingIds.length === 0 && !hitPtId && hitCurveId) {
+        const rawCurve = doc.geoObjects.find((o) => o.id === hitCurveId);
+        const evCurve = evaluatedGeo.get(hitCurveId);
+        if (rawCurve && rawCurve.kind === 'segment') {
+          const lbl = nextPointLabel(doc.geoObjects);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('mid'), kind: 'midpoint', aId: rawCurve.aId, bId: rawCurve.bId, label: lbl }],
+          }));
+          notify(`Đã dựng trung điểm ${lbl}`, 'success');
+          return;
+        }
+        if (evCurve && evCurve.kind === 'circle') {
+          const lbl = nextPointLabel(doc.geoObjects);
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('ctr'), kind: 'circleCenter', circleId: hitCurveId, label: lbl }],
+          }));
+          notify(`Đã lấy tâm đường tròn ${lbl}`, 'success');
+          return;
+        }
+      }
+
+      // Two-point tools: segment, line, ray, circle, midpoint, perpBisector
+      if (['geo-segment', 'geo-line', 'geo-ray', 'geo-circle', 'geo-midpoint', 'geo-bisector'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (geoPendingIds.length === 0) {
           if (newObj) {
@@ -2135,6 +2165,7 @@ export default function SmpStudio() {
           let created: GeoObject;
           if (geoTool === 'geo-segment') created = { id: uid('seg'), kind: 'segment', aId, bId: ptId };
           else if (geoTool === 'geo-line') created = { id: uid('ln'), kind: 'line', aId, bId: ptId };
+          else if (geoTool === 'geo-ray') created = { id: uid('ray'), kind: 'ray', aId, bId: ptId };
           else if (geoTool === 'geo-circle') created = { id: uid('cir'), kind: 'circleCenterPoint', centerId: aId, throughId: ptId };
           else if (geoTool === 'geo-bisector') created = { id: uid('pb'), kind: 'perpBisector', aId, bId: ptId, dashed: false };
           else created = { id: uid('mid'), kind: 'midpoint', aId, bId: ptId, label: nextLbl };
@@ -4001,8 +4032,9 @@ export default function SmpStudio() {
                   label: 'Đường thẳng',
                   icon: 'M4 20 20 4',
                   items: [
-                    ['geo-segment', 'Đoạn thẳng', 'M4 20 20 4'],
-                    ['geo-line', 'Đường thẳng', 'M2 22 22 2'],
+                    ['geo-segment', 'Đoạn thẳng', 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
+                    ['geo-line', 'Đường thẳng', 'M2 22L22 2M8.5 15.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 8.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0'],
+                    ['geo-ray', 'Tia', 'M5 19L22 2M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13.5 10.5m-1.7 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0'],
                     ['geo-perp', 'Vuông góc', 'M12 3v18M4 18h16M12 14h4v4'],
                     ['geo-parallel', 'Song song', 'M4 17 18 3M6 21 20 7'],
                     ['geo-bisector', 'Trung trực', 'M4 18h16M12 3v15'],
@@ -6213,8 +6245,9 @@ export default function SmpStudio() {
                       title: 'Đường thẳng',
                       icon: 'M4 20 20 4',
                       items: [
-                        { t: 'geo-segment', label: 'Đoạn thẳng', icon: 'M4 20 20 4' },
-                        { t: 'geo-line', label: 'Đường thẳng', icon: 'M2 22 22 2' },
+                        { t: 'geo-segment', label: 'Đoạn thẳng', icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-line', label: 'Đường thẳng', icon: 'M2 22L22 2M8.5 15.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 8.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                        { t: 'geo-ray', label: 'Tia', icon: 'M5 19L22 2M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13.5 10.5m-1.7 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0' },
                         { t: 'geo-perp', label: 'Vuông góc', icon: 'M12 3v18M4 18h16M12 14h4v4' },
                         { t: 'geo-parallel', label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
                         { t: 'geo-bisector', label: 'Trung trực', icon: 'M4 18h16M12 3v15' },

@@ -7,6 +7,7 @@ import type { GeoObject, Point2D } from './types';
 export type EvaluatedGeo =
   | { kind: 'point'; x: number; y: number; label: string; isFree: boolean; color: string }
   | { kind: 'segment'; a: Point2D; b: Point2D; dashed: boolean; color: string; tickMarks?: 0 | 1 | 2 | 3; parallelArrow?: boolean }
+  | { kind: 'ray'; a: Point2D; dx: number; dy: number; dashed: boolean; color: string }
   | {
       kind: 'line';
       p: Point2D;
@@ -37,6 +38,7 @@ function getLine(map: Map<string, EvaluatedGeo>, id: string): { p: Point2D; dx: 
   const item = map.get(id);
   if (!item) return null;
   if (item.kind === 'line') return { p: item.p, dx: item.dx, dy: item.dy };
+  if (item.kind === 'ray') return { p: item.a, dx: item.dx, dy: item.dy };
   if (item.kind === 'segment') {
     const u = norm(item.b.x - item.a.x, item.b.y - item.a.y);
     if (!u) return null;
@@ -189,6 +191,21 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'circleCenter': {
+        const c = map.get(obj.circleId);
+        if (c && c.kind === 'circle') {
+          map.set(obj.id, {
+            kind: 'point',
+            x: c.cx,
+            y: c.cy,
+            label: obj.label,
+            isFree: false,
+            color,
+          });
+        }
+        break;
+      }
+
       case 'specialPoint': {
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);
@@ -248,6 +265,16 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         if (a && b) {
           const u = norm(b.x - a.x, b.y - a.y);
           if (u) map.set(obj.id, { kind: 'line', p: a, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'ray': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          const u = norm(b.x - a.x, b.y - a.y);
+          if (u) map.set(obj.id, { kind: 'ray', a, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
         }
         break;
       }
@@ -485,6 +512,16 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
     } else if (geo.kind === 'line') {
       const d = Math.abs((pt.x - geo.p.x) * -geo.dy + (pt.y - geo.p.y) * geo.dx);
       if (d <= radius) return id;
+    } else if (geo.kind === 'ray') {
+      const proj = (pt.x - geo.a.x) * geo.dx + (pt.y - geo.a.y) * geo.dy;
+      const t = Math.max(0, proj);
+      const d = Math.hypot(pt.x - (geo.a.x + t * geo.dx), pt.y - (geo.a.y + t * geo.dy));
+      if (d <= radius) return id;
+    } else if (geo.kind === 'ray') {
+      ctx.beginPath();
+      ctx.moveTo(geo.a.x, geo.a.y);
+      ctx.lineTo(geo.a.x + geo.dx * EXTENT, geo.a.y + geo.dy * EXTENT);
+      ctx.stroke();
     } else if (geo.kind === 'circle') {
       const d = Math.abs(Math.hypot(pt.x - geo.cx, pt.y - geo.cy) - geo.r);
       if (d <= radius) return id;
@@ -612,6 +649,11 @@ export function renderGeoScene(
         ctx.lineTo(geo.foot.x + ux * dir * s, geo.foot.y + uy * dir * s);
         ctx.stroke();
       }
+    } else if (geo.kind === 'ray') {
+      ctx.beginPath();
+      ctx.moveTo(geo.a.x, geo.a.y);
+      ctx.lineTo(geo.a.x + geo.dx * EXTENT, geo.a.y + geo.dy * EXTENT);
+      ctx.stroke();
     } else if (geo.kind === 'circle') {
       ctx.beginPath();
       ctx.arc(geo.cx, geo.cy, geo.r, 0, Math.PI * 2);
