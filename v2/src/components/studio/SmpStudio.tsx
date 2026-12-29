@@ -156,6 +156,62 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-measure-angle': 3,
 };
 
+function renderBeamerChromePng(
+  themeId: string,
+  isTitleSlide: boolean
+): string {
+  const theme = BEAMER_THEMES.find((t) => t.id === themeId) || BEAMER_THEMES[4];
+  const slideW = 1120;
+  const slideH = 630;
+  const cv = document.createElement('canvas');
+  cv.width = slideW;
+  cv.height = slideH;
+  const c = cv.getContext('2d');
+  if (!c) return '';
+  c.fillStyle = '#ffffff';
+  c.fillRect(0, 0, slideW, slideH);
+
+  if (isTitleSlide) {
+    c.fillStyle = theme.bar;
+    c.fillRect(0, 0, slideW, 20);
+    const bx = 76;
+    const by = 128;
+    const bw = slideW - 152;
+    const bh = 152;
+    const r = 16;
+    c.fillStyle = theme.accent;
+    c.beginPath();
+    c.moveTo(bx + r, by);
+    c.lineTo(bx + bw - r, by);
+    c.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+    c.lineTo(bx + bw, by + bh - r);
+    c.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+    c.lineTo(bx + r, by + bh);
+    c.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+    c.lineTo(bx, by + r);
+    c.quadraticCurveTo(bx, by, bx + r, by);
+    c.closePath();
+    c.fill();
+  } else {
+    c.fillStyle = theme.bar;
+    c.fillRect(0, 0, slideW, 14);
+    c.fillStyle = theme.accent;
+    c.fillRect(0, 14, slideW, 66);
+  }
+
+  // Subtle bottom footer chrome (text is placed as editable mathBlock on top)
+  c.fillStyle = '#f8fafc';
+  c.fillRect(0, slideH - 34, slideW, 34);
+  c.strokeStyle = 'rgba(15,23,42,0.08)';
+  c.lineWidth = 1;
+  c.beginPath();
+  c.moveTo(0, slideH - 34);
+  c.lineTo(slideW, slideH - 34);
+  c.stroke();
+
+  return cv.toDataURL('image/png');
+}
+
 function uid(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 }
@@ -4272,12 +4328,29 @@ export default function SmpStudio() {
                 id: uid('pg'), bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [],
               }];
               // Estimate current visible page index from camera.y
-              const stepH = (sheetH || 1188) + 28;
+              const stepH = sheetH || 1188;
               const curIdx = Math.max(0, Math.min(curPages.length - 1, Math.round((-camera.y / camera.zoom) / stepH)));
-              const newPage = { id: uid('pg'), bgImageDataUrl: undefined, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] };
+              const isBeamer = doc.pageMode === 'beamer';
+              const newPageBg = isBeamer ? renderBeamerChromePng(beamerThemeId, false) : undefined;
+              const newPage = {
+                id: uid('pg'),
+                label: isBeamer ? `Slide ${curIdx + 2}` : undefined,
+                bgImageDataUrl: newPageBg,
+                strokes: [],
+                diagrams: [],
+                geoObjects: [],
+                mathBlocks: [],
+              };
               curPages.splice(curIdx + 1, 0, newPage);
               // Shift all ink, geometry, diagrams & math blocks below the insertion line down by +stepH!
               const cutoffY = (curIdx + 1) * stepH;
+              const newSlideBlocks: MathBlock[] = isBeamer
+                ? [
+                    { id: uid('mb_hdr'), x: 40, y: cutoffY + 22, width: 960, latex: `Tiêu đề slide ${curIdx + 2}`, fontSize: 24, color: '#ffffff' },
+                    { id: uid('mb_body'), x: 60, y: cutoffY + 114, width: 980, latex: '', fontSize: 19, color: '#0f172a', boxKind: 'theorem' },
+                    { id: uid('mb_ftr'), x: 28, y: cutoffY + stepH - 28, width: 1040, latex: `${doc.title || 'Bài giảng'} · Slide ${curIdx + 2}`, fontSize: 12, color: '#64748b' },
+                  ]
+                : [];
               commitScene((prev) => ({
                 ...prev,
                 pages: curPages,
@@ -4301,8 +4374,12 @@ export default function SmpStudio() {
                 geoObjects: prev.geoObjects.map((o) =>
                   o.kind === 'freePoint' && o.y >= cutoffY ? { ...o, y: o.y + stepH } : o
                 ),
-                mathBlocks: prev.mathBlocks.map((m) => (m.y >= cutoffY ? { ...m, y: m.y + stepH } : m)),
+                mathBlocks: [
+                  ...prev.mathBlocks.map((m) => (m.y >= cutoffY ? { ...m, y: m.y + stepH } : m)),
+                  ...newSlideBlocks,
+                ],
               }));
+              if (newSlideBlocks[0]) setSelectedMathId(newSlideBlocks[0].id);
               invalidateStrokeCache();
               notify(`Đã chèn Trang ${curIdx + 2} ngay bên dưới Trang ${curIdx + 1}`, 'success');
             }}
@@ -7468,118 +7545,57 @@ export default function SmpStudio() {
                   : outlineId === 'solutions'
                   ? ['Trang bìa', 'Đề bài', 'Phân tích ý tưởng', 'Lời giải chi tiết', 'Mở rộng']
                   : ['Trang bìa', 'Đặt vấn đề', 'Kết quả chính', 'Chứng minh', 'Kết luận'];
-              const theme = BEAMER_THEMES.find((t) => t.id === (opts?.beamerTheme || 'smp')) || BEAMER_THEMES[4];
+              const tId = opts?.beamerTheme || 'smp';
               const authorText = opts?.beamerAuthor?.trim() || 'SMP Author';
               const orgText = opts?.beamerOrg?.trim() || 'SMP';
               const dateText = opts?.beamerDate?.trim() || new Date().toLocaleDateString('vi-VN');
-              const slideW = 1120;
               const slideH = 630;
               const totalSlides = outlineSlides.length;
 
-              const renderBeamerSlidePng = (idx: number, secTitle: string): string => {
-                const cv = document.createElement('canvas');
-                cv.width = slideW;
-                cv.height = slideH;
-                const c = cv.getContext('2d');
-                if (!c) return '';
-                c.fillStyle = '#ffffff';
-                c.fillRect(0, 0, slideW, slideH);
-
-                if (idx === 0) {
-                  // Top dark theme bar
-                  c.fillStyle = theme.bar;
-                  c.fillRect(0, 0, slideW, 20);
-                  // Rounded Beamer title banner
-                  const bx = 76;
-                  const by = 128;
-                  const bw = slideW - 152;
-                  const bh = 152;
-                  const r = 16;
-                  c.fillStyle = theme.accent;
-                  c.beginPath();
-                  c.moveTo(bx + r, by);
-                  c.lineTo(bx + bw - r, by);
-                  c.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
-                  c.lineTo(bx + bw, by + bh - r);
-                  c.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
-                  c.lineTo(bx + r, by + bh);
-                  c.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
-                  c.lineTo(bx, by + r);
-                  c.quadraticCurveTo(bx, by, bx + r, by);
-                  c.closePath();
-                  c.fill();
-                  // Title text inside banner
-                  c.fillStyle = theme.barText;
-                  c.font = '700 44px Georgia, "Times New Roman", serif';
-                  c.fillText(fresh.title || 'Bài giảng mới', bx + 38, by + 90, bw - 76);
-                  // Author / Org / Date block
-                  c.fillStyle = '#0f172a';
-                  c.font = '700 24px "JetBrains Mono", monospace';
-                  c.fillText(authorText, bx + 8, by + bh + 72);
-                  c.fillStyle = '#475569';
-                  c.font = '500 20px "JetBrains Mono", monospace';
-                  c.fillText(orgText, bx + 8, by + bh + 108);
-                  c.fillStyle = '#64748b';
-                  c.font = '500 18px "JetBrains Mono", monospace';
-                  c.fillText(dateText, bx + 8, by + bh + 142);
-                } else {
-                  // Top dark stripe + full-width Beamer frame title header bar
-                  c.fillStyle = theme.bar;
-                  c.fillRect(0, 0, slideW, 14);
-                  c.fillStyle = theme.accent;
-                  c.fillRect(0, 14, slideW, 66);
-                  c.fillStyle = theme.barText;
-                  c.font = '700 28px Georgia, "Times New Roman", serif';
-                  c.fillText(`${idx}. ${secTitle}`, 44, 57, slideW - 88);
-                }
-
-                // Bottom Beamer footer strip
-                c.fillStyle = '#f8fafc';
-                c.fillRect(0, slideH - 32, slideW, 32);
-                c.strokeStyle = 'rgba(15,23,42,0.08)';
-                c.lineWidth = 1;
-                c.beginPath();
-                c.moveTo(0, slideH - 32);
-                c.lineTo(slideW, slideH - 32);
-                c.stroke();
-                c.fillStyle = '#64748b';
-                c.font = '600 13px "JetBrains Mono", monospace';
-                c.fillText(`${authorText} · ${orgText}`, 28, slideH - 12);
-                c.textAlign = 'center';
-                c.fillText(fresh.title || 'Bài giảng mới', slideW / 2, slideH - 12);
-                c.textAlign = 'right';
-                c.fillStyle = theme.accent;
-                c.fillText(`${idx + 1} / ${totalSlides}`, slideW - 28, slideH - 12);
-                c.textAlign = 'left';
-
-                return cv.toDataURL('image/png');
-              };
+              const titleBg = renderBeamerChromePng(tId, true);
+              const contentBg = renderBeamerChromePng(tId, false);
 
               fresh.pages = outlineSlides.map((label, i) => ({
                 id: uid(`slide_${i}`),
                 label: `${i + 1}. ${label}`,
-                bgImageDataUrl: renderBeamerSlidePng(i, label),
+                bgImageDataUrl: i === 0 ? titleBg : contentBg,
               }));
               fresh.activePageIndex = 0;
 
-              // Save Slide 1 real PNG for Dashboard cover
-              if (fresh.pages[0]?.bgImageDataUrl) {
-                try {
-                  const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
-                  const mapT = rawT ? JSON.parse(rawT) : {};
-                  mapT[fresh.id] = { imgDataUrl: fresh.pages[0].bgImageDataUrl, paperStyle: 'blank', pageMode: 'beamer' };
-                  localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
-                } catch {}
-              }
-
-              // Populate editable starter mathBlocks cleanly inside content area of Slide 2..N
+              // ALL text (Title, Author/Org/Date, Frame Headers, Body & Footer) are 100% editable LaTeX mathBlocks!
               fresh.mathBlocks = outlineSlides.flatMap((secTitle, idx) => {
-                if (idx === 0) return [];
                 const y0 = idx * slideH;
+                const footerBlock: MathBlock = {
+                  id: uid('mb_ftr'),
+                  x: 28,
+                  y: y0 + slideH - 28,
+                  width: 1040,
+                  latex: `${authorText} · ${orgText}   —   ${fresh.title || 'Bài giảng mới'}   (${idx + 1}/${totalSlides})`,
+                  fontSize: 12,
+                  color: '#64748b',
+                };
+                if (idx === 0) {
+                  return [
+                    { id: uid('mb_title'), x: 108, y: y0 + 174, width: 890, latex: fresh.title || 'Bài giảng mới', fontSize: 36, color: '#ffffff' },
+                    { id: uid('mb_meta'), x: 84, y: y0 + 324, width: 680, latex: `${authorText}\n${orgText}\n${dateText}`, fontSize: 18, color: '#1e293b' },
+                    footerBlock,
+                  ];
+                }
+                const headerBlock: MathBlock = {
+                  id: uid('mb_hdr'),
+                  x: 40,
+                  y: y0 + 22,
+                  width: 980,
+                  latex: `${idx}. ${secTitle}`,
+                  fontSize: 24,
+                  color: '#ffffff',
+                };
                 if (idx === 1 && outlineId === 'lecture') {
                   const toc = outlineSlides.slice(1).map((s, k) => `${k + 1}. ${s}`).join('\n');
                   return [
-                    { id: uid('mb'), x: 60, y: y0 + 116, width: 980, latex: toc, fontSize: 20, color: '#0f172a' },
+                    headerBlock,
+                    { id: uid('mb_toc'), x: 60, y: y0 + 114, width: 980, latex: toc, fontSize: 20, color: '#0f172a' },
+                    footerBlock,
                   ];
                 }
                 const boxKind =
@@ -7591,8 +7607,22 @@ export default function SmpStudio() {
                     ? ('solution' as const)
                     : ('lemma' as const);
                 return [
-                  { id: uid('mb'), x: 60, y: y0 + 114, width: 980, latex: '', fontSize: 19, color: '#0f172a', boxKind },
+                  headerBlock,
+                  { id: uid('mb_body'), x: 60, y: y0 + 114, width: 980, latex: '', fontSize: 19, color: '#0f172a', boxKind },
+                  footerBlock,
                 ];
+              });
+
+              // Generate real Slide 1 thumbnail (chrome + editable title/author) for Dashboard cover
+              renderPageThumbnails(fresh, { thumbWidth: 280 }).then((urls) => {
+                if (urls[0]) {
+                  try {
+                    const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+                    const mapT = rawT ? JSON.parse(rawT) : {};
+                    mapT[fresh.id] = { imgDataUrl: urls[0], paperStyle: 'blank', pageMode: 'beamer' };
+                    localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+                  } catch {}
+                }
               });
             }
             if (mode === 'a4' && opts?.coverColor) {
