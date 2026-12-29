@@ -358,8 +358,8 @@ export async function renderPageThumbnails(
   opts?: { hideDraft?: boolean; thumbWidth?: number }
 ): Promise<string[]> {
   const isBeamer = doc.pageMode === 'beamer';
-  const sheetW = isBeamer ? 1120 : 840;
-  const sheetH = isBeamer ? 630 : 1188;
+  const sheetW = doc.customSheetW || (isBeamer ? 1120 : 840);
+  const sheetH = doc.customSheetH || (isBeamer ? 630 : 1188);
   const thumbW = opts?.thumbWidth || (isBeamer ? 260 : 200);
   const scale = thumbW / sheetW;
   const thumbH = Math.round(sheetH * scale);
@@ -383,7 +383,12 @@ export async function renderPageThumbnails(
     const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
     if (pageBg) {
       const img = await loadImageAsync(pageBg);
-      if (img) ctx.drawImage(img, 0, 0, sheetW, sheetH);
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        const ir = Math.min(sheetW / img.naturalWidth, sheetH / img.naturalHeight);
+        const dw = img.naturalWidth * ir;
+        const dh = img.naturalHeight * ir;
+        ctx.drawImage(img, (sheetW - dw) / 2, (sheetH - dh) / 2, dw, dh);
+      }
     } else {
       drawPaperPatternForExport(ctx, doc.paperStyle, sheetW, sheetH);
     }
@@ -437,8 +442,11 @@ export async function exportDocumentToMultiPagePDF(
   opts?: { hideDraft?: boolean }
 ) {
   const isBeamer = doc.pageMode === 'beamer';
-  const sheetW = isBeamer ? 1120 : 840;
-  const sheetH = isBeamer ? 630 : 1188;
+  const hasCustom = !!(doc.customSheetW && doc.customSheetH);
+  const sheetW = doc.customSheetW || (isBeamer ? 1120 : 840);
+  const sheetH = doc.customSheetH || (isBeamer ? 630 : 1188);
+  const orient = sheetW > sheetH ? 'landscape' : 'portrait';
+  const pdfFormat: 'a4' | [number, number] = isBeamer || hasCustom ? [sheetW, sheetH] : 'a4';
   const scale = 2;
   const totalPages = Math.max(1, doc.pages?.length || 1);
   const hideDraft = !!opts?.hideDraft;
@@ -463,9 +471,9 @@ export async function exportDocumentToMultiPagePDF(
   const exportPageCount = lastNonEmpty + 1;
 
   const pdf = new jsPDF({
-    orientation: isBeamer ? 'landscape' : 'portrait',
+    orientation: orient,
     unit: 'pt',
-    format: isBeamer ? [sheetW, sheetH] : 'a4',
+    format: pdfFormat,
   });
   const pdfW = pdf.internal.pageSize.getWidth();
   const pdfH = pdf.internal.pageSize.getHeight();
@@ -477,7 +485,7 @@ export async function exportDocumentToMultiPagePDF(
   if (!ctx) return;
 
   for (let pi = 0; pi < exportPageCount; pi++) {
-    if (pi > 0) pdf.addPage(isBeamer ? [sheetW, sheetH] : 'a4', isBeamer ? 'landscape' : 'portrait');
+    if (pi > 0) pdf.addPage(pdfFormat, orient);
     ctx.save();
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.fillStyle = '#ffffff';
@@ -486,7 +494,12 @@ export async function exportDocumentToMultiPagePDF(
     const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
     if (pageBg) {
       const img = await loadImageAsync(pageBg);
-      if (img) ctx.drawImage(img, 0, 0, sheetW, sheetH);
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        const ir = Math.min(sheetW / img.naturalWidth, sheetH / img.naturalHeight);
+        const dw = img.naturalWidth * ir;
+        const dh = img.naturalHeight * ir;
+        ctx.drawImage(img, (sheetW - dw) / 2, (sheetH - dh) / 2, dw, dh);
+      }
     } else {
       drawPaperPatternForExport(ctx, doc.paperStyle, sheetW, sheetH);
     }

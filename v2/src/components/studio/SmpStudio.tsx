@@ -1624,10 +1624,12 @@ export default function SmpStudio() {
 
   // ── Paper Bounds, Centering & Viewport Clamping ──
   const getSheetSize = useCallback((mode: PageMode): { w: number; h: number } => {
+    if (mode === 'infinite') return { w: 0, h: 0 };
+    if (doc.customSheetW && doc.customSheetH) return { w: doc.customSheetW, h: doc.customSheetH };
     if (mode === 'a4') return { w: 840, h: 1188 };
     if (mode === 'beamer') return { w: 1120, h: 630 };
     return { w: 0, h: 0 };
-  }, []);
+  }, [doc.customSheetW, doc.customSheetH]);
 
   const deletePageAt = useCallback(
     (idx: number) => {
@@ -1836,7 +1838,13 @@ export default function SmpStudio() {
             pageImgCacheRef.current.set(pageBg, im);
           }
           if (im.complete && im.naturalWidth > 0) {
-            ctx.drawImage(im, 0, py, sheetW, sheetH);
+            // Preserve original aspect ratio (contain, never stretch/squash non-A4 pages)
+            const ir = Math.min(sheetW / im.naturalWidth, sheetH / im.naturalHeight);
+            const dw = im.naturalWidth * ir;
+            const dh = im.naturalHeight * ir;
+            const dx = (sheetW - dw) / 2;
+            const dy = py + (sheetH - dh) / 2;
+            ctx.drawImage(im, dx, dy, dw, dh);
           }
         }
         if (pi > 0) {
@@ -4140,9 +4148,15 @@ export default function SmpStudio() {
       const pdf = await pdfjs.getDocument({ data: buf }).promise;
       const baseName = file.name.replace(/\.pdf$/i, '') || 'PDF';
       const pdfPages: import('./types').StudioPage[] = [];
+      let firstW = 0;
+      let firstH = 0;
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const vp = page.getViewport({ scale: 1.5 });
+        if (i === 1) {
+          firstW = vp.width;
+          firstH = vp.height;
+        }
         const cv = document.createElement('canvas');
         cv.width = vp.width;
         cv.height = vp.height;
@@ -4167,6 +4181,14 @@ export default function SmpStudio() {
       nbDoc.pages = pdfPages;
       nbDoc.activePageIndex = 0;
       nbDoc.bgImageDataUrl = pdfPages[0].bgImageDataUrl;
+      if (firstW > 0 && firstH > 0) {
+        const isLandscape = firstW > firstH;
+        const normW = isLandscape ? 1120 : 840;
+        const normH = Math.max(240, Math.round(normW * (firstH / firstW)));
+        nbDoc.pageMode = isLandscape ? 'beamer' : 'a4';
+        nbDoc.customSheetW = normW;
+        nbDoc.customSheetH = normH;
+      }
       await saveDocument(nbDoc);
       setNotebooks(await listDocuments());
       invalidateStrokeCache();

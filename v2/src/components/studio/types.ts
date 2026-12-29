@@ -212,6 +212,8 @@ export interface StudioDocument {
   mathBlocks: MathBlock[];
   pages?: StudioPage[];
   activePageIndex?: number;
+  customSheetW?: number;
+  customSheetH?: number;
 }
 
 export interface SceneSnapshot {
