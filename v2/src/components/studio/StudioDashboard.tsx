@@ -10,7 +10,7 @@ interface StudioDashboardProps {
   notebooks: StudioMeta[];
   trashCount: number;
   folders: string[];
-  onOpenNotebook: (id: string) => void;
+  onOpenNotebook: (id: string, meta?: { rect?: DOMRect; coverUrl?: string; coverBg?: string; title?: string }) => void;
   onCreateNotebook: (mode: PageMode, folder?: string, opts?: CreateNotebookOptions) => void;
   onImportPdf: () => void;
   onDeleteNotebook: (id: string) => void;
@@ -877,13 +877,22 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
             return (
               <div
                 key={nb.id}
+                data-nb-id={nb.id}
                 className={`smp-dash-card ${isSelected ? 'ios-selected' : ''}`}
-                onClick={() => {
+                onClick={(e) => {
                   if (selectMode) {
                     setSelectedIds((prev) => (prev.includes(nb.id) ? prev.filter((x) => x !== nb.id) : [...prev, nb.id]));
                     return;
                   }
-                  onOpenNotebook(nb.id);
+                  const stageEl = (e.currentTarget as HTMLElement).querySelector('.smp-dash-cover-stage') as HTMLElement | null;
+                  const rect = (stageEl || (e.currentTarget as HTMLElement)).getBoundingClientRect();
+                  const thumbUrl = page1Thumbs[nb.id]?.imgDataUrl;
+                  onOpenNotebook(nb.id, {
+                    rect,
+                    coverUrl: thumbUrl,
+                    coverBg: beamerTheme ? '#ffffff' : (cover.bg || '#ffffff'),
+                    title: nb.title,
+                  });
                 }}
               >
                 <div className="smp-dash-cover-stage" style={{ position: 'relative' }}>

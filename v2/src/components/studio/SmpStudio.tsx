@@ -980,6 +980,17 @@ export default function SmpStudio() {
   const [overviewThumbs, setOverviewThumbs] = useState<string[]>([]);
   const [overviewDeleteIdx, setOverviewDeleteIdx] = useState<number | null>(null);
   const overviewLongPressRef = useRef<number | null>(null);
+  const [bookMorph, setBookMorph] = useState<{
+    mode: 'open' | 'close';
+    rect: { top: number; left: number; width: number; height: number };
+    expanded: boolean;
+    coverUrl?: string;
+    coverBg: string;
+    title: string;
+  } | null>(null);
+  const bookMorphTimerRef = useRef<number | null>(null);
+  const [dashReceding, setDashReceding] = useState(false);
+  const [dashSlideIn, setDashSlideIn] = useState(false);
   const pendingTouchGeoRef = useRef<{ pointerId: number; screenX: number; screenY: number; worldPt: Point2D } | null>(null);
 
   useEffect(() => {
@@ -4212,7 +4223,51 @@ export default function SmpStudio() {
             className="studio-btn studio-icon-btn"
             title="Màn hình Quản lý Tài liệu (Dashboard)"
             aria-label="Mở Dashboard"
-            onClick={() => setShowDashboard(true)}
+            onClick={() => {
+              if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
+              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              if (reduced) {
+                setShowDashboard(true);
+                return;
+              }
+              setDashSlideIn(true);
+              setShowDashboard(true);
+              let coverUrl: string | undefined;
+              try {
+                const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+                if (rawT) coverUrl = JSON.parse(rawT)?.[doc.id]?.imgDataUrl;
+              } catch {}
+              // On next frame, locate the card on Dashboard to shrink smoothly back into it
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  const cardEl = document.querySelector(`[data-nb-id="${doc.id}"] .smp-dash-cover-stage`) as HTMLElement | null;
+                  if (cardEl) {
+                    const r = cardEl.getBoundingClientRect();
+                    if (r.width > 20 && r.bottom > 0 && r.top < window.innerHeight) {
+                      setBookMorph({
+                        mode: 'close',
+                        rect: { top: r.top, left: r.left, width: r.width, height: r.height },
+                        expanded: true,
+                        coverUrl,
+                        coverBg: '#ffffff',
+                        title: doc.title,
+                      });
+                      requestAnimationFrame(() => {
+                        setBookMorph((prev) => (prev ? { ...prev, expanded: false } : null));
+                      });
+                      bookMorphTimerRef.current = window.setTimeout(() => {
+                        setBookMorph(null);
+                        setDashSlideIn(false);
+                      }, 380);
+                      return;
+                    }
+                  }
+                  bookMorphTimerRef.current = window.setTimeout(() => {
+                    setDashSlideIn(false);
+                  }, 320);
+                });
+              });
+            }}
           >
             <Icon d="m15 18-6-6 6-6" size={16} />
           </button>
@@ -7425,6 +7480,7 @@ export default function SmpStudio() {
       )}
 
       {showDashboard && (
+        <div className={`smp-dash-motion-layer ${dashReceding ? 'is-receding' : ''} ${dashSlideIn ? 'is-entering' : ''}`}>
         <StudioDashboard
           notebooks={notebooks}
           trashCount={trashNotebooks.length}
@@ -7521,11 +7577,40 @@ export default function SmpStudio() {
             await exportDocumentToMultiPagePDF(loaded, `${loaded.title || 'smp-studio'}.pdf`, { hideDraft });
             notify('✓ Đã tải xuống PDF theo từng trang!', 'success');
           }}
-          onOpenNotebook={async (id) => {
+          onOpenNotebook={async (id, meta) => {
             const loaded = await loadDocument(id);
-            if (loaded) {
-              invalidateStrokeCache();
-              historyRef.current.clear();
+            if (!loaded) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            invalidateStrokeCache();
+            historyRef.current.clear();
+            if (!reduced && meta?.rect && meta.rect.width > 20) {
+              if (bookMorphTimerRef.current) window.clearTimeout(bookMorphTimerRef.current);
+              setDashReceding(true);
+              setBookMorph({
+                mode: 'open',
+                rect: {
+                  top: meta.rect.top,
+                  left: meta.rect.left,
+                  width: meta.rect.width,
+                  height: meta.rect.height,
+                },
+                expanded: false,
+                coverUrl: meta.coverUrl,
+                coverBg: meta.coverBg || '#ffffff',
+                title: meta.title || loaded.title,
+              });
+              setDoc(loaded);
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  setBookMorph((prev) => (prev ? { ...prev, expanded: true } : null));
+                });
+              });
+              bookMorphTimerRef.current = window.setTimeout(() => {
+                setShowDashboard(false);
+                setDashReceding(false);
+                setBookMorph(null);
+              }, 370);
+            } else {
               setDoc(loaded);
               setShowDashboard(false);
             }
@@ -7736,6 +7821,32 @@ export default function SmpStudio() {
             setTrashNotebooks(trash);
           }}
         />
+        </div>
+      )}
+
+      {bookMorph && (
+        <div
+          className={`smp-book-morph ${bookMorph.expanded ? 'is-expanded' : ''}`}
+          style={{
+            top: bookMorph.expanded ? 0 : `${bookMorph.rect.top}px`,
+            left: bookMorph.expanded ? 0 : `${bookMorph.rect.left}px`,
+            width: bookMorph.expanded ? '100vw' : `${bookMorph.rect.width}px`,
+            height: bookMorph.expanded ? '100dvh' : `${bookMorph.rect.height}px`,
+            borderRadius: bookMorph.expanded ? '0px' : '12px',
+            background: bookMorph.expanded ? (darkUi ? '#0f172a' : '#f1f5f9') : bookMorph.coverBg,
+            opacity: bookMorph.mode === 'close' && !bookMorph.expanded ? 0.12 : 1,
+          }}
+          aria-hidden="true"
+        >
+          {bookMorph.coverUrl && (
+            <img
+              src={bookMorph.coverUrl}
+              alt=""
+              className="smp-book-morph-img"
+              style={{ opacity: bookMorph.expanded ? 0 : 1 }}
+            />
+          )}
+        </div>
       )}
 
       {/* 4. 2-TAB PUBLISHING HUB POPOVER (Tài liệu | Mã nguồn) */}
