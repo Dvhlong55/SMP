@@ -18,7 +18,9 @@ export type EvaluatedGeo =
       foot?: Point2D;
       rightAngleFrom?: Point2D;
     }
-  | { kind: 'circle'; cx: number; cy: number; r: number; dashed: boolean; color: string };
+  | { kind: 'circle'; cx: number; cy: number; r: number; dashed: boolean; color: string }
+  | { kind: 'lengthMeasure'; a: Point2D; b: Point2D; value: number; color: string }
+  | { kind: 'angleMeasure'; a: Point2D; b: Point2D; c: Point2D; deg: number; color: string };
 
 const EPS = 1e-7;
 
@@ -455,6 +457,98 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         }
         break;
       }
+
+      case 'tangentLine': {
+        const pt = getPoint(map, obj.pointId);
+        const c = map.get(obj.circleId);
+        if (pt && c && c.kind === 'circle') {
+          const dx = pt.x - c.cx;
+          const dy = pt.y - c.cy;
+          const d = Math.hypot(dx, dy);
+          if (d > c.r + 0.5) {
+            const baseAng = Math.atan2(dy, dx);
+            const delta = Math.acos(Math.max(-1, Math.min(1, c.r / d)));
+            const ang = obj.branch === 0 ? baseAng + delta : baseAng - delta;
+            const tx = c.cx + c.r * Math.cos(ang);
+            const ty = c.cy + c.r * Math.sin(ang);
+            const u = norm(tx - pt.x, ty - pt.y);
+            if (u) map.set(obj.id, { kind: 'line', p: pt, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
+          } else if (Math.abs(d - c.r) <= 0.5 && obj.branch === 0 && d > 1e-3) {
+            const u = norm(-dy, dx);
+            if (u) map.set(obj.id, { kind: 'line', p: pt, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
+          }
+        }
+        break;
+      }
+
+      case 'polarLine': {
+        const pt = getPoint(map, obj.pointId);
+        const c = map.get(obj.circleId);
+        if (pt && c && c.kind === 'circle') {
+          const dx = pt.x - c.cx;
+          const dy = pt.y - c.cy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 1e-4) {
+            const k = (c.r * c.r) / d2;
+            const px = c.cx + dx * k;
+            const py = c.cy + dy * k;
+            const u = norm(-dy, dx);
+            if (u) map.set(obj.id, { kind: 'line', p: { x: px, y: py }, dx: u.dx, dy: u.dy, dashed: !!obj.dashed, color });
+          }
+        }
+        break;
+      }
+
+      case 'polePoint': {
+        const ln = getLine(map, obj.lineId);
+        const c = map.get(obj.circleId);
+        if (ln && c && c.kind === 'circle') {
+          const proj = (c.cx - ln.p.x) * ln.dx + (c.cy - ln.p.y) * ln.dy;
+          const hx = ln.p.x + proj * ln.dx;
+          const hy = ln.p.y + proj * ln.dy;
+          const dx = hx - c.cx;
+          const dy = hy - c.cy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 1e-4) {
+            const k = (c.r * c.r) / d2;
+            map.set(obj.id, {
+              kind: 'point',
+              x: c.cx + dx * k,
+              y: c.cy + dy * k,
+              label: obj.label,
+              isFree: false,
+              color,
+            });
+          }
+        }
+        break;
+      }
+
+      case 'lengthMeasure': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        if (a && b) {
+          const pxLen = Math.hypot(b.x - a.x, b.y - a.y);
+          map.set(obj.id, { kind: 'lengthMeasure', a, b, value: pxLen / 40, color });
+        }
+        break;
+      }
+
+      case 'angleMeasure': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const u1 = norm(a.x - b.x, a.y - b.y);
+          const u2 = norm(c.x - b.x, c.y - b.y);
+          if (u1 && u2) {
+            const cos = Math.max(-1, Math.min(1, u1.dx * u2.dx + u1.dy * u2.dy));
+            const deg = (Math.acos(cos) * 180) / Math.PI;
+            map.set(obj.id, { kind: 'angleMeasure', a, b, c, deg, color });
+          }
+        }
+        break;
+      }
     }
     if ((obj as { hidden?: boolean }).hidden) {
       const ev = map.get(obj.id);
@@ -570,6 +664,8 @@ export function renderGeoScene(
     ctx.lineJoin = 'round';
     ctx.strokeStyle = isSel
       ? '#009eb3'
+      : geo.color && geo.color !== '#1d2b3a'
+      ? geo.color
       : geo.dashed
       ? 'rgba(17, 24, 39, 0.65)'
       : geo.kind === 'circle'
@@ -658,6 +754,51 @@ export function renderGeoScene(
       ctx.beginPath();
       ctx.arc(geo.cx, geo.cy, geo.r, 0, Math.PI * 2);
       ctx.stroke();
+    } else if (geo.kind === 'lengthMeasure') {
+      const mx = (geo.a.x + geo.b.x) / 2;
+      const my = (geo.a.y + geo.b.y) / 2;
+      const text = `${geo.value.toFixed(2)}`;
+      ctx.setLineDash([]);
+      ctx.font = '600 11.5px "JetBrains Mono", monospace';
+      const tw = ctx.measureText(text).width + 10;
+      ctx.fillStyle = 'rgba(0, 158, 179, 0.14)';
+      ctx.strokeStyle = '#009eb3';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(mx - tw / 2, my - 10, tw, 20, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#009eb3';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, mx, my);
+    } else if (geo.kind === 'angleMeasure') {
+      const ang1 = Math.atan2(geo.a.y - geo.b.y, geo.a.x - geo.b.x);
+      const ang2 = Math.atan2(geo.c.y - geo.b.y, geo.c.x - geo.b.x);
+      let diff = ang2 - ang1;
+      while (diff <= -Math.PI) diff += Math.PI * 2;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      const rArc = 24;
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#009eb3';
+      ctx.fillStyle = 'rgba(0, 158, 179, 0.14)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(geo.b.x, geo.b.y);
+      ctx.arc(geo.b.x, geo.b.y, rArc, ang1, ang1 + diff, diff < 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(geo.b.x, geo.b.y, rArc, ang1, ang1 + diff, diff < 0);
+      ctx.stroke();
+      const midAng = ang1 + diff / 2;
+      const lx = geo.b.x + Math.cos(midAng) * (rArc + 16);
+      const ly = geo.b.y + Math.sin(midAng) * (rArc + 16);
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#009eb3';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${geo.deg.toFixed(1)}°`, lx, ly);
     }
     ctx.restore();
   }

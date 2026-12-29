@@ -50,6 +50,10 @@ export type GeoTool =
   | 'geo-eulerline'
   | 'geo-radicalaxis'
   | 'geo-invert'
+  | 'geo-tangent'
+  | 'geo-polar'
+  | 'geo-measure-len'
+  | 'geo-measure-angle'
   | 'geo-orthocenter'
   | 'geo-centroid'
   | 'geo-lemoine'
@@ -134,7 +138,12 @@ export type GeoObject =
   | { id: string; kind: 'ninePointCircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'eulerLine'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string }
-  | { id: string; kind: 'invertPoint'; pointId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string };
+  | { id: string; kind: 'invertPoint'; pointId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'tangentLine'; pointId: string; circleId: string; branch: 0 | 1; dashed?: boolean; color?: string }
+  | { id: string; kind: 'polarLine'; pointId: string; circleId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'polePoint'; lineId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'lengthMeasure'; aId: string; bId: string; color?: string }
+  | { id: string; kind: 'angleMeasure'; aId: string; bId: string; cId: string; color?: string };
 
 // ── Layer 4: Superior Math & Document Blocks ────────────
 export interface MathBlock {

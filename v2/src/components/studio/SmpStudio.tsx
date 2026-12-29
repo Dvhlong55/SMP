@@ -109,6 +109,10 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-incircle': 'Chọn 3 đỉnh tam giác để dựng đường tròn nội tiếp (I)',
   'geo-orthocenter': 'Chọn 3 đỉnh tam giác để dựng trực tâm H',
   'geo-centroid': 'Chọn 3 đỉnh tam giác để dựng trọng tâm G',
+  'geo-tangent': 'Chọn 1 điểm và 1 đường tròn để dựng 2 tiếp tuyến',
+  'geo-polar': 'Chọn (Điểm + Đường tròn) → Đối cực, hoặc (Đường thẳng + Đường tròn) → Cực',
+  'geo-measure-len': 'Chọn 1 đoạn thẳng (hoặc 2 điểm) để đo độ dài',
+  'geo-measure-angle': 'Chọn 3 điểm A, B, C để đo góc ∠ABC',
 };
 
 function uid(prefix: string): string {
@@ -923,6 +927,9 @@ export default function SmpStudio() {
   const [selectedDiagramId, setSelectedDiagramId] = useState<string | null>(null);
   const [selectedMathId, setSelectedMathId] = useState<string | null>(null);
   const [selectedGeoIds, setSelectedGeoIds] = useState<string[]>([]);
+  const [geoBarAnchor, setGeoBarAnchor] = useState<{ x: number; y: number } | null>(null);
+  const [geoBarSub, setGeoBarSub] = useState<'color' | 'stroke' | 'more' | null>(null);
+  const [isDraggingGeo, setIsDraggingGeo] = useState(false);
   const [geoPendingIds, setGeoPendingIds] = useState<string[]>([]);
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
@@ -2317,6 +2324,126 @@ export default function SmpStudio() {
         return;
       }
 
+      // Two Tangents from Point to Circle (supports both orders)
+      if (geoTool === 'geo-tangent') {
+        if (geoPendingIds.length === 0) {
+          const picked = hitPtId || hitCurveId;
+          if (!picked) {
+            notify('Chọn 1 điểm và 1 đường tròn để dựng tiếp tuyến.', 'info');
+            return;
+          }
+          setGeoPendingIds([picked]);
+        } else {
+          const firstId = geoPendingIds[0];
+          const firstGeo = evaluatedGeo.get(firstId);
+          const pointId = firstGeo?.kind === 'point' ? firstId : hitPtId;
+          const circleId = firstGeo?.kind === 'circle' ? firstId : hitCurveId;
+          const cGeo = circleId ? evaluatedGeo.get(circleId) : undefined;
+          if (!pointId || !circleId || cGeo?.kind !== 'circle') {
+            notify('Cần chọn 1 điểm và 1 đường tròn.', 'info');
+            return;
+          }
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('tan'), kind: 'tangentLine', pointId, circleId, branch: 0, dashed: false },
+              { id: uid('tan'), kind: 'tangentLine', pointId, circleId, branch: 1, dashed: false },
+            ],
+          }));
+          setGeoPendingIds([]);
+          notify('Đã dựng tiếp tuyến', 'success');
+        }
+        return;
+      }
+
+      // Polar & Pole (Point + Circle → Polar line; Line/Segment/Ray + Circle → Pole point)
+      if (geoTool === 'geo-polar') {
+        if (geoPendingIds.length === 0) {
+          const picked = hitPtId || hitCurveId;
+          if (!picked) {
+            notify('Chọn 1 điểm/đường thẳng và 1 đường tròn.', 'info');
+            return;
+          }
+          setGeoPendingIds([picked]);
+        } else {
+          const firstId = geoPendingIds[0];
+          const secondId = hitPtId || hitCurveId;
+          if (!secondId || secondId === firstId) return;
+          const g1 = evaluatedGeo.get(firstId);
+          const g2 = evaluatedGeo.get(secondId);
+          const circleId = g1?.kind === 'circle' ? firstId : g2?.kind === 'circle' ? secondId : null;
+          const otherId = circleId === firstId ? secondId : firstId;
+          const otherGeo = evaluatedGeo.get(otherId);
+          if (!circleId || !otherGeo) {
+            notify('Cực – Đối cực cần 1 đường tròn và 1 điểm hoặc đường thẳng.', 'info');
+            return;
+          }
+          if (otherGeo.kind === 'point') {
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: [...prev.geoObjects, { id: uid('pol'), kind: 'polarLine', pointId: otherId, circleId, dashed: true }],
+            }));
+            notify('Đã dựng đường đối cực', 'success');
+          } else if (otherGeo.kind === 'line' || otherGeo.kind === 'segment' || otherGeo.kind === 'ray') {
+            const lbl = nextPointLabel(doc.geoObjects);
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: [...prev.geoObjects, { id: uid('pole'), kind: 'polePoint', lineId: otherId, circleId, label: lbl }],
+            }));
+            notify(`Đã dựng cực ${lbl}`, 'success');
+          }
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Measure Length (1-click on segment OR 2 points)
+      if (geoTool === 'geo-measure-len') {
+        if (geoPendingIds.length === 0 && !hitPtId && hitCurveId) {
+          const rawCurve = doc.geoObjects.find((o) => o.id === hitCurveId);
+          if (rawCurve && rawCurve.kind === 'segment') {
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: [...prev.geoObjects, { id: uid('mlen'), kind: 'lengthMeasure', aId: rawCurve.aId, bId: rawCurve.bId }],
+            }));
+            return;
+          }
+        }
+        const { ptId, newObj } = ensurePoint();
+        if (geoPendingIds.length === 0) {
+          if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+          setGeoPendingIds([ptId]);
+        } else {
+          const aId = geoPendingIds[0];
+          if (aId === ptId) return;
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, ...(newObj ? [newObj] : []), { id: uid('mlen'), kind: 'lengthMeasure', aId, bId: ptId }],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Measure Angle (3 points A, B, C → ∠ABC)
+      if (geoTool === 'geo-measure-angle') {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 3) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [aId, bId, cId] = nextPending;
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('mang'), kind: 'angleMeasure', aId, bId, cId }],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
       // Radical axis of 2 circles
       if (geoTool === 'geo-radicalaxis') {
         if (!hitCurveId) {
@@ -2503,8 +2630,30 @@ export default function SmpStudio() {
     if (tool === 'select') {
       setLassoStrokeIds([]);
       setLassoPillPos(null);
+      setGeoBarSub(null);
 
-      // 0. Check geometry point label first (allow dragging A, B, C labels around the point!)
+      const shellRect = shellRef.current?.getBoundingClientRect();
+      const clickAnchor = shellRect
+        ? { x: e.clientX - shellRect.left, y: e.clientY - shellRect.top }
+        : { x: 420, y: 240 };
+
+      // 1. Check GeoGebra point FIRST (highest priority — including intersections/midpoints/points on lines!)
+      const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 22 / camera.zoom);
+      if (hitGeoPt) {
+        const obj = doc.geoObjects.find((o) => o.id === hitGeoPt);
+        setSelectedGeoIds([hitGeoPt]);
+        setGeoBarAnchor(clickAnchor);
+        setSelectedDiagramId(null);
+        setSelectedMathId(null);
+        if (obj && (obj.kind === 'freePoint' || obj.kind === 'pointOnObject')) {
+          historyRef.current.push(snapshotOf(doc));
+          dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
+          setIsDraggingGeo(true);
+        }
+        return;
+      }
+
+      // 2. Check geometry point label (only when not clicking the point itself)
       const curLabelOffsets = new Map<string, { dx: number; dy: number }>();
       for (const o of doc.geoObjects) {
         if ('labelDx' in o || 'labelDy' in o) {
@@ -2517,26 +2666,16 @@ export default function SmpStudio() {
         if (g && g.kind === 'point') {
           historyRef.current.push(snapshotOf(doc));
           dragStateRef.current = { kind: 'geoLabel', id: hitLbl, ptX: g.x, ptY: g.y };
+          setIsDraggingGeo(true);
           return;
         }
       }
 
-      // 1. Check GeoGebra free point first (highest priority for 60fps geometry drag)
-      const hitGeoPt = hitTestGeoPoint(worldPt, evaluatedGeo, 15 / camera.zoom);
-      if (hitGeoPt) {
-        const obj = doc.geoObjects.find((o) => o.id === hitGeoPt);
-        setSelectedGeoIds([hitGeoPt]);
-        if (obj && (obj.kind === 'freePoint' || obj.kind === 'pointOnObject')) {
-          historyRef.current.push(snapshotOf(doc));
-          dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
-          return;
-        }
-      }
-
-      // 1b. Check GeoGebra curve (allows selecting line/segment/circle to hide with Ctrl+H!)
+      // 3. Check GeoGebra curve (allows selecting line/segment/ray/circle)
       const hitGeoCurve = hitTestGeoCurve(worldPt, evaluatedGeo, 14 / camera.zoom);
       if (hitGeoCurve) {
         setSelectedGeoIds([hitGeoCurve]);
+        setGeoBarAnchor(clickAnchor);
         setSelectedDiagramId(null);
         setSelectedMathId(null);
         return;
@@ -2930,6 +3069,7 @@ export default function SmpStudio() {
 
     if (dragStateRef.current) {
       dragStateRef.current = null;
+      setIsDraggingGeo(false);
     }
 
     // Commit Lasso selection (selects Ink strokes, Geometry, Diagrams, and LaTeX blocks inside loop!)
@@ -4051,6 +4191,10 @@ export default function SmpStudio() {
                     ['geo-ninepoint', '9 điểm Euler', 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0'],
                     ['geo-radicalaxis', 'Trục đẳng phương', 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19'],
                     ['geo-invert', 'Nghịch đảo điểm', 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
+                    ['geo-tangent', 'Hai tiếp tuyến', 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7'],
+                    ['geo-polar', 'Cực & Đối cực', 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0'],
+                    ['geo-measure-len', 'Đo độ dài', 'M4 16L16 4M7 13l2 2M10 10l2 2M13 7l2 2'],
+                    ['geo-measure-angle', 'Đo góc', 'M4 19h16M4 19L16 5M11 19a7 7 0 0 0-2.2-5.1'],
                   ],
                 },
                 {
@@ -4596,132 +4740,146 @@ export default function SmpStudio() {
         </div>
       </div>
 
-      {/* Floating Geometry Style Pill (macOS Liquid Glass, Eye-Off icon, Point Label Switch + Auto-LaTeX Input) */}
-      {selectedGeoIds.length > 0 && !lassoPillPos && (() => {
+      {/* 2-Tier Smart Floating Geometry Action Bar (Obstacle-avoiding placeBar + Mobile bottom dock) */}
+      {selectedGeoIds.length > 0 && !lassoPillPos && !isDraggingGeo && (() => {
         const selId = selectedGeoIds[0];
         const g = evaluatedGeo.get(selId);
-        const rawObj = doc.geoObjects.find((o) => o.id === selId) as (GeoObject & { label?: string; hideLabel?: boolean; dashed?: boolean; hidden?: boolean }) | undefined;
-        const isPoint = g?.kind === 'point';
-        const showLabel = isPoint && !rawObj?.hideLabel;
-        let wx = 420, wy = 240;
-        if (g?.kind === 'point') { wx = g.x; wy = g.y; }
-        else if (g?.kind === 'segment') { wx = (g.a.x + g.b.x) / 2; wy = Math.min(g.a.y, g.b.y); }
-        else if (g?.kind === 'line') { wx = g.p.x; wy = g.p.y; }
-        else if (g?.kind === 'circle') { wx = g.cx; wy = g.cy - g.r; }
+        const rawObj = doc.geoObjects.find((o) => o.id === selId) as (GeoObject & { label?: string; hideLabel?: boolean; dashed?: boolean; hidden?: boolean; color?: string }) | undefined;
+        if (!g || !rawObj) return null;
+        const isPoint = g.kind === 'point';
+        const isCircle = g.kind === 'circle';
+        const isLineLike = g.kind === 'segment' || g.kind === 'line' || g.kind === 'ray';
+        const showLabel = isPoint && !rawObj.hideLabel;
         const rect = activeCanvasRef.current?.getBoundingClientRect();
         const shellRect = shellRef.current?.getBoundingClientRect();
         const offX = rect && shellRect ? rect.left - shellRect.left : 0;
         const offY = rect && shellRect ? rect.top - shellRect.top : 0;
-        const sx = Math.max(24, Math.min((shellRect?.width || 800) - 180, offX + wx * camera.zoom + camera.x));
-        const sy = Math.max(58, offY + wy * camera.zoom + camera.y - 50);
+        const viewW = shellRect?.width || 800;
+        const viewH = shellRect?.height || 600;
+
+        // Anchor: prefer click position (keeps bar near hand on long lines), fallback to geometry center
+        let ax = geoBarAnchor?.x ?? 420;
+        let ay = geoBarAnchor?.y ?? 240;
+        if (!geoBarAnchor) {
+          let wx = 420, wy = 240;
+          if (g.kind === 'point') { wx = g.x; wy = g.y; }
+          else if (g.kind === 'segment') { wx = (g.a.x + g.b.x) / 2; wy = (g.a.y + g.b.y) / 2; }
+          else if (g.kind === 'line') { wx = g.p.x; wy = g.p.y; }
+          else if (g.kind === 'ray') { wx = g.a.x + g.dx * 60; wy = g.a.y + g.dy * 60; }
+          else if (g.kind === 'circle') { wx = g.cx; wy = g.cy - g.r; }
+          ax = offX + wx * camera.zoom + camera.x;
+          ay = offY + wy * camera.zoom + camera.y;
+        }
+
+        // placeBar: try top / bottom / right / left, pick spot overlapping fewest points/labels
+        const barW = 240, barH = 46, gap = 16;
+        const obstacles: { x: number; y: number; w: number; h: number }[] = [];
+        for (const [, ev] of evaluatedGeo.entries()) {
+          if (ev.kind === 'point') {
+            const px = offX + ev.x * camera.zoom + camera.x;
+            const py = offY + ev.y * camera.zoom + camera.y;
+            obstacles.push({ x: px - 18, y: py - 24, w: 46, h: 36 });
+          }
+        }
+        const spots = [
+          [ax - barW / 2, ay - gap - barH],
+          [ax - barW / 2, ay + gap],
+          [ax + gap, ay - barH / 2],
+          [ax - gap - barW, ay - barH / 2],
+        ].map(([l, t]) => ({
+          l: Math.max(10, Math.min(l, viewW - barW - 10)),
+          t: Math.max(56, Math.min(t, viewH - barH - 12)),
+        }));
+        const hits = (s: { l: number; t: number }) =>
+          obstacles.filter((o) => s.l < o.x + o.w && s.l + barW > o.x && s.t < o.y + o.h && s.t + barH > o.y).length;
+        const bestSpot = spots.reduce((best, s) => (hits(s) < hits(best) ? s : best));
+        const curColor = rawObj.color || '#111827';
+
         return (
           <div
+            className="studio-geo-bar-wrap"
+            style={{ left: bestSpot.l, top: bestSpot.t }}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
-            style={{
-              position: 'absolute',
-              left: sx,
-              top: sy,
-              transform: 'translateX(-50%)',
-              zIndex: 82,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '5px 8px',
-              borderRadius: 999,
-              background: 'var(--glass-bg)',
-              backdropFilter: 'blur(24px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-              color: 'var(--studio-ink)',
-              border: '1px solid var(--glass-border)',
-              boxShadow: 'var(--glass-shadow)',
-            }}
           >
-            {!isPoint && (
+            {/* Tier 1: Compact primary actions */}
+            <div className="studio-geo-bar-t1">
               <button
                 type="button"
-                className="studio-btn studio-icon-btn"
-                style={{ width: 28, height: 28, borderRadius: '50%' }}
-                title="Đổi nét liền / nét đứt"
-                onClick={() => {
-                  const idSet = new Set(selectedGeoIds);
-                  commitScene((prev) => ({
-                    ...prev,
-                    geoObjects: prev.geoObjects.map((o) =>
-                      idSet.has(o.id) ? ({ ...o, dashed: !(o as { dashed?: boolean }).dashed } as GeoObject) : o
-                    ),
-                  }));
-                }}
+                className={`studio-geo-bar-btn ${geoBarSub === 'color' ? 'on' : ''}`}
+                title="Màu sắc"
+                onClick={() => setGeoBarSub((s) => (s === 'color' ? null : 'color'))}
               >
-                <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
+                <span style={{ width: 16, height: 16, borderRadius: '50%', background: curColor, border: '2px solid rgba(255,255,255,0.85)', boxShadow: '0 0 0 1px rgba(15,23,42,0.22)' }} />
               </button>
-            )}
-            {rawObj?.kind === 'segment' && (
-              <>
+
+              {!isPoint && (
                 <button
                   type="button"
-                  className="studio-btn"
-                  style={{ height: 28, minWidth: 32, padding: '0 7px', borderRadius: 999, fontSize: '0.72rem', fontWeight: 700 }}
-                  title="Vạch bằng nhau (0 → 1 → 2 → 3)"
-                  onClick={() => {
-                    const cur = rawObj.tickMarks || 0;
-                    const nextTick = ((cur + 1) % 4) as 0 | 1 | 2 | 3;
-                    commitScene((prev) => ({
-                      ...prev,
-                      geoObjects: prev.geoObjects.map((o) =>
-                        o.id === selId && o.kind === 'segment' ? { ...o, tickMarks: nextTick } : o
-                      ),
-                    }));
-                  }}
+                  className={`studio-geo-bar-btn ${geoBarSub === 'stroke' ? 'on' : ''}`}
+                  title="Kiểu nét (liền / đứt)"
+                  onClick={() => setGeoBarSub((s) => (s === 'stroke' ? null : 'stroke'))}
                 >
-                  {(rawObj.tickMarks || 0) === 0 ? '—' : '|'.repeat(rawObj.tickMarks || 0)}
+                  <Icon d="M3 12h4M10 12h4M17 12h4" size={16} />
                 </button>
+              )}
+
+              {isLineLike && (
+                <>
+                  <button
+                    type="button"
+                    className="studio-geo-bar-btn"
+                    title="Dựng đường vuông góc"
+                    onClick={() => {
+                      setModeTab('geo');
+                      setTool('geo-perp');
+                      setGeoPendingIds([selId]);
+                      setSelectedGeoIds([]);
+                      setGeoBarSub(null);
+                      notify('Chọn 1 điểm để dựng đường vuông góc', 'info');
+                    }}
+                  >
+                    <Icon d="M12 3v18M4 18h16M12 14h4v4" size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-geo-bar-btn"
+                    title="Dựng đường song song"
+                    onClick={() => {
+                      setModeTab('geo');
+                      setTool('geo-parallel');
+                      setGeoPendingIds([selId]);
+                      setSelectedGeoIds([]);
+                      setGeoBarSub(null);
+                      notify('Chọn 1 điểm để dựng đường song song', 'info');
+                    }}
+                  >
+                    <Icon d="M4 17 18 3M6 21 20 7" size={16} />
+                  </button>
+                </>
+              )}
+
+              {isCircle && (
                 <button
                   type="button"
-                  className={`studio-btn studio-icon-btn ${rawObj.parallelArrow ? 'active' : ''}`}
-                  style={{ width: 28, height: 28, borderRadius: '50%' }}
-                  title="Mũi tên song song"
+                  className="studio-geo-bar-btn"
+                  title="Lấy tâm đường tròn"
                   onClick={() => {
+                    const lbl = nextPointLabel(doc.geoObjects);
                     commitScene((prev) => ({
                       ...prev,
-                      geoObjects: prev.geoObjects.map((o) =>
-                        o.id === selId && o.kind === 'segment' ? { ...o, parallelArrow: !o.parallelArrow } : o
-                      ),
+                      geoObjects: [...prev.geoObjects, { id: uid('ctr'), kind: 'circleCenter', circleId: selId, label: lbl }],
                     }));
+                    setGeoBarSub(null);
+                    notify(`Đã lấy tâm đường tròn ${lbl}`, 'success');
                   }}
                 >
-                  <Icon d="M9 6l6 6-6 6" size={14} />
+                  <Icon d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" size={16} />
                 </button>
-              </>
-            )}
-            <button
-              type="button"
-              className="studio-btn studio-icon-btn"
-              style={{ width: 28, height: 28, borderRadius: '50%' }}
-              title="Ẩn đối tượng (Ctrl+H)"
-              onClick={() => {
-                const idSet = new Set(selectedGeoIds);
-                commitScene((prev) => ({
-                  ...prev,
-                  geoObjects: prev.geoObjects.map((o) =>
-                    idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
-                  ),
-                }));
-                setSelectedGeoIds([]);
-              }}
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
-                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-                <line x1="2" y1="2" x2="22" y2="22" />
-              </svg>
-            </button>
-            {isPoint && (
-              <>
-                <span style={{ width: 1, height: 16, background: 'rgba(128,128,128,0.22)' }} />
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <span style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.72, userSelect: 'none' }}>Tên</span>
+              )}
+
+              {isPoint && (
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '0 4px' }}>
                   <button
                     type="button"
                     role="switch"
@@ -4746,9 +4904,9 @@ export default function SmpStudio() {
                   {showLabel && (
                     <input
                       type="text"
-                      value={rawObj?.label || ''}
+                      value={rawObj.label || ''}
                       placeholder="A_1"
-                      title="Nhập tên điểm (tự động hiển thị LaTeX, vd: A_1, O', \alpha)"
+                      title="Nhập tên điểm (LaTeX: A_1, O', \alpha)"
                       onKeyDown={(e) => {
                         e.stopPropagation();
                         if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur();
@@ -4763,8 +4921,8 @@ export default function SmpStudio() {
                         }));
                       }}
                       style={{
-                        width: 58,
-                        height: 24,
+                        width: 54,
+                        height: 26,
                         padding: '0 7px',
                         borderRadius: 999,
                         border: '1px solid rgba(0, 158, 179, 0.35)',
@@ -4779,25 +4937,194 @@ export default function SmpStudio() {
                     />
                   )}
                 </div>
-              </>
+              )}
+
+              <button
+                type="button"
+                className={`studio-geo-bar-btn ${geoBarSub === 'more' ? 'on' : ''}`}
+                title="Thêm tùy chọn"
+                onClick={() => setGeoBarSub((s) => (s === 'more' ? null : 'more'))}
+              >
+                <Icon d="M5 12h.01M12 12h.01M19 12h.01" size={18} />
+              </button>
+            </div>
+
+            {/* Tier 2: Sub-panels (only 1 open at a time) */}
+            {geoBarSub === 'color' && (
+              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minWidth: 0, padding: '8px 10px' }}>
+                {['#111827', '#009eb3', '#dc2626', '#2563eb', '#16a34a', '#7c3aed'].map((sw) => (
+                  <button
+                    key={sw}
+                    type="button"
+                    onClick={() => {
+                      const idSet = new Set(selectedGeoIds);
+                      commitScene((prev) => ({
+                        ...prev,
+                        geoObjects: prev.geoObjects.map((o) => (idSet.has(o.id) ? ({ ...o, color: sw } as GeoObject) : o)),
+                      }));
+                      setGeoBarSub(null);
+                    }}
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: '50%',
+                      border: curColor === sw ? '2px solid #009eb3' : '1px solid rgba(128,128,128,0.28)',
+                      background: sw,
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  />
+                ))}
+              </div>
             )}
-            <span style={{ width: 1, height: 16, background: 'rgba(128,128,128,0.22)' }} />
-            <button
-              type="button"
-              className="studio-btn studio-icon-btn studio-math-close"
-              style={{ width: 28, height: 28, borderRadius: '50%' }}
-              title="Xóa đối tượng (Delete)"
-              onClick={() => {
-                const idSet = new Set(selectedGeoIds);
-                commitScene((prev) => ({
-                  ...prev,
-                  geoObjects: prev.geoObjects.filter((o) => !idSet.has(o.id) && !Object.values(o).some((v) => typeof v === 'string' && idSet.has(v))),
-                }));
-                setSelectedGeoIds([]);
-              }}
-            >
-              <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={14} />
-            </button>
+
+            {geoBarSub === 'stroke' && !isPoint && (
+              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 6, minWidth: 0, padding: '7px 9px' }}>
+                <button
+                  type="button"
+                  className={`studio-geo-dd-item ${!rawObj.dashed ? 'active' : ''}`}
+                  onClick={() => {
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: false } as GeoObject) : o)),
+                    }));
+                    setGeoBarSub(null);
+                  }}
+                >
+                  ─── Nét liền
+                </button>
+                <button
+                  type="button"
+                  className={`studio-geo-dd-item ${rawObj.dashed ? 'active' : ''}`}
+                  onClick={() => {
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: true } as GeoObject) : o)),
+                    }));
+                    setGeoBarSub(null);
+                  }}
+                >
+                  - - - Nét đứt
+                </button>
+              </div>
+            )}
+
+            {geoBarSub === 'more' && (
+              <div className="studio-geo-bar-t2">
+                {rawObj.kind === 'segment' && (
+                  <>
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      onClick={() => {
+                        const lbl = nextPointLabel(doc.geoObjects);
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: [...prev.geoObjects, { id: uid('mid'), kind: 'midpoint', aId: rawObj.aId, bId: rawObj.bId, label: lbl }],
+                        }));
+                        setGeoBarSub(null);
+                        notify(`Đã dựng trung điểm ${lbl}`, 'success');
+                      }}
+                    >
+                      Trung điểm
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      onClick={() => {
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: [...prev.geoObjects, { id: uid('pb'), kind: 'perpBisector', aId: rawObj.aId, bId: rawObj.bId, dashed: false }],
+                        }));
+                        setGeoBarSub(null);
+                      }}
+                    >
+                      Đường trung trực
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      onClick={() => {
+                        const nextTick = (((rawObj.tickMarks || 0) + 1) % 4) as 0 | 1 | 2 | 3;
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: prev.geoObjects.map((o) =>
+                            o.id === selId && o.kind === 'segment' ? { ...o, tickMarks: nextTick } : o
+                          ),
+                        }));
+                      }}
+                    >
+                      Vạch bằng nhau: {(rawObj.tickMarks || 0) === 0 ? 'Tắt' : '|'.repeat(rawObj.tickMarks || 0)}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      onClick={() => {
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: prev.geoObjects.map((o) =>
+                            o.id === selId && o.kind === 'segment' ? { ...o, parallelArrow: !o.parallelArrow } : o
+                          ),
+                        }));
+                      }}
+                    >
+                      Mũi tên song song: {rawObj.parallelArrow ? 'Bật' : 'Tắt'}
+                    </button>
+                    <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
+                  </>
+                )}
+                {isPoint && (
+                  <button
+                    type="button"
+                    className="studio-geo-dd-item"
+                    onClick={() => {
+                      setModeTab('geo');
+                      setTool('geo-circle');
+                      setGeoPendingIds([selId]);
+                      setSelectedGeoIds([]);
+                      setGeoBarSub(null);
+                      notify('Chọn 1 điểm trên đường tròn', 'info');
+                    }}
+                  >
+                    Đường tròn tâm này
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="studio-geo-dd-item"
+                  onClick={() => {
+                    const idSet = new Set(selectedGeoIds);
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.map((o) =>
+                        idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
+                      ),
+                    }));
+                    setSelectedGeoIds([]);
+                    setGeoBarSub(null);
+                  }}
+                >
+                  Ẩn đối tượng (Ctrl+H)
+                </button>
+                <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
+                <button
+                  type="button"
+                  className="studio-geo-dd-item"
+                  style={{ color: '#ef4444' }}
+                  onClick={() => {
+                    const idSet = new Set(selectedGeoIds);
+                    commitScene((prev) => ({
+                      ...prev,
+                      geoObjects: prev.geoObjects.filter((o) => !idSet.has(o.id) && !Object.values(o).some((v) => typeof v === 'string' && idSet.has(v))),
+                    }));
+                    setSelectedGeoIds([]);
+                    setGeoBarSub(null);
+                  }}
+                >
+                  Xóa đối tượng
+                </button>
+              </div>
+            )}
           </div>
         );
       })()}
@@ -6264,6 +6591,10 @@ export default function SmpStudio() {
                         { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0' },
                         { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
                         { t: 'geo-invert', label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
+                        { t: 'geo-tangent', label: 'Hai tiếp tuyến', icon: 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7' },
+                        { t: 'geo-polar', label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-measure-len', label: 'Đo độ dài', icon: 'M4 16L16 4M7 13l2 2M10 10l2 2M13 7l2 2' },
+                        { t: 'geo-measure-angle', label: 'Đo góc', icon: 'M4 19h16M4 19L16 5M11 19a7 7 0 0 0-2.2-5.1' },
                       ],
                     },
                     {
