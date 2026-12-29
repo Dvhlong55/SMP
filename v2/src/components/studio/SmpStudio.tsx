@@ -8,6 +8,7 @@ import {
   downloadTextFile,
   exportCanvasToPDF,
   exportCanvasToPNG,
+  exportDocumentToMultiPagePDF,
   exportToFullTex,
   exportToTikZ,
 } from './exporters';
@@ -23,7 +24,7 @@ import {
 import { parseTikZToGeoObjects } from './tikzParser';
 import { classifySmartInk, recognizeHandwrittenLabel } from './smartInkClassifier';
 import { StudioDashboard } from './StudioDashboard';
-import { PaperPatternSvg } from './CreateNotebookModals';
+import { BEAMER_THEMES, PaperPatternSvg } from './CreateNotebookModals';
 import { getStroke } from 'perfect-freehand';
 import {
   detectHoldToShape,
@@ -1036,9 +1037,9 @@ export default function SmpStudio() {
 
   useEffect(() => {
     if (!presentMode) return;
-    const sheetH = doc.pageMode === 'beamer' ? 540 : 1122;
-    const targetY = presentSlideIdx * (sheetH + 40);
-    setCamera((c) => ({ ...c, y: -targetY * c.zoom + 32 }));
+    const sheetH = doc.pageMode === 'beamer' ? 630 : 1188;
+    const targetY = presentSlideIdx * sheetH;
+    setCamera((c) => ({ ...c, y: -targetY * c.zoom + 24 }));
   }, [presentMode, presentSlideIdx, doc.pageMode]);
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
@@ -7321,15 +7322,9 @@ export default function SmpStudio() {
           onExportNotebookPdf={async (id) => {
             const loaded = await loadDocument(id);
             if (!loaded) return;
-            invalidateStrokeCache();
-            historyRef.current.clear();
-            setDoc(loaded);
-            setShowDashboard(false);
-            window.setTimeout(() => {
-              if (staticCanvasRef.current) {
-                exportCanvasToPDF(staticCanvasRef.current, `${loaded.title || 'smp-studio'}.pdf`, loaded.pageMode === 'beamer');
-              }
-            }, 320);
+            notify(`Đang xuất PDF nhiều trang: ${loaded.title}...`, 'info');
+            await exportDocumentToMultiPagePDF(loaded, `${loaded.title || 'smp-studio'}.pdf`, { hideDraft });
+            notify('✓ Đã tải xuống PDF theo từng trang!', 'success');
           }}
           onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);
@@ -7347,39 +7342,138 @@ export default function SmpStudio() {
             if (opts?.paperStyle) fresh.paperStyle = opts.paperStyle;
             else if (mode === 'beamer') fresh.paperStyle = 'blank';
             if (folder) fresh.folder = folder;
-            if (mode === 'beamer' && opts?.beamerOutline) {
+            if (mode === 'beamer') {
+              const outlineId = opts?.beamerOutline || 'lecture';
               const outlineSlides =
-                opts.beamerOutline === 'lecture'
+                outlineId === 'lecture'
                   ? ['Trang bìa', 'Mục lục', 'Định nghĩa', 'Định lý & chứng minh', 'Ví dụ', 'Bài tập']
-                  : opts.beamerOutline === 'solutions'
+                  : outlineId === 'solutions'
                   ? ['Trang bìa', 'Đề bài', 'Phân tích ý tưởng', 'Lời giải chi tiết', 'Mở rộng']
                   : ['Trang bìa', 'Đặt vấn đề', 'Kết quả chính', 'Chứng minh', 'Kết luận'];
+              const theme = BEAMER_THEMES.find((t) => t.id === (opts?.beamerTheme || 'smp')) || BEAMER_THEMES[4];
+              const authorText = opts?.beamerAuthor?.trim() || 'SMP Author';
+              const orgText = opts?.beamerOrg?.trim() || 'SMP';
+              const dateText = opts?.beamerDate?.trim() || new Date().toLocaleDateString('vi-VN');
+              const slideW = 1120;
+              const slideH = 630;
+              const totalSlides = outlineSlides.length;
+
+              const renderBeamerSlidePng = (idx: number, secTitle: string): string => {
+                const cv = document.createElement('canvas');
+                cv.width = slideW;
+                cv.height = slideH;
+                const c = cv.getContext('2d');
+                if (!c) return '';
+                c.fillStyle = '#ffffff';
+                c.fillRect(0, 0, slideW, slideH);
+
+                if (idx === 0) {
+                  // Top dark theme bar
+                  c.fillStyle = theme.bar;
+                  c.fillRect(0, 0, slideW, 20);
+                  // Rounded Beamer title banner
+                  const bx = 76;
+                  const by = 128;
+                  const bw = slideW - 152;
+                  const bh = 152;
+                  const r = 16;
+                  c.fillStyle = theme.accent;
+                  c.beginPath();
+                  c.moveTo(bx + r, by);
+                  c.lineTo(bx + bw - r, by);
+                  c.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+                  c.lineTo(bx + bw, by + bh - r);
+                  c.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+                  c.lineTo(bx + r, by + bh);
+                  c.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+                  c.lineTo(bx, by + r);
+                  c.quadraticCurveTo(bx, by, bx + r, by);
+                  c.closePath();
+                  c.fill();
+                  // Title text inside banner
+                  c.fillStyle = theme.barText;
+                  c.font = '700 44px Georgia, "Times New Roman", serif';
+                  c.fillText(fresh.title || 'Bài giảng mới', bx + 38, by + 90, bw - 76);
+                  // Author / Org / Date block
+                  c.fillStyle = '#0f172a';
+                  c.font = '700 24px "JetBrains Mono", monospace';
+                  c.fillText(authorText, bx + 8, by + bh + 72);
+                  c.fillStyle = '#475569';
+                  c.font = '500 20px "JetBrains Mono", monospace';
+                  c.fillText(orgText, bx + 8, by + bh + 108);
+                  c.fillStyle = '#64748b';
+                  c.font = '500 18px "JetBrains Mono", monospace';
+                  c.fillText(dateText, bx + 8, by + bh + 142);
+                } else {
+                  // Top dark stripe + full-width Beamer frame title header bar
+                  c.fillStyle = theme.bar;
+                  c.fillRect(0, 0, slideW, 14);
+                  c.fillStyle = theme.accent;
+                  c.fillRect(0, 14, slideW, 66);
+                  c.fillStyle = theme.barText;
+                  c.font = '700 28px Georgia, "Times New Roman", serif';
+                  c.fillText(`${idx}. ${secTitle}`, 44, 57, slideW - 88);
+                }
+
+                // Bottom Beamer footer strip
+                c.fillStyle = '#f8fafc';
+                c.fillRect(0, slideH - 32, slideW, 32);
+                c.strokeStyle = 'rgba(15,23,42,0.08)';
+                c.lineWidth = 1;
+                c.beginPath();
+                c.moveTo(0, slideH - 32);
+                c.lineTo(slideW, slideH - 32);
+                c.stroke();
+                c.fillStyle = '#64748b';
+                c.font = '600 13px "JetBrains Mono", monospace';
+                c.fillText(`${authorText} · ${orgText}`, 28, slideH - 12);
+                c.textAlign = 'center';
+                c.fillText(fresh.title || 'Bài giảng mới', slideW / 2, slideH - 12);
+                c.textAlign = 'right';
+                c.fillStyle = theme.accent;
+                c.fillText(`${idx + 1} / ${totalSlides}`, slideW - 28, slideH - 12);
+                c.textAlign = 'left';
+
+                return cv.toDataURL('image/png');
+              };
+
               fresh.pages = outlineSlides.map((label, i) => ({
                 id: uid(`slide_${i}`),
                 label: `${i + 1}. ${label}`,
+                bgImageDataUrl: renderBeamerSlidePng(i, label),
               }));
               fresh.activePageIndex = 0;
-              const slideStepY = 540 + 28;
-              const accentHex = opts.coverColor || '#009eb3';
-              const authorLine = [opts.beamerAuthor || 'SMP Author', opts.beamerOrg || 'SMP', opts.beamerDate || ''].filter(Boolean).join(' · ');
+
+              // Save Slide 1 real PNG for Dashboard cover
+              if (fresh.pages[0]?.bgImageDataUrl) {
+                try {
+                  const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+                  const mapT = rawT ? JSON.parse(rawT) : {};
+                  mapT[fresh.id] = { imgDataUrl: fresh.pages[0].bgImageDataUrl, paperStyle: 'blank', pageMode: 'beamer' };
+                  localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+                } catch {}
+              }
+
+              // Populate editable starter mathBlocks cleanly inside content area of Slide 2..N
               fresh.mathBlocks = outlineSlides.flatMap((secTitle, idx) => {
-                const y0 = idx * slideStepY;
-                if (idx === 0) {
-                  return [
-                    { id: uid('mb'), x: 80, y: y0 + 145, width: 780, latex: fresh.title, fontSize: 32, color: accentHex },
-                    { id: uid('mb'), x: 80, y: y0 + 230, width: 640, latex: authorLine, fontSize: 16, color: '#475569' },
-                  ];
-                }
-                if (idx === 1 && opts.beamerOutline === 'lecture') {
+                if (idx === 0) return [];
+                const y0 = idx * slideH;
+                if (idx === 1 && outlineId === 'lecture') {
                   const toc = outlineSlides.slice(1).map((s, k) => `${k + 1}. ${s}`).join('\n');
                   return [
-                    { id: uid('mb'), x: 64, y: y0 + 40, width: 810, latex: secTitle, fontSize: 24, color: accentHex },
-                    { id: uid('mb'), x: 64, y: y0 + 108, width: 810, latex: toc, fontSize: 18, color: '#0f172a' },
+                    { id: uid('mb'), x: 60, y: y0 + 116, width: 980, latex: toc, fontSize: 20, color: '#0f172a' },
                   ];
                 }
+                const boxKind =
+                  secTitle.includes('Định lý') || secTitle.includes('Kết quả')
+                    ? ('theorem' as const)
+                    : secTitle.includes('Đề bài') || secTitle.includes('Bài tập')
+                    ? ('problem' as const)
+                    : secTitle.includes('Lời giải') || secTitle.includes('Chứng minh')
+                    ? ('solution' as const)
+                    : ('lemma' as const);
                 return [
-                  { id: uid('mb'), x: 64, y: y0 + 40, width: 810, latex: `${idx + 1}. ${secTitle}`, fontSize: 24, color: accentHex },
-                  { id: uid('mb'), x: 64, y: y0 + 112, width: 810, latex: '', fontSize: 17, color: '#0f172a', boxKind: idx === 3 ? ('theorem' as const) : undefined },
+                  { id: uid('mb'), x: 60, y: y0 + 114, width: 980, latex: '', fontSize: 19, color: '#0f172a', boxKind },
                 ];
               });
             }
@@ -7515,36 +7609,11 @@ export default function SmpStudio() {
                 type="button"
                 className="studio-geo-dd-item"
                 style={{ justifyContent: 'flex-start', gap: 8 }}
-                onClick={() => {
-                  // Auto-remove unused blank pages when publishing PDF
-                  const { h: sH } = getSheetSize(doc.pageMode);
-                  if (doc.pageMode !== 'infinite' && sH && doc.pages && doc.pages.length > 1) {
-                    const stepH = sH + 28;
-                    const kept = doc.pages.filter((pg, idx) => {
-                      if (pg.bgImageDataUrl) return true;
-                      const y0 = idx * stepH;
-                      const y1 = y0 + sH;
-                      const hasStroke = doc.strokes.some((st) => st.points.some((pt) => pt.y >= y0 && pt.y <= y1));
-                      const hasDiag = doc.diagrams.some((dg) => dg.y + dg.h >= y0 && dg.y <= y1);
-                      const hasMath = doc.mathBlocks.some((mb) => mb.y >= y0 && mb.y <= y1);
-                      const hasGeo = doc.geoObjects.some((g) => g.kind === 'freePoint' && g.y >= y0 && g.y <= y1);
-                      return hasStroke || hasDiag || hasMath || hasGeo;
-                    });
-                    const finalPages = kept.length > 0 ? kept : [doc.pages[0]];
-                    const removed = doc.pages.length - finalPages.length;
-                    if (removed > 0) {
-                      skipAutoAppendRef.current = true;
-                      setDoc((prev) => ({ ...prev, pages: finalPages }));
-                      notify(`Đã tự bỏ ${removed} trang trắng thừa khi xuất PDF`, 'info');
-                    }
-                  }
-                  window.setTimeout(() => {
-                    if (staticCanvasRef.current) {
-                      exportCanvasToPDF(staticCanvasRef.current, `${doc.title || 'smp-studio'}.pdf`, doc.pageMode === 'beamer');
-                    }
-                    skipAutoAppendRef.current = false;
-                  }, 120);
+                onClick={async () => {
                   setShowExportModal(false);
+                  notify('Đang xuất PDF theo từng trang...', 'info');
+                  await exportDocumentToMultiPagePDF(doc, `${doc.title || 'smp-studio'}.pdf`, { hideDraft });
+                  notify('✓ Đã xuất PDF chuẩn từng trang!', 'success');
                 }}
               >
                 <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} /><span>Tải PDF</span>

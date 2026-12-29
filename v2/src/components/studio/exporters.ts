@@ -3,9 +3,10 @@
 //   TikZ · Full .tex · Vector SVG · 4x PNG · PDF (jsPDF)
 // ========================================================
 import { jsPDF } from 'jspdf';
-import { resolveArrowEndpoints } from './diagramEngine';
-import { evaluateGeoScene } from './geometryKernel';
-import type { StudioDocument } from './types';
+import { renderDiagramElement, resolveArrowEndpoints } from './diagramEngine';
+import { evaluateGeoScene, renderGeoScene } from './geometryKernel';
+import { renderInkStroke } from './inkEngine';
+import type { PaperStyle, StudioDocument } from './types';
 
 function fmt(n: number): string {
   return Number(n.toFixed(2)).toString();
@@ -202,5 +203,266 @@ export function exportCanvasToPDF(canvas: HTMLCanvasElement, filename: string, l
   const x = (pageW - w) / 2;
   const y = (pageH - h) / 2;
   pdf.addImage(imgData, 'PNG', x, y, w, h, undefined, 'FAST');
+  pdf.save(filename);
+}
+
+function loadImageAsync(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function drawPaperPatternForExport(
+  ctx: CanvasRenderingContext2D,
+  paperStyle: PaperStyle,
+  sheetW: number,
+  sheetH: number
+) {
+  const step = 28;
+  const gridColor = 'rgba(15,23,42,0.09)';
+  if (paperStyle === 'dot') {
+    ctx.fillStyle = 'rgba(15,23,42,0.18)';
+    for (let gx = step; gx < sheetW; gx += step) {
+      for (let gy = step; gy < sheetH; gy += step) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 1.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (paperStyle === 'grid' || paperStyle === 'oxy') {
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gx = 0; gx <= sheetW; gx += step) {
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, sheetH);
+    }
+    for (let gy = 0; gy <= sheetH; gy += step) {
+      ctx.moveTo(0, gy);
+      ctx.lineTo(sheetW, gy);
+    }
+    ctx.stroke();
+    if (paperStyle === 'oxy') {
+      const ox = Math.round(sheetW / 2 / step) * step;
+      const oy = Math.round(sheetH / 2 / step) * step;
+      ctx.strokeStyle = 'rgba(15,23,42,0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, oy);
+      ctx.lineTo(sheetW, oy);
+      ctx.moveTo(ox, 0);
+      ctx.lineTo(ox, sheetH);
+      ctx.stroke();
+    }
+  } else if (paperStyle === 'graph') {
+    const subStep = step / 4;
+    ctx.strokeStyle = 'rgba(59,130,246,0.10)';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let gx = 0; gx <= sheetW; gx += subStep) {
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, sheetH);
+    }
+    for (let gy = 0; gy <= sheetH; gy += subStep) {
+      ctx.moveTo(0, gy);
+      ctx.lineTo(sheetW, gy);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(59,130,246,0.24)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let gx = 0; gx <= sheetW; gx += step) {
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, sheetH);
+    }
+    for (let gy = 0; gy <= sheetH; gy += step) {
+      ctx.moveTo(0, gy);
+      ctx.lineTo(sheetW, gy);
+    }
+    ctx.stroke();
+  } else if (
+    paperStyle === 'ruled' ||
+    paperStyle === 'margin-left' ||
+    paperStyle === 'margin-right' ||
+    paperStyle === 'margin-both' ||
+    paperStyle === 'cornell'
+  ) {
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let gy = step * 2; gy <= sheetH; gy += step) {
+      ctx.moveTo(0, gy);
+      ctx.lineTo(sheetW, gy);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,38,38,0.42)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    if (paperStyle === 'margin-left' || paperStyle === 'margin-both' || paperStyle === 'cornell') {
+      const lx = paperStyle === 'cornell' ? Math.round(sheetW * 0.28) : Math.round(sheetW * 0.14);
+      ctx.moveTo(lx, 0);
+      ctx.lineTo(lx, sheetH);
+    }
+    if (paperStyle === 'margin-right' || paperStyle === 'margin-both') {
+      const rx = Math.round(sheetW * 0.86);
+      ctx.moveTo(rx, 0);
+      ctx.lineTo(rx, sheetH);
+    }
+    if (paperStyle === 'cornell') {
+      const sumY = Math.round(sheetH * 0.84);
+      ctx.moveTo(0, sumY);
+      ctx.lineTo(sheetW, sumY);
+    }
+    ctx.stroke();
+  } else if (paperStyle === 'isometric') {
+    ctx.strokeStyle = 'rgba(15,23,42,0.10)';
+    ctx.lineWidth = 0.9;
+    const isoStep = step * 1.15;
+    const hStep = isoStep * Math.sin(Math.PI / 3);
+    const slope = Math.tan(Math.PI / 3);
+    ctx.beginPath();
+    for (let gy = 0; gy <= sheetH; gy += hStep) {
+      ctx.moveTo(0, gy);
+      ctx.lineTo(sheetW, gy);
+    }
+    const dxSpan = sheetH / slope;
+    for (let gx = -dxSpan; gx <= sheetW + dxSpan; gx += isoStep) {
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx + dxSpan, sheetH);
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx - dxSpan, sheetH);
+    }
+    ctx.stroke();
+  }
+}
+
+export async function exportDocumentToMultiPagePDF(
+  doc: StudioDocument,
+  filename: string,
+  opts?: { hideDraft?: boolean }
+) {
+  const isBeamer = doc.pageMode === 'beamer';
+  const sheetW = isBeamer ? 1120 : 840;
+  const sheetH = isBeamer ? 630 : 1188;
+  const scale = 2;
+  const totalPages = Math.max(1, doc.pages?.length || 1);
+  const hideDraft = !!opts?.hideDraft;
+
+  // Determine which pages actually have content (trim trailing blank pages)
+  const evaluatedGeo = evaluateGeoScene(doc.geoObjects);
+  const pageHasContent = (pi: number) => {
+    if (doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 && doc.bgImageDataUrl)) return true;
+    const y0 = pi * sheetH;
+    const y1 = y0 + sheetH;
+    if (doc.strokes.some((st) => (!hideDraft || st.layer !== 'draft') && st.points.some((p) => p.y >= y0 && p.y <= y1))) return true;
+    if (doc.diagrams.some((dg) => dg.y + dg.h >= y0 && dg.y <= y1)) return true;
+    if (doc.mathBlocks.some((mb) => mb.y >= y0 && mb.y <= y1 && (mb.latex || '').trim().length > 0)) return true;
+    if (pi === 0 && doc.geoObjects.length > 0) return true;
+    return false;
+  };
+
+  let lastNonEmpty = 0;
+  for (let pi = 0; pi < totalPages; pi++) {
+    if (pageHasContent(pi)) lastNonEmpty = pi;
+  }
+  const exportPageCount = lastNonEmpty + 1;
+
+  const pdf = new jsPDF({
+    orientation: isBeamer ? 'landscape' : 'portrait',
+    unit: 'pt',
+    format: isBeamer ? [sheetW, sheetH] : 'a4',
+  });
+  const pdfW = pdf.internal.pageSize.getWidth();
+  const pdfH = pdf.internal.pageSize.getHeight();
+
+  const off = document.createElement('canvas');
+  off.width = sheetW * scale;
+  off.height = sheetH * scale;
+  const ctx = off.getContext('2d');
+  if (!ctx) return;
+
+  for (let pi = 0; pi < exportPageCount; pi++) {
+    if (pi > 0) pdf.addPage(isBeamer ? [sheetW, sheetH] : 'a4', isBeamer ? 'landscape' : 'portrait');
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, sheetW, sheetH);
+
+    const pageBg = doc.pages?.[pi]?.bgImageDataUrl || (pi === 0 ? doc.bgImageDataUrl : undefined);
+    if (pageBg) {
+      const img = await loadImageAsync(pageBg);
+      if (img) ctx.drawImage(img, 0, 0, sheetW, sheetH);
+    } else {
+      drawPaperPatternForExport(ctx, doc.paperStyle, sheetW, sheetH);
+    }
+
+    // Clip to this page and translate to page coordinates
+    ctx.beginPath();
+    ctx.rect(0, 0, sheetW, sheetH);
+    ctx.clip();
+    ctx.translate(0, -pi * sheetH);
+
+    // 1. Ink strokes
+    for (const stroke of doc.strokes) {
+      if (hideDraft && stroke.layer === 'draft') continue;
+      renderInkStroke(ctx, stroke, false);
+    }
+    // 2. Diagrams
+    for (const el of doc.diagrams) {
+      renderDiagramElement(ctx, el, doc.diagrams, false);
+    }
+    // 3. Geometry
+    if (doc.geoObjects.length > 0) {
+      renderGeoScene(ctx, evaluatedGeo, doc.geoObjects, {
+        isDark: false,
+        selectedIds: [],
+        pendingIds: [],
+        zoom: 1,
+      });
+    }
+    // 4. Math / Text blocks on this page
+    const y0 = pi * sheetH;
+    const y1 = y0 + sheetH;
+    for (const mb of doc.mathBlocks) {
+      if (mb.y < y0 - 40 || mb.y > y1) continue;
+      const txt = (mb.latex || '').trim();
+      if (!txt && !mb.boxKind) continue;
+      const bw = mb.width || 360;
+      ctx.save();
+      if (mb.boxKind) {
+        const labelMap: Record<string, string> = {
+          problem: 'BÀI TOÁN',
+          lemma: 'BỔ ĐỀ',
+          theorem: 'ĐỊNH LÝ',
+          solution: 'LỜI GIẢI',
+        };
+        ctx.strokeStyle = '#009eb3';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(mb.x, mb.y);
+        ctx.lineTo(mb.x, mb.y + 68);
+        ctx.stroke();
+        ctx.fillStyle = '#008294';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillText(labelMap[mb.boxKind] || mb.boxKind.toUpperCase(), mb.x + 12, mb.y + 14);
+      }
+      ctx.fillStyle = mb.color || '#0f172a';
+      ctx.font = `500 ${mb.fontSize || 18}px Georgia, serif`;
+      const lines = txt.split('\n');
+      lines.forEach((ln, li) => {
+        ctx.fillText(ln, mb.x + (mb.boxKind ? 12 : 4), mb.y + (mb.boxKind ? 38 : 22) + li * ((mb.fontSize || 18) * 1.4), bw - 16);
+      });
+      ctx.restore();
+    }
+
+    ctx.restore();
+    const pageImg = off.toDataURL('image/jpeg', 0.92);
+    pdf.addImage(pageImg, 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+  }
+
   pdf.save(filename);
 }
