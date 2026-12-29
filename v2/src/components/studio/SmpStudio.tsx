@@ -4624,7 +4624,7 @@ export default function SmpStudio() {
                 <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
               </button>
             )}
-            {selObj.kind === 'segment' && (
+            {rawObj?.kind === 'segment' && (
               <>
                 <button
                   type="button"
@@ -4632,7 +4632,7 @@ export default function SmpStudio() {
                   style={{ height: 28, minWidth: 32, padding: '0 7px', borderRadius: 999, fontSize: '0.72rem', fontWeight: 700 }}
                   title="Vạch bằng nhau (0 → 1 → 2 → 3)"
                   onClick={() => {
-                    const cur = selObj.tickMarks || 0;
+                    const cur = rawObj.tickMarks || 0;
                     const nextTick = ((cur + 1) % 4) as 0 | 1 | 2 | 3;
                     commitScene((prev) => ({
                       ...prev,
@@ -4642,11 +4642,11 @@ export default function SmpStudio() {
                     }));
                   }}
                 >
-                  {(selObj.tickMarks || 0) === 0 ? '—' : '|'.repeat(selObj.tickMarks || 0)}
+                  {(rawObj.tickMarks || 0) === 0 ? '—' : '|'.repeat(rawObj.tickMarks || 0)}
                 </button>
                 <button
                   type="button"
-                  className={`studio-btn studio-icon-btn ${selObj.parallelArrow ? 'active' : ''}`}
+                  className={`studio-btn studio-icon-btn ${rawObj.parallelArrow ? 'active' : ''}`}
                   style={{ width: 28, height: 28, borderRadius: '50%' }}
                   title="Mũi tên song song"
                   onClick={() => {
