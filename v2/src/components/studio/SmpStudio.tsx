@@ -1126,7 +1126,7 @@ export default function SmpStudio() {
 
   // Modals
   const [showExportModal, setShowExportModal] = useState(false);
-  const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tikz');
+  const [exportTab, setExportTab] = useState<'tikz' | 'tex'>('tex');
   const [showNotebooksModal, setShowNotebooksModal] = useState(false);
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
   const [showDashboard, setShowDashboard] = useState(() => {
@@ -4882,20 +4882,40 @@ export default function SmpStudio() {
         )}
         {splitView && (
           <>
-          <div style={{ height: '100%', overflowY: 'auto', background: '#f1f5f9', padding: 12, zIndex: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, position: 'sticky', top: 0, background: '#f1f5f9', paddingBottom: 4, zIndex: 2 }}>
-              <button type="button" className={`studio-btn ${splitMode === 'pdf' ? 'active' : ''}`} style={{ height: 26, padding: '0 8px', fontSize: '0.7rem' }} onClick={() => setSplitMode('pdf')}>PDF</button>
-              <button type="button" className={`studio-btn ${splitMode === 'article' ? 'active' : ''}`} style={{ height: 26, padding: '0 8px', fontSize: '0.7rem' }} onClick={() => setSplitMode('article')}>Bài viết SMP</button>
-              <div style={{ flex: 1 }} />
-              <button
-                type="button"
-                className="studio-btn studio-icon-btn"
-                style={{ width: 32, height: 32, minWidth: 32, fontSize: 17, fontWeight: 700, flexShrink: 0, color: '#0f172a' }}
-                title="Đóng chế độ chia đôi"
-                onClick={() => { setSplitView(false); window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40); }}
-              >
-                ✕
-              </button>
+          <div style={{ height: '100%', overflowY: 'auto', background: darkUi ? '#131b26' : '#f1f5f9', padding: '6px 10px 10px', zIndex: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'sticky', top: 0, background: darkUi ? '#131b26' : '#f1f5f9', padding: '2px 0 4px', zIndex: 2 }}>
+              <div className="smp-traffic-group" aria-label="Điều khiển cửa sổ chia đôi">
+                <button
+                  type="button"
+                  className="smp-traffic-dot close"
+                  title="Đóng chia đôi (về chế độ thường)"
+                  aria-label="Đóng chia đôi"
+                  onClick={() => { setSplitView(false); window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40); }}
+                >
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                </button>
+                <button
+                  type="button"
+                  className={`smp-traffic-dot web ${splitMode === 'article' ? 'is-on' : ''}`}
+                  title={splitMode === 'article' ? 'Chuyển về PDF / Tài liệu' : 'Mở bài viết trên web SMP'}
+                  aria-label="Chuyển PDF / Web SMP"
+                  onClick={() => setSplitMode((m) => (m === 'article' ? 'pdf' : 'article'))}
+                >
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" /></svg>
+                </button>
+                <button
+                  type="button"
+                  className="smp-traffic-dot swap"
+                  title="Đổi nhanh chế độ PDF / Web SMP"
+                  aria-label="Mở rộng / Đổi chế độ"
+                  onClick={() => setSplitRatio((r) => (r < 48 ? 50 : 38))}
+                >
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                </button>
+              </div>
+              <span style={{ fontSize: '0.7rem', fontWeight: 600, opacity: 0.65, fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {splitMode === 'article' ? 'Web SMP' : 'Tài liệu / PDF'}
+              </span>
             </div>
             {splitMode === 'article' ? (
               <>
@@ -7522,11 +7542,19 @@ export default function SmpStudio() {
             }
           }}
           onExportNotebookPdf={async (id) => {
-            const loaded = await loadDocument(id);
-            if (!loaded) return;
-            notify(`Đang xuất PDF nhiều trang: ${loaded.title}...`, 'info');
-            await exportDocumentToMultiPagePDF(loaded, `${loaded.title || 'smp-studio'}.pdf`, { hideDraft });
-            notify('✓ Đã tải xuống PDF theo từng trang!', 'success');
+            try {
+              const loaded = await loadDocument(id);
+              if (!loaded) {
+                notify('Không tìm thấy sổ để xuất PDF');
+                return;
+              }
+              notify(`Đang tạo PDF: ${loaded.title}...`);
+              await exportDocumentToMultiPagePDF(loaded, `${loaded.title || 'smp-studio'}.pdf`, { hideDraft });
+              notify('✓ Đã xuất PDF theo từng trang!');
+            } catch (err) {
+              console.error('PDF export error:', err);
+              notify('Xuất PDF thất bại — vui lòng thử lại');
+            }
           }}
           onOpenNotebook={async (id) => {
             const loaded = await loadDocument(id);
@@ -7777,12 +7805,17 @@ export default function SmpStudio() {
                 style={{ justifyContent: 'flex-start', gap: 8 }}
                 onClick={async () => {
                   setShowExportModal(false);
-                  notify('Đang xuất PDF theo từng trang...', 'info');
-                  await exportDocumentToMultiPagePDF(doc, `${doc.title || 'smp-studio'}.pdf`, { hideDraft });
-                  notify('✓ Đã xuất PDF chuẩn từng trang!', 'success');
+                  try {
+                    notify('Đang tạo PDF theo từng trang...');
+                    await exportDocumentToMultiPagePDF(doc, `${doc.title || 'smp-studio'}.pdf`, { hideDraft });
+                    notify('✓ Đã xuất PDF chuẩn từng trang!');
+                  } catch (err) {
+                    console.error('PDF export error:', err);
+                    notify('Xuất PDF thất bại — vui lòng thử lại');
+                  }
                 }}
               >
-                <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" size={14} /><span>Tải PDF</span>
+                <Icon d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9.5 15.5L12 18l2.5-2.5" size={14} /><span>Tải PDF</span>
               </button>
               <button type="button" className="studio-geo-dd-item" style={{ justifyContent: 'flex-start', gap: 8 }} onClick={() => { if (staticCanvasRef.current) exportCanvasToPNG(staticCanvasRef.current, `${doc.title || 'smp-studio'}.png`); setShowExportModal(false); }}>
                 <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={14} /><span>Tải ảnh PNG</span>

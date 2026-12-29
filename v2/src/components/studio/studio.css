@@ -3766,3 +3766,42 @@ body.dark-mode .smp-ios-bar-btn.danger {
     transition: none !important;
   }
 }
+
+/* ── macOS Traffic-Light Controls for Split View ── */
+.smp-traffic-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 999px;
+}
+.smp-traffic-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.72);
+  transition: transform 0.16s var(--smp-ease-spring), filter 0.15s ease;
+}
+.smp-traffic-dot svg {
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.14s ease, transform 0.16s var(--smp-ease-spring);
+}
+.smp-traffic-group:hover .smp-traffic-dot {
+  transform: scale(1.25);
+}
+.smp-traffic-group:hover .smp-traffic-dot svg {
+  opacity: 1;
+  transform: scale(1);
+}
+.smp-traffic-dot.close { background: #ff5f57; }
+.smp-traffic-dot.web { background: #febc2e; }
+.smp-traffic-dot.web.is-on { background: #009eb3; color: #ffffff; }
+.smp-traffic-dot.swap { background: #28c840; }
+.smp-traffic-dot:active { transform: scale(1.1) !important; filter: brightness(0.92); }

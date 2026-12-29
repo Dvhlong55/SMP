@@ -203,7 +203,20 @@ export function exportCanvasToPDF(canvas: HTMLCanvasElement, filename: string, l
   const x = (pageW - w) / 2;
   const y = (pageH - h) / 2;
   pdf.addImage(imgData, 'PNG', x, y, w, h, undefined, 'FAST');
-  pdf.save(filename);
+  // Reliable cross-browser PDF save (triggers Save dialog / immediate download)
+  try {
+    const blob = pdf.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch {
+    pdf.save(filename);
+  }
 }
 
 function loadImageAsync(src: string): Promise<HTMLImageElement | null> {
@@ -388,12 +401,7 @@ export async function renderPageThumbnails(
       renderDiagramElement(ctx, el, doc.diagrams, false);
     }
     if (doc.geoObjects.length > 0) {
-      renderGeoScene(ctx, evaluatedGeo, doc.geoObjects, {
-        isDark: false,
-        selectedIds: [],
-        pendingIds: [],
-        zoom: 1,
-      });
+      renderGeoScene(ctx, evaluatedGeo, [], []);
     }
     const y0 = pi * sheetH;
     const y1 = y0 + sheetH;
@@ -500,12 +508,7 @@ export async function exportDocumentToMultiPagePDF(
     }
     // 3. Geometry
     if (doc.geoObjects.length > 0) {
-      renderGeoScene(ctx, evaluatedGeo, doc.geoObjects, {
-        isDark: false,
-        selectedIds: [],
-        pendingIds: [],
-        zoom: 1,
-      });
+      renderGeoScene(ctx, evaluatedGeo, [], []);
     }
     // 4. Math / Text blocks on this page
     const y0 = pi * sheetH;
@@ -547,5 +550,18 @@ export async function exportDocumentToMultiPagePDF(
     pdf.addImage(pageImg, 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
   }
 
-  pdf.save(filename);
+  // Reliable cross-browser PDF save (triggers Save dialog / immediate download)
+  try {
+    const blob = pdf.output('blob');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch {
+    pdf.save(filename);
+  }
 }
