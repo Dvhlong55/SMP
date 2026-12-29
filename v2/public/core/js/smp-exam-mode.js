@@ -204,6 +204,19 @@
     } catch (e) {}
   }
 
+  function playVoice(name) {
+    try {
+      var audio = new Audio('/core/audio/exam/' + name + '.wav');
+      audio.volume = 0.95;
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { playBell(); });
+      }
+    } catch (e) {
+      playBell();
+    }
+  }
+
   function loadAllRooms() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
     catch (e) { return {}; }
@@ -369,8 +382,26 @@
           lastRenderedTime = txt2;
         }
         cardEl?.classList.toggle('warning', rem > 0 && rem <= 900);
+        if (!cur.paused) {
+          cur.cues = cur.cues || {};
+          var changed = false;
+          if (!cur.cues.half && cur.durationSec >= 1200 && rem <= Math.floor(cur.durationSec / 2) && rem > 900) {
+            cur.cues.half = true; changed = true;
+            if (cur.sound !== false) playVoice('half');
+            if (window.smpToast) window.smpToast('Đã trôi qua một nửa thời gian làm bài.', 'info');
+          } else if (!cur.cues.min15 && cur.durationSec > 900 && rem <= 900 && rem > 300) {
+            cur.cues.min15 = true; changed = true;
+            if (cur.sound !== false) playVoice('min15');
+            if (window.smpToast) window.smpToast('Còn 15 phút nữa là hết giờ làm bài.', 'info');
+          } else if (!cur.cues.min5 && cur.durationSec > 300 && rem <= 300 && rem > 0) {
+            cur.cues.min5 = true; changed = true;
+            if (cur.sound !== false) playVoice('min5');
+            if (window.smpToast) window.smpToast('Còn 5 phút cuối — kiểm tra lại bài nhé!', 'info');
+          }
+          if (changed) setCurrentRoom(cur);
+        }
         if (rem <= 0 && !cur.paused) {
-          if (cur.sound !== false) playBell();
+          if (cur.sound !== false) playVoice('end');
           if (window.smpToast) window.smpToast('Hết giờ làm bài!', 'info');
           exitExamRoom(true);
         }
