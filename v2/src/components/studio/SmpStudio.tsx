@@ -982,66 +982,6 @@ export default function SmpStudio() {
   const overviewLongPressRef = useRef<number | null>(null);
   const pendingTouchGeoRef = useRef<{ pointerId: number; screenX: number; screenY: number; worldPt: Point2D } | null>(null);
 
-  const deletePageAt = useCallback(
-    (idx: number) => {
-      const pages = doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }];
-      if (pages.length <= 1) {
-        notify('Không thể xóa trang duy nhất', 'info');
-        setOverviewDeleteIdx(null);
-        return;
-      }
-      const { h: rawH } = getSheetSize(doc.pageMode);
-      const sheetH = rawH || 1188;
-      const y0 = idx * sheetH;
-      const y1 = y0 + sheetH;
-      const nextPages = pages.filter((_, i) => i !== idx);
-      const nextStrokes = doc.strokes
-        .filter((st) => !st.points.every((pt) => pt.y >= y0 && pt.y < y1))
-        .map((st) => ({
-          ...st,
-          points: st.points.map((pt) => (pt.y >= y1 ? { ...pt, y: pt.y - sheetH } : pt)),
-        }));
-      const nextDiagrams = doc.diagrams
-        .filter((dg) => !(dg.y >= y0 && dg.y < y1))
-        .map((dg) => (dg.y >= y1 ? { ...dg, y: dg.y - sheetH } : dg));
-      const nextMath = doc.mathBlocks
-        .filter((mb) => !(mb.y >= y0 && mb.y < y1))
-        .map((mb) => (mb.y >= y1 ? { ...mb, y: mb.y - sheetH } : mb));
-      const nextGeo = doc.geoObjects.map((g) =>
-        g.kind === 'freePoint' && g.y >= y1 ? { ...g, y: g.y - sheetH } : g
-      );
-      const nextDoc: StudioDocument = {
-        ...doc,
-        pages: nextPages,
-        bgImageDataUrl: idx === 0 ? nextPages[0]?.bgImageDataUrl : doc.bgImageDataUrl,
-        activePageIndex: Math.min(doc.activePageIndex || 0, nextPages.length - 1),
-        strokes: nextStrokes,
-        diagrams: nextDiagrams,
-        mathBlocks: nextMath,
-        geoObjects: nextGeo,
-      };
-      skipAutoAppendRef.current = true;
-      commitScene(() => nextDoc);
-      setOverviewDeleteIdx(null);
-      notify(`Đã xóa Trang ${idx + 1}`, 'info');
-      window.setTimeout(() => {
-        skipAutoAppendRef.current = false;
-      }, 250);
-      renderPageThumbnails(nextDoc, { hideDraft, thumbWidth: nextDoc.pageMode === 'beamer' ? 280 : 210 }).then((urls) => {
-        setOverviewThumbs(urls);
-        if (urls[0]) {
-          try {
-            const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
-            const mapT = rawT ? JSON.parse(rawT) : {};
-            mapT[nextDoc.id] = { imgDataUrl: urls[0], paperStyle: nextDoc.paperStyle, pageMode: nextDoc.pageMode };
-            localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
-          } catch {}
-        }
-      });
-    },
-    [doc, getSheetSize, commitScene, notify, hideDraft]
-  );
-
   useEffect(() => {
     if (!showPageOverview) return;
     let alive = true;
@@ -1702,6 +1642,66 @@ export default function SmpStudio() {
     if (mode === 'beamer') return { w: 1120, h: 630 };
     return { w: 0, h: 0 };
   }, []);
+
+  const deletePageAt = useCallback(
+    (idx: number) => {
+      const pages = doc.pages && doc.pages.length > 0 ? doc.pages : [{ id: 'p0', bgImageDataUrl: doc.bgImageDataUrl, strokes: [], diagrams: [], geoObjects: [], mathBlocks: [] }];
+      if (pages.length <= 1) {
+        notify('Không thể xóa trang duy nhất');
+        setOverviewDeleteIdx(null);
+        return;
+      }
+      const { h: rawH } = getSheetSize(doc.pageMode);
+      const sheetH = rawH || 1188;
+      const y0 = idx * sheetH;
+      const y1 = y0 + sheetH;
+      const nextPages = pages.filter((_, i) => i !== idx);
+      const nextStrokes = doc.strokes
+        .filter((st) => !st.points.every((pt) => pt.y >= y0 && pt.y < y1))
+        .map((st) => ({
+          ...st,
+          points: st.points.map((pt) => (pt.y >= y1 ? { ...pt, y: pt.y - sheetH } : pt)),
+        }));
+      const nextDiagrams = doc.diagrams
+        .filter((dg) => !(dg.y >= y0 && dg.y < y1))
+        .map((dg) => (dg.y >= y1 ? { ...dg, y: dg.y - sheetH } : dg));
+      const nextMath = doc.mathBlocks
+        .filter((mb) => !(mb.y >= y0 && mb.y < y1))
+        .map((mb) => (mb.y >= y1 ? { ...mb, y: mb.y - sheetH } : mb));
+      const nextGeo = doc.geoObjects.map((g) =>
+        g.kind === 'freePoint' && g.y >= y1 ? { ...g, y: g.y - sheetH } : g
+      );
+      const nextDoc: StudioDocument = {
+        ...doc,
+        pages: nextPages,
+        bgImageDataUrl: idx === 0 ? nextPages[0]?.bgImageDataUrl : doc.bgImageDataUrl,
+        activePageIndex: Math.min(doc.activePageIndex || 0, nextPages.length - 1),
+        strokes: nextStrokes,
+        diagrams: nextDiagrams,
+        mathBlocks: nextMath,
+        geoObjects: nextGeo,
+      };
+      skipAutoAppendRef.current = true;
+      commitScene(() => nextDoc);
+      setOverviewDeleteIdx(null);
+      notify(`Đã xóa Trang ${idx + 1}`);
+      window.setTimeout(() => {
+        skipAutoAppendRef.current = false;
+      }, 250);
+      renderPageThumbnails(nextDoc, { hideDraft, thumbWidth: nextDoc.pageMode === 'beamer' ? 280 : 210 }).then((urls) => {
+        setOverviewThumbs(urls);
+        if (urls[0]) {
+          try {
+            const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+            const mapT = rawT ? JSON.parse(rawT) : {};
+            mapT[nextDoc.id] = { imgDataUrl: urls[0], paperStyle: nextDoc.paperStyle, pageMode: nextDoc.pageMode };
+            localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+          } catch {}
+        }
+      });
+    },
+    [doc, getSheetSize, commitScene, notify, hideDraft]
+  );
 
   const clampCamera = useCallback(
     (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
