@@ -95,24 +95,62 @@ const OLYMPIAD_SNIPPETS: { label: string; insert: string }[] = [
 ];
 
 const GEO_HINTS: Partial<Record<GeoTool, string>> = {
-  'geo-point': 'Chạm để đặt điểm tự do A, B, C...',
-  'geo-segment': 'Chọn 2 điểm để dựng đoạn thẳng',
-  'geo-line': 'Chọn 2 điểm để dựng đường thẳng',
-  'geo-ray': 'Chọn gốc tia và 1 điểm định hướng',
-  'geo-circle': 'Chọn tâm, rồi chọn 1 điểm trên đường tròn',
-  'geo-midpoint': 'Chọn 2 điểm, 1 đoạn thẳng (trung điểm), hoặc 1 đường tròn (tâm)',
-  'geo-perp': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường vuông góc',
-  'geo-parallel': 'Chọn 1 điểm, rồi chọn 1 đoạn/đường thẳng để dựng đường song song',
-  'geo-bisector': 'Chọn 2 điểm để dựng đường trung trực',
-  'geo-intersect': 'Chọn 2 đối tượng (đường/đoạn/đường tròn) để lấy giao điểm',
-  'geo-circumcircle': 'Chọn 3 đỉnh tam giác để dựng đường tròn ngoại tiếp (O)',
-  'geo-incircle': 'Chọn 3 đỉnh tam giác để dựng đường tròn nội tiếp (I)',
-  'geo-orthocenter': 'Chọn 3 đỉnh tam giác để dựng trực tâm H',
-  'geo-centroid': 'Chọn 3 đỉnh tam giác để dựng trọng tâm G',
-  'geo-tangent': 'Chọn 1 điểm và 1 đường tròn để dựng 2 tiếp tuyến',
-  'geo-polar': 'Chọn (Điểm + Đường tròn) → Đối cực, hoặc (Đường thẳng + Đường tròn) → Cực',
-  'geo-measure-len': 'Chọn 1 đoạn thẳng (hoặc 2 điểm) để đo độ dài',
-  'geo-measure-angle': 'Chọn 3 điểm A, B, C để đo góc ∠ABC',
+  'geo-point': 'Điểm tự do: chạm vào trang giấy để đặt điểm',
+  'geo-segment': 'Đoạn thẳng: chọn 2 điểm',
+  'geo-line': 'Đường thẳng: chọn 2 điểm',
+  'geo-ray': 'Tia: chọn gốc tia và 1 điểm định hướng',
+  'geo-circle': 'Đường tròn: chọn tâm rồi chọn 1 điểm trên đường tròn',
+  'geo-midpoint': 'Trung điểm / Tâm: chọn 2 điểm, 1 đoạn thẳng, hoặc 1 đường tròn',
+  'geo-perp': 'Vuông góc: chọn 1 điểm và 1 đường thẳng',
+  'geo-parallel': 'Song song: chọn 1 điểm và 1 đường thẳng',
+  'geo-bisector': 'Trung trực: chọn 2 điểm',
+  'geo-angle-bisector': 'Phân giác: chọn 3 điểm A, B, C (B là đỉnh góc)',
+  'geo-intersect': 'Giao điểm: chọn 2 đối tượng (đường / đường tròn)',
+  'geo-circumcircle': 'Đường tròn ngoại tiếp (O): chọn 3 đỉnh tam giác',
+  'geo-incircle': 'Đường tròn nội tiếp (I): chọn 3 đỉnh tam giác',
+  'geo-circumcenter': 'Tâm ngoại tiếp O: chọn 3 đỉnh tam giác',
+  'geo-incenter': 'Tâm nội tiếp I: chọn 3 đỉnh tam giác',
+  'geo-orthocenter': 'Trực tâm H: chọn 3 đỉnh tam giác',
+  'geo-centroid': 'Trọng tâm G: chọn 3 đỉnh tam giác',
+  'geo-lemoine': 'Điểm Lemoine K: chọn 3 đỉnh tam giác',
+  'geo-ninepointcenter': 'Tâm 9 điểm N: chọn 3 đỉnh tam giác',
+  'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
+  'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
+  'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
+  'geo-invert': 'Nghịch đảo điểm: chọn 1 đường tròn rồi chọn điểm',
+  'geo-tangent': 'Hai tiếp tuyến: chọn 1 điểm và 1 đường tròn',
+  'geo-polar': 'Cực & Đối cực: chọn (Điểm hoặc Đường) và 1 đường tròn',
+  'geo-measure-len': 'Đo độ dài: chọn 1 đoạn thẳng hoặc 2 điểm',
+  'geo-measure-angle': 'Đo góc: chọn 3 điểm A, B, C (B là đỉnh góc)',
+};
+
+const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
+  'geo-segment': 2,
+  'geo-line': 2,
+  'geo-ray': 2,
+  'geo-circle': 2,
+  'geo-midpoint': 2,
+  'geo-perp': 2,
+  'geo-parallel': 2,
+  'geo-bisector': 2,
+  'geo-angle-bisector': 3,
+  'geo-intersect': 2,
+  'geo-circumcircle': 3,
+  'geo-incircle': 3,
+  'geo-circumcenter': 3,
+  'geo-incenter': 3,
+  'geo-orthocenter': 3,
+  'geo-centroid': 3,
+  'geo-lemoine': 3,
+  'geo-ninepointcenter': 3,
+  'geo-ninepoint': 3,
+  'geo-eulerline': 3,
+  'geo-radicalaxis': 2,
+  'geo-invert': 2,
+  'geo-tangent': 2,
+  'geo-polar': 2,
+  'geo-measure-len': 2,
+  'geo-measure-angle': 3,
 };
 
 function uid(prefix: string): string {
@@ -931,6 +969,7 @@ export default function SmpStudio() {
   const [geoBarSub, setGeoBarSub] = useState<'color' | 'stroke' | 'more' | null>(null);
   const [isDraggingGeo, setIsDraggingGeo] = useState(false);
   const [geoPendingIds, setGeoPendingIds] = useState<string[]>([]);
+  const [lastGeoToolByGroup, setLastGeoToolByGroup] = useState<Record<string, GeoTool>>({});
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
   const [lassoMathIds, setLassoMathIds] = useState<string[]>([]);
@@ -2475,8 +2514,8 @@ export default function SmpStudio() {
         return;
       }
 
-      // Three-point triangle tools: circumcircle, incircle, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline
-      if (['geo-circumcircle', 'geo-incircle', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
+      // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline
+      if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -2487,11 +2526,19 @@ export default function SmpStudio() {
         } else {
           const [aId, bId, cId] = nextPending;
           const extras: GeoObject[] = [];
-          if (geoTool === 'geo-circumcircle') {
+          if (geoTool === 'geo-angle-bisector') {
+            const iId = uid('bisPt');
+            extras.push({ id: iId, kind: 'specialPoint', special: 'incenter', aId: bId, bId: aId, cId, label: '' });
+            extras.push({ id: uid('bis'), kind: 'line', aId: bId, bId: iId, dashed: false });
+          } else if (geoTool === 'geo-circumcircle') {
             extras.push({ id: uid('cc'), kind: 'circumcircle', aId, bId, cId });
             extras.push({ id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId, bId, cId, label: 'O' });
           } else if (geoTool === 'geo-incircle') {
             extras.push({ id: uid('ic'), kind: 'incircle', aId, bId, cId, dashed: true });
+            extras.push({ id: uid('I'), kind: 'specialPoint', special: 'incenter', aId, bId, cId, label: 'I' });
+          } else if (geoTool === 'geo-circumcenter') {
+            extras.push({ id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId, bId, cId, label: 'O' });
+          } else if (geoTool === 'geo-incenter') {
             extras.push({ id: uid('I'), kind: 'specialPoint', special: 'incenter', aId, bId, cId, label: 'I' });
           } else if (geoTool === 'geo-ninepoint') {
             extras.push({ id: uid('np'), kind: 'ninePointCircle', aId, bId, cId, dashed: true });
@@ -6264,16 +6311,25 @@ export default function SmpStudio() {
             }}
           >
             {modeTab === 'ink' && <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} />}
-            {modeTab === 'diagram' && <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} />}
+            {modeTab === 'diagram' && <Icon d="M4 4h6v5H4zM14 15h6v5h-6zM10 6.5h4a2 2 0 0 1 2 2V15" size={15} />}
             {modeTab === 'geo' && <Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={18} />}
             {modeTab === 'math' && <span style={{ fontWeight: 700 }}>∑</span>}
+            <span className="studio-di-corner-caret" />
           </button>
           {showDiPillars && !islandDragPos && (
-            <div className="studio-di-flyout" style={{ flexDirection: 'row', minWidth: 'auto', gap: 6, padding: '6px 8px' }} onClick={(e) => e.stopPropagation()}>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'ink' ? 'active' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}><Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'diagram' ? 'active' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={15} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'geo' ? 'active' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}><Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={18} /></button>
-              <button type="button" className={`studio-btn studio-icon-btn ${modeTab === 'math' ? 'active' : ''}`} title="LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}><span style={{ fontWeight: 700 }}>∑</span></button>
+            <div className="studio-di-flyout studio-di-mode-menu" onClick={(e) => e.stopPropagation()}>
+              <button type="button" className={`studio-di-mode-item ${modeTab === 'ink' ? 'active' : ''}`} title="Viết tay" onClick={() => { setModeTab('ink'); setTool('fountain'); setShowDiPillars(false); }}>
+                <Icon d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" size={14} /><span>Viết</span>
+              </button>
+              <button type="button" className={`studio-di-mode-item ${modeTab === 'diagram' ? 'active' : ''}`} title="Sơ đồ" onClick={() => { setModeTab('diagram'); setTool('rect'); setShowDiPillars(false); }}>
+                <Icon d="M4 4h6v5H4zM14 15h6v5h-6zM10 6.5h4a2 2 0 0 1 2 2V15" size={14} /><span>Sơ đồ</span>
+              </button>
+              <button type="button" className={`studio-di-mode-item ${modeTab === 'geo' ? 'active' : ''}`} title="Hình học" onClick={() => { setModeTab('geo'); setTool('geo-point'); setShowDiPillars(false); }}>
+                <Icon d="M12 12m-9.5 0a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.25 3.77L4.22 17.45L21.46 12.83Z" size={15} /><span>Hình</span>
+              </button>
+              <button type="button" className={`studio-di-mode-item ${modeTab === 'math' ? 'active' : ''}`} title="Toán / LaTeX" onClick={() => { setModeTab('math'); setTool('math'); setShowDiPillars(false); }}>
+                <span style={{ fontWeight: 700, fontSize: '0.9rem', lineHeight: 1 }}>∑</span><span>Toán</span>
+              </button>
             </div>
           )}
           </div>
@@ -6567,22 +6623,23 @@ export default function SmpStudio() {
                       title: 'Điểm',
                       icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
                       items: [
-                        { t: 'geo-point', label: 'Điểm tự do', icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
-                        { t: 'geo-midpoint', label: 'Trung điểm', icon: 'M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
-                        { t: 'geo-intersect', label: 'Giao điểm', icon: 'M4 20 20 4M4 4l16 16' },
+                        { t: 'geo-point' as GeoTool, label: 'Điểm tự do', icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+                        { t: 'geo-midpoint' as GeoTool, label: 'Trung điểm', icon: 'M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+                        { t: 'geo-intersect' as GeoTool, label: 'Giao điểm', icon: 'M4 20 20 4M4 4l16 16' },
                       ],
                     },
                     {
                       gid: 'lines',
-                      title: 'Đường thẳng',
-                      icon: 'M4 20 20 4',
+                      title: 'Đường',
+                      icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
                       items: [
-                        { t: 'geo-segment', label: 'Đoạn thẳng', icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-                        { t: 'geo-line', label: 'Đường thẳng', icon: 'M2 22L22 2M8.5 15.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 8.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
-                        { t: 'geo-ray', label: 'Tia', icon: 'M5 19L22 2M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13.5 10.5m-1.7 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0' },
-                        { t: 'geo-perp', label: 'Vuông góc', icon: 'M12 3v18M4 18h16M12 14h4v4' },
-                        { t: 'geo-parallel', label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
-                        { t: 'geo-bisector', label: 'Trung trực', icon: 'M4 18h16M12 3v15' },
+                        { t: 'geo-segment' as GeoTool, label: 'Đoạn thẳng', icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-line' as GeoTool, label: 'Đường thẳng', icon: 'M2 22L22 2M8.5 15.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.5 8.5m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                        { t: 'geo-ray' as GeoTool, label: 'Tia', icon: 'M5 19L22 2M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13.5 10.5m-1.7 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0' },
+                        { t: 'geo-perp' as GeoTool, label: 'Vuông góc', icon: 'M12 3v18M4 18h16M12 14h4v4' },
+                        { t: 'geo-parallel' as GeoTool, label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
+                        { t: 'geo-bisector' as GeoTool, label: 'Trung trực', icon: 'M4 18h16M12 3v15' },
+                        { t: 'geo-angle-bisector' as GeoTool, label: 'Phân giác', icon: 'M4 19h16M4 19L16 5M4 19l14-6' },
                       ],
                     },
                     {
@@ -6590,32 +6647,51 @@ export default function SmpStudio() {
                       title: 'Đường tròn',
                       icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0',
                       items: [
-                        { t: 'geo-circle', label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
-                        { t: 'geo-circumcircle', label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
-                        { t: 'geo-incircle', label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
-                        { t: 'geo-ninepoint', label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0' },
-                        { t: 'geo-radicalaxis', label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
-                        { t: 'geo-invert', label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
-                        { t: 'geo-tangent', label: 'Hai tiếp tuyến', icon: 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7' },
-                        { t: 'geo-polar', label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
-                        { t: 'geo-measure-len', label: 'Đo độ dài', icon: 'M4 16L16 4M7 13l2 2M10 10l2 2M13 7l2 2' },
-                        { t: 'geo-measure-angle', label: 'Đo góc', icon: 'M4 19h16M4 19L16 5M11 19a7 7 0 0 0-2.2-5.1' },
+                        { t: 'geo-circle' as GeoTool, label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
+                        { t: 'geo-circumcircle' as GeoTool, label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
+                        { t: 'geo-incircle' as GeoTool, label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                        { t: 'geo-ninepoint' as GeoTool, label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0' },
+                        { t: 'geo-tangent' as GeoTool, label: 'Hai tiếp tuyến', icon: 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7' },
                       ],
                     },
                     {
                       gid: 'centers',
-                      title: 'Tâm tam giác',
+                      title: 'Tam giác',
                       icon: 'M12 3l9 16H3z',
                       items: [
-                        { t: 'geo-orthocenter', label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
-                        { t: 'geo-centroid', label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-                        { t: 'geo-lemoine', label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
-                        { t: 'geo-ninepointcenter', label: 'Tâm 9 điểm N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
-                        { t: 'geo-eulerline', label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
+                        { t: 'geo-circumcenter' as GeoTool, label: 'Tâm ngoại tiếp O', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                        { t: 'geo-incenter' as GeoTool, label: 'Tâm nội tiếp I', icon: 'M12 3l9 16H3zM12 14m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                        { t: 'geo-orthocenter' as GeoTool, label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
+                        { t: 'geo-centroid' as GeoTool, label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-lemoine' as GeoTool, label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
+                        { t: 'geo-ninepointcenter' as GeoTool, label: 'Tâm 9 điểm N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-eulerline' as GeoTool, label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },
-                  ] as const).map((grp) => {
-                    const isGroupActive = grp.items.some((i) => i.t === tool);
+                    {
+                      gid: 'advanced',
+                      title: 'Nâng cao',
+                      icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19',
+                      items: [
+                        { t: 'geo-radicalaxis' as GeoTool, label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
+                        { t: 'geo-polar' as GeoTool, label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-invert' as GeoTool, label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
+                      ],
+                    },
+                    {
+                      gid: 'measure',
+                      title: 'Đo',
+                      icon: 'M4 16L16 4M7 13l2 2M10 10l2 2M13 7l2 2',
+                      items: [
+                        { t: 'geo-measure-len' as GeoTool, label: 'Đo độ dài', icon: 'M4 16L16 4M7 13l2 2M10 10l2 2M13 7l2 2' },
+                        { t: 'geo-measure-angle' as GeoTool, label: 'Đo góc', icon: 'M4 19h16M4 19L16 5M11 19a7 7 0 0 0-2.2-5.1' },
+                      ],
+                    },
+                  ]).map((grp) => {
+                    const activeItem = grp.items.find((i) => i.t === tool);
+                    const isGroupActive = !!activeItem;
+                    const lastTool = lastGeoToolByGroup[grp.gid];
+                    const displayItem = activeItem || grp.items.find((i) => i.t === lastTool) || grp.items[0];
                     return (
                       <div
                         key={grp.gid}
@@ -6624,28 +6700,41 @@ export default function SmpStudio() {
                       >
                         <button
                           type="button"
+                          data-di-active={isGroupActive ? '1' : undefined}
                           className={`studio-btn studio-icon-btn ${isGroupActive ? 'active' : ''}`}
-                          title={`${grp.title} (mặc định: ${grp.items[0].label})`}
+                          title={`${grp.title} (${displayItem.label})`}
                           onClick={() => {
-                            if (!isGroupActive) setTool(grp.items[0].t);
-                            setDiFlyout(grp.gid);
+                            if (!isGroupActive) {
+                              setTool(displayItem.t);
+                              setGeoPendingIds([]);
+                            }
+                            setDiFlyout((f) => (f === grp.gid ? null : grp.gid));
                           }}
                         >
-                          <Icon d={grp.icon} size={15} />
+                          <Icon d={displayItem.icon} size={15} />
+                          <span className="studio-di-corner-caret" />
                         </button>
                         {diFlyout === grp.gid && (
                           <div className="studio-di-flyout" onClick={(e) => e.stopPropagation()}>
-                            <div style={{ fontWeight: 700, fontSize: '0.72rem', opacity: 0.7, padding: '2px 6px' }}>{grp.title}</div>
+                            <div style={{ fontWeight: 700, fontSize: '0.7rem', opacity: 0.65, padding: '2px 8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{grp.title}</div>
                             {grp.items.map((it) => (
                               <button
                                 key={it.t}
                                 type="button"
                                 className={`studio-geo-dd-item ${tool === it.t ? 'active' : ''}`}
-                                style={{ justifyContent: 'flex-start', gap: 8 }}
-                                onClick={() => { setTool(it.t); setDiFlyout(null); }}
+                                style={{ justifyContent: 'space-between', gap: 8 }}
+                                onClick={() => {
+                                  setTool(it.t);
+                                  setGeoPendingIds([]);
+                                  setLastGeoToolByGroup((prev) => ({ ...prev, [grp.gid]: it.t }));
+                                  setDiFlyout(null);
+                                }}
                               >
-                                <Icon d={it.icon} size={14} />
-                                <span>{it.label}</span>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                                  <Icon d={it.icon} size={14} />
+                                  <span>{it.label}</span>
+                                </span>
+                                {tool === it.t && <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>✓</span>}
                               </button>
                             ))}
                           </div>
@@ -6653,110 +6742,6 @@ export default function SmpStudio() {
                       </div>
                     );
                   })}
-                  <div className="studio-di-anchor">
-                    <button
-                      type="button"
-                      className={`studio-btn studio-icon-btn ${diFlyout === 'tikz-in' ? 'active' : ''}`}
-                      title="Nhập mã TikZ → Hình học động"
-                      onClick={() => setDiFlyout((f) => (f === 'tikz-in' ? null : 'tikz-in'))}
-                    >
-                      <Icon d="M16 18l6-6-6-6M8 6l-6 6 6 6" size={14} />
-                    </button>
-                    {diFlyout === 'tikz-in' && (
-                      <div className="studio-di-flyout" style={{ minWidth: 290 }} onClick={(e) => e.stopPropagation()}>
-                        <div style={{ display: 'flex', gap: 4, marginBottom: 4 }}>
-                          <button type="button" className={`studio-btn ${importTab === 'tikz' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('tikz')}>TeX</button>
-                          <button type="button" className={`studio-btn ${importTab === 'json' ? 'active' : ''}`} style={{ flex: 1, height: 24, fontSize: '0.7rem', justifyContent: 'center' }} onClick={() => setImportTab('json')}>Đề bài / Ảnh</button>
-                        </div>
-                        {geoProblemImg && importTab === 'json' && (
-                          <div style={{ position: 'relative', marginBottom: 6, borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(15,23,42,0.14)' }}>
-                            <img src={geoProblemImg} alt="Ảnh đề bài" style={{ width: '100%', maxHeight: 110, objectFit: 'contain', display: 'block', background: 'rgba(255,255,255,0.6)' }} />
-                            <button
-                              type="button"
-                              className="studio-btn studio-icon-btn"
-                              style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, minWidth: 22, padding: 0, fontSize: 12 }}
-                              onClick={() => setGeoProblemImg(null)}
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        )}
-                        <textarea
-                          className="studio-math-raw"
-                          style={{ minHeight: 96, fontSize: '0.75rem', fontFamily: importTab === 'tikz' ? 'JetBrains Mono, monospace' : 'inherit' }}
-                          value={tikzInput}
-                          onChange={(e) => setTikzInput(e.target.value)}
-                          onPaste={(e) => {
-                            if (importTab !== 'json') return;
-                            const items = e.clipboardData?.items;
-                            if (!items) return;
-                            for (const it of Array.from(items)) {
-                              if (it.type.startsWith('image/')) {
-                                const file = it.getAsFile();
-                                if (!file) continue;
-                                const reader = new FileReader();
-                                reader.onload = () => setGeoProblemImg(String(reader.result || ''));
-                                reader.readAsDataURL(file);
-                                e.preventDefault();
-                                break;
-                              }
-                            }
-                          }}
-                          placeholder=""
-                        />
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
-                          {importTab === 'json' && (
-                            <label
-                              className="studio-btn studio-icon-btn"
-                              title="Đính kèm ảnh đề bài"
-                              style={{ width: 30, height: 28, minWidth: 30, cursor: 'pointer' }}
-                            >
-                              <Icon d="M3 5h18v14H3zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-5-5L5 21" size={15} />
-                              <input
-                                type="file"
-                                accept="image/*"
-                                style={{ display: 'none' }}
-                                onChange={(e) => {
-                                  const file = e.target.files?.[0];
-                                  if (!file) return;
-                                  const reader = new FileReader();
-                                  reader.onload = () => setGeoProblemImg(String(reader.result || ''));
-                                  reader.readAsDataURL(file);
-                                }}
-                              />
-                            </label>
-                          )}
-                          <button
-                            type="button"
-                            className="studio-btn active"
-                            style={{ flex: 1, justifyContent: 'center', height: 28 }}
-                            onClick={() => {
-                              if (importTab === 'tikz') {
-                                const parsed = parseTikZToGeoObjects(tikzInput, 420, 520, 58);
-                                if (parsed.length === 0) {
-                                  notify('Chưa đọc được hình từ mã vừa dán.', 'error');
-                                  return;
-                                }
-                                commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...parsed] }));
-                                notify(`Đã dựng ${parsed.length} đối tượng động!`, 'success');
-                              } else {
-                                if (!tikzInput.trim() && !geoProblemImg) {
-                                  notify('Hãy nhập đề bài hoặc đính kèm ảnh trước nhé.', 'info');
-                                  return;
-                                }
-                                notify('Đang phân tích và dựng hình động...', 'info');
-                              }
-                              setDiFlyout(null);
-                              setTikzInput('');
-                              setGeoProblemImg(null);
-                            }}
-                          >
-                            Dựng hình động
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
                 </>
               )}
 
@@ -7163,7 +7148,17 @@ export default function SmpStudio() {
         </div>
       )}
 
-      
+      {modeTab === 'geo' && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
+        <div className="studio-geo-hint-bar" role="status" aria-live="polite">
+          <span className="hint-dot" />
+          <span>{GEO_HINTS[tool as GeoTool]}</span>
+          {GEO_TOTAL_STEPS[tool as GeoTool] && (
+            <span className="hint-step">
+              {geoPendingIds.length}/{GEO_TOTAL_STEPS[tool as GeoTool]}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
