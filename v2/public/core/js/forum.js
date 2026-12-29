@@ -796,7 +796,7 @@ function applyFilters() {
         return;
     }
 
-    container.innerHTML = threads.map(t => {
+    const renderThreadCardHtml = (t) => {
         let tagsHtml = '';
         const tags = parseTagsFromContent(t.content);
         if (tags.length > 0) {
@@ -822,8 +822,58 @@ function applyFilters() {
             ${previewHtml}
         </div>
         `;
-    }).join('');
-    typesetForumEl(container);
+    };
+
+    // Progressive / Infinite Scroll Batch Rendering (12 cards per batch)
+    if (window._forumScrollObserver) {
+        window._forumScrollObserver.disconnect();
+        window._forumScrollObserver = null;
+    }
+    const BATCH_SIZE = 12;
+    let renderedCount = 0;
+    container.innerHTML = '';
+
+    const sentinel = document.createElement('div');
+    sentinel.id = 'forum-load-sentinel';
+    sentinel.style.cssText = 'grid-column: 1 / -1; height: 24px; text-align: center; font-size: 0.78rem; color: var(--text-muted); padding: 8px 0;';
+
+    const appendNextBatch = () => {
+        if (renderedCount >= threads.length) {
+            sentinel.remove();
+            if (window._forumScrollObserver) window._forumScrollObserver.disconnect();
+            return;
+        }
+        const slice = threads.slice(renderedCount, renderedCount + BATCH_SIZE);
+        renderedCount += slice.length;
+
+        const temp = document.createElement('div');
+        temp.innerHTML = slice.map(renderThreadCardHtml).join('');
+        const newNodes = Array.from(temp.children);
+        newNodes.forEach(node => container.insertBefore(node, sentinel.parentNode === container ? sentinel : null));
+
+        if (renderedCount < threads.length) {
+            sentinel.textContent = `Đang tải thêm (${renderedCount}/${threads.length})...`;
+            if (sentinel.parentNode !== container) container.appendChild(sentinel);
+        } else {
+            sentinel.remove();
+            if (window._forumScrollObserver) window._forumScrollObserver.disconnect();
+        }
+
+        if (newNodes.length && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise(newNodes).catch(() => {});
+        }
+    };
+
+    appendNextBatch();
+
+    if (renderedCount < threads.length && typeof IntersectionObserver !== 'undefined') {
+        window._forumScrollObserver = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+                appendNextBatch();
+            }
+        }, { rootMargin: '240px 0px' });
+        window._forumScrollObserver.observe(sentinel);
+    }
 }
 
 window.toggleThreadQuickPreview = function(e, btn) {
