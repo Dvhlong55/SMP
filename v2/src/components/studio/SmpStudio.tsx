@@ -593,7 +593,7 @@ const MathBlockCard: React.FC<{
         <div
           className="studio-math-preview"
           title="Kéo để di chuyển · Chạm để sửa"
-          style={{ padding: '2px 2px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.45, cursor: 'grab', minHeight: 22, overflowWrap: 'anywhere' }}
+          style={{ padding: '2px 2px', fontSize: `${Math.max(13, block.fontSize - 3)}px`, color: block.color, lineHeight: 1.45, cursor: 'grab', minHeight: 22, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}
           onPointerDown={(e) => {
             dragOriginRef.current = { x: e.clientX, y: e.clientY };
             onDragStart(e);
@@ -606,7 +606,12 @@ const MathBlockCard: React.FC<{
           }}
           ref={(el) => {
             if (el) {
-              el.textContent = block.latex;
+              // Safely display legacy \textbf{\Large ...} / \textbf{...} Beamer strings without raw HTML injection
+              const normalized = (block.latex || '')
+                .replace(/\\textbf\{\\Large\s+([^}]+)\}/g, '$1')
+                .replace(/\\textbf\{([^}]+)\}/g, '$1')
+                .replace(/\\textit\{([^}]+)\}/g, '$1');
+              el.textContent = normalized;
               window.MathJax?.typesetPromise?.([el]).catch(() => {});
             }
           }}
@@ -1218,17 +1223,23 @@ export default function SmpStudio() {
     const hash = typeof window !== 'undefined' ? window.location.hash : '';
     if (hash.startsWith('#smp=')) {
       try {
+        if (hash.length > 2_000_000) {
+          throw new Error('Link chia sẻ vượt quá giới hạn kích thước an toàn.');
+        }
         const b64 = decodeURIComponent(hash.slice(5));
         const json = decodeURIComponent(escape(atob(b64)));
         const shared = JSON.parse(json) as Partial<StudioDocument>;
+        if (!shared || typeof shared !== 'object') {
+          throw new Error('Dữ liệu không hợp lệ.');
+        }
         const imported: StudioDocument = {
-          ...createEmptyDocument(shared.title || 'Bài chia sẻ SMP'),
-          pageMode: shared.pageMode || 'a4',
+          ...createEmptyDocument(typeof shared.title === 'string' ? shared.title.slice(0, 140) : 'Bài chia sẻ SMP'),
+          pageMode: shared.pageMode === 'beamer' || shared.pageMode === 'infinite' ? shared.pageMode : 'a4',
           paperStyle: shared.paperStyle || 'dot',
-          strokes: shared.strokes || [],
-          diagrams: shared.diagrams || [],
-          geoObjects: shared.geoObjects || [],
-          mathBlocks: shared.mathBlocks || [],
+          strokes: Array.isArray(shared.strokes) ? shared.strokes.slice(0, 20000) : [],
+          diagrams: Array.isArray(shared.diagrams) ? shared.diagrams.slice(0, 2000) : [],
+          geoObjects: Array.isArray(shared.geoObjects) ? shared.geoObjects.slice(0, 2000) : [],
+          mathBlocks: Array.isArray(shared.mathBlocks) ? shared.mathBlocks.slice(0, 1000) : [],
         };
         saveDocument(imported).then(async () => {
           if (!mounted) return;
@@ -1344,6 +1355,7 @@ export default function SmpStudio() {
             const map = raw ? JSON.parse(raw) : {};
             map[doc.id] = { imgDataUrl: urls[0], paperStyle: doc.paperStyle, pageMode: doc.pageMode };
             localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(map));
+            window.dispatchEvent(new Event('smp-thumb-updated'));
           } catch {}
         })
         .catch(() => {});
@@ -4137,6 +4149,11 @@ export default function SmpStudio() {
   const handleImportSmpNote = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 25 * 1024 * 1024) {
+      notify('File .smpnote quá lớn (tối đa 25MB).', 'error');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
@@ -4144,9 +4161,20 @@ export default function SmpStudio() {
         if (parsed && Array.isArray(parsed.strokes)) {
           invalidateStrokeCache();
           historyRef.current.clear();
-          setDoc({ ...parsed, id: uid('doc'), updatedAt: Date.now() });
+          setDoc({
+            ...parsed,
+            id: uid('doc'),
+            title: typeof parsed.title === 'string' ? parsed.title.slice(0, 140) : 'Sổ nhập',
+            strokes: parsed.strokes,
+            diagrams: Array.isArray(parsed.diagrams) ? parsed.diagrams : [],
+            geoObjects: Array.isArray(parsed.geoObjects) ? parsed.geoObjects : [],
+            mathBlocks: Array.isArray(parsed.mathBlocks) ? parsed.mathBlocks : [],
+            updatedAt: Date.now(),
+          });
           setShowNotebooksModal(false);
           notify('✓ Đã nhập sổ tay .smpnote thành công!', 'success');
+        } else {
+          notify('File .smpnote không đúng cấu trúc.', 'error');
         }
       } catch {
         notify('File .smpnote không hợp lệ.', 'error');
@@ -4250,6 +4278,7 @@ export default function SmpStudio() {
                     const mapT = rawT ? JSON.parse(rawT) : {};
                     mapT[doc.id] = { imgDataUrl: urls[0], paperStyle: doc.paperStyle, pageMode: doc.pageMode };
                     localStorage.setItem('smp_studio_page1_thumbs_v1', JSON.stringify(mapT));
+                    window.dispatchEvent(new Event('smp-thumb-updated'));
                   } catch {}
                 })
                 .catch(() => {});
@@ -4968,9 +4997,20 @@ export default function SmpStudio() {
                   style={{ width: '100%', height: 32, borderRadius: 8, border: '1px solid rgba(15,23,42,0.22)', background: '#ffffff', color: '#0f172a', padding: '0 10px', fontSize: '0.78rem', fontWeight: 500 }}
                 />
                 <iframe
-                  src={splitArticleUrl}
+                  src={(() => {
+                    const raw = (splitArticleUrl || '').trim();
+                    if (!raw) return 'about:blank';
+                    if (raw.startsWith('/') && !raw.startsWith('//')) return raw;
+                    try {
+                      const u = new URL(raw);
+                      if (u.protocol === 'https:') return u.toString();
+                      if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return u.toString();
+                    } catch {}
+                    return 'about:blank';
+                  })()}
+                  referrerPolicy="no-referrer"
                   title="SMP Split-Study Reader"
-                  style={{ flex: 1, width: '100%', minHeight: 420, border: '1px solid rgba(128,128,128,0.2)', borderRadius: 8, background: '#fff', cursor: 'auto' }}
+                  style={{ flex: 1, width: '100%', minHeight: 420, border: '1px solid var(--studio-line, rgba(128,128,128,0.2))', borderRadius: 8, background: '#fff', cursor: 'auto' }}
                   onLoad={(e) => {
                     try {
                       const docIframe = e.currentTarget.contentDocument;
@@ -5989,15 +6029,18 @@ export default function SmpStudio() {
               flexDirection: 'column',
               gap: 14,
               fontFamily: "'JetBrains Mono', monospace",
-              background: '#ffffff',
-              border: '1px solid rgba(15, 23, 42, 0.08)',
-              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.18)',
+              background: 'var(--studio-surface, rgba(255, 255, 255, 0.96))',
+              color: 'var(--studio-text, #0F172A)',
+              border: '1px solid var(--studio-line, rgba(15, 23, 42, 0.10))',
+              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.22)',
+              backdropFilter: 'blur(22px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(22px) saturate(180%)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.96rem', color: '#0F172A' }}>
-                <span style={{ color: '#009eb3', display: 'inline-flex' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.96rem', color: 'var(--studio-text, #0F172A)' }}>
+                <span style={{ color: 'var(--studio-accent, #009eb3)', display: 'inline-flex' }}>
                   <Icon d="M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9 2h6" size={17} />
                 </span>
                 Đồng hồ
@@ -6010,9 +6053,9 @@ export default function SmpStudio() {
                   width: 30,
                   height: 30,
                   borderRadius: '50%',
-                  border: '1px solid rgba(15, 23, 42, 0.12)',
-                  background: '#ffffff',
-                  color: '#475569',
+                  border: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))',
+                  background: 'var(--studio-field, #f1f5f9)',
+                  color: 'var(--studio-muted, #475569)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -6034,7 +6077,7 @@ export default function SmpStudio() {
                     letterSpacing: '0.06em',
                     padding: '14px 0',
                     borderRadius: 12,
-                    background: 'rgba(15, 23, 42, 0.05)',
+                    background: 'var(--studio-field, rgba(15, 23, 42, 0.05))',
                     color: '#dc2626',
                   }}
                 >
@@ -6053,9 +6096,9 @@ export default function SmpStudio() {
                       flex: 1,
                       height: 38,
                       borderRadius: 10,
-                      border: '1px solid rgba(0, 158, 179, 0.28)',
-                      background: 'rgba(0, 158, 179, 0.12)',
-                      color: '#009eb3',
+                      border: '1px solid rgba(0, 158, 179, 0.34)',
+                      background: 'rgba(0, 158, 179, 0.14)',
+                      color: 'var(--studio-accent, #009eb3)',
                       fontFamily: 'inherit',
                       fontWeight: 700,
                       fontSize: '0.82rem',
@@ -6071,9 +6114,9 @@ export default function SmpStudio() {
                       height: 38,
                       padding: '0 18px',
                       borderRadius: 10,
-                      border: '1px solid rgba(15, 23, 42, 0.14)',
-                      background: '#ffffff',
-                      color: '#334155',
+                      border: '1px solid var(--studio-line, rgba(15, 23, 42, 0.14))',
+                      background: 'var(--studio-field, #f1f5f9)',
+                      color: 'var(--studio-text, #334155)',
                       fontFamily: 'inherit',
                       fontWeight: 600,
                       fontSize: '0.82rem',
@@ -6097,7 +6140,7 @@ export default function SmpStudio() {
                     gridTemplateColumns: '1fr 1fr',
                     padding: 4,
                     borderRadius: 12,
-                    background: 'rgba(15, 23, 42, 0.06)',
+                    background: 'var(--studio-field, rgba(15, 23, 42, 0.06))',
                     gap: 4,
                   }}
                 >
@@ -6108,13 +6151,13 @@ export default function SmpStudio() {
                       height: 34,
                       borderRadius: 9,
                       border: 'none',
-                      background: timerModeTab === 'exam' ? '#ffffff' : 'transparent',
-                      color: timerModeTab === 'exam' ? '#0F172A' : '#64748B',
+                      background: timerModeTab === 'exam' ? 'var(--studio-surface, #ffffff)' : 'transparent',
+                      color: timerModeTab === 'exam' ? 'var(--studio-text, #0F172A)' : 'var(--studio-muted, #64748B)',
                       fontWeight: timerModeTab === 'exam' ? 700 : 500,
                       fontSize: '0.82rem',
                       fontFamily: 'inherit',
                       cursor: 'pointer',
-                      boxShadow: timerModeTab === 'exam' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+                      boxShadow: timerModeTab === 'exam' ? '0 2px 6px rgba(15, 23, 42, 0.10)' : 'none',
                     }}
                   >
                     Thi thật
@@ -6126,13 +6169,13 @@ export default function SmpStudio() {
                       height: 34,
                       borderRadius: 9,
                       border: 'none',
-                      background: timerModeTab === 'practice' ? '#ffffff' : 'transparent',
-                      color: timerModeTab === 'practice' ? '#0F172A' : '#64748B',
+                      background: timerModeTab === 'practice' ? 'var(--studio-surface, #ffffff)' : 'transparent',
+                      color: timerModeTab === 'practice' ? 'var(--studio-text, #0F172A)' : 'var(--studio-muted, #64748B)',
                       fontWeight: timerModeTab === 'practice' ? 700 : 500,
                       fontSize: '0.82rem',
                       fontFamily: 'inherit',
                       cursor: 'pointer',
-                      boxShadow: timerModeTab === 'practice' ? '0 2px 6px rgba(15, 23, 42, 0.08)' : 'none',
+                      boxShadow: timerModeTab === 'practice' ? '0 2px 6px rgba(15, 23, 42, 0.10)' : 'none',
                     }}
                   >
                     Tự luyện
@@ -6165,23 +6208,23 @@ export default function SmpStudio() {
                               height: 38,
                               padding: '0 12px',
                               borderRadius: 10,
-                              border: selected ? '1.5px solid #009eb3' : '1px solid rgba(15, 23, 42, 0.12)',
-                              background: selected ? 'rgba(0, 158, 179, 0.08)' : '#ffffff',
-                              color: '#0F172A',
+                              border: selected ? '1.5px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))',
+                              background: selected ? 'rgba(0, 158, 179, 0.12)' : 'var(--studio-field, #f1f5f9)',
+                              color: 'var(--studio-text, #0F172A)',
                               fontSize: '0.78rem',
                               fontFamily: 'inherit',
                               cursor: 'pointer',
                             }}
                           >
                             <span>{preset.label}</span>
-                            <span style={{ color: '#009eb3', fontWeight: 700 }}>{preset.mins}p</span>
+                            <span style={{ color: 'var(--studio-accent, #009eb3)', fontWeight: 700 }}>{preset.mins}p</span>
                           </button>
                         );
                       })}
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 2 }}>
-                      <span style={{ fontSize: '0.82rem', color: '#475569' }}>Thời gian (phút)</span>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--studio-muted, #475569)' }}>Thời gian (phút)</span>
                       <input
                         type="number"
                         min={1}
@@ -6193,9 +6236,9 @@ export default function SmpStudio() {
                           height: 36,
                           padding: '0 10px',
                           borderRadius: 10,
-                          border: '1px solid rgba(15, 23, 42, 0.16)',
-                          background: '#ffffff',
-                          color: '#0F172A',
+                          border: '1px solid var(--studio-line, rgba(15, 23, 42, 0.16))',
+                          background: 'var(--studio-field, #f1f5f9)',
+                          color: 'var(--studio-text, #0F172A)',
                           textAlign: 'center',
                           fontFamily: 'inherit',
                           fontSize: '0.84rem',

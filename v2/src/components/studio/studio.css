@@ -3830,3 +3830,98 @@ body.dark-mode .smp-ios-bar-btn.danger {
     transform: translateY(0) scale(1);
   }
 }
+
+/* ========================================================
+   SMP Apple-Grade Design System — Phase 1–4 Polish Layer
+   Unified Tokens · Liquid Glass · HIG Touch & Focus · Bento
+   ======================================================== */
+:root {
+  --studio-surface: rgba(255, 255, 255, 0.95);
+  --studio-field: #f1f5f9;
+  --studio-text: #0f172a;
+  --studio-muted: #475569;
+  --studio-line: rgba(15, 23, 42, 0.10);
+  --studio-specular: rgba(255, 255, 255, 0.72);
+  --studio-accent: #009eb3;
+  --studio-shadow-ambient: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+html.dark-mode,
+body.dark-mode {
+  --studio-surface: rgba(20, 28, 40, 0.95);
+  --studio-field: #1e293b;
+  --studio-text: #f1f5f9;
+  --studio-muted: #94a3b8;
+  --studio-line: rgba(255, 255, 255, 0.12);
+  --studio-specular: rgba(255, 255, 255, 0.08);
+  --studio-accent: #5ce1e6;
+  --studio-shadow-ambient: 0 16px 40px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+/* Liquid Glass Specular Chrome (Topbar, Popovers, Dynamic Island, Geo Bars) */
+.studio-popover,
+.studio-settings-popover,
+.studio-geo-bar-t1,
+.studio-geo-bar-t2,
+.studio-di-flyout,
+.studio-pen-card {
+  background: var(--studio-surface);
+  color: var(--studio-text);
+  border: 0.5px solid var(--studio-line);
+  box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-shadow-ambient);
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+}
+
+.studio-topbar {
+  padding-top: max(7px, env(safe-area-inset-top));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--studio-line);
+}
+
+.studio-math-preview {
+  white-space: pre-wrap;
+}
+
+/* Crisp Keyboard Focus Rings (HIG Accessibility) */
+.smp-studio-shell button:focus-visible,
+.smp-dash button:focus-visible,
+.smp-dash input:focus-visible,
+.smp-studio-shell input:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+
+/* Bento Quick-Launch Grid Balance (apple-bento-grid rules) */
+.smp-dash-quick {
+  align-items: stretch;
+  gap: 8px;
+}
+.smp-dash-quick-card {
+  border: 1px solid var(--studio-line);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.smp-dash-quick-card:hover {
+  border-color: rgba(0, 158, 179, 0.35);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* iPad + iPhone Touch Targets (>= 40px) & Safe-Area Inset */
+@media (pointer: coarse) {
+  .smp-studio-shell .studio-btn,
+  .smp-studio-shell .studio-icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .smp-dash-card-dots {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .smp-ios-select-bar {
+    bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
+  }
+  .studio-geo-hint-bar {
+    bottom: max(14px, calc(10px + env(safe-area-inset-bottom)));
+  }
+}

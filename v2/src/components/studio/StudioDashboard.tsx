@@ -182,16 +182,62 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
     }
   });
   useEffect(() => {
-    try {
-      const rawC = localStorage.getItem('smp_studio_nb_colors_v1');
-      if (rawC) setNbColors(JSON.parse(rawC));
-      const rawB = localStorage.getItem('smp_studio_beamer_meta_v1');
-      if (rawB) setBeamerMetaMap(JSON.parse(rawB));
-      const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
-      if (rawT) setPage1Thumbs(JSON.parse(rawT));
-    } catch {}
+    const syncThumbs = () => {
+      try {
+        const rawC = localStorage.getItem('smp_studio_nb_colors_v1');
+        if (rawC) setNbColors(JSON.parse(rawC));
+        const rawB = localStorage.getItem('smp_studio_beamer_meta_v1');
+        if (rawB) setBeamerMetaMap(JSON.parse(rawB));
+        const rawT = localStorage.getItem('smp_studio_page1_thumbs_v1');
+        if (rawT) setPage1Thumbs(JSON.parse(rawT));
+      } catch {}
+    };
+    syncThumbs();
+    window.addEventListener('smp-thumb-updated', syncThumbs);
+    return () => window.removeEventListener('smp-thumb-updated', syncThumbs);
   }, [notebooks]);
   const [showGlobalSettings, setShowGlobalSettings] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState<'idle' | 'checking' | 'latest' | 'available' | 'error'>('idle');
+  const [updateVersion, setUpdateVersion] = useState<string>('');
+  const handleCheckUpdate = async () => {
+    setUpdateStatus('checking');
+    try {
+      const res = await fetch(`/service-worker.js?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const m = text.match(/CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+      const remoteVer = m ? m[1] : '';
+      let currentVer = '';
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          const smpKeys = keys.filter((k) => k.startsWith('smp-cache-')).sort();
+          currentVer = smpKeys[smpKeys.length - 1] || '';
+        }
+      } catch {}
+      setUpdateVersion(remoteVer);
+      if (remoteVer && currentVer && remoteVer !== currentVer) {
+        setUpdateStatus('available');
+      } else {
+        setUpdateStatus('latest');
+      }
+    } catch {
+      setUpdateStatus('error');
+    }
+  };
+  const handleApplyUpdate = async () => {
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k.startsWith('smp-cache-')).map((k) => caches.delete(k)));
+      }
+    } catch {}
+    window.location.reload();
+  };
   const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [nbColors, setNbColors] = useState<Record<string, string>>(() => {
     try {
@@ -275,7 +321,7 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               fontWeight: 700,
               fontSize: '1.12rem',
               letterSpacing: '-0.01em',
-              color: '#0F172A',
+              color: 'var(--studio-text, #0F172A)',
               fontFamily: "'Playfair Display', 'STIX Two Text', Georgia, serif",
             }}
           >
@@ -1370,6 +1416,72 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
               >
                 ?
               </button>
+            </div>
+
+            <div className="studio-set-sep" />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="studio-set-row">
+                <span>Phiên bản</span>
+                <span style={{ fontSize: '0.72rem', color: 'var(--studio-muted, #64748b)' }}>
+                  {updateVersion || 'smp-cache-v580'}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={{ fontSize: '0.72rem', color: updateStatus === 'available' ? '#009eb3' : updateStatus === 'error' ? '#dc2626' : 'var(--studio-muted, #64748b)' }}>
+                  {updateStatus === 'checking'
+                    ? 'Đang kiểm tra...'
+                    : updateStatus === 'latest'
+                    ? 'Bạn đang dùng bản mới nhất'
+                    : updateStatus === 'available'
+                    ? `Đã có bản mới (${updateVersion})`
+                    : updateStatus === 'error'
+                    ? 'Không kiểm tra được'
+                    : 'Kiểm tra bản mới từ máy chủ'}
+                </span>
+                {updateStatus === 'available' ? (
+                  <button
+                    type="button"
+                    onClick={handleApplyUpdate}
+                    style={{
+                      height: 28,
+                      padding: '0 10px',
+                      borderRadius: 8,
+                      border: 'none',
+                      background: '#009eb3',
+                      color: '#ffffff',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      fontFamily: 'inherit',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    Cập nhật ngay
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleCheckUpdate}
+                    disabled={updateStatus === 'checking'}
+                    style={{
+                      height: 28,
+                      padding: '0 10px',
+                      borderRadius: 8,
+                      border: '1px solid var(--studio-line, rgba(15,23,42,0.14))',
+                      background: 'var(--studio-field, #f1f5f9)',
+                      color: 'var(--studio-text, #0f172a)',
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                      fontFamily: 'inherit',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    Kiểm tra
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
