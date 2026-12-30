@@ -737,6 +737,7 @@ export default function SmpStudio() {
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
+  const prevToolBeforePanRef = useRef<StudioTool>('fountain');
 
   // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
   const [pens, setPens] = useState<PenPreset[]>(loadSavedPens);
@@ -1724,7 +1725,7 @@ export default function SmpStudio() {
 
   const clampCamera = useCallback(
     (cam: CameraState, mode: PageMode = doc.pageMode): CameraState => {
-      const zoom = zoomLocked ? camera.zoom : Math.max(0.25, Math.min(5, cam.zoom));
+      let zoom = zoomLocked ? camera.zoom : Math.max(0.25, Math.min(5, cam.zoom));
       if (mode === 'infinite') return { ...cam, zoom };
       const stage = activeCanvasRef.current?.parentElement || stageRef.current;
       if (!stage) return { ...cam, zoom };
@@ -1733,6 +1734,13 @@ export default function SmpStudio() {
       const totalH = numPages * sheetH;
       const vw = stage.clientWidth;
       const vh = stage.clientHeight;
+      // Magnetic snap-to-fit-width: when zooming close to exact viewport width, snap flush to both edges
+      if (!zoomLocked && vw > 0 && sheetW > 0) {
+        const fitW = vw / sheetW;
+        if (Math.abs(zoom - fitW) / fitW <= 0.045) {
+          zoom = fitW;
+        }
+      }
       const scaledW = sheetW * zoom;
       const scaledH = totalH * zoom;
       const margin = 48;
@@ -3713,7 +3721,10 @@ export default function SmpStudio() {
           return;
         }
 
-        const res = classifySmartInk(finalStroke.points, evaluatedGeo, camera.zoom, activeRefLineIds);
+        const hiddenIds = new Set(activePage.geoObjects.filter((g) => g.hidden).map((g) => g.id));
+        const visibleGeo = new Map(evaluatedGeo);
+        hiddenIds.forEach((id) => visibleGeo.delete(id));
+        const res = classifySmartInk(finalStroke.points, visibleGeo, camera.zoom, activeRefLineIds);
         const showRevertChip = (label: string, addedIds: string[]) => {
           setSmartChip({ label, rawStroke: finalStroke, addedIds });
           if (smartChipTimerRef.current) window.clearTimeout(smartChipTimerRef.current);
@@ -4950,6 +4961,47 @@ export default function SmpStudio() {
             Thả để chia đôi bên trái
           </div>
         )}
+        <button
+          type="button"
+          className={`studio-quick-pan-btn${tool === 'pan' ? ' is-active' : ''}`}
+          title={tool === 'pan' ? 'Quay lại công cụ bút vừa dùng' : 'Chuyển nhanh sang công cụ Bàn tay (tay trái)'}
+          aria-label={tool === 'pan' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Bàn tay'}
+          onClick={() => {
+            if (tool === 'pan') {
+              setTool(prevToolBeforePanRef.current || 'fountain');
+            } else {
+              prevToolBeforePanRef.current = tool;
+              setTool('pan');
+            }
+          }}
+          style={{
+            position: 'absolute',
+            top: 12,
+            left: splitView ? `calc(${splitRatio}% + 18px)` : 12,
+            zIndex: 85,
+            width: 42,
+            height: 42,
+            borderRadius: 999,
+            border: tool === 'pan' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
+            background: tool === 'pan' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
+            color: tool === 'pan' ? '#ffffff' : 'var(--studio-text, #0f172a)',
+            backdropFilter: 'blur(20px) saturate(185%)',
+            WebkitBackdropFilter: 'blur(20px) saturate(185%)',
+            boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease',
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          </svg>
+        </button>
         {splitView && (
           <>
           <div style={{ height: '100%', overflowY: 'auto', background: darkUi ? '#131b26' : '#f1f5f9', padding: '6px 10px 10px', zIndex: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>

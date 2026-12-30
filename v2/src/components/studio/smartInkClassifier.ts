@@ -79,12 +79,12 @@ export function classifySmartInk(
   const snapPtR = 24 / zoom;
   const refLineTol = 15 / zoom;
 
-  // 2. Priority 0: Scribble-to-Erase (wavy/zig-zag stroke with >= 3 direction turns)
-  if (diag >= 24 / zoom && totalLen > diag * 1.55) {
+  // 2. Priority 0: Scribble-to-Erase (relaxed: any quick back-and-forth zig-zag >= 2 reversals)
+  if (diag >= 18 / zoom && totalLen > diag * 1.28) {
     let reversals = 0;
     let anchor = rawPoints[0];
     let prevDx = 0, prevDy = 0;
-    const minStep = 5 / zoom;
+    const minStep = 3.5 / zoom;
     for (let i = 1; i < rawPoints.length; i++) {
       const dx = rawPoints[i].x - anchor.x;
       const dy = rawPoints[i].y - anchor.y;
@@ -92,13 +92,13 @@ export function classifySmartInk(
       if (mag < minStep) continue;
       if (prevDx !== 0 || prevDy !== 0) {
         const dot = (dx * prevDx + dy * prevDy) / (mag * Math.hypot(prevDx, prevDy));
-        if (dot < 0.1) reversals++;
+        if (dot < 0.25) reversals++;
       }
       prevDx = dx;
       prevDy = dy;
       anchor = rawPoints[i];
     }
-    if (reversals >= 3) {
+    if (reversals >= 2) {
       return { kind: 'erase', center, bounds: { minX, minY, maxX, maxY } };
     }
   }
@@ -183,7 +183,7 @@ export function classifySmartInk(
   }
 
   // 4.5. Midpoint tick/cross gesture across the center of an existing segment
-  if (totalLen < 52 / zoom && endDist > 6 / zoom && endDist < 42 / zoom) {
+  if (totalLen < 88 / zoom && endDist > 6 / zoom && endDist < 68 / zoom) {
     const sdx = (last.x - first.x) / endDist;
     const sdy = (last.y - first.y) / endDist;
     const allPts: { id: string; x: number; y: number }[] = [];
@@ -195,14 +195,14 @@ export function classifySmartInk(
       const mx = (geo.a.x + geo.b.x) / 2;
       const my = (geo.a.y + geo.b.y) / 2;
       const segLen = dist(geo.a, geo.b);
-      if (segLen < 28 / zoom) continue;
-      if (dist(center, { x: mx, y: my }) < 20 / zoom) {
+      if (segLen < 24 / zoom) continue;
+      if (dist(center, { x: mx, y: my }) < 28 / zoom) {
         const edx = (geo.b.x - geo.a.x) / segLen;
         const edy = (geo.b.y - geo.a.y) / segLen;
         // Must cross the segment (not trace along it)
-        if (Math.abs(sdx * edx + sdy * edy) < 0.78) {
-          const pA = allPts.find((p) => dist(p, geo.a) < 4);
-          const pB = allPts.find((p) => dist(p, geo.b) < 4);
+        if (Math.abs(sdx * edx + sdy * edy) < 0.85) {
+          const pA = allPts.find((p) => dist(p, geo.a) < 8);
+          const pB = allPts.find((p) => dist(p, geo.b) < 8);
           if (pA && pB && pA.id !== pB.id) {
             return { kind: 'midpoint', aId: pA.id, bId: pB.id };
           }
