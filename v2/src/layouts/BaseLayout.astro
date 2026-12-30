@@ -39,6 +39,7 @@ let cmdEntries: Array<{ title: string; url: string; category?: string }> = [
   { title: 'Lộ Trình Chuyên Toán (THCS)', url: '/roadmap-chuyen-toan', category: 'Lộ trình' },
   { title: 'Ngoài Toán (Non Math)', url: '/nonmath', category: 'Trang' },
   { title: 'Diễn Đàn Toán Học', url: '/forum', category: 'Trang' },
+  { title: 'Thư Viện Video', url: '/video', category: 'Trang' },
   { title: 'Bảng Xếp Hạng (Ranking)', url: '/ranking', category: 'Trang' },
   { title: 'Hồ Sơ Cá Nhân', url: '/profile', category: 'Tài khoản' },
 ];
@@ -70,9 +71,20 @@ try {
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content={themeColor} />
     <script is:inline>
-      if (window.self !== window.top) {
-        document.documentElement.classList.add('smp-embedded');
-      }
+      (function () {
+        var mark = function () {
+          try {
+            if (window.self !== window.top) {
+              document.documentElement.classList.add('smp-embedded');
+            }
+          } catch (e) {
+            document.documentElement.classList.add('smp-embedded');
+          }
+        };
+        mark();
+        document.addEventListener('astro:after-swap', mark);
+        document.addEventListener('astro:page-load', mark);
+      })();
     </script>
     <style is:inline>
       html.smp-embedded, html.smp-embedded body, html.smp-embedded * { cursor: auto !important; }
@@ -683,5 +695,7 @@ try {
       })();
     </script>
     <script is:inline src="/core/js/smp-traffic.js?v=1"></script>
+    <link rel="stylesheet" href="/core/css/smp-video.css?v=1" />
+    <script is:inline src="/core/js/smp-video-embed.js?v=1"></script>
   </body>
 </html>

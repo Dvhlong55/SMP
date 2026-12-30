@@ -1,0 +1,301 @@
+/* ========================================================
+   SMP Video System — Lite YouTube Embed, Mini-Player & Library
+   ======================================================== */
+
+.smp-video-embed {
+  margin: 20px 0 26px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.12));
+  background: var(--card-bg, #ffffff);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.smp-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.smp-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+.smp-video-stage:hover .smp-video-thumb {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.smp-video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.smp-video-stage:hover .smp-video-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent-cyan, #0284c7);
+  border-color: transparent;
+}
+
+.smp-video-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.smp-video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.smp-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-light, rgba(0, 0, 0, 0.08));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+}
+
+.smp-video-bar-title {
+  font-weight: 600;
+  color: var(--text-dark, #111827);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smp-video-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.14));
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s;
+}
+.smp-video-pin-btn:hover,
+.smp-video-pin-btn.active {
+  border-color: var(--accent-cyan, #0284c7);
+  color: var(--accent-cyan, #0284c7);
+}
+
+/* Clickable Timestamps */
+.smp-video-timestamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+.smp-video-ts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.12));
+  background: var(--bg-paper, rgba(127, 127, 127, 0.05));
+  color: var(--text-dark, #1f2937);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.smp-video-ts-btn:hover {
+  border-color: var(--accent-cyan, #0284c7);
+  color: var(--accent-cyan, #0284c7);
+}
+.smp-video-ts-time {
+  color: var(--accent-cyan, #0284c7);
+  font-weight: 700;
+}
+
+/* Floating Pinned Mini-Player */
+.smp-video-embed.is-mini {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  width: min(360px, 90vw);
+  margin: 0;
+  z-index: 100250;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
+  border-color: var(--accent-cyan, #0284c7);
+}
+.smp-video-embed.is-mini .smp-video-timestamps {
+  display: none;
+}
+
+/* Locked Course Gate */
+.smp-video-locked {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.86);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── /video Library Page ── */
+.smp-vid-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.smp-vid-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.14));
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.smp-vid-chip:hover {
+  border-color: var(--accent-cyan, #0284c7);
+  color: var(--text-dark, #111827);
+}
+.smp-vid-chip.active {
+  background: var(--accent-solid, #0284c7);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.smp-vid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1024px) {
+  .smp-vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .smp-vid-grid { grid-template-columns: 1fr; }
+}
+
+.smp-vid-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.11));
+  background: var(--card-bg, #ffffff);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.smp-vid-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan, #0284c7);
+}
+
+.smp-vid-card-body {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.smp-vid-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+}
+.smp-vid-card-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--text-dark, #111827);
+}
+.smp-vid-card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.smp-vid-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.14));
+  background: transparent;
+  color: var(--text-dark, #1f2937);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.smp-vid-action-btn.primary {
+  background: var(--accent-solid, #0284c7);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+.smp-vid-action-btn:hover {
+  border-color: var(--accent-cyan, #0284c7);
+}
+
+.smp-vid-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 24px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-light, rgba(0, 0, 0, 0.18));
+  background: var(--card-bg, #ffffff);
+  font-family: 'JetBrains Mono', monospace;
+}

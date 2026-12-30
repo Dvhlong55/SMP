@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeftCategoryRail from '../components/LeftCategoryRail.astro';
+---
+
+<BaseLayout title="Thư Viện Video — SMP" extraCss={['/core/css/smp-video.css?v=1']}>
+  <div class="main-content-layout">
+    <LeftCategoryRail />
+
+    <div class="main-articles-body">
+      <div class="fade-up" style="margin-bottom: 20px;">
+        <h1 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.85rem; margin: 0 0 6px; color: var(--exam-title-color, var(--text-dark));">
+          Thư Viện Video
+        </h1>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-muted);">
+          Bài giảng chuyên đề &amp; hoạt họa Manim — đồng bộ cùng tài liệu LaTeX trên SMP.
+        </p>
+      </div>
+
+      <!-- Featured Inline Player (opens when clicking Xem video) -->
+      <div id="smp-vid-spotlight" style="display: none; margin-bottom: 24px;">
+        <div class="smp-video-embed" id="smp-vid-spotlight-player"></div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="smp-vid-filters fade-up" id="smp-vid-filters" role="tablist">
+        <button type="button" class="smp-vid-chip active" data-cat="all">Tất cả</button>
+        <button type="button" class="smp-vid-chip" data-cat="so-hoc">Số học</button>
+        <button type="button" class="smp-vid-chip" data-cat="hinh-hoc">Hình học</button>
+        <button type="button" class="smp-vid-chip" data-cat="dai-so">Đại số</button>
+        <button type="button" class="smp-vid-chip" data-cat="to-hop">Tổ hợp</button>
+        <button type="button" class="smp-vid-chip" data-cat="giai-tich">Giải tích</button>
+        <button type="button" class="smp-vid-chip" data-cat="vmo">VMO</button>
+        <button type="button" class="smp-vid-chip" data-cat="manim">Manim</button>
+      </div>
+
+      <!-- 3-Column Desktop / 1-Column Mobile Grid -->
+      <div class="smp-vid-grid fade-up" id="smp-vid-grid"></div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var CAT_LABELS = {
+        'so-hoc': 'Số học',
+        'hinh-hoc': 'Hình học',
+        'dai-so': 'Đại số',
+        'to-hop': 'Tổ hợp',
+        'giai-tich': 'Giải tích',
+        'vmo': 'VMO',
+        'manim': 'Manim',
+      };
+
+      function bootVideoLibrary() {
+        var grid = document.getElementById('smp-vid-grid');
+        var filterBar = document.getElementById('smp-vid-filters');
+        var spotlight = document.getElementById('smp-vid-spotlight');
+        var spotlightPlayer = document.getElementById('smp-vid-spotlight-player');
+        if (!grid || !filterBar) return;
+
+        var activeCat = 'all';
+        var allVideos = [];
+
+        function openInSpotlight(item) {
+          if (!spotlight || !spotlightPlayer || !window.smpRenderVideoWidget) return;
+          spotlight.style.display = 'block';
+          spotlightPlayer._smpVideoRendered = false;
+          window.smpRenderVideoWidget(spotlightPlayer, item);
+          spotlight.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function render() {
+          var list = activeCat === 'all'
+            ? allVideos
+            : allVideos.filter(function (v) { return (v.category || '').toLowerCase() === activeCat; });
+
+          if (!list.length) {
+            grid.innerHTML =
+              '<div class="smp-vid-empty">' +
+              '  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--text-muted);margin-bottom:10px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>' +
+              '  <div style="font-size:0.95rem;font-weight:600;color:var(--text-dark);margin-bottom:6px;">Kho video đang được cập nhật</div>' +
+              '  <div style="font-size:0.78rem;color:var(--text-muted);">Các bài giảng chuyên đề và video hoạt họa Manim sẽ sớm xuất hiện tại đây.</div>' +
+              '</div>';
+            return;
+          }
+
+          grid.innerHTML = '';
+          list.forEach(function (v) {
+            var thumb = v.thumbnailUrl || ('https://i.ytimg.com/vi/' + encodeURIComponent(v.youtubeId || '') + '/hqdefault.jpg');
+            var card = document.createElement('article');
+            card.className = 'smp-vid-card';
+            card.innerHTML =
+              '<div class="smp-video-stage">' +
+              '  <img class="smp-video-thumb" src="' + thumb + '" alt="" loading="lazy" />' +
+              '  <button type="button" class="smp-video-play-btn" aria-label="Xem video"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>' +
+              (v.duration ? '<span class="smp-video-duration">' + v.duration + '</span>' : '') +
+              '</div>' +
+              '<div class="smp-vid-card-body">' +
+              '  <div class="smp-vid-card-meta">' +
+              '    <span>' + (CAT_LABELS[v.category] || v.category || 'Video') + '</span>' +
+              '    <span>' + (v.level || '') + '</span>' +
+              '  </div>' +
+              '  <h3 class="smp-vid-card-title">' + (v.title || '') + '</h3>' +
+              '  <div class="smp-vid-card-actions">' +
+              '    <button type="button" class="smp-vid-action-btn primary" data-play="1">' + (v.isLocked ? 'Khóa học' : 'Xem video') + '</button>' +
+              (v.relatedPostUrl ? '<a class="smp-vid-action-btn" href="' + v.relatedPostUrl + '">Tài liệu</a>' : '') +
+              '  </div>' +
+              '</div>';
+
+            card.querySelector('.smp-video-stage')?.addEventListener('click', function () { openInSpotlight(v); });
+            card.querySelector('[data-play]')?.addEventListener('click', function () { openInSpotlight(v); });
+            grid.appendChild(card);
+          });
+        }
+
+        filterBar.querySelectorAll('.smp-vid-chip').forEach(function (btn) {
+          if (btn._bound) return;
+          btn._bound = true;
+          btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat') || 'all';
+            filterBar.querySelectorAll('.smp-vid-chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            render();
+          });
+        });
+
+        var loader = typeof window.smpLoadVideos === 'function'
+          ? window.smpLoadVideos()
+          : fetch('/core/data/videos.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+        loader.then(function (list) {
+          allVideos = Array.isArray(list) ? list : [];
+          render();
+        });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootVideoLibrary);
+      else bootVideoLibrary();
+      document.addEventListener('astro:page-load', bootVideoLibrary);
+    })();
+  </script>
+</BaseLayout>
