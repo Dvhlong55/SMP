@@ -3,10 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadLegacyPage } from '../lib/legacyPage';
 
 const page = loadLegacyPage('pages/road2vmo-exam.html', true);
+const extraCss = [
+  '/core/css/post.css',
+  '/core/css/smp-template.css',
+  '/core/css/road2vmo-exam.css?v=3',
+  ...page.extraCss.filter(
+    (c) => !c.includes('road2vmo-exam.css') && !c.includes('post.css') && !c.includes('smp-template.css')
+  ),
+];
 ---
 
-<BaseLayout title={page.title} extraCss={page.extraCss}>
+<BaseLayout title={page.title} extraCss={extraCss}>
   {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
   <Fragment set:html={page.mainHtml} />
-  <script is:inline src="/core/js/road2vmo-exam.js"></script>
+  <script is:inline src="/core/data/sacks-spiral.js?v=1"></script>
+  <script is:inline src="/core/data/road2vmo-exams.js?v=7"></script>
+  <script is:inline src="/core/js/road2vmo-exam.js?v=10"></script>
 </BaseLayout>
