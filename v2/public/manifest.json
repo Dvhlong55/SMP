@@ -2,7 +2,7 @@
   "name": "SMP - Secrets of Mathematical Principles",
   "short_name": "SMP",
   "description": "Nơi chia sẻ kiến thức Toán học, Máy tính, và những câu chuyện.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#121212",
   "theme_color": "#121212",
