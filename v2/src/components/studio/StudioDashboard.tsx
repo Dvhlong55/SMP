@@ -201,8 +201,11 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
   const [updateVersion, setUpdateVersion] = useState<string>('');
   const handleCheckUpdate = async () => {
     setUpdateStatus('checking');
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), 6000);
     try {
-      const res = await fetch(`/service-worker.js?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`/service-worker.js?t=${Date.now()}`, { cache: 'no-store', signal: ctrl.signal });
+      window.clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const text = await res.text();
       const m = text.match(/CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
@@ -216,12 +219,13 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
         }
       } catch {}
       setUpdateVersion(remoteVer);
-      if (remoteVer && currentVer && remoteVer !== currentVer) {
+      if (remoteVer && (!currentVer || remoteVer !== currentVer)) {
         setUpdateStatus('available');
       } else {
         setUpdateStatus('latest');
       }
     } catch {
+      window.clearTimeout(timer);
       setUpdateStatus('error');
     }
   };
@@ -229,14 +233,16 @@ export const StudioDashboard: React.FC<StudioDashboardProps> = ({
     try {
       if ('serviceWorker' in navigator) {
         const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map((r) => r.update()));
+        await Promise.all(regs.map((r) => r.unregister()));
       }
       if ('caches' in window) {
         const keys = await caches.keys();
-        await Promise.all(keys.filter((k) => k.startsWith('smp-cache-')).map((k) => caches.delete(k)));
+        await Promise.all(keys.map((k) => caches.delete(k)));
       }
     } catch {}
-    window.location.reload();
+    const u = new URL(window.location.href);
+    u.searchParams.set('_v', String(Date.now()));
+    window.location.replace(u.toString());
   };
   const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [nbColors, setNbColors] = useState<Record<string, string>>(() => {
