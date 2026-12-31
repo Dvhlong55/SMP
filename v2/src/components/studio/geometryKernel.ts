@@ -525,6 +525,50 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'homothetyPoint': {
+        const o = getPoint(map, obj.centerId);
+        const a = getPoint(map, obj.fromId);
+        const b = getPoint(map, obj.toId);
+        const p = getPoint(map, obj.pointId);
+        if (o && a && b && p) {
+          const ax = a.x - o.x, ay = a.y - o.y;
+          const bx = b.x - o.x, by = b.y - o.y;
+          const a2 = ax * ax + ay * ay;
+          if (a2 > EPS) {
+            const k = (ax * bx + ay * by) / a2;
+            map.set(obj.id, { kind: 'point', x: o.x + k * (p.x - o.x), y: o.y + k * (p.y - o.y), label: obj.label, isFree: false, color: obj.color || '#0284c7' });
+          }
+        }
+        break;
+      }
+
+      case 'spiralSimPoint': {
+        const o = getPoint(map, obj.centerId);
+        const a = getPoint(map, obj.fromId);
+        const b = getPoint(map, obj.toId);
+        const p = getPoint(map, obj.pointId);
+        if (o && a && b && p) {
+          const ax = a.x - o.x, ay = a.y - o.y;
+          const bx = b.x - o.x, by = b.y - o.y;
+          const a2 = ax * ax + ay * ay;
+          if (a2 > EPS) {
+            // Complex multiplication: (B - O) / (A - O) * (P - O)
+            const re = (bx * ax + by * ay) / a2;
+            const im = (by * ax - bx * ay) / a2;
+            const px = p.x - o.x, py = p.y - o.y;
+            map.set(obj.id, {
+              kind: 'point',
+              x: o.x + (re * px - im * py),
+              y: o.y + (re * py + im * px),
+              label: obj.label,
+              isFree: false,
+              color: obj.color || '#7c3aed',
+            });
+          }
+        }
+        break;
+      }
+
       case 'ninePointCircle': {
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);

@@ -91,6 +91,8 @@ export type GeoTool =
   | 'geo-simson'
   | 'geo-steiner'
   | 'geo-antisteiner'
+  | 'geo-homothety'
+  | 'geo-spiral'
   | 'geo-delete';
 
 export type StudioTool =
@@ -178,6 +180,8 @@ export type GeoObject =
   | { id: string; kind: 'eulerLine'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'invertPoint'; pointId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'homothetyPoint'; centerId: string; fromId: string; toId: string; pointId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'spiralSimPoint'; centerId: string; fromId: string; toId: string; pointId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'tangentLine'; pointId: string; circleId: string; branch: 0 | 1; dashed?: boolean; color?: string }
   | { id: string; kind: 'polarLine'; pointId: string; circleId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'polePoint'; lineId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }

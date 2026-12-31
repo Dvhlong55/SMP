@@ -125,6 +125,8 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-simson': 'Đường thẳng Simson: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-steiner': 'Đường thẳng Steiner: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-antisteiner': 'Điểm Anti-Steiner của HP: chọn P rồi 3 đỉnh A, B, C',
+  'geo-homothety': 'Phép vị tự: chọn tâm O, điểm gốc A, ảnh B, rồi điểm P cần biến đổi',
+  'geo-spiral': 'Phép vị tự quay: chọn tâm O, điểm A → B, rồi điểm P cần biến đổi',
   'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
   'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
   'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
@@ -162,6 +164,8 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-simson': 4,
   'geo-steiner': 4,
   'geo-antisteiner': 4,
+  'geo-homothety': 4,
+  'geo-spiral': 4,
   'geo-ninepoint': 3,
   'geo-eulerline': 3,
   'geo-radicalaxis': 2,
@@ -2972,8 +2976,8 @@ export default function SmpStudio() {
         return;
       }
 
-      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint (P, A, B, C)
-      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner'].includes(geoTool)) {
+      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint, homothety, spiral similarity
+      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner', 'geo-homothety', 'geo-spiral'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -2982,16 +2986,20 @@ export default function SmpStudio() {
         if (nextPending.length < 4) {
           setGeoPendingIds(nextPending);
         } else {
-          const [pId, aId, bId, cId] = nextPending;
+          const [p1, p2, p3, p4] = nextPending;
           const extras: GeoObject[] = [];
           if (geoTool === 'geo-pedal') {
-            extras.push({ id: uid('ped'), kind: 'pedalCircle', pId, aId, bId, cId, dashed: true });
+            extras.push({ id: uid('ped'), kind: 'pedalCircle', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
           } else if (geoTool === 'geo-simson') {
-            extras.push({ id: uid('sim'), kind: 'simsonLine', pId, aId, bId, cId, dashed: true });
+            extras.push({ id: uid('sim'), kind: 'simsonLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
           } else if (geoTool === 'geo-steiner') {
-            extras.push({ id: uid('ste'), kind: 'steinerLine', pId, aId, bId, cId, dashed: true });
+            extras.push({ id: uid('ste'), kind: 'steinerLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
+          } else if (geoTool === 'geo-antisteiner') {
+            extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId: p1, aId: p2, bId: p3, cId: p4, label: 'S*' });
+          } else if (geoTool === 'geo-homothety') {
+            extras.push({ id: uid('hom'), kind: 'homothetyPoint', centerId: p1, fromId: p2, toId: p3, pointId: p4, label: "P'" });
           } else {
-            extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId, aId, bId, cId, label: 'S*' });
+            extras.push({ id: uid('spi'), kind: 'spiralSimPoint', centerId: p1, fromId: p2, toId: p3, pointId: p4, label: "P'" });
           }
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
           setGeoPendingIds([]);
@@ -7328,6 +7336,9 @@ export default function SmpStudio() {
                         { t: 'geo-parallel' as GeoTool, label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
                         { t: 'geo-bisector' as GeoTool, label: 'Trung trực', icon: 'M4 18h16M12 3v15' },
                         { t: 'geo-angle-bisector' as GeoTool, label: 'Phân giác', icon: 'M4 19h16M4 19L16 5M4 19l14-6' },
+                        { t: 'geo-simson' as GeoTool, label: 'Đường Simson', icon: 'M4 18L20 6M8 15m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 9m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-steiner' as GeoTool, label: 'Đường Steiner', icon: 'M3 16L21 8M12 4v16' },
+                        { t: 'geo-eulerline' as GeoTool, label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },
                     {
@@ -7338,8 +7349,14 @@ export default function SmpStudio() {
                         { t: 'geo-circle' as GeoTool, label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
                         { t: 'geo-circumcircle' as GeoTool, label: 'Ngoại tiếp (O)', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
                         { t: 'geo-incircle' as GeoTool, label: 'Nội tiếp (I)', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                        { t: 'geo-excircle' as GeoTool, label: 'Bàng tiếp', icon: 'M4 18l8-13 8 13M12 14m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0' },
+                        { t: 'geo-mixtilinear' as GeoTool, label: 'Mixtilinear', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                        { t: 'geo-pedal' as GeoTool, label: 'Đường tròn Pedal', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M6 12h12M12 6v12' },
                         { t: 'geo-ninepoint' as GeoTool, label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M6 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0M18 15.5m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0' },
                         { t: 'geo-tangent' as GeoTool, label: 'Hai tiếp tuyến', icon: 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7' },
+                        { t: 'geo-ninepointcenter' as GeoTool, label: 'Tâm Euler N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-orthocenter' as GeoTool, label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
+                        { t: 'geo-incenter' as GeoTool, label: 'Tâm nội tiếp I', icon: 'M12 3l9 16H3zM12 14m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
                       ],
                     },
                     {
@@ -7348,20 +7365,11 @@ export default function SmpStudio() {
                       icon: 'M12 3l9 16H3z',
                       items: [
                         { t: 'geo-circumcenter' as GeoTool, label: 'Tâm ngoại tiếp O', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
-                        { t: 'geo-incenter' as GeoTool, label: 'Tâm nội tiếp I', icon: 'M12 3l9 16H3zM12 14m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
-                        { t: 'geo-orthocenter' as GeoTool, label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
                         { t: 'geo-centroid' as GeoTool, label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-lemoine' as GeoTool, label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
-                        { t: 'geo-ninepointcenter' as GeoTool, label: 'Tâm 9 điểm N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
                         { t: 'geo-kosnita' as GeoTool, label: 'Điểm Kosnita', icon: 'M12 4l7 14H5zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-feuerbach' as GeoTool, label: 'Điểm Feuerbach', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
-                        { t: 'geo-excircle' as GeoTool, label: 'Đường tròn bàng tiếp', icon: 'M4 18l8-13 8 13M12 14m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0' },
-                        { t: 'geo-mixtilinear' as GeoTool, label: 'Mixtilinear', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
-                        { t: 'geo-pedal' as GeoTool, label: 'Đường tròn Pedal', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M6 12h12M12 6v12' },
-                        { t: 'geo-simson' as GeoTool, label: 'Đường Simson', icon: 'M4 18L20 6M8 15m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 9m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
-                        { t: 'geo-steiner' as GeoTool, label: 'Đường Steiner', icon: 'M3 16L21 8M12 4v16' },
                         { t: 'geo-antisteiner' as GeoTool, label: 'Điểm Anti-Steiner', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-                        { t: 'geo-eulerline' as GeoTool, label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },
                     {
@@ -7369,9 +7377,11 @@ export default function SmpStudio() {
                       title: 'Nâng cao',
                       icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19',
                       items: [
-                        { t: 'geo-radicalaxis' as GeoTool, label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
-                        { t: 'geo-polar' as GeoTool, label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
                         { t: 'geo-invert' as GeoTool, label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
+                        { t: 'geo-polar' as GeoTool, label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-spiral' as GeoTool, label: 'Phép vị tự quay', icon: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6a8 8 0 0 1-8 8' },
+                        { t: 'geo-homothety' as GeoTool, label: 'Phép vị tự', icon: 'M4 20L20 4M4 20l5-1M4 20l1-5M11 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 7m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+                        { t: 'geo-radicalaxis' as GeoTool, label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
                       ],
                     },
                     {
