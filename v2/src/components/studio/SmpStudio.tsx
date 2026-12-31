@@ -1008,6 +1008,23 @@ export default function SmpStudio() {
       return false;
     }
   });
+  const [glassOpacity, setGlassOpacity] = useState<number>(() => {
+    try {
+      const v = parseFloat(localStorage.getItem('smp_studio_glass_opacity') || '0.68');
+      return Number.isFinite(v) ? Math.max(0.35, Math.min(0.98, v)) : 0.68;
+    } catch {
+      return 0.68;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('smp_studio_glass_opacity', String(glassOpacity));
+    } catch {}
+    if (shellRef.current) {
+      const rgb = darkUi ? '20, 28, 40' : '255, 255, 255';
+      shellRef.current.style.setProperty('--studio-surface', `rgba(${rgb}, ${glassOpacity})`);
+    }
+  }, [glassOpacity, darkUi]);
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -2987,6 +3004,8 @@ export default function SmpStudio() {
   // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
+    if (showDiPillars) setShowDiPillars(false);
+    if (diFlyout) setDiFlyout(null);
     // Support stylus barrel button / eraser end (PointerEvent button 5 / buttons & 32 / pen button 2)
     if (e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0 || e.button === 2)) {
       if (tool !== 'eraser' || eraserMode === 'laser') {
@@ -6652,6 +6671,23 @@ export default function SmpStudio() {
               aria-checked={zoomLocked}
               className={`mac-switch ${zoomLocked ? 'on' : ''}`}
               onClick={() => setZoomLocked((v) => !v)}
+            />
+          </div>
+          <div className="studio-set-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>Độ trong suốt kính</span>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', opacity: 0.75 }}>
+                {Math.round((1 - glassOpacity) * 100)}%
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0.35}
+              max={0.98}
+              step={0.02}
+              value={glassOpacity}
+              onChange={(e) => setGlassOpacity(parseFloat(e.target.value))}
+              style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
             />
           </div>
           <div className="studio-set-row">
