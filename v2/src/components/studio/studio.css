@@ -692,11 +692,11 @@ body.dark-mode .studio-geo-dd-item.active {
   overflow: visible;
   padding: 7px 6px;
   border-radius: 999px;
-  background: var(--studio-surface, rgba(255, 255, 255, 0.9));
-  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.52));
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--studio-surface, rgba(255, 255, 255, 0.62));
+  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.55));
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
   will-change: transform;
   transition: transform 0.28s cubic-bezier(0.32, 1.16, 0.42, 1), opacity 0.2s ease;
 }
@@ -707,11 +707,11 @@ body.dark-mode .studio-geo-dd-item.active {
   min-width: 196px;
   padding: 8px;
   border-radius: 14px;
-  background: var(--studio-surface, rgba(255, 255, 255, 0.94));
-  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.55));
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--studio-surface, rgba(255, 255, 255, 0.68));
+  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.58));
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
   transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.32, 1.16, 0.42, 1);
   z-index: 95;
   display: flex;
@@ -3841,7 +3841,7 @@ body.dark-mode .smp-ios-bar-btn.danger {
    Unified Tokens · Liquid Glass · HIG Touch & Focus · Bento
    ======================================================== */
 :root {
-  --studio-surface: rgba(255, 255, 255, 0.95);
+  --studio-surface: rgba(255, 255, 255, 0.68);
   --studio-field: #f1f5f9;
   --studio-text: #0f172a;
   --studio-muted: #475569;
@@ -3853,7 +3853,7 @@ body.dark-mode .smp-ios-bar-btn.danger {
 
 html.dark-mode,
 body.dark-mode {
-  --studio-surface: rgba(20, 28, 40, 0.95);
+  --studio-surface: rgba(20, 28, 40, 0.68);
   --studio-field: #1e293b;
   --studio-text: #f1f5f9;
   --studio-muted: #94a3b8;
