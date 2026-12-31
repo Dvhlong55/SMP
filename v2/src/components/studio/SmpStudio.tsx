@@ -1022,6 +1022,19 @@ export default function SmpStudio() {
       return 0.68;
     }
   });
+  const [showGeoHints, setShowGeoHints] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem('smp_studio_show_geo_hints');
+      return v === null ? true : v === '1';
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('smp_studio_show_geo_hints', showGeoHints ? '1' : '0');
+    } catch {}
+  }, [showGeoHints]);
   useEffect(() => {
     try {
       localStorage.setItem('smp_studio_glass_opacity', String(glassOpacity));
@@ -4781,6 +4794,19 @@ export default function SmpStudio() {
             <span className="studio-divider" />
             <button
               type="button"
+              className={`studio-btn ${smartInkOn ? 'active-soft' : ''}`}
+              title="Smart Ink — Tự nhận diện hình học khi vẽ tay"
+              onClick={() => {
+                setSmartInkOn((v) => !v);
+                notify(!smartInkOn ? '✦ Đã bật Smart Ink' : 'Đã tắt Smart Ink');
+              }}
+              style={{ gap: 4, padding: '0 8px' }}
+            >
+              <span>✦</span>
+              <span>Smart Ink</span>
+            </button>
+            <button
+              type="button"
               className={`studio-btn ${activeLayer === 'clean' ? 'active-soft' : ''}`}
               title="Đang viết trên lớp Trình bày"
               onClick={() => setActiveLayer('clean')}
@@ -6760,6 +6786,19 @@ export default function SmpStudio() {
             />
           </div>
           <div className="studio-set-row">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6" size={14} />
+              Hiện gợi ý giả thiết
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showGeoHints}
+              className={`mac-switch ${showGeoHints ? 'on' : ''}`}
+              onClick={() => setShowGeoHints((v) => !v)}
+            />
+          </div>
+          <div className="studio-set-row">
             <span>Hình sạch (ẩn đường phụ)</span>
             <button
               type="button"
@@ -8157,7 +8196,7 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {modeTab === 'geo' && !presentMode && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
+      {showGeoHints && modeTab === 'geo' && !presentMode && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
         <div className="studio-geo-hint-bar" role="status" aria-live="polite">
           <span className="hint-dot" />
           <span>{GEO_HINTS[tool as GeoTool]}</span>
