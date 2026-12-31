@@ -237,6 +237,36 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
             const hy = a.y + b.y + c.y - 2 * cc.cy;
             pt = { x: (cc.cx + hx) / 2, y: (cc.cy + hy) / 2 };
           }
+        } else if (obj.special === 'kosnita') {
+          const cc = computeCircumcircle(a, b, c);
+          if (cc) {
+            const o = { x: cc.cx, y: cc.cy };
+            const oa = computeCircumcircle(o, b, c);
+            const ob = computeCircumcircle(o, c, a);
+            if (oa && ob) {
+              const u1 = norm(oa.cx - a.x, oa.cy - a.y);
+              const u2 = norm(ob.cx - b.x, ob.cy - b.y);
+              if (u1 && u2) {
+                pt = intersectLineLine({ p: a, dx: u1.dx, dy: u1.dy }, { p: b, dx: u2.dx, dy: u2.dy });
+              }
+            }
+          }
+        } else if (obj.special === 'feuerbach') {
+          const cc = computeCircumcircle(a, b, c);
+          const ic = computeIncircle(a, b, c);
+          if (cc && ic) {
+            const nx = (a.x + b.x + c.x - cc.cx) / 2;
+            const ny = (a.y + b.y + c.y - cc.cy) / 2;
+            const dx = ic.cx - nx;
+            const dy = ic.cy - ny;
+            const d = Math.hypot(dx, dy);
+            if (d > EPS) {
+              const r9 = cc.r / 2;
+              pt = { x: nx + (dx / d) * r9, y: ny + (dy / d) * r9 };
+            } else {
+              pt = { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 };
+            }
+          }
         }
         if (pt) {
           map.set(obj.id, { kind: 'point', x: pt.x, y: pt.y, label: obj.label, isFree: false, color });
@@ -360,6 +390,137 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         if (a && b && c) {
           const ic = computeIncircle(a, b, c);
           if (ic) map.set(obj.id, { kind: 'circle', cx: ic.cx, cy: ic.cy, r: ic.r, dashed: !!obj.dashed, color });
+        }
+        break;
+      }
+
+      case 'excircle': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const la = Math.hypot(b.x - c.x, b.y - c.y);
+          const lb = Math.hypot(c.x - a.x, c.y - a.y);
+          const lc = Math.hypot(a.x - b.x, a.y - b.y);
+          const denom = -la + lb + lc;
+          if (Math.abs(denom) > EPS) {
+            const cx = (-la * a.x + lb * b.x + lc * c.x) / denom;
+            const cy = (-la * a.y + lb * b.y + lc * c.y) / denom;
+            const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y));
+            map.set(obj.id, { kind: 'circle', cx, cy, r: area2 / Math.abs(denom), dashed: !!obj.dashed, color });
+          }
+        }
+        break;
+      }
+
+      case 'mixtilinearIncircle': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          const ic = computeIncircle(a, b, c);
+          const u1 = norm(b.x - a.x, b.y - a.y);
+          const u2 = norm(c.x - a.x, c.y - a.y);
+          if (ic && u1 && u2) {
+            const cosA = Math.max(-0.999999, Math.min(0.999999, u1.dx * u2.dx + u1.dy * u2.dy));
+            const cos2HalfA = (1 + cosA) / 2;
+            if (cos2HalfA > EPS) {
+              const k = 1 / cos2HalfA;
+              const cx = a.x + k * (ic.cx - a.x);
+              const cy = a.y + k * (ic.cy - a.y);
+              map.set(obj.id, { kind: 'circle', cx, cy, r: ic.r * k, dashed: !!obj.dashed, color: obj.color || '#0284c7' });
+            }
+          }
+        }
+        break;
+      }
+
+      case 'pedalCircle': {
+        const p = getPoint(map, obj.pId);
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (p && a && b && c) {
+          const proj = (pt: Point2D, u: Point2D, v: Point2D): Point2D => {
+            const dx = v.x - u.x, dy = v.y - u.y;
+            const l2 = dx * dx + dy * dy;
+            if (l2 < EPS) return u;
+            const t = ((pt.x - u.x) * dx + (pt.y - u.y) * dy) / l2;
+            return { x: u.x + t * dx, y: u.y + t * dy };
+          };
+          const pa = proj(p, b, c), pb = proj(p, c, a), pc = proj(p, a, b);
+          const cc = computeCircumcircle(pa, pb, pc);
+          if (cc) map.set(obj.id, { kind: 'circle', cx: cc.cx, cy: cc.cy, r: cc.r, dashed: obj.dashed ?? true, color: obj.color || '#0d9488' });
+        }
+        break;
+      }
+
+      case 'simsonLine': {
+        const p = getPoint(map, obj.pId);
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (p && a && b && c) {
+          const proj = (pt: Point2D, u: Point2D, v: Point2D): Point2D => {
+            const dx = v.x - u.x, dy = v.y - u.y;
+            const l2 = dx * dx + dy * dy;
+            if (l2 < EPS) return u;
+            const t = ((pt.x - u.x) * dx + (pt.y - u.y) * dy) / l2;
+            return { x: u.x + t * dx, y: u.y + t * dy };
+          };
+          const pa = proj(p, b, c), pb = proj(p, c, a), pc = proj(p, a, b);
+          const dir = norm(pb.x - pc.x, pb.y - pc.y) || norm(pa.x - pb.x, pa.y - pb.y);
+          if (dir) map.set(obj.id, { kind: 'line', p: pb, dx: dir.dx, dy: dir.dy, dashed: obj.dashed ?? true, color: obj.color || '#d97706' });
+        }
+        break;
+      }
+
+      case 'steinerLine': {
+        const p = getPoint(map, obj.pId);
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (p && a && b && c) {
+          const refl = (pt: Point2D, u: Point2D, v: Point2D): Point2D => {
+            const dx = v.x - u.x, dy = v.y - u.y;
+            const l2 = dx * dx + dy * dy;
+            if (l2 < EPS) return pt;
+            const t = ((pt.x - u.x) * dx + (pt.y - u.y) * dy) / l2;
+            const hx = u.x + t * dx, hy = u.y + t * dy;
+            return { x: 2 * hx - pt.x, y: 2 * hy - pt.y };
+          };
+          const ra = refl(p, b, c), rb = refl(p, c, a), rc = refl(p, a, b);
+          const dir = norm(rb.x - rc.x, rb.y - rc.y) || norm(ra.x - rb.x, ra.y - rb.y);
+          if (dir) map.set(obj.id, { kind: 'line', p: rb, dx: dir.dx, dy: dir.dy, dashed: obj.dashed ?? true, color: obj.color || '#9333ea' });
+        }
+        break;
+      }
+
+      case 'antiSteinerPoint': {
+        const p = getPoint(map, obj.pId);
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (p && a && b && c) {
+          const h = computeOrthocenter(a, b, c);
+          if (h) {
+            const refl = (pt: Point2D, u: Point2D, v: Point2D): Point2D => {
+              const dx = v.x - u.x, dy = v.y - u.y;
+              const l2 = dx * dx + dy * dy;
+              if (l2 < EPS) return pt;
+              const t = ((pt.x - u.x) * dx + (pt.y - u.y) * dy) / l2;
+              const hx = u.x + t * dx, hy = u.y + t * dy;
+              return { x: 2 * hx - pt.x, y: 2 * hy - pt.y };
+            };
+            const ha = refl(h, b, c), pa = refl(p, b, c);
+            const hb = refl(h, c, a), pb = refl(p, c, a);
+            const d1 = norm(pa.x - ha.x, pa.y - ha.y);
+            const d2 = norm(pb.x - hb.x, pb.y - hb.y);
+            if (d1 && d2) {
+              const pt = intersectLineLine({ p: ha, dx: d1.dx, dy: d1.dy }, { p: hb, dx: d2.dx, dy: d2.dy });
+              if (pt) map.set(obj.id, { kind: 'point', x: pt.x, y: pt.y, label: obj.label, isFree: false, color: obj.color || '#e11d48' });
+            }
+          }
         }
         break;
       }

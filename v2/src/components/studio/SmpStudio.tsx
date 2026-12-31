@@ -117,6 +117,14 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-centroid': 'Trọng tâm G: chọn 3 đỉnh tam giác',
   'geo-lemoine': 'Điểm Lemoine K: chọn 3 đỉnh tam giác',
   'geo-ninepointcenter': 'Tâm 9 điểm N: chọn 3 đỉnh tam giác',
+  'geo-kosnita': 'Điểm Kosnita: chọn 3 đỉnh tam giác A, B, C',
+  'geo-feuerbach': 'Điểm Feuerbach: chọn 3 đỉnh tam giác A, B, C',
+  'geo-excircle': 'Đường tròn bàng tiếp góc A: chọn 3 đỉnh A, B, C',
+  'geo-mixtilinear': 'Đường tròn Mixtilinear góc A: chọn 3 đỉnh A, B, C',
+  'geo-pedal': 'Đường tròn Pedal: chọn điểm P rồi 3 đỉnh A, B, C',
+  'geo-simson': 'Đường thẳng Simson: chọn điểm P rồi 3 đỉnh A, B, C',
+  'geo-steiner': 'Đường thẳng Steiner: chọn điểm P rồi 3 đỉnh A, B, C',
+  'geo-antisteiner': 'Điểm Anti-Steiner của HP: chọn P rồi 3 đỉnh A, B, C',
   'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
   'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
   'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
@@ -146,6 +154,14 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-centroid': 3,
   'geo-lemoine': 3,
   'geo-ninepointcenter': 3,
+  'geo-kosnita': 3,
+  'geo-feuerbach': 3,
+  'geo-excircle': 3,
+  'geo-mixtilinear': 3,
+  'geo-pedal': 4,
+  'geo-simson': 4,
+  'geo-steiner': 4,
+  'geo-antisteiner': 4,
   'geo-ninepoint': 3,
   'geo-eulerline': 3,
   'geo-radicalaxis': 2,
@@ -2886,8 +2902,8 @@ export default function SmpStudio() {
         return;
       }
 
-      // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline
-      if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline'].includes(geoTool)) {
+      // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline, kosnita, feuerbach, excircle, mixtilinear
+      if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline', 'geo-kosnita', 'geo-feuerbach', 'geo-excircle', 'geo-mixtilinear'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -2908,6 +2924,10 @@ export default function SmpStudio() {
           } else if (geoTool === 'geo-incircle') {
             extras.push({ id: uid('ic'), kind: 'incircle', aId, bId, cId, dashed: true });
             extras.push({ id: uid('I'), kind: 'specialPoint', special: 'incenter', aId, bId, cId, label: 'I' });
+          } else if (geoTool === 'geo-excircle') {
+            extras.push({ id: uid('ex'), kind: 'excircle', aId, bId, cId, dashed: true });
+          } else if (geoTool === 'geo-mixtilinear') {
+            extras.push({ id: uid('mix'), kind: 'mixtilinearIncircle', aId, bId, cId, dashed: false });
           } else if (geoTool === 'geo-circumcenter') {
             extras.push({ id: uid('O'), kind: 'specialPoint', special: 'circumcenter', aId, bId, cId, label: 'O' });
           } else if (geoTool === 'geo-incenter') {
@@ -2922,8 +2942,39 @@ export default function SmpStudio() {
             extras.push({ id: uid('K'), kind: 'specialPoint', special: 'lemoine', aId, bId, cId, label: 'K' });
           } else if (geoTool === 'geo-ninepointcenter') {
             extras.push({ id: uid('N'), kind: 'specialPoint', special: 'ninepointcenter', aId, bId, cId, label: 'N' });
+          } else if (geoTool === 'geo-kosnita') {
+            extras.push({ id: uid('Ks'), kind: 'specialPoint', special: 'kosnita', aId, bId, cId, label: 'Ks' });
+          } else if (geoTool === 'geo-feuerbach') {
+            extras.push({ id: uid('Fe'), kind: 'specialPoint', special: 'feuerbach', aId, bId, cId, label: 'Fe' });
           } else {
             extras.push({ id: uid('G'), kind: 'specialPoint', special: 'centroid', aId, bId, cId, label: 'G' });
+          }
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint (P, A, B, C)
+      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner'].includes(geoTool)) {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) {
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        }
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 4) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [pId, aId, bId, cId] = nextPending;
+          const extras: GeoObject[] = [];
+          if (geoTool === 'geo-pedal') {
+            extras.push({ id: uid('ped'), kind: 'pedalCircle', pId, aId, bId, cId, dashed: true });
+          } else if (geoTool === 'geo-simson') {
+            extras.push({ id: uid('sim'), kind: 'simsonLine', pId, aId, bId, cId, dashed: true });
+          } else if (geoTool === 'geo-steiner') {
+            extras.push({ id: uid('ste'), kind: 'steinerLine', pId, aId, bId, cId, dashed: true });
+          } else {
+            extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId, aId, bId, cId, label: 'S*' });
           }
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
           setGeoPendingIds([]);
@@ -3721,7 +3772,7 @@ export default function SmpStudio() {
           return;
         }
 
-        const hiddenIds = new Set(activePage.geoObjects.filter((g) => g.hidden).map((g) => g.id));
+        const hiddenIds = new Set((doc.geoObjects || []).filter((g: any) => g.hidden).map((g) => g.id));
         const visibleGeo = new Map(evaluatedGeo);
         hiddenIds.forEach((id) => visibleGeo.delete(id));
         const res = classifySmartInk(finalStroke.points, visibleGeo, camera.zoom, activeRefLineIds);
@@ -4782,6 +4833,14 @@ export default function SmpStudio() {
                     ['geo-centroid', 'Trọng tâm G', 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
                     ['geo-lemoine', 'Điểm Lemoine K', 'M12 3l9 16H3zM12 11l3 6H9z'],
                     ['geo-ninepointcenter', 'Tâm 9 điểm N', 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0'],
+                    ['geo-kosnita', 'Điểm Kosnita', 'M12 4l7 14H5zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
+                    ['geo-feuerbach', 'Điểm Feuerbach', 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+                    ['geo-excircle', 'Đường tròn bàng tiếp', 'M4 18l8-13 8 13M12 14m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0'],
+                    ['geo-mixtilinear', 'Mixtilinear', 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
+                    ['geo-pedal', 'Đường tròn Pedal', 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M6 12h12M12 6v12'],
+                    ['geo-simson', 'Đường Simson', 'M4 18L20 6M8 15m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 9m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0'],
+                    ['geo-steiner', 'Đường Steiner', 'M3 16L21 8M12 4v16'],
+                    ['geo-antisteiner', 'Điểm Anti-Steiner', 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
                     ['geo-eulerline', 'Đường Euler', 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0'],
                   ],
                 },
@@ -4985,8 +5044,8 @@ export default function SmpStudio() {
             border: tool === 'pan' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
             background: tool === 'pan' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
             color: tool === 'pan' ? '#ffffff' : 'var(--studio-text, #0f172a)',
-            backdropFilter: 'blur(20px) saturate(185%)',
-            WebkitBackdropFilter: 'blur(20px) saturate(185%)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
             boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
             display: 'flex',
             alignItems: 'center',
@@ -7247,6 +7306,14 @@ export default function SmpStudio() {
                         { t: 'geo-centroid' as GeoTool, label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-lemoine' as GeoTool, label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
                         { t: 'geo-ninepointcenter' as GeoTool, label: 'Tâm 9 điểm N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-kosnita' as GeoTool, label: 'Điểm Kosnita', icon: 'M12 4l7 14H5zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                        { t: 'geo-feuerbach' as GeoTool, label: 'Điểm Feuerbach', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+                        { t: 'geo-excircle' as GeoTool, label: 'Đường tròn bàng tiếp', icon: 'M4 18l8-13 8 13M12 14m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0' },
+                        { t: 'geo-mixtilinear' as GeoTool, label: 'Mixtilinear', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                        { t: 'geo-pedal' as GeoTool, label: 'Đường tròn Pedal', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M6 12h12M12 6v12' },
+                        { t: 'geo-simson' as GeoTool, label: 'Đường Simson', icon: 'M4 18L20 6M8 15m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 9m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                        { t: 'geo-steiner' as GeoTool, label: 'Đường Steiner', icon: 'M3 16L21 8M12 4v16' },
+                        { t: 'geo-antisteiner' as GeoTool, label: 'Điểm Anti-Steiner', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-eulerline' as GeoTool, label: 'Đường Euler', icon: 'M3 21 21 3M7 17m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M17 7m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0' },
                       ],
                     },

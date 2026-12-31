@@ -83,6 +83,14 @@ export type GeoTool =
   | 'geo-centroid'
   | 'geo-lemoine'
   | 'geo-ninepointcenter'
+  | 'geo-kosnita'
+  | 'geo-feuerbach'
+  | 'geo-excircle'
+  | 'geo-mixtilinear'
+  | 'geo-pedal'
+  | 'geo-simson'
+  | 'geo-steiner'
+  | 'geo-antisteiner'
   | 'geo-delete';
 
 export type StudioTool =
@@ -149,7 +157,7 @@ export type GeoObject =
   | { id: string; kind: 'pointOnObject'; targetId: string; param: number; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'midpoint'; aId: string; bId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'circleCenter'; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
-  | { id: string; kind: 'specialPoint'; special: 'circumcenter' | 'incenter' | 'orthocenter' | 'centroid' | 'lemoine' | 'ninepointcenter'; aId: string; bId: string; cId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'specialPoint'; special: 'circumcenter' | 'incenter' | 'orthocenter' | 'centroid' | 'lemoine' | 'ninepointcenter' | 'kosnita' | 'feuerbach'; aId: string; bId: string; cId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'intersection'; obj1Id: string; obj2Id: string; branch: 0 | 1; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'segment'; aId: string; bId: string; dashed?: boolean; color?: string; tickMarks?: 0 | 1 | 2 | 3; parallelArrow?: boolean }
   | { id: string; kind: 'line'; aId: string; bId: string; dashed?: boolean; color?: string }
@@ -160,6 +168,12 @@ export type GeoObject =
   | { id: string; kind: 'circleCenterPoint'; centerId: string; throughId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'circumcircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'incircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'excircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'mixtilinearIncircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'pedalCircle'; pId: string; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'simsonLine'; pId: string; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'steinerLine'; pId: string; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
+  | { id: string; kind: 'antiSteinerPoint'; pId: string; aId: string; bId: string; cId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'ninePointCircle'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'eulerLine'; aId: string; bId: string; cId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'radicalAxis'; c1Id: string; c2Id: string; dashed?: boolean; color?: string }
