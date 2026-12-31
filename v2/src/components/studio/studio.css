@@ -692,11 +692,12 @@ body.dark-mode .studio-geo-dd-item.active {
   overflow: visible;
   padding: 7px 6px;
   border-radius: 999px;
-  background: var(--card-bg, rgba(255, 255, 255, 0.95));
-  border: 1px solid var(--border-light, rgba(0, 0, 0, 0.14));
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(10px);
-  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--studio-surface, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.52));
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(1.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  transition: width 0.42s cubic-bezier(0.32, 1.16, 0.42, 1), padding 0.35s cubic-bezier(0.32, 1.16, 0.42, 1), transform 0.32s cubic-bezier(0.32, 1.16, 0.42, 1), box-shadow 0.25s ease, background 0.22s ease;
 }
 .studio-di-flyout {
   position: absolute;
@@ -704,10 +705,13 @@ body.dark-mode .studio-geo-dd-item.active {
   transform: translateY(-50%);
   min-width: 196px;
   padding: 8px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  border-radius: 14px;
+  background: var(--studio-surface, rgba(255, 255, 255, 0.82));
+  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.55));
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px) saturate(1.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.32, 1.16, 0.42, 1);
   z-index: 95;
   display: flex;
   flex-direction: column;

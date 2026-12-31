@@ -6919,30 +6919,6 @@ export default function SmpStudio() {
 
           {islandExpanded && !islandDragPos && (
             <>
-              <button
-                type="button"
-                data-di-active={tool === 'select' ? '1' : undefined}
-                className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`}
-                title="Bàn tay · Kéo điểm / Hủy chọn cạnh chuẩn"
-                onClick={() => {
-                  setTool('select');
-                  setDiFlyout(null);
-                  setShowDiPillars(false);
-                  if (activeRefLineIds.length > 0) {
-                    setActiveRefLineIds([]);
-                    setSelectedGeoIds([]);
-                    notify('Đã hủy chọn cạnh chuẩn', 'info');
-                  }
-                  if (labelingPointId) {
-                    setLabelingPointId(null);
-                    pendingLabelRef.current = null;
-                  }
-                }}
-              >
-                <Icon d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" size={16} />
-              </button>
-              <span className="studio-di-divider" />
-
               {/* Context-Sensitive Personal Pen Case */}
               {modeTab === 'ink' && (
                 <>
