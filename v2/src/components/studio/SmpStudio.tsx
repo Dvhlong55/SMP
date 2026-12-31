@@ -3069,6 +3069,12 @@ export default function SmpStudio() {
       }
     }
 
+    // Clear stuck geometry selection as soon as user starts panning or writing
+    if ((tool === 'pan' || isInkTool || tool === 'eraser') && selectedGeoIds.length > 0) {
+      setSelectedGeoIds([]);
+      setGeoBarAnchor(null);
+    }
+
     // Pan tool or middle mouse button
     if (tool === 'pan' || e.button === 1) {
       dragStateRef.current = { kind: 'pan', startScreen: { x: e.clientX, y: e.clientY }, startCam: { ...camera } };
@@ -5542,7 +5548,7 @@ export default function SmpStudio() {
       </div>
 
       {/* 2-Tier Smart Floating Geometry Action Bar (Obstacle-avoiding placeBar + Mobile bottom dock) */}
-      {selectedGeoIds.length > 0 && !lassoPillPos && !isDraggingGeo && (() => {
+      {selectedGeoIds.length > 0 && (tool === 'select' || tool.startsWith('geo-')) && !lassoPillPos && !isDraggingGeo && (() => {
         const selId = selectedGeoIds[0];
         const g = evaluatedGeo.get(selId);
         const rawObj = doc.geoObjects.find((o) => o.id === selId) as (GeoObject & { label?: string; hideLabel?: boolean; dashed?: boolean; hidden?: boolean; color?: string }) | undefined;
