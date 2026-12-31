@@ -5031,6 +5031,11 @@ export default function SmpStudio() {
             } else {
               prevToolBeforePanRef.current = tool;
               setTool('pan');
+              setGeoPendingIds([]);
+              setDiFlyout(null);
+              setShowDiPillars(false);
+              setSelectedGeoIds([]);
+              setActiveRefLineIds([]);
             }
           }}
           style={{
