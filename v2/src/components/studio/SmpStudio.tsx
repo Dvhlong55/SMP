@@ -125,8 +125,8 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-simson': 'Đường thẳng Simson: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-steiner': 'Đường thẳng Steiner: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-antisteiner': 'Điểm Anti-Steiner của HP: chọn P rồi 3 đỉnh A, B, C',
-  'geo-homothety': 'Phép vị tự: chọn tâm O, điểm gốc A, ảnh B, rồi điểm P cần biến đổi',
-  'geo-spiral': 'Phép vị tự quay: chọn tâm O, điểm A → B, rồi điểm P cần biến đổi',
+  'geo-homothety': 'Phép vị tự: chọn điểm P → chọn tâm O → nhập tỉ số k',
+  'geo-spiral': 'Phép vị tự quay: chọn điểm P → chọn tâm O → nhập tỉ số k, góc quay (°)',
   'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
   'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
   'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
@@ -164,8 +164,8 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-simson': 4,
   'geo-steiner': 4,
   'geo-antisteiner': 4,
-  'geo-homothety': 4,
-  'geo-spiral': 4,
+  'geo-homothety': 2,
+  'geo-spiral': 2,
   'geo-ninepoint': 3,
   'geo-eulerline': 3,
   'geo-radicalaxis': 2,
@@ -2976,8 +2976,47 @@ export default function SmpStudio() {
         return;
       }
 
-      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint, homothety, spiral similarity
-      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner', 'geo-homothety', 'geo-spiral'].includes(geoTool)) {
+      // Two-point GeoGebra-style transforms: Homothety (P, O + k) & Spiral Similarity (P, O + k, angleDeg)
+      if (geoTool === 'geo-homothety' || geoTool === 'geo-spiral') {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) {
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        }
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 2) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [pointId, centerId] = nextPending;
+          setGeoPendingIds([]);
+          if (geoTool === 'geo-homothety') {
+            const raw = window.prompt('Nhập tỉ số vị tự k (vd: 2, 0.5, -1):', '2');
+            if (raw !== null) {
+              const k = parseFloat(raw.replace(',', '.'));
+              if (Number.isFinite(k)) {
+                commitScene((prev) => ({
+                  ...prev,
+                  geoObjects: [...prev.geoObjects, { id: uid('hom'), kind: 'homothetyPoint', centerId, pointId, ratio: k, label: "P'" }],
+                }));
+              }
+            }
+          } else {
+            const raw = window.prompt('Nhập tỉ số k và góc quay độ (vd: 1.5, 60):', '1.5, 60');
+            if (raw !== null) {
+              const parts = raw.split(/[\s,;]+/).map((s) => parseFloat(s));
+              const k = Number.isFinite(parts[0]) ? parts[0] : 1.5;
+              const angleDeg = Number.isFinite(parts[1]) ? parts[1] : 60;
+              commitScene((prev) => ({
+                ...prev,
+                geoObjects: [...prev.geoObjects, { id: uid('spi'), kind: 'spiralSimPoint', centerId, pointId, ratio: k, angleDeg, label: "P'" }],
+              }));
+            }
+          }
+        }
+        return;
+      }
+
+      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint
+      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -2994,12 +3033,8 @@ export default function SmpStudio() {
             extras.push({ id: uid('sim'), kind: 'simsonLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
           } else if (geoTool === 'geo-steiner') {
             extras.push({ id: uid('ste'), kind: 'steinerLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
-          } else if (geoTool === 'geo-antisteiner') {
-            extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId: p1, aId: p2, bId: p3, cId: p4, label: 'S*' });
-          } else if (geoTool === 'geo-homothety') {
-            extras.push({ id: uid('hom'), kind: 'homothetyPoint', centerId: p1, fromId: p2, toId: p3, pointId: p4, label: "P'" });
           } else {
-            extras.push({ id: uid('spi'), kind: 'spiralSimPoint', centerId: p1, fromId: p2, toId: p3, pointId: p4, label: "P'" });
+            extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId: p1, aId: p2, bId: p3, cId: p4, label: 'S*' });
           }
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
           setGeoPendingIds([]);
@@ -5055,15 +5090,15 @@ export default function SmpStudio() {
         )}
         <button
           type="button"
-          className={`studio-quick-pan-btn${tool === 'pan' ? ' is-active' : ''}`}
-          title={tool === 'pan' ? 'Quay lại công cụ bút vừa dùng' : 'Chuyển nhanh sang công cụ Bàn tay (tay trái)'}
-          aria-label={tool === 'pan' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Bàn tay'}
+          className={`studio-quick-pan-btn${tool === 'select' ? ' is-active' : ''}`}
+          title={tool === 'select' ? 'Quay lại công cụ bút vừa dùng' : 'Bàn tay · Kéo điểm / Di chuyển bảng (tay trái)'}
+          aria-label={tool === 'select' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Bàn tay'}
           onClick={() => {
-            if (tool === 'pan') {
+            if (tool === 'select') {
               setTool(prevToolBeforePanRef.current || 'fountain');
             } else {
               prevToolBeforePanRef.current = tool;
-              setTool('pan');
+              setTool('select');
               setGeoPendingIds([]);
               setDiFlyout(null);
               setShowDiPillars(false);
@@ -5079,9 +5114,9 @@ export default function SmpStudio() {
             width: 42,
             height: 42,
             borderRadius: 999,
-            border: tool === 'pan' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
-            background: tool === 'pan' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
-            color: tool === 'pan' ? '#ffffff' : 'var(--studio-text, #0f172a)',
+            border: tool === 'select' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
+            background: tool === 'select' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
+            color: tool === 'select' ? '#ffffff' : 'var(--studio-text, #0f172a)',
             backdropFilter: 'blur(8px)',
             WebkitBackdropFilter: 'blur(8px)',
             boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
@@ -7440,7 +7475,6 @@ export default function SmpStudio() {
                                   <Icon d={it.icon} size={14} />
                                   <span>{it.label}</span>
                                 </span>
-                                {tool === it.t && <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>✓</span>}
                               </button>
                             ))}
                           </div>
