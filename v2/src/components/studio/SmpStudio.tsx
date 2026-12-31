@@ -125,8 +125,9 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-simson': 'Đường thẳng Simson: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-steiner': 'Đường thẳng Steiner: chọn điểm P rồi 3 đỉnh A, B, C',
   'geo-antisteiner': 'Điểm Anti-Steiner của HP: chọn P rồi 3 đỉnh A, B, C',
-  'geo-homothety': 'Phép vị tự: chọn điểm P → chọn tâm O → nhập tỉ số k',
-  'geo-spiral': 'Phép vị tự quay: chọn điểm P → chọn tâm O → nhập tỉ số k, góc quay (°)',
+  'geo-spiral': 'Vị tự / Vị tự quay: chọn Tâm O → A → B (tự nhận tỉ số & góc) → P',
+  'geo-reflect-point': 'Đối xứng tâm: chọn Tâm O → điểm P',
+  'geo-reflect-line': 'Đối xứng trục: chọn 2 điểm A, B của trục → điểm P',
   'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
   'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
   'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
@@ -164,8 +165,9 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-simson': 4,
   'geo-steiner': 4,
   'geo-antisteiner': 4,
-  'geo-homothety': 2,
-  'geo-spiral': 2,
+  'geo-spiral': 4,
+  'geo-reflect-point': 2,
+  'geo-reflect-line': 3,
   'geo-ninepoint': 3,
   'geo-eulerline': 3,
   'geo-radicalaxis': 2,
@@ -2976,47 +2978,44 @@ export default function SmpStudio() {
         return;
       }
 
-      // Two-point GeoGebra-style transforms: Homothety (P, O + k) & Spiral Similarity (P, O + k, angleDeg)
-      if (geoTool === 'geo-homothety' || geoTool === 'geo-spiral') {
+      // Point reflection (O, P)
+      if (geoTool === 'geo-reflect-point') {
         const { ptId, newObj } = ensurePoint();
-        if (newObj) {
-          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
-        }
+        if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
         const nextPending = [...geoPendingIds, ptId];
         if (nextPending.length < 2) {
           setGeoPendingIds(nextPending);
         } else {
-          const [pointId, centerId] = nextPending;
+          const [centerId, pointId] = nextPending;
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('refP'), kind: 'reflectPoint', centerId, pointId, label: "P'" }],
+          }));
           setGeoPendingIds([]);
-          if (geoTool === 'geo-homothety') {
-            const raw = window.prompt('Nhập tỉ số vị tự k (vd: 2, 0.5, -1):', '2');
-            if (raw !== null) {
-              const k = parseFloat(raw.replace(',', '.'));
-              if (Number.isFinite(k)) {
-                commitScene((prev) => ({
-                  ...prev,
-                  geoObjects: [...prev.geoObjects, { id: uid('hom'), kind: 'homothetyPoint', centerId, pointId, ratio: k, label: "P'" }],
-                }));
-              }
-            }
-          } else {
-            const raw = window.prompt('Nhập tỉ số k và góc quay độ (vd: 1.5, 60):', '1.5, 60');
-            if (raw !== null) {
-              const parts = raw.split(/[\s,;]+/).map((s) => parseFloat(s));
-              const k = Number.isFinite(parts[0]) ? parts[0] : 1.5;
-              const angleDeg = Number.isFinite(parts[1]) ? parts[1] : 60;
-              commitScene((prev) => ({
-                ...prev,
-                geoObjects: [...prev.geoObjects, { id: uid('spi'), kind: 'spiralSimPoint', centerId, pointId, ratio: k, angleDeg, label: "P'" }],
-              }));
-            }
-          }
         }
         return;
       }
 
-      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint
-      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner'].includes(geoTool)) {
+      // Line reflection (A, B on axis, then P)
+      if (geoTool === 'geo-reflect-line') {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 3) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [aId, bId, pointId] = nextPending;
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('refL'), kind: 'reflectLine', aId, bId, pointId, label: "P'" }],
+          }));
+          setGeoPendingIds([]);
+        }
+        return;
+      }
+
+      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint, unified spiral/homothety (O, A, B, P)
+      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner', 'geo-spiral'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -3033,8 +3032,10 @@ export default function SmpStudio() {
             extras.push({ id: uid('sim'), kind: 'simsonLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
           } else if (geoTool === 'geo-steiner') {
             extras.push({ id: uid('ste'), kind: 'steinerLine', pId: p1, aId: p2, bId: p3, cId: p4, dashed: true });
-          } else {
+          } else if (geoTool === 'geo-antisteiner') {
             extras.push({ id: uid('ast'), kind: 'antiSteinerPoint', pId: p1, aId: p2, bId: p3, cId: p4, label: 'S*' });
+          } else {
+            extras.push({ id: uid('spi'), kind: 'spiralSimPoint', centerId: p1, fromId: p2, toId: p3, pointId: p4, label: "P'" });
           }
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, ...extras] }));
           setGeoPendingIds([]);
@@ -7414,8 +7415,9 @@ export default function SmpStudio() {
                       items: [
                         { t: 'geo-invert' as GeoTool, label: 'Nghịch đảo điểm', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5M13.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M19.5 12m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0' },
                         { t: 'geo-polar' as GeoTool, label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12M19 6m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
-                        { t: 'geo-spiral' as GeoTool, label: 'Phép vị tự quay', icon: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6a8 8 0 0 1-8 8' },
-                        { t: 'geo-homothety' as GeoTool, label: 'Phép vị tự', icon: 'M4 20L20 4M4 20l5-1M4 20l1-5M11 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 7m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+                        { t: 'geo-spiral' as GeoTool, label: 'Vị tự / Vị tự quay', icon: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6a8 8 0 0 1-8 8' },
+                        { t: 'geo-reflect-point' as GeoTool, label: 'Đối xứng tâm', icon: 'M5 19L19 5M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0' },
+                        { t: 'geo-reflect-line' as GeoTool, label: 'Đối xứng trục', icon: 'M12 3v18M5 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-radicalaxis' as GeoTool, label: 'Trục đẳng phương', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
                       ],
                     },

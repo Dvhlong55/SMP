@@ -525,32 +525,54 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
-      case 'homothetyPoint': {
+      case 'spiralSimPoint': {
         const o = getPoint(map, obj.centerId);
+        const a = getPoint(map, obj.fromId);
+        const b = getPoint(map, obj.toId);
         const p = getPoint(map, obj.pointId);
-        if (o && p) {
-          const k = Number.isFinite(obj.ratio) ? obj.ratio : 2;
-          map.set(obj.id, { kind: 'point', x: o.x + k * (p.x - o.x), y: o.y + k * (p.y - o.y), label: obj.label, isFree: false, color: obj.color || '#0284c7' });
+        if (o && a && b && p) {
+          const ax = a.x - o.x, ay = a.y - o.y;
+          const bx = b.x - o.x, by = b.y - o.y;
+          const a2 = ax * ax + ay * ay;
+          if (a2 > EPS) {
+            // Unified Homothety + Spiral Similarity: O + ((B - O) / (A - O)) * (P - O)
+            const re = (bx * ax + by * ay) / a2;
+            const im = (by * ax - bx * ay) / a2;
+            const px = p.x - o.x, py = p.y - o.y;
+            map.set(obj.id, {
+              kind: 'point',
+              x: o.x + (re * px - im * py),
+              y: o.y + (re * py + im * px),
+              label: obj.label,
+              isFree: false,
+              color: obj.color || '#0284c7',
+            });
+          }
         }
         break;
       }
 
-      case 'spiralSimPoint': {
+      case 'reflectPoint': {
         const o = getPoint(map, obj.centerId);
         const p = getPoint(map, obj.pointId);
         if (o && p) {
-          const k = Number.isFinite(obj.ratio) ? obj.ratio : 1.5;
-          const rad = ((Number.isFinite(obj.angleDeg) ? obj.angleDeg : 60) * Math.PI) / 180;
-          const cos = Math.cos(rad), sin = Math.sin(rad);
-          const px = p.x - o.x, py = p.y - o.y;
-          map.set(obj.id, {
-            kind: 'point',
-            x: o.x + k * (px * cos - py * sin),
-            y: o.y + k * (px * sin + py * cos),
-            label: obj.label,
-            isFree: false,
-            color: obj.color || '#7c3aed',
-          });
+          map.set(obj.id, { kind: 'point', x: 2 * o.x - p.x, y: 2 * o.y - p.y, label: obj.label, isFree: false, color: obj.color || '#0d9488' });
+        }
+        break;
+      }
+
+      case 'reflectLine': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const p = getPoint(map, obj.pointId);
+        if (a && b && p) {
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const l2 = dx * dx + dy * dy;
+          if (l2 > EPS) {
+            const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2;
+            const hx = a.x + t * dx, hy = a.y + t * dy;
+            map.set(obj.id, { kind: 'point', x: 2 * hx - p.x, y: 2 * hy - p.y, label: obj.label, isFree: false, color: obj.color || '#7c3aed' });
+          }
         }
         break;
       }
