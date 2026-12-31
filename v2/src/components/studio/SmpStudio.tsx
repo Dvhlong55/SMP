@@ -4597,7 +4597,11 @@ export default function SmpStudio() {
             type="button"
             className={`studio-btn ${showPageOverview ? 'active' : ''}`}
             title="Tổng quan & sắp xếp trang (PowerPoint)"
-            onClick={() => setShowPageOverview((v) => !v)}
+            onClick={() => {
+              setShowSettings(false);
+              setShowExportModal(false);
+              setShowPageOverview((v) => !v);
+            }}
           >
             <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" size={14} />
           </button>
@@ -5091,15 +5095,15 @@ export default function SmpStudio() {
         )}
         <button
           type="button"
-          className={`studio-quick-pan-btn${tool === 'select' ? ' is-active' : ''}`}
-          title={tool === 'select' ? 'Quay lại công cụ bút vừa dùng' : 'Bàn tay · Kéo điểm / Di chuyển bảng (tay trái)'}
-          aria-label={tool === 'select' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Bàn tay'}
+          className={`studio-quick-pan-btn${tool === 'eraser' ? ' is-active' : ''}`}
+          title={tool === 'eraser' ? 'Quay lại công cụ bút vừa dùng' : 'Tẩy nhanh (tay trái)'}
+          aria-label={tool === 'eraser' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Tẩy'}
           onClick={() => {
-            if (tool === 'select') {
+            if (tool === 'eraser') {
               setTool(prevToolBeforePanRef.current || 'fountain');
             } else {
               prevToolBeforePanRef.current = tool;
-              setTool('select');
+              setTool('eraser');
               setGeoPendingIds([]);
               setDiFlyout(null);
               setShowDiPillars(false);
@@ -5109,15 +5113,15 @@ export default function SmpStudio() {
           }}
           style={{
             position: 'absolute',
-            top: 12,
-            left: splitView ? `calc(${splitRatio}% + 18px)` : 12,
+            bottom: 72,
+            left: splitView ? `calc(${splitRatio}% + 18px)` : 14,
             zIndex: 85,
             width: 42,
             height: 42,
             borderRadius: 999,
-            border: tool === 'select' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
-            background: tool === 'select' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
-            color: tool === 'select' ? '#ffffff' : 'var(--studio-text, #0f172a)',
+            border: tool === 'eraser' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
+            background: tool === 'eraser' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
+            color: tool === 'eraser' ? '#ffffff' : 'var(--studio-text, #0f172a)',
             backdropFilter: 'blur(8px)',
             WebkitBackdropFilter: 'blur(8px)',
             boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
@@ -5129,10 +5133,9 @@ export default function SmpStudio() {
           }}
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
-            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
-            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
-            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+            <path d="M22 21H7" />
+            <path d="m5 11 9 9" />
           </svg>
         </button>
         {splitView && (
@@ -6708,7 +6711,10 @@ export default function SmpStudio() {
             </div>
           </div>
           <div className="studio-set-row">
-            <span>Khóa Zoom</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z" size={14} />
+              Khóa Zoom
+            </span>
             <button
               type="button"
               role="switch"
@@ -6719,7 +6725,10 @@ export default function SmpStudio() {
           </div>
           <div className="studio-set-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span>Độ trong suốt kính</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <Icon d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 2v14a7 7 0 0 1 0-14z" size={14} />
+                Độ trong suốt kính
+              </span>
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', opacity: 0.75 }}>
                 {Math.round((1 - glassOpacity) * 100)}%
               </span>
@@ -6735,7 +6744,10 @@ export default function SmpStudio() {
             />
           </div>
           <div className="studio-set-row">
-            <span>Xem song song</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M3 5h18v14H3zM12 5v14" size={14} />
+              Xem song song
+            </span>
             <button
               type="button"
               role="switch"
@@ -7069,6 +7081,26 @@ export default function SmpStudio() {
 
           {islandExpanded && !islandDragPos && (
             <>
+              <button
+                type="button"
+                data-di-active={tool === 'select' ? '1' : undefined}
+                className={`studio-btn studio-icon-btn ${tool === 'select' ? 'active' : ''}`}
+                title="Bàn tay · Kéo điểm / Di chuyển bảng"
+                onClick={() => {
+                  setTool('select');
+                  setGeoPendingIds([]);
+                  setDiFlyout(null);
+                  setShowDiPillars(false);
+                  if (activeRefLineIds.length > 0) {
+                    setActiveRefLineIds([]);
+                    setSelectedGeoIds([]);
+                  }
+                }}
+              >
+                <Icon d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" size={16} />
+              </button>
+              <span className="studio-di-divider" />
+
               {/* Context-Sensitive Personal Pen Case */}
               {modeTab === 'ink' && (
                 <>

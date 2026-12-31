@@ -213,9 +213,24 @@ export function classifySmartInk(
 
   // 5. Straight-line family (Reference Priming / Segment / Parallel / Perp)
   if (endDist > 20 / zoom && totalLen / endDist < 1.25) {
-    // Check Priority 3: Reference Priming (tracing along an existing line/segment)
+    // Check Priority 3: Reference Priming — must be parallel (|dot| > 0.92) and closest within 10/zoom
+    const sdx = (last.x - first.x) / endDist;
+    const sdy = (last.y - first.y) / endDist;
+    let bestRefId: string | null = null;
+    let bestRefDist = Math.min(refLineTol, 10 / zoom);
     for (const [id, geo] of evaluatedGeo.entries()) {
       if (geo.kind !== 'segment' && geo.kind !== 'line') continue;
+      let ldx = 0, ldy = 0;
+      if (geo.kind === 'segment') {
+        const slen = dist(geo.a, geo.b);
+        if (slen < 1e-4) continue;
+        ldx = (geo.b.x - geo.a.x) / slen;
+        ldy = (geo.b.y - geo.a.y) / slen;
+      } else {
+        ldx = geo.dx;
+        ldy = geo.dy;
+      }
+      if (Math.abs(sdx * ldx + sdy * ldy) < 0.92) continue;
       let sumD = 0;
       const sampleStep = Math.max(1, Math.floor(rawPoints.length / 8));
       let samples = 0;
@@ -228,9 +243,16 @@ export function classifySmartInk(
         sumD += d;
         samples++;
       }
-      if (samples > 0 && sumD / samples < refLineTol) {
-        return { kind: 'reference', lineId: id };
+      if (samples > 0) {
+        const avgD = sumD / samples;
+        if (avgD < bestRefDist) {
+          bestRefDist = avgD;
+          bestRefId = id;
+        }
       }
+    }
+    if (bestRefId) {
+      return { kind: 'reference', lineId: bestRefId };
     }
 
     // Priority 4: Segment / Parallel / Perpendicular
