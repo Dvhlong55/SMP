@@ -762,22 +762,6 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
   const prevToolBeforePanRef = useRef<StudioTool>('fountain');
-  // Strict single-focus rule: switching tool or mode ALWAYS closes any open object selection bar and clears stuck lasso overlay
-  useEffect(() => {
-    setSelectedGeoIds([]);
-    setGeoBarAnchor(null);
-    setLassoStrokeIds([]);
-    setLassoDiagramIds([]);
-    setLassoMathIds([]);
-    setLassoPillPos(null);
-    setLassoSub(null);
-    if (lassoPolygonRef.current) lassoPolygonRef.current = [];
-    const ac = activeCanvasRef.current;
-    if (ac) {
-      const ctx = ac.getContext('2d');
-      ctx?.clearRect(0, 0, ac.width, ac.height);
-    }
-  }, [tool, modeTab]);
 
   // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
   const [pens, setPens] = useState<PenPreset[]>(loadSavedPens);
@@ -1048,12 +1032,11 @@ export default function SmpStudio() {
       return true;
     }
   });
-  const [geoPanelOpen, setGeoPanelOpen] = useState(true);
+  const [geoPanelOpen, setGeoPanelOpen] = useState(false);
   const [showHiddenGeo, setShowHiddenGeo] = useState(false);
   useEffect(() => {
-    if (modeTab === 'geo') setGeoPanelOpen(true);
-    else if (geoPanelOpen) setGeoPanelOpen(false);
-  }, [modeTab]);
+    if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
+  }, [modeTab, geoPanelOpen]);
   useEffect(() => {
     const t = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
     return () => window.clearTimeout(t);
@@ -1222,6 +1205,20 @@ export default function SmpStudio() {
     setCamera((c) => ({ ...c, y: -targetY * c.zoom + 24 }));
   }, [presentMode, presentSlideIdx, doc.pageMode]);
   const [lassoStrokeIds, setLassoStrokeIds] = useState<string[]>([]);
+  useEffect(() => {
+    setSelectedGeoIds([]);
+    setGeoBarAnchor(null);
+    setLassoStrokeIds([]);
+    setLassoDiagramIds([]);
+    setLassoMathIds([]);
+    setLassoPillPos(null);
+    setLassoSub(null);
+    const ac = activeCanvasRef.current;
+    if (ac) {
+      const ctx = ac.getContext('2d');
+      ctx?.clearRect(0, 0, ac.width, ac.height);
+    }
+  }, [tool, modeTab]);
   const [lassoDiagramIds, setLassoDiagramIds] = useState<string[]>([]);
   const [lassoMathIds, setLassoMathIds] = useState<string[]>([]);
   const [lassoPillPos, setLassoPillPos] = useState<Point2D | null>(null);
