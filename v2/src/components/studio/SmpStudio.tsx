@@ -1038,6 +1038,7 @@ export default function SmpStudio() {
     }
   });
   const [geoPanelOpen, setGeoPanelOpen] = useState(false);
+  const [showHiddenGeo, setShowHiddenGeo] = useState(false);
   useEffect(() => {
     if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
   }, [modeTab, geoPanelOpen]);
@@ -2163,10 +2164,10 @@ export default function SmpStudio() {
         labelOffsets.set(o.id, { dx: o.labelDx ?? 8, dy: o.labelDy ?? -6 });
       }
     }
-    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets, cleanProofMode);
+    renderGeoScene(ctx, evaluatedGeo, selectedGeoIds, geoPendingIds, labelOffsets, cleanProofMode, showHiddenGeo);
 
     ctx.restore();
-  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, lassoDiagramIds, lassoMathIds, hideDraft, cleanProofMode, paperPreset]);
+  }, [doc, camera, evaluatedGeo, selectedDiagramId, selectedGeoIds, geoPendingIds, lassoStrokeIds, lassoDiagramIds, lassoMathIds, hideDraft, cleanProofMode, paperPreset, showHiddenGeo]);
 
   useEffect(() => {
     renderStaticCanvas();
@@ -3191,6 +3192,24 @@ export default function SmpStudio() {
       const totalH = numPages * sheetH + (numPages - 1) * 28;
       if (worldPt.x < 0 || worldPt.x > sheetW || worldPt.y < 0 || worldPt.y > totalH) {
         return;
+      }
+    }
+
+    // When "Hiện đối tượng đã ẩn" (ghost reveal) mode is ON, clicking any hidden object unhides it immediately!
+    if (showHiddenGeo) {
+      const ghostPtId = hitTestGeoPoint(worldPt, evaluatedGeo, 16 / camera.zoom, true);
+      const ghostCurveId = ghostPtId ? null : hitTestGeoCurve(worldPt, evaluatedGeo, 13 / camera.zoom, true);
+      const ghostId = ghostPtId || ghostCurveId;
+      if (ghostId) {
+        const rawGhost = doc.geoObjects.find((o) => o.id === ghostId) as (GeoObject & { hidden?: boolean }) | undefined;
+        if (rawGhost?.hidden) {
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: prev.geoObjects.map((o) => (o.id === ghostId ? ({ ...o, hidden: false } as GeoObject) : o)),
+          }));
+          notify('Đã hiện lại đối tượng', 'success');
+          return;
+        }
       }
     }
 
@@ -7540,6 +7559,17 @@ export default function SmpStudio() {
                   >
                     <Icon d={geoPanelOpen ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'} size={15} />
                   </button>
+                  <button
+                    type="button"
+                    className={`studio-btn studio-icon-btn ${showHiddenGeo ? 'active' : ''}`}
+                    title={showHiddenGeo ? 'Tắt chế độ hiện mờ đối tượng đã ẩn' : 'Hiện mờ đối tượng đã ẩn (bấm để hiện lại)'}
+                    onClick={() => {
+                      setShowHiddenGeo((v) => !v);
+                      notify(!showHiddenGeo ? 'Đang hiện mờ các đối tượng đã ẩn — bấm vào để hiện lại' : 'Đã tắt hiện đối tượng ẩn');
+                    }}
+                  >
+                    <Icon d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={15} />
+                  </button>
                   <span className="studio-di-divider" />
                   {([
                     {
@@ -8350,15 +8380,29 @@ export default function SmpStudio() {
             <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--studio-text, #0f172a)' }}>
               Công cụ Hình học
             </span>
-            <button
-              type="button"
-              className="studio-btn studio-icon-btn"
-              title="Thu gọn bảng công cụ"
-              style={{ width: 28, height: 28 }}
-              onClick={() => setGeoPanelOpen(false)}
-            >
-              <Icon d={isLeftDock ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} size={15} />
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+              <button
+                type="button"
+                className={`studio-btn studio-icon-btn ${showHiddenGeo ? 'active' : ''}`}
+                title={showHiddenGeo ? 'Tắt hiện mờ đối tượng đã ẩn' : 'Hiện mờ đối tượng đã ẩn (bấm để hiện lại)'}
+                style={{ width: 28, height: 28 }}
+                onClick={() => {
+                  setShowHiddenGeo((v) => !v);
+                  notify(!showHiddenGeo ? 'Đang hiện mờ các đối tượng đã ẩn — bấm vào để hiện lại' : 'Đã tắt hiện đối tượng ẩn');
+                }}
+              >
+                <Icon d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={14} />
+              </button>
+              <button
+                type="button"
+                className="studio-btn studio-icon-btn"
+                title="Thu gọn bảng công cụ"
+                style={{ width: 28, height: 28 }}
+                onClick={() => setGeoPanelOpen(false)}
+              >
+                <Icon d={isLeftDock ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} size={15} />
+              </button>
+            </div>
           </div>
           <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '12px 14px 28px', display: 'flex', flexDirection: 'column', gap: 12, touchAction: 'pan-y' }}>
             {([

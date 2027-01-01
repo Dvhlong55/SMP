@@ -828,12 +828,12 @@ export function nextPointLabel(objects: GeoObject[]): string {
   return 'P';
 }
 
-export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 16): string | null {
+export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 16, includeHidden = false): string | null {
   let bestId: string | null = null;
   let bestDist = radius;
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point') continue;
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    if (!includeHidden && (geo as { hidden?: boolean }).hidden) continue;
     const d = Math.hypot(pt.x - geo.x, pt.y - geo.y);
     if (d < bestDist) {
       bestDist = d;
@@ -843,11 +843,11 @@ export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo
   return bestId;
 }
 
-export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 13): string | null {
+export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 13, includeHidden = false): string | null {
   let bestId: string | null = null;
   let bestDist = radius;
   for (const [id, geo] of evaluated.entries()) {
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    if (!includeHidden && (geo as { hidden?: boolean }).hidden) continue;
     let d = Infinity;
     if (geo.kind === 'segment') {
       const dx = geo.b.x - geo.a.x;
@@ -875,7 +875,7 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
   // Lowest priority: point-in-triangle hit test for filled triangles (never steals clicks from edges/points)
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'triangleFill') continue;
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    if (!includeHidden && (geo as { hidden?: boolean }).hidden) continue;
     const { a, b, c } = geo;
     const d1 = (pt.x - b.x) * (a.y - b.y) - (a.x - b.x) * (pt.y - b.y);
     const d2 = (pt.x - c.x) * (b.y - c.y) - (b.x - c.x) * (pt.y - c.y);
@@ -895,6 +895,7 @@ export function hitTestGeoLabel(
 ): string | null {
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point' || !geo.label) continue;
+    if ((geo as { hidden?: boolean }).hidden || (geo as { hideLabel?: boolean }).hideLabel) continue;
     const off = labelOffsets?.get(id);
     const lx = geo.x + (off?.dx ?? 8);
     const ly = geo.y + (off?.dy ?? -6);
@@ -909,7 +910,8 @@ export function renderGeoScene(
   selectedIds: string[],
   pendingIds: string[],
   labelOffsets?: Map<string, { dx: number; dy: number }>,
-  cleanProofMode = false
+  cleanProofMode = false,
+  showHidden = false
 ) {
   ctx.save();
   ctx.lineCap = 'round';
@@ -919,7 +921,8 @@ export function renderGeoScene(
   // 0. Draw filled triangles underneath all lines & points
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'triangleFill') continue;
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    const isHidden = !!(geo as { hidden?: boolean }).hidden;
+    if (isHidden && !showHidden) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
     ctx.beginPath();
@@ -927,10 +930,11 @@ export function renderGeoScene(
     ctx.lineTo(geo.b.x, geo.b.y);
     ctx.lineTo(geo.c.x, geo.c.y);
     ctx.closePath();
-    ctx.globalAlpha = isSel ? Math.min(0.32, geo.opacity + 0.1) : geo.opacity;
+    ctx.globalAlpha = isHidden ? 0.1 : isSel ? Math.min(0.32, geo.opacity + 0.1) : geo.opacity;
     ctx.fillStyle = geo.color || '#009eb3';
     ctx.fill();
-    ctx.globalAlpha = isSel ? 0.9 : 0.45;
+    ctx.globalAlpha = isHidden ? 0.35 : isSel ? 0.9 : 0.45;
+    if (isHidden) ctx.setLineDash([4, 3]);
     ctx.lineWidth = isSel ? 1.8 : 0.9;
     ctx.strokeStyle = geo.color || '#009eb3';
     ctx.stroke();
@@ -940,12 +944,15 @@ export function renderGeoScene(
   // 1. Draw lines, segments, circles first (4-tier textbook black/gray hierarchy)
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind === 'point' || geo.kind === 'triangleFill') continue;
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    const isHidden = !!(geo as { hidden?: boolean }).hidden;
+    if (isHidden && !showHidden) continue;
     if (cleanProofMode && geo.dashed) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
     const customOpacity = (geo as { opacity?: number }).opacity;
-    if (typeof customOpacity === 'number' && Number.isFinite(customOpacity)) {
+    if (isHidden) {
+      ctx.globalAlpha = 0.28;
+    } else if (typeof customOpacity === 'number' && Number.isFinite(customOpacity)) {
       ctx.globalAlpha = Math.max(0.08, Math.min(1, customOpacity));
     }
     ctx.lineCap = geo.dashed ? 'butt' : 'round';
@@ -1113,10 +1120,12 @@ export function renderGeoScene(
   // 2. Draw points & Smart Labels on top
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point') continue;
-    if ((geo as { hidden?: boolean }).hidden) continue;
+    const isHidden = !!(geo as { hidden?: boolean }).hidden;
+    if (isHidden && !showHidden) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
 
     ctx.save();
+    if (isHidden) ctx.globalAlpha = 0.3;
     // LaTeX / Asymptote Olympiad point style: crisp 2.8px dot with subtle white halo
     ctx.beginPath();
     ctx.arc(geo.x, geo.y, isSel ? 4.4 : 2.8, 0, Math.PI * 2);
