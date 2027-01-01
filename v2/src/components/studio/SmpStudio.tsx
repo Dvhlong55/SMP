@@ -1037,6 +1037,14 @@ export default function SmpStudio() {
       return true;
     }
   });
+  const [geoPanelOpen, setGeoPanelOpen] = useState(false);
+  useEffect(() => {
+    if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
+  }, [modeTab, geoPanelOpen]);
+  useEffect(() => {
+    const t = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    return () => window.clearTimeout(t);
+  }, [geoPanelOpen]);
   useEffect(() => {
     try {
       localStorage.setItem('smp_studio_show_geo_hints', showGeoHints ? '1' : '0');
@@ -5153,7 +5161,11 @@ export default function SmpStudio() {
             notify('Đã mở tab ở khung bên phải!', 'success');
           }
         }}
-        style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
+        style={{
+          ...(splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : {}),
+          ...(modeTab === 'geo' && geoPanelOpen ? { marginRight: 236 } : {}),
+          transition: 'margin-right 0.28s cubic-bezier(0.32, 1.16, 0.42, 1)',
+        }}
       >
         {snapPreviewSide === 'left' && (
           <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #009eb3', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#009eb3', fontWeight: 600 }}>
@@ -7513,6 +7525,18 @@ export default function SmpStudio() {
 
               {modeTab === 'geo' && (
                 <>
+                  <button
+                    type="button"
+                    className={`studio-btn studio-icon-btn ${geoPanelOpen ? 'active' : ''}`}
+                    title={geoPanelOpen ? 'Thu gọn bảng công cụ hình học' : 'Mở rộng bảng công cụ kiểu GeoGebra'}
+                    onClick={() => {
+                      setDiFlyout(null);
+                      setGeoPanelOpen((v) => !v);
+                    }}
+                  >
+                    <Icon d={geoPanelOpen ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'} size={15} />
+                  </button>
+                  <span className="studio-di-divider" />
                   {([
                     {
                       gid: 'pts',
@@ -8288,6 +8312,137 @@ export default function SmpStudio() {
             </>
           )}
         </div>
+      )}
+
+      {/* GeoGebra-style Full-Height Collapsible Geometry Sidebar (top-to-bottom right dock) */}
+      {modeTab === 'geo' && geoPanelOpen && !presentMode && (
+        <aside
+          onClick={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          style={{
+            position: 'absolute',
+            top: 46,
+            right: 0,
+            bottom: 0,
+            width: 236,
+            zIndex: 78,
+            background: 'var(--studio-surface, rgba(255, 255, 255, 0.78))',
+            backdropFilter: 'blur(14px) saturate(1.6)',
+            WebkitBackdropFilter: 'blur(14px) saturate(1.6)',
+            borderLeft: '1px solid var(--studio-line, rgba(15, 23, 42, 0.1))',
+            boxShadow: '-8px 0 28px rgba(15, 23, 42, 0.08)',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', borderBottom: '1px solid var(--studio-line, rgba(15, 23, 42, 0.08))' }}>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--studio-text, #0f172a)' }}>
+              Công cụ Hình học
+            </span>
+            <button
+              type="button"
+              className="studio-btn studio-icon-btn"
+              title="Thu gọn bảng công cụ"
+              style={{ width: 28, height: 28 }}
+              onClick={() => setGeoPanelOpen(false)}
+            >
+              <Icon d="M9 18l6-6-6-6" size={15} />
+            </button>
+          </div>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '10px 10px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {([
+              {
+                title: 'Điểm',
+                items: [
+                  { t: 'select' as StudioTool, label: 'Bàn tay', icon: 'M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' },
+                  { t: 'geo-point' as StudioTool, label: 'Điểm tự do', icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+                  { t: 'geo-midpoint' as StudioTool, label: 'Trung điểm', icon: 'M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+                  { t: 'geo-intersect' as StudioTool, label: 'Giao điểm', icon: 'M4 20 20 4M4 4l16 16' },
+                ],
+              },
+              {
+                title: 'Đường',
+                items: [
+                  { t: 'geo-segment' as StudioTool, label: 'Đoạn thẳng', icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                  { t: 'geo-line' as StudioTool, label: 'Đường thẳng', icon: 'M2 22L22 2' },
+                  { t: 'geo-ray' as StudioTool, label: 'Tia', icon: 'M5 19L22 2' },
+                  { t: 'geo-perp' as StudioTool, label: 'Vuông góc', icon: 'M12 3v18M4 18h16M12 14h4v4' },
+                  { t: 'geo-parallel' as StudioTool, label: 'Song song', icon: 'M4 17 18 3M6 21 20 7' },
+                  { t: 'geo-bisector' as StudioTool, label: 'Trung trực', icon: 'M4 18h16M12 3v15' },
+                  { t: 'geo-angle-bisector' as StudioTool, label: 'Phân giác', icon: 'M4 19h16M4 19L16 5M4 19l14-6' },
+                  { t: 'geo-simson' as StudioTool, label: 'Simson', icon: 'M4 18L20 6' },
+                  { t: 'geo-steiner' as StudioTool, label: 'Steiner', icon: 'M3 16L21 8M12 4v16' },
+                  { t: 'geo-eulerline' as StudioTool, label: 'Đường Euler', icon: 'M3 21 21 3' },
+                ],
+              },
+              {
+                title: 'Đường tròn',
+                items: [
+                  { t: 'geo-circle' as StudioTool, label: 'Tâm & điểm', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0' },
+                  { t: 'geo-circumcircle' as StudioTool, label: 'Ngoại tiếp', icon: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 4l7 13H5z' },
+                  { t: 'geo-incircle' as StudioTool, label: 'Nội tiếp', icon: 'M12 3l9 16H3zM12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                  { t: 'geo-excircle' as StudioTool, label: 'Bàng tiếp', icon: 'M4 18l8-13 8 13M12 14m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0' },
+                  { t: 'geo-mixtilinear' as StudioTool, label: 'Mixtilinear', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
+                  { t: 'geo-pedal' as StudioTool, label: 'Pedal', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M6 12h12M12 6v12' },
+                  { t: 'geo-ninepoint' as StudioTool, label: '9 điểm Euler', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0' },
+                  { t: 'geo-tangent' as StudioTool, label: 'Tiếp tuyến', icon: 'M15 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 12l12-7M3 12l12 7' },
+                  { t: 'geo-ninepointcenter' as StudioTool, label: 'Tâm Euler N', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0' },
+                  { t: 'geo-orthocenter' as StudioTool, label: 'Trực tâm H', icon: 'M12 3l9 16H3zM12 3v16' },
+                  { t: 'geo-incenter' as StudioTool, label: 'Tâm I', icon: 'M12 3l9 16H3zM12 14m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                ],
+              },
+              {
+                title: 'Tam giác',
+                items: [
+                  { t: 'geo-triangle-fill' as StudioTool, label: 'Tô tam giác', icon: 'M12 3l9 16H3zM12 9l4 7H8z' },
+                  { t: 'geo-circumcenter' as StudioTool, label: 'Tâm O', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+                  { t: 'geo-centroid' as StudioTool, label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                  { t: 'geo-lemoine' as StudioTool, label: 'Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },
+                  { t: 'geo-kosnita' as StudioTool, label: 'Kosnita', icon: 'M12 4l7 14H5zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                  { t: 'geo-feuerbach' as StudioTool, label: 'Feuerbach', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' },
+                  { t: 'geo-antisteiner' as StudioTool, label: 'Anti-Steiner', icon: 'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                ],
+              },
+              {
+                title: 'Nâng cao & Đo',
+                items: [
+                  { t: 'geo-invert' as StudioTool, label: 'Nghịch đảo', icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11.5' },
+                  { t: 'geo-polar' as StudioTool, label: 'Cực & Đối cực', icon: 'M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M3 6l18 12' },
+                  { t: 'geo-spiral' as StudioTool, label: 'Vị tự / Quay', icon: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6' },
+                  { t: 'geo-reflect-point' as StudioTool, label: 'ĐX Tâm', icon: 'M5 19L19 5M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0' },
+                  { t: 'geo-reflect-line' as StudioTool, label: 'ĐX Trục', icon: 'M12 3v18M5 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+                  { t: 'geo-radicalaxis' as StudioTool, label: 'Trục đẳng ph.', icon: 'M7.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M16.5 12m-4.8 0a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0-9.6 0M12 2.5v19' },
+                  { t: 'geo-measure-len' as StudioTool, label: 'Đo độ dài', icon: 'M4 16L16 4M7 13l2 2M10 10l2 2' },
+                  { t: 'geo-measure-angle' as StudioTool, label: 'Đo góc', icon: 'M4 19h16M4 19L16 5' },
+                ],
+              },
+            ]).map((sec) => (
+              <div key={sec.title}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, marginBottom: 6, paddingLeft: 4 }}>
+                  {sec.title}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5 }}>
+                  {sec.items.map((it) => (
+                    <button
+                      key={it.t}
+                      type="button"
+                      className={`studio-geo-dd-item ${tool === it.t ? 'active' : ''}`}
+                      style={{ justifyContent: 'flex-start', gap: 6, padding: '6px 7px', fontSize: '0.73rem', borderRadius: 9 }}
+                      onClick={() => {
+                        setTool(it.t);
+                        setGeoPendingIds([]);
+                      }}
+                    >
+                      <Icon d={it.icon} size={13} />
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </aside>
       )}
 
       {showGeoHints && modeTab === 'geo' && !presentMode && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
