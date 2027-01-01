@@ -762,6 +762,11 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
   const prevToolBeforePanRef = useRef<StudioTool>('fountain');
+  // Strict single-focus rule: switching tool or mode ALWAYS closes any open object selection bar
+  useEffect(() => {
+    setSelectedGeoIds([]);
+    setGeoBarAnchor(null);
+  }, [tool, modeTab]);
 
   // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
   const [pens, setPens] = useState<PenPreset[]>(loadSavedPens);
@@ -5653,8 +5658,8 @@ export default function SmpStudio() {
         </div>
       </div>
 
-      {/* 2-Tier Smart Floating Geometry Action Bar (Obstacle-avoiding placeBar + Mobile bottom dock) */}
-      {selectedGeoIds.length > 0 && (tool === 'select' || tool.startsWith('geo-')) && !lassoPillPos && !isDraggingGeo && (() => {
+      {/* 2-Tier Smart Floating Geometry Action Bar (ONLY in select mode, never overlaps other tools) */}
+      {selectedGeoIds.length > 0 && tool === 'select' && !lassoPillPos && !isDraggingGeo && (() => {
         const selId = selectedGeoIds[0];
         const g = evaluatedGeo.get(selId);
         const rawObj = doc.geoObjects.find((o) => o.id === selId) as (GeoObject & { label?: string; hideLabel?: boolean; dashed?: boolean; hidden?: boolean; color?: string }) | undefined;
