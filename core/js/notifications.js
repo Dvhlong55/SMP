@@ -18,8 +18,10 @@ class NotificationsController {
             if (typeof ALL_POSTS !== 'undefined' && Array.isArray(ALL_POSTS)) {
                 this.syncArticles(token);
             }
-            // Optional: Auto fetch every 1 minute
-            setInterval(() => this.fetchNotifications(), 60000);
+            // Auto fetch every 5 minutes when tab is visible
+            setInterval(() => {
+                if (!document.hidden) this.fetchNotifications();
+            }, 300000);
         }
         
         // Add dropdown container to body

@@ -1686,7 +1686,9 @@ function initLayout() {
         }
 
         checkForumLatest();
-        setInterval(checkForumLatest, 60000);
+        setInterval(() => {
+            if (!document.hidden) checkForumLatest();
+        }, 300000);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) checkForumLatest();
         });
@@ -1742,7 +1744,7 @@ function initLayout() {
                 }).catch(() => {});
             }, 400);
 
-            // Heartbeat 60s/lần khi tab đang hiển thị → đếm "đang online"
+            // Heartbeat 5 phút/lần khi tab đang hiển thị → đếm "đang online"
             setInterval(() => {
                 if (document.visibilityState !== 'visible') return;
                 fetch(`${backendUrl}/api/views/site/ping`, {
@@ -1751,7 +1753,7 @@ function initLayout() {
                     body: JSON.stringify({ visitor_id: vid, path }),
                     keepalive: true
                 }).catch(() => {});
-            }, 60000);
+            }, 300000);
         } catch (e) {}
     })();
 
