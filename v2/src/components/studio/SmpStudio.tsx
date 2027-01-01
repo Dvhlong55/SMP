@@ -762,6 +762,8 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
   const prevToolBeforePanRef = useRef<StudioTool>('fountain');
+  const dragGeoRafRef = useRef<number | null>(null);
+  const dragGeoPendingRef = useRef<{ id: string; tx: number; ty: number } | null>(null);
 
   // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
   const [pens, setPens] = useState<PenPreset[]>(loadSavedPens);
@@ -1037,10 +1039,6 @@ export default function SmpStudio() {
   useEffect(() => {
     if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
   }, [modeTab, geoPanelOpen]);
-  useEffect(() => {
-    const t = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
-    return () => window.clearTimeout(t);
-  }, [geoPanelOpen]);
   useEffect(() => {
     try {
       localStorage.setItem('smp_studio_show_geo_hints', showGeoHints ? '1' : '0');
@@ -3515,30 +3513,38 @@ export default function SmpStudio() {
       if (drag.kind === 'geoPoint') {
         const tx = worldPt.x + drag.offsetX;
         const ty = worldPt.y + drag.offsetY;
-        setDoc((prev) => ({
-          ...prev,
-          geoObjects: prev.geoObjects.map((o) => {
-            if (o.id !== drag.id) return o;
-            if (o.kind === 'freePoint') return { ...o, x: tx, y: ty };
-            if (o.kind === 'pointOnObject') {
-              const tgt = evaluatedGeo.get(o.targetId);
-              if (tgt?.kind === 'segment') {
-                const dx = tgt.b.x - tgt.a.x;
-                const dy = tgt.b.y - tgt.a.y;
-                const lenSq = dx * dx + dy * dy;
-                const t = lenSq > 1 ? Math.max(0, Math.min(1, ((tx - tgt.a.x) * dx + (ty - tgt.a.y) * dy) / lenSq)) : 0.5;
-                return { ...o, param: t };
-              }
-              if (tgt?.kind === 'line') {
-                return { ...o, param: (tx - tgt.p.x) * tgt.dx + (ty - tgt.p.y) * tgt.dy };
-              }
-              if (tgt?.kind === 'circle') {
-                return { ...o, param: Math.atan2(worldPt.y - tgt.cy, worldPt.x - tgt.cx) };
-              }
-            }
-            return o;
-          }),
-        }));
+        dragGeoPendingRef.current = { id: drag.id, tx, ty };
+        if (dragGeoRafRef.current === null) {
+          dragGeoRafRef.current = window.requestAnimationFrame(() => {
+            dragGeoRafRef.current = null;
+            const pending = dragGeoPendingRef.current;
+            if (!pending) return;
+            setDoc((prev) => ({
+              ...prev,
+              geoObjects: prev.geoObjects.map((o) => {
+                if (o.id !== pending.id) return o;
+                if (o.kind === 'freePoint') return { ...o, x: pending.tx, y: pending.ty };
+                if (o.kind === 'pointOnObject') {
+                  const tgt = evaluatedGeo.get(o.targetId);
+                  if (tgt?.kind === 'segment') {
+                    const dx = tgt.b.x - tgt.a.x;
+                    const dy = tgt.b.y - tgt.a.y;
+                    const lenSq = dx * dx + dy * dy;
+                    const t = lenSq > 1 ? Math.max(0, Math.min(1, ((pending.tx - tgt.a.x) * dx + (pending.ty - tgt.a.y) * dy) / lenSq)) : 0.5;
+                    return { ...o, param: t };
+                  }
+                  if (tgt?.kind === 'line') {
+                    return { ...o, param: (pending.tx - tgt.p.x) * tgt.dx + (pending.ty - tgt.p.y) * tgt.dy };
+                  }
+                  if (tgt?.kind === 'circle') {
+                    return { ...o, param: Math.atan2(pending.ty - tgt.cy, pending.tx - tgt.cx) };
+                  }
+                }
+                return o;
+              }),
+            }));
+          });
+        }
         return;
       }
       if (drag.kind === 'geoLabel') {
@@ -5196,15 +5202,7 @@ export default function SmpStudio() {
             notify('Đã mở tab ở khung bên phải!', 'success');
           }
         }}
-        style={{
-          ...(splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : {}),
-          ...(modeTab === 'geo' && geoPanelOpen
-            ? islandDock === 'left'
-              ? { marginLeft: 268 }
-              : { marginRight: 268 }
-            : {}),
-          transition: 'margin-left 0.24s ease, margin-right 0.24s ease',
-        }}
+        style={splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : undefined}
       >
         {snapPreviewSide === 'left' && (
           <div style={{ position: 'absolute', left: 8, top: 8, bottom: 8, width: 'calc(42% - 12px)', borderRadius: 12, background: 'rgba(14, 165, 233, 0.16)', border: '2px dashed #009eb3', zIndex: 90, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.82rem', color: '#009eb3', fontWeight: 600 }}>
