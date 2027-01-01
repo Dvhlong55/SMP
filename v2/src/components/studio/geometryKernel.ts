@@ -845,6 +845,18 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
       if (d <= radius) return id;
     }
   }
+  // Lowest priority: point-in-triangle hit test for filled triangles (never steals clicks from edges/points)
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind !== 'triangleFill') continue;
+    if ((geo as { hidden?: boolean }).hidden) continue;
+    const { a, b, c } = geo;
+    const d1 = (pt.x - b.x) * (a.y - b.y) - (a.x - b.x) * (pt.y - b.y);
+    const d2 = (pt.x - c.x) * (b.y - c.y) - (b.x - c.x) * (pt.y - c.y);
+    const d3 = (pt.x - a.x) * (c.y - a.y) - (c.x - a.x) * (pt.y - a.y);
+    const hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+    const hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+    if (!(hasNeg && hasPos)) return id;
+  }
   return null;
 }
 
