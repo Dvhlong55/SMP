@@ -828,7 +828,7 @@ export function nextPointLabel(objects: GeoObject[]): string {
   return 'P';
 }
 
-export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 10): string | null {
+export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 16): string | null {
   let bestId: string | null = null;
   let bestDist = radius;
   for (const [id, geo] of evaluated.entries()) {
@@ -843,8 +843,12 @@ export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo
   return bestId;
 }
 
-export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 11): string | null {
+export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 13): string | null {
+  let bestId: string | null = null;
+  let bestDist = radius;
   for (const [id, geo] of evaluated.entries()) {
+    if ((geo as { hidden?: boolean }).hidden) continue;
+    let d = Infinity;
     if (geo.kind === 'segment') {
       const dx = geo.b.x - geo.a.x;
       const dy = geo.b.y - geo.a.y;
@@ -852,25 +856,22 @@ export function hitTestGeoCurve(pt: Point2D, evaluated: Map<string, EvaluatedGeo
       if (lenSq < 1) continue;
       let t = ((pt.x - geo.a.x) * dx + (pt.y - geo.a.y) * dy) / lenSq;
       t = Math.max(0, Math.min(1, t));
-      if (Math.hypot(pt.x - (geo.a.x + t * dx), pt.y - (geo.a.y + t * dy)) <= radius) return id;
+      d = Math.hypot(pt.x - (geo.a.x + t * dx), pt.y - (geo.a.y + t * dy));
     } else if (geo.kind === 'line') {
-      const d = Math.abs((pt.x - geo.p.x) * -geo.dy + (pt.y - geo.p.y) * geo.dx);
-      if (d <= radius) return id;
+      d = Math.abs((pt.x - geo.p.x) * -geo.dy + (pt.y - geo.p.y) * geo.dx);
     } else if (geo.kind === 'ray') {
       const proj = (pt.x - geo.a.x) * geo.dx + (pt.y - geo.a.y) * geo.dy;
       const t = Math.max(0, proj);
-      const d = Math.hypot(pt.x - (geo.a.x + t * geo.dx), pt.y - (geo.a.y + t * geo.dy));
-      if (d <= radius) return id;
-    } else if (geo.kind === 'ray') {
-      ctx.beginPath();
-      ctx.moveTo(geo.a.x, geo.a.y);
-      ctx.lineTo(geo.a.x + geo.dx * EXTENT, geo.a.y + geo.dy * EXTENT);
-      ctx.stroke();
+      d = Math.hypot(pt.x - (geo.a.x + t * geo.dx), pt.y - (geo.a.y + t * geo.dy));
     } else if (geo.kind === 'circle') {
-      const d = Math.abs(Math.hypot(pt.x - geo.cx, pt.y - geo.cy) - geo.r);
-      if (d <= radius) return id;
+      d = Math.abs(Math.hypot(pt.x - geo.cx, pt.y - geo.cy) - geo.r);
+    }
+    if (d < bestDist) {
+      bestDist = d;
+      bestId = id;
     }
   }
+  if (bestId) return bestId;
   // Lowest priority: point-in-triangle hit test for filled triangles (never steals clicks from edges/points)
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'triangleFill') continue;
