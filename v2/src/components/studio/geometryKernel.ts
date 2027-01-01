@@ -782,6 +782,14 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
       const ev = map.get(obj.id);
       if (ev) (ev as { hideLabel?: boolean }).hideLabel = true;
     }
+    if (typeof (obj as { strokeWidth?: number }).strokeWidth === 'number') {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { strokeWidth?: number }).strokeWidth = (obj as { strokeWidth?: number }).strokeWidth;
+    }
+    if (typeof (obj as { opacity?: number }).opacity === 'number') {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { opacity?: number }).opacity = (obj as { opacity?: number }).opacity;
+    }
   }
 
   return map;
@@ -917,6 +925,10 @@ export function renderGeoScene(
     if (cleanProofMode && geo.dashed) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
+    const customOpacity = (geo as { opacity?: number }).opacity;
+    if (typeof customOpacity === 'number' && Number.isFinite(customOpacity)) {
+      ctx.globalAlpha = Math.max(0.08, Math.min(1, customOpacity));
+    }
     ctx.lineCap = geo.dashed ? 'butt' : 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = isSel
@@ -928,8 +940,9 @@ export function renderGeoScene(
       : geo.kind === 'circle'
       ? 'rgba(15, 23, 42, 0.86)'
       : '#0f172a';
-    // LaTeX / TikZ publication hairline weights (semithick 0.6pt–0.8pt aesthetic)
-    ctx.lineWidth = isSel ? 1.9 : geo.dashed ? 0.95 : geo.kind === 'circle' ? 1.05 : 1.15;
+    // LaTeX / TikZ publication hairline weights (semithick 0.6pt–0.8pt aesthetic), with optional per-object strokeWidth
+    const baseW = (geo as { strokeWidth?: number }).strokeWidth;
+    ctx.lineWidth = isSel ? Math.max(1.9, (baseW ?? 1.15) + 0.6) : typeof baseW === 'number' && Number.isFinite(baseW) ? baseW : geo.dashed ? 0.95 : geo.kind === 'circle' ? 1.05 : 1.15;
     if (geo.dashed) ctx.setLineDash([4.5, 3.2]);
 
     if (geo.kind === 'segment') {

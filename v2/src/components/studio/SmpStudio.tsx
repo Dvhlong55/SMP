@@ -5896,36 +5896,88 @@ export default function SmpStudio() {
               </div>
             )}
 
-            {geoBarSub === 'stroke' && !isPoint && (
-              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 6, minWidth: 0, padding: '7px 9px' }}>
-                <button
-                  type="button"
-                  className={`studio-geo-dd-item ${!rawObj.dashed ? 'active' : ''}`}
-                  onClick={() => {
-                    commitScene((prev) => ({
-                      ...prev,
-                      geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: false } as GeoObject) : o)),
-                    }));
-                    setGeoBarSub(null);
-                  }}
-                >
-                  ─── Nét liền
-                </button>
-                <button
-                  type="button"
-                  className={`studio-geo-dd-item ${rawObj.dashed ? 'active' : ''}`}
-                  onClick={() => {
-                    commitScene((prev) => ({
-                      ...prev,
-                      geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: true } as GeoObject) : o)),
-                    }));
-                    setGeoBarSub(null);
-                  }}
-                >
-                  - - - Nét đứt
-                </button>
-              </div>
-            )}
+            {geoBarSub === 'stroke' && !isPoint && (() => {
+              const curW = (rawObj as { strokeWidth?: number }).strokeWidth ?? (rawObj.kind === 'circle' ? 1.05 : rawObj.dashed ? 0.95 : 1.15);
+              const curOp = (rawObj as { opacity?: number }).opacity ?? (rawObj.kind === 'triangleFill' ? 0.16 : 1);
+              return (
+                <div className="studio-geo-bar-t2" style={{ flexDirection: 'column', gap: 10, minWidth: 210, padding: '10px 12px' }}>
+                  {rawObj.kind !== 'triangleFill' && (
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className={`studio-geo-dd-item ${!rawObj.dashed ? 'active' : ''}`}
+                        style={{ flex: 1, justifyContent: 'center' }}
+                        onClick={() => {
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: false } as GeoObject) : o)),
+                          }));
+                        }}
+                      >
+                        ─── Nét liền
+                      </button>
+                      <button
+                        type="button"
+                        className={`studio-geo-dd-item ${rawObj.dashed ? 'active' : ''}`}
+                        style={{ flex: 1, justifyContent: 'center' }}
+                        onClick={() => {
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, dashed: true } as GeoObject) : o)),
+                          }));
+                        }}
+                      >
+                        - - - Nét đứt
+                      </button>
+                    </div>
+                  )}
+                  {rawObj.kind !== 'triangleFill' && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', opacity: 0.78 }}>
+                        <span>Độ dày</span>
+                        <span style={{ fontFamily: 'JetBrains Mono, monospace' }}>{curW.toFixed(1)}px</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={4.5}
+                        step={0.1}
+                        value={curW}
+                        onChange={(e) => {
+                          const w = parseFloat(e.target.value);
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, strokeWidth: w } as GeoObject) : o)),
+                          }));
+                        }}
+                        style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                      />
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', opacity: 0.78 }}>
+                      <span>Độ đậm nhạt</span>
+                      <span style={{ fontFamily: 'JetBrains Mono, monospace' }}>{Math.round(curOp * 100)}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0.08}
+                      max={1}
+                      step={0.02}
+                      value={curOp}
+                      onChange={(e) => {
+                        const op = parseFloat(e.target.value);
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, opacity: op } as GeoObject) : o)),
+                        }));
+                      }}
+                      style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                    />
+                  </div>
+                </div>
+              );
+            })()}
 
             {geoBarSub === 'more' && (
               <div className="studio-geo-bar-t2">
