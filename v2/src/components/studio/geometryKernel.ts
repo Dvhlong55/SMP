@@ -19,6 +19,7 @@ export type EvaluatedGeo =
       rightAngleFrom?: Point2D;
     }
   | { kind: 'circle'; cx: number; cy: number; r: number; dashed: boolean; color: string }
+  | { kind: 'triangleFill'; a: Point2D; b: Point2D; c: Point2D; color: string; opacity: number }
   | { kind: 'lengthMeasure'; a: Point2D; b: Point2D; value: number; color: string }
   | { kind: 'angleMeasure'; a: Point2D; b: Point2D; c: Point2D; deg: number; color: string };
 
@@ -577,6 +578,16 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'triangleFill': {
+        const a = getPoint(map, obj.aId);
+        const b = getPoint(map, obj.bId);
+        const c = getPoint(map, obj.cId);
+        if (a && b && c) {
+          map.set(obj.id, { kind: 'triangleFill', a, b, c, color: obj.color || '#009eb3', opacity: obj.opacity ?? 0.16 });
+        }
+        break;
+      }
+
       case 'ninePointCircle': {
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);
@@ -866,9 +877,30 @@ export function renderGeoScene(
   ctx.lineJoin = 'round';
   const EXTENT = 3000;
 
+  // 0. Draw filled triangles underneath all lines & points
+  for (const [id, geo] of evaluated.entries()) {
+    if (geo.kind !== 'triangleFill') continue;
+    if ((geo as { hidden?: boolean }).hidden) continue;
+    const isSel = selectedIds.includes(id) || pendingIds.includes(id);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(geo.a.x, geo.a.y);
+    ctx.lineTo(geo.b.x, geo.b.y);
+    ctx.lineTo(geo.c.x, geo.c.y);
+    ctx.closePath();
+    ctx.globalAlpha = isSel ? Math.min(0.32, geo.opacity + 0.1) : geo.opacity;
+    ctx.fillStyle = geo.color || '#009eb3';
+    ctx.fill();
+    ctx.globalAlpha = isSel ? 0.9 : 0.45;
+    ctx.lineWidth = isSel ? 1.8 : 0.9;
+    ctx.strokeStyle = geo.color || '#009eb3';
+    ctx.stroke();
+    ctx.restore();
+  }
+
   // 1. Draw lines, segments, circles first (4-tier textbook black/gray hierarchy)
   for (const [id, geo] of evaluated.entries()) {
-    if (geo.kind === 'point') continue;
+    if (geo.kind === 'point' || geo.kind === 'triangleFill') continue;
     if ((geo as { hidden?: boolean }).hidden) continue;
     if (cleanProofMode && geo.dashed) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
@@ -968,6 +1000,23 @@ export function renderGeoScene(
       ctx.beginPath();
       ctx.arc(geo.cx, geo.cy, geo.r, 0, Math.PI * 2);
       ctx.stroke();
+      // Highlight the circle's center in teal whenever the circle is selected
+      if (isSel) {
+        ctx.save();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(geo.cx, geo.cy, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 158, 179, 0.22)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(geo.cx, geo.cy, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#009eb3';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      }
     } else if (geo.kind === 'lengthMeasure') {
       const mx = (geo.a.x + geo.b.x) / 2;
       const my = (geo.a.y + geo.b.y) / 2;

@@ -128,6 +128,7 @@ const GEO_HINTS: Partial<Record<GeoTool, string>> = {
   'geo-spiral': 'Vị tự / Vị tự quay: chọn Tâm O → A → B (tự nhận tỉ số & góc) → P',
   'geo-reflect-point': 'Đối xứng tâm: chọn Tâm O → điểm P',
   'geo-reflect-line': 'Đối xứng trục: chọn 2 điểm A, B của trục → điểm P',
+  'geo-triangle-fill': 'Tô màu tam giác: chọn 3 đỉnh A, B, C để tô diện tích tam giác',
   'geo-ninepoint': 'Đường tròn 9 điểm Euler: chọn 3 đỉnh tam giác',
   'geo-eulerline': 'Đường Euler: chọn 3 đỉnh tam giác',
   'geo-radicalaxis': 'Trục đẳng phương: chọn 2 đường tròn',
@@ -168,6 +169,7 @@ const GEO_TOTAL_STEPS: Partial<Record<GeoTool, number>> = {
   'geo-spiral': 4,
   'geo-reflect-point': 2,
   'geo-reflect-line': 3,
+  'geo-triangle-fill': 3,
   'geo-ninepoint': 3,
   'geo-eulerline': 3,
   'geo-radicalaxis': 2,
@@ -2938,8 +2940,8 @@ export default function SmpStudio() {
         return;
       }
 
-      // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline, kosnita, feuerbach, excircle, mixtilinear
-      if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline', 'geo-kosnita', 'geo-feuerbach', 'geo-excircle', 'geo-mixtilinear'].includes(geoTool)) {
+      // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline, kosnita, feuerbach, excircle, mixtilinear, triangle-fill
+      if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline', 'geo-kosnita', 'geo-feuerbach', 'geo-excircle', 'geo-mixtilinear', 'geo-triangle-fill'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -2982,6 +2984,18 @@ export default function SmpStudio() {
             extras.push({ id: uid('Ks'), kind: 'specialPoint', special: 'kosnita', aId, bId, cId, label: 'Ks' });
           } else if (geoTool === 'geo-feuerbach') {
             extras.push({ id: uid('Fe'), kind: 'specialPoint', special: 'feuerbach', aId, bId, cId, label: 'Fe' });
+          } else if (geoTool === 'geo-triangle-fill') {
+            const palette = ['#009eb3', '#f59e0b', '#7c3aed', '#10b981', '#e11d48'];
+            const existingFills = doc.geoObjects.filter((o) => o.kind === 'triangleFill').length;
+            extras.push({
+              id: uid('tri'),
+              kind: 'triangleFill',
+              aId,
+              bId,
+              cId,
+              color: palette[existingFills % palette.length],
+              opacity: 0.16,
+            });
           } else {
             extras.push({ id: uid('G'), kind: 'specialPoint', special: 'centroid', aId, bId, cId, label: 'G' });
           }
@@ -7471,6 +7485,7 @@ export default function SmpStudio() {
                       title: 'Tam giác',
                       icon: 'M12 3l9 16H3z',
                       items: [
+                        { t: 'geo-triangle-fill' as GeoTool, label: 'Tô màu tam giác', icon: 'M12 3l9 16H3zM12 9l4 7H8z' },
                         { t: 'geo-circumcenter' as GeoTool, label: 'Tâm ngoại tiếp O', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
                         { t: 'geo-centroid' as GeoTool, label: 'Trọng tâm G', icon: 'M12 3l9 16H3zM12 13m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
                         { t: 'geo-lemoine' as GeoTool, label: 'Điểm Lemoine K', icon: 'M12 3l9 16H3zM12 11l3 6H9z' },

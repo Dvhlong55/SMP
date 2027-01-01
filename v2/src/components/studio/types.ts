@@ -94,6 +94,7 @@ export type GeoTool =
   | 'geo-spiral'
   | 'geo-reflect-point'
   | 'geo-reflect-line'
+  | 'geo-triangle-fill'
   | 'geo-delete';
 
 export type StudioTool =
@@ -184,6 +185,7 @@ export type GeoObject =
   | { id: string; kind: 'spiralSimPoint'; centerId: string; fromId: string; toId: string; pointId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'reflectPoint'; centerId: string; pointId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
   | { id: string; kind: 'reflectLine'; aId: string; bId: string; pointId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
+  | { id: string; kind: 'triangleFill'; aId: string; bId: string; cId: string; color?: string; opacity?: number }
   | { id: string; kind: 'tangentLine'; pointId: string; circleId: string; branch: 0 | 1; dashed?: boolean; color?: string }
   | { id: string; kind: 'polarLine'; pointId: string; circleId: string; dashed?: boolean; color?: string }
   | { id: string; kind: 'polePoint'; lineId: string; circleId: string; label: string; labelDx?: number; labelDy?: number; color?: string }
