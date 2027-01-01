@@ -1048,11 +1048,12 @@ export default function SmpStudio() {
       return true;
     }
   });
-  const [geoPanelOpen, setGeoPanelOpen] = useState(false);
+  const [geoPanelOpen, setGeoPanelOpen] = useState(true);
   const [showHiddenGeo, setShowHiddenGeo] = useState(false);
   useEffect(() => {
-    if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
-  }, [modeTab, geoPanelOpen]);
+    if (modeTab === 'geo') setGeoPanelOpen(true);
+    else if (geoPanelOpen) setGeoPanelOpen(false);
+  }, [modeTab]);
   useEffect(() => {
     const t = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
     return () => window.clearTimeout(t);
