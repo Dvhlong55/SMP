@@ -762,10 +762,21 @@ export default function SmpStudio() {
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
   const [tool, setTool] = useState<StudioTool>('fountain');
   const prevToolBeforePanRef = useRef<StudioTool>('fountain');
-  // Strict single-focus rule: switching tool or mode ALWAYS closes any open object selection bar
+  // Strict single-focus rule: switching tool or mode ALWAYS closes any open object selection bar and clears stuck lasso overlay
   useEffect(() => {
     setSelectedGeoIds([]);
     setGeoBarAnchor(null);
+    setLassoStrokeIds([]);
+    setLassoDiagramIds([]);
+    setLassoMathIds([]);
+    setLassoPillPos(null);
+    setLassoSub(null);
+    if (lassoPolygonRef.current) lassoPolygonRef.current = [];
+    const ac = activeCanvasRef.current;
+    if (ac) {
+      const ctx = ac.getContext('2d');
+      ctx?.clearRect(0, 0, ac.width, ac.height);
+    }
   }, [tool, modeTab]);
 
   // Personal Pen Case (each pen slot remembers its own type, color, size & opacity)
@@ -1268,7 +1279,7 @@ export default function SmpStudio() {
   const dragStateRef = useRef<
     | { kind: 'pan'; startScreen: Point2D; startCam: CameraState }
     | { kind: 'diagram'; id: string; startWorld: Point2D; origX: number; origY: number }
-    | { kind: 'geoPoint'; id: string }
+    | { kind: 'geoPoint'; id: string; offsetX: number; offsetY: number }
     | { kind: 'geoLabel'; id: string; ptX: number; ptY: number }
     | { kind: 'math'; id: string; startScreen: Point2D; origX: number; origY: number }
     | { kind: 'lassoMove'; lastWorld: Point2D }
@@ -3274,8 +3285,11 @@ export default function SmpStudio() {
         setSelectedDiagramId(null);
         setSelectedMathId(null);
         if (obj && (obj.kind === 'freePoint' || obj.kind === 'pointOnObject')) {
+          const evPt = evaluatedGeo.get(hitGeoPt);
+          const offsetX = evPt?.kind === 'point' ? evPt.x - worldPt.x : 0;
+          const offsetY = evPt?.kind === 'point' ? evPt.y - worldPt.y : 0;
           historyRef.current.push(snapshotOf(doc));
-          dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt };
+          dragStateRef.current = { kind: 'geoPoint', id: hitGeoPt, offsetX, offsetY };
           setIsDraggingGeo(true);
         }
         return;
@@ -3501,22 +3515,24 @@ export default function SmpStudio() {
       const worldPt = screenToWorld(e.clientX, e.clientY);
 
       if (drag.kind === 'geoPoint') {
+        const tx = worldPt.x + drag.offsetX;
+        const ty = worldPt.y + drag.offsetY;
         setDoc((prev) => ({
           ...prev,
           geoObjects: prev.geoObjects.map((o) => {
             if (o.id !== drag.id) return o;
-            if (o.kind === 'freePoint') return { ...o, x: worldPt.x, y: worldPt.y };
+            if (o.kind === 'freePoint') return { ...o, x: tx, y: ty };
             if (o.kind === 'pointOnObject') {
               const tgt = evaluatedGeo.get(o.targetId);
               if (tgt?.kind === 'segment') {
                 const dx = tgt.b.x - tgt.a.x;
                 const dy = tgt.b.y - tgt.a.y;
                 const lenSq = dx * dx + dy * dy;
-                const t = lenSq > 1 ? Math.max(0, Math.min(1, ((worldPt.x - tgt.a.x) * dx + (worldPt.y - tgt.a.y) * dy) / lenSq)) : 0.5;
+                const t = lenSq > 1 ? Math.max(0, Math.min(1, ((tx - tgt.a.x) * dx + (ty - tgt.a.y) * dy) / lenSq)) : 0.5;
                 return { ...o, param: t };
               }
               if (tgt?.kind === 'line') {
-                return { ...o, param: (worldPt.x - tgt.p.x) * tgt.dx + (worldPt.y - tgt.p.y) * tgt.dy };
+                return { ...o, param: (tx - tgt.p.x) * tgt.dx + (ty - tgt.p.y) * tgt.dy };
               }
               if (tgt?.kind === 'circle') {
                 return { ...o, param: Math.atan2(worldPt.y - tgt.cy, worldPt.x - tgt.cx) };
