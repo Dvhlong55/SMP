@@ -5163,8 +5163,12 @@ export default function SmpStudio() {
         }}
         style={{
           ...(splitView ? { display: 'grid', gridTemplateColumns: `${splitRatio}% 6px 1fr` } : {}),
-          ...(modeTab === 'geo' && geoPanelOpen ? { marginRight: 236 } : {}),
-          transition: 'margin-right 0.28s cubic-bezier(0.32, 1.16, 0.42, 1)',
+          ...(modeTab === 'geo' && geoPanelOpen
+            ? islandDock === 'left'
+              ? { marginLeft: 268 }
+              : { marginRight: 268 }
+            : {}),
+          transition: 'margin-left 0.24s ease, margin-right 0.24s ease',
         }}
       >
         {snapPreviewSide === 'left' && (
@@ -8314,30 +8318,36 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* GeoGebra-style Full-Height Collapsible Geometry Sidebar (top-to-bottom right dock) */}
-      {modeTab === 'geo' && geoPanelOpen && !presentMode && (
+      {/* GeoGebra-style Full-Height Rigid Geometry Sidebar (follows islandDock left/right) */}
+      {modeTab === 'geo' && geoPanelOpen && !presentMode && (() => {
+        const isLeftDock = islandDock === 'left';
+        return (
         <aside
           onClick={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
           style={{
             position: 'absolute',
             top: 46,
-            right: 0,
+            ...(isLeftDock ? { left: 0 } : { right: 0 }),
             bottom: 0,
-            width: 236,
+            width: 268,
             zIndex: 78,
-            background: 'var(--studio-surface, rgba(255, 255, 255, 0.78))',
+            background: 'var(--studio-surface, rgba(255, 255, 255, 0.86))',
             backdropFilter: 'blur(14px) saturate(1.6)',
             WebkitBackdropFilter: 'blur(14px) saturate(1.6)',
-            borderLeft: '1px solid var(--studio-line, rgba(15, 23, 42, 0.1))',
-            boxShadow: '-8px 0 28px rgba(15, 23, 42, 0.08)',
+            ...(isLeftDock
+              ? { borderRight: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))', boxShadow: '8px 0 28px rgba(15, 23, 42, 0.08)' }
+              : { borderLeft: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))', boxShadow: '-8px 0 28px rgba(15, 23, 42, 0.08)' }),
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
+            touchAction: 'pan-y',
+            overscrollBehavior: 'contain',
+            userSelect: 'none',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', borderBottom: '1px solid var(--studio-line, rgba(15, 23, 42, 0.08))' }}>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--studio-text, #0f172a)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '11px 14px', borderBottom: '1px solid var(--studio-line, rgba(15, 23, 42, 0.1))', flexShrink: 0 }}>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--studio-text, #0f172a)' }}>
               Công cụ Hình học
             </span>
             <button
@@ -8347,10 +8357,10 @@ export default function SmpStudio() {
               style={{ width: 28, height: 28 }}
               onClick={() => setGeoPanelOpen(false)}
             >
-              <Icon d="M9 18l6-6-6-6" size={15} />
+              <Icon d={isLeftDock ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} size={15} />
             </button>
           </div>
-          <div style={{ flex: 1, overflowY: 'auto', padding: '10px 10px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '12px 14px 28px', display: 'flex', flexDirection: 'column', gap: 12, touchAction: 'pan-y' }}>
             {([
               {
                 title: 'Điểm',
@@ -8417,18 +8427,24 @@ export default function SmpStudio() {
                   { t: 'geo-measure-angle' as StudioTool, label: 'Đo góc', icon: 'M4 19h16M4 19L16 5' },
                 ],
               },
-            ]).map((sec) => (
-              <div key={sec.title}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, marginBottom: 6, paddingLeft: 4 }}>
+            ]).map((sec, secIdx, arr) => (
+              <div
+                key={sec.title}
+                style={{
+                  paddingBottom: secIdx < arr.length - 1 ? 12 : 0,
+                  borderBottom: secIdx < arr.length - 1 ? '1px solid var(--studio-line, rgba(15, 23, 42, 0.1))' : 'none',
+                }}
+              >
+                <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.65, marginBottom: 8, paddingLeft: 2 }}>
                   {sec.title}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                   {sec.items.map((it) => (
                     <button
                       key={it.t}
                       type="button"
                       className={`studio-geo-dd-item ${tool === it.t ? 'active' : ''}`}
-                      style={{ justifyContent: 'flex-start', gap: 6, padding: '6px 7px', fontSize: '0.73rem', borderRadius: 9 }}
+                      style={{ justifyContent: 'flex-start', gap: 6, padding: '7px 8px', fontSize: '0.74rem', borderRadius: 9, minWidth: 0 }}
                       onClick={() => {
                         setTool(it.t);
                         setGeoPendingIds([]);
@@ -8443,7 +8459,8 @@ export default function SmpStudio() {
             ))}
           </div>
         </aside>
-      )}
+        );
+      })()}
 
       {showGeoHints && modeTab === 'geo' && !presentMode && typeof tool === 'string' && tool.startsWith('geo-') && GEO_HINTS[tool as GeoTool] && (
         <div className="studio-geo-hint-bar" role="status" aria-live="polite">
