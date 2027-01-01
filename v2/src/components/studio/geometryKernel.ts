@@ -588,6 +588,23 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
         break;
       }
 
+      case 'angleBisectorLines': {
+        const l1 = getLine(map, obj.l1Id);
+        const l2 = getLine(map, obj.l2Id);
+        if (l1 && l2) {
+          const inter = intersectLineLine(l1, l2);
+          if (inter) {
+            const dot = l1.dx * l2.dx + l1.dy * l2.dy;
+            const s = dot < 0 ? -1 : 1;
+            const dir = norm(l1.dx + s * l2.dx, l1.dy + s * l2.dy);
+            if (dir) {
+              map.set(obj.id, { kind: 'line', p: inter, dx: dir.dx, dy: dir.dy, dashed: !!obj.dashed, color });
+            }
+          }
+        }
+        break;
+      }
+
       case 'ninePointCircle': {
         const a = getPoint(map, obj.aId);
         const b = getPoint(map, obj.bId);
@@ -811,11 +828,12 @@ export function nextPointLabel(objects: GeoObject[]): string {
   return 'P';
 }
 
-export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 14): string | null {
+export function hitTestGeoPoint(pt: Point2D, evaluated: Map<string, EvaluatedGeo>, radius = 10): string | null {
   let bestId: string | null = null;
   let bestDist = radius;
   for (const [id, geo] of evaluated.entries()) {
     if (geo.kind !== 'point') continue;
+    if ((geo as { hidden?: boolean }).hidden) continue;
     const d = Math.hypot(pt.x - geo.x, pt.y - geo.y);
     if (d < bestDist) {
       bestDist = d;

@@ -2945,6 +2945,28 @@ export default function SmpStudio() {
         return;
       }
 
+      // Angle bisector shortcut: click 2 lines/segments directly → angle bisector!
+      if (geoTool === 'geo-angle-bisector' && !hitPtId && hitCurveId) {
+        const gCurve = evaluatedGeo.get(hitCurveId);
+        if (gCurve && (gCurve.kind === 'segment' || gCurve.kind === 'line' || gCurve.kind === 'ray')) {
+          const linePending = geoPendingIds.filter((id) => {
+            const gg = evaluatedGeo.get(id);
+            return gg && (gg.kind === 'segment' || gg.kind === 'line' || gg.kind === 'ray');
+          });
+          if (linePending.length === 0) {
+            setGeoPendingIds([hitCurveId]);
+            return;
+          } else if (linePending[0] !== hitCurveId) {
+            commitScene((prev) => ({
+              ...prev,
+              geoObjects: [...prev.geoObjects, { id: uid('bisL'), kind: 'angleBisectorLines', l1Id: linePending[0], l2Id: hitCurveId, dashed: false }],
+            }));
+            setGeoPendingIds([]);
+            return;
+          }
+        }
+      }
+
       // Three-point triangle tools: angle-bisector, circumcircle, incircle, circumcenter, incenter, orthocenter, centroid, lemoine, ninepointcenter, ninepoint, eulerline, kosnita, feuerbach, excircle, mixtilinear, triangle-fill
       if (['geo-angle-bisector', 'geo-circumcircle', 'geo-incircle', 'geo-circumcenter', 'geo-incenter', 'geo-orthocenter', 'geo-centroid', 'geo-lemoine', 'geo-ninepointcenter', 'geo-ninepoint', 'geo-eulerline', 'geo-kosnita', 'geo-feuerbach', 'geo-excircle', 'geo-mixtilinear', 'geo-triangle-fill'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
