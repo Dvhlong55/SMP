@@ -2268,7 +2268,7 @@ export default function SmpStudio() {
         const tol = 16 / camera.zoom;
         let hitCount = 0;
         for (const [, cg] of evaluatedGeo.entries()) {
-          if (cg.kind === 'point') continue;
+          if (cg.kind === 'point' || (cg as { hidden?: boolean }).hidden) continue;
           let d = Infinity;
           if (cg.kind === 'segment') {
             const dx = cg.b.x - cg.a.x;
@@ -2490,7 +2490,7 @@ export default function SmpStudio() {
         const curvesNear: string[] = [];
         const tol = 14 / camera.zoom;
         for (const [id, geo] of evaluatedGeo.entries()) {
-          if (geo.kind === 'point') continue;
+          if (geo.kind === 'point' || (geo as { hidden?: boolean }).hidden) continue;
           let d = Infinity;
           if (geo.kind === 'segment') {
             const dx = geo.b.x - geo.a.x;
@@ -2565,7 +2565,7 @@ export default function SmpStudio() {
         const snapTol = 16 / camera.zoom;
         const nearCurves: { id: string; dist: number }[] = [];
         for (const [id, geo] of evaluatedGeo.entries()) {
-          if (geo.kind === 'point') continue;
+          if (geo.kind === 'point' || (geo as { hidden?: boolean }).hidden) continue;
           let d = Infinity;
           if (geo.kind === 'segment') {
             const dx = geo.b.x - geo.a.x;
@@ -2715,7 +2715,7 @@ export default function SmpStudio() {
           const nearTol = 20 / camera.zoom;
           const nearCurves: { id: string; dist: number }[] = [];
           for (const [cid, cg] of evaluatedGeo.entries()) {
-            if (cg.kind === 'point') continue;
+            if (cg.kind === 'point' || (cg as { hidden?: boolean }).hidden) continue;
             let d = Infinity;
             if (cg.kind === 'segment') {
               const vx = cg.b.x - cg.a.x;
@@ -3804,6 +3804,7 @@ export default function SmpStudio() {
         .map((s) => s.id);
       const selectedGeo: string[] = [];
       for (const [id, geo] of evaluatedGeo.entries()) {
+        if ((geo as { hidden?: boolean }).hidden) continue;
         if (geo.kind === 'point' && pointInPolygon({ x: geo.x, y: geo.y }, poly)) {
           selectedGeo.push(id);
         }
@@ -3997,6 +3998,7 @@ export default function SmpStudio() {
           const tol = 22 / camera.zoom;
           const curvesNear: string[] = [];
           for (const [cid, g] of evaluatedGeo.entries()) {
+            if ((g as { hidden?: boolean }).hidden) continue;
             if (g.kind === 'segment') {
               const dx = g.b.x - g.a.x, dy = g.b.y - g.a.y;
               const l2 = dx * dx + dy * dy;
