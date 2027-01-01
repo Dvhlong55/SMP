@@ -873,19 +873,20 @@ export function renderGeoScene(
     if (cleanProofMode && geo.dashed) continue;
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
     ctx.save();
-    ctx.lineCap = 'round';
+    ctx.lineCap = geo.dashed ? 'butt' : 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = isSel
       ? '#009eb3'
       : geo.color && geo.color !== '#1d2b3a'
       ? geo.color
       : geo.dashed
-      ? 'rgba(17, 24, 39, 0.65)'
+      ? 'rgba(15, 23, 42, 0.58)'
       : geo.kind === 'circle'
-      ? 'rgba(17, 24, 39, 0.82)'
-      : '#111827';
-    ctx.lineWidth = isSel ? 2.4 : geo.dashed ? 1.2 : geo.kind === 'circle' ? 1.25 : 1.55;
-    if (geo.dashed) ctx.setLineDash([6, 5]);
+      ? 'rgba(15, 23, 42, 0.86)'
+      : '#0f172a';
+    // LaTeX / TikZ publication hairline weights (semithick 0.6pt–0.8pt aesthetic)
+    ctx.lineWidth = isSel ? 1.9 : geo.dashed ? 0.95 : geo.kind === 'circle' ? 1.05 : 1.15;
+    if (geo.dashed) ctx.setLineDash([4.5, 3.2]);
 
     if (geo.kind === 'segment') {
       ctx.beginPath();
@@ -1023,13 +1024,28 @@ export function renderGeoScene(
     const isSel = selectedIds.includes(id) || pendingIds.includes(id);
 
     ctx.save();
+    // LaTeX / Asymptote Olympiad point style: crisp 2.8px dot with subtle white halo
     ctx.beginPath();
-    ctx.arc(geo.x, geo.y, isSel ? 6 : 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? '#009eb3' : '#ffffff';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = isSel ? '#009eb3' : '#111827';
-    ctx.stroke();
+    ctx.arc(geo.x, geo.y, isSel ? 4.4 : 2.8, 0, Math.PI * 2);
+    if (isSel) {
+      ctx.fillStyle = '#009eb3';
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+    } else if (geo.isFree) {
+      ctx.fillStyle = geo.color && geo.color !== '#1d2b3a' ? geo.color : '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = geo.color && geo.color !== '#1d2b3a' ? geo.color : '#0f172a';
+      ctx.stroke();
+    }
 
     // Smart label offset with clean white halo (lblw) + auto LaTeX subscript/superscript/Greek!
     if (geo.label && !(geo as { hideLabel?: boolean }).hideLabel) {
@@ -1092,8 +1108,8 @@ export function renderGeoScene(
       for (const tk of tokens) {
         const isScript = tk.script === 'sub' || tk.script === 'sup';
         ctx.font = isScript
-          ? 'italic 600 10.5px "Playfair Display", Georgia, serif'
-          : 'italic 600 15px "Playfair Display", Georgia, serif';
+          ? 'italic 500 11px "EB Garamond", "Times New Roman", Georgia, serif'
+          : 'italic 500 15.5px "EB Garamond", "Times New Roman", Georgia, serif';
         const dy = tk.script === 'sub' ? 3.5 : tk.script === 'sup' ? -6.5 : 0;
         ctx.strokeText(tk.text, curX, ly + dy);
         ctx.fillText(tk.text, curX, ly + dy);
