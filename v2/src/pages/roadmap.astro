@@ -86,7 +86,7 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
   <!-- PANEL 1: Kì Thi Olympic — 96-Vertex Mesh Annual Cycle -->
   <section class="rm-hub-panel active" id="rm-panel-kithi" role="tabpanel">
     <div class="cycle-stage">
-      <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 680 550" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm"></svg>
+      <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 720 565" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm"></svg>
     </div>
   </section>
 
@@ -124,18 +124,22 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
 
         // [vị trí tháng (0 = 1/1), tên, thời gian, x nhãn, y nhãn, canh lề, url, external]
         var C = [
-          [11.8, 'VMO', '25–26/12', 250, 45, 'end', '/posts/math/vmo/de-thi-vmo/', false],
-          [2.3, 'APMO', 'tháng 3', 550, 170, 'start', 'https://apmo.viasm.edu.vn/problems', true],
-          [3.1, 'Olympic 30/4', 'đầu T4', 565, 268, 'start', 'https://www.molympiad.net/2024/04/de-thi-olympic-30-4-nam-2023-2024-khoi-11.html', true],
-          [3.45, 'Olympic Toán HS', 'giữa T4', 560, 330, 'start', '/posts/math/de-thi-olympic-toan-hssv-thpt/', false],
-          [3.85, 'Duyên Hải & ĐBBB', 'cuối T4', 530, 415, 'start', 'https://www.molympiad.net/2023/07/de-thi-olympic-toan-duyen-hai-bac-bo-2023-khoi-10.html', true],
-          [6.4, 'IMO', 'tháng 7', 285, 505, 'middle', 'https://www.imo-official.com/problems/', true],
-          [8.7, 'HSG & TST Tỉnh', 'T9–10', 130, 310, 'end', '/posts/math/vmo/de-thi-chon-doi-tuyen-tinh/', false],
-          [9.8, 'IGO', 'cuối T10', 130, 165, 'end', '/posts/math/de-thi-igo-2017-2025/', false]
+          [11.8, 'VMO', '25–26/12', 265, 45, 'end', '/posts/math/vmo/de-thi-vmo/', false],
+          [2.2, 'APMO', 'đầu T3', 565, 138, 'start', 'https://apmo.viasm.edu.vn/problems', true],
+          [2.8, 'Vietnam TST', 'cuối T3', 585, 212, 'start', null, false],
+          [3.15, 'Olympic 30/4', 'đầu T4', 588, 278, 'start', 'https://www.molympiad.net/2024/04/de-thi-olympic-30-4-nam-2023-2024-khoi-11.html', true],
+          [3.5, 'Olympic Toán HS', 'giữa T4', 575, 342, 'start', '/posts/math/de-thi-olympic-toan-hssv-thpt/', false],
+          [4.4, 'Olympic KHTN', 'tháng 5', 530, 430, 'start', null, false],
+          [6.15, 'Duyên Hải & ĐBBB', 'giữa T7', 425, 510, 'start', 'https://www.molympiad.net/2023/07/de-thi-olympic-toan-duyen-hai-bac-bo-2023-khoi-10.html', true],
+          [6.55, 'IMO', 'tháng 7', 300, 526, 'middle', 'https://www.imo-official.com/problems/', true],
+          [6.9, 'Trại hè VIASM', 'T7–T8', 195, 482, 'end', '/posts/math/vmo/viasm-khoi-10-2026/', false],
+          [7.25, 'Trại hè Hùng Vương', 'đầu T8', 148, 415, 'end', '/posts/math/vmo/trai-he-hung-vuong-2026/', false],
+          [8.7, 'HSG & TST Tỉnh', 'T9–10', 140, 298, 'end', '/posts/math/vmo/de-thi-chon-doi-tuyen-tinh/', false],
+          [9.8, 'IGO', 'cuối T10', 148, 162, 'end', '/posts/math/de-thi-igo-2017-2025/', false]
         ];
 
         function P(m, R) {
-          return [340 + R * Math.sin(m * Math.PI / 6), 275 - R * Math.cos(m * Math.PI / 6)];
+          return [360 + R * Math.sin(m * Math.PI / 6), 275 - R * Math.cos(m * Math.PI / 6)];
         }
         function school(m) {
           return (m + 4) % 12; // chu trình bắt đầu từ tháng 9
@@ -197,20 +201,25 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
           var c = col(m), q = P(m, 180);
           var dx = anchor === 'start' ? -6 : anchor === 'end' ? 6 : 0;
 
-          var linkAttrs = { href: url, class: 'cycle-node-link' };
-          if (external) {
-            linkAttrs.target = '_blank';
-            linkAttrs.rel = 'noopener noreferrer';
+          var holder;
+          if (url) {
+            var linkAttrs = { href: url, class: 'cycle-node-link' };
+            if (external) {
+              linkAttrs.target = '_blank';
+              linkAttrs.rel = 'noopener noreferrer';
+            }
+            holder = el(s, 'a', linkAttrs);
+          } else {
+            holder = el(s, 'g', { style: 'cursor: default;' });
           }
-          var aNode = el(s, 'a', linkAttrs);
-          el(aNode, 'line', { x1: q[0], y1: q[1], x2: x + dx, y2: y + (y > 490 ? -16 : 4), stroke: c, opacity: 0.5 });
-          el(aNode, 'circle', { cx: q[0], cy: q[1], r: 15, fill: c, opacity: 0.18, class: 'cycle-halo' });
-          el(aNode, 'circle', { cx: q[0], cy: q[1], r: 8, fill: c });
-          el(aNode, 'text', {
+          el(holder, 'line', { x1: q[0], y1: q[1], x2: x + dx, y2: y + (y > 505 ? -16 : 4), stroke: c, opacity: 0.5 });
+          el(holder, 'circle', { cx: q[0], cy: q[1], r: 15, fill: c, opacity: 0.18, class: 'cycle-halo' });
+          el(holder, 'circle', { cx: q[0], cy: q[1], r: 8, fill: c });
+          el(holder, 'text', {
             x: x, y: y, 'text-anchor': anchor, 'font-size': 14, 'font-weight': 500,
             fill: c === gray ? ink : c, class: 'cycle-label'
           }, name);
-          el(aNode, 'text', { x: x, y: y + 16, 'text-anchor': anchor, 'font-size': 11, fill: gray }, sub);
+          el(holder, 'text', { x: x, y: y + 16, 'text-anchor': anchor, 'font-size': 11, fill: gray }, sub);
         });
 
         var t = P(now, 180), u = P(now, 115);
@@ -218,8 +227,8 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
           x1: u[0], y1: u[1], x2: t[0], y2: t[1],
           stroke: blue, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
         });
-        el(s, 'text', { x: 340, y: 268, 'text-anchor': 'middle', 'font-size': 11, fill: blue }, 'Hôm nay');
-        el(s, 'text', { x: 340, y: 296, 'text-anchor': 'middle', 'font-size': 22, fill: ink },
+        el(s, 'text', { x: 360, y: 268, 'text-anchor': 'middle', 'font-size': 11, fill: blue }, 'Hôm nay');
+        el(s, 'text', { x: 360, y: 296, 'text-anchor': 'middle', 'font-size': 22, fill: ink },
           date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }));
       }
 
