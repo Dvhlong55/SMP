@@ -117,12 +117,32 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
     </div>
 
     <div style="max-width: 820px; margin: 36px auto 56px; padding: 0 16px;">
-      <p style="font-style: italic; color: var(--text-muted); text-align: center; margin-bottom: 18px; line-height: 1.6;">
-        Nếu bạn có một đề thi nào đó muốn gửi cho page thì hãy gửi tại đây nhé! (Hỗ trợ dán ảnh trực tiếp bằng <b>Ctrl + V</b> và công thức LaTeX.)
-      </p>
-      <div id="smp-comments-wrapper">
-        <div id="smp-comments-container" data-post-id="OlympiadRoadmapSubmit"></div>
-      </div>
+      <details class="igo-hint-clean smp-challenge-submit-box" id="roadmap-submit-details" open>
+        <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Bạn có thể giúp SMP bổ sung đề còn thiếu không ?</summary>
+        <div class="igo-hint-content">
+          <div id="rm-sub-auth" style="display:none; font-family:'JetBrains Mono',monospace; font-size:0.84rem; opacity:0.85;">
+            Bạn cần <a href="#" onclick="if(window.openAuthModal) window.openAuthModal('login'); return false;" style="color:var(--accent-cyan); text-decoration:underline;">đăng nhập</a> để gửi đề cho SMP.
+          </div>
+          <form id="rm-sub-form" style="display:none; position:relative;">
+            <textarea id="rm-sub-textarea" rows="4" placeholder="Nhập thông tin hoặc dán ảnh đề thi... (Ctrl+V để dán ảnh, gõ / để mở menu, bôi đen để định dạng)"></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label title="Đính kèm ảnh / PDF" aria-label="Đính kèm ảnh / PDF" style="position:relative; display:inline-flex; align-items:center; justify-content:center; padding:7px 9px; border-radius:8px; border:1px solid var(--border-light, rgba(128,128,128,0.3)); background:transparent; color:var(--text-muted, inherit); cursor:pointer;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  <input type="file" id="rm-sub-files" accept="image/*,.pdf" multiple style="position:absolute; inset:0; opacity:0; cursor:pointer;">
+                </label>
+                <span id="rm-sub-file-names" style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--accent-cyan);"></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="rm-sub-status" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--accent-cyan);"></span>
+                <button type="submit" id="rm-sub-send" title="Gửi đề cho SMP" aria-label="Gửi đề cho SMP" style="display:inline-flex; align-items:center; justify-content:center; padding:8px 10px; border-radius:8px; background:var(--accent-cyan); color:#fff; border:none; cursor:pointer;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -370,7 +390,8 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
       bootRoadmapHub();
       document.addEventListener('astro:page-load', bootRoadmapHub);
 
-      // Load standard SMP comment box (supports Ctrl+V image paste + LaTeX)
+      // Mailbox submission box (exact challenge-submit.js mechanism -> sends to SMP email via GAS)
+      var RM_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdOWHrWq0fSP9gW8UMk-MjH2pWwlipoZHFDDiI6u2Qx7k8NM7bt6Pe5KYylU1CunOqAA/exec';
       function loadOnce(src) {
         return new Promise(function (resolve) {
           if (document.querySelector('script[data-smp-src="' + src + '"]')) return resolve();
@@ -382,19 +403,99 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
           document.head.appendChild(s);
         });
       }
-      function bootRoadmapComments() {
-        var el = document.getElementById('smp-comments-container');
-        if (!el) return;
-        if (typeof window.initSmpComments === 'function') {
-          window.initSmpComments();
+      function toBase64(file) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.readAsDataURL(file);
+          r.onload = function () { resolve(r.result.split(',')[1]); };
+          r.onerror = reject;
+        });
+      }
+      function bootRoadmapSubmit() {
+        var form = document.getElementById('rm-sub-form');
+        var authBox = document.getElementById('rm-sub-auth');
+        if (!form || !authBox || form.dataset.bound) return;
+        form.dataset.bound = '1';
+
+        var token = localStorage.getItem('smp_access_token');
+        if (!token) {
+          authBox.style.display = 'block';
+          form.style.display = 'none';
           return;
         }
+        authBox.style.display = 'none';
+        form.style.display = 'block';
+
         loadOnce('/core/js/smp-latex-core.js')
-          .then(function () { return loadOnce('/core/js/smp-rich-editor.js'); })
-          .then(function () { return loadOnce('/core/js/comment.js'); });
+          .then(function () { return loadOnce('/core/js/smp-rich-editor.js?v=9'); })
+          .then(function () {
+            if (window.SMPRichEditor) {
+              window.SMPRichEditor.attach('rm-sub-textarea', {
+                minHeight: 110,
+                placeholder: 'Nhập thông tin hoặc dán ảnh đề thi... (Ctrl+V để dán ảnh, gõ / để mở menu, bôi đen để định dạng)'
+              });
+            }
+          });
+
+        var fileInput = document.getElementById('rm-sub-files');
+        var fileNamesEl = document.getElementById('rm-sub-file-names');
+        if (fileInput && fileNamesEl) {
+          fileInput.addEventListener('change', function () {
+            fileNamesEl.textContent = Array.from(this.files).map(function (f) { return f.name; }).join(', ');
+          });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var content = (window.SMPRichEditor ? window.SMPRichEditor.getValue('rm-sub-textarea') : document.getElementById('rm-sub-textarea').value).trim();
+          var files = fileInput ? Array.from(fileInput.files) : [];
+          if (!content && !files.length) {
+            if (window.smpToast) window.smpToast('Vui lòng nhập nội dung hoặc đính kèm ảnh/PDF!', 'warning');
+            return;
+          }
+          var sendBtn = document.getElementById('rm-sub-send');
+          var statusEl = document.getElementById('rm-sub-status');
+          sendBtn.disabled = true;
+          sendBtn.style.opacity = '0.6';
+          statusEl.textContent = 'Đang gửi...';
+          try {
+            var attachments = [];
+            for (var i = 0; i < files.length; i++) {
+              var b64 = await toBase64(files[i]);
+              attachments.push({ name: files[i].name, mimeType: files[i].type, base64: b64 });
+            }
+            var user = JSON.parse(localStorage.getItem('smp_user_info') || '{}');
+            var payload = {
+              postTitle: 'Bổ sung đề thi — Olympiad Roadmap',
+              problemTitle: 'Đề thi đề xuất bổ sung',
+              senderName: user.display_name || user.username || 'Thành viên SMP',
+              senderEmail: user.email || '',
+              content: content || '(Chỉ đính kèm tệp)',
+              attachments: attachments
+            };
+            await fetch(RM_GAS_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            statusEl.textContent = '✓ Đã gửi đề về Ban biên tập!';
+            if (window.smpToast) window.smpToast('Cảm ơn bạn! SMP đã nhận được đề thi.', 'success');
+            if (window.SMPRichEditor) window.SMPRichEditor.setValue('rm-sub-textarea', '');
+            else document.getElementById('rm-sub-textarea').value = '';
+            if (fileInput) fileInput.value = '';
+            if (fileNamesEl) fileNamesEl.textContent = '';
+          } catch (err) {
+            statusEl.textContent = 'Lỗi kết nối!';
+            if (window.smpToast) window.smpToast('Lỗi kết nối khi gửi đề!', 'error');
+          } finally {
+            sendBtn.disabled = false;
+            sendBtn.style.opacity = '1';
+          }
+        });
       }
-      bootRoadmapComments();
-      document.addEventListener('astro:page-load', bootRoadmapComments);
+      bootRoadmapSubmit();
+      document.addEventListener('astro:page-load', bootRoadmapSubmit);
     })();
   </script>
 </BaseLayout>
