@@ -1035,6 +1035,8 @@ export default function SmpStudio() {
     }
   });
   const [geoPanelOpen, setGeoPanelOpen] = useState(false);
+  const [quickEraserPos, setQuickEraserPos] = useState<{ x: number; y: number } | null>(null);
+  const quickEraserDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
   const [showHiddenGeo, setShowHiddenGeo] = useState(false);
   useEffect(() => {
     if (modeTab !== 'geo' && geoPanelOpen) setGeoPanelOpen(false);
@@ -5278,51 +5280,94 @@ export default function SmpStudio() {
             Thả để chia đôi bên trái
           </div>
         )}
-        <button
-          type="button"
-          className={`studio-quick-pan-btn${tool === 'eraser' ? ' is-active' : ''}`}
-          title={tool === 'eraser' ? 'Quay lại công cụ bút vừa dùng' : 'Tẩy nhanh (tay trái)'}
-          aria-label={tool === 'eraser' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Tẩy'}
-          onClick={() => {
-            if (tool === 'eraser') {
-              setTool(prevToolBeforePanRef.current || 'fountain');
-            } else {
-              prevToolBeforePanRef.current = tool;
-              setTool('eraser');
-              setGeoPendingIds([]);
-              setDiFlyout(null);
-              setShowDiPillars(false);
-              setSelectedGeoIds([]);
-              setActiveRefLineIds([]);
-            }
-          }}
-          style={{
-            position: 'absolute',
-            bottom: 72,
-            left: splitView ? `calc(${splitRatio}% + 18px)` : 14,
-            zIndex: 85,
-            width: 42,
-            height: 42,
-            borderRadius: 999,
-            border: tool === 'eraser' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
-            background: tool === 'eraser' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
-            color: tool === 'eraser' ? '#ffffff' : 'var(--studio-text, #0f172a)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease',
-          }}
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
-            <path d="M22 21H7" />
-            <path d="m5 11 9 9" />
-          </svg>
-        </button>
+        {(() => {
+          const geoSidebarOpen = modeTab === 'geo' && geoPanelOpen && !presentMode;
+          const baseLeft = splitView ? undefined : (geoSidebarOpen ? 334 : 14);
+          const posStyle: React.CSSProperties = quickEraserPos
+            ? {
+                left: geoSidebarOpen ? Math.max(334, quickEraserPos.x) : quickEraserPos.x,
+                top: quickEraserPos.y,
+                bottom: 'auto',
+              }
+            : {
+                bottom: 72,
+                left: splitView ? `calc(${splitRatio}% + 18px)` : baseLeft,
+              };
+          return (
+            <button
+              type="button"
+              className={`studio-quick-pan-btn${tool === 'eraser' ? ' is-active' : ''}`}
+              title={tool === 'eraser' ? 'Quay lại công cụ bút vừa dùng (kéo để di chuyển)' : 'Tẩy nhanh · Kéo để di chuyển'}
+              aria-label={tool === 'eraser' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Tẩy'}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                e.currentTarget.setPointerCapture(e.pointerId);
+                const btnRect = e.currentTarget.getBoundingClientRect();
+                const parentRect = e.currentTarget.offsetParent?.getBoundingClientRect();
+                const origX = parentRect ? btnRect.left - parentRect.left : 14;
+                const origY = parentRect ? btnRect.top - parentRect.top : 100;
+                quickEraserDragRef.current = { startX: e.clientX, startY: e.clientY, origX, origY, moved: false };
+              }}
+              onPointerMove={(e) => {
+                const st = quickEraserDragRef.current;
+                if (!st) return;
+                const dx = e.clientX - st.startX;
+                const dy = e.clientY - st.startY;
+                if (!st.moved && Math.hypot(dx, dy) > 6) st.moved = true;
+                if (st.moved) {
+                  const parentRect = e.currentTarget.offsetParent?.getBoundingClientRect();
+                  const maxW = parentRect ? parentRect.width - 48 : window.innerWidth - 48;
+                  const maxH = parentRect ? parentRect.height - 48 : window.innerHeight - 48;
+                  const nx = Math.max(8, Math.min(maxW, st.origX + dx));
+                  const ny = Math.max(8, Math.min(maxH, st.origY + dy));
+                  setQuickEraserPos({ x: nx, y: ny });
+                }
+              }}
+              onPointerUp={(e) => {
+                const st = quickEraserDragRef.current;
+                quickEraserDragRef.current = null;
+                if (!st || st.moved) return;
+                if (tool === 'eraser') {
+                  setTool(prevToolBeforePanRef.current || 'fountain');
+                } else {
+                  prevToolBeforePanRef.current = tool;
+                  setTool('eraser');
+                  setGeoPendingIds([]);
+                  setDiFlyout(null);
+                  setShowDiPillars(false);
+                  setSelectedGeoIds([]);
+                  setActiveRefLineIds([]);
+                }
+              }}
+              style={{
+                position: 'absolute',
+                ...posStyle,
+                zIndex: 85,
+                width: 42,
+                height: 42,
+                borderRadius: 999,
+                border: tool === 'eraser' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
+                background: tool === 'eraser' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
+                color: tool === 'eraser' ? '#ffffff' : 'var(--studio-text, #0f172a)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+                boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'grab',
+                touchAction: 'none',
+                transition: quickEraserDragRef.current?.moved ? 'none' : 'left 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease',
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+                <path d="M22 21H7" />
+                <path d="m5 11 9 9" />
+              </svg>
+            </button>
+          );
+        })()}
         {splitView && (
           <>
           <div style={{ height: '100%', overflowY: 'auto', background: darkUi ? '#131b26' : '#f1f5f9', padding: '6px 10px 10px', zIndex: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -8576,7 +8621,7 @@ export default function SmpStudio() {
             top: 46,
             left: 0,
             bottom: 0,
-            width: 268,
+            width: 320,
             zIndex: 78,
             background: 'var(--studio-surface, rgba(255, 255, 255, 0.86))',
             backdropFilter: 'blur(14px) saturate(1.6)',

@@ -760,11 +760,7 @@ body.dark-mode .studio-di-flyout {
   flex-direction: row;
   max-height: none;
   max-width: calc(100vw - 28px);
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
-  scrollbar-width: none;
+  overflow: visible;
   padding: 5px 8px;
 }
 .studio-dynamic-island.dock-bottom {
@@ -776,20 +772,11 @@ body.dark-mode .studio-di-flyout {
   flex-direction: row;
   max-height: none;
   max-width: calc(100vw - 28px);
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
-  scrollbar-width: none;
+  overflow: visible;
   padding: 5px 8px;
 }
 .studio-dynamic-island.dock-right {
-  max-height: calc(100vh - 104px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  scrollbar-width: none;
+  overflow: visible;
 }
 .studio-dynamic-island.dock-bottom .studio-di-flyout {
   bottom: calc(100% + 10px);
@@ -809,18 +796,13 @@ body.dark-mode .studio-di-flyout {
   top: 76px;
   transform: none;
   flex-direction: column;
-  max-height: calc(100vh - 104px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  scrollbar-width: none;
+  overflow: visible;
   transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .studio-dynamic-island.dock-left.geo-pushed,
 .studio-dynamic-island.dock-left.geo-pushed.corner-tl,
 .studio-dynamic-island.dock-left.geo-pushed.corner-bl {
-  left: 280px !important;
+  left: 332px !important;
 }
 .studio-geo-bar-wrap .studio-geo-bar-t2 {
   max-height: var(--geo-sub-max-h, 340px);
