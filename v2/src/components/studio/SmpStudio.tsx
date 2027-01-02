@@ -1035,6 +1035,8 @@ export default function SmpStudio() {
     }
   });
   const [geoPanelOpen, setGeoPanelOpen] = useState(false);
+  const [savedSpirals, setSavedSpirals] = useState<{ id: string; centerId: string; fromId: string; toId: string; label: string }[]>([]);
+  const [activeSpiralId, setActiveSpiralId] = useState<string | null>(null);
   const [quickEraserPos, setQuickEraserPos] = useState<{ x: number; y: number } | null>(null);
   const [quickFabTool, setQuickFabTool] = useState<StudioTool>(() => {
     try {
@@ -2410,6 +2412,28 @@ export default function SmpStudio() {
               ctx.arc(cx, cy, 3.5 / camera.zoom, 0, Math.PI * 2);
               ctx.fill();
             }
+          } else if (tool === 'geo-spiral') {
+            if (pendingPts.length === 1) {
+              ctx.beginPath();
+              ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+              ctx.lineTo(hover.x, hover.y);
+              ctx.stroke();
+            } else if (pendingPts.length >= 2) {
+              ctx.setLineDash([]);
+              ctx.strokeStyle = 'rgba(0, 158, 179, 0.6)';
+              ctx.lineWidth = 3.2 / camera.zoom;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+              ctx.lineTo(pendingPts[1].x, pendingPts[1].y);
+              ctx.stroke();
+              if (pendingPts.length >= 3) {
+                ctx.beginPath();
+                ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+                ctx.lineTo(pendingPts[2].x, pendingPts[2].y);
+                ctx.stroke();
+              }
+            }
           } else {
             ctx.beginPath();
             ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
@@ -3094,8 +3118,43 @@ export default function SmpStudio() {
         return;
       }
 
-      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint, unified spiral/homothety (O, A, B, P)
-      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner', 'geo-spiral'].includes(geoTool)) {
+      // Unified spiral/homothety (O, A, B -> saves preset; then 1-click any P -> P')
+      if (geoTool === 'geo-spiral') {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) {
+          commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        }
+        const activeSp = savedSpirals.find((s) => s.id === activeSpiralId);
+        if (activeSp && geoPendingIds.length === 0) {
+          const srcObj = doc.geoObjects.find((o) => o.id === ptId) as { label?: string } | undefined;
+          const imgLabel = srcObj?.label ? `${srcObj.label}'` : "P'";
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [
+              ...prev.geoObjects,
+              { id: uid('spi'), kind: 'spiralSimPoint', centerId: activeSp.centerId, fromId: activeSp.fromId, toId: activeSp.toId, pointId: ptId, label: imgLabel },
+            ],
+          }));
+          return;
+        }
+        const nextPending = [...geoPendingIds, ptId];
+        if (nextPending.length < 3) {
+          setGeoPendingIds(nextPending);
+        } else {
+          const [cId, fId, tId] = nextPending;
+          const getLbl = (id: string) => (doc.geoObjects.find((o) => o.id === id) as { label?: string } | undefined)?.label || '?';
+          const spId = uid('spref');
+          const spLabel = `Vị tự ${getLbl(cId)}: ${getLbl(fId)} → ${getLbl(tId)}`;
+          setSavedSpirals((prev) => [{ id: spId, centerId: cId, fromId: fId, toId: tId, label: spLabel }, ...prev]);
+          setActiveSpiralId(spId);
+          setGeoPendingIds([]);
+          notify(`Đã lưu ${spLabel} — bấm điểm bất kỳ để lấy ảnh`, 'success');
+        }
+        return;
+      }
+
+      // Four-point Olympiad tools: pedalCircle, simsonLine, steinerLine, antiSteinerPoint
+      if (['geo-pedal', 'geo-simson', 'geo-steiner', 'geo-antisteiner'].includes(geoTool)) {
         const { ptId, newObj } = ensurePoint();
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
@@ -3122,7 +3181,7 @@ export default function SmpStudio() {
         }
       }
     },
-    [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene]
+    [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene, savedSpirals, activeSpiralId]
   );
 
   // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
@@ -4831,6 +4890,39 @@ export default function SmpStudio() {
             )}
           </button>
           <span className="studio-divider" />
+          {savedSpirals.length > 0 && (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, transition: 'all 0.2s ease' }}>
+              {savedSpirals.map((sp) => {
+                const isAct = activeSpiralId === sp.id;
+                return (
+                  <button
+                    key={sp.id}
+                    type="button"
+                    className={`studio-btn studio-icon-btn ${isAct ? 'active' : ''}`}
+                    title={isAct ? `${sp.label} (đang dùng — bấm để gỡ & reset tỉ số)` : `${sp.label} (bấm để chọn dùng lại)`}
+                    style={{ borderRadius: 999, transition: 'all 0.2s cubic-bezier(0.22, 1, 0.36, 1)' }}
+                    onClick={() => {
+                      if (isAct) {
+                        setSavedSpirals((prev) => prev.filter((x) => x.id !== sp.id));
+                        setActiveSpiralId(null);
+                        setGeoPendingIds([]);
+                        notify(`Đã gỡ ${sp.label}`, 'info');
+                      } else {
+                        setActiveSpiralId(sp.id);
+                        setModeTab('geo');
+                        setTool('geo-spiral');
+                        setGeoPendingIds([]);
+                        notify(`Đang dùng ${sp.label} — bấm điểm bất kỳ để lấy ảnh`, 'info');
+                      }
+                    }}
+                  >
+                    <Icon d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6" size={15} />
+                  </button>
+                );
+              })}
+              <span className="studio-divider" />
+            </div>
+          )}
           <button
             type="button"
             className={`studio-btn studio-icon-btn ${showSettings ? 'active' : ''}`}
