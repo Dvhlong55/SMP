@@ -40,6 +40,7 @@
             padding-bottom: 6px;
             border-bottom: 1px solid var(--border-light, rgba(0,0,0,0.1));
             font-weight: 700;
+            scroll-margin-top: 88px;
         }
         body.dark-mode .igo-level-heading {
             border-bottom-color: rgba(255,255,255,0.12);

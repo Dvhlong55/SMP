@@ -316,7 +316,25 @@ const subHref = post.subcategoryFilter
           document.head.appendChild(s);
         });
       }
+      function alignPostHash() {
+        var h = window.location.hash;
+        if (!h || h.length < 2) return;
+        var target = null;
+        try { target = document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) {}
+        if (!target) return;
+        var scrollNow = function () {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        };
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise().then(function () {
+            setTimeout(scrollNow, 60);
+          }).catch(scrollNow);
+        } else {
+          setTimeout(scrollNow, 180);
+        }
+      }
       function bootPostExtras() {
+        alignPostHash();
         loadOnce('/core/js/mailbox.js');
         loadOnce('/core/js/smp-exam-mode.js');
         if (document.getElementById('vmo-kpi-box')) {
