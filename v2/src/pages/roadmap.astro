@@ -60,13 +60,13 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
 
   <!-- Top Navigation Bar (NO "Tất Cả" tab, exact toanhoc.html alignment) -->
   <div class="math-nav-bar fade-up" role="tablist" aria-label="Điều hướng Lộ trình SMP">
-    <button type="button" class="math-nav-btn" role="tab" aria-selected="false" data-rm-main="kithi">Kì Thi Olympic</button>
-    <button type="button" class="math-nav-btn active" role="tab" aria-selected="true" data-rm-main="toan-olympic">Toán Olympic</button>
+    <button type="button" class="math-nav-btn active" role="tab" aria-selected="true" data-rm-main="kithi">Kì Thi Olympic</button>
+    <button type="button" class="math-nav-btn" role="tab" aria-selected="false" data-rm-main="toan-olympic">Toán Olympic</button>
     <button type="button" class="math-nav-btn" role="tab" aria-selected="false" data-rm-main="on-chuyen">Ôn Chuyên</button>
   </div>
 
   <!-- Sub-chips for Toán Olympic (exact toanhoc.html chip bar) -->
-  <div class="math-subnav-wrapper fade-up" id="rm-subnav-wrapper">
+  <div class="math-subnav-wrapper fade-up" id="rm-subnav-wrapper" style="display: none;">
     <div class="math-subnav-bar" id="rm-subnav-bar">
       <button type="button" class="math-subnav-btn active" data-rm-sub="so-hoc">
         <span class="chip-icon"><span class="chip-latex">\(\varphi(n)\)</span></span>
@@ -84,14 +84,14 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
   </div>
 
   <!-- PANEL 1: Kì Thi Olympic — 96-Vertex Mesh Annual Cycle -->
-  <section class="rm-hub-panel" id="rm-panel-kithi" role="tabpanel">
+  <section class="rm-hub-panel active" id="rm-panel-kithi" role="tabpanel">
     <div class="cycle-stage">
       <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 680 550" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm"></svg>
     </div>
   </section>
 
   <!-- PANEL 2: Toán Olympic — Inline Roadmap (cached per subject for 0ms switching) -->
-  <section class="rm-hub-panel active" id="rm-panel-toan-olympic" role="tabpanel">
+  <section class="rm-hub-panel" id="rm-panel-toan-olympic" role="tabpanel">
     <div class="rm-inline-host" id="rm-sub-so-hoc"></div>
     <div class="rm-inline-host" id="rm-sub-hinh-hoc" style="display: none;"></div>
     <div class="rm-inline-host" id="rm-sub-to-hop" style="display: none;"></div>
@@ -311,7 +311,7 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
           });
         });
 
-        activateMain('toan-olympic');
+        activateMain('kithi');
         if (window.MathJax && window.MathJax.typesetPromise && subnavWrapper) {
           window.MathJax.typesetPromise([subnavWrapper]).catch(function () {});
         }
