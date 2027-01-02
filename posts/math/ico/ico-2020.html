@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 1st Iranian Combinatorics Olympiad (ICO 2020)</title>
+
+    <meta name="post-id" content="ICO2020">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi chính thức (Main Exam) và gợi ý giải Kỳ thi Olympic Tổ hợp Iran lần thứ nhất — 1st ICO 2020 (7 bài toán).">
+    <meta property="og:title" content="SMP — 1st ICO 2020">
+    <meta property="og:description" content="7 bài toán tự luận kèm gợi ý giải từ kỳ thi Iranian Combinatorics Olympiad lần thứ nhất (2020).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/ico/ico-2020.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>1st ICO 2020</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Iranian Combinatorics Olympiad · Main Exam</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 22/04/2020</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/ico/de-thi-ico.html" class="igo-nav-link">← Tổng quan ICO</a>
+        </div>
+
+        <h2 id="main-exam" class="igo-level-heading">Main Exam (7 bài)</h2>
+
+        <h3>Bài 1 — Increasing Difference</h3>
+        <p>Một giải bóng đá có $2020$ đội thi đấu vòng tròn một lượt (không có trận hòa). Các đội được xếp hạng ưu tiên theo điểm số ($3$ điểm thắng, $0$ điểm thua), nếu bằng điểm thì xét tiếp hiệu số bàn thắng bại (bàn thắng trừ bàn thua). Hỏi có thể xảy ra trường hợp hiệu số bàn thắng bại tăng nghiêm ngặt từ đội xếp thứ nhất xuống đội xếp cuối cùng hay không?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Không thể có hai đội cùng số trận thắng (nếu có thì thứ tự hiệu số bàn thắng bại sẽ mâu thuẫn). Vì vậy đội hạng $k$ thắng đúng $2020 - k$ trận.</p>
+                <p>Đặc biệt đội hạng $2020$ thua toàn bộ nên hiệu số âm, kéo theo mọi đội đều có hiệu số âm — mâu thuẫn vì tổng hiệu số của cả giải bằng $0$. Đáp số: <b>Không</b>.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 — Friendly Game</h3>
+        <p>Morteza và Amirreza chơi một trò chơi. Trước tiên mỗi người độc lập gieo một con xúc xắc $100$ lần liên tiếp để tạo ra một số có $100$ chữ số thuộc $\{1, 2, 3, 4, 5, 6\}$ (không nhìn thấy số của người kia). Sau đó, hai người đồng thời chọn một vị trí chữ số trong dãy của người kia. Nếu cả hai chữ số được chọn đều bằng $6$ thì cả hai cùng thắng, ngược lại thua. Có tồn tại chiến thuật giúp xác suất thắng lớn hơn $\frac{1}{36}$ hay không?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Mỗi người chọn đúng vị trí xuất hiện số $6$ <em>đầu tiên</em> trong dãy của chính mình (chọn $100$ nếu không có số $6$).</p>
+                <p>Xác suất cả hai cùng chọn vị trí $k$ và đều ra $6$ là $\left[\left(\frac{5}{6}\right)^{k - 1}\cdot\frac{1}{6}\right]^2$. Lấy tổng từ $k = 1$ đến $100$ được $\frac{1}{36} + \sum_{k=2}^{100} \left(\frac{5}{6}\right)^{2(k-1)}\frac{1}{36} &gt; \frac{1}{36}$. Đáp số: <b>Có</b>.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 — Intersecting Chords</h3>
+        <p>Trên một đường tròn cho $1399$ điểm và một số dây cung nối giữa chúng.</p>
+        <p>a) Ở mỗi bước, ta chọn hai dây cung $RS, PQ$ cắt nhau tại một điểm nằm trong đường tròn, xóa đúng một trong hai dây đó, rồi vẽ thêm các dây $PS, PR, QS, QR$ (nếu chưa có). Gọi $s$ là số dây cung nhỏ nhất đạt được sau một số bước. Tìm giá trị lớn nhất có thể của $s$.</p>
+        <p>b) Tương tự câu a), nhưng ở mỗi bước ta xóa <em>cả hai</em> dây $RS$ và $PQ$ rồi vẽ thêm $PS, PR, QS, QR$. Tìm giá trị lớn nhất có thể của $s$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Với $n$ điểm, đáp số là $2n - 3$ (với $n = 1399$ là $2795$). Dựng một phép tam giác hóa đa giác lồi $n$ đỉnh để đạt $2n - 3$ dây không cắt nhau. Ngược lại, dùng quy nạp theo $n$: chọn một đường chéo $PQ$ và thao tác khử mọi dây cắt $PQ$, sau đó áp dụng giả thiết quy nạp cho hai phía của $PQ$.</p>
+                <p><b>b)</b> Đáp số vẫn là $2n - 3 = 2795$. Dùng bổ đề quy nạp: khi $n \ge 4$ và không có hai dây nào cắt nhau, luôn tồn tại hai đỉnh không kề nhau mà không có đường chéo nào xuất phát từ chúng. Áp dụng quy nạp bỏ từng đỉnh phù hợp để khử toàn bộ giao điểm.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 — Common Friend</h3>
+        <p>Trong một bữa tiệc có $99$ khách mời, mỗi người có ít nhất $81$ và nhiều nhất $90$ người bạn. Chứng minh rằng tồn tại một nhóm $10$ người có cùng số lượng bạn bè và tất cả đều có chung một người bạn.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Không thể mọi đỉnh đều bậc $81$ (tổng bậc lẻ). Phản chứng không tồn tại nhóm thỏa mãn: lấy đỉnh $v$ có bậc $&gt; 81$; trong $N(v)$ mỗi bậc $k \in \{81, \dots, 89\}$ có tối đa $9$ đỉnh nên tồn tại $w \in N(v)$ bậc $90$.</p>
+                <p>Xét $N(w)$ ($90$ đỉnh): suy ra mỗi bậc $81, \dots, 90$ phải có đúng $9$ đỉnh, dẫn tới có ít nhất $10$ đỉnh bậc $90$. Chọn $10$ đỉnh đó: mỗi đỉnh không kề với $9$ đỉnh khác nên còn ít nhất $99 - 10 \cdot 9 = 9 &gt; 1$ đỉnh kề với cả $10$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 — Way to Success</h3>
+        <p>Trên trục số vô hạn các số nguyên không âm, điểm $0$ là thất bại; tại mỗi điểm nguyên dương có một đèn giao thông đổi màu theo chu trình: <em>xanh → vàng → đỏ → xanh</em>. Ban đầu Abol ở điểm $1$. Ở mỗi bước, nếu đèn ở vị trí hiện tại màu xanh hoặc vàng thì Abol đi sang phải $1$ đơn vị; nếu đèn màu đỏ thì Abol đi sang trái $1$ đơn vị; ngay sau đó đèn tại vị trí cũ chuyển sang màu kế tiếp trong chu trình. Riêng tại điểm $1$, lần đầu gặp đèn đỏ Abol đứng yên (nhưng đèn vẫn đổi màu), lần thứ hai gặp đèn đỏ tại điểm $1$ thì Abol bỏ cuộc. Chứng minh rằng Abol sẽ đến được mọi điểm nguyên dương trên trục số.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Phản chứng tồn tại điểm không đến được, gọi $S$ là số nguyên dương lớn nhất mà Abol đã đi qua ít nhất hai lần và quay lùi lại (rẽ trái).</p>
+                <p>Giữa hai lần quay lùi tại $S$, Abol phải đi sang phải ít nhất $2$ lần (do chu trình xanh → vàng → đỏ), tức đã tới $S + 1$ và quay lùi về $S$ ít nhất $2$ lần — mâu thuẫn với tính lớn nhất của $S$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6 — Triangular Grid</h3>
+        <p>Cho một lưới tam giác đều cạnh đơn vị. Giả sử $P$ là một đa giác đơn có chu vi $1399$ gồm các cạnh nằm trên đường lưới. Chứng minh rằng $P$ có ít nhất một góc $120^\circ$ hoặc $240^\circ$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tô màu các đỉnh lưới bằng $3$ màu đỏ, xanh lá, xanh dương sao cho mỗi tam giác đơn vị đủ cả $3$ màu. Giả sử phản chứng $P$ không có góc $120^\circ$ hay $240^\circ$ (tức chỉ có góc $60^\circ, 180^\circ, 300^\circ$).</p>
+                <p>Đi dọc theo biên đa giác, hai đỉnh liên tiếp khác màu và hai đỉnh cách nhau $2$ bước cũng khác màu, nên màu các đỉnh lặp tuần hoàn chu kỳ $3$. Do đó chu vi của $P$ chia hết cho $3$, mâu thuẫn với $1399 \not\equiv 0 \pmod 3$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7 — Red Coin</h3>
+        <p>Seyed có $998$ đồng xu trắng, $1$ đồng xu đỏ (đỏ cả hai mặt) và $1$ đồng xu đặc biệt (một mặt đỏ, một mặt trắng). Không nhìn thấy màu các đồng xu, anh có một máy quét: đặt một tập con các đồng xu lên mặt kính máy quét (mỗi xu chọn một mặt chạm kính), máy cho biết toàn bộ các mặt chạm kính có đều là màu trắng hay không. Chứng minh rằng Seyed có thể tìm ra đồng xu đỏ sau không quá $17$ lần quét.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chứng minh bằng quy nạp mệnh đề tổng quát: có thể tìm đồng xu đỏ trong nhóm không quá $F_n$ đồng xu (chứa $1$ xu đỏ và tối đa $1$ xu đặc biệt) bằng không quá $n$ lần quét (với $F_1 = 1, F_2 = 2, F_{17} = 1597 \ge 1000$).</p>
+                <p>Chia thành hai nhóm $A$ (tối đa $F_{n - 1}$) và $B$ (tối đa $F_{n - 2}$) rồi quét nhóm $B$. Nếu toàn trắng thì xu đỏ ở $A$ (còn $n - 1$ lượt). Nếu có đỏ thì lật toàn bộ nhóm $B$ quét lại: nếu lại có đỏ thì xu đỏ ở $B$ (còn $n - 2$ lượt); nếu toàn trắng thì xu đặc biệt nằm ở $B$, vậy $A$ chỉ còn $1$ xu đỏ và toàn xu trắng — tìm bằng chia đôi trong $\lceil \log_2 F_{n - 1} \rceil \le n - 3$ lượt.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

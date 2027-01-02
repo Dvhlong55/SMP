@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Tổng Quan Đề Thi ICO (Iranian Combinatorics Olympiad)</title>
+
+    <meta name="post-id" content="DeThiICO">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tổng quan hệ thống đề thi và gợi ý giải Kỳ thi Olympic Tổ hợp Iran (ICO - Iranian Combinatorics Olympiad) các năm 2020, 2021, 2022 và 2025.">
+    <meta property="og:title" content="SMP — Tổng Quan Đề Thi ICO">
+    <meta property="og:description" content="Tuyển tập đề thi và gợi ý giải Iranian Combinatorics Olympiad (ICO) qua các năm.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/ico/de-thi-ico.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <style>
+        .igo-toc-section {
+            margin: 36px 0 48px 0;
+        }
+        .igo-toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px 48px;
+        }
+        .igo-toc-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .igo-toc-year-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--exam-bold-color, #111);
+            margin: 0 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-light, rgba(0,0,0,0.08));
+            font-weight: 700;
+        }
+        body.dark-mode .igo-toc-year-name {
+            border-bottom-color: rgba(255,255,255,0.12);
+        }
+        .igo-toc-items {
+            display: flex;
+            flex-direction: column;
+        }
+        .igo-toc-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 8px 0;
+            text-decoration: none !important;
+            color: var(--exam-text-color, #333);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .igo-toc-row:hover .igo-toc-num,
+        .igo-toc-row:hover .igo-toc-title {
+            color: var(--accent-cyan, #0284c7) !important;
+        }
+        .igo-toc-row.is-soon {
+            opacity: 0.6;
+            cursor: default;
+            pointer-events: none;
+        }
+        .igo-toc-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted, #888);
+            width: 24px;
+            flex-shrink: 0;
+        }
+        .igo-toc-title {
+            font-size: 0.96rem;
+            color: var(--exam-bold-color, #111);
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+        .igo-toc-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--border-light, #cbd5e1);
+            margin: 0 6px;
+            min-width: 20px;
+            position: relative;
+            top: -4px;
+        }
+        body.dark-mode .igo-toc-dots {
+            border-bottom-color: rgba(255,255,255,0.15);
+        }
+        .igo-toc-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted, #888);
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Tổng Quan Đề Thi ICO</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Iranian Combinatorics Olympiad · Kỳ Thi Olympic Tổ Hợp Iran</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Cập nhật lần cuối: 2026</h2>
+        </div>
+
+        <h2 class="smp-section-title">Giới Thiệu Kỳ Thi &amp; Cấu Trúc Đề Thi</h2>
+        <p>Olympic Tổ hợp Iran (ICO - Iranian Combinatorics Olympiad) là kỳ thi tổ hợp quốc tế được tổ chức thường niên từ năm 2020 với các bài toán tự luận và trả lời ngắn mang tính sáng tạo cao, đề cao tư duy rời rạc, đồ thị, trò chơi và bất biến.</p>
+        <p>Kỳ thi chia thành nhiều cấp độ gồm Junior (Elementary), Intermediate, Advanced và Open (Free). Năm 2023 kỳ thi tạm ngưng tổ chức trước khi trở lại vào năm 2024.</p>
+
+        <div class="igo-toc-section">
+            <h2 class="smp-section-title">Đề thi các năm</h2>
+            <div class="igo-toc-grid">
+                <div class="igo-toc-col">
+                    <div class="igo-toc-year-name">5th ICO · Năm 2025</div>
+                    <div class="igo-toc-items">
+                        <a href="/posts/math/ico/ico-2025.html#advanced" class="igo-toc-row">
+                            <span class="igo-toc-num">01</span>
+                            <span class="igo-toc-title">Advanced &amp; Open</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">13 bài</span>
+                        </a>
+                        <a href="/posts/math/ico/ico-2025.html#intermediate" class="igo-toc-row">
+                            <span class="igo-toc-num">02</span>
+                            <span class="igo-toc-title">Intermediate</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">Đề chọn lọc</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="igo-toc-col">
+                    <div class="igo-toc-year-name">3rd ICO · Năm 2022</div>
+                    <div class="igo-toc-items">
+                        <a href="/posts/math/ico/ico-2022.html" class="igo-toc-row">
+                            <span class="igo-toc-num">01</span>
+                            <span class="igo-toc-title">Advanced &amp; Free</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">7 bài</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="igo-toc-col">
+                    <div class="igo-toc-year-name">2nd ICO · Năm 2021</div>
+                    <div class="igo-toc-items">
+                        <a href="/posts/math/ico/ico-2021.html#second-round" class="igo-toc-row">
+                            <span class="igo-toc-num">01</span>
+                            <span class="igo-toc-title">Vòng 2 (Second Round)</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">7 bài</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="igo-toc-col">
+                    <div class="igo-toc-year-name">1st ICO · Năm 2020</div>
+                    <div class="igo-toc-items">
+                        <a href="/posts/math/ico/ico-2020.html#main-exam" class="igo-toc-row">
+                            <span class="igo-toc-num">01</span>
+                            <span class="igo-toc-title">Đề chính thức (Main Exam)</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">7 bài</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="igo-toc-col">
+                    <div class="igo-toc-year-name">Các năm khác (Đang bổ sung)</div>
+                    <div class="igo-toc-items">
+                        <span class="igo-toc-row is-soon">
+                            <span class="igo-toc-num">—</span>
+                            <span class="igo-toc-title">2024 &amp; 2026</span>
+                            <span class="igo-toc-dots" aria-hidden="true"></span>
+                            <span class="igo-toc-status">Đang cập nhật</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

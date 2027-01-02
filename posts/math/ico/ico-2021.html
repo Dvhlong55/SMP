@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 2nd Iranian Combinatorics Olympiad (ICO 2021)</title>
+
+    <meta name="post-id" content="ICO2021">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi Vòng 2 (Second Round) và gợi ý giải Kỳ thi Olympic Tổ hợp Iran lần thứ hai — 2nd ICO 2021 (7 bài toán).">
+    <meta property="og:title" content="SMP — 2nd ICO 2021">
+    <meta property="og:description" content="7 bài toán tự luận Vòng 2 kèm gợi ý giải từ kỳ thi Iranian Combinatorics Olympiad lần thứ hai (2021).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/ico/ico-2021.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>2nd ICO 2021</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Iranian Combinatorics Olympiad · Second Round</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 29–30/07/2021</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/ico/de-thi-ico.html" class="igo-nav-link">← Tổng quan ICO</a>
+        </div>
+
+        <h2 id="second-round" class="igo-level-heading">Second Round (7 bài)</h2>
+
+        <h3>Bài 1</h3>
+        <p>Trong hồ có $23$ hòn đá xếp thành vòng tròn. Có $22$ con ếch đánh số $1, 2, \dots, 22$ đứng ban đầu tùy ý trên các hòn đá (nhiều con có thể chung một hòn đá). Mỗi phút, tất cả các con ếch đồng thời nhảy: con số $i$ nhảy tiến $i$ hòn đá theo chiều kim đồng hồ. Chứng minh rằng tại một thời điểm nào đó, có ít nhất $6$ hòn đá trống.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét $23$ thời điểm đầu tiên. Do $23$ nguyên tố, mỗi cặp hai con ếch gặp nhau (cùng hòn đá) đúng $1$ lần trong $23$ thời điểm đó, nên tổng số lần va chạm là $\binom{22}{2} = 231$. Theo Dirichlet, tồn tại một phút có ít nhất $\lceil 231/23 \rceil = 11$ cặp va chạm.</p>
+                <p>Nếu tại phút đó có ít nhất $18$ hòn đá có ếch, chọn mỗi hòn $1$ con làm "đội trưởng" thì chỉ còn tối đa $4$ con phụ; số va chạm tối đa là $4 + \binom{4}{2} = 10 &lt; 11$, mâu thuẫn.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2</h3>
+        <p>Một chiếc xe tải được xem là mảnh kích thước $1 \times (k + 1)$. Bãi đỗ xe là bảng $(2k + 1) \times (2k + 1)$ có sẵn $t$ xe tải đỗ ngang hoặc dọc (xe dọc chỉ tiến lùi trong cột của nó, xe ngang chỉ tiến lùi trong hàng của nó). Một xe tải mới muốn đi vào bãi từ một cạnh biên.</p>
+        <p>1. Với $3k + 1 &lt; t &lt; 4k$, chứng minh rằng có thể dịch chuyển các xe hiện có để xe mới vào được bãi.</p>
+        <p>2. Chứng minh rằng điều trên không nhất thiết đúng khi $t = 3k + 1$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $O$ là ô chính giữa bảng. Trước hết chứng minh rằng nếu có một xe chứa ô $O$ thì tổng số xe trong bãi tối đa chỉ là $3k + 1$ (điều này giải quyết luôn ý 2 bằng cách xếp $3k + 1$ xe khóa chặt ô $O$).</p>
+                <p>Với $3k + 1 &lt; t &lt; 4k$, không xe nào chứa $O$. Chia các xe thành $4$ nhóm $U, D, L, R$ (ngang trên $O$, ngang dưới $O$, dọc trái $O$, dọc phải $O$), đẩy gọn từng nhóm sát nhau theo vòng quanh $O$; do $t &lt; 4k$ nên luôn còn khe trống để xe mới đi vào.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3</h3>
+        <p>Trên mỗi đỉnh của một hình lập phương đơn vị có một con kiến. Tại thời điểm $0$, các con kiến bắt đầu bò dọc theo các cạnh với vận tốc $1$ đơn vị/phút. Mỗi khi đến một đỉnh, con kiến luân phiên rẽ phải và rẽ trái (lần đầu tiên chọn hướng tùy ý). Nếu hai hoặc nhiều con kiến gặp nhau ở bất kỳ đâu trên hình lập phương thì chúng đều chết. Biết rằng có một con kiến còn sống sau $3$ phút, chứng minh rằng tồn tại một con kiến không bao giờ chết.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Quỹ đạo của một con kiến khi luân phiên rẽ trái/phải trên hình lập phương là một chu trình lục giác $6$ cạnh đối xứng qua tâm hình lập phương.</p>
+                <p>Do đó, nếu con kiến đó gặp một con kiến khác sau $3$ phút kể từ một thời điểm nào đó (tức đi đúng nửa vòng lục giác), thì chúng đã ở hai đỉnh đối xứng — hay kiểm tra chính xác hơn: nếu hai con gặp nhau ở thời điểm $t + 3$ thì ở thời điểm $t$ chúng cũng đã gặp nhau (từ hai phía đối xứng tâm), nên con kiến còn sống sau $3$ phút sẽ sống mãi mãi.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4</h3>
+        <p><em>Chỉ số đường đi</em> (path number) của một đồ thị là số lượng nhỏ nhất các đường đi rời nhau về đỉnh phủ toàn bộ tập đỉnh của đồ thị. Cho một đồ thị liên thông có tập độc lập lớn nhất kích thước $k &gt; 1$. Tìm giá trị lớn nhất có thể của chỉ số đường đi theo $k$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đáp số là $k - 1$. Ví dụ đạt dấu bằng: đồ thị hình sao $K_{1, k}$ có $\alpha = k$ và chỉ số đường đi là $k - 1$.</p>
+                <p>Chứng minh $\le k - 1$: lấy phân hoạch tối tiểu thành $t$ đường đi. Chọn mỗi đường $1$ đầu mút tạo thành tập độc lập nên $t \le k$. Nếu $t = k$, hai đầu mút của mỗi đường đi độ dài $\ge 1$ phải kề nhau (tức mỗi đường khép thành chu trình hoặc $1$ đỉnh). Vì đồ thị liên thông nên có cạnh nối giữa hai đường $P_1, P_2$, cho phép gộp chúng thành $1$ đường đi duy nhất — mâu thuẫn tính tối tiểu của $t$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5</h3>
+        <p>Một mảnh <em>polyomino</em> $T$ được đặt trên lưới vuông vô hạn (được phép xoay nhưng không được lật). Ta gọi $T$ là mảnh <em>đặc biệt</em> nếu tồn tại một cách điền hoán vị của các số nguyên dương lên toàn bộ lưới sao cho mỗi số là số lớn nhất bên trong mảnh $T$ ở không quá $1$ cách đặt mảnh $T$.</p>
+        <p>1. Chứng minh rằng mọi hình vuông là mảnh đặc biệt.</p>
+        <p>2. Chứng minh rằng mọi hình chữ nhật không vuông đều không phải mảnh đặc biệt.</p>
+        <p>3. Chứng minh rằng mảnh $T$ đặc biệt khi và chỉ khi nó bất biến qua phép quay $90^\circ$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>1 &amp; 3 (chiều đủ):</b> Điền các số nguyên dương tăng dần theo một đường xoắn ốc từ tâm ra ngoài. Khi $T$ bất biến qua phép quay $90^\circ$, dựa vào $4$ góc phần tư của đường xoắn ốc, mỗi ô $c$ chỉ có thể là ô cực đại của tối đa $1$ bản sao của $T$.</p>
+                <p><b>2 &amp; 3 (chiều cần):</b> Nếu $T$ không bất biến qua phép quay $90^\circ$, trong một hình vuông lớn $N \times N$ số cách đặt $T$ có dạng $cN^2 + O(N)$ với $c \ge 2$ (còn $N^2$ ô), nên với $N$ đủ lớn chắc chắn có ô là cực đại ở ít nhất $2$ cách đặt $T$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6</h3>
+        <p>Cho đa giác lồi $P$ và một phép tam giác hóa của $P$ bằng các đường chéo không cắt nhau. Khi bỏ một tam giác $T$ ra khỏi $P$, phần còn lại gồm $0, 1, 2$ hoặc $3$ đa giác nhỏ hơn (gọi là <em>hệ quả</em> của $T$). Phép tam giác hóa được gọi là <em>đẹp</em> nếu với mọi tam giác $T$, trong hệ quả của $T$ có đúng $1$ đa giác có số đỉnh lẻ. Chứng minh rằng phép tam giác hóa đẹp khi và chỉ khi ta có thể xóa một số đường chéo của nó để mọi miền còn lại đều là tứ giác.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>Chiều cần:</b> Nếu một tam giác $T$ có ít nhất $2$ đa giác lẻ trong hệ quả, thì khi ghép cặp tạo tứ giác, $T$ buộc phải ghép với ít nhất $1$ tam giác ở mỗi miền lẻ — mâu thuẫn.</p>
+                <p><b>Chiều đủ:</b> Với mỗi tam giác $T$, xác định duy nhất tam giác $f(T)$ kề với $T$ nằm trong miền có số đỉnh lẻ của hệ quả $T$. Nhận xét $f(f(T)) = T$ (vì $T$ cũng nằm trong miền lẻ của $f(T)$), do đó $f$ chia tập tam giác thành các cặp kề nhau rời nhau; xóa cạnh chung của mỗi cặp ta thu được phân hoạch thành các tứ giác.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7</h3>
+        <p>Trong một nhóm $2021$ người có $1400$ kẻ phá hoại. Sherlock muốn tìm ra ít nhất một kẻ phá hoại. Có các nhiệm vụ mà mỗi nhiệm vụ cần đúng $3$ người tham gia; nhiệm vụ thất bại nếu có ít nhất một kẻ phá hoại trong $3$ người đó. Mỗi lượt, Sherlock chọn $3$ người đi làm nhiệm vụ và biết kết quả thành công hay thất bại. Tìm số lượt ít nhất để Sherlock chắc chắn tìm được một kẻ phá hoại.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đáp số là $2346$. Chọn một người $u$; chia $2020$ người còn lại thành $456$ nhóm $3$ người và $163$ nhóm $4$ người. Lần lượt cử $u$ cùng từng cặp trong mỗi nhóm đi làm nhiệm vụ (tối đa $456\cdot 3 + 163\cdot 6 = 2346$ lượt). Nếu tất cả thất bại thì $u$ chắc chắn là kẻ phá hoại (nếu không sẽ có ít nhất $456\cdot 2 + 163\cdot 3 = 1401$ kẻ phá hoại, vô lý).</p>
+                <p>Chứng minh $\ge 2346$: nếu chỉ có $\le 2345$ lượt và mọi lượt đều thất bại, ta dựng đồ thị $2020$ đỉnh (trừ $u$) và $2345$ cạnh (mỗi lượt lấy $1$ cặp khác $u$); dùng thuật toán tham lam chọn đỉnh bậc lớn nhất chứng minh đồ thị luôn có phủ đỉnh kích thước $\le 1400$, nên không thể kết luận $u$ là kẻ phá hoại.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

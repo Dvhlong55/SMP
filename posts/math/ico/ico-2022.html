@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 3rd Iranian Combinatorics Olympiad (ICO 2022)</title>
+
+    <meta name="post-id" content="ICO2022">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi bảng Advanced & Free và gợi ý giải Kỳ thi Olympic Tổ hợp Iran lần thứ ba — 3rd ICO 2022 (7 bài toán).">
+    <meta property="og:title" content="SMP — 3rd ICO 2022">
+    <meta property="og:description" content="7 bài toán tự luận kèm gợi ý giải từ kỳ thi Iranian Combinatorics Olympiad lần thứ ba (2022).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/ico/ico-2022.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>3rd ICO 2022</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Iranian Combinatorics Olympiad · Advanced &amp; Free</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Tháng 9/2022</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/ico/de-thi-ico.html" class="igo-nav-link">← Tổng quan ICO</a>
+        </div>
+
+        <h3>Bài 1</h3>
+        <p>Mỗi phần tử của tập $X = \{1, 2, \dots, 6561\}$ được tô màu xanh hoặc đỏ. Chứng minh rằng tồn tại một tập con đơn sắc $A \subset X$ có đúng $9$ phần tử sao cho không có hai tập con phân biệt nào của $A$ có tổng các phần tử bằng nhau.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Lấy $A$ (xanh) và $B$ (đỏ) là hai tập thỏa mãn có lực lượng lớn nhất; giả sử $|A| = r \le 8, |B| = s \le 8$. Khi đó mọi $x \in X$ đều viết được dưới dạng hiệu tổng hai tập con rời nhau của $A$ hoặc của $B$ (nếu không ta thêm được $x$ vào tập cùng màu).</p>
+                <p>Số giá trị dương biểu diễn được từ $A$ tối đa là $\frac{3^r - 1}{2}$. Vì vậy $\frac{3^r - 1}{2} + \frac{3^s - 1}{2} \ge 6561$, mâu thuẫn do $r, s \le 8 \implies \frac{3^8 - 1}{2} + \frac{3^8 - 1}{2} = 6560 &lt; 6561$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2</h3>
+        <p>Các ô của bảng $7 \times 7$ được tô đen trắng (sao cho có $21$ ô đen và mỗi cặp hai hàng bất kỳ cũng như mỗi cặp hai cột bất kỳ có đúng $1$ ô đen chung). Hai ô đen thuộc cùng một <em>mảng</em> nếu đi được từ ô này sang ô kia qua các ô đen kề cạnh. Mỗi bước, Fiona được phép đổi chỗ hai hàng hoặc hai cột bất kỳ. Chứng minh rằng sau hữu hạn bước tùy ý, các ô đen luôn tạo thành đúng $9$ mảng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tính chất "hai hàng bất kỳ có đúng $1$ ô đen chung" (và tương tự với hai cột) được bảo toàn qua mọi phép đổi chỗ hàng/cột.</p>
+                <p>Dựng đồ thị $G$ với $21$ đỉnh (ô đen) và cạnh nối hai ô đen kề cạnh. Có $6$ cặp hàng kề nhau (mỗi cặp $1$ cạnh dọc) và $6$ cặp cột kề nhau (mỗi cặp $1$ cạnh ngang), nên $|E| = 12$. Vì giữa hai hàng/cột kề chỉ có đúng $1$ cạnh nên $G$ không chứa chu trình (rừng). Số thành phần liên thông là $21 - 12 = 9$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3</h3>
+        <p>Vahid và Omid chơi một trò chơi với ba đống que diêm ban đầu gồm $2021, 2022$ và $2023$ que. Mỗi lượt, người chơi chọn một đống và bớt đi một số dương que diêm sao cho số que trong ba đống còn lại vẫn lập thành một cấp số cộng. Ai không đi được nước hợp lệ sẽ thua. Xác định người có chiến thuật thắng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chứng minh bằng quy nạp rằng trạng thái $(2k, 2k + 1, 2k + 2)$ là trạng thái <em>thua</em> đối với người sắp đi: khi $k = 0$ rõ ràng thua; khi $k \ge 1$, người đi trước chỉ có thể đưa về $(2k - 1, 2k, 2k + 1)$ hoặc $(2k - 2, 2k, 2k + 2)$, và ở cả hai trường hợp người đi sau đều đưa được về $(2k - 2, 2k - 1, 2k)$.</p>
+                <p>Từ $(2021, 2022, 2023)$, người đi trước bớt $3$ que từ đống $2023$ để đưa về trạng thái thua $(2020, 2021, 2022)$. Đáp số: <b>người đi trước</b>.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4</h3>
+        <p>Với bộ $n$ số nguyên dương $A = (a_1, \dots, a_n)$, ký hiệu $S(A, k)$ là đa tập gồm tất cả các tổng của $k$ phần tử liên tiếp của $A$. Cho hai bộ $A, B$ thỏa mãn $S(A, k) = S(B, k)$ với mọi $1 \le k \le n$. Hỏi có thể kết luận $A$ và $B$ bằng nhau hoặc là bản đảo ngược của nhau hay không?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đáp số: <b>Không</b>. Chọn $r, s \ge 2$, các số nguyên dương $d_1, \dots, d_r$ và $t_1, \dots, t_s$ phân biệt sao cho mọi $t_i &gt; D = d_1 + \cdots + d_r$. Đặt $A = (d_1, \dots, d_r, t_1 - D, d_1, \dots, d_r, t_2 - D, \dots, t_s - D, d_1, \dots, d_r)$ và $B$ tương tự nhưng đảo ngược thứ tự các số $t_1, \dots, t_s$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5</h3>
+        <p>Trên một hình vuông cạnh $n &gt; 100$ đánh dấu hữu hạn điểm, mỗi điểm mang một trọng số dương nhỏ hơn $n^2$. Biết rằng với mỗi điểm có trọng số $a$, tổng trọng số của tất cả các điểm nằm trong hình tròn tâm tại điểm đó, bán kính $\sqrt{a}$, không vượt quá $6a$. Chứng minh rằng tổng trọng số của tất cả các điểm nhỏ hơn $36n^2$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Dùng thuật toán tham lam: mỗi bước chọn điểm chưa bị phủ có trọng số $a_i$ lớn nhất và vẽ hình tròn bán kính $\sqrt{a_i}$ quanh nó. Tổng trọng số mọi điểm $\le 6\sum a_i$.</p>
+                <p>Nếu co bán kính các hình tròn lại còn $\frac{\sqrt{a_i}}{2}$ thì chúng đôi một rời nhau (vì khoảng cách giữa hai tâm luôn $&gt; \max\{\sqrt{a_i}, \sqrt{a_j}\}$). Mỗi hình tròn co lại có ít nhất $\frac{1}{4}$ diện tích nằm trong hình vuông $n \times n$, suy ra $\frac{1}{4}\sum \pi \frac{a_i}{4} \le n^2 \implies \sum a_i \le \frac{16n^2}{\pi} &lt; 6n^2 \implies 6\sum a_i &lt; 36n^2$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6</h3>
+        <p>Một cách gán nhãn các cạnh của đồ thị $G$ bởi các số trong $\{-1, 0, +1\}$ được gọi là <em>đẹp</em> nếu với mọi cạnh $e$, tổng nhãn của tất cả các cạnh có chung ít nhất một đầu mút với $e$ (kể cả $e$) luôn dương. Gọi $f(G)$ là tổng nhỏ nhất có thể của các nhãn trong một cách gán nhãn đẹp. Tìm $f(K_{2022, 2022})$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đáp số: $2022$. Xây dựng: chọn một cặp ghép hoàn hảo gán nhãn $+1$, các cạnh còn lại gán $0$.</p>
+                <p>Chứng minh $\ge 2022$: gọi $p(v)$ là tổng nhãn các cạnh kề $v$. Nếu mọi $p(v) \ge 1$ thì tổng nhãn $\ge \frac{4044}{2} = 2022$. Nếu tồn tại đỉnh $v$ có $p(v) \le 0$, lấy tổng điều kiện $p(u_i) + p(v) + l(vu_i) \ge 1$ trên $2022$ đỉnh $u_i$ kề $v$, thu được $\sum p(u_i) + 2023p(v) \ge 2022 \implies \sum p(u_i) \ge 2022$ (mà $\sum p(u_i)$ chính bằng tổng toàn bộ các nhãn).</p>
+            </div>
+        </details>
+
+        <h3>Bài 7</h3>
+        <p>Cho bảng $1 \times 2n$ ban đầu toàn bộ là ô trắng. Mỗi bước, ta được phép chọn hai ô liên tiếp <em>cùng màu</em> và đảo màu cả hai ô đó (trắng thành đen hoặc đen thành trắng). Hỏi có bao nhiêu cách tô màu khác nhau có thể đạt được sau một số hữu hạn bước?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đáp số: $\sum_{i=0}^{n} \binom{n}{i}^2 = \binom{2n}{n}$. Chứng minh một trạng thái đạt được khi và chỉ khi số ô đen ở vị trí lẻ bằng số ô đen ở vị trí chẵn.</p>
+                <p>Mỗi thao tác làm số ô đen lẻ và chẵn cùng tăng $1$ hoặc cùng giảm $1$ (bất biến hiệu). Chiều đảo dùng quy nạp theo số ô đen: chọn cặp ô đen $(i, j)$ khác tính chẵn lẻ gần nhau nhất (ở giữa toàn trắng), đảo liên tiếp các cặp từ $i$ đến $j$ rồi đảo ngược phần ở giữa để thu về trạng thái ít hơn $2$ ô đen.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>
