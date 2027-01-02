@@ -7010,14 +7010,6 @@ export default function SmpStudio() {
           </div>
           <div className="studio-set-sep" />
           <div className="studio-set-row">
-            <span>Zoom</span>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.max(0.25, Number((c.zoom - 0.15).toFixed(2))) }))}>−</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera(getCenteredCamera(doc.pageMode, 1))}>{Math.round(camera.zoom * 100)}%</button>
-              <button type="button" className="studio-btn" style={{ height: 24, padding: '0 7px' }} onClick={() => setCamera((c) => clampCamera({ ...c, zoom: Math.min(5, Number((c.zoom + 0.15).toFixed(2))) }))}>+</button>
-            </div>
-          </div>
-          <div className="studio-set-row">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
               <Icon d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z" size={14} />
               Khóa Zoom
@@ -7053,22 +7045,6 @@ export default function SmpStudio() {
           </div>
           <div className="studio-set-row">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-              <Icon d="M3 5h18v14H3zM12 5v14" size={14} />
-              Xem song song
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={splitView}
-              className={`mac-switch ${splitView ? 'on' : ''}`}
-              onClick={() => {
-                setSplitView((v) => !v);
-                window.setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
-              }}
-            />
-          </div>
-          <div className="studio-set-row">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
               <Icon d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6" size={14} />
               Hiện gợi ý giả thiết
             </span>
@@ -7081,12 +7057,15 @@ export default function SmpStudio() {
             />
           </div>
           <div className="studio-set-row">
-            <span>Hình sạch (ẩn đường phụ)</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M3 12h4M10 12h4M17 12h4" size={14} />
+              Đường nét đứt
+            </span>
             <button
               type="button"
               role="switch"
-              aria-checked={cleanProofMode}
-              className={`mac-switch ${cleanProofMode ? 'on' : ''}`}
+              aria-checked={!cleanProofMode}
+              className={`mac-switch ${!cleanProofMode ? 'on' : ''}`}
               onClick={() => setCleanProofMode((v) => !v)}
             />
           </div>

@@ -4248,3 +4248,19 @@ body.dark-mode {
     bottom: max(14px, calc(10px + env(safe-area-inset-bottom)));
   }
 }
+
+/* Glossy Liquid Glass for Settings, Export, and Page Overview popovers */
+.studio-settings-popover {
+  background: var(--studio-surface, rgba(255, 255, 255, 0.68)) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--studio-specular, rgba(255, 255, 255, 0.6)) !important;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.68) !important;
+  border-radius: 16px !important;
+}
+html.dark-mode .studio-settings-popover,
+body.dark-mode .studio-settings-popover {
+  background: var(--studio-surface, rgba(20, 28, 40, 0.72)) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
