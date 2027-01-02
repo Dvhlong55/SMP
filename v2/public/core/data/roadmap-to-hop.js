@@ -47,7 +47,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý Dirichlet',
             tiles: [
                 {
-                    title: '2.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Nguyên lý lồng chim bồ câu cơ bản, tổng quát, dạng vô hạn và nguyên lý trung bình.',
                     url: '/posts/math/vmo/ly-thuyet-nguyen-ly-dirichlet.html'
                 },
@@ -64,7 +64,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý Cực hạn',
             tiles: [
                 {
-                    title: '3.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Tính sắp thứ tự tốt, phần tử cực trị và cách chọn biên trong hình học tổ hợp & rời rạc.',
                     url: '/posts/math/vmo/ly-thuyet-nguyen-ly-cuc-han.html'
                 },
@@ -81,7 +81,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Đại lượng Bất biến & Đơn biến',
             tiles: [
                 {
-                    title: '4.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Bất biến chẵn lẻ, modulo, tô màu và hàm thế năng đơn biến.',
                     url: '/posts/math/vmo/ly-thuyet-bat-bien-va-don-bien.html'
                 },
@@ -103,7 +103,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Tổng hợp các nguyên lý quan trọng',
             tiles: [
                 {
-                    title: '5.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Khung phối hợp Dirichlet, cực hạn, bất biến, đơn biến và lý thuyết tô màu.',
                     url: '/posts/math/vmo/ly-thuyet-tong-hop-nguyen-ly-to-hop.html'
                 },
@@ -123,7 +123,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Phương pháp đếm cơ bản',
             tiles: [
                 {
-                    title: '6.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Quy tắc cộng, nhân, hoán vị, chỉnh hợp, tổ hợp và nhị thức Newton.',
                     url: '/posts/math/vmo/ly-thuyet-phuong-phap-dem-co-ban.html'
                 },
@@ -140,7 +140,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý bù trừ (PIE)',
             tiles: [
                 {
-                    title: '7.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Công thức bao hàm – loại trừ, derangement và số toàn ánh.',
                     url: '/posts/math/vmo/ly-thuyet-nguyen-ly-bu-tru.html'
                 },
@@ -157,7 +157,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Bài toán chia kẹo Euler & Phân hoạch',
             tiles: [
                 {
-                    title: '8.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Phương pháp vách ngăn (Stars and Bars) với chặn dưới và chặn trên.',
                     url: '/posts/math/vmo/ly-thuyet-chia-keo-euler.html'
                 },
@@ -184,7 +184,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Hệ thức truy hồi & Đếm bằng truy hồi',
             tiles: [
                 {
-                    title: '9.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Thiết lập hệ thức truy hồi, hệ truy hồi liên kết và phương trình đặc trưng.',
                     url: '/posts/math/vmo/ly-thuyet-dem-bang-truy-hoi.html'
                 },
@@ -206,7 +206,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Phương pháp đếm bằng hai cách',
             tiles: [
                 {
-                    title: '10.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Mô hình bảng 0–1, đếm số cặp và bất đẳng thức Cauchy–Schwarz rời rạc.',
                     url: '/posts/math/vmo/ly-thuyet-dem-bang-hai-cach.html'
                 },
@@ -233,7 +233,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Hàm số & Đếm bằng song ánh',
             tiles: [
                 {
-                    title: '11.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Nguyên lý song ánh, số Catalan và đường đi lưới (Lattice paths).',
                     url: '/posts/math/vmo/ly-thuyet-dem-bang-song-anh.html'
                 },
@@ -253,7 +253,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Một số vấn đề về bảng ô vuông',
             tiles: [
                 {
-                    title: '12.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Tô màu bàn cờ, tô màu theo modulo và đa thức màu cho bài toán lát gạch.',
                     url: '/posts/math/vmo/ly-thuyet-bang-o-vuong.html'
                 },
@@ -270,7 +270,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Các bài toán trò chơi và chiến thuật',
             tiles: [
                 {
-                    title: '13.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Phân loại trạng thái thắng/thua (N/P), chiến thuật đối xứng và ghép cặp.',
                     url: '/posts/math/vmo/ly-thuyet-tro-choi-va-chien-thuat.html'
                 },
@@ -290,7 +290,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Lý thuyết đồ thị căn bản',
             tiles: [
                 {
-                    title: '14.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Bổ đề bắt tay, cấu trúc cây và đặc trưng đồ thị hai phía.',
                     url: '/posts/math/vmo/ly-thuyet-do-thi-can-ban.html'
                 },
@@ -307,7 +307,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Ứng dụng của Turán & Kỹ thuật đánh giá $V, E$',
             tiles: [
                 {
-                    title: '15.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Định lý Mantel, định lý Turán tổng quát và số Ramsey cơ bản.',
                     url: '/posts/math/vmo/ly-thuyet-turan-va-ramsey.html'
                 },
@@ -329,7 +329,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Định lý Hall và kĩ thuật ghép cặp',
             tiles: [
                 {
-                    title: '16.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Điều kiện Hall |N(S)| ≥ |S| và hệ quả trên đồ thị hai phía chính quy.',
                     url: '/posts/math/vmo/ly-thuyet-dinh-ly-hall.html'
                 },
@@ -346,7 +346,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Đồ thị phẳng & Công thức Euler',
             tiles: [
                 {
-                    title: '17.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Công thức Euler V − E + F = 2, chặn trên số cạnh và định lý Kuratowski.',
                     url: '/posts/math/vmo/ly-thuyet-do-thi-phang.html'
                 },
@@ -366,7 +366,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Ứng dụng số phức & Hàm sinh trong tổ hợp',
             tiles: [
                 {
-                    title: '18.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Hàm sinh thường (OGF) và bộ lọc căn đơn vị (Roots of Unity Filter).',
                     url: '/posts/math/vmo/ly-thuyet-ham-sinh.html'
                 },
@@ -383,7 +383,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Phương pháp xác suất chứng minh tồn tại',
             tiles: [
                 {
-                    title: '19.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Nguyên lý xác suất dương, tính tuyến tính của kỳ vọng và biến chỉ thị.',
                     url: '/posts/math/vmo/ly-thuyet-phuong-phap-xac-suat.html'
                 },
@@ -400,7 +400,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Thuật toán: Tham lam, điều chỉnh địa phương & Cực trị',
             tiles: [
                 {
-                    title: '20.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Thuật toán tham lam (greedy) và phương pháp điều chỉnh địa phương.',
                     url: '/posts/math/vmo/ly-thuyet-tham-lam-va-dieu-chinh-dia-phuong.html'
                 },
@@ -417,7 +417,7 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Tổ hợp có tính chất số học',
             tiles: [
                 {
-                    title: '21.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Định lý EGZ, đếm theo modulo, Lucas/Kummer và bổ đề Burnside.',
                     url: '/posts/math/vmo/ly-thuyet-to-hop-so-hoc.html'
                 },

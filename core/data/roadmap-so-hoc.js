@@ -43,7 +43,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Hệ thặng dư',
             tiles: [
                 {
-                    title: '2.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Hệ thặng dư đầy đủ, thu gọn, định lý Euler, Fermat nhỏ, Wilson và Định lý thặng dư Trung Hoa (CRT).',
                     url: '/posts/math/vmo/ly-thuyet-he-thang-du.html'
                 },
@@ -71,7 +71,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'LTE & số mũ đúng $v_p$',
             tiles: [
                 {
-                    title: '3.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Tính chất của $v_p(n)$, công thức Legendre, định lý Kummer và bổ đề nâng số mũ LTE.',
                     url: '/posts/math/vmo/ly-thuyet-lte-va-so-mu-dung.html'
                 },
@@ -99,7 +99,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Cấp số nguyên & căn nguyên thủy',
             tiles: [
                 {
-                    title: '4.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Định nghĩa, tính chất của $\\operatorname{ord}_m(a)$, sự tồn tại và số lượng căn nguyên thủy.',
                     url: '/posts/math/vmo/ly-thuyet-cap-va-can-nguyen-thuy.html'
                 },
@@ -127,7 +127,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Dãy số nguyên',
             tiles: [
                 {
-                    title: '5.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Dãy truy hồi tuyến tính bậc 1–2, tính tuần hoàn modulo $m$, dãy Fibonacci và Lucas.',
                     url: '/posts/math/vmo/ly-thuyet-day-so-nguyen.html'
                 },
@@ -160,7 +160,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Hàm số học',
             tiles: [
                 {
-                    title: '6.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Hàm nhân tính, tích chập Dirichlet, $\\tau(n), \\sigma(n), \\varphi(n), \\mu(n)$ và nghịch đảo Möbius.',
                     url: '/posts/math/vmo/ly-thuyet-ham-so-hoc.html'
                 },
@@ -188,7 +188,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Số đặc biệt',
             tiles: [
                 {
-                    title: '7.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Số Fermat, số Mersenne, số hoàn hảo, định lý Euclid–Euler và định lý Dirichlet.',
                     url: '/posts/math/vmo/ly-thuyet-so-dac-biet.html'
                 },
@@ -216,7 +216,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Số học nhị thức',
             tiles: [
                 {
-                    title: '8.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Đồng nhất thức cơ bản, định lý Lucas, Babbage, Wolstenholme và nội suy Lagrange.',
                     url: '/posts/math/vmo/ly-thuyet-so-hoc-nhi-thuc.html'
                 },
@@ -244,7 +244,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Thặng dư bậc hai',
             tiles: [
                 {
-                    title: '9.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Ký hiệu Legendre, tiêu chuẩn Euler, bổ đề Gauss, luật tương hỗ Gauss và ký hiệu Jacobi.',
                     url: '/posts/math/vmo/ly-thuyet-thang-du-bac-hai.html'
                 },
@@ -277,7 +277,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Phương trình nghiệm nguyên',
             tiles: [
                 {
-                    title: '10.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Phương trình tuyến tính, Pythagoras, Pell loại I–II và nguyên lý xuống thang vô hạn.',
                     url: '/posts/math/vmo/ly-thuyet-phuong-trinh-nghiem-nguyen.html'
                 },
@@ -320,7 +320,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Đa thức số học',
             tiles: [
                 {
-                    title: '11.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Tính chất $\\mathbb{Z}[x]$, định lý Lagrange, Schur, bổ đề Gauss, Eisenstein và đa thức chia đường tròn.',
                     url: '/posts/math/vmo/ly-thuyet-da-thuc-so-hoc.html'
                 },
@@ -363,7 +363,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Số học giải tích',
             tiles: [
                 {
-                    title: '12.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'Phần nguyên, Hermite, Beatty, xấp xỉ Diophantine, PNT, định đề Bertrand và tổng Abel.',
                     url: '/posts/math/vmo/ly-thuyet-so-hoc-giai-tich.html'
                 },
@@ -391,7 +391,7 @@ window.SMP_ROADMAP_SOHOC = {
             title: 'Phương trình hàm & số học',
             tiles: [
                 {
-                    title: '13.0 · Lý thuyết cơ sở',
+                    title: 'Lý thuyết cơ sở',
                     desc: 'PTH Cauchy trên $\\mathbb{Z}/\\mathbb{Z}^+$, tính đơn điệu, bảo toàn chia hết/đồng dư và lặp hàm rời rạc.',
                     url: '/posts/math/vmo/ly-thuyet-phuong-trinh-ham-so-hoc.html'
                 },
