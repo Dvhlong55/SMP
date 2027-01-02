@@ -760,7 +760,7 @@ export default function SmpStudio() {
   };
   const [modeTab, setModeTab] = useState<ModeTab>('ink');
   const [openGeoGroup, setOpenGeoGroup] = useState<string | null>(null);
-  const [tool, setTool] = useState<StudioTool>('fountain');
+  const [tool, setTool] = useState<StudioTool>('select');
   const prevToolBeforePanRef = useRef<StudioTool>('fountain');
   const dragGeoRafRef = useRef<number | null>(null);
   const dragGeoPendingRef = useRef<{ id: string; tx: number; ty: number } | null>(null);
@@ -1036,6 +1036,14 @@ export default function SmpStudio() {
   });
   const [geoPanelOpen, setGeoPanelOpen] = useState(false);
   const [quickEraserPos, setQuickEraserPos] = useState<{ x: number; y: number } | null>(null);
+  const [quickFabTool, setQuickFabTool] = useState<StudioTool>(() => {
+    try {
+      return (localStorage.getItem('smp_studio_quick_fab_tool') as StudioTool) || 'eraser';
+    } catch {
+      return 'eraser';
+    }
+  });
+  const [quickFabMenuOpen, setQuickFabMenuOpen] = useState(false);
   const quickEraserDragRef = useRef<{ startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
   const [showHiddenGeo, setShowHiddenGeo] = useState(false);
   useEffect(() => {
@@ -5281,6 +5289,21 @@ export default function SmpStudio() {
           </div>
         )}
         {(() => {
+          const QUICK_FAB_OPTIONS: { t: StudioTool; label: string; icon: string; mode?: 'ink' | 'diagram' | 'geo' | 'math' }[] = [
+            { t: 'eraser', label: 'Tẩy', icon: 'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9', mode: 'ink' },
+            { t: 'select', label: 'Bàn tay', icon: 'M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' },
+            { t: 'fountain', label: 'Bút máy', icon: 'M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586', mode: 'ink' },
+            { t: 'pencil', label: 'Bút chì', icon: 'M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z', mode: 'ink' },
+            { t: 'highlighter', label: 'Bút nhớ', icon: 'm9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4', mode: 'ink' },
+            { t: 'lasso', label: 'Chọn vùng', icon: 'M7 22a5 5 0 0 1-2-4M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1', mode: 'ink' },
+            { t: 'geo-point', label: 'Điểm', icon: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', mode: 'geo' },
+            { t: 'geo-segment', label: 'Đoạn thẳng', icon: 'M6 18L18 6M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0', mode: 'geo' },
+            { t: 'geo-line', label: 'Đường thẳng', icon: 'M2 22L22 2', mode: 'geo' },
+            { t: 'geo-circle', label: 'Đường tròn', icon: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0', mode: 'geo' },
+            { t: 'latex', label: 'LaTeX', icon: 'M4 7V4h16v3M9 20h6M12 4v16', mode: 'math' },
+          ];
+          const curFabOpt = QUICK_FAB_OPTIONS.find((o) => o.t === quickFabTool) || QUICK_FAB_OPTIONS[0];
+          const isFabActive = tool === quickFabTool;
           const geoSidebarOpen = modeTab === 'geo' && geoPanelOpen && !presentMode;
           const baseLeft = splitView ? undefined : (geoSidebarOpen ? 334 : 14);
           const posStyle: React.CSSProperties = quickEraserPos
@@ -5294,78 +5317,121 @@ export default function SmpStudio() {
                 left: splitView ? `calc(${splitRatio}% + 18px)` : baseLeft,
               };
           return (
-            <button
-              type="button"
-              className={`studio-quick-pan-btn${tool === 'eraser' ? ' is-active' : ''}`}
-              title={tool === 'eraser' ? 'Quay lại công cụ bút vừa dùng (kéo để di chuyển)' : 'Tẩy nhanh · Kéo để di chuyển'}
-              aria-label={tool === 'eraser' ? 'Quay lại công cụ bút' : 'Chuyển sang công cụ Tẩy'}
-              onPointerDown={(e) => {
-                e.stopPropagation();
-                e.currentTarget.setPointerCapture(e.pointerId);
-                const btnRect = e.currentTarget.getBoundingClientRect();
-                const parentRect = e.currentTarget.offsetParent?.getBoundingClientRect();
-                const origX = parentRect ? btnRect.left - parentRect.left : 14;
-                const origY = parentRect ? btnRect.top - parentRect.top : 100;
-                quickEraserDragRef.current = { startX: e.clientX, startY: e.clientY, origX, origY, moved: false };
-              }}
-              onPointerMove={(e) => {
-                const st = quickEraserDragRef.current;
-                if (!st) return;
-                const dx = e.clientX - st.startX;
-                const dy = e.clientY - st.startY;
-                if (!st.moved && Math.hypot(dx, dy) > 6) st.moved = true;
-                if (st.moved) {
-                  const parentRect = e.currentTarget.offsetParent?.getBoundingClientRect();
-                  const maxW = parentRect ? parentRect.width - 48 : window.innerWidth - 48;
-                  const maxH = parentRect ? parentRect.height - 48 : window.innerHeight - 48;
-                  const nx = Math.max(8, Math.min(maxW, st.origX + dx));
-                  const ny = Math.max(8, Math.min(maxH, st.origY + dy));
-                  setQuickEraserPos({ x: nx, y: ny });
-                }
-              }}
-              onPointerUp={(e) => {
-                const st = quickEraserDragRef.current;
-                quickEraserDragRef.current = null;
-                if (!st || st.moved) return;
-                if (tool === 'eraser') {
-                  setTool(prevToolBeforePanRef.current || 'fountain');
-                } else {
-                  prevToolBeforePanRef.current = tool;
-                  setTool('eraser');
-                  setGeoPendingIds([]);
-                  setDiFlyout(null);
-                  setShowDiPillars(false);
-                  setSelectedGeoIds([]);
-                  setActiveRefLineIds([]);
-                }
-              }}
-              style={{
-                position: 'absolute',
-                ...posStyle,
-                zIndex: 85,
-                width: 42,
-                height: 42,
-                borderRadius: 999,
-                border: tool === 'eraser' ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
-                background: tool === 'eraser' ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
-                color: tool === 'eraser' ? '#ffffff' : 'var(--studio-text, #0f172a)',
-                backdropFilter: 'blur(8px)',
-                WebkitBackdropFilter: 'blur(8px)',
-                boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'grab',
-                touchAction: 'none',
-                transition: quickEraserDragRef.current?.moved ? 'none' : 'left 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease',
-              }}
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
-                <path d="M22 21H7" />
-                <path d="m5 11 9 9" />
-              </svg>
-            </button>
+            <div style={{ position: 'absolute', ...posStyle, zIndex: 85, transition: quickEraserDragRef.current?.moved ? 'none' : 'left 0.22s cubic-bezier(0.22, 1, 0.36, 1)' }}>
+              {quickFabMenuOpen && (
+                <div
+                  className="studio-popover"
+                  onClick={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  style={{
+                    position: 'absolute',
+                    bottom: 50,
+                    left: 0,
+                    width: 210,
+                    padding: '8px',
+                    borderRadius: 14,
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: 4,
+                    zIndex: 95,
+                  }}
+                >
+                  {QUICK_FAB_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.t}
+                      type="button"
+                      className={`studio-geo-dd-item ${quickFabTool === opt.t ? 'active' : ''}`}
+                      style={{ justifyContent: 'flex-start', gap: 6, padding: '6px 8px', fontSize: '0.73rem', borderRadius: 8 }}
+                      onClick={() => {
+                        setQuickFabTool(opt.t);
+                        try { localStorage.setItem('smp_studio_quick_fab_tool', opt.t); } catch {}
+                        if (opt.mode) setModeTab(opt.mode);
+                        setTool(opt.t);
+                        setQuickFabMenuOpen(false);
+                        notify(`Đã gắn nút nhanh: ${opt.label}`, 'info');
+                      }}
+                    >
+                      <Icon d={opt.icon} size={13} />
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                className={`studio-quick-pan-btn${isFabActive ? ' is-active' : ''}`}
+                title={`${curFabOpt.label} nhanh · Bấm đúp để đổi công cụ · Kéo để di chuyển`}
+                aria-label={curFabOpt.label}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  setQuickFabMenuOpen((v) => !v);
+                }}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  const wrapEl = e.currentTarget.parentElement;
+                  const btnRect = wrapEl?.getBoundingClientRect();
+                  const parentRect = wrapEl?.offsetParent?.getBoundingClientRect();
+                  const origX = btnRect && parentRect ? btnRect.left - parentRect.left : 14;
+                  const origY = btnRect && parentRect ? btnRect.top - parentRect.top : 100;
+                  quickEraserDragRef.current = { startX: e.clientX, startY: e.clientY, origX, origY, moved: false };
+                }}
+                onPointerMove={(e) => {
+                  const st = quickEraserDragRef.current;
+                  if (!st) return;
+                  const dx = e.clientX - st.startX;
+                  const dy = e.clientY - st.startY;
+                  if (!st.moved && Math.hypot(dx, dy) > 6) {
+                    st.moved = true;
+                    setQuickFabMenuOpen(false);
+                  }
+                  if (st.moved) {
+                    const parentRect = e.currentTarget.parentElement?.offsetParent?.getBoundingClientRect();
+                    const maxW = parentRect ? parentRect.width - 48 : window.innerWidth - 48;
+                    const maxH = parentRect ? parentRect.height - 48 : window.innerHeight - 48;
+                    const nx = Math.max(8, Math.min(maxW, st.origX + dx));
+                    const ny = Math.max(8, Math.min(maxH, st.origY + dy));
+                    setQuickEraserPos({ x: nx, y: ny });
+                  }
+                }}
+                onPointerUp={(e) => {
+                  const st = quickEraserDragRef.current;
+                  quickEraserDragRef.current = null;
+                  if (!st || st.moved) return;
+                  if (isFabActive) {
+                    setTool(prevToolBeforePanRef.current || 'select');
+                  } else {
+                    prevToolBeforePanRef.current = tool;
+                    if (curFabOpt.mode) setModeTab(curFabOpt.mode);
+                    setTool(quickFabTool);
+                    setGeoPendingIds([]);
+                    setDiFlyout(null);
+                    setShowDiPillars(false);
+                    setSelectedGeoIds([]);
+                    setActiveRefLineIds([]);
+                  }
+                }}
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: 999,
+                  border: isFabActive ? '1px solid var(--studio-accent, #009eb3)' : '1px solid var(--studio-specular, rgba(255,255,255,0.45))',
+                  background: isFabActive ? 'var(--studio-accent, #009eb3)' : 'var(--studio-surface, rgba(255,255,255,0.72))',
+                  color: isFabActive ? '#ffffff' : 'var(--studio-text, #0f172a)',
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
+                  boxShadow: '0 6px 20px rgba(15,23,42,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'grab',
+                  touchAction: 'none',
+                  transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease',
+                }}
+              >
+                <Icon d={curFabOpt.icon} size={18} />
+              </button>
+            </div>
           );
         })()}
         {splitView && (
@@ -5986,26 +6052,6 @@ export default function SmpStudio() {
               >
                 <Icon d="M5 12h.01M12 12h.01M19 12h.01" size={18} />
               </button>
-
-              <button
-                type="button"
-                role="switch"
-                aria-checked={!(rawObj as { hidden?: boolean }).hidden}
-                className={`mac-switch ${!(rawObj as { hidden?: boolean }).hidden ? 'on' : ''}`}
-                title={(rawObj as { hidden?: boolean }).hidden ? 'Hiện đối tượng' : 'Ẩn đối tượng'}
-                style={{ marginLeft: 2, flexShrink: 0 }}
-                onClick={() => {
-                  const idSet = new Set(selectedGeoIds);
-                  commitScene((prev) => ({
-                    ...prev,
-                    geoObjects: prev.geoObjects.map((o) =>
-                      idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
-                    ),
-                  }));
-                  setSelectedGeoIds([]);
-                  setGeoBarSub(null);
-                }}
-              />
             </div>
 
             {/* Tier 2: Sub-panels (only 1 open at a time) */}
@@ -6302,7 +6348,7 @@ export default function SmpStudio() {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, fontSize: '0.76rem' }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                           <Icon d="M4 7V4h16v3M9 20h6M12 4v16" size={14} />
-                          <span>Hiện nhãn</span>
+                          <span>Nhãn</span>
                         </span>
                         <button
                           type="button"
@@ -6378,7 +6424,7 @@ export default function SmpStudio() {
                       }}
                     >
                       <Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={14} />
-                      <span>Đường tròn tâm này</span>
+                      <span>Đường tròn</span>
                     </button>
                   </>
                 )}
@@ -8733,7 +8779,7 @@ export default function SmpStudio() {
                   borderBottom: secIdx < arr.length - 1 ? '1px solid var(--studio-line, rgba(15, 23, 42, 0.1))' : 'none',
                 }}
               >
-                <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.65, marginBottom: 8, paddingLeft: 2 }}>
+                <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--studio-text, #0f172a)', opacity: 0.95, marginBottom: 8, paddingLeft: 2 }}>
                   {sec.title}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
