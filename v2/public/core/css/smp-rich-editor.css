@@ -120,20 +120,16 @@ body.parchment-mode .cm-smp-math-cmd {
 
 /* Live Visual Math Widget (khi con trỏ rời khỏi công thức) */
 .smp-math-widget {
-    display: inline;
-    vertical-align: baseline;
-    padding: 0 1px;
-    margin: 0;
-    border-radius: 3px;
+    display: inline-block;
+    vertical-align: middle;
+    padding: 1px 5px;
+    margin: 0 2px;
+    border-radius: 4px;
     cursor: text;
     transition: background-color 0.15s ease;
     max-width: 100%;
-    overflow: visible;
-}
-.smp-math-widget:not(.is-block) mjx-container {
-    display: inline !important;
-    margin: 0 !important;
-    vertical-align: baseline !important;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .smp-math-widget:hover {
@@ -390,3 +386,8 @@ body.dark-mode .smp-ve-img-btn { background: #1f2228; border-color: #323842; col
 
 /* Gọn khoảng cách dọc cho công thức khối (\\[...\\] và ...) */
 .post-content mjx-container[display="true"], .comment-content mjx-container[display="true"], .smp-math-widget.is-block mjx-container[display="true"] { margin: 0.35em 0 !important; }
+
+/* Hide redundant inline image button inside submit boxes that already have the paperclip attachment button */
+.smp-challenge-submit-box .smp-ve-img-btn {
+    display: none !important;
+}

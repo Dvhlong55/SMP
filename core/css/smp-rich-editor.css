@@ -386,3 +386,8 @@ body.dark-mode .smp-ve-img-btn { background: #1f2228; border-color: #323842; col
 
 /* Gọn khoảng cách dọc cho công thức khối (\\[...\\] và ...) */
 .post-content mjx-container[display="true"], .comment-content mjx-container[display="true"], .smp-math-widget.is-block mjx-container[display="true"] { margin: 0.35em 0 !important; }
+
+/* Hide redundant inline image button inside submit boxes that already have the paperclip attachment button */
+.smp-challenge-submit-box .smp-ve-img-btn {
+    display: none !important;
+}
