@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2022</title>
+
+    <meta name="post-id" content="OlympicKHTN2022">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên Khoa học Tự nhiên (HSGSO) lần thứ 7 năm 2022 môn Toán (Ngày 1 & Ngày 2).">
+    <meta property="og:title" content="SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2022">
+    <meta property="og:description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên KHTN (HSGSO) năm 2022 gồm Ngày 1 và Ngày 2.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/olympic-khtn/olympic-khtn-2022.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi Olympic KHTN (HSGSO) 2022</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">THPT Chuyên Khoa học Tự nhiên, ĐHQGHN · Lần thứ 7</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày 07 – 08/05/2022 · 180 phút/ngày</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/olympic-khtn/de-thi-olympic-khtn.html" class="igo-nav-link">← Tổng quan Olympic KHTN (2014 – 2026)</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Ngày thi:</span>
+            <a href="#ngay-1">Ngày 1</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#ngay-2">Ngày 2</a>
+        </div>
+
+        <h2 id="ngay-1" class="igo-level-heading">Ngày 1</h2>
+
+        <h3>Bài 1</h3>
+        <p>Tìm tất cả các cặp số tự nhiên $(m, n)$ sao cho $3^m + 15^n$ là số chính phương.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét mod $4$ suy ra $m, n$ khác tính chẵn lẻ. Nếu $n = 2a$ chẵn: viết $(k - 15^a)(k + 15^a) = 3^m$, đặt hai nhân tử bằng $3^b, 3^c$ cho $2 \cdot 15^a = 3^b(3^{c-b} - 1)$, xét $v_3$ và mod $4$ được $(m, n) = (1, 0)$. Nếu $m = 2a$ chẵn: viết $(k - 3^a)(k + 3^a) = 15^n$, dùng ước nguyên tố $5$ dẫn tới $2 \cdot 3^a = 5^n \cdot 3^b - 3^c$, xét $v_3$ và đánh giá được $(m, n) = (0, 1)$. Đáp số: $(1, 0)$ và $(0, 1)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2</h3>
+        <p>Tìm tất cả các đa thức hệ số thực $P(x)$ sao cho $P(x)^2 + 2x^2 = P(x^2) - 2xP(-x)$ với mọi $x$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay $x \mapsto -x$ rồi trừ vế theo vế thu được $(P(x) + P(-x))(P(x) - P(-x) + 2x) = 0$. Nếu $P(x) - P(-x) + 2x \equiv 0$, đặt $P(x) + x = Q(x^2)$ dẫn tới $Q(x^2)^2 - Q(x)^2 = 6x$ (vô nghiệm). Nếu $P(x) + P(-x) \equiv 0$, đặt $Q(x) = P(x) - x$ được $Q(x^2) = Q(x)^2$, suy ra $Q \in \{0, 1, x^n\}$. Đáp số: $P(x) = x$ hoặc $P(x) = x^n + x$ ($n$ lẻ dương).</p>
+            </div>
+        </details>
+
+        <h3>Bài 3</h3>
+        <p>Cho tam giác $ABC$ không cân nội tiếp $(O)$. Một đường tròn $(K)$ đi qua $B$ và $C$ cắt các cạnh $CA, AB$ lần lượt thứ hai tại $E$ và $F$. Giao điểm của $BE$ và $CF$ là $H$, $AH$ cắt $BC$ tại $D$. Gọi $P$ là đối xứng của $K$ qua $O$.</p>
+        <p>a) Gọi $(L)$ là đường tròn ngoại tiếp tam giác $AEF$. Giao điểm khác $A$ của $(L)$ và $(O)$ là $G$. Chứng minh rằng $AG$ vuông góc với $AP$.</p>
+        <p>b) Đường thẳng qua $B$ song song với $AD$ cắt $AG$ tại $Q$. Chứng minh rằng $CQ$ đi qua trung điểm $AD$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $AA'$ là đường kính $(O)$. Do $AL \perp EF$ và $OK \perp EF$ nên $ALKO$ và $OLKA'$ là hình bình hành, suy ra $KA' \parallel OL \perp AG$. Mặt khác $O$ là trung điểm $PK$ và $AA'$ nên $AP \parallel KA' \perp AG$.</p>
+                <p><b>b)</b> Gọi $T = BQ \cap AC$. Do $AG, EF, BC$ đồng quy tại tâm đẳng phương $X$ của $(O), (L), (K)$, ta có $A(QD, TB) = A(HX, BC) = -1$. Do $AD \parallel BT$, $Q$ là trung điểm $BT$, theo bổ đề hình thang $CQ$ đi qua trung điểm $AD$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4</h3>
+        <p>Cho $a, b, c$ là các số thực không âm, không có hai số nào đồng thời bằng $0$ và thỏa mãn $a^2 + b^2 + c^2 = 1$. Chứng minh rằng:</p>
+        $$\frac{a^3}{\sqrt{b^2 + c^2}} + \frac{b^3}{\sqrt{c^2 + a^2}} + \frac{c^3}{\sqrt{a^2 + b^2}} \ge \frac{1}{\sqrt{2(ab + bc + ca)}}.$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Dùng Cauchy-Schwarz đưa về chứng minh $\sum a\sqrt{2(b^2 + c^2)} \le 2(ab + bc + ca)$. Tiếp tục Cauchy-Schwarz: $\left(\sum a\sqrt{2(b^2 + c^2)}\right)^2 \le 4(ab + bc + ca)\sum \frac{a(b^2 + c^2)}{b + c}$. Cuối cùng chứng minh $\sum \frac{a(b^2 + c^2)}{b + c} \le a^2 + b^2 + c^2 = 1$ bằng Schur bậc ba.</p>
+            </div>
+        </details>
+
+        <h2 id="ngay-2" class="igo-level-heading">Ngày 2</h2>
+
+        <h3>Bài 5</h3>
+        <p>Với mỗi số nguyên dương $n$, ta gọi hoán vị $(a_0, a_1, \dots, a_{n-1})$ của $0, 1, \dots, n - 1$ là “tốt” nếu như $a_i + i$ là số chính phương với mọi $i = 0, 1, \dots, n - 1$.</p>
+        <p>a) Chứng minh rằng với $n = 2023$, trong một hoán vị tốt $(a_0, a_1, \dots, a_{2022})$, luôn tồn tại ít nhất một chỉ số $i$ sao cho $a_i + i$ chia hết cho $9$.</p>
+        <p>b) Chứng minh rằng với mọi $n$ nguyên dương thì luôn tồn tại ít nhất một hoán vị tốt.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Giả sử không có số chính phương nào chia hết cho $9$, thì mọi $a_i + i \equiv 1 \pmod 3$. Cộng lại được $2023 \equiv 1 \pmod 3$, trái với $\sum (a_i + i) = 2 \cdot \frac{2022 \cdot 2023}{2} \equiv 0 \pmod 3$.</p>
+                <p><b>b)</b> Quy nạp mạnh theo $n$. Với $n = k + 1$, chọn $m$ sao cho $m^2 + 1 \le k \le m^2 + 2m$ (đặt $t = (m + 1)^2 - k \le k$), ghép ngược đoạn $[t, k]$ với chính nó ($a_i = (m + 1)^2 - i$), phần còn lại $[0, t - 1]$ giải bằng giả thiết quy nạp.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6</h3>
+        <p>Với $a, b$ là hai số nguyên, xét dãy số $(a_n)$ xác định bởi $a_1 = a, a_2 = b$ và $a_{n+2} = 3a_{n+1} - 2a_n$ với mọi số nguyên dương $n$.</p>
+        <p>a) Tìm tất cả các giá trị nguyên của $a$ và $b$ để $a_n$ là số chính phương với mọi số nguyên dương $n$.</p>
+        <p>b) Tìm tất cả các giá trị nguyên của $a$ và $b$ sao cho trong $2022$ số hạng liên tiếp của dãy luôn có ít nhất một hạng là số chính phương.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tìm CTTQ $a_n = 2^{n-1}(b - a) + (2a - b)$. Xét $a = b$ (dãy hằng chính phương), $2a - b = 0$ (còn $a_n = 2^{n-1} a$), và $2a - b \neq 0$: dùng $v_2(a_n) = v_2(2a - b) = t$ cố định để chặn dưới hiệu hai số chính phương $x_n - x_m$, suy ra mâu thuẫn khi $m$ lớn. Đáp số: a) $a = b = k^2$; b) $a = b = k^2$ hoặc $b = 2a$ với $a = k^2$ hoặc $a = 2k^2$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7</h3>
+        <p>Cho tam giác $ABC$ không cân có đường tròn nội tiếp $(I)$ tiếp xúc với các cạnh $BC, CA, AB$ lần lượt tại $D, E, F$. $IB, IC$ lần lượt cắt $EF$ tại $M$ và $N$. Trên $IC$ và $IB$ lần lượt lấy $P$ và $Q$ sao cho $MP, NQ$ vuông góc với $BC$.</p>
+        <p>a) Chứng minh rằng $BP, CQ$ và $ID$ đồng quy tại $T$.</p>
+        <p>b) Gọi giao điểm của $ID$ với $PQ$ là $Y$ và giao điểm của $EP$ với $FQ$ là $S$. Chứng minh rằng $EQ, FP, AT$ và $YZ$ đồng quy.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $K = PQ \cap BC$ và $M', N'$ là hình chiếu $M, N$ trên $BC$. Dùng Menelaus và hàng điều hòa $(DK, BC) = -1 = I(DK, BC)$ suy ra $\frac{NQ}{MP} = \frac{NN'}{MM'}$, nên $PQ$ đi qua $K$. Theo Ceva đảo, $BP, CQ, ID$ đồng quy tại $T$.</p>
+                <p><b>b)</b> Từ $(DK, BC) = -1 = (YK, QP)$ suy ra $FP, EQ, YZ$ đồng quy. Tiếp theo áp dụng định lý Desargues cho hai tam giác $AEF$ và $TQP$ (có ba giao điểm cặp cạnh tương ứng $B, C, K$ thẳng hàng) suy ra $FP, EQ, AT$ đồng quy.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

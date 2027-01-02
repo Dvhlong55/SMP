@@ -37,7 +37,9 @@ const LEFT_TAGS_HTML = `
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/vmo/de-thi-chon-doi-tuyen-tinh.html" style="color: var(--widget-link-color); text-decoration: none;">TST Tỉnh</a>
                 <span style="opacity: 0.45;">•</span>
-                <a href="/posts/math/olympic-30-4/de-thi-olympic-30-4.html" style="color: var(--widget-link-color); text-decoration: none;">Olympic 30/4</a>
+                <a href="/posts/math/olympic-30-4/de-thi-olympic-30-4.html" style="color: var(--widget-link-color); text-decoration: none;">30/4</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/olympic-khtn/de-thi-olympic-khtn.html" style="color: var(--widget-link-color); text-decoration: none;">HSGSO</a>
             </div>
         </div>
 `;

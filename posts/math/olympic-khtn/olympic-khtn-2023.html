@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2023</title>
+
+    <meta name="post-id" content="OlympicKHTN2023">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên Khoa học Tự nhiên (HSGSO) năm 2023 môn Toán (Ngày 1 & Ngày 2).">
+    <meta property="og:title" content="SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2023">
+    <meta property="og:description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên KHTN (HSGSO) năm 2023 gồm Ngày 1 và Ngày 2.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/olympic-khtn/olympic-khtn-2023.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi Olympic KHTN (HSGSO) 2023</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">THPT Chuyên Khoa học Tự nhiên, ĐHQGHN · Lần thứ 8</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">2 ngày thi · 180 phút/ngày</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/olympic-khtn/de-thi-olympic-khtn.html" class="igo-nav-link">← Tổng quan Olympic KHTN (2014 – 2026)</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Ngày thi:</span>
+            <a href="#ngay-1">Ngày 1</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#ngay-2">Ngày 2</a>
+        </div>
+
+        <h2 id="ngay-1" class="igo-level-heading">Ngày 1</h2>
+
+        <h3>Bài 1</h3>
+        <p>Cho dãy số $(a_n)$ thỏa mãn $a_1 = 7$ và $a_{n+1} = a_n(3a_n - 2^{n+1})$ với mọi số nguyên dương $n$. Chứng minh rằng nếu $p$ là ước nguyên tố của $a_{2023}$ thì $p - 1$ chia hết cho $3$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Quy nạp chứng minh công thức tổng quát $a_n = \frac{4^{2^n} + 2^{2^n} + 1}{3}$. Đặt $a = 2^{2^{2023}}$ thì $a_{2023} = \frac{a^2 + a + 1}{3}$. Gọi $h = \operatorname{ord}_p(a)$, suy ra $h \in \{1; 3\}$. Loại $h = 1$ vì khi đó $p = 3$, nhưng $v_3(a^3 - 1) = 1 + v_3(2^{2022}) = 2$ nên $9 \nmid (a^2 + a + 1)$ (mâu thuẫn). Do đó $h = 3 \mid (p - 1)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2</h3>
+        <p>Giả sử $a, b$ là các số nguyên dương sao cho $\dfrac{a^2 b^3}{a^4 + b^4}$ là số nguyên dương không có ước nguyên tố vượt quá $3$. Chứng minh rằng $a = b$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Đặt $d = \gcd(a, b)$, $a = dx, b = dy$ ($\gcd(x, y) = 1$), suy ra $\frac{d^2 x^2 y^3}{x^4 + y^4} = 2^s 3^t$. Vì $\gcd(x, x^4 + y^4) = \gcd(y, x^4 + y^4) = 1$ nên $x, y$ chỉ có ước nguyên tố $2, 3$ và nguyên tố cùng nhau. Xét 4 trường hợp cho $(x, y)$ (dùng modulo $3, 4, 5$ và $v_2$) để loại trừ tất cả trường hợp $x \neq y$, kết luận $x = y = 1$, tức $a = b$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3</h3>
+        <p>Cho tam giác $ABC$ ($AB < AC$) nội tiếp đường tròn $(O)$ với phân giác trong $AD$ ($D$ nằm trên cạnh $BC$). $M$ là trung điểm $BC$. $AM$ cắt lại $(O)$ tại $N$. $J$ là trung điểm cung $BC$ chứa $A$ của $(O)$. Trên $(O)$ lấy các điểm $S$ và $T$ sao cho $JS \parallel AB$ và $JT \parallel AC$.</p>
+        <p>a) Chứng minh rằng đường thẳng $ST$ đi qua tâm đường tròn ngoại tiếp của tam giác $ADN$.</p>
+        <p>b) Lấy $P$ thuộc $(O)$ sao cho $NP = AJ$. Gọi giao điểm của $PB$ và $PC$ lần lượt với $JS$ và $JT$ là $Q$ và $R$. Chứng minh rằng $Q, R, D$ thẳng hàng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Dễ thấy $\triangle JST$ đối xứng với $\triangle ABC$ qua $JA'$ (với $A'$ đối xứng $A$ qua $O$). Gọi $O_1$ là giao tiếp tuyến tại $J$ và $ST$, chứng minh $O_1$ là tâm ngoại tiếp $\triangle ADN$ bằng biến đổi góc và $JA \cdot AX = JB^2 = XD \cdot XA$.</p>
+                <p><b>b)</b> Dựng điểm $P'$ trên $(O)$ sao cho $AP' \parallel JN$, suy ra $AP'$ là đường đối trung và $Q, R, D$ thẳng hàng qua phép biến đổi góc các tứ giác nội tiếp ($JRQC, JQBD$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 4</h3>
+        <p>Cho $a, b, c$ là các số thực dương. Chứng minh rằng:</p>
+        $$\sqrt{\frac{2ab(a^2 - ab + b^2)}{a^4 + b^4}} + \sqrt{\frac{2bc(b^2 - bc + c^2)}{b^4 + c^4}} + \sqrt{\frac{2ca(c^2 - ca + a^2)}{c^4 + a^4}} \le \frac{(\sqrt{a} + \sqrt{b} + \sqrt{c})^2}{a + b + c}.$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Nhận xét $2(a^4 + b^4) - (a + b)^2 (a^2 - ab + b^2) = (a - b)^2(a^2 + ab + b^2) \ge 0$, suy ra $VT \le \sum \frac{2\sqrt{ab}}{a + b}$. Ta quy về chứng minh $\sum \frac{2\sqrt{ab}}{a + b} \le \frac{(\sqrt{a} + \sqrt{b} + \sqrt{c})^2}{a + b + c}$, biến đổi tương đương thành $\sum (\sqrt{a} - \sqrt{b})^2\left(\frac{1}{a + b} - \frac{1}{a + b + c}\right) \ge 0$ (hiển nhiên).</p>
+            </div>
+        </details>
+
+        <h2 id="ngay-2" class="igo-level-heading">Ngày 2</h2>
+
+        <h3>Bài 5</h3>
+        <p>Tìm tất cả các đa thức $P(x)$ với hệ số thực sao cho đẳng thức</p>
+        $$P(x^4) + 4x^2(P(x))^2 = (P(x))^4 + 2x^4$$
+        <p>đúng với mọi số thực $x$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Thay $x = 0$ được $a_0 \in \{0; 1\}$. Loại hằng số. Nếu $\deg P = 1$, đồng nhất hệ số được $P(x) \in \left\{-x,\; \frac{-1 - \sqrt{5}}{2}x,\; \frac{-1 + \sqrt{5}}{2}x\right\}$. Nếu $\deg P = n > 1$, đồng nhất hệ số bậc cao nhất được $a_n = 1$; viết $P(x) = x^n + Q(x)$ ($\deg Q = m < n$) và so sánh bậc $\max(4m, 2n + 2) = 3n + m$ dẫn tới $m = 0, n = 2$, tìm thêm được $P(x) = x^2 + 1$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6</h3>
+        <p>Xét một số số nguyên dương có tổng bằng $2023$. Hãy tìm giá trị lớn nhất có thể có của tích các số nguyên dương này.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Để tích lớn nhất, không chứa số $1$ (gộp vào số khác) và không chứa số $a \ge 4$ (tách thành $2$ và $a - 2$ không làm giảm tích). Do đó chỉ gồm các số $2$ và $3$. Vì $2^3 < 3^2$, nên có tối đa hai số $2$. Với $2023 = 3 \cdot 673 + 2 + 2$, tích lớn nhất là $T_{\max} = 3^{673} \cdot 2^2$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7</h3>
+        <p>Cho hình thang $ABCD$ vuông tại $A$ và $B$ với $BC < AD$. Gọi $\omega$ là đường tròn tâm $C$ đi qua $B$. Giả sử $\ell$ là một tiếp tuyến của $\omega$ sao cho $\ell$ vuông góc với $BD$ đồng thời $\ell$ cắt tia đối tia $AB$ tại $E$. $F$ thuộc đường thẳng $CD$ sao cho $EF \parallel AD$. $P$ là hình chiếu vuông góc của $F$ trên $\ell$. $M$ là trung điểm của cạnh $AB$. Chứng minh rằng đường tròn ngoại tiếp tam giác $EPM$ tiếp xúc với $\omega$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $J$ là tâm bàng tiếp $\triangle EMP$ ứng với đỉnh $E$ và $L$ là tiếp điểm của đường tròn $E$-mixtilinear bàng tiếp $\triangle EMP$ với $(C)$ (nhờ bổ đề Sawayama–Thébault). Chứng minh $L$ là điểm Miquel và biến đổi góc cho $\angle BLG + \angle BLJ + \angle GLJ = 180^\circ$ để kết luận $(EPM)$ tiếp xúc với $\omega$ tại $L$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2025</title>
+
+    <meta name="post-id" content="OlympicKHTN2025">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên Khoa học Tự nhiên (HSGSO) năm 2025 môn Toán — THPT Chuyên KHTN, Hà Nội (SMP & SMFE).">
+    <meta property="og:title" content="SMP — Đề Thi Olympic KHTN (HSGSO) Năm 2025">
+    <meta property="og:description" content="Đề thi và gợi ý giải Kỳ thi Olympic Chuyên KHTN (HSGSO) năm 2025 môn Toán.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/olympic-khtn/olympic-khtn-2025.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi Olympic KHTN (HSGSO) 2025</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">THPT Chuyên Khoa học Tự nhiên, ĐHQGHN · Lần thứ 10</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Biên soạn: SMP &amp; SMFE · 12/05/2025</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/olympic-khtn/de-thi-olympic-khtn.html" class="igo-nav-link">← Tổng quan Olympic KHTN (2014 – 2026)</a>
+        </div>
+
+        <h2 id="de-thi" class="igo-level-heading">Đề thi &amp; Gợi ý (Bài 1 – 7)</h2>
+
+        <h3>Bài 1</h3>
+        <p>Cho dãy số $(a_n)$ xác định bởi $a_1 = 3, a_2 = 11$ và</p>
+        $$a_{n+1} = \left\lfloor \frac{a_n^2}{a_{n-1}} \right\rfloor + 1, \quad \forall n \ge 2,$$
+        <p>trong đó kí hiệu $\lfloor x \rfloor$ là số nguyên lớn nhất không vượt quá $x$. Chứng minh rằng $2(a_{n+1} a_n - 1)$ là số chính phương với mọi số nguyên dương $n$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tính vài số hạng đầu ($a_3 = 41, a_4 = 153$) để dự đoán truy hồi tuyến tính $a_{n+2} = 4a_{n+1} - a_n$. Xét dãy phụ $b_1 = 3, b_2 = 11, b_{n+2} = 4b_{n+1} - b_n$, ta có $b_{n+1} b_{n-1} - b_n^2 = 2$. Dùng quy nạp chứng minh $a_n = b_n$ (từ $a_n > 3$ suy ra $\frac{a_n^2}{a_{n-1}} < \frac{a_n^2}{a_{n-1}} + \frac{2}{a_{n-1}} < \frac{a_n^2}{a_{n-1}} + 1$). Cuối cùng $2(a_{n+1} a_n - 1) = (a_{n+1} - a_n)^2$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2</h3>
+        <p>Tìm tất cả các đa thức hệ số thực $P(x)$ sao cho đẳng thức</p>
+        $$P(P(x) + x) + P(-x) = P(P(x))$$
+        <p>đúng với mọi $x \in \mathbb{R}$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Viết $P(P(x) + x) - P(P(x)) = -P(-x)$. Nếu $\deg P = n > 1$, so sánh bậc hai vế được $n(n - 1) + 1 = n \iff (n - 1)^2 = 0$ (mâu thuẫn). Vậy $n \le 1$; đặt $P(x) = ax + b$ thay vào cho $b = 0$. Đáp số: $P(x) = ax$ ($a \in \mathbb{R}$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 3</h3>
+        <p>Cho tứ giác $ABCD$ có hai cặp cạnh đối không song song. Giả sử tồn tại hai điểm $P, Q$ nằm trong tứ giác $ABCD$ sao cho $\triangle PAB \sim \triangle PDC$, $\triangle QAD \sim \triangle QBC$. Trên $AB, BC, CD, DA$ lần lượt lấy các điểm $X, Y, Z, T$ sao cho $PX \parallel CD, QY \parallel AD, PZ \parallel AB, QT \parallel BC$. Gọi $J, K$ lần lượt là tâm đường tròn ngoại tiếp tam giác $PXZ, QYT$.</p>
+        <p>a) Chứng minh rằng $PQ$ là trục đẳng phương của các đường tròn đường kính $AC$ và $BD$.</p>
+        <p>b) Chứng minh rằng $J, K, P, Q$ thẳng hàng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Kẻ $AW \perp CP$ ($W \in CP$) và $DS \perp BP$ ($S \in PB$). Từ $\triangle PAB \sim \triangle PDC$ suy ra $PA, PD$ đẳng giác trong $\angle BPC$, kéo theo $\triangle APW \sim \triangle DPS$ và $PW \cdot PC = PS \cdot PB$, tức $\mathcal{P}_{P/(AC)} = \mathcal{P}_{P/(BD)}$. Tương tự với $Q$.</p>
+                <p><b>b)</b> Gọi $M$ là điểm Miquel của tứ giác toàn phần tạo bởi $AB, BC, CD, DA$, và $M_1, M_2$ đối xứng $M$ qua $CB, AB$. Khi đó $M_1 M_2$ là đường thẳng Steiner (trục đẳng phương của $(AC), (BD)$) nên $M_1, Q, P, M_2$ thẳng hàng. Chứng minh $\triangle MAD \sim \triangle XPZ$ và dùng đường thẳng Steiner $M_1 P \parallel EH$ để suy ra $\angle XPM_1 = \angle XPJ$, tức $M_1, P, J$ thẳng hàng.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4</h3>
+        <p>Cho $a, b, c$ là các số thực dương thỏa mãn $a^3 + b^3 + c^3 = a + b + c$. Chứng minh rằng:</p>
+        $$\frac{a^3}{a^4 + b + c} + \frac{b^3}{b^4 + c + a} + \frac{c^3}{c^4 + a + b} \le 1.$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Áp dụng Cauchy-Schwarz ở mẫu: $(a^4 + b + c)\left(\frac{1}{a^2} + b + c\right) \ge (a + b + c)^2$, nên ta chỉ cần chứng minh $\sum a^3\left(\frac{1}{a^2} + b + c\right) \le (a + b + c)(a^3 + b^3 + c^3)$, tức $a + b + c \le a^4 + b^4 + c^4$. Điều này suy ra ngay từ bất đẳng thức Hölder: $(a^4 + b^4 + c^4)^2 (a + b + c) \ge (a^3 + b^3 + c^3)^3$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5</h3>
+        <p>Tìm tất cả các cặp số nguyên dương $(a, b)$ sao cho $\dfrac{4a^3 + 4ab(a + b) - 3a}{4ab - 1}$ là một số nguyên tố.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Rút nhân tử $a$ ở tử số và chú ý $\gcd(a, 4ab - 1) = 1$, suy ra $\frac{4a^2 + 4b(a + b) - 3}{4ab - 1} = k \in \mathbb{Z}^+$. Nếu $a > 1$, vì biểu thức $a \cdot k$ là số nguyên tố nên bắt buộc $k = 1$, dẫn tới $4a^2 + 4b^2 = 2$ (vô lý). Vậy $a = 1$, thay vào tìm được $b = 1$ (đáp số: $(a, b) = (1, 1)$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 6</h3>
+        <p>Cho tam giác $ABC$ nhọn, không cân, nội tiếp trong đường tròn $\omega$. Gọi $H$ là trực tâm của tam giác $ABC$. Gọi $E$ là giao điểm của $HB$ với cạnh $AC$. Gọi $M$ là trung điểm của đoạn thẳng $AH$. Đường thẳng $BM$ cắt đường tròn $\omega$ tại điểm $P$ khác $B$. Đường thẳng $PE$ cắt đường tròn $\omega$ tại điểm $Q$ khác $P$. Gọi $K$ là hình chiếu vuông góc của $E$ lên đường thẳng $BC$. Đường thẳng $QK$ cắt đường tròn $\omega$ tại điểm $G$ khác $Q$. Chứng minh rằng $GA \perp GH$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $D$ là giao điểm thứ hai của $BE$ với $\omega$. Bài toán quy về chứng minh ba dây $AD, BE, CG$? Cụ thể hơn: chứng minh $\frac{CG}{BG} = \frac{CH}{BH}$ bằng tích tỉ số trên $\omega$ (với bổ đề $\frac{PA}{PD} \cdot \frac{CD}{CQ} \cdot \frac{BQ}{BA} = 1$, $\frac{AP}{PD} = \frac{HB}{AB}$ do $M$ là trung điểm $AH$, và $\frac{BQ}{CQ} = \frac{AB^2}{CD^2} \cdot \frac{CG}{BG}$). Thay vào thu được $\frac{CG}{BG} = \frac{CH}{BH}$, suy ra $GA \perp GH$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7</h3>
+        <p>Cho $A$ là một tập con có $101$ phần tử của tập $S = \{1, 2, 3, \dots, 10^6\}$. Chứng minh rằng tồn tại các số $t_1, t_2, \dots, t_{100}$ thuộc $S$ sao cho tất cả các tập</p>
+        $$A_j = \{x + t_j \mid x \in A\} \quad \text{với } j = 1, 2, \dots, 100$$
+        <p>đôi một giao nhau bằng tập rỗng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xây dựng bằng thuật toán tham lam: chọn $t_1 = 1$ và đánh dấu tất cả các số dạng $t_1 + |x - y|$ ($x, y \in A$), có tối đa $1 + \binom{101}{2} = 5051$ số bị đánh dấu. Tiếp theo chọn $t_2$ nhỏ nhất chưa bị đánh dấu và đánh dấu tiếp $\{t_2 + |x - y|\}$. Sau $99$ bước, số phần tử bị đánh dấu tối đa là $99 \cdot 5051 = 500049 < 10^6$, nên vẫn chọn được $t_{100}$ thỏa mãn mọi $A_i \cap A_j = \emptyset$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>
