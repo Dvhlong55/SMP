@@ -428,18 +428,29 @@ body.light-mode .side-widget-title {
     min-width: 0;
     flex: 1;
 }
-.exam-back-btn {
+.exam-back-btn,
+.exam-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    width: fit-content;
     font-size: 0.7rem;
     font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
     padding: 4px 13px;
+    margin: 0;
     border-radius: 20px;
     border: 1px solid rgba(92,225,230,0.35);
     color: var(--accent-cyan, #5ce1e6);
     background: transparent;
+    opacity: 1;
+    box-sizing: border-box;
+    align-self: center;
+}
+.exam-back-btn {
+    width: fit-content;
     cursor: pointer;
     text-decoration: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
@@ -460,14 +471,6 @@ body.parchment-mode .exam-back-btn:hover {
         flex-wrap: wrap;
         gap: 10px;
     }
-}
-.exam-tag {
-    font-size: 0.7rem;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 4px 13px;
-    border-radius: 20px;
-    border: 1px solid rgba(92,225,230,0.35);
-    color: var(--accent-cyan, #5ce1e6);
 }
 
 .exam-paper {
