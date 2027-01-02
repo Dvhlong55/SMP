@@ -838,7 +838,6 @@ body.dark-mode .studio-di-flyout {
 .smp-studio-shell .studio-mode-pill.active,
 .smp-studio-shell .studio-dynamic-island .studio-icon-btn.active {
   background: var(--smp-accent) !important;
-  border: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
