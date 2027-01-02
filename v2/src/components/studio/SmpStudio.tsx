@@ -5429,14 +5429,9 @@ export default function SmpStudio() {
             if (!targetId) return;
             const g = evaluatedGeo.get(targetId);
             if (!g || g.kind !== 'point') return;
-            const nextLabel = window.prompt('Đổi tên điểm:', g.label)?.trim();
-            if (!nextLabel || nextLabel === g.label) return;
-            commitScene((prev) => ({
-              ...prev,
-              geoObjects: prev.geoObjects.map((o) =>
-                o.id === targetId && 'label' in o ? { ...o, label: nextLabel } : o
-              ),
-            }));
+            setTool('select');
+            setSelectedGeoIds([targetId]);
+            setGeoBarSub('label');
           }}
         />
 
