@@ -807,6 +807,14 @@ export function evaluateGeoScene(objects: GeoObject[], defaultColor = '#1d2b3a')
       const ev = map.get(obj.id);
       if (ev) (ev as { opacity?: number }).opacity = (obj as { opacity?: number }).opacity;
     }
+    if (typeof (obj as { pointSize?: number }).pointSize === 'number') {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { pointSize?: number }).pointSize = (obj as { pointSize?: number }).pointSize;
+    }
+    if (typeof (obj as { pointStyle?: string }).pointStyle === 'string') {
+      const ev = map.get(obj.id);
+      if (ev) (ev as { pointStyle?: string }).pointStyle = (obj as { pointStyle?: string }).pointStyle;
+    }
   }
 
   return map;
@@ -1126,27 +1134,44 @@ export function renderGeoScene(
 
     ctx.save();
     if (isHidden) ctx.globalAlpha = 0.3;
-    // LaTeX / Asymptote Olympiad point style: crisp 2.8px dot with subtle white halo
-    ctx.beginPath();
-    ctx.arc(geo.x, geo.y, isSel ? 4.4 : 2.8, 0, Math.PI * 2);
-    if (isSel) {
-      ctx.fillStyle = '#009eb3';
-      ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-    } else if (geo.isFree) {
-      ctx.fillStyle = geo.color && geo.color !== '#1d2b3a' ? geo.color : '#0f172a';
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    const baseR = (geo as { pointSize?: number }).pointSize ?? 2.8;
+    const ptStyle = (geo as { pointStyle?: 'solid' | 'hollow' | 'cross' | 'plus' }).pointStyle || (geo.isFree ? 'solid' : 'hollow');
+    const ptColor = isSel ? '#009eb3' : geo.color && geo.color !== '#1d2b3a' ? geo.color : '#0f172a';
+    const r = isSel ? Math.max(4.4, baseR + 1.2) : baseR;
+    if (ptStyle === 'cross' || ptStyle === 'plus') {
+      const s = r + 1.6;
+      ctx.lineWidth = isSel ? 2 : 1.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = ptColor;
+      ctx.beginPath();
+      if (ptStyle === 'cross') {
+        ctx.moveTo(geo.x - s, geo.y - s);
+        ctx.lineTo(geo.x + s, geo.y + s);
+        ctx.moveTo(geo.x + s, geo.y - s);
+        ctx.lineTo(geo.x - s, geo.y + s);
+      } else {
+        ctx.moveTo(geo.x - s, geo.y);
+        ctx.lineTo(geo.x + s, geo.y);
+        ctx.moveTo(geo.x, geo.y - s);
+        ctx.lineTo(geo.x, geo.y + s);
+      }
       ctx.stroke();
     } else {
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.lineWidth = 1.25;
-      ctx.strokeStyle = geo.color && geo.color !== '#1d2b3a' ? geo.color : '#0f172a';
-      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(geo.x, geo.y, r, 0, Math.PI * 2);
+      if (ptStyle === 'solid' || isSel) {
+        ctx.fillStyle = ptColor;
+        ctx.fill();
+        ctx.lineWidth = isSel ? 1.6 : 1.2;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = ptColor;
+        ctx.stroke();
+      }
     }
 
     // Smart label offset with clean white halo (lblw) + auto LaTeX subscript/superscript/Greek!

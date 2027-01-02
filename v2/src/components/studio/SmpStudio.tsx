@@ -5797,16 +5797,14 @@ export default function SmpStudio() {
                 <span style={{ width: 16, height: 16, borderRadius: '50%', background: curColor, border: '2px solid rgba(255,255,255,0.85)', boxShadow: '0 0 0 1px rgba(15,23,42,0.22)' }} />
               </button>
 
-              {!isPoint && (
-                <button
-                  type="button"
-                  className={`studio-geo-bar-btn ${geoBarSub === 'stroke' ? 'on' : ''}`}
-                  title="Kiểu nét (liền / đứt)"
-                  onClick={() => setGeoBarSub((s) => (s === 'stroke' ? null : 'stroke'))}
-                >
-                  <Icon d="M3 12h4M10 12h4M17 12h4" size={16} />
-                </button>
-              )}
+              <button
+                type="button"
+                className={`studio-geo-bar-btn ${geoBarSub === 'stroke' ? 'on' : ''}`}
+                title={isPoint ? 'Kiểu & cỡ điểm' : 'Kiểu nét, độ dày & độ đậm'}
+                onClick={() => setGeoBarSub((s) => (s === 'stroke' ? null : 'stroke'))}
+              >
+                <Icon d={isPoint ? 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0' : 'M3 12h4M10 12h4M17 12h4'} size={16} />
+              </button>
 
               {isLineLike && (
                 <>
@@ -5962,6 +5960,62 @@ export default function SmpStudio() {
               </div>
             )}
 
+            {geoBarSub === 'stroke' && isPoint && (() => {
+              const curSize = (rawObj as { pointSize?: number }).pointSize ?? 2.8;
+              const curStyle = (rawObj as { pointStyle?: 'solid' | 'hollow' | 'cross' | 'plus' }).pointStyle || (rawObj.kind === 'freePoint' ? 'solid' : 'hollow');
+              return (
+                <div className="studio-geo-bar-t2" style={{ flexDirection: 'column', gap: 10, minWidth: 204, padding: '10px 12px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
+                    {([
+                      { id: 'solid', title: 'Điểm đặc', icon: 'M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0', fill: true },
+                      { id: 'hollow', title: 'Điểm rỗng', icon: 'M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0', fill: false },
+                      { id: 'cross', title: 'Dấu nhân (×)', icon: 'M7 7l10 10M17 7L7 17', fill: false },
+                      { id: 'plus', title: 'Dấu cộng (+)', icon: 'M12 5v14M5 12h14', fill: false },
+                    ] as const).map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        title={st.title}
+                        className={`studio-geo-dd-item ${curStyle === st.id ? 'active' : ''}`}
+                        style={{ justifyContent: 'center', padding: '6px 0' }}
+                        onClick={() => {
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, pointStyle: st.id } as GeoObject) : o)),
+                          }));
+                        }}
+                      >
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill={st.fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                          <path d={st.icon} />
+                        </svg>
+                      </button>
+                    ))}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', opacity: 0.78 }}>
+                      <span>Độ lớn điểm</span>
+                      <span style={{ fontFamily: 'JetBrains Mono, monospace' }}>{curSize.toFixed(1)}px</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1.5}
+                      max={6.5}
+                      step={0.2}
+                      value={curSize}
+                      onChange={(e) => {
+                        const sz = parseFloat(e.target.value);
+                        commitScene((prev) => ({
+                          ...prev,
+                          geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, pointSize: sz } as GeoObject) : o)),
+                        }));
+                      }}
+                      style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                    />
+                  </div>
+                </div>
+              );
+            })()}
+
             {geoBarSub === 'stroke' && !isPoint && (() => {
               const curW = (rawObj as { strokeWidth?: number }).strokeWidth ?? (rawObj.kind === 'circle' ? 1.05 : rawObj.dashed ? 0.95 : 1.15);
               const curOp = (rawObj as { opacity?: number }).opacity ?? (rawObj.kind === 'triangleFill' ? 0.16 : 1);
@@ -5971,8 +6025,10 @@ export default function SmpStudio() {
                     <div style={{ display: 'flex', gap: 6 }}>
                       <button
                         type="button"
+                        title="Nét liền"
+                        aria-label="Nét liền"
                         className={`studio-geo-dd-item ${!rawObj.dashed ? 'active' : ''}`}
-                        style={{ flex: 1, justifyContent: 'center' }}
+                        style={{ flex: 1, justifyContent: 'center', padding: '6px 0' }}
                         onClick={() => {
                           commitScene((prev) => ({
                             ...prev,
@@ -5980,12 +6036,16 @@ export default function SmpStudio() {
                           }));
                         }}
                       >
-                        ─── Nét liền
+                        <svg viewBox="0 0 36 12" width="32" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                          <line x1="3" y1="6" x2="33" y2="6" />
+                        </svg>
                       </button>
                       <button
                         type="button"
+                        title="Nét đứt"
+                        aria-label="Nét đứt"
                         className={`studio-geo-dd-item ${rawObj.dashed ? 'active' : ''}`}
-                        style={{ flex: 1, justifyContent: 'center' }}
+                        style={{ flex: 1, justifyContent: 'center', padding: '6px 0' }}
                         onClick={() => {
                           commitScene((prev) => ({
                             ...prev,
@@ -5993,7 +6053,9 @@ export default function SmpStudio() {
                           }));
                         }}
                       >
-                        - - - Nét đứt
+                        <svg viewBox="0 0 36 12" width="32" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5 4">
+                          <line x1="3" y1="6" x2="33" y2="6" />
+                        </svg>
                       </button>
                     </div>
                   )}
@@ -6052,6 +6114,7 @@ export default function SmpStudio() {
                     <button
                       type="button"
                       className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8 }}
                       onClick={() => {
                         const lbl = nextPointLabel(doc.geoObjects);
                         commitScene((prev) => ({
@@ -6062,11 +6125,13 @@ export default function SmpStudio() {
                         notify(`Đã dựng trung điểm ${lbl}`, 'success');
                       }}
                     >
-                      Trung điểm
+                      <Icon d="M4 12h16M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0" size={14} />
+                      <span>Trung điểm</span>
                     </button>
                     <button
                       type="button"
                       className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8 }}
                       onClick={() => {
                         commitScene((prev) => ({
                           ...prev,
@@ -6075,7 +6140,8 @@ export default function SmpStudio() {
                         setGeoBarSub(null);
                       }}
                     >
-                      Đường trung trực
+                      <Icon d="M4 18h16M12 3v15" size={14} />
+                      <span>Đường trung trực</span>
                     </button>
                     <button
                       type="button"
@@ -6113,6 +6179,7 @@ export default function SmpStudio() {
                   <button
                     type="button"
                     className="studio-geo-dd-item"
+                    style={{ justifyContent: 'flex-start', gap: 8 }}
                     onClick={() => {
                       setModeTab('geo');
                       setTool('geo-circle');
@@ -6122,7 +6189,8 @@ export default function SmpStudio() {
                       notify('Chọn 1 điểm trên đường tròn', 'info');
                     }}
                   >
-                    Đường tròn tâm này
+                    <Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={14} />
+                    <span>Đường tròn tâm này</span>
                   </button>
                 )}
                 <button
