@@ -805,8 +805,11 @@ body.dark-mode .studio-di-flyout {
   left: 332px !important;
 }
 .studio-geo-bar-wrap .studio-geo-bar-t2 {
-  max-height: var(--geo-sub-max-h, 340px);
+  flex: 0 0 auto;
+  height: auto;
+  max-height: max(220px, var(--geo-sub-max-h, 340px));
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
 }
 .studio-geo-bar-wrap.flip-up .studio-geo-bar-t2 {
