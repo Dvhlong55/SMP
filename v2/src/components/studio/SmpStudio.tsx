@@ -5929,67 +5929,6 @@ export default function SmpStudio() {
                 </button>
               )}
 
-              {isPoint && (
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '0 4px' }}>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={showLabel}
-                    className={`mac-switch ${showLabel ? 'on' : ''}`}
-                    title={showLabel ? 'Ẩn tên điểm' : 'Hiện tên điểm'}
-                    onClick={() => {
-                      commitScene((prev) => ({
-                        ...prev,
-                        geoObjects: prev.geoObjects.map((o) =>
-                          o.id === selId
-                            ? ({
-                                ...o,
-                                hideLabel: showLabel,
-                                label: !showLabel && !(o as { label?: string }).label ? nextPointLabel(prev.geoObjects) : (o as { label?: string }).label,
-                              } as GeoObject)
-                            : o
-                        ),
-                      }));
-                    }}
-                  />
-                  {showLabel && (
-                    <input
-                      type="text"
-                      value={rawObj.label || ''}
-                      placeholder="A_1"
-                      title="Nhập tên điểm (LaTeX: A_1, O', \alpha)"
-                      onKeyDown={(e) => {
-                        e.stopPropagation();
-                        if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur();
-                      }}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        commitScene((prev) => ({
-                          ...prev,
-                          geoObjects: prev.geoObjects.map((o) =>
-                            o.id === selId ? ({ ...o, label: val, hideLabel: false } as GeoObject) : o
-                          ),
-                        }));
-                      }}
-                      style={{
-                        width: 54,
-                        height: 26,
-                        padding: '0 7px',
-                        borderRadius: 999,
-                        border: '1px solid rgba(0, 158, 179, 0.35)',
-                        background: 'rgba(0, 158, 179, 0.06)',
-                        color: 'inherit',
-                        fontSize: '0.76rem',
-                        fontFamily: "'Playfair Display', Georgia, serif",
-                        fontStyle: 'italic',
-                        fontWeight: 600,
-                        outline: 'none',
-                      }}
-                    />
-                  )}
-                </div>
-              )}
-
               <button
                 type="button"
                 className={`studio-geo-bar-btn ${geoBarSub === 'more' ? 'on' : ''}`}
@@ -6309,22 +6248,90 @@ export default function SmpStudio() {
                   </>
                 )}
                 {isPoint && (
-                  <button
-                    type="button"
-                    className="studio-geo-dd-item"
-                    style={{ justifyContent: 'flex-start', gap: 8 }}
-                    onClick={() => {
-                      setModeTab('geo');
-                      setTool('geo-circle');
-                      setGeoPendingIds([selId]);
-                      setSelectedGeoIds([]);
-                      setGeoBarSub(null);
-                      notify('Chọn 1 điểm trên đường tròn', 'info');
-                    }}
-                  >
-                    <Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={14} />
-                    <span>Đường tròn tâm này</span>
-                  </button>
+                  <>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '6px 10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, fontSize: '0.76rem' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                          <Icon d="M4 7V4h16v3M9 20h6M12 4v16" size={14} />
+                          <span>Hiện nhãn</span>
+                        </span>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={showLabel}
+                          className={`mac-switch ${showLabel ? 'on' : ''}`}
+                          title={showLabel ? 'Ẩn tên điểm' : 'Hiện tên điểm'}
+                          onClick={() => {
+                            commitScene((prev) => ({
+                              ...prev,
+                              geoObjects: prev.geoObjects.map((o) =>
+                                o.id === selId
+                                  ? ({
+                                      ...o,
+                                      hideLabel: showLabel,
+                                      label: !showLabel && !(o as { label?: string }).label ? nextPointLabel(prev.geoObjects) : (o as { label?: string }).label,
+                                    } as GeoObject)
+                                  : o
+                              ),
+                            }));
+                          }}
+                        />
+                      </div>
+                      {showLabel && (
+                        <input
+                          type="text"
+                          value={rawObj.label || ''}
+                          placeholder="A_1"
+                          title="Nhập tên điểm (LaTeX: A_1, O', \alpha)"
+                          onKeyDown={(e) => {
+                            e.stopPropagation();
+                            if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLInputElement).blur();
+                          }}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            commitScene((prev) => ({
+                              ...prev,
+                              geoObjects: prev.geoObjects.map((o) =>
+                                o.id === selId ? ({ ...o, label: val, hideLabel: false } as GeoObject) : o
+                              ),
+                            }));
+                          }}
+                          style={{
+                            width: '100%',
+                            boxSizing: 'border-box',
+                            height: 28,
+                            padding: '0 9px',
+                            borderRadius: 8,
+                            border: '1px solid rgba(0, 158, 179, 0.35)',
+                            background: 'rgba(0, 158, 179, 0.06)',
+                            color: 'inherit',
+                            fontSize: '0.78rem',
+                            fontFamily: "'Playfair Display', Georgia, serif",
+                            fontStyle: 'italic',
+                            fontWeight: 600,
+                            outline: 'none',
+                          }}
+                        />
+                      )}
+                    </div>
+                    <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
+                    <button
+                      type="button"
+                      className="studio-geo-dd-item"
+                      style={{ justifyContent: 'flex-start', gap: 8 }}
+                      onClick={() => {
+                        setModeTab('geo');
+                        setTool('geo-circle');
+                        setGeoPendingIds([selId]);
+                        setSelectedGeoIds([]);
+                        setGeoBarSub(null);
+                        notify('Chọn 1 điểm trên đường tròn', 'info');
+                      }}
+                    >
+                      <Icon d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" size={14} />
+                      <span>Đường tròn tâm này</span>
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"

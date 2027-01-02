@@ -272,6 +272,32 @@ try {
         });
 
         pushNavStack(currentUrlKey());
+
+        // Record daily visit once per VN day (UTC+7) for logged-in users so streak stays alive
+        function recordDailyStreakVisit() {
+          try {
+            var token = localStorage.getItem('smp_access_token');
+            if (!token) return;
+            var nowVn = new Date(Date.now() + 7 * 3600 * 1000);
+            var todayVn = nowVn.toISOString().slice(0, 10);
+            var lastKey = 'smp_daily_visit_sent_' + todayVn;
+            if (localStorage.getItem(lastKey) === '1') return;
+            var apiBase = window.API_BASE || 'https://smp-backend-kcwn.onrender.com';
+            fetch(apiBase + '/api/activity/visit', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+              },
+              body: JSON.stringify({ delta: 1 }),
+              keepalive: true,
+            })
+              .then(function (r) { if (r.ok) localStorage.setItem(lastKey, '1'); })
+              .catch(function () {});
+          } catch (e) {}
+        }
+        recordDailyStreakVisit();
+        document.addEventListener('astro:page-load', recordDailyStreakVisit);
       })();
     </script>
     <script type="speculationrules" is:inline>
