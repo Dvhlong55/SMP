@@ -48,6 +48,10 @@ const LEFT_TAGS_HTML = `
                 <a href="/posts/math/trai-he-hung-vuong/de-thi-trai-he-hung-vuong.html" style="color: var(--widget-link-color); text-decoration: none;">THHV</a>
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/ico/de-thi-ico.html" style="color: var(--widget-link-color); text-decoration: none;">ICO</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/apmo/de-thi-apmo.html" style="color: var(--widget-link-color); text-decoration: none;">APMO</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/imo/de-thi-imo.html" style="color: var(--widget-link-color); text-decoration: none;">IMO</a>
             </div>
         </div>
 `;

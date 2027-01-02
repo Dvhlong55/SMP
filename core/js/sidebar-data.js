@@ -49,6 +49,10 @@ const LEFT_TAGS_HTML = `
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/ico/de-thi-ico.html" style="color: var(--widget-link-color); text-decoration: none;">ICO</a>
                 <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/apmo/de-thi-apmo.html" style="color: var(--widget-link-color); text-decoration: none;">APMO</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/imo/de-thi-imo.html" style="color: var(--widget-link-color); text-decoration: none;">IMO</a>
+                <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/tap-chi-pi.html" style="color: var(--widget-link-color); text-decoration: none;">Tạp chí Pi</a>
             </div>
         </div>
