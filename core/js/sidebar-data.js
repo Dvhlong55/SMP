@@ -43,6 +43,8 @@ const LEFT_TAGS_HTML = `
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/dhbb/de-thi-dhbb.html" style="color: var(--widget-link-color); text-decoration: none;">DHBB</a>
                 <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/viasm-ttmh/de-thi-viasm-ttmh.html" style="color: var(--widget-link-color); text-decoration: none;">VIASM</a>
+                <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/tap-chi-pi.html" style="color: var(--widget-link-color); text-decoration: none;">Tạp chí Pi</a>
             </div>
         </div>

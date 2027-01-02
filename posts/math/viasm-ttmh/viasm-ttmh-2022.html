@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thử Thách Mùa Hè VIASM 2022</title>
+
+    <meta name="post-id" content="ViasmTtmh2022">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải kỳ thi Thử Thách Mùa Hè VIASM 2022 (ngày 16/07/2022, gồm buổi sáng và buổi chiều với 8 bài toán).">
+    <meta property="og:title" content="SMP — Thử Thách Mùa Hè VIASM 2022">
+    <meta property="og:description" content="Đề thi và gợi ý giải Thử Thách Mùa Hè VIASM 2022 gồm 8 bài toán trong 2 buổi thi.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/viasm-ttmh/viasm-ttmh-2022.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Thử Thách Mùa Hè 2022</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Viện Nghiên Cứu Cao Cấp Về Toán (VIASM)</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 16/07/2022 · 180 phút / buổi</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/viasm-ttmh/de-thi-viasm-ttmh.html" class="igo-nav-link">← Tổng quan Thử Thách Mùa Hè</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Buổi thi:</span>
+            <a href="#buoi-1">Buổi sáng</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#buoi-2">Buổi chiều</a>
+        </div>
+
+        <h2 id="buoi-1" class="igo-level-heading">Buổi sáng (16/07/2022)</h2>
+
+        <h3>Bài 1 (5 điểm)</h3>
+        <p>Tìm tất cả các cặp số nguyên tố $(p, q)$ sao cho $p(p^2 - p - 1) = q(2q + 3)$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Loại $p = q$, suy ra $p \mid 2q + 3$. Đặt $2q + 3 = kp$ ($k \in \mathbb{Z}^+$), thế vào được phương trình bậc hai $2p^2 - (k^2 + 2)p + 3k - 2 = 0$.</p>
+                <p>Xét biệt thức $\Delta = (k^2 + 2)^2 - 8(3k - 2)$ phải là số chính phương. Thử $k \le 5$ tìm được $(p, q) = (13, 31)$; với $k \ge 6$ thì $k^4 &lt; \Delta &lt; (k^2 + 2)^2$, suy ra $\Delta = (k^2 + 1)^2$ vô nghiệm.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (5 điểm)</h3>
+        <p>Gọi $S$ là tập hợp các số thực $k$ có tính chất sau: với mọi bộ số thực dương $(a, b, c)$ mà $ab + bc + ca = 1$, ta luôn có bất đẳng thức:</p>
+        $$\frac{a}{\sqrt{a^2 + ab + b^2 + k}} + \frac{b}{\sqrt{b^2 + bc + c^2 + k}} + \frac{c}{\sqrt{c^2 + ca + a^2 + k}} \ge \sqrt{\frac{3}{k + 1}}.$$
+        <p>a) Giả sử $k \in S$. Chứng minh rằng $k \ge 2$.</p>
+        <p>b) Chứng minh rằng $2 \in S$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Xét bộ $(a, b, c) = \left(x, x, \frac{1 - x^2}{2x}\right)$ với $x \in (0, 1)$ rồi cho $x \to 0^+$: vế trái tiến tới $1$, nên $1 \ge \sqrt{\frac{3}{k + 1}} \iff k \ge 2$.</p>
+                <p><b>b)</b> Áp dụng bất đẳng thức Hölder: $S^2 \cdot \sum_{\text{cyc}} a(a^2 + ab + b^2 + 2) \ge (a + b + c)^3$. Thay $2 = 2(ab + bc + ca)$ ta thấy $\sum_{\text{cyc}} a(a^2 + ab + b^2 + 2) = (a + b + c)^3$, suy ra $S \ge 1$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (5 điểm)</h3>
+        <p>Cho một hình thang cân (nhưng không phải là hình chữ nhật) và kẻ một đường chéo của nó (như vậy nhận được hai tam giác). Trên biên của mỗi tam giác thu được có một con kiến bò dọc trên đó. Tốc độ của chúng là không đổi và bằng nhau. Hai con kiến cũng không thay đổi hướng bò khi di chuyển và hướng của chúng là ngược nhau trên đường chéo. Chứng minh rằng với mọi vị trí ban đầu của các con kiến, chúng sẽ gặp nhau tại một thời điểm nào đó.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử hình thang cân $ABCD$ có $AB &gt; CD$ và đường chéo $AC$; kiến 1 bò theo $A \to C \to D \to A$, kiến 2 bò theo $A \to B \to C \to A$. Mỗi lần kiến 2 đi trọn một vòng $\triangle ABC$, kiến 1 đi được quãng đường lớn hơn chu vi $\triangle ACD$ một đoạn bằng $AB - CD$.</p>
+                <p>Chú ý $AB - CD &lt; BC + AC - CD = AD + AC - CD &lt; 2AC$, nên tại một lần kiến 2 đi qua $C$, khoảng cách từ kiến 1 đến $C$ (theo chiều bò) nhỏ hơn $2AC$, do đó hai con kiến sẽ gặp nhau trên đoạn $AC$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (5 điểm)</h3>
+        <p>Cho tam giác nhọn không cân $ABC$ nội tiếp đường tròn $(O)$. Lấy các điểm $M, N, P$ lần lượt trên các cạnh $AB, BC, CA$ sao cho $AMNP$ là hình bình hành. Đoạn thẳng $CM$ cắt $NP$ tại $E$; đoạn thẳng $BP$ cắt $NM$ tại $F$; và đoạn thẳng $BE$ cắt $CF$ tại $D$.</p>
+        <p>a) Chứng minh rằng ba điểm $A, D$ và $N$ thẳng hàng.</p>
+        <p>b) Gọi $I$ và $J$, theo thứ tự, là tâm đường tròn ngoại tiếp của các tam giác $MBF$ và $PCE$. Chứng minh rằng đường thẳng $OD$ đi qua trung điểm của $IJ$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Do $\frac{\overline{ME}}{\overline{MC}} = \frac{\overline{AP}}{\overline{AC}} = \frac{\overline{MF}}{\overline{MN}}$ nên $EF \parallel BC$. Từ đó tính được $\frac{\overline{DE}}{\overline{DB}} = \frac{\overline{BN}}{\overline{BC}} \cdot \frac{\overline{CN}}{\overline{BC}} = \frac{\overline{EN}}{\overline{BA}}$, suy ra $A, D, N$ thẳng hàng.</p>
+                <p><b>b)</b> Gọi $K, H$ lần lượt là giao điểm thứ hai của $BE$ với $(MBF)$ và $CF$ với $(PCE)$; $O'$ là tâm $(NEF)$. Phép vị tự tâm $D$ biến $\triangle ABC \mapsto \triangle NEF$ nên $D, O, O'$ thẳng hàng. Chứng minh $E, F, K, N, H$ cùng thuộc $(O')$, rồi lấy $U, V$ là giao điểm của $BE, CF$ với $(O)$ để chỉ ra $OI' \parallel OJ$ và $OI \parallel JO'$ (tức $OIO'J$ là hình bình hành, đường chéo $OO'$ đi qua trung điểm $IJ$).</p>
+            </div>
+        </details>
+
+        <h2 id="buoi-2" class="igo-level-heading">Buổi chiều (16/07/2022)</h2>
+
+        <h3>Bài 5 (5 điểm)</h3>
+        <p>Cho các số nguyên tố $p$ và $q$.</p>
+        <p>a) Giả sử $2^x q = p^y + 1$, trong đó $x, y$ là các số nguyên lớn hơn $1$. Hỏi $x$ có thể là hợp số hay không?</p>
+        <p>b) Giả sử $2^u q = p^v - 1$, trong đó $u$ là số nguyên tố và $v$ là số nguyên lớn hơn $1$. Xác định các giá trị có thể của $p$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Nếu $x$ là hợp số thì $p, y$ đều lẻ. Phân tích $p^y + 1 = (p + 1)(p^{y - 1} - p^{y - 2} + \cdots + 1)$ với thừa số thứ hai là số lẻ lớn hơn $1$, suy ra $q = p^{y - 1} - \cdots + 1$ và $p + 1 = 2^x$, tức $p = 2^x - 1$. Do $x$ là hợp số nên $2^x - 1$ cũng là hợp số, mâu thuẫn với $p$ nguyên tố. Vậy $x$ không thể là hợp số.</p>
+                <p><b>b)</b> Với $p = 3$ có $(q, u, v) = (2, 2, 2)$; với $p = 5$ có $(q, u, v) = (3, 3, 2)$. Giả sử $p &gt; 5$: nếu $v = xy$ ($y &gt; 1$ lẻ) thì $p^x - 1 = 2^u \implies x$ lẻ và $3 \mid 2^u + 1 \implies p = 3$ (loại). Nếu $v$ là lũy thừa của $2$ thì $3 \mid p^2 - 1 \mid p^v - 1 \implies q = 3$ và chỉ có $p = 7$ thỏa mãn phần kiểm tra chẵn, nhưng với $v = 2$ hay $v \ge 4$ đều loại. Đáp số: $p \in \{3, 5\}$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6 (5 điểm)</h3>
+        <p>Cho $P(x) = x^{2022} + a_{2021}x^{2021} + \cdots + a_1 x + 1$ là một đa thức với hệ số thực.</p>
+        <p>a) Giả sử $2021 a_{2021}^2 - 4044 a_{2020} &lt; 0$. Chứng minh rằng đa thức $P(x)$ không thể có $2022$ nghiệm thực.</p>
+        <p>b) Giả sử $a_1^2 + a_2^2 + \cdots + a_{2021}^2 \le \frac{4}{2021}$. Chứng minh rằng $P(x) \ge 0$ với mọi số thực $x$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Nếu $P(x)$ có đủ $2022$ nghiệm thực, theo định lý Rolle thì $P^{(2020)}(x)$ là tam thức bậc hai có $2$ nghiệm thực. Xét $\Delta' \ge 0$ thu được $2021 a_{2021}^2 - 4044 a_{2020} \ge 0$, mâu thuẫn.</p>
+                <p><b>b)</b> Thay $2022$ bởi $2n$ và áp dụng Cauchy–Schwarz cho $|a_{2n - 1} r^{2n - 1} + \cdots + a_1 r|$, đưa về chứng minh $(2n - 1)(s^n + 1)^2 \ge 4(s^{2n - 1} + \cdots + s)$ với $s = r^2 \ge 0$. Sử dụng đánh giá $(s^n + 1)^2 \ge s^k + s^{2n - k} + s^{n - k} + s^{n + k}$ cho từng $k = 1, \dots, n - 1$ và $(s^n + 1)^2 \ge 4s^n$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7 (5 điểm)</h3>
+        <p>Cho tam giác $ABC$. Đường tròn nội tiếp $(I)$ của tam giác $ABC$ tiếp xúc với các cạnh $CA$ và $AB$ lần lượt tại $E$ và $F$. Một điểm $P$ di chuyển trên đoạn thẳng $EF$. Đường thẳng $PB$ cắt $CA$ tại $M$; đường thẳng $MI$ cắt đường thẳng qua $C$ và vuông góc $AC$ tại $N$. Chứng minh rằng khi $P$ di chuyển, đường thẳng qua $N$ và vuông góc $PC$ luôn đi qua một điểm cố định.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Dùng bổ đề: Cho tứ giác $ABCD$ ngoại tiếp $(I)$, lấy $M \in IB$ và $N \in ID$ sao cho $AM \perp AB, AN \perp AD$, khi đó $MN \perp AC$ (chứng minh bằng $MC^2 - MA^2 = (BC - AB)^2 = (DC - AD)^2 = NC^2 - NA^2$).</p>
+                <p>Lấy $Q \in AB$ sao cho $MQ$ tiếp xúc $(I)$. Tứ giác $BQMC$ ngoại tiếp và theo tính chất quen thuộc thì $CQ, BM, EF$ đồng quy tại $P$. Gọi $R$ là giao điểm cố định của $BI$ với đường thẳng qua $C$ vuông góc $BC$. Áp dụng bổ đề cho tứ giác $BQMC$ suy ra $NR \perp CQ \equiv CP$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 8 (5 điểm)</h3>
+        <p>Một Câu lạc bộ gồm $n$ thành viên lên kế hoạch tổ chức một số buổi tập luyện thể thao, đảm bảo các yêu cầu sau:</p>
+        <p>i) Mỗi thành viên tham gia tất cả các buổi tập;</p>
+        <p>ii) Ở mỗi buổi tập, CLB chia làm $3$ nhóm: nhóm Bơi lội, nhóm Xe đạp và nhóm Chạy bộ (mỗi thành viên tham gia một nhóm và mỗi nhóm gồm ít nhất một người);</p>
+        <p>iii) Với hai thành viên bất kỳ của CLB, có thể tìm được ít nhất một buổi tập mà hai người không nằm trong cùng một nhóm.</p>
+        <p>a) Giả sử $n = 9$. Biết rằng CLB đã tổ chức được một buổi tập và còn tổ chức thêm một buổi tập nữa. Hỏi có bao nhiêu cách chia nhóm cho buổi tập thứ hai?</p>
+        <p>b) Giả sử $n = 2022$. Hỏi CLB cần phải tổ chức ít nhất bao nhiêu buổi tập?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Do điều kiện iii) và nguyên lý Dirichlet, mỗi nhóm ở buổi thứ nhất có không quá $3$ người, tức mỗi nhóm đúng $3$ người. Sang buổi thứ hai, $3$ người trong cùng một nhóm cũ phải phân vào $3$ nhóm khác nhau (có $3! = 6$ cách), nên tổng số cách chia là $6^3 = 216$.</p>
+                <p><b>b)</b> Gọi $k$ là số buổi tập. Gán cho mỗi thành viên một xâu tam phân độ dài $k$ ghi lại nhóm của họ ở từng buổi. Điều kiện iii) tương đương các xâu đôi một phân biệt, nên $n \le 3^k$. Với $n = 2022$, giá trị nhỏ nhất là $k = \lceil \log_3 2022 \rceil = 7$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

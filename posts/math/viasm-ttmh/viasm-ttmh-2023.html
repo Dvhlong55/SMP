@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thử Thách Mùa Hè VIASM 2023</title>
+
+    <meta name="post-id" content="ViasmTtmh2023">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải kỳ thi Thử Thách Mùa Hè VIASM 2023 (ngày 22/07/2023, gồm buổi sáng và buổi chiều với 8 bài toán).">
+    <meta property="og:title" content="SMP — Thử Thách Mùa Hè VIASM 2023">
+    <meta property="og:description" content="Đề thi và gợi ý giải Thử Thách Mùa Hè VIASM 2023 gồm 8 bài toán trong 2 buổi thi.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/viasm-ttmh/viasm-ttmh-2023.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Thử Thách Mùa Hè 2023</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Viện Nghiên Cứu Cao Cấp Về Toán (VIASM)</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 22/07/2023 · 180 phút / buổi</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/viasm-ttmh/de-thi-viasm-ttmh.html" class="igo-nav-link">← Tổng quan Thử Thách Mùa Hè</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Buổi thi:</span>
+            <a href="#buoi-1">Buổi sáng</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#buoi-2">Buổi chiều</a>
+        </div>
+
+        <h2 id="buoi-1" class="igo-level-heading">Buổi sáng (22/07/2023)</h2>
+
+        <h3>Bài 1 (5 điểm)</h3>
+        <p>Tìm số thực dương $k$ lớn nhất sao cho bất đẳng thức</p>
+        $$a^3 + b^3 + c^3 - 3 \ge k(3 - ab - bc - ca)$$
+        <p>đúng với mọi bộ ba số thực dương $(a, b, c)$ thỏa mãn điều kiện $a + b + c = 3$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Cho $a = b = x, c = 3 - 2x$ với $x \in \left(0, \frac{3}{2}\right) \setminus \{1\}$ rút được $k \le 8 - 2x$. Cho $x \to \left(\frac{3}{2}\right)^-$ được $k \le 5$.</p>
+                <p>Với $k = 5$, giả sử $c = \min\{a, b, c\} \le 1$ ($a + b \ge 2$). Dùng đánh giá $a^3 + b^3 + 5ab = \frac{(a + b)^3}{4} + \frac{5(a + b)^2}{4} + \frac{(a - b)^2(3a + 3b - 5)}{4} \ge \frac{(a + b)^3}{4} + \frac{5(a + b)^2}{4}$ rồi đưa về một biến $c$: $18 + \frac{3}{4}c(1 - c)^2 \ge 18$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (5 điểm)</h3>
+        <p>Tìm tất cả các số nguyên dương $n$ sao cho tồn tại các số nguyên dương $a, b, m$ thỏa mãn</p>
+        $$(a + b\sqrt{n})^{2023} = \sqrt{m} + \sqrt{m + 2022}.$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Nếu $n$ chính phương thì $\sqrt{m} + \sqrt{m + 2022}$ nguyên và $\sqrt{m + 2022} - \sqrt{m}$ hữu tỉ, kéo theo $m$ và $m + 2022$ cùng là số chính phương (mâu thuẫn vì hiệu chia $4$ dư $2$).</p>
+                <p>Do đó $n$ không chính phương. Bình phương hai vế được $(a + b\sqrt{n})^{4046} = 2m + 2022 + 2\sqrt{m^2 + 2022m}$. Viết vế trái dạng $c + d\sqrt{n}$ ($c, d \in \mathbb{Z}^+$), chứng minh $c = 2m + 2022$ và $d\sqrt{n} = 2\sqrt{m^2 + 2022m}$, suy ra $(a - b\sqrt{n})^{4046} = 2m + 2022 - 2\sqrt{m^2 + 2022m}$. Nhân lại được $(a^2 - b^2 n)^{4046} = 2022^2$, vô lý vì $\sqrt[2023]{2022}$ không nguyên. Đáp số: không tồn tại $n$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (5 điểm)</h3>
+        <p>Cho bàn cờ vua $8 \times 8$. Mỗi quân mã được phép di chuyển giữa hai ô nằm ở hai đỉnh đối nhau của các hình chữ nhật kích thước $2 \times 3$ hoặc $3 \times 2$. Có bốn quân mã di chuyển trên bàn cờ, đều xuất phát từ cùng một ô $X$ và quay trở về $X$ rồi dừng lại. Giả sử mỗi ô trên bàn cờ đều có ít nhất một trong bốn con mã nói trên di chuyển qua. Chứng minh rằng tồn tại ô $Y$ khác ô $X$ sao cho nó được di chuyển qua không ít hơn hai lần bởi cùng một quân mã hoặc bởi các quân mã khác nhau.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử phản chứng mỗi ô khác $X$ được đi qua đúng $1$ lần. Bỏ ô $X$ còn $63$ ô. Gọi $a, b, c, d$ là số ô mà $4$ quân mã đi qua (trừ $X$) thì $a + b + c + d = 63$.</p>
+                <p>Do tổng lẻ nên tồn tại ít nhất một quân mã đi qua số chẵn ô khác $X$ (đặt là $2k$ bước đến ô cuối $Y$). Tô màu bàn cờ đen trắng (mỗi bước mã đổi màu ô): sau $2k$ bước, ô $Y$ cùng màu với $X$, nên từ $Y$ không thể quay về $X$ trong $1$ bước.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (5 điểm)</h3>
+        <p>Cho tam giác nhọn không cân $ABC$ ngoại tiếp đường tròn $(I)$. $D, E, F$ lần lượt là tiếp điểm của $(I)$ và $BC, CA, AB$. $P$ là hình chiếu vuông góc của $D$ trên $EF$. $DP$ cắt $(I)$ tại điểm thứ hai $K$ (khác $D$), $L$ là hình chiếu vuông góc của $A$ trên $IK$. Đường tròn ngoại tiếp các tam giác $LEC, LFB$ cắt $(I)$ lần thứ hai tương ứng tại $M, N$ ($M$ khác $E$, $N$ khác $F$). Chứng minh rằng $M, N, P$ thẳng hàng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $X$ là giao điểm thứ hai của $(ABC)$ và $(AEF)$; $Y$ là giao điểm thứ hai của $(LFB)$ và $(LEC)$; $Z = LY \cap AX$. Chứng minh $Y, B, C$ thẳng hàng và $Y, L, K, D$ đồng viên bằng biến đổi góc.</p>
+                <p>Từ đó $ZL \perp PK$, dẫn đến $\triangle ZLA \sim \triangle PKI$ và $\triangle LXZ \sim \triangle IDP$, suy ra $Z, K, P$ thẳng hàng. Khi đó $Z$ là tâm đẳng phương của $(LFB), (LEC), (I)$ nên $Z, M, E$ và $Z, F, N$ thẳng hàng. Kết hợp cực – đối cực qua $(I)$ thấy $P$ thuộc đường đối cực $\Delta_Z$ và $EF, MN, \Delta_Z$ đồng quy tại $P$.</p>
+            </div>
+        </details>
+
+        <h2 id="buoi-2" class="igo-level-heading">Buổi chiều (22/07/2023)</h2>
+
+        <h3>Bài 5 (5 điểm)</h3>
+        <p>Tìm tất cả các số nguyên $m, n, p$ đôi một khác nhau và khác $0$ sao cho đa thức</p>
+        $$F(x) = x(x - m)(x - n)(x - p) + 1$$
+        <p>phân tích được thành tích của hai đa thức có bậc khác không với các hệ số nguyên.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Giả sử $F(x) = P(x)Q(x)$ với $P, Q \in \mathbb{Z}[x]$ cùng hệ số cao nhất $1$. Thay $x \in \mathcal{A} = \{0, m, n, p\}$ được $P(x)Q(x) = 1 \implies P(x) = Q(x) \in \{1, -1\}$. Vì $\deg(P - Q) &lt; 4$ nhưng có $4$ nghiệm phân biệt nên $P(x) \equiv Q(x)$.</p>
+                <p>Do đó $x(x - m)(x - n)(x - p) = (P(x) - 1)(P(x) + 1)$. Không mất tính tổng quát, $P(x) \pm 1 = x(x - m)$ và $P(x) \mp 1 = (x - n)(x - p)$. Trừ vế theo vế thu được $m = n + p$ và $np = \pm 2$. Đáp số (sai khác hoán vị): $(3, 2, 1), (-3, -2, -1), (-1, -2, 1), (1, 2, -1)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 6 (5 điểm)</h3>
+        <p>Cho bảng ô vuông $20 \times 101$ gồm $20$ hàng và $101$ cột. Người ta muốn điền các số $0$ và $1$ vào các ô vuông đơn vị của bảng thỏa mãn các điều kiện sau:</p>
+        <p>1. Mỗi ô vuông có đúng một số được điền.</p>
+        <p>2. Mỗi cột được điền đúng $2$ số $1$.</p>
+        <p>3. Hai hàng bất kì có không quá một cột được điền hai số $1$.</p>
+        <p>a) Hỏi có tất cả bao nhiêu cách điền số thỏa mãn.</p>
+        <p>b) Với một cách điền số thỏa mãn, ta đánh số các hàng theo thứ tự từ trên xuống dưới. Bộ ba hàng (phân biệt, không tính thứ tự) $\{a; b; c\}$ được gọi là <em>đoàn kết</em> nếu bộ số ở ba hàng lần lượt là $(a_1, a_2, \dots, a_{101})$, $(b_1, b_2, \dots, b_{101})$, và $(c_1, c_2, \dots, c_{101})$ thỏa mãn</p>
+        $$\sum_{i=1}^{101} (a_i b_i + b_i c_i + c_i a_i) = 3.$$
+        <p>Chứng minh rằng luôn tồn tại ít nhất $10$ bộ số đoàn kết.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Mỗi cột ứng với một cặp hàng phân biệt (tổng cộng $\binom{20}{2} = 190$ cặp) và các cột chọn các cặp khác nhau, nên số cách điền là $A_{190}^{101} = \frac{190!}{89!}$.</p>
+                <p><b>b)</b> Mô hình hóa thành đồ thị đơn $G$ gồm $20$ đỉnh (hàng), $101$ cạnh (cột); bộ đoàn kết chính là một tam giác. Chứng minh mệnh đề tổng quát bằng quy nạp: <em>Đồ thị đơn có $2n$ đỉnh và $n^2 + 1$ cạnh chứa ít nhất $n$ tam giác</em>. Chọn cạnh $uv$ có $d(u) + d(v) - 2 = m$ nhỏ nhất rồi xét $3$ trường hợp $m &gt; 2n, m = 2n, m &lt; 2n$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 7 (5 điểm)</h3>
+        <p>Cho $(a_n)_{n \ge 1}$ là một dãy các số nguyên dương tăng. Giả sử tồn tại hằng số dương $M$ sao cho</p>
+        $$0 &lt; a_{n+1} - a_n &lt; M \cdot a_n^{5/8} \quad \text{với mọi } n \ge 1.$$
+        <p>Chứng minh rằng tồn tại số thực $A$ sao cho với mỗi số nguyên dương $k$, $\lfloor A^{3^k} \rfloor$ là một số hạng của $(a_n)_{n \ge 1}$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Chọn $M &gt; a_1$. Với mọi $N &gt; M^8$, lấy $n$ lớn nhất sao cho $a_n \le N^3$, khi đó $N^3 &lt; a_{n+1} &lt; N^3 + M N^{15/8} &lt; N^3 + N^2 &lt; (N + 1)^3 - 1$.</p>
+                <p>Bắt đầu từ một số hạng $a_{n_0} &gt; M^8$, xây dựng dãy con $(a_{n_k})$ thỏa $a_{n_k}^3 &lt; a_{n_{k+1}} &lt; (a_{n_k} + 1)^3 - 1$. Đặt $u_k = a_{n_k}^{1/3^k}$ (tăng) và $v_k = (a_{n_k} + 1)^{1/3^k}$ (giảm) với $u_k &lt; v_k$. Lấy $A = \lim_{k \to \infty} u_k$ suy ra $a_{n_k} &lt; A^{3^k} &lt; a_{n_k} + 1 \implies \lfloor A^{3^k} \rfloor = a_{n_k}$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 8 (5 điểm)</h3>
+        <p>Cho hình bình hành $ABCD$ và một điểm $P$ bất kỳ. Gọi $O$ là giao điểm của hai đường chéo $AC$ và $BD$. Đường tròn ngoại tiếp tam giác $POB$ và $POC$ cắt đường tròn ngoại tiếp tam giác $OAD$ theo thứ tự tại $Q$ và $R$ (khác $O$). Dựng các hình bình hành $PQAM$ và $PRDN$. Chứng minh rằng đường tròn ngoại tiếp tam giác $MNP$ đi qua $O$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Phát biểu lại bài toán (thay tên điểm qua đối xứng/tịnh tiến): Cho $\triangle ABC$ và điểm $P$ bất kỳ; $B', C'$ đối xứng $B, C$ qua $P$; $(PBC)$ cắt $(PAB'), (PAC')$ tại $X, Y$; $X', Y'$ đối xứng $X, Y$ qua trung điểm $CA, AB$. Chứng minh $A, X', Y', P$ đồng viên.</p>
+                <p>Dựng $B_1, C_1$ đối xứng $B, C$ qua trung điểm $CA, AB$; đường qua $B_1 \parallel PB$ cắt đường qua $C_1 \parallel PC$ tại $Q$; $P_b, P_c$ đối xứng $P$ qua trung điểm $CA, AB$. Lấy $Z = (QBP_c) \cap (QCP_b)$, dùng biến đổi góc định hướng chứng minh $Z \in (PP_b P_c)$, $Z \in (AX'Y')$ và $\angle ZY'A + \angle APZ = 180^\circ$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thử Thách Mùa Hè VIASM 2024</title>
+
+    <meta name="post-id" content="ViasmTtmh2024">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải kỳ thi Thử Thách Mùa Hè VIASM 2024 gồm 6 bài toán Số học, Đa thức, Tổ hợp, Phương trình hàm và Hình học.">
+    <meta property="og:title" content="SMP — Thử Thách Mùa Hè VIASM 2024">
+    <meta property="og:description" content="Đề thi và gợi ý giải Thử Thách Mùa Hè VIASM 2024 gồm 6 bài toán kèm hướng dẫn bám sát đáp án chính thức.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/viasm-ttmh/viasm-ttmh-2024.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Thử Thách Mùa Hè 2024</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Viện Nghiên Cứu Cao Cấp Về Toán (VIASM)</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">6 bài tự luận · Thang điểm 7/bài</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/viasm-ttmh/de-thi-viasm-ttmh.html" class="igo-nav-link">← Tổng quan Thử Thách Mùa Hè</a>
+        </div>
+
+        <h3>Bài 1 (7 điểm)</h3>
+        <p>Tìm các số nguyên dương $a, b, c$ sao cho tồn tại các số nguyên dương $k, g$ thỏa mãn</p>
+        $$\gcd(a^n + 2024bc,\; b^n + 2024ca,\; c^n + 2024ab) = g$$
+        <p>với mọi $n \ge k$ (ký hiệu $\gcd(x, y, z)$ chỉ ước chung lớn nhất của ba số nguyên dương $x, y, z$).</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Xét $n = 2k\varphi(1 + 2024abc) - 1 \ge k$. Theo định lý Euler, $a^{n+1} \equiv 1 \pmod{1 + 2024abc}$, suy ra $a(a^n + 2024bc) \equiv 0 \pmod{1 + 2024abc}$, nên $1 + 2024abc \mid a^n + 2024bc$. Tương tự với $b, c$, ta được $1 + 2024abc \mid g$.</p>
+                <p>Sau đó chọn $n = k\varphi(1 + 2024abc) \ge k$, suy ra $a^n + 2024bc \equiv 1 + 2024bc \pmod{1 + 2024abc}$, nên $1 + 2024abc \mid 1 + 2024bc$. Do $a, b, c \in \mathbb{Z}^+$ nên buộc $a = 1$. Tương tự $b = c = 1$. Đáp số: $(a, b, c) = (1, 1, 1)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (7 điểm)</h3>
+        <p>Ký hiệu $\mathbb{Q}[x, y, z]$ là tập các đa thức hệ số hữu tỷ với ba biến $x, y, z$. Ba đa thức $U, V, W \in \mathbb{Q}[x, y, z]$ được gọi là <em>ba đa thức thân thiết</em> nếu tồn tại các đa thức $P, Q, R \in \mathbb{Q}[x, y, z]$ sao cho</p>
+        $$U^{2024} \cdot P + V^{2024} \cdot Q + W^{2024} \cdot R = 2024.$$
+        <p>(a) Hỏi $U, V, W$ có là ba đa thức thân thiết nếu</p>
+        $$U = x + 5y + 4, \quad V = 2y + z + 3, \quad W = x + 3y + z?$$
+        <p>(b) Hỏi $U, V, W$ có là ba đa thức thân thiết nếu</p>
+        $$U = x + 5y + 4, \quad V = 2y + z + 3, \quad W = x + 3y - z?$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>(a)</b> Giải hệ $U = V = W = 0$ được nghiệm hữu tỷ $(x, y, z) = \left(\frac{19}{4}, -\frac{7}{4}, \frac{1}{2}\right)$. Thay vào đẳng thức suy ra $0 = 2024$, vô lý. Vậy câu trả lời là <b>không</b>.</p>
+                <p><b>(b)</b> Chú ý $U = V + W + 1$. Trước hết khai triển nhị thức Newton $(x + y)^{4048} = x^{2024}A(x, y) + y^{2024}B(x, y)$. Theo thuật toán Euclid trong $\mathbb{Q}[x]$, vì $\gcd((x + 1)^{2024}, x^{4048}) = 1$ nên tồn tại $S(x), T(x) \in \mathbb{Q}[x]$ để $(x + 1)^{2024}S(x) + x^{4048}T(x) = 1$. Thay $x \mapsto V + W$ rồi nhân hai vế với $2024$ ta tìm được $P, Q, R$ thỏa mãn. Câu trả lời là <b>có</b>.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (7 điểm)</h3>
+        <p>Một quốc gia có $m$ thành phố ($m \ge 4$), trong đó thành phố $\mathcal{H}$ là thủ đô. Giữa hai thành phố bất kỳ có không quá một đường bay thẳng nối chúng, và từ $\mathcal{H}$ có thể đi đến mọi thành phố khác bằng đường hàng không. Đối với mỗi thành phố $\omega$, gọi $s(\omega)$ là số nhỏ nhất sao cho từ $\mathcal{H}$ có thể đi tới $\omega$ qua $s(\omega)$ đường bay thẳng. Giả sử rằng với hai thành phố phân biệt $\omega$ và $\omega'$, ta luôn có $s(\omega) \ne s(\omega')$.</p>
+        <p>1. Chứng minh rằng tồn tại ba thành phố $x, y, z$ sao cho không có đường bay thẳng nối $x$ và $z$, nhưng có các đường bay thẳng tương ứng nối $x$ và $y$, nối $y$ và $z$.</p>
+        <p>2. Người ta lập một đường bay thẳng nối hai thành phố $x$ và $z$ ở trên, và sau đó không lập thêm đường bay thẳng nào nữa. Kể từ đó cho đến nay, người ta để ý thấy rằng dân số của mỗi thành phố $\omega$ trong mỗi năm đều tuân theo quy luật sau: Dân số của $\omega$ năm nay bằng phần nguyên của trung bình cộng dân số trong năm ngoái của tất cả các thành phố có đường bay thẳng đến $\omega$. Chứng minh rằng nếu quy luật trên cứ thế tiếp tục, thì sẽ đến lúc dân số thủ đô $\mathcal{H}$ không còn thay đổi qua mỗi năm.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>1.</b> Biểu diễn bằng đồ thị $\mathcal{G} = (V, E)$. Do các khoảng cách $s(\omega)$ đôi một phân biệt nên $\mathcal{G}$ là đồ thị liên thông. Nếu $\mathcal{G}$ không phải đồ thị hai phe thì nó chứa chu trình lẻ (suy ra tồn tại đường đi độ dài $2$ không khép kín? Hoặc chứng minh trực tiếp: $\mathcal{G}$ không có cạnh nối hai đỉnh cùng chẵn/lẻ). Thực tế trong đáp án: nếu $\mathcal{G}$ là đồ thị hai phe và không có đỉnh bậc $\ge 2$ thì mọi đỉnh bậc $1$, mâu thuẫn vì $|E| \ge m - 1 &gt; \frac{m}{2}$ ($m \ge 4$). Chọn đỉnh $y$ bậc $\ge 2$ và hai đỉnh $x, z$ kề $y$; vì hai phe nên $xz \notin E$.</p>
+                <p><b>2.</b> Sau khi thêm cạnh $xz$, đồ thị xuất hiện chu trình lẻ $x - y - z - x$, do đó giữa hai đỉnh bất kỳ luôn tồn tại đường đi độ dài chẵn. Xét dãy $a_n$ là dân số lớn nhất ở năm thứ $n$: dãy $(a_n)$ không tăng và bị chặn dưới bởi $0$, nên ổn định tại $M$ kể từ năm $N$. Chứng minh phản chứng nếu có đỉnh nào dân số $&lt; M$ sau năm $N$ thì lan truyền qua các đường đi chẵn/lẻ dẫn tới mâu thuẫn.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (7 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R}^+ \to \mathbb{R}^+$ thỏa mãn</p>
+        $$f(2024x + f(x) + y) = f(2025x) + f(y)$$
+        <p>với mọi $x, y &gt; 0$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>Cách 1:</b> Dùng bổ đề: nếu $f, g, h : \mathbb{R}^+ \to \mathbb{R}^+$ thỏa $f(g(x) + y) = h(x) + f(y)$ thì $\frac{g(x)}{h(x)}$ là hằng số. Áp dụng được $2024x + f(x) = \alpha f(2025x)$ với $\alpha &gt; 0$, suy ra $f(\alpha f(x) + y) = f(x) + f(y)$. Lặp lại phép thế trong phương trình ban đầu để tìm $\alpha = 1$.</p>
+                <p><b>Cách 2:</b> Chứng minh $f(x) \ge x$ (nếu $f(x_0) &lt; x_0$, chọn $y = x_0 - f(x_0)$ gặp mâu thuẫn). Xét hai trường hợp: nếu có $x_0$ để $2024x_0 + f(x_0) \ne f(2025x_0)$ thì suy ra hàm tuần hoàn chu kỳ $T &gt; 0$, mâu thuẫn với $f(x) \ge x$. Vậy $2024x + f(x) = f(2025x)$, kéo theo $f(f(x) + y) = f(x) + f(y)$ và $f(y) - f(y - x) = x$ với $y &gt; x &gt; 0$. Đáp số: $f(x) = x + c$ ($c \ge 0$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (7 điểm)</h3>
+        <p>Cho tam giác nhọn, không cân $ABC$ ngoại tiếp đường tròn $(I)$, $D$ là tiếp điểm của $(I)$ và $BC$. $BE, CF$ là các đường cao của tam giác $ABC$ ($E \in AC, F \in AB$). Đường tròn $(BDE)$ cắt $AB$ lần thứ hai tại $K$ (khác $B$), đường tròn $(CDF)$ cắt $AC$ lần thứ hai tại $H$ (khác $C$). $KH$ cắt $(BDE)$ lần thứ hai tại $X$ (khác $K$) và $KH$ cắt $(CDF)$ lần thứ hai tại $Y$ (khác $H$). Chứng minh rằng tâm đường tròn nội tiếp tam giác $DXY$ thuộc $(I)$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $P, Q$ là giao điểm của $DI$ với $AC, AB$; $M, N$ là tiếp điểm của $(I)$ với $AB, AC$; $S$ là giao điểm thứ hai của $CI$ với $(CDF)$; $J$ là tâm nội tiếp $\triangle DXY$. Chứng minh $P, Q, H, K$ đồng viên (đường kính $PQ$), suy ra $DY \parallel CF$ và $DX \parallel BE$.</p>
+                <p>Vì $CS$ là phân giác $\angle HCD$ nên $YS$ là phân giác $\angle HYD$, suy ra $S, J, Y$ thẳng hàng. Biến đổi góc định hướng chứng minh $S, M, I, Q$ đồng viên $\implies S, M, Y$ thẳng hàng $\implies M, J, Y$ thẳng hàng. Tương tự $N, J, X$ thẳng hàng. Cuối cùng dùng $\triangle DXY \sim \triangle ABC$ (ngược hướng) để suy ra $(JM, JN) = (DM, DN) \pmod \pi$, tức $J, M, N, D$ đồng viên (nên $J \in (I)$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 6 (7 điểm)</h3>
+        <p>Tìm các số nguyên dương $x, y$ sao cho $(2xy + x + y + 3)(2xy - x + y)$ là số chính phương.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>Trường hợp 1 ($y = 1$):</b> Phương trình trở thành $(3x + 4)(x + 1) = z^2$. Do $\gcd(3x + 4, x + 1) = 1$, đặt $x + 1 = v^2, 3x + 4 = u^2$ được phương trình Pell $u^2 - 3v^2 = 1$, nghiệm cơ sở $(2, 1)$. Ta thu được họ nghiệm $(x, y) = (v_n^2 - 1, 1)$ với $n \ge 2$, trong đó $v_n = \frac{(2 + \sqrt{3})^n - (2 - \sqrt{3})^n}{2\sqrt{3}}$.</p>
+                <p><b>Trường hợp 2 ($y \ge 2$):</b> Đặt $2xy + x + y + 3 = da^2$ và $2xy - x + y = db^2$. Khử $x$ và đặt $k = 2y - 1 \ge 3$ thu được $ka^2 - (k + 2)b^2 = \frac{2k - 1}{d}$. Nhân với $k \cdot 1^2 - (k + 2) \cdot 1^2 = -2$ đưa về phương trình Pell âm $X^2 - k(k + 2)Y^2 = -N$ với $N = \frac{2(2k - 1)}{d}$. Dùng bổ đề chặn nghiệm nhỏ nhất $(X_1, Y_1)$ suy ra $Y_1 &lt; \sqrt{2}$, buộc $Y_1 = d = 1$, dẫn tới $X_1^2 = (k - 1)^2 + 1$, vô lý với $k \ge 3$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Thử Thách Mùa Hè VIASM 2026</title>
+
+    <meta name="post-id" content="ViasmTtmh2026">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải kỳ thi Thử Thách Mùa Hè Trường hè VIASM Phenikaa – Pleiku 2026 (ngày 11/07/2026, gồm 2 buổi với 7 bài toán).">
+    <meta property="og:title" content="SMP — Thử Thách Mùa Hè VIASM 2026">
+    <meta property="og:description" content="Đề thi và gợi ý giải Thử Thách Mùa Hè VIASM 2026 gồm 7 câu trong 2 buổi thi.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/viasm-ttmh/viasm-ttmh-2026.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Thử Thách Mùa Hè 2026</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Trường hè VIASM Phenikaa – Pleiku 2026</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 11/07/2026 · 180 phút / buổi</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/viasm-ttmh/de-thi-viasm-ttmh.html" class="igo-nav-link">← Tổng quan Thử Thách Mùa Hè</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Buổi thi:</span>
+            <a href="#buoi-1">Buổi thi thứ nhất</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#buoi-2">Buổi thi thứ hai</a>
+        </div>
+
+        <h2 id="buoi-1" class="igo-level-heading">Buổi thi thứ nhất (sáng 11/07)</h2>
+
+        <h3>Câu 1</h3>
+        <p>Tìm tất cả các hàm giảm nghiêm ngặt $f : \mathbb{Z} \to \mathbb{Z}$ thỏa mãn với mọi $x, y \in \mathbb{Z}$ thì</p>
+        $$\begin{cases} f(xy) + f(x)f(y) = 0, \\ f(xf(y)) + yf(x) = xf(y) + f(yf(x)). \end{cases}$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ phương trình (1), cho $x = y = 0$ và $x = y = 1$ thu được $f(0), f(1) \in \{0, -1\}$; kết hợp $f$ giảm nghiêm ngặt suy ra $f(0) = 0, f(1) = -1$. Cho $x = y = -1$ được $f(-1) = 1$, rồi thế $y = -1$ vào (1) suy ra $f(-x) = -f(x)$ ($f$ lẻ).</p>
+                <p>Thế $x = 1$ vào (2) thu được $f(f(y)) = y$, nên $f$ là song ánh giảm nghiêm ngặt từ $\mathbb{Z}$ lên $\mathbb{Z}$. Điều này buộc $f(x + 1) = f(x) - 1$ với mọi $x \in \mathbb{Z}$, suy ra $f(x) = -x$.</p>
+            </div>
+        </details>
+
+        <h3>Câu 2</h3>
+        <p>Cho tam giác $ABC$ nhọn và không cân và $M$ là một điểm tùy ý không thuộc đường tròn ngoại tiếp tam giác $ABC$. Gọi $D, E, F$ lần lượt là hình chiếu vuông góc của $M$ trên $BC, CA, AB$. Đường tròn ngoại tiếp tam giác $DEF$ cắt $BC$ lần thứ hai tại $A_0$. Gọi $A_1$ là trực tâm tam giác $A_0EF$. Các điểm $B_1, C_1$ được xác định tương tự. Chứng minh rằng các tam giác $ABC, A_1B_1C_1$ đồng dạng.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Gọi $M'$ là điểm liên hợp đẳng giác của $M$ trong $\triangle ABC$ và $N$ là tâm $(DEF)$. Khi đó $N$ là trung điểm $MM'$ và $A_0, B_0, C_0$ lần lượt là hình chiếu của $M'$ trên $BC, CA, AB$.</p>
+                <p>Gọi $H$ là trực tâm $\triangle DEF$. Do $DH \parallel A_0A_1$ và $DH = A_0A_1 = 2d(N, EF)$ nên $HA_1A_0D$ là hình bình hành $\implies HA_1 = DA_0$. Tương tự $HB_1 = EB_0$. Dựng hình chiếu $X, Y$ của $M'$ lên $MD, ME$ để chứng minh $\triangle HA_1B_1 = \triangle M'XY$ (c.g.c), suy ra $A_1B_1 = XY = MM'\sin C = \frac{MM'}{2R} AB$.</p>
+            </div>
+        </details>
+
+        <h3>Câu 3</h3>
+        <p>Tìm các đa thức monic hệ số nguyên $P(x)$ sao cho tồn tại đa thức monic hệ số nguyên $Q(x)$ thỏa mãn với mọi số nguyên dương $m, n$ thì $P(m^2 + mn + n^2) \ne 0$ và</p>
+        $$P(m^2 + mn + n^2) \mid Q(m^4 + m^2n^2 + n^4).$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Nếu $P$ là hằng thì $P(x) = 1$ (thỏa mãn). Xét $\deg P = t \ge 1$. Dùng bổ đề: nếu $F, G \in \mathbb{Z}[x]$ thỏa $F(n) \mid G(n)$ với vô số $n \in \mathbb{Z}^+$ thì $F(x) \mid G(x)$ trong $\mathbb{Q}[x]$.</p>
+                <p>Cho $m = kn$ ($k \in \mathbb{Z}^+$ cố định), suy ra $P((k^2 + k + 1)x) \mid Q((k^4 + k^2 + 1)x^2)$ trong $\mathbb{Q}[x]$. Gọi $a$ là một nghiệm phức của $P(x)$ và thay $x = \frac{a}{k^2 + k + 1}$ thu được $Q\!\left(\frac{k^2 - k + 1}{k^2 + k + 1} a^2\right) = 0$ với mọi $k \ge 1$. Nếu $a \ne 0$, do hàm $f(k) = \frac{k^2 - k + 1}{k^2 + k + 1}$ tăng ngặt trên $[1, +\infty)$ nên $Q$ có vô số nghiệm, vô lý. Vậy $P(x) = x^t$. Đáp số: $P(x) = 1$ hoặc $P(x) = x^t$ ($t \in \mathbb{Z}^+$).</p>
+            </div>
+        </details>
+
+        <h3>Câu 4</h3>
+        <p>Có hai quốc gia $A$ và $B$ mà ở quốc gia $A$ có $2026$ sân bay, còn quốc gia $B$ có $2027$ sân bay. Giữa mỗi sân bay của quốc gia $A$ và mỗi sân bay của quốc gia $B$, có đúng $1$ tuyến bay hai chiều, không có tuyến bay nào khác.</p>
+        <p>Mỗi tuyến bay được khai thác độc quyền bởi đúng một trong hai hãng hàng không $X$ và $Y$. Biết rằng số tuyến bay do $X$ khai thác bằng số tuyến bay do $Y$ khai thác.</p>
+        <p>a) Hỏi hãng hàng không $X$ khai thác bao nhiêu tuyến bay?</p>
+        <p>b) Chứng minh rằng cơ quan quản lý có thể chọn đúng $4052$ tuyến bay để tiếp tục hoạt động sao cho hai điều kiện sau đồng thời thỏa mãn:</p>
+        <ul>
+            <li>Số tuyến bay của hai hãng $X$ và $Y$ được phép tiếp tục bay vẫn bằng nhau.</li>
+            <li>Hành khách vẫn có thể di chuyển giữa hai sân bay bất kì bằng cách sử dụng các tuyến bay được chọn, cho phép quá cảnh qua một số sân bay trung gian và sử dụng tuyến bay của cả hai hãng.</li>
+        </ul>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Mô hình hóa thành đồ thị hai phe đầy đủ $K_{2026, 2027}$ với $2026 \cdot 2027$ cạnh tô hai màu $X, Y$ bằng nhau, nên số tuyến của $X$ là $\frac{2026 \cdot 2027}{2} = 1013 \cdot 2027 = 2\,053\,351$.</p>
+                <p><b>b)</b> $4052$ cạnh liên thông trên $4053$ đỉnh chính là một cây khung. Giữa hai cây khung bất kỳ $K, K^*$ luôn có thể biến đổi từng bước (thêm một cạnh $a \in K^* \setminus K$, bỏ một cạnh $b \notin K^*$ trên chu trình tạo thành), mỗi bước số cạnh màu $X$ đổi tối đa $1$. Dùng tính kỳ vọng (hoặc chọn cây $K_1$ ít hơn và $K_2$ nhiều hơn $2026$ cạnh $X$) suy ra theo tính rời rạc tồn tại cây khung có đúng $2026$ cạnh màu $X$.</p>
+            </div>
+        </details>
+
+        <h2 id="buoi-2" class="igo-level-heading">Buổi thi thứ hai (chiều 11/07)</h2>
+
+        <h3>Câu 5</h3>
+        <p>Cho tam giác nhọn $ABC$ có đường tròn nội tiếp $\omega$ tiếp xúc $BC, CA, AB$ lần lượt tại $D, E, F$. Gọi $M$ là trung điểm của $EF$. Các đoạn thẳng $MC, MB$ lần lượt cắt $\omega$ tại $P, Q$. Gọi $R$ là giao điểm của $FP$ và $EQ$. Chứng minh rằng $DR$ là phân giác của $\angle EDF$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Áp dụng định lý Ceva sin trong $\triangle DEF$ với điểm $R$: cần chứng minh $\frac{\sin \angle RFD}{\sin \angle RFE} = \frac{\sin \angle RED}{\sin \angle REF}$, tương đương $\frac{\sin \angle BDQ}{\sin \angle BFQ} = \frac{\sin \angle CDP}{\sin \angle CEP}$.</p>
+                <p><b>Cách 1:</b> Áp dụng Ceva sin trong $\triangle BFD$ với điểm $Q$ và $\triangle CED$ với điểm $P$ để đưa về $\frac{\sin \angle DBM}{\sin \angle ABM} = \frac{\sin \angle DCM}{\sin \angle ACM}$, đúng theo Ceva sin trong $\triangle ABC$ với điểm $M$ (do $AE = AF$ và $M$ là trung điểm $EF$ nên $AM$ là đường phân giác $\angle BAC$, tức $\sin \angle BAM = \sin \angle CAM$).</p>
+                <p><b>Cách 2:</b> Kẻ đường qua $A$ song song $EF$ cắt $DE, DF$ tại $T, X$ rồi dùng cực – đối cực để chỉ ra $XQ, TP$ tiếp xúc $\omega$.</p>
+            </div>
+        </details>
+
+        <h3>Câu 6</h3>
+        <p>Cho số nguyên tố $p$ có dạng</p>
+        $$p = \frac{q^{br} - 1}{q^b - 1},$$
+        <p>trong đó $q$ là số nguyên tố và $b, r$ là hai số nguyên dương. Chứng minh $r$ là số nguyên tố và tồn tại số tự nhiên $a$ sao cho $b = r^a$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>Ý 1 ($r$ nguyên tố):</b> Rõ ràng $r &gt; 1$. Nếu $r = uv$ ($u, v &gt; 1$) thì $p = \frac{q^{buv} - 1}{q^{bu} - 1} \cdot \frac{q^{bu} - 1}{q^b - 1}$ là tích hai số nguyên dương lớn hơn $1$, mâu thuẫn với $p$ nguyên tố.</p>
+                <p><b>Ý 2 ($b = r^a$):</b> Giả sử $b$ có ước nguyên tố $s \ne r$; đặt $b = sc$ và $t = q^c$. Khi đó $p = t^{(r-1)s} + t^{(r-2)s} + \cdots + t^s + 1$. Do $\gcd(s, r) = 1$ nên $(r-1)s, \dots, s, 0$ lập thành hệ thặng dư đầy đủ modulo $r$, kéo theo $t^{r-1} + \cdots + t + 1 \mid p$. Vì $p$ nguyên tố nên phải có $p = t^{r-1} + \cdots + t + 1$, mâu thuẫn do $s &gt; 1$.</p>
+            </div>
+        </details>
+
+        <h3>Câu 7</h3>
+        <p>Cho một bảng ô vuông $2026 \times 2027$ gồm $2026$ hàng và $2027$ cột. Ban đầu, mỗi ô vuông đơn vị của bảng được điền số $0$. Bạn An được phép thực hiện liên tiếp thao tác sau: chọn một bảng vuông con kích thước $10 \times 10$, rồi cộng thêm $1$ vào mỗi số ghi trong các ô của bảng con đó. Một bảng con có thể được chọn nhiều lần. Hãy tìm số nguyên $N$ lớn nhất sao cho, với hữu hạn các thao tác trên, An có thể tạo được một bảng thỏa mãn: tồn tại $N$ ô được ghi cùng một số nguyên dương.</p>
+    </div>
+</body>
+</html>
