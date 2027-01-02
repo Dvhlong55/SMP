@@ -6640,12 +6640,6 @@ export default function SmpStudio() {
               flexDirection: 'column',
               gap: 14,
               fontFamily: "'JetBrains Mono', monospace",
-              background: 'var(--studio-surface, rgba(255, 255, 255, 0.96))',
-              color: 'var(--studio-text, #0F172A)',
-              border: '1px solid var(--studio-line, rgba(15, 23, 42, 0.10))',
-              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.22)',
-              backdropFilter: 'blur(22px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(22px) saturate(180%)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
