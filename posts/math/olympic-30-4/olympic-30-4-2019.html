@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi Olympic 30/4 Năm 2019</title>
+
+    <meta name="post-id" content="Olympic3042019">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi Olympic truyền thống 30/4 lần thứ XXV năm 2019 môn Toán (Khối 10 & Khối 11) — THPT Chuyên Lê Hồng Phong, TP.HCM.">
+    <meta property="og:title" content="SMP — Đề Thi Olympic 30/4 Năm 2019">
+    <meta property="og:description" content="Đề thi và gợi ý giải Kỳ thi Olympic truyền thống 30/4 năm 2019 gồm đầy đủ Khối 10 và Khối 11.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/olympic-30-4/olympic-30-4-2019.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi Olympic 30/4 Năm 2019</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Lần thứ XXV · THPT Chuyên Lê Hồng Phong, TP.HCM</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 06/04/2019 · 180 phút</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/olympic-30-4/de-thi-olympic-30-4.html" class="igo-nav-link">← Tổng quan Olympic 30/4 (2011 – 2026)</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Khối thi:</span>
+            <a href="#lop-10">Khối 10</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#lop-11">Khối 11</a>
+        </div>
+
+        <h2 id="lop-10" class="igo-level-heading">Khối 10</h2>
+
+        <h3>Bài 1 (5 điểm)</h3>
+        <p>Giải hệ phương trình sau với $x, y, z \in \mathbb{R}$:</p>
+        $$\begin{cases} x + \dfrac{1}{x} = y^2 + 1, \\[6pt] y + \dfrac{1}{y} = z^2 + 1, \\[6pt] z + \dfrac{1}{z} = x^2 + 1. \end{cases}$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $\frac{x^2 + 1}{x} = y^2 + 1 > 0$ suy ra $x, y, z > 0$, sau đó theo AM-GM $x + \frac{1}{x} \ge 2 \implies y^2 + 1 \ge 2 \implies y \ge 1$ (tương tự $x, z \ge 1$). Nhân ba phương trình lại thu được $\frac{1}{xyz} = 1 \implies xyz = 1$ (hoặc cộng vế rồi nhóm $(x - 1)(x + \frac{1}{x}) + \dots = 0$). Kết hợp $x, y, z \ge 1$ được nghiệm duy nhất $x = y = z = 1$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (2 điểm)</h3>
+        <p>Tồn tại hay không một đa thức $P(x)$ bậc $3$, với hệ số thực sao cho $P(x) \cdot P(x + 1) = P(x^2 + 1)$, $\forall x \in \mathbb{R}$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Không tồn tại. Vì $\deg P = 3$ lẻ nên $P$ có ít nhất một nghiệm thực; gọi $a$ là nghiệm thực lớn nhất của $P$. Khi đó $P(a^2 + 1) = P(a)P(a + 1) = 0$, nên $a \ge a^2 + 1 \iff a^2 - a + 1 \le 0$ (vô lý).</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4 điểm)</h3>
+        <p>a) Chứng minh rằng không tồn tại $3$ số nguyên lẻ $a, b, c$ sao cho $a + b + c = abc$.</p>
+        <p>b) Tìm tất cả các số nguyên dương $n \ge 2$ sao cho tồn tại các số nguyên lẻ $x_1, \dots, x_n$ mà $x_1 + x_2 + \dots + x_n = x_1 x_2 \dots x_n$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Đặt $a = 2a' + 1, b = 2b' + 1, c = 2c' + 1$, khai triển rồi rút gọn được $8a'b'c' + 4(a'b' + b'c' + c'a') = 2$, mâu thuẫn vì vế trái chia hết cho $4$.</p>
+                <p><b>b)</b> Đặt $x_i = 2y_i + 1$, xét modulo $4$: $x_1 \dots x_n \equiv 1 + 2\sum y_i \pmod 4$ và $\sum x_i = n + 2\sum y_i$, suy ra $n \equiv 1 \pmod 4$. Đảo lại với $n = 4k + 1$ ($k \ge 1$), chọn $x_1 = \dots = x_{4k-1} = 1$, $x_{4k} = 3$, $x_{4k+1} = 2k + 1$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (5 điểm)</h3>
+        <p>Cho tam giác nhọn $ABC$ có $AB < AC$, nội tiếp đường tròn $(O)$, với trực tâm $H$. Đường trung trực của $BC$ cắt $AC, AB$ lần lượt tại $E, F$. Đường thẳng qua $A$ vuông góc với $OH$ cắt $(O)$ tại $K$. $O'$ là điểm đối xứng với $O$ qua $BC$.</p>
+        <p>a) Chứng minh rằng: $\widehat{AKO'} = 90^\circ$ và đường tròn ngoại tiếp các tam giác $BEK, CFK$ cùng đi qua $O'$.</p>
+        <p>b) Gọi $I, J$ lần lượt là tâm của đường tròn ngoại tiếp các tam giác $BEK, CFK$; $L$ là tâm của đường tròn ngoại tiếp tam giác $HIJ$. Chứng minh rằng tam giác $HIJ$ đồng dạng với tam giác $HBC$ và $LB = LC$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $A'$ đối xứng $A$ qua $O$, ta có $HOA'O'$ là hình bình hành nên $A'O' \parallel OH$. Lại có $A'K \perp AK \perp OH$, suy ra $K, O', A'$ thẳng hàng và $\widehat{AKO'} = 90^\circ$. Biến đổi góc được $\widehat{BKO'} = \widehat{O'EB} \implies O' \in (BEK)$; tương tự $O' \in (CFK)$.</p>
+                <p><b>b)</b> Gọi $Y, Z$ đối xứng $A$ qua $BH, CH$, chứng minh $Y \in (I)$ và $Z \in (J)$. Từ $HI \perp KY$ và $IJ \perp KO'$ suy ra $\widehat{HIJ} = \widehat{HBC}$, tương tự $\widehat{HJI} = \widehat{HCB} \implies \triangle HIJ \sim \triangle HBC$. Xét vị tự quay $\triangle HLO' \sim \triangle HJC$ để chứng minh $\widehat{HO'L} = \widehat{HO'O}$, tức $O', O, L$ thẳng hàng và $LB = LC$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (4 điểm)</h3>
+        <p>Ban đầu trên bàn có $101$ đồng xu. Một nhóm $101$ bạn học sinh được phép lật các đồng xu theo quy tắc sau: bạn đầu tiên được phép chọn $1$ đồng xu bất kỳ rồi lật đồng xu đó; tiếp theo, bạn thứ $2$ được phép chọn $2$ đồng xu bất kỳ rồi lật các đồng xu đó, $\dots$; bạn thứ $100$ được phép chọn $100$ đồng xu tùy ý rồi lật các đồng xu đó; bạn thứ $101$ lật tất cả $101$ đồng xu trên bàn.</p>
+        <p>a) Giả sử ban đầu tất cả các đồng đều nằm sấp. Chứng minh rằng nhóm bạn học sinh có thể khiến cho tất cả các đồng xu đều nằm ngửa.</p>
+        <p>b) Chứng minh rằng với mọi cấu hình ban đầu của các đồng xu, nhóm bạn học sinh cũng luôn có thể khiến cho mọi đồng xu hoặc đồng thời nằm ngửa hoặc đồng thời nằm sấp.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Với mỗi $1 \le k \le 50$, cho bạn thứ $k$ lật các đồng $1, \dots, k$ và bạn thứ $101 - k$ lật các đồng $k + 1, \dots, 101 - k$ (lật đủ $101$ đồng đúng $1$ lần cho mỗi cặp). Cuối cùng bạn $101$ lật tất cả $101$ đồng; mỗi đồng bị lật $51$ lần (lẻ) nên đều ngửa.</p>
+                <p><b>b)</b> Quy nạp cho $2n + 1$ đồng xu và $2n + 1$ bạn. Nếu ban đầu đã đồng nhất thì dùng câu a). Ngược lại chọn $1$ đồng sấp và $1$ đồng ngửa đánh dấu lại; dùng giả thiết quy nạp cho $2n - 1$ đồng còn lại để sau $2n - 1$ bạn chúng đồng nhất. Khi đó cả bàn có đúng $2n$ đồng giống nhau và $1$ đồng khác loại: bạn thứ $2n$ lật $2n$ đồng giống nhau để cả bàn đồng nhất, bạn thứ $2n + 1$ lật toàn bộ vẫn giữ đồng nhất.</p>
+            </div>
+        </details>
+
+        <h2 id="lop-11" class="igo-level-heading">Khối 11</h2>
+
+        <h3>Bài 1 (3,0 điểm)</h3>
+        <p>Cho $n \in \mathbb{N}, n \ge 3$. Xét dãy số $a_0, a_1, \dots, a_n$ thỏa mãn $a_{i+1} = a_i^2 + 2a_i - a_{i-1}$ với mọi $i = 1, 2, \dots, n - 1$. Giả sử $a_0 = a_n = 0$, chứng minh rằng $a_i \le 0$ với mọi $i = 1, 2, \dots, n - 1$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Phản chứng: giả sử $a_i = \max\{a_0, \dots, a_n\} > 0$ (do $a_0 = a_n = 0$ nên $1 \le i \le n - 1$). Khi đó $a_{i-1} \le a_i$ và $a_{i+1} \le a_i$, suy ra $0 < a_i^2 = (a_{i+1} - a_i) + (a_{i-1} - a_i) \le 0$, mâu thuẫn.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (4,0 điểm)</h3>
+        <p>Cho $f : \mathbb{R} \to \mathbb{R}$ là một hàm số liên tục, giảm ngặt. Chứng minh rằng tồn tại duy nhất một bộ số thực $(x, y, z)$ sao cho $\begin{cases} f(x) = y, \\ f(y) = z, \\ f(z) = x. \end{cases}$</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Do $f$ liên tục, giảm ngặt nên $g(x) = f(x) - x$ cũng liên tục và có $\lim_{x \to +\infty} g(x) = -\infty$, $\lim_{x \to -\infty} g(x) = +\infty$. Theo định lý giá trị trung gian tồn tại $a$ sao cho $f(a) = a$, cho nghiệm $(a, a, a)$. Để chứng minh duy nhất, giả sử $(x', y', z')$ là nghiệm khác: từ $f(f(f(x'))) = x'$ và $f$ giảm ngặt, nếu $x' > a$ thì $f^3(x') < f^3(a) = a < x'$ (vô lý); tương tự loại $x' < a$. Vậy $x' = y' = z' = a$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4,0 điểm)</h3>
+        <p>a) Cho $n \in \mathbb{N}, n \ge 2$. Xét $n$ số thực phân biệt $x_1, \dots, x_n$. Đặt $S = \{x_i + x_j ;\; 1 \le i \neq j \le n\}$. Hỏi $S$ có ít nhất bao nhiêu phần tử?</p>
+        <p>b) Trong mặt phẳng tọa độ $Oxy$, cho $2019$ điểm phân biệt, mỗi điểm có hoành độ và tung độ đều là các số nguyên không âm không vượt quá $800$. Chứng minh rằng có thể tìm được $4$ điểm tạo thành $4$ đỉnh của một hình thang cân (hình chữ nhật được coi là hình thang cân).</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Sắp thứ tự $x_1 < x_2 < \dots < x_n$, xét dãy $2n - 3$ tổng tăng ngặt: $x_1 + x_2 < x_1 + x_3 < \dots < x_1 + x_n < x_2 + x_n < \dots < x_{n-1} + x_n$. Đáp số: $2n - 3$ (đạt được khi $(x_i)$ là cấp số cộng).</p>
+                <p><b>b)</b> Với mỗi tung độ $k \in \{0, \dots, 800\}$, gọi $n_k$ là số điểm có tung độ $k$ ($\sum_{k=0}^{800} n_k = 2019$) và $S_k$ là tập các tổng hoành độ phân biệt của 2 điểm cùng tung độ $k$. Theo câu a), $|S_k| \ge 2n_k - 3$, suy ra $\sum_{k=0}^{800} |S_k| \ge 2 \cdot 2019 - 3 \cdot 801 = 1625 > 1601$. Vì mỗi $S_k \subseteq \{0, 1, \dots, 1600\}$, có $2$ tập $S_k, S_{k'}$ giao nhau, tạo thành $4$ điểm lập thành hình thang cân có 2 đáy song song trục hoành.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (4,0 điểm)</h3>
+        <p>Với mỗi số nguyên dương $n$, kí hiệu $e(n)$ là tổng các số mũ của tất cả các ước nguyên tố của $n$ trong phân tích $n$ ra thừa số nguyên tố (chẳng hạn, $e(1) = 0$, $e(12) = e(2^2 \cdot 3^1) = 2 + 1 = 3$). Ta gọi $e(n)$ là số mũ của $n$. Chứng minh rằng:</p>
+        <p>a) Tồn tại $1000$ số nguyên dương liên tiếp, mỗi số đều có số mũ không nhỏ hơn $10$.</p>
+        <p>b) Tồn tại $1000$ số nguyên dương liên tiếp, trong đó có đúng $500$ số có số mũ không nhỏ hơn $10$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Chọn $1000$ số nguyên tố phân biệt $p_1, \dots, p_{1000}$ và dùng định lý thặng dư Trung Hoa giải $n + k - 1 \equiv 0 \pmod{p_k^{10}}$ ($1 \le k \le 1000$), hoặc quy nạp theo ngưỡng số mũ $m$ bằng cách xét dãy $(n + 1000)! + n + k$.</p>
+                <p><b>b)</b> Gọi $f(n)$ là số phần tử trong $\{n, n + 1, \dots, n + 999\}$ có $e \ge 10$. Vì $2^{10} = 1024 > 1000$ nên $f(1) = 0$, còn theo câu a) tồn tại $N$ sao cho $f(N) = 1000$. Do $|f(n + 1) - f(n)| \le 1$ (rời rạc), phải tồn tại $k$ sao cho $f(k) = 500$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (5,0 điểm)</h3>
+        <p>Cho tam giác nhọn không cân $ABC$ nội tiếp đường tròn $(O)$ với trực tâm $H$. Một đường thẳng bất kì qua $H$ cắt các đoạn thẳng $AC, AB$ lần lượt tại $E, F$. Đường thẳng qua $E, F$ lần lượt vuông góc với $OC, OB$ cắt nhau tại $X$. Tiếp tuyến tại $A$ của $(O)$ cắt $EX, FX$ lần lượt tại $Y, Z$.</p>
+        <p>a) Chứng minh rằng đường tròn ngoại tiếp các tam giác $BFH, CEH, EFX$ và $(O)$ đồng quy.</p>
+        <p>b) Chứng minh rằng đường tròn ngoại tiếp tam giác $XYZ$ tiếp xúc với $(O)$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $T$ là giao điểm thứ hai của $(BFH)$ và $(CEH)$. Cộng góc cho $\widehat{FTE} = \widehat{BHC} - \widehat{BAC} = 180^\circ - 2\widehat{BAC} = \widehat{EXF} \implies T \in (EXF)$, và $\widehat{BTC} = 180^\circ - \widehat{BAC} \implies T \in (O)$.</p>
+                <p><b>b)</b> Gọi $B', C'$ là giao thứ hai của $BH, CH$ với $(O)$ và $S = C'F \cap (O)$. Áp dụng định lý Pascal cho $C', A, B', B, S, C$ chứng minh $B', E, S$ thẳng hàng và $S \in (EXF)$. Từ đó chứng minh $\triangle TB'E \sim \triangle TC'F$ và $\triangle TZF \sim \triangle TYE \implies T \in (XYZ)$ và $TA$ là phân giác $\widehat{YTZ}$. Kẻ tiếp tuyến $Tx$ của $(XYZ)$ suy ra $\widehat{xTA} = \widehat{ACT}$, tức $Tx$ cũng là tiếp tuyến của $(O)$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

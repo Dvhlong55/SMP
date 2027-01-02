@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi Olympic 30/4 Năm 2023</title>
+
+    <meta name="post-id" content="Olympic3042023">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi Olympic truyền thống 30/4 lần thứ XXVII năm 2023 môn Toán (Khối 10 & Khối 11) — THPT Chuyên Lê Hồng Phong, TP.HCM.">
+    <meta property="og:title" content="SMP — Đề Thi Olympic 30/4 Năm 2023">
+    <meta property="og:description" content="Đề thi và gợi ý giải Kỳ thi Olympic truyền thống 30/4 năm 2023 gồm đầy đủ Khối 10 và Khối 11.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/olympic-30-4/olympic-30-4-2023.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi Olympic 30/4 Năm 2023</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Lần thứ XXVII · THPT Chuyên Lê Hồng Phong, TP.HCM</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 08/04/2023 · 180 phút</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/olympic-30-4/de-thi-olympic-30-4.html" class="igo-nav-link">← Tổng quan Olympic 30/4 (2011 – 2026)</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Khối thi:</span>
+            <a href="#lop-10">Khối 10</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#lop-11">Khối 11</a>
+        </div>
+
+        <h2 id="lop-10" class="igo-level-heading">Khối 10</h2>
+
+        <h3>Bài 1 (4 điểm)</h3>
+        <p>Cho các số thực $x, y, z$ thỏa mãn $x(x + y) = y(y + z) = z(z + x) \neq 0$. Chứng minh:</p>
+        <p>a) $\dfrac{x^2}{y} + \dfrac{y^2}{z} + \dfrac{z^2}{x} = x + y + z$.</p>
+        <p>b) $4\left(\dfrac{x^2}{yz} + \dfrac{y^2}{zx} + \dfrac{z^2}{xy}\right) - \left(\dfrac{x^3}{y^3} + \dfrac{y^3}{z^3} + \dfrac{z^3}{x^3}\right) = 9$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Từ $x^2 = y(y + z) - xy$ suy ra $\frac{x^2}{y} = y + z - x$. Cộng vòng ba đẳng thức tương tự được đpcm.</p>
+                <p><b>b)</b> Nếu có hai số bằng nhau thì $x = y = z$ và $P = 9$. Ngược lại nhân vòng $(y + z - x)(z + x - y)(x + y - z) = xyz$ và $(\frac{x^2}{y} - y)(\frac{y^2}{z} - z)(\frac{z^2}{x} - x) = (z - x)(x - y)(y - z)$ để tìm $\frac{x^2}{yz} + \frac{y^2}{zx} + \frac{z^2}{xy} = -4$ và $\frac{x}{y} + \frac{y}{z} + \frac{z}{x} = -4$, từ đó $\frac{x^3}{y^3} + \frac{y^3}{z^3} + \frac{z^3}{x^3} = -25 \implies P = 4(-4) - (-25) = 9$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (3 điểm)</h3>
+        <p>Gọi $S$ là tập hợp các số nguyên $n$ ($n > 1$) sao cho với $n$ số thực bất kỳ thuộc khoảng $(-2; 2)$ có tổng bằng $0$ thì tổng lũy thừa bậc $4$ của chúng luôn nhỏ hơn $32$. Chứng minh $S = \{2; 3\}$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Với $n = 2$: $a_1^4 + a_2^4 < 16 + 16 = 32$. Với $n = 3$: có hai số cùng dấu (giả sử $a_1 a_2 \ge 0$), suy ra $a_1^4 + a_2^4 + a_3^4 < a_1^4 + a_2^4 + 16 \le (a_1 + a_2)^4 + 16 = (-a_3)^4 + 16 = a_3^4 + 16 < 32$. Với $n \ge 4$: chọn $a_1 = a_3 = -a_2 = -a_4 = \sqrt[4]{8}$ và các số còn lại bằng $0$ có tổng lũy thừa $4$ bằng $32$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4 điểm)</h3>
+        <p>a) Tìm giá trị nhỏ nhất của $f(x; y) = 2^x - 5^y$ với $x, y$ là $2$ số nguyên dương thỏa mãn $2^x \ge 5^y$.</p>
+        <p>b) Tìm tất cả các số nguyên dương $N$ có đúng $2$ ước nguyên tố là $2$ và $5$, đồng thời $N + 4$ là số chính phương.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Dễ loại $f = 0$ (chẵn lẻ), $f = 1$ (xét mod $4$: $2^x - 1 \equiv 3$, $5^y \equiv 1$), $f = 2$ (do $5^y$ lẻ). Với $f(3; 1) = 3$, suy ra $\min f = 3$.</p>
+                <p><b>b)</b> Đặt $N = 2^a 5^b$, $N + 4 = m^2$ ($m = 2k$ chẵn) suy ra $(k - 1)(k + 1) = 2^{a-2} 5^b$. Với $a = 2$ vô nghiệm. Với $a \ge 3$, đặt $p = \frac{k-1}{2}, q = \frac{k+1}{2}$ nguyên tố cùng nhau, $pq = 2^{a-4} 5^b$. Dùng câu a loại $2^t - 5^b = 1$; còn $5^b - 2^t = 1$ xét mod $3$ và mod $8$ được $b = 1, t = 2 \implies a = 6$. Vậy $N = 320$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (4 điểm)</h3>
+        <p>a) Cho $4$ hình vuông đơn vị xếp kề nhau thành một hàng ngang. Có bao nhiêu cách tô màu $10$ đỉnh của các hình vuông đơn vị bởi $k$ màu khác nhau (mỗi đỉnh tô $1$ màu) sao cho không có hai đỉnh kề nhau nào cùng màu khi $k = 3$? $k = 10$? (có tất cả $13$ cặp đỉnh kề nhau).</p>
+        <p>b) Có bao nhiêu cách tô màu $8$ đỉnh của hình lập phương bởi $3$ màu khác nhau (mỗi đỉnh tô $1$ màu) sao cho không có hai đỉnh kề nhau nào cùng màu? (có tất cả $12$ cặp đỉnh kề nhau).</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Tô hình vuông đầu tiên theo 2 trường hợp ($B, D$ cùng màu hoặc khác màu), rồi nhân số cách cho 3 hình vuông tiếp theo: với $k = 3$ là $3 \cdot (2 \cdot 2 + 2 \cdot 1) \cdot 3^3 = 486$; với $k = 10$ là $10 \cdot (9 \cdot 1 \cdot 9 + 9 \cdot 8 \cdot 8) \cdot 73^3 = 2555841690$.</p>
+                <p><b>b)</b> Chia hai tập đỉnh độc lập (mỗi tập 4 đỉnh tạo tứ diện đều): $\{A, C, B', D'\}$ và $\{B, D, A', C'\}$. Nếu tập 1 dùng 1 màu: $3 \cdot 2^4 = 48$ cách. Nếu tập 1 dùng 2 màu: $\binom{3}{2} \cdot [4 \cdot 2 \cdot (2 \cdot 1^3) + 3 \cdot 2 \cdot 1^4] = 66$ cách. Tổng cộng $114$ cách.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (5 điểm)</h3>
+        <p>Cho tam giác nhọn không cân $ABC$ có đường tròn nội tiếp $(I)$ tiếp xúc với các cạnh $BC, CA, AB$ lần lượt tại $D, E, F$.</p>
+        <p>a) Gọi $H$ là hình chiếu của $D$ lên $EF$. Chứng minh $HD$ là phân giác $\widehat{BHC}$.</p>
+        <p>b) Gọi $P$ là giao điểm của $BE, CF$ và $L$ là giao điểm của $AI, EF$. Gọi $H'$ là điểm đối xứng với $H$ qua $L$. Chứng minh $DH'$ song song với $PL$.</p>
+        <p>c) Gọi $M$ là điểm đối xứng với $F$ qua $B$ và $N$ là điểm đối xứng với $E$ qua $C$. Chứng minh $\dfrac{\sin \widehat{DNM}}{\sin \widehat{DMN}} = \dfrac{\sin \widehat{H'DE}}{\sin \widehat{H'DF}}$ và $PL$ vuông góc với $MN$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $W = FE \cap BC$. Theo Ceva–Menelaus có $(W, D, B, C) = -1$; mà $HD \perp HW$ nên $HD$ là phân giác $\widehat{BHC}$.</p>
+                <p><b>b)</b> $A, P, D$ thẳng hàng; gọi $Z = FE \cap AD$. Chiếu từ $E$ cho $(A, P, Z, D) = -1$, chiếu lên $EF$ cho $(LA, LP, LH, LD) = -1$. Do $LA \parallel HD$ nên $LP$ đi qua trung điểm $HD$, mà $L$ là trung điểm $HH'$ nên $DH' \parallel PL$.</p>
+                <p><b>c)</b> Tính tỉ số sin bằng định lý Sin cho $\frac{DM}{DN} = \frac{DB \cos(B/2)}{DC \cos(C/2)} = \frac{\cot(B/2)\cos(B/2)}{\cot(C/2)\cos(C/2)}$ và $\frac{\sin \widehat{H'DE}}{\sin \widehat{H'DF}} = \frac{HF \cos(B/2)}{HE \cos(C/2)} = \frac{\tan(C/2)\cos(B/2)}{\tan(B/2)\cos(C/2)}$. Hai vế bằng nhau và tổng góc $\widehat{DNM} + \widehat{DMN} = \widehat{H'DE} + \widehat{H'DF} = \frac{B + C}{2} < 90^\circ$ suy ra $\widehat{DNM} = \widehat{H'DE}$, kéo theo $DH' \perp MN \implies PL \perp MN$.</p>
+            </div>
+        </details>
+
+        <h2 id="lop-11" class="igo-level-heading">Khối 11</h2>
+
+        <h3>Bài 1 (3 điểm)</h3>
+        <p>Cho $a < b < c$ là ba nghiệm thực của phương trình $8x^3 - 4x^2 - 4x + 1 = 0$.</p>
+        <p>a) Lập phương trình bậc ba có $3$ nghiệm là $1 - 2a^2, 1 - 2b^2, 1 - 2c^2$.</p>
+        <p>b) Chứng minh rằng: $2a^2 + b = 2b^2 + c = 2c^2 + a = 1$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Dùng định lý Viète tính tổng, tổng tích đôi một và tích của $1 - 2a^2, 1 - 2b^2, 1 - 2c^2$, thu được đúng lại phương trình $8x^3 - 4x^2 - 4x + 1 = 0$.</p>
+                <p><b>b)</b> Khảo sát dấu của $f(x)$ tại các mốc $-\frac{3}{4}, -\frac{1}{2}, 0, \frac{1}{4}, \frac{3}{4}, 1$ để suy ra $-\frac{3}{4} < a < -\frac{1}{2}$, $0 < b < \frac{1}{4}$, $\frac{3}{4} < c < 1$. Từ đó $|c| > |a| > |b| \implies 1 - 2c^2 < 1 - 2a^2 < 1 - 2b^2$, ghép đúng thứ tự với $a < b < c$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (4 điểm)</h3>
+        <p>Cho dãy số $(a_n)$ thỏa $\begin{cases} a_1 = 4, \\ a_{n+1} = 3a_n + \sqrt{8a_n^2 - 28} \end{cases}$ với mọi $n$ nguyên dương.</p>
+        <p>a) Chứng minh $(a_n)$ là dãy số nguyên dương.</p>
+        <p>b) Chứng minh tồn tại hai dãy số nguyên dương $(x_n)$ và $(y_n)$ thỏa $a_n = \dfrac{x_n^2 + 7}{2(x_n - y_n)}$ với mọi $n \in \mathbb{Z}^+$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Bình phương thu được $a_{n+1}^2 - 6a_{n+1} a_n + a_n^2 + 28 = 0$. Theo Viète cho phương trình bậc hai suy ra truy hồi tuyến tính $a_{n+1} = 6a_n - a_{n-1}$ với $a_1 = 4, a_2 = 22$.</p>
+                <p><b>b)</b> Vì $a_n$ luôn chẵn, chọn $x_n = \frac{a_n + a_{n-1}}{2}$ và $y_n = \frac{a_n - a_{n-1}}{2}$ (với $a_0 = 2$). Rút gọn trực tiếp bằng hệ thức $a_n^2 + a_{n-1}^2 + 28 = 6a_n a_{n-1}$ cho ra đúng $a_n$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4 điểm)</h3>
+        <p>Cho $p$ là số nguyên tố có dạng $20n + 7$. Gọi $S$ là tập hợp tất cả các số nguyên dương có thể biểu diễn dưới dạng $a^2 + 5b^2$ với $a, b$ là hai số nguyên tố cùng nhau.</p>
+        <p>a) Chứng minh rằng tồn tại số nguyên dương $k$ sao cho $kp \in S$.</p>
+        <p>b) Tìm số nguyên dương $k_0$ nhỏ nhất sao cho $k_0 p \in S$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Tính ký hiệu Legendre $\left(\frac{-5}{p}\right) = 1$, nên tồn tại $a$ sao cho $p \mid a^2 + 5 \cdot 1^2$, tức $kp \in S$.</p>
+                <p><b>b)</b> Dùng nguyên lý Dirichlet với tập $\{x + ay \mid 0 \le x, y \le \lfloor \sqrt{p} \rfloor\}$ tìm $0 < x, y < \sqrt{p}$ sao cho $p \mid x^2 + 5y^2 \in \{p, 2p, 3p, 4p, 5p\}$. Loại $p$ (mod $4$), $5p$ (mod $25$), $4p$ (mod $4$ quy về $p$). Với $3p$, dùng đồng nhất thức $\left(\frac{x \pm 5y}{3}\right)^2 + 5\left(\frac{x \mp y}{3}\right)^2 = \frac{2}{3}(x^2 + 5y^2) = 2p$ chứng minh $2p \in S$. Vậy $k_0 = 2$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (5 điểm)</h3>
+        <p>Cho tam giác nhọn, không cân $ABC$ nội tiếp đường tròn $(O; R)$. Các đường phân giác trong $BX, CY$ của tam giác $ABC$ cắt nhau tại $I$. $J$ là trung điểm cung nhỏ $BC$ của $(O; R)$. Đường thẳng $XY$ cắt các đường thẳng $AI, BC$ lần lượt tại $L, T$.</p>
+        <p>a) Chứng minh $\dfrac{LI}{LA} = \dfrac{BC}{BC + CA + AB}$ và $\dfrac{\sin \widehat{YTA}}{\sin \widehat{YTB}} = \dfrac{R}{IJ}$.</p>
+        <p>b) Chứng minh đường thẳng qua $I$ vuông góc với $XY$ cắt đường thẳng $OJ$ tại điểm $O'$ đối xứng với điểm $O$ qua điểm $J$.</p>
+        <p>c) Đường tròn nội tiếp $(I)$ của tam giác $ABC$ tiếp xúc với các cạnh $BC, CA, AB$ lần lượt tại $D, E, F$. Gọi $G$ là điểm đối xứng của $D$ qua đường thẳng $EF$. Biết các đường thẳng $DL, AG$ cắt nhau tại $W$, chứng minh $WI$ vuông góc với $XY$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $Z = AJ \cap BC$, ta có $(A, I, L, Z) = -1$ suy ra $\frac{LI}{LA} = \frac{ZI}{ZA} = \frac{BC}{BC + CA + AB}$. Tương tự $(T, Z, B, C) = -1$ và $\widehat{ZAT} = 90^\circ$, biến đổi định lý Sin chứng minh cả hai vế đều bằng $\frac{1}{2\sin(A/2)}$.</p>
+                <p><b>b)</b> Gọi $O_1$ là giao đường thẳng qua $I$ vuông góc $XY$ với $OJ$. Áp dụng định lý Sin trong $\triangle JIO_1$ kết hợp câu a cho $JO_1 = JI \cdot \frac{\sin \widehat{YTA}}{\sin \widehat{YTB}} = R$, nên $O_1 \equiv O'$.</p>
+                <p><b>c)</b> Gọi $H$ là trực tâm $\triangle DEF$ thì $O, I, H$ thẳng hàng. Gọi $H' = HD \cap IO'$, ta có $DH' = DH$ và $\frac{DH'}{DG} = \frac{LI}{LA}$. Theo Thales kết hợp $AI \parallel GH'$, suy ra $W, I, H'$ thẳng hàng, tức $WI \perp XY$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (4 điểm)</h3>
+        <p>Ký hiệu $(a_1, a_2, \dots, a_{2023})$ là một hoán vị của tập hợp $X = \{1; 2; \dots; 2023\}$ thỏa mãn tính chất $2(a_1 + a_2 + \dots + a_k)$ chia hết cho $k$ với mọi $k = 1, 2, \dots, 2023$.</p>
+        <p>a) Chứng minh $a_{2023} \in \{1, 2023\}$.</p>
+        <p>b) Tính số các hoán vị trên.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Với $n = 2023$, từ $(n - 1) \mid (2 - 2a_n)$ suy ra $a_n \in \{1, n, \frac{n+1}{2}\}$. Nếu $a_n = \frac{n+1}{2}$ thì xét điều kiện tại $k = n - 2$ cho $(n - 2) \mid (2a_{n-1} - 3)$, kéo theo $a_{n-1} = \frac{n+1}{2} = a_n$ (vô lý).</p>
+                <p><b>b)</b> Chia $S_n = A_n \cup B_n$ theo $a_n = 1$ hoặc $a_n = n$. Dễ thấy $|B_n| = |S_{n-1}|$, và song ánh $(a_1, \dots, a_{n-1}, 1) \mapsto (a_1 - 1, \dots, a_{n-1} - 1)$ cho $|A_n| = |S_{n-1}|$. Do đó $|S_n| = 2|S_{n-1}| = |S_3| \cdot 2^{n-3} = 3 \cdot 2^{n-2}$. Với $n = 2023$, đáp số là $3 \cdot 2^{2021}$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>
