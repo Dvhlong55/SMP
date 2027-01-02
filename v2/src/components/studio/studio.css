@@ -816,6 +816,27 @@ body.dark-mode .studio-di-flyout {
   transform: translateX(-50%);
   margin-top: 0;
 }
+
+/* Compact Dynamic Island on small screens so it stays inside safe viewport without clipping flyouts */
+@media (max-height: 720px), (max-width: 768px) {
+  .studio-dynamic-island.expanded {
+    gap: 2px;
+    padding: 4px 3px;
+  }
+  .studio-dynamic-island.dock-left,
+  .studio-dynamic-island.dock-right {
+    top: 54px;
+  }
+  .studio-dynamic-island.dock-bottom {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 6px;
+  }
+  .studio-dynamic-island .studio-icon-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+}
 .studio-dynamic-island.dock-top .studio-di-divider {
   width: 1px;
   height: 20px;

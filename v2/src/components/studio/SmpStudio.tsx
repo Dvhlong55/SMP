@@ -5807,10 +5807,15 @@ export default function SmpStudio() {
         </div>
 
         {/* macOS Frosted Lasso Bar (Color · Thickness | Duplicate · More ⋯ | Delete) */}
-        {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0 || lassoDiagramIds.length > 0 || lassoMathIds.length > 0) && lassoPillPos && (
+        {(lassoStrokeIds.length > 0 || selectedGeoIds.length > 0 || lassoDiagramIds.length > 0 || lassoMathIds.length > 0) && lassoPillPos && (() => {
+          const viewW = shellRef.current?.clientWidth || window.innerWidth;
+          const viewH = shellRef.current?.clientHeight || window.innerHeight;
+          const safeX = Math.max(135, Math.min(viewW - 135, lassoPillPos.x));
+          const safeY = Math.max(lassoSub ? 215 : 112, Math.min(viewH - 18, lassoPillPos.y));
+          return (
           <div
             className="studio-geo-bar-wrap"
-            style={{ left: lassoPillPos.x, top: lassoPillPos.y, transform: 'translate(-50%, -100%)' }}
+            style={{ left: safeX, top: safeY, transform: 'translate(-50%, -100%)' }}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
           >
@@ -6056,7 +6061,8 @@ export default function SmpStudio() {
               </button>
             </div>
           </div>
-        )}
+          );
+        })()}
         </div>
       </div>
 
