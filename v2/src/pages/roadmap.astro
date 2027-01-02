@@ -51,6 +51,28 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
     .cycle-node-link:hover text.cycle-label {
       fill: var(--accent-cyan) !important;
     }
+    .cycle-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .cycle-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cycle-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
   </style>
 
   <div class="hero-header fade-up">
@@ -87,6 +109,11 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
   <section class="rm-hub-panel active" id="rm-panel-kithi" role="tabpanel">
     <div class="cycle-stage">
       <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 760 580" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm học"></svg>
+      <div class="cycle-legend" aria-label="Chú thích màu chu trình">
+        <span class="cycle-legend-item"><span class="cycle-swatch" style="background: var(--accent-gold);"></span> Đã diễn ra</span>
+        <span class="cycle-legend-item"><span class="cycle-swatch" style="background: var(--accent-cyan);"></span> Sắp diễn ra / Tháng hiện tại</span>
+        <span class="cycle-legend-item"><span class="cycle-swatch" style="background: var(--text-muted);"></span> Chưa diễn ra</span>
+      </div>
     </div>
   </section>
 
