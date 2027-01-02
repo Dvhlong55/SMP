@@ -5410,16 +5410,21 @@ export default function SmpStudio() {
               };
           return (
             <div style={{ position: 'absolute', ...posStyle, zIndex: 85, transition: quickEraserDragRef.current?.moved ? 'none' : 'left 0.22s cubic-bezier(0.22, 1, 0.36, 1)' }}>
-              {quickFabMenuOpen && (
+              {quickFabMenuOpen && (() => {
+                const openDown = quickEraserPos ? quickEraserPos.y < 260 : false;
+                const alignRight = quickEraserPos ? quickEraserPos.x > (window.innerWidth - 270) : false;
+                return (
                 <div
                   className="studio-popover"
                   onClick={(e) => e.stopPropagation()}
                   onPointerDown={(e) => e.stopPropagation()}
                   style={{
                     position: 'absolute',
-                    bottom: 50,
-                    left: 0,
-                    width: 210,
+                    ...(openDown ? { top: 50, bottom: 'auto' } : { bottom: 50, top: 'auto' }),
+                    ...(alignRight ? { right: 0, left: 'auto' } : { left: 0, right: 'auto' }),
+                    width: 248,
+                    maxHeight: 'min(320px, 65vh)',
+                    overflowY: 'auto',
                     padding: '8px',
                     borderRadius: 14,
                     display: 'grid',
@@ -5433,7 +5438,7 @@ export default function SmpStudio() {
                       key={opt.t}
                       type="button"
                       className={`studio-geo-dd-item ${quickFabTool === opt.t ? 'active' : ''}`}
-                      style={{ justifyContent: 'flex-start', gap: 6, padding: '6px 8px', fontSize: '0.73rem', borderRadius: 8 }}
+                      style={{ justifyContent: 'flex-start', gap: 6, padding: '6px 8px', fontSize: '0.73rem', borderRadius: 8, whiteSpace: 'nowrap' }}
                       onClick={() => {
                         setQuickFabTool(opt.t);
                         try { localStorage.setItem('smp_studio_quick_fab_tool', opt.t); } catch {}
@@ -5448,7 +5453,8 @@ export default function SmpStudio() {
                     </button>
                   ))}
                 </div>
-              )}
+                );
+              })()}
               <button
                 type="button"
                 className={`studio-quick-pan-btn${isFabActive ? ' is-active' : ''}`}
