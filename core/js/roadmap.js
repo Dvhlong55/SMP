@@ -83,13 +83,31 @@
                                         const stats = stationStats(st);
                                         const num = esc(st.label || pad(st.id));
                                         const countText = stats.ready > 0 ? `${stats.ready} bài` : 'Đang cập nhật';
+                                        const readyTiles = (st.tiles || []).filter(t => t && t.url);
+                                        const hasSub = readyTiles.length > 0;
+                                        const hasZero = readyTiles.some(t => /^\d+\.0\b/.test(t.title || ''));
+                                        const subItemsHtml = hasSub ? readyTiles.map((t, idx) => {
+                                            const rawTitle = t.title || '';
+                                            let labelHtml = rawTitle;
+                                            if (!/^\d+\.0\b/.test(rawTitle) && !st.label) {
+                                                const subIdx = hasZero ? idx : (idx + 1);
+                                                labelHtml = `<span class="rm-toc-subnum">${st.id}.${subIdx}</span> ${rawTitle}`;
+                                            }
+                                            return `<a href="${esc(t.url)}" class="rm-toc-sublink">${labelHtml}</a>`;
+                                        }).join('') : '';
                                         return `
-                                            <a href="#rm-station-${st.id}" class="rm-toc-row" data-target="rm-station-${st.id}">
-                                                <span class="rm-toc-num">${num}</span>
-                                                <span class="rm-toc-title">${st.title}</span>
-                                                <span class="rm-toc-dots" aria-hidden="true"></span>
-                                                <span class="rm-toc-status ${stats.ready === 0 ? 'is-soon' : ''}">${countText}</span>
-                                            </a>
+                                            <div class="rm-toc-group">
+                                                <div class="rm-toc-line">
+                                                    ${hasSub ? `<button type="button" class="rm-toc-toggle" aria-expanded="false" aria-label="Mở danh sách bài"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>` : `<span class="rm-toc-toggle-spacer" aria-hidden="true"></span>`}
+                                                    <a href="#rm-station-${st.id}" class="rm-toc-row" data-target="rm-station-${st.id}">
+                                                        <span class="rm-toc-num">${num}</span>
+                                                        <span class="rm-toc-title">${st.title}</span>
+                                                        <span class="rm-toc-dots" aria-hidden="true"></span>
+                                                        <span class="rm-toc-status ${stats.ready === 0 ? 'is-soon' : ''}">${countText}</span>
+                                                    </a>
+                                                </div>
+                                                ${hasSub ? `<div class="rm-toc-sublist"><div class="rm-toc-sublist-inner">${subItemsHtml}</div></div>` : ''}
+                                            </div>
                                         `;
                                     }).join('')}
                                 </div>
@@ -507,6 +525,18 @@
     function bind(container) {
         const root = container.querySelector('.rm-root');
         if (!root) return;
+
+        // 0) Smooth accordion toggle for TOC station sublists
+        root.querySelectorAll('.rm-toc-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const group = btn.closest('.rm-toc-group');
+                if (!group) return;
+                const open = group.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
 
         // 1) Smooth scroll for TOC links
         root.querySelectorAll('.rm-toc-row').forEach(row => {

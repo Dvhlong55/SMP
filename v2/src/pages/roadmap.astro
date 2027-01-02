@@ -1,25 +1,324 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { loadLegacyPage } from '../lib/legacyPage';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const page = loadLegacyPage('pages/roadmap.html', false);
+// Reuse exact Chuyên Mục Toán Học layout & chip styles for 100% consistent alignment
+const rawHtml = fs.readFileSync(path.resolve(process.cwd(), '../pages/toanhoc.html'), 'utf-8');
+const styleMatch = rawHtml.match(/<style>([\s\S]*?)<\/style>/i);
+const pageStyle = styleMatch ? styleMatch[1] : '';
+
+const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2.5px; display: inline-block;"><circle cx="10" cy="10" r="7.5" stroke="currentColor"/><polygon points="8,2.8 3.8,14.3 16.5,13.8" stroke="currentColor" fill="none"/></svg>`;
 ---
 
-<BaseLayout title={page.title} extraCss={page.extraCss}>
-  {page.inlineStyle && <style is:inline set:html={page.inlineStyle}></style>}
-  <Fragment set:html={page.mainHtml} />
-  <script is:inline src="/core/data/roadmap-so-hoc.js?v=12"></script>
-  <script is:inline src="/core/js/roadmap.js?v=15"></script>
+<BaseLayout title="SMP — Lộ Trình Học Tập &amp; Kì Thi Olympic" extraCss={['/core/css/roadmap.css?v=13']}>
+  <style is:inline set:html={pageStyle}></style>
+  <style is:inline>
+    .rm-hub-panel { display: none; }
+    .rm-hub-panel.active { display: block; }
+
+    /* Hide duplicate internal switcher bar rendered by SMPRoadmap */
+    .rm-inline-host .rm-nav-wrapper {
+      display: none !important;
+    }
+    .rm-inline-host {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .rm-inline-host .rm-wrap {
+      padding-top: 0;
+    }
+
+    /* Circular Olympiad Mesh Cycle */
+    .cycle-stage {
+      max-width: 760px;
+      margin: 8px auto 48px;
+      padding: 8px 16px 16px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    .cycle-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .cycle-node-link {
+      cursor: pointer;
+    }
+    .cycle-node-link:hover circle.cycle-halo {
+      opacity: 0.34 !important;
+    }
+    .cycle-node-link:hover text.cycle-label {
+      fill: var(--accent-cyan) !important;
+    }
+  </style>
+
+  <div class="hero-header fade-up">
+    <h1>Lộ Trình Học Tập</h1>
+    <p class="quote">"Bản đồ chu trình kỳ thi Olympic và hệ thống chuyên đề Toán học SMP."</p>
+  </div>
+
+  <!-- Top Navigation Bar (NO "Tất Cả" tab, exact toanhoc.html alignment) -->
+  <div class="math-nav-bar fade-up" role="tablist" aria-label="Điều hướng Lộ trình SMP">
+    <button type="button" class="math-nav-btn" role="tab" aria-selected="false" data-rm-main="kithi">Kì Thi Olympic</button>
+    <button type="button" class="math-nav-btn active" role="tab" aria-selected="true" data-rm-main="toan-olympic">Toán Olympic</button>
+    <button type="button" class="math-nav-btn" role="tab" aria-selected="false" data-rm-main="on-chuyen">Ôn Chuyên</button>
+  </div>
+
+  <!-- Sub-chips for Toán Olympic (exact toanhoc.html chip bar) -->
+  <div class="math-subnav-wrapper fade-up" id="rm-subnav-wrapper">
+    <div class="math-subnav-bar" id="rm-subnav-bar">
+      <button type="button" class="math-subnav-btn active" data-rm-sub="so-hoc">
+        <span class="chip-icon"><span class="chip-latex">\(\varphi(n)\)</span></span>
+        <span class="chip-label">Số Học</span>
+      </button>
+      <button type="button" class="math-subnav-btn" data-rm-sub="hinh-hoc">
+        <span class="chip-icon" set:html={GEOMETRY_SVG}></span>
+        <span class="chip-label">Hình Học</span>
+      </button>
+      <button type="button" class="math-subnav-btn" data-rm-sub="to-hop">
+        <span class="chip-icon"><span class="chip-latex">\(C_n^k\)</span></span>
+        <span class="chip-label">Tổ Hợp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 1: Kì Thi Olympic — 96-Vertex Mesh Annual Cycle -->
+  <section class="rm-hub-panel" id="rm-panel-kithi" role="tabpanel">
+    <div class="cycle-stage">
+      <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 680 550" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm"></svg>
+    </div>
+  </section>
+
+  <!-- PANEL 2: Toán Olympic — Inline Roadmap (cached per subject for 0ms switching) -->
+  <section class="rm-hub-panel active" id="rm-panel-toan-olympic" role="tabpanel">
+    <div class="rm-inline-host" id="rm-sub-so-hoc"></div>
+    <div class="rm-inline-host" id="rm-sub-hinh-hoc" style="display: none;"></div>
+    <div class="rm-inline-host" id="rm-sub-to-hop" style="display: none;"></div>
+  </section>
+
+  <!-- PANEL 3: Ôn Chuyên — Inline Roadmap Chuyên Toán -->
+  <section class="rm-hub-panel" id="rm-panel-on-chuyen" role="tabpanel">
+    <div class="rm-inline-host" id="rm-chuyentoan-host"></div>
+  </section>
+
+  <!-- Load all 4 roadmap datasets + renderer -->
+  <script is:inline src="/core/data/roadmap-so-hoc.js?v=13"></script>
+  <script is:inline src="/core/data/roadmap-hinh-hoc.js?v=1"></script>
+  <script is:inline src="/core/data/roadmap-to-hop.js?v=2"></script>
+  <script is:inline src="/core/data/roadmap-chuyen-toan.js?v=13"></script>
+  <script is:inline src="/core/js/roadmap.js?v=16"></script>
+
   <script is:inline>
     (function () {
-      function initRoadmap() {
-        var el = document.getElementById('sohoc-roadmap');
-        if (el && window.SMPRoadmap && window.SMP_ROADMAP_SOHOC) {
-          window.SMPRoadmap.render(el, window.SMP_ROADMAP_SOHOC);
+      function renderOlympiadCycle(date) {
+        var s = document.getElementById('olympiad-cycle-svg');
+        if (!s || s.dataset.rendered) return;
+        s.dataset.rendered = '1';
+        date = date || new Date();
+
+        var gold = 'var(--accent-gold)';
+        var blue = 'var(--accent-cyan)';
+        var gray = 'var(--text-muted)';
+        var ink = 'var(--text-dark)';
+
+        // [vị trí tháng (0 = 1/1), tên, thời gian, x nhãn, y nhãn, canh lề, url, external]
+        var C = [
+          [11.8, 'VMO', '25–26/12', 250, 45, 'end', '/posts/math/vmo/de-thi-vmo/', false],
+          [2.3, 'APMO', 'tháng 3', 550, 170, 'start', 'https://apmo.viasm.edu.vn/problems', true],
+          [3.1, 'Olympic 30/4', 'đầu T4', 565, 268, 'start', 'https://www.molympiad.net/2024/04/de-thi-olympic-30-4-nam-2023-2024-khoi-11.html', true],
+          [3.45, 'Olympic Toán HS', 'giữa T4', 560, 330, 'start', '/posts/math/de-thi-olympic-toan-hssv-thpt/', false],
+          [3.85, 'Duyên Hải & ĐBBB', 'cuối T4', 530, 415, 'start', 'https://www.molympiad.net/2023/07/de-thi-olympic-toan-duyen-hai-bac-bo-2023-khoi-10.html', true],
+          [6.4, 'IMO', 'tháng 7', 285, 505, 'middle', 'https://www.imo-official.com/problems/', true],
+          [8.7, 'HSG & TST Tỉnh', 'T9–10', 130, 310, 'end', '/posts/math/vmo/de-thi-chon-doi-tuyen-tinh/', false],
+          [9.8, 'IGO', 'cuối T10', 130, 165, 'end', '/posts/math/de-thi-igo-2017-2025/', false]
+        ];
+
+        function P(m, R) {
+          return [340 + R * Math.sin(m * Math.PI / 6), 275 - R * Math.cos(m * Math.PI / 6)];
+        }
+        function school(m) {
+          return (m + 4) % 12; // chu trình bắt đầu từ tháng 9
+        }
+        function el(parent, tag, attrs, text) {
+          var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          for (var k in attrs) {
+            if (k === 'fill' || k === 'stroke') {
+              e.style.setProperty(k, attrs[k]);
+            } else {
+              e.setAttribute(k, attrs[k]);
+            }
+          }
+          if (text) e.textContent = text;
+          parent.appendChild(e);
+          return e;
+        }
+
+        s.textContent = '';
+        var mo = date.getMonth();
+        var now = mo + (date.getDate() - 1) / 31;
+        function col(m) {
+          if (Math.floor(m) === mo && m >= now) return blue;
+          return school(m) < school(now) ? gold : gray;
+        }
+
+        // Vòng dạng mạng: 96 đỉnh, mỗi đỉnh nối với các đỉnh kế cận
+        var V = [];
+        for (var i = 0; i < 96; i++) {
+          var m = i / 8;
+          V.push({ m: m, p: P(m, 180 + 13 * Math.sin(i * 2.4) + 7 * Math.sin(i * 5.1)) });
+        }
+        V.forEach(function (a, idx) {
+          [1, 2, 5].forEach(function (k) {
+            var b = V[(idx + k) % 96];
+            var c = col(a.m);
+            el(s, 'line', {
+              x1: a.p[0], y1: a.p[1], x2: b.p[0], y2: b.p[1],
+              stroke: c,
+              'stroke-width': k === 1 ? 1.2 : 0.6,
+              opacity: c === gray ? 0.28 : 0.6
+            });
+          });
+        });
+        V.forEach(function (a, idx) {
+          el(s, 'circle', { cx: a.p[0], cy: a.p[1], r: idx % 8 ? 1.6 : 3, fill: col(a.m) });
+        });
+
+        for (var tm = 0; tm < 12; tm++) {
+          var qm = P(tm + 0.5, 140);
+          el(s, 'text', {
+            x: qm[0], y: qm[1] + 4, 'text-anchor': 'middle', 'font-size': 11,
+            fill: tm === mo ? blue : gray
+          }, 'T' + (tm + 1));
+        }
+
+        C.forEach(function (item) {
+          var m = item[0], name = item[1], sub = item[2], x = item[3], y = item[4], anchor = item[5], url = item[6], external = item[7];
+          var c = col(m), q = P(m, 180);
+          var dx = anchor === 'start' ? -6 : anchor === 'end' ? 6 : 0;
+
+          var linkAttrs = { href: url, class: 'cycle-node-link' };
+          if (external) {
+            linkAttrs.target = '_blank';
+            linkAttrs.rel = 'noopener noreferrer';
+          }
+          var aNode = el(s, 'a', linkAttrs);
+          el(aNode, 'line', { x1: q[0], y1: q[1], x2: x + dx, y2: y + (y > 490 ? -16 : 4), stroke: c, opacity: 0.5 });
+          el(aNode, 'circle', { cx: q[0], cy: q[1], r: 15, fill: c, opacity: 0.18, class: 'cycle-halo' });
+          el(aNode, 'circle', { cx: q[0], cy: q[1], r: 8, fill: c });
+          el(aNode, 'text', {
+            x: x, y: y, 'text-anchor': anchor, 'font-size': 14, 'font-weight': 500,
+            fill: c === gray ? ink : c, class: 'cycle-label'
+          }, name);
+          el(aNode, 'text', { x: x, y: y + 16, 'text-anchor': anchor, 'font-size': 11, fill: gray }, sub);
+        });
+
+        var t = P(now, 180), u = P(now, 115);
+        el(s, 'line', {
+          x1: u[0], y1: u[1], x2: t[0], y2: t[1],
+          stroke: blue, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
+        });
+        el(s, 'text', { x: 340, y: 268, 'text-anchor': 'middle', 'font-size': 11, fill: blue }, 'Hôm nay');
+        el(s, 'text', { x: 340, y: 296, 'text-anchor': 'middle', 'font-size': 22, fill: ink },
+          date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }));
+      }
+
+      function renderSubRoadmap(subId) {
+        if (!window.SMPRoadmap) return;
+        var hosts = {
+          'so-hoc': document.getElementById('rm-sub-so-hoc'),
+          'hinh-hoc': document.getElementById('rm-sub-hinh-hoc'),
+          'to-hop': document.getElementById('rm-sub-to-hop')
+        };
+        var dataMap = {
+          'so-hoc': window.SMP_ROADMAP_SOHOC,
+          'hinh-hoc': window.SMP_ROADMAP_HINHHOC,
+          'to-hop': window.SMP_ROADMAP_TOHOP
+        };
+        Object.keys(hosts).forEach(function (k) {
+          if (hosts[k]) hosts[k].style.display = (k === subId) ? 'block' : 'none';
+        });
+        var target = hosts[subId];
+        var data = dataMap[subId];
+        if (target && data && !target.dataset.rendered) {
+          window.SMPRoadmap.render(target, data);
+          target.dataset.rendered = '1';
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([target]).catch(function () {});
+          }
         }
       }
-      initRoadmap();
-      document.addEventListener('astro:page-load', initRoadmap);
+
+      function renderChuyenToan() {
+        var host = document.getElementById('rm-chuyentoan-host');
+        if (!host || !window.SMPRoadmap || !window.SMP_ROADMAP_CHUYEN_TOAN) return;
+        if (!host.dataset.rendered) {
+          window.SMPRoadmap.render(host, window.SMP_ROADMAP_CHUYEN_TOAN);
+          host.dataset.rendered = '1';
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([host]).catch(function () {});
+          }
+        }
+      }
+
+      function bootRoadmapHub() {
+        var mainBtns = document.querySelectorAll('[data-rm-main]');
+        var subBtns = document.querySelectorAll('[data-rm-sub]');
+        var subnavWrapper = document.getElementById('rm-subnav-wrapper');
+        var panels = {
+          'kithi': document.getElementById('rm-panel-kithi'),
+          'toan-olympic': document.getElementById('rm-panel-toan-olympic'),
+          'on-chuyen': document.getElementById('rm-panel-on-chuyen')
+        };
+        if (!mainBtns.length) return;
+
+        var activeSub = 'so-hoc';
+
+        function activateMain(id) {
+          mainBtns.forEach(function (b) {
+            var on = b.getAttribute('data-rm-main') === id;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) panels[k].classList.toggle('active', k === id);
+          });
+          if (subnavWrapper) {
+            subnavWrapper.style.display = (id === 'toan-olympic') ? 'block' : 'none';
+          }
+          if (id === 'kithi') renderOlympiadCycle();
+          if (id === 'toan-olympic') renderSubRoadmap(activeSub);
+          if (id === 'on-chuyen') renderChuyenToan();
+        }
+
+        function activateSub(subId) {
+          activeSub = subId;
+          subBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-rm-sub') === subId);
+          });
+          renderSubRoadmap(subId);
+        }
+
+        mainBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            activateMain(b.getAttribute('data-rm-main'));
+          });
+        });
+
+        subBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            activateSub(b.getAttribute('data-rm-sub'));
+          });
+        });
+
+        activateMain('toan-olympic');
+        if (window.MathJax && window.MathJax.typesetPromise && subnavWrapper) {
+          window.MathJax.typesetPromise([subnavWrapper]).catch(function () {});
+        }
+      }
+
+      bootRoadmapHub();
+      document.addEventListener('astro:page-load', bootRoadmapHub);
     })();
   </script>
 </BaseLayout>
