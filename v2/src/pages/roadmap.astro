@@ -86,7 +86,7 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
   <!-- PANEL 1: Kì Thi Olympic — 96-Vertex Mesh Annual Cycle -->
   <section class="rm-hub-panel active" id="rm-panel-kithi" role="tabpanel">
     <div class="cycle-stage">
-      <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 720 565" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm"></svg>
+      <svg id="olympiad-cycle-svg" class="cycle-svg" viewBox="0 0 760 580" width="100%" role="img" aria-label="Vòng chu trình các kỳ thi toán trong năm học"></svg>
     </div>
   </section>
 
@@ -123,26 +123,31 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
         var ink = 'var(--text-dark)';
 
         // [vị trí tháng (0 = 1/1), tên, thời gian, x nhãn, y nhãn, canh lề, url, external]
+        // Vòng xoay bắt đầu từ T9 (12 giờ) theo chiều kim đồng hồ -> T8
         var C = [
-          [11.8, 'VMO', '25–26/12', 265, 45, 'end', '/posts/math/vmo/de-thi-vmo/', false],
-          [2.2, 'APMO', 'đầu T3', 565, 138, 'start', 'https://apmo.viasm.edu.vn/problems', true],
-          [2.8, 'Vietnam TST', 'cuối T3', 585, 212, 'start', null, false],
-          [3.15, 'Olympic 30/4', 'đầu T4', 588, 278, 'start', 'https://www.molympiad.net/2024/04/de-thi-olympic-30-4-nam-2023-2024-khoi-11.html', true],
-          [3.5, 'Olympic Toán HS', 'giữa T4', 575, 342, 'start', '/posts/math/de-thi-olympic-toan-hssv-thpt/', false],
-          [4.4, 'Olympic KHTN', 'tháng 5', 530, 430, 'start', null, false],
-          [6.15, 'Duyên Hải & ĐBBB', 'giữa T7', 425, 510, 'start', 'https://www.molympiad.net/2023/07/de-thi-olympic-toan-duyen-hai-bac-bo-2023-khoi-10.html', true],
-          [6.55, 'IMO', 'tháng 7', 300, 526, 'middle', 'https://www.imo-official.com/problems/', true],
-          [6.9, 'Trại hè VIASM', 'T7–T8', 195, 482, 'end', '/posts/math/vmo/viasm-khoi-10-2026/', false],
-          [7.25, 'Trại hè Hùng Vương', 'đầu T8', 148, 415, 'end', '/posts/math/vmo/trai-he-hung-vuong-2026/', false],
-          [8.7, 'HSG & TST Tỉnh', 'T9–10', 140, 298, 'end', '/posts/math/vmo/de-thi-chon-doi-tuyen-tinh/', false],
-          [9.8, 'IGO', 'cuối T10', 148, 162, 'end', '/posts/math/de-thi-igo-2017-2025/', false]
+          [8.5, 'HSG & TST Tỉnh', 'T9–10', 430, 48, 'start', '/posts/math/vmo/de-thi-chon-doi-tuyen-tinh/', false],
+          [9.7, 'IGO', 'cuối T10', 552, 118, 'start', '/posts/math/de-thi-igo-2017-2025/', false],
+          [10.65, 'Baltic Way', 'T11', 598, 212, 'start', null, false],
+          [11.8, 'VMO', '25–26/12', 602, 342, 'start', '/posts/math/vmo/de-thi-vmo/', false],
+          [2.15, 'APMO', 'đầu T3', 442, 522, 'start', 'https://apmo.viasm.edu.vn/problems', true],
+          [2.75, 'Vietnam TST', 'cuối T3', 318, 535, 'end', null, false],
+          [3.15, 'Olympic 30/4', 'đầu T4', 225, 498, 'end', 'https://www.molympiad.net/2024/04/de-thi-olympic-30-4-nam-2023-2024-khoi-11.html', true],
+          [3.5, 'Olympic Toán HS', 'giữa T4', 178, 444, 'end', '/posts/math/de-thi-olympic-toan-hssv-thpt/', false],
+          [3.85, 'EGMO', 'T4', 152, 386, 'end', null, false],
+          [4.45, 'Olympic KHTN', 'T5', 142, 318, 'end', null, false],
+          [6.15, 'IMO', 'T7', 162, 226, 'end', 'https://www.imo-official.com/problems/', true],
+          [6.55, 'Duyên Hải & ĐBBB', 'giữa T7', 188, 168, 'end', 'https://www.molympiad.net/2023/07/de-thi-olympic-toan-duyen-hai-bac-bo-2023-khoi-10.html', true],
+          [6.95, 'Trại hè VIASM', 'T7–T8', 228, 114, 'end', '/posts/math/vmo/viasm-khoi-10-2026/', false],
+          [7.35, 'Trại hè Hùng Vương', 'đầu T8', 284, 68, 'end', '/posts/math/vmo/trai-he-hung-vuong-2026/', false],
+          [7.85, 'ICO', 'T8–T9', 360, 32, 'middle', null, false]
         ];
 
-        function P(m, R) {
-          return [360 + R * Math.sin(m * Math.PI / 6), 275 - R * Math.cos(m * Math.PI / 6)];
-        }
         function school(m) {
-          return (m + 4) % 12; // chu trình bắt đầu từ tháng 9
+          return (m + 4) % 12; // chu trình bắt đầu từ tháng 9 (T9 ở đỉnh 12 giờ)
+        }
+        function P(m, R) {
+          var a = school(m) * Math.PI / 6;
+          return [380 + R * Math.sin(a), 285 - R * Math.cos(a)];
         }
         function el(parent, tag, attrs, text) {
           var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -227,8 +232,8 @@ const GEOMETRY_SVG = `<svg class="chip-math-icon" viewBox="0 0 20 20" width="15"
           x1: u[0], y1: u[1], x2: t[0], y2: t[1],
           stroke: blue, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'
         });
-        el(s, 'text', { x: 360, y: 268, 'text-anchor': 'middle', 'font-size': 11, fill: blue }, 'Hôm nay');
-        el(s, 'text', { x: 360, y: 296, 'text-anchor': 'middle', 'font-size': 22, fill: ink },
+        el(s, 'text', { x: 380, y: 278, 'text-anchor': 'middle', 'font-size': 11, fill: blue }, 'Hôm nay');
+        el(s, 'text', { x: 380, y: 306, 'text-anchor': 'middle', 'font-size': 22, fill: ink },
           date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }));
       }
 
