@@ -697,5 +697,60 @@ try {
     <script is:inline src="/core/js/smp-traffic.js?v=1"></script>
     <link rel="stylesheet" href="/core/css/smp-video.css?v=1" />
     <script is:inline src="/core/js/smp-video-embed.js?v=1"></script>
+    <style is:inline>
+      #smp-post-content,
+      .post-content,
+      .article-body,
+      .exam-body,
+      .challenge-problem {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      #smp-post-content input,
+      #smp-post-content textarea,
+      #smp-post-content [contenteditable="true"],
+      #smp-post-content pre,
+      #smp-post-content code,
+      .post-content input,
+      .post-content textarea,
+      .post-content [contenteditable="true"],
+      .post-content pre,
+      .post-content code,
+      .allow-copy {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        user-select: text;
+      }
+    </style>
+    <script is:inline>
+      (function () {
+        if (window.__smpAntiCopyBound) return;
+        window.__smpAntiCopyBound = true;
+        var PROTECT_SEL = '#smp-post-content, .post-content, .article-body, .exam-body, .challenge-problem';
+        var ALLOW_SEL = 'input, textarea, [contenteditable="true"], pre, code, .allow-copy';
+        function isProtected(target) {
+          if (!target || !target.closest) return false;
+          if (location.pathname.indexOf('/tools/') === 0) return false;
+          if (target.closest(ALLOW_SEL)) return false;
+          return !!target.closest(PROTECT_SEL);
+        }
+        ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+          document.addEventListener(ev, function (e) {
+            if (isProtected(e.target)) e.preventDefault();
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (!(e.ctrlKey || e.metaKey)) return;
+          if (location.pathname.indexOf('/posts/') !== 0) return;
+          var active = document.activeElement;
+          if (active && active.closest && active.closest(ALLOW_SEL)) return;
+          var k = String(e.key || '').toLowerCase();
+          if (k === 'c' || k === 'x' || k === 's' || k === 'u') {
+            e.preventDefault();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
