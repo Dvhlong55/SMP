@@ -698,15 +698,22 @@ try {
     <link rel="stylesheet" href="/core/css/smp-video.css?v=1" />
     <script is:inline src="/core/js/smp-video-embed.js?v=1"></script>
     <style is:inline>
+      .exam-paper,
+      .exam-paper mjx-container,
       #smp-post-content,
       .post-content,
       .article-body,
       .exam-body,
       .challenge-problem {
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+        -webkit-user-select: none !important;
+        -moz-user-select: none !important;
+        user-select: none !important;
       }
+      .exam-paper input,
+      .exam-paper textarea,
+      .exam-paper [contenteditable="true"],
+      .exam-paper pre,
+      .exam-paper code,
       #smp-post-content input,
       #smp-post-content textarea,
       #smp-post-content [contenteditable="true"],
@@ -718,16 +725,16 @@ try {
       .post-content pre,
       .post-content code,
       .allow-copy {
-        -webkit-user-select: text;
-        -moz-user-select: text;
-        user-select: text;
+        -webkit-user-select: text !important;
+        -moz-user-select: text !important;
+        user-select: text !important;
       }
     </style>
     <script is:inline>
       (function () {
         if (window.__smpAntiCopyBound) return;
         window.__smpAntiCopyBound = true;
-        var PROTECT_SEL = '#smp-post-content, .post-content, .article-body, .exam-body, .challenge-problem';
+        var PROTECT_SEL = '.exam-paper, #smp-post-content, .post-content, .article-body, .exam-body, .challenge-problem';
         var ALLOW_SEL = 'input, textarea, [contenteditable="true"], pre, code, .allow-copy';
         function isProtected(target) {
           if (!target || !target.closest) return false;
