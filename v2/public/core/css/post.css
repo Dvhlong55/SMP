@@ -45,7 +45,8 @@ body.parchment-mode {
     --exam-divider-color: rgba(116, 95, 77, 0.22);
 }
 
-body.parchment-mode .exam-tag {
+body.parchment-mode .exam-tag,
+body.parchment-mode .exam-back-btn {
     border-color: rgba(171, 51, 52, 0.3);
     color: #ab3334;
 }
@@ -93,7 +94,8 @@ body.parchment-mode .exam-tag {
         grid-template-columns: 180px minmax(0, 1fr);
         gap: 36px;
     }
-    .post-article-row.has-post-toc {
+    .post-article-row.has-post-toc,
+    .exam-meta.has-post-toc {
         grid-template-columns: 175px minmax(0, 1fr);
         gap: 24px;
     }
@@ -405,9 +407,59 @@ body.light-mode .side-widget-title {
 
 .exam-meta {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 10px;
     margin-bottom: 28px;
     flex-wrap: wrap;
+}
+.exam-meta.has-post-toc {
+    display: grid;
+    grid-template-columns: 195px minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+.exam-meta-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+.exam-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 4px 13px;
+    border-radius: 20px;
+    border: 1px solid rgba(92,225,230,0.35);
+    color: var(--accent-cyan, #5ce1e6);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+.exam-back-btn:hover {
+    background: rgba(92, 225, 230, 0.1);
+    transform: translateX(-2px);
+}
+body.parchment-mode .exam-back-btn:hover {
+    background: rgba(171, 51, 52, 0.08);
+}
+@media (max-width: 1100px) {
+    .exam-meta.has-post-toc {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
 }
 .exam-tag {
     font-size: 0.7rem;

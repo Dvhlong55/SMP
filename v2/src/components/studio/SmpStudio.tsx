@@ -5998,6 +5998,26 @@ export default function SmpStudio() {
               >
                 <Icon d="M5 12h.01M12 12h.01M19 12h.01" size={18} />
               </button>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={!(rawObj as { hidden?: boolean }).hidden}
+                className={`mac-switch ${!(rawObj as { hidden?: boolean }).hidden ? 'on' : ''}`}
+                title={(rawObj as { hidden?: boolean }).hidden ? 'Hiện đối tượng' : 'Ẩn đối tượng'}
+                style={{ marginLeft: 2, flexShrink: 0 }}
+                onClick={() => {
+                  const idSet = new Set(selectedGeoIds);
+                  commitScene((prev) => ({
+                    ...prev,
+                    geoObjects: prev.geoObjects.map((o) =>
+                      idSet.has(o.id) ? ({ ...o, hidden: !(o as { hidden?: boolean }).hidden } as GeoObject) : o
+                    ),
+                  }));
+                  setSelectedGeoIds([]);
+                  setGeoBarSub(null);
+                }}
+              />
             </div>
 
             {/* Tier 2: Sub-panels (only 1 open at a time) */}
@@ -6227,35 +6247,64 @@ export default function SmpStudio() {
                       <Icon d="M4 18h16M12 3v15" size={14} />
                       <span>Đường trung trực</span>
                     </button>
-                    <button
-                      type="button"
-                      className="studio-geo-dd-item"
-                      onClick={() => {
-                        const nextTick = (((rawObj.tickMarks || 0) + 1) % 4) as 0 | 1 | 2 | 3;
-                        commitScene((prev) => ({
-                          ...prev,
-                          geoObjects: prev.geoObjects.map((o) =>
-                            o.id === selId && o.kind === 'segment' ? { ...o, tickMarks: nextTick } : o
-                          ),
-                        }));
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5, padding: '6px 10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: '0.76rem' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                          <Icon d="M4 12h16M10 8l-1 8M15 8l-1 8" size={14} />
+                          <span>Vạch bằng nhau</span>
+                        </span>
+                        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', opacity: 0.78 }}>
+                          {(rawObj.tickMarks || 0) === 0 ? 'Tắt' : '|'.repeat(rawObj.tickMarks || 0)}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        className="smp-range"
+                        min={0}
+                        max={3}
+                        step={1}
+                        value={rawObj.tickMarks || 0}
+                        onChange={(e) => {
+                          const nextTick = parseInt(e.target.value, 10) as 0 | 1 | 2 | 3;
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) =>
+                              o.id === selId && o.kind === 'segment' ? { ...o, tickMarks: nextTick } : o
+                            ),
+                          }));
+                        }}
+                        style={{ '--p': `${((rawObj.tickMarks || 0) / 3) * 100}%` } as React.CSSProperties}
+                      />
+                    </div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        padding: '6px 10px',
+                        fontSize: '0.76rem',
                       }}
                     >
-                      Vạch bằng nhau: {(rawObj.tickMarks || 0) === 0 ? 'Tắt' : '|'.repeat(rawObj.tickMarks || 0)}
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-geo-dd-item"
-                      onClick={() => {
-                        commitScene((prev) => ({
-                          ...prev,
-                          geoObjects: prev.geoObjects.map((o) =>
-                            o.id === selId && o.kind === 'segment' ? { ...o, parallelArrow: !o.parallelArrow } : o
-                          ),
-                        }));
-                      }}
-                    >
-                      Mũi tên song song: {rawObj.parallelArrow ? 'Bật' : 'Tắt'}
-                    </button>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <Icon d="M4 12h16M12 8l4 4-4 4" size={14} />
+                        <span>Mũi tên song song</span>
+                      </span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={!!rawObj.parallelArrow}
+                        className={`mac-switch ${rawObj.parallelArrow ? 'on' : ''}`}
+                        onClick={() => {
+                          commitScene((prev) => ({
+                            ...prev,
+                            geoObjects: prev.geoObjects.map((o) =>
+                              o.id === selId && o.kind === 'segment' ? { ...o, parallelArrow: !o.parallelArrow } : o
+                            ),
+                          }));
+                        }}
+                      />
+                    </div>
                     <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
                   </>
                 )}
@@ -6280,6 +6329,7 @@ export default function SmpStudio() {
                 <button
                   type="button"
                   className="studio-geo-dd-item"
+                  style={{ justifyContent: 'flex-start', gap: 8 }}
                   onClick={() => {
                     const idSet = new Set(selectedGeoIds);
                     commitScene((prev) => ({
@@ -6292,13 +6342,14 @@ export default function SmpStudio() {
                     setGeoBarSub(null);
                   }}
                 >
-                  Ẩn đối tượng (Ctrl+H)
+                  <Icon d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22" size={14} />
+                  <span>{(rawObj as { hidden?: boolean }).hidden ? 'Hiện đối tượng' : 'Ẩn đối tượng'}</span>
                 </button>
                 <div style={{ height: 1, background: 'rgba(128,128,128,0.18)', margin: '2px 4px' }} />
                 <button
                   type="button"
                   className="studio-geo-dd-item"
-                  style={{ color: '#ef4444' }}
+                  style={{ color: '#ef4444', justifyContent: 'flex-start', gap: 8 }}
                   onClick={() => {
                     const idSet = new Set(selectedGeoIds);
                     commitScene((prev) => ({
@@ -6309,7 +6360,8 @@ export default function SmpStudio() {
                     setGeoBarSub(null);
                   }}
                 >
-                  Xóa đối tượng
+                  <Icon d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" size={14} />
+                  <span>Xóa đối tượng</span>
                 </button>
               </div>
             )}
@@ -7053,6 +7105,42 @@ export default function SmpStudio() {
           </div>
           <div className="studio-set-row">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M4 6h16M4 12h16M4 18h10" size={14} />
+              Bảng công cụ Hình học
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={geoPanelOpen}
+              className={`mac-switch ${geoPanelOpen ? 'on' : ''}`}
+              onClick={() => {
+                setDiFlyout(null);
+                setGeoPanelOpen((v) => {
+                  const next = !v;
+                  if (next && modeTab !== 'geo') setModeTab('geo');
+                  return next;
+                });
+              }}
+            />
+          </div>
+          <div className="studio-set-row">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Icon d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={14} />
+              Hiện mờ đối tượng ẩn
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showHiddenGeo}
+              className={`mac-switch ${showHiddenGeo ? 'on' : ''}`}
+              onClick={() => {
+                setShowHiddenGeo((v) => !v);
+                notify(!showHiddenGeo ? 'Đang hiện mờ các đối tượng đã ẩn — bấm vào để hiện lại' : 'Đã tắt hiện đối tượng ẩn');
+              }}
+            />
+          </div>
+          <div className="studio-set-row">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
               <Icon d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6" size={14} />
               Hiện gợi ý giả thiết
             </span>
@@ -7283,7 +7371,7 @@ export default function SmpStudio() {
       {useDynamicIsland && islandDock !== 'top' && (
         <div
           ref={islandRef}
-          className={`studio-dynamic-island dock-${islandDock} ${islandCorner ? `corner-${islandCorner}` : ''} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''}`}
+          className={`studio-dynamic-island dock-${islandDock} ${islandCorner ? `corner-${islandCorner}` : ''} ${islandExpanded && !islandDragPos ? 'expanded' : ''} ${islandDragPos ? 'dragging' : ''} ${modeTab === 'geo' && geoPanelOpen && !presentMode && islandDock === 'left' ? 'geo-pushed' : ''}`}
           role="toolbar"
           aria-label="Dynamic Island"
           style={islandDragPos ? { left: islandDragPos.x, top: islandDragPos.y, right: 'auto', transform: 'translate(-50%, -50%)' } : undefined}
@@ -7689,29 +7777,6 @@ export default function SmpStudio() {
 
               {modeTab === 'geo' && (
                 <>
-                  <button
-                    type="button"
-                    className={`studio-btn studio-icon-btn ${geoPanelOpen ? 'active' : ''}`}
-                    title={geoPanelOpen ? 'Thu gọn bảng công cụ hình học' : 'Mở rộng bảng công cụ kiểu GeoGebra'}
-                    onClick={() => {
-                      setDiFlyout(null);
-                      setGeoPanelOpen((v) => !v);
-                    }}
-                  >
-                    <Icon d={geoPanelOpen ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'} size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    className={`studio-btn studio-icon-btn ${showHiddenGeo ? 'active' : ''}`}
-                    title={showHiddenGeo ? 'Tắt chế độ hiện mờ đối tượng đã ẩn' : 'Hiện mờ đối tượng đã ẩn (bấm để hiện lại)'}
-                    onClick={() => {
-                      setShowHiddenGeo((v) => !v);
-                      notify(!showHiddenGeo ? 'Đang hiện mờ các đối tượng đã ẩn — bấm vào để hiện lại' : 'Đã tắt hiện đối tượng ẩn');
-                    }}
-                  >
-                    <Icon d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" size={15} />
-                  </button>
-                  <span className="studio-di-divider" />
                   {([
                     {
                       gid: 'pts',
@@ -8489,9 +8554,8 @@ export default function SmpStudio() {
         </div>
       )}
 
-      {/* GeoGebra-style Full-Height Rigid Geometry Sidebar (follows islandDock left/right) */}
+      {/* GeoGebra-style Full-Height Rigid Geometry Sidebar (always slides out from LEFT; pushes left-docked toolbar) */}
       {modeTab === 'geo' && geoPanelOpen && !presentMode && (() => {
-        const isLeftDock = islandDock === 'left';
         return (
         <aside
           onClick={(e) => e.stopPropagation()}
@@ -8499,16 +8563,15 @@ export default function SmpStudio() {
           style={{
             position: 'absolute',
             top: 46,
-            ...(isLeftDock ? { left: 0 } : { right: 0 }),
+            left: 0,
             bottom: 0,
             width: 268,
             zIndex: 78,
             background: 'var(--studio-surface, rgba(255, 255, 255, 0.86))',
             backdropFilter: 'blur(14px) saturate(1.6)',
             WebkitBackdropFilter: 'blur(14px) saturate(1.6)',
-            ...(isLeftDock
-              ? { borderRight: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))', boxShadow: '8px 0 28px rgba(15, 23, 42, 0.08)' }
-              : { borderLeft: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))', boxShadow: '-8px 0 28px rgba(15, 23, 42, 0.08)' }),
+            borderRight: '1px solid var(--studio-line, rgba(15, 23, 42, 0.12))',
+            boxShadow: '8px 0 28px rgba(15, 23, 42, 0.08)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
@@ -8541,7 +8604,7 @@ export default function SmpStudio() {
                 style={{ width: 28, height: 28 }}
                 onClick={() => setGeoPanelOpen(false)}
               >
-                <Icon d={isLeftDock ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} size={15} />
+                <Icon d="M15 18l-6-6 6-6" size={15} />
               </button>
             </div>
           </div>

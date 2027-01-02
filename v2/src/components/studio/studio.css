@@ -759,9 +759,12 @@ body.dark-mode .studio-di-flyout {
   transform: translateX(-50%);
   flex-direction: row;
   max-height: none;
-  max-width: 92%;
+  max-width: calc(100vw - 28px);
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
   padding: 5px 8px;
 }
 .studio-dynamic-island.dock-bottom {
@@ -772,9 +775,21 @@ body.dark-mode .studio-di-flyout {
   transform: translateX(-50%);
   flex-direction: row;
   max-height: none;
-  max-width: 94%;
-  overflow: visible;
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
   padding: 5px 8px;
+}
+.studio-dynamic-island.dock-right {
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
 }
 .studio-dynamic-island.dock-bottom .studio-di-flyout {
   bottom: calc(100% + 10px);
@@ -794,6 +809,18 @@ body.dark-mode .studio-di-flyout {
   top: 76px;
   transform: none;
   flex-direction: column;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.studio-dynamic-island.dock-left.geo-pushed,
+.studio-dynamic-island.dock-left.geo-pushed.corner-tl,
+.studio-dynamic-island.dock-left.geo-pushed.corner-bl {
+  left: 280px !important;
 }
 .studio-dynamic-island.dock-top .studio-di-divider {
   width: 1px;
@@ -1181,7 +1208,6 @@ body.dark-mode {
 .studio-icon-btn.active {
   background: var(--smp-accent) !important;
   color: #ffffff !important;
-  border: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;

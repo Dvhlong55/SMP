@@ -154,6 +154,126 @@ try {
         document.addEventListener('astro:after-swap', syncThemeClass);
       })();
     </script>
+    <script is:inline>
+      (function () {
+        if (window.__smpHistoryScrollInit) return;
+        window.__smpHistoryScrollInit = true;
+
+        var SCROLL_KEY = 'smp_scroll_history_v1';
+        var STACK_KEY = 'smp_nav_stack_v1';
+        var isTraverse = false;
+        var activeRestoreToken = 0;
+
+        function currentUrlKey() {
+          return window.location.pathname + window.location.search;
+        }
+
+        function readJson(key, fallback) {
+          try { return JSON.parse(sessionStorage.getItem(key) || '') || fallback; } catch (e) { return fallback; }
+        }
+
+        function saveScrollFor(key) {
+          if (!key) return;
+          try {
+            var map = readJson(SCROLL_KEY, {});
+            map[key] = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+            // Keep at most 40 entries
+            var keys = Object.keys(map);
+            if (keys.length > 40) delete map[keys[0]];
+            sessionStorage.setItem(SCROLL_KEY, JSON.stringify(map));
+          } catch (e) {}
+        }
+
+        function pushNavStack(key) {
+          try {
+            var stack = readJson(STACK_KEY, []);
+            if (!Array.isArray(stack)) stack = [];
+            if (stack[stack.length - 1] !== key) {
+              stack.push(key);
+              if (stack.length > 40) stack.shift();
+              sessionStorage.setItem(STACK_KEY, JSON.stringify(stack));
+            }
+          } catch (e) {}
+        }
+
+        function restoreScrollFor(key) {
+          var map = readJson(SCROLL_KEY, {});
+          var targetY = typeof map[key] === 'number' ? map[key] : 0;
+          if (targetY <= 0) return;
+
+          var token = ++activeRestoreToken;
+          var userScrolled = false;
+          function cancelOnUserInput() { userScrolled = true; }
+          window.addEventListener('wheel', cancelOnUserInput, { passive: true, once: true });
+          window.addEventListener('touchstart', cancelOnUserInput, { passive: true, once: true });
+
+          function attempt(delay) {
+            setTimeout(function () {
+              if (token !== activeRestoreToken || userScrolled) return;
+              if (currentUrlKey() !== key) return;
+              var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+              if (maxY >= targetY - 40) {
+                window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+              } else if (maxY > 0) {
+                window.scrollTo({ top: maxY, left: 0, behavior: 'instant' });
+              }
+            }, delay);
+          }
+
+          requestAnimationFrame(function () {
+            if (token !== activeRestoreToken || userScrolled) return;
+            window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+          });
+          attempt(80);
+          attempt(240);
+          attempt(520);
+        }
+
+        window.smpGoBack = function (fallbackHref) {
+          saveScrollFor(currentUrlKey());
+          var stack = readJson(STACK_KEY, []);
+          var hasInternalPrev = Array.isArray(stack) && stack.length > 1;
+          var sameOriginRef = false;
+          try {
+            sameOriginRef = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+          } catch (e) {}
+          if (hasInternalPrev || (sameOriginRef && window.history.length > 1)) {
+            isTraverse = true;
+            window.history.back();
+          } else {
+            window.location.href = fallbackHref || '/';
+          }
+        };
+
+        window.addEventListener('popstate', function () {
+          isTraverse = true;
+        });
+
+        window.addEventListener('pagehide', function () {
+          saveScrollFor(currentUrlKey());
+        });
+
+        document.addEventListener('astro:before-preparation', function (ev) {
+          saveScrollFor(currentUrlKey());
+          if (ev && ev.navigationType === 'traverse') {
+            isTraverse = true;
+          } else if (!isTraverse) {
+            isTraverse = false;
+          }
+        });
+
+        document.addEventListener('astro:page-load', function () {
+          var key = currentUrlKey();
+          if (isTraverse) {
+            isTraverse = false;
+            restoreScrollFor(key);
+          }
+          pushNavStack(key);
+        });
+
+        pushNavStack(currentUrlKey());
+      })();
+    </script>
     <script type="speculationrules" is:inline>
       {
         "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
