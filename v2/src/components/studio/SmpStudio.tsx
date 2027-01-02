@@ -5998,6 +5998,7 @@ export default function SmpStudio() {
                     </div>
                     <input
                       type="range"
+                      className="smp-range"
                       min={1.5}
                       max={6.5}
                       step={0.2}
@@ -6009,7 +6010,7 @@ export default function SmpStudio() {
                           geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, pointSize: sz } as GeoObject) : o)),
                         }));
                       }}
-                      style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                      style={{ '--p': `${((curSize - 1.5) / (6.5 - 1.5)) * 100}%` } as React.CSSProperties}
                     />
                   </div>
                 </div>
@@ -6061,12 +6062,25 @@ export default function SmpStudio() {
                   )}
                   {rawObj.kind !== 'triangleFill' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', opacity: 0.78 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', opacity: 0.78 }}>
                         <span>Độ dày</span>
-                        <span style={{ fontFamily: 'JetBrains Mono, monospace' }}>{curW.toFixed(1)}px</span>
+                        <svg viewBox="0 0 44 10" width="44" height="10" style={{ overflow: 'visible' }}>
+                          <line
+                            x1="2"
+                            y1="5"
+                            x2="42"
+                            y2="5"
+                            stroke={curColor}
+                            strokeWidth={curW}
+                            strokeOpacity={curOp}
+                            strokeDasharray={rawObj.dashed ? '4.5 3.2' : undefined}
+                            strokeLinecap={rawObj.dashed ? 'butt' : 'round'}
+                          />
+                        </svg>
                       </div>
                       <input
                         type="range"
+                        className="smp-range"
                         min={0.5}
                         max={4.5}
                         step={0.1}
@@ -6078,7 +6092,7 @@ export default function SmpStudio() {
                             geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, strokeWidth: w } as GeoObject) : o)),
                           }));
                         }}
-                        style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                        style={{ '--p': `${((curW - 0.5) / (4.5 - 0.5)) * 100}%` } as React.CSSProperties}
                       />
                     </div>
                   )}
@@ -6089,6 +6103,7 @@ export default function SmpStudio() {
                     </div>
                     <input
                       type="range"
+                      className="smp-range"
                       min={0.08}
                       max={1}
                       step={0.02}
@@ -6100,7 +6115,7 @@ export default function SmpStudio() {
                           geoObjects: prev.geoObjects.map((o) => (o.id === selId ? ({ ...o, opacity: op } as GeoObject) : o)),
                         }));
                       }}
-                      style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+                      style={{ '--p': `${((curOp - 0.08) / (1 - 0.08)) * 100}%` } as React.CSSProperties}
                     />
                   </div>
                 </div>
@@ -6966,12 +6981,13 @@ export default function SmpStudio() {
             </div>
             <input
               type="range"
-              min={0.35}
-              max={0.98}
+              className="smp-range"
+              min={0.02}
+              max={0.65}
               step={0.02}
-              value={glassOpacity}
-              onChange={(e) => setGlassOpacity(parseFloat(e.target.value))}
-              style={{ width: '100%', accentColor: 'var(--studio-accent, #009eb3)', cursor: 'pointer' }}
+              value={Number((1 - glassOpacity).toFixed(2))}
+              onChange={(e) => setGlassOpacity(Number((1 - parseFloat(e.target.value)).toFixed(2)))}
+              style={{ '--p': `${(((1 - glassOpacity) - 0.02) / (0.65 - 0.02)) * 100}%` } as React.CSSProperties}
             />
           </div>
           <div className="studio-set-row">
