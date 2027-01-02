@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <title>SMP — Lộ Trình Hình Học Olympic</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Early Dark Mode Apply -->
+    <script>(function(){var s=localStorage.getItem('smp-theme'),d=localStorage.getItem('smp-dark-mode'),t=s||(d!==null?(d==='true'?'dark':'light'):'parchment');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='parchment')document.documentElement.classList.add('parchment-mode');if(localStorage.getItem('smp-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-collapsed');})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/core/css/shared.css?v=110">
+    <link rel="stylesheet" href="/core/css/roadmap.css?v=13">
+
+    <!-- SMP SEO START -->
+    <meta name="description" content="Lộ trình Hình học Olympic VMO: Hệ thống 2 phần, 15 chuyên đề từ công cụ, phương pháp cơ bản đến các mô hình, cấu hình và chuyên đề nâng cao.">
+    <meta property="og:title" content="SMP — Lộ Trình Hình Học Olympic">
+    <meta property="og:description" content="Lộ trình Hình học Olympic VMO: Hệ thống 2 phần, 15 chuyên đề từ công cụ, phương pháp cơ bản đến các mô hình, cấu hình và chuyên đề nâng cao.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/pages/roadmap-hinh-hoc.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Lộ Trình Hình Học Olympic">
+    <meta name="twitter:description" content="Lộ trình Hình học Olympic VMO: Hệ thống 2 phần, 15 chuyên đề từ công cụ, phương pháp cơ bản đến các mô hình, cấu hình và chuyên đề nâng cao.">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-wrapper">
+        <div id="topbar-placeholder"></div>
+
+        <main>
+            <!-- Roadmap Container -->
+            <div id="hinhhoc-roadmap"></div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/core/js/sidebar-data.js?v=106"></script>
+    <script src="/core/js/layout.js?v=127"></script>
+    <script src="/core/js/shared.js?v=71"></script>
+    <script src="/core/data/roadmap-hinh-hoc.js?v=1"></script>
+    <script src="/core/js/roadmap.js?v=16"></script>
+    <script>
+        function initRoadmap() {
+            const container = document.getElementById('hinhhoc-roadmap');
+            if (container && window.SMPRoadmap && window.SMP_ROADMAP_HINHHOC) {
+                SMPRoadmap.render(container, window.SMP_ROADMAP_HINHHOC);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initRoadmap);
+        } else {
+            initRoadmap();
+        }
+    </script>
+</body>
+</html>

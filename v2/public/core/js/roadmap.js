@@ -19,7 +19,7 @@
         if (!u) return '';
         return String(u)
             .replace(/^\/home\.html/i, '/')
-            .replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1')
+            .replace(/^\/pages\/(toanhoc|khampha|nonmath|forum|ranking|roadmap|roadmap-to-hop|roadmap-hinh-hoc|roadmap-chuyen-toan|profile|user|saved|notifications|vetoi|road2vmo-exam)\.html/i, '/$1')
             .replace(/^\/(posts|challenges)\/([^?#]+?)\.html/i, '/$1/$2');
     };
 
@@ -350,6 +350,12 @@
                 icon: '<span class="chip-latex">\\(C_n^k\\)</span>'
             },
             {
+                id: 'hinh-hoc',
+                name: 'Hình Học Olympic',
+                url: '/pages/roadmap-hinh-hoc.html',
+                icon: '<span class="chip-latex">\\(\\triangle\\)</span>'
+            },
+            {
                 id: 'chuyen-toan',
                 name: 'Chuyên Toán THCS',
                 url: '/pages/roadmap-chuyen-toan.html',
@@ -359,12 +365,14 @@
 
         const curId = data.id || (
             window.location.pathname.includes('chuyen-toan') ? 'chuyen-toan' :
-            (window.location.pathname.includes('to-hop') ? 'to-hop' : 'so-hoc')
+            (window.location.pathname.includes('hinh-hoc') ? 'hinh-hoc' :
+            (window.location.pathname.includes('to-hop') ? 'to-hop' : 'so-hoc'))
         );
 
         const ROADMAP_VIEW_CONFIG = {
             'so-hoc':      { postId: 'RoadmapSoHocOlympic',   base: 1500 },
             'to-hop':      { postId: 'RoadmapToHopOlympic',   base: 576  },
+            'hinh-hoc':    { postId: 'RoadmapHinhHocOlympic', base: 0    },
             'chuyen-toan': { postId: 'RoadmapChuyenToanTHCS', base: 5598 }
         };
         const viewCfg = ROADMAP_VIEW_CONFIG[curId] || { postId: `Roadmap_${curId}`, base: 0 };

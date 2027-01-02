@@ -342,6 +342,12 @@
                 icon: '<span class="chip-latex">\\(C_n^k\\)</span>'
             },
             {
+                id: 'hinh-hoc',
+                name: 'Hình Học Olympic',
+                url: '/pages/roadmap-hinh-hoc.html',
+                icon: '<span class="chip-latex">\\(\\triangle\\)</span>'
+            },
+            {
                 id: 'chuyen-toan',
                 name: 'Chuyên Toán THCS',
                 url: '/pages/roadmap-chuyen-toan.html',
@@ -351,12 +357,14 @@
 
         const curId = data.id || (
             window.location.pathname.includes('chuyen-toan') ? 'chuyen-toan' :
-            (window.location.pathname.includes('to-hop') ? 'to-hop' : 'so-hoc')
+            (window.location.pathname.includes('hinh-hoc') ? 'hinh-hoc' :
+            (window.location.pathname.includes('to-hop') ? 'to-hop' : 'so-hoc'))
         );
 
         const ROADMAP_VIEW_CONFIG = {
             'so-hoc':      { postId: 'RoadmapSoHocOlympic',   base: 1500 },
             'to-hop':      { postId: 'RoadmapToHopOlympic',   base: 576  },
+            'hinh-hoc':    { postId: 'RoadmapHinhHocOlympic', base: 0    },
             'chuyen-toan': { postId: 'RoadmapChuyenToanTHCS', base: 5598 }
         };
         const viewCfg = ROADMAP_VIEW_CONFIG[curId] || { postId: `Roadmap_${curId}`, base: 0 };
