@@ -40,6 +40,8 @@ const LEFT_TAGS_HTML = `
                 <a href="/posts/math/olympic-30-4/de-thi-olympic-30-4.html" style="color: var(--widget-link-color); text-decoration: none;">30/4</a>
                 <span style="opacity: 0.45;">•</span>
                 <a href="/posts/math/olympic-khtn/de-thi-olympic-khtn.html" style="color: var(--widget-link-color); text-decoration: none;">HSGSO</a>
+                <span style="opacity: 0.45;">•</span>
+                <a href="/posts/math/dhbb/de-thi-dhbb.html" style="color: var(--widget-link-color); text-decoration: none;">DHBB</a>
             </div>
         </div>
 `;

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi DH&amp;ĐBBB Lần VII Năm 2014 (Khối 11)</title>
+
+    <meta name="post-id" content="DHBB2014">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi chọn HSG khu vực Duyên hải và Đồng bằng Bắc Bộ năm học 2013 – 2014 môn Toán Khối 11.">
+    <meta property="og:title" content="SMP — Đề Thi DH&ĐBBB Lần VII Năm 2014 (Khối 11)">
+    <meta property="og:description" content="Đề thi và gợi ý giải DH&ĐBBB năm 2014 môn Toán Khối 11.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/dhbb/dhbb-2014.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi DH&amp;ĐBBB 2014</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Lần thứ VII · Năm học 2013 – 2014 (Khối 11)</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 19/04/2014 · 180 phút</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/dhbb/de-thi-dhbb.html" class="igo-nav-link">← Tổng quan DH&amp;ĐBBB</a>
+        </div>
+
+        <h2 id="lop-11" class="igo-level-heading">Khối 11</h2>
+
+        <h3>Bài 1 (4 điểm)</h3>
+        <p>Giải hệ phương trình:</p>
+        $$\begin{cases} 2x - 2y + \sqrt{2x + y + 2xy + 1} = 1, \\ \sqrt[3]{3y + 1} = 8x^3 - 2y - 1, \\ x > 0. \end{cases}$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Biến đổi (1) thành $\left(\sqrt{2x + 1} - \sqrt{y + 1}\right)\left(\sqrt{2x + 1} + 2\sqrt{y + 1}\right) = 0 \implies y = 2x$. Thế vào (2) dùng hàm đồng biến $f(t) = t^3 + t$ được $\sqrt[3]{6x + 1} = 2x \iff 4x^3 - 3x = \frac{1}{2}$. Với $0 < x \le 1$, đặt $x = \cos \alpha$ được nghiệm duy nhất $(x; y) = \left(\cos\frac{\pi}{9};\; 2\cos\frac{\pi}{9}\right)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (4 điểm)</h3>
+        <p>Cho dãy $(a_n)_{n=1}^{\infty} : a_1 = 1; \; a_{n+1} = \dfrac{a_n^2 - 5a_n + 10}{5 - a_n}$ ($\forall n \ge 1$).</p>
+        <p>a) Chứng minh dãy $(a_n)$ hội tụ và tính $\lim a_n$.</p>
+        <p>b) Chứng minh $\dfrac{a_1 + a_2 + \dots + a_n}{n} < \dfrac{5 - \sqrt{5}}{2}$, $\forall n \ge 1$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Quy nạp $1 \le a_n \le \frac{3}{2}$, hàm $f(x) = \frac{x^2 - 5x + 10}{5 - x}$ nghịch biến nên hai dãy con chẵn, lẻ đơn điệu và hội tụ về cùng giới hạn $A = \frac{5 - \sqrt{5}}{2}$.</p>
+                <p><b>b)</b> Nhận xét $t + f(t) < 5 - \sqrt{5}$ với mọi $t \in \left[1; \frac{5 - \sqrt{5}}{2}\right)$, suy ra $a_{2k-1} + a_{2k} < 5 - \sqrt{5}$. Cộng cặp (và xử lý riêng số hạng lẻ cuối nếu $n = 2k + 1$) được đpcm.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4 điểm)</h3>
+        <p>Gọi $AD, BE, CF$ là ba đường phân giác trong của tam giác $ABC$ vuông ở $A$. Đoạn thẳng $AD$ cắt $EF$ tại $K$. Đường thẳng qua $K$ song song với $BC$ cắt $AB, AC$ lần lượt ở $M, N$. Chứng minh rằng:</p>
+        $$MN \ge \frac{2 - \sqrt{2}}{2}(AB + AC).$$
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Tính theo $a = BC, b = CA, c = AB$: $AF = \frac{bc}{a + b}$, $AE = \frac{bc}{a + c}$, $AD = \frac{\sqrt{2}bc}{b + c}$, $AK = \frac{\sqrt{2}bc}{2a + b + c}$. Từ đó $\frac{MN}{a} = \frac{AK}{AD} = \frac{b + c}{2a + b + c} \implies MN = \frac{b + c}{2 + \frac{b + c}{a}} \ge \frac{b + c}{2 + \sqrt{2}} = \frac{2 - \sqrt{2}}{2}(b + c)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (4 điểm)</h3>
+        <p>Tìm tất cả các hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn $f(x^2 + y^2) = xf(x) + yf(y)$, $\forall x, y \in \mathbb{R}$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Từ $x = 0$ và $y = 0$ suy ra $f(x^2) = xf(x)$ và $f(x^2 + y^2) = f(x^2) + f(y^2)$, kéo theo $f$ cộng tính trên $[0; +\infty)$. Thay $y \mapsto -y$ suy ra $f$ là hàm lẻ, từ đó $f$ cộng tính trên toàn $\mathbb{R}$. Tính $f((x + 1)^2)$ theo hai cách được $f(x) = xf(1) = ax$ ($a \in \mathbb{R}$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (4 điểm)</h3>
+        <p>Cho $100$ số tự nhiên không lớn hơn $100$ có tổng bằng $200$. Chứng minh rằng từ các số đó có thể chọn được ít nhất một bộ các số có tổng bằng $100$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Nếu mọi số bằng nhau thì đều bằng $2$, chọn $50$ số là đủ. Ngược lại giả sử $a_1 \neq a_2$, xét $100$ tổng tiền tố $a_1, a_2, a_1 + a_2, a_1 + a_2 + a_3, \dots, a_1 + \dots + a_{99}$ (đều nằm trong $(0; 200)$). Nếu có tổng bằng $100$ thì xong; ngược lại theo Dirichlet có hai tổng cùng số dư mod $100$, hiệu của chúng bằng $100$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>

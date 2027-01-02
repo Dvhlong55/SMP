@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đề Thi DH&amp;ĐBBB Lần XVI Năm 2025</title>
+
+    <meta name="post-id" content="DHBB2025">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Đề thi và gợi ý giải Kỳ thi chọn HSG các trường THPT chuyên vùng Duyên hải và Đồng bằng Bắc Bộ lần thứ XVI năm 2025 môn Toán (Khối 10 & Khối 11).">
+    <meta property="og:title" content="SMP — Đề Thi DH&ĐBBB Lần XVI Năm 2025">
+    <meta property="og:description" content="Đề thi và gợi ý giải DH&ĐBBB năm 2025 gồm Khối 10 và Khối 11.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/dhbb/dhbb-2025.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+
+    <link rel="stylesheet" href="/core/css/igo.css?v=1">
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>Đề Thi DH&amp;ĐBBB 2025</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Lần thứ XVI · Hội các trường THPT chuyên vùng DH&amp;ĐB Bắc Bộ</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Ngày thi: 21/04/2025 · 180 phút</h2>
+        </div>
+
+        <div>
+            <a href="/posts/math/dhbb/de-thi-dhbb.html" class="igo-nav-link">← Tổng quan DH&amp;ĐBBB</a>
+        </div>
+
+        <div class="igo-mini-toc">
+            <span style="font-weight: 600; color: var(--exam-bold-color, #111);">Khối thi:</span>
+            <a href="#lop-10">Khối 10</a>
+            <span style="color: var(--text-muted);">·</span>
+            <a href="#lop-11">Khối 11</a>
+        </div>
+
+        <h2 id="lop-10" class="igo-level-heading">Khối 10</h2>
+
+        <h3>Bài 1 (4,0 điểm)</h3>
+        <p>Xét hàm số $f : \mathbb{R} \to \mathbb{R}$ thỏa mãn</p>
+        $$f(xy + f(f(f(x + y)))) = x + y - xy \quad \text{với mọi } x, y \in \mathbb{R}.$$
+        <p>a) Chứng minh $f$ là đơn ánh.</p>
+        <p>b) Tìm tất cả các hàm số $f$ thỏa mãn điều kiện trên.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Cho $y = 0$ được $f(f(f(f(x)))) = x$, suy ra ngay $f$ đơn ánh.</p>
+                <p><b>b)</b> Cho $y = 1$ được $f(x + f(f(f(x + 1)))) = 1 = f(c)$ ($c$ hằng số). Dùng đơn ánh suy ra $f(f(f(x))) = c - x$. Tác động $f$ lên hai vế rồi dùng câu a) thu được $f(c - x) = x$, tức $f(x) = c - x$ với $c \in \mathbb{R}$ tùy ý.</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (4,0 điểm)</h3>
+        <p>Xét các số thực $x, y, z$ khác $1$, thỏa mãn đồng thời các điều kiện $x + y + z = 3$ và $xyz = 1$ (*).</p>
+        <p>a) Chứng minh rằng $\max\{x, y, z\} \ge 4$.</p>
+        <p>b) Tìm số nguyên dương $k \ge 2$ nhỏ nhất sao cho với mọi $x, y, z$ khác $1$ thỏa mãn (*) thì luôn có căn bậc $k$ của các số $|x|, |y|$ và $|z|$ là độ dài ba cạnh của một tam giác.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Giả sử $x = \max\{x, y, z\} > 1$. Ta có $y + z = 3 - x$ và $yz = \frac{1}{x}$. Từ $(y + z)^2 \ge 4yz$ suy ra $(3 - x)^2 \ge \frac{4}{x} \iff (x - 1)^2(x - 4) \ge 0 \implies x \ge 4$.</p>
+                <p><b>b)</b> Hai số còn lại âm; đặt $u = -y > 0, v = -z > 0$ ($x = 3 + u + v, xuv = 1$). Thử $(x, u, v) = (4, \frac{1}{2}, \frac{1}{2})$ loại $k = 2, 3$ ($k \ge 4$). Với $k = 4$, chứng minh $\sqrt[4]{x} < \sqrt[4]{u} + \sqrt[4]{v}$ bằng cách bình phương $\sqrt{x} - \frac{2}{\sqrt{x}} < \sqrt{u} + \sqrt{v}$ (đúng do $x \ge 4$). Đáp số: $k = 4$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4,0 điểm)</h3>
+        <p>Trên đường tròn $(O)$, cho dây cung $BC$ cố định, khác đường kính và điểm $A$ thay đổi thuộc $(O)$ sao cho tam giác $ABC$ nhọn, không cân. Gọi $H$ là trực tâm và $BD, CE$ là các đường cao của tam giác $ABC$ với $D \in AC, E \in AB$. Dựng các hình bình hành $ADGE, ADBP, AECQ$ và $ABKC$.</p>
+        <p>a) Chứng minh rằng khi $A$ thay đổi, điểm $G$ luôn di chuyển trên một đường tròn cố định.</p>
+        <p>b) Giả sử $PQ$ cắt $BC$ ở $T$ và $BD, CE$ cắt $AT$ theo thứ tự ở $S, R$. Chứng minh rằng $KR, KS$ tiếp xúc với đường tròn ngoại tiếp tam giác $HRS$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Gọi $M$ là trung điểm $BC$, $N$ là trung điểm $DE, AG$ và lấy $I$ đối xứng $O$ qua $M$ ($I$ cố định). Do $AHIO$ là hình bình hành và $HG \parallel AO \parallel IG$ nên $H, G, I$ thẳng hàng. Vì $AG$ là đường đối trung $\triangle ABC$ đi qua $S_0$ (giao hai tiếp tuyến tại $B, C$ của $(O)$), theo Thales $\frac{IG}{AO} = \frac{S_0 I}{S_0 O}$ cố định, nên $G$ chạy trên đường tròn tâm $I$ bán kính cố định.</p>
+                <p><b>b)</b> Theo Menelaus trong $\triangle KPQ$ suy ra $\frac{TP}{TQ} = \left(\frac{AP}{AQ}\right)^2$, tức $TA$ tiếp xúc $(APQ)$ và $TA \perp AM$. Do $A(MX, BC) = -1$ kéo theo $H(A, RS) = -1 \implies AR = AS$. Khi đó $HA, HK$ đẳng giác trong $\angle RHS$, nên $HK$ là đối trung $\triangle HRS$ và $K$ là giao hai tiếp tuyến tại $R, S$ của $(HRS)$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (4,0 điểm)</h3>
+        <p>Tìm tất cả các số nguyên dương lẻ $m > 1$ thỏa mãn: với bất kỳ các số nguyên $x, y$ và $n$ nguyên dương lớn hơn $1$, nếu $x^{2^n} \equiv y^{2^n} \pmod m$ thì ta có $x \equiv y \pmod m$ hoặc $x \equiv -y \pmod m$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p>Mọi số nguyên tố $p = 4k - 1$ đều thỏa mãn (vì $x^2 + y^2 \equiv 0 \pmod p \implies x \equiv y \equiv 0$). Nếu $m = ab$ là hợp số lẻ ($1 < b \le a$), chọn $x = \frac{a+b}{2}, y = \frac{a-b}{2}$ thì $m \mid (x^2 - y^2)$ nhưng $x \not\equiv \pm y \pmod m$. Nếu $p = 4k + 1$, chọn $x$ sao cho $p \mid (x^2 + 1)$ và $y = 1$ dẫn tới $0 \equiv 2 \pmod p$ (vô lý). Đáp số: mọi số nguyên tố dạng $4k - 1$ ($k \in \mathbb{Z}^+$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (4,0 điểm)</h3>
+        <p>Cho bảng ô vuông $8 \times 8$ có các hàng được đánh số từ $1$ đến $8$ (từ trên xuống) và các cột được đánh số từ $1$ đến $8$ (từ trái sang). Ta cần tô màu đúng $7$ ô vuông nào đó của bảng.</p>
+        <p>a) Đếm số cách tô màu sao cho chỉ có đúng một ô vuông của bảng mà trên hàng và cột chứa nó, không có ô nào được tô màu (kể cả nó).</p>
+        <p>b) Chứng minh rằng với mọi cách tô màu (không nhất thiết thỏa mãn điều kiện ở câu a), luôn tồn tại một hình vuông con $2 \times 2$ của bảng mà trên đó, có đúng một ô được tô màu.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Vì tô $7$ ô trên bảng $8 \times 8$ nên có ít nhất một hàng trống và một cột trống; để chỉ có đúng một ô giao nhau như vậy, $7$ ô được tô phải nằm ở $7$ hàng và $7$ cột phân biệt. Chọn ô giao ($64$ cách) rồi đặt $7$ quân xe không ăn nhau trên bảng $7 \times 7$ ($7!$ cách). Đáp số: $64 \cdot 7!$.</p>
+                <p><b>b)</b> Phản chứng: không có hình vuông $2 \times 2$ nào chứa đúng $1$ ô tô màu. Chọn một cột trống $i$. Nếu cột $i - 1$ có ô được tô, xét các hình vuông $2 \times 2$ kề giữa hai cột suy ra toàn bộ cột $i - 1$ được tô ($8$ ô, vô lý). Do đó cột $i - 1$ trống, lan ra toàn bộ bảng đều trống (mâu thuẫn).</p>
+            </div>
+        </details>
+
+        <h2 id="lop-11" class="igo-level-heading">Khối 11</h2>
+
+        <h3>Bài 1 (4,0 điểm)</h3>
+        <p>Với $a, b \in \mathbb{R}$, xét dãy số $(u_n)$ xác định bởi $u_1 = 3, u_2 = a, u_3 = b$ và với mọi $n \ge 4$ thì</p>
+        $$u_n = 2u_{n-1} + u_{n-2} - 2u_{n-3}.$$
+        <p>a) Xác định công thức tổng quát của $u_n$.</p>
+        <p>b) Xác định tất cả cặp số $(a, b)$ để dãy số $(u_n)$ đã cho có giới hạn hữu hạn khi $n \to +\infty$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Phương trình đặc trưng $t^3 - 2t^2 - t + 2 = 0$ có ba nghiệm $1, -1, 2$. Suy ra $u_n = \frac{3 + 2a - b}{2} + \frac{-9 + 4a - b}{6}(-1)^n + \frac{b - a}{6} \cdot 2^n$.</p>
+                <p><b>b)</b> Để dãy có giới hạn hữu hạn, bắt buộc hệ số của $2^n$ và $(-1)^n$ đều bằng $0$, tức $b - a = 0$ và $-9 + 4a - b = 0 \implies (a, b) = (3, 3)$ (dãy hằng $u_n \equiv 3$).</p>
+            </div>
+        </details>
+
+        <h3>Bài 2 (4,0 điểm)</h3>
+        <p>Xét hàm số $f : (0; +\infty) \to (0; +\infty)$ thỏa mãn $f(f(xy) + 1) = xf(x + f(y))$ với mọi $x, y > 0$.</p>
+        <p>a) Chứng minh rằng $f$ là toàn ánh và không tăng trên $(0; +\infty)$.</p>
+        <p>b) Tìm tất cả hàm $f$ thỏa mãn.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Thay $x \mapsto \frac{x}{y}$ được $f(f(x) + 1) = \frac{x}{y} f\left(\frac{x}{y} + f(y)\right)$ (1). Đặt $x = 1, c = f(f(1) + 1)$ cho $f(\frac{1}{y} + f(y)) = cy$, suy ra $f$ toàn ánh. Nếu tồn tại $0 < y_1 < y_2$ mà $f(y_1) < f(y_2)$, chọn $x > 0$ sao cho $\frac{x}{y_1} + f(y_1) = \frac{x}{y_2} + f(y_2)$ rồi thay vào (1) dẫn tới $y_1 = y_2$ (mâu thuẫn). Vậy $f$ không tăng.</p>
+                <p><b>b)</b> Toàn ánh và đơn điệu suy ra $f$ liên tục trên $(0; +\infty)$ và $\lim_{x \to +\infty} f(x) = 0$. Trong đề bài cho $y \to +\infty$ được $f(1) = xf(x) \implies f(x) = \frac{k}{x}$ với $k > 0$ tùy ý.</p>
+            </div>
+        </details>
+
+        <h3>Bài 3 (4,0 điểm)</h3>
+        <p>Cho tam giác $ABC$ nhọn, không cân, nội tiếp đường tròn $(O)$ có đường cao đỉnh $A$ cắt đường tròn đường kính $BC$ ở $D, E$ và trung tuyến đỉnh $A$ cắt đường tròn đường kính $BC$ ở $F, G$ (với $D, F$ nằm trong tam giác $ABC$). Các đường thẳng $DG, FE$ cắt nhau ở $H$ và các đường thẳng $DF, EG$ cắt nhau ở $R$. Đường tròn ngoại tiếp tam giác $HDE$ cắt đường tròn $(O)$ tại các điểm $S, T$ mà $S$ nằm cùng phía với $A$ so với $BC$.</p>
+        <p>a) Chứng minh rằng đường tròn ngoại tiếp tam giác $AHR$ đi qua trung điểm của đoạn $DE$.</p>
+        <p>b) Các tia $SD, SE$ theo thứ tự cắt lại đường tròn $(O)$ ở $P, Q$ và $BP, CQ$ cắt $DE$ lần lượt ở $K, L$. Chứng minh rằng đường tròn ngoại tiếp tam giác $TKL$ tiếp xúc với đường tròn $(O)$.</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> $H$ là trực tâm $\triangle RGF$ nên $R, D, E, H, T$ cùng thuộc đường tròn đường kính $RH$. Gọi $X$ là trung điểm $DE$ và $Y = RH \cap DE$. Từ hàng điều hòa $(DE, AY) = -1$ và hệ thức Maclaurin suy ra $\overline{YX} \cdot \overline{YA} = \overline{YD} \cdot \overline{YE} = \overline{YH} \cdot \overline{YR}$, tức $AHXR$ nội tiếp.</p>
+                <p><b>b)</b> $JS, JT$ tiếp xúc $(O)$. Gọi $N = BP \cap CQ$, chứng minh $N \in (TKL)$. Gọi $I$ là trung điểm $BC$, biến đổi góc suy ra $\angle INT = \angle TKN = \angle JWT$ và $JT$ là tiếp tuyến chung của $(O)$ và $(TKL)$ tại $T$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 4 (4,0 điểm)</h3>
+        <p>Với mỗi số nguyên dương $n$, gọi $S_n$ là tập hợp tất cả các đa thức có dạng</p>
+        $$P_n(x) = d_k x^k + d_{k-1} x^{k-1} + \dots + d_1 x + d_0,$$
+        <p>trong đó $(d_0, d_1, \dots, d_{k-1}, d_k)$ là một hoán vị nào đó của tất cả các ước dương của $n$.</p>
+        <p>a) Chứng minh rằng với $n = 2^{2025}$, tồn tại ít nhất $2024!$ đa thức $P_n(x) \in S_n$ sao cho $P_n(x)$ không thể phân tích được thành tích của hai đa thức hệ số nguyên khác hằng.</p>
+        <p>b) Hỏi có bao nhiêu số nguyên dương $n$ là ước của $2025^{2024}$ sao cho mọi đa thức $P_n(x) \in S_n$ đều không có nghiệm hữu tỉ?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Các ước của $2^{2025}$ là $1, 2, 2^2, \dots, 2^{2025}$. Chọn $d_k = 1$ (hệ số cao nhất), $d_0 = 2$ (hệ số tự do), và hoán vị tùy ý $2024$ ước còn lại ($2024!$ cách). Mọi đa thức đó đều bất khả quy theo tiêu chuẩn Eisenstein với $p = 2$.</p>
+                <p><b>b)</b> Mọi ước $n$ của $2025^{2024} = 3^{4 \cdot 2024} \cdot 5^{2 \cdot 2024}$ đều lẻ. Nếu $n$ chính phương thì $k$ chẵn, mọi hệ số đều lẻ nên theo tiêu chuẩn nghiệm hữu tỉ $P_n(u/v)$ là tổng lẻ các số lẻ (không thể bằng $0$). Ngược lại nếu $n$ không chính phương ($v_3(n)$ hoặc $v_5(n)$ lẻ), dựng được đa thức nhận nghiệm $-3$ hoặc $-5$. Đáp số: số ước chính phương của $2025^{2024}$, bằng $(2 \cdot 2024 + 1)(2024 + 1) = 4049 \cdot 2025$.</p>
+            </div>
+        </details>
+
+        <h3>Bài 5 (4,0 điểm)</h3>
+        <p>Tại một cuộc thi đố vui, có tất cả $n$ học sinh tham gia. Đề bài có tổng cộng $7$ câu hỏi (được đánh số từ $1$ đến $7$) và mỗi học sinh đã giải được $5$ câu. Biết rằng trong $6$ câu đầu, mỗi câu có $11$ bạn giải được, riêng câu cuối thì có số lượng lẻ học sinh giải được.</p>
+        <p>a) Tìm $n$, đồng thời xây dựng một ví dụ ứng với giá trị $n$ đó.</p>
+        <p>b) Chứng minh rằng trong mọi khả năng có thể xảy ra, luôn chọn được $3$ học sinh cùng giải được $3$ câu giống nhau. Hỏi khẳng định này còn đúng không nếu thay $3$ học sinh bởi $4$ học sinh?</p>
+
+        <details class="igo-hint-clean">
+            <summary class="igo-hint-trigger"><span class="igo-arrow" aria-hidden="true"></span> Gợi ý</summary>
+            <div class="igo-hint-content">
+                <p><b>a)</b> Đếm hai cách số cặp (học sinh, câu hỏi): $5n = 66 + x$ ($x$ lẻ, $x \le n$). Suy ra $14 \le n \le 16$ và $n$ lẻ, nên $n = 15$ ($x = 9$).</p>
+                <p><b>b)</b> Đếm hai cách số bộ $(\{a_1, a_2, a_3\}, b)$ ($3$ học sinh cùng làm được câu $b$): nếu phản chứng mỗi bộ $3$ bạn chung tối đa $2$ câu thì $S \le 2\binom{15}{3} = 910$, trái với $S = 6\binom{11}{3} + \binom{9}{3} = 1074$. Với $4$ học sinh: vẫn đúng! Giả sử phản chứng, lấy $3$ bạn chung $3$ câu $A, B, C$, rồi dùng Dirichlet cho $12$ bạn còn lại trên $4$ câu $D, E, F, G$ và $3$ cặp $\{A, B\}, \{B, C\}, \{C, A\}$.</p>
+            </div>
+        </details>
+    </div>
+</body>
+</html>
