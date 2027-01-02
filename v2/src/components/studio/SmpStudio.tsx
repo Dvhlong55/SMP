@@ -5811,7 +5811,11 @@ export default function SmpStudio() {
           const viewW = shellRef.current?.clientWidth || window.innerWidth;
           const viewH = shellRef.current?.clientHeight || window.innerHeight;
           const safeX = Math.max(135, Math.min(viewW - 135, lassoPillPos.x));
-          const safeY = Math.max(lassoSub ? 215 : 112, Math.min(viewH - 18, lassoPillPos.y));
+          const safeY = Math.max(112, Math.min(viewH - 18, lassoPillPos.y));
+          const openLassoBelow = safeY < 220;
+          const lassoPopoverPosStyle: React.CSSProperties = openLassoBelow
+            ? { position: 'absolute', top: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)', zIndex: 5 }
+            : { position: 'absolute', bottom: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)', zIndex: 5 };
           return (
           <div
             className="studio-geo-bar-wrap"
@@ -5820,7 +5824,7 @@ export default function SmpStudio() {
             onPointerDown={(e) => e.stopPropagation()}
           >
             {lassoSub === 'color' && (
-              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 10, padding: '10px 12px', minWidth: 0, borderRadius: 16 }}>
+              <div className="studio-geo-bar-t2" style={{ ...lassoPopoverPosStyle, flexDirection: 'row', gap: 10, padding: '10px 12px', minWidth: 0, borderRadius: 16 }}>
                 {['#1d2638', '#0891a8', '#d92d2d', '#16874a', '#eab308', '#7e22ce'].map((sw) => (
                   <button
                     key={sw}
@@ -5854,7 +5858,7 @@ export default function SmpStudio() {
             )}
 
             {lassoSub === 'size' && (
-              <div className="studio-geo-bar-t2" style={{ flexDirection: 'row', gap: 6, padding: '8px 10px', minWidth: 0, borderRadius: 14 }}>
+              <div className="studio-geo-bar-t2" style={{ ...lassoPopoverPosStyle, flexDirection: 'row', gap: 6, padding: '8px 10px', minWidth: 0, borderRadius: 14 }}>
                 {[1.2, 1.8, 3, 4.8].map((sz) => (
                   <button
                     key={sz}
@@ -5879,7 +5883,7 @@ export default function SmpStudio() {
             )}
 
             {lassoSub === 'more' && (
-              <div className="studio-geo-bar-t2" style={{ minWidth: 190, borderRadius: 12, padding: 6 }}>
+              <div className="studio-geo-bar-t2" style={{ ...lassoPopoverPosStyle, minWidth: 190, borderRadius: 12, padding: 6 }}>
                 <button
                   type="button"
                   className="studio-geo-dd-item"
