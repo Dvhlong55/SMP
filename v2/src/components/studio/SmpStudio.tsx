@@ -4748,7 +4748,9 @@ export default function SmpStudio() {
               title={zoomLocked ? 'Đang khóa zoom (bấm để căn vừa trang)' : 'Căn vừa chiều rộng trang'}
               style={{
                 height: 24,
-                padding: '0 5px',
+                minWidth: 48,
+                justifyContent: 'center',
+                padding: '0 4px',
                 border: 'none',
                 background: 'transparent',
                 fontFamily: 'JetBrains Mono, monospace',

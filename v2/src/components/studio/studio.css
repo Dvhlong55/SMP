@@ -4001,9 +4001,6 @@ body.dark-mode .studio-settings-popover {
 }
 
 /* Zero-jitter popovers: anchor Tier-2 absolutely so Tier-1 never shifts left/right */
-.studio-geo-bar-wrap {
-  position: relative;
-}
 .studio-geo-bar-t2 {
   position: absolute !important;
   top: calc(100% + 7px) !important;
