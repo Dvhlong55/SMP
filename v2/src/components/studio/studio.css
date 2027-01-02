@@ -3999,3 +3999,19 @@ body.dark-mode .studio-settings-popover {
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
+
+/* Zero-jitter popovers: anchor Tier-2 absolutely so Tier-1 never shifts left/right */
+.studio-geo-bar-wrap {
+  position: relative;
+}
+.studio-geo-bar-t2 {
+  position: absolute !important;
+  top: calc(100% + 7px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 95;
+}
+.studio-settings-popover {
+  min-width: 268px;
+  box-sizing: border-box;
+}

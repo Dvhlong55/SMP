@@ -3548,8 +3548,14 @@ export default function SmpStudio() {
         return;
       }
       if (drag.kind === 'geoLabel') {
-        const dx = worldPt.x - drag.ptX;
-        const dy = worldPt.y - drag.ptY;
+        let dx = worldPt.x - drag.ptX;
+        let dy = worldPt.y - drag.ptY;
+        const maxR = 44;
+        const d = Math.hypot(dx, dy);
+        if (d > maxR) {
+          dx = (dx / d) * maxR;
+          dy = (dy / d) * maxR;
+        }
         setDoc((prev) => ({
           ...prev,
           geoObjects: prev.geoObjects.map((o) =>
