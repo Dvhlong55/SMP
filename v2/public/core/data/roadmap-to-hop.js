@@ -47,6 +47,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý Dirichlet',
             tiles: [
                 {
+                    title: '2.0 · Lý thuyết cơ sở',
+                    desc: 'Nguyên lý lồng chim bồ câu cơ bản, tổng quát, dạng vô hạn và nguyên lý trung bình.',
+                    url: '/posts/math/vmo/ly-thuyet-nguyen-ly-dirichlet.html'
+                },
+                {
                     title: 'Nguyên lý Dirichlet',
                     desc: 'Nguyên lý lồng chim bồ câu, dạng mở rộng cho tập vô hạn, chia khoảng và ứng dụng trong số học, hình học.',
                     url: '/posts/math/vmo/nguyen-ly-dirichlet.html'
@@ -59,6 +64,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý Cực hạn',
             tiles: [
                 {
+                    title: '3.0 · Lý thuyết cơ sở',
+                    desc: 'Tính sắp thứ tự tốt, phần tử cực trị và cách chọn biên trong hình học tổ hợp & rời rạc.',
+                    url: '/posts/math/vmo/ly-thuyet-nguyen-ly-cuc-han.html'
+                },
+                {
                     title: 'Nguyên lý Cực hạn',
                     desc: 'Kỹ thuật xét phần tử biên (nhỏ nhất, lớn nhất), bài toán cấu hình điểm Sylvester-Gallai và điểm biên.',
                     url: '/posts/math/vmo/nguyen-ly-cuc-han-vmo.html'
@@ -70,6 +80,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 4, phase: 1,
             title: 'Đại lượng Bất biến & Đơn biến',
             tiles: [
+                {
+                    title: '4.0 · Lý thuyết cơ sở',
+                    desc: 'Bất biến chẵn lẻ, modulo, tô màu và hàm thế năng đơn biến.',
+                    url: '/posts/math/vmo/ly-thuyet-bat-bien-va-don-bien.html'
+                },
                 {
                     title: 'Đại lượng Bất biến và Ứng dụng',
                     desc: 'Bất biến chẵn lẻ, bất biến modulo, tính đối xứng và các bài toán biến đổi bộ số.',
@@ -88,6 +103,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Tổng hợp các nguyên lý quan trọng',
             tiles: [
                 {
+                    title: '5.0 · Lý thuyết cơ sở',
+                    desc: 'Khung phối hợp Dirichlet, cực hạn, bất biến, đơn biến và lý thuyết tô màu.',
+                    url: '/posts/math/vmo/ly-thuyet-tong-hop-nguyen-ly-to-hop.html'
+                },
+                {
                     title: 'Các nguyên lý quan trọng',
                     desc: 'Tổng hợp các bài toán vận dụng kết hợp nguyên lý Dirichlet, cực hạn, bất biến và lý thuyết tô màu.',
                     url: '/posts/math/vmo/cac-nguyen-ly-quan-trong.html'
@@ -103,6 +123,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Phương pháp đếm cơ bản',
             tiles: [
                 {
+                    title: '6.0 · Lý thuyết cơ sở',
+                    desc: 'Quy tắc cộng, nhân, hoán vị, chỉnh hợp, tổ hợp và nhị thức Newton.',
+                    url: '/posts/math/vmo/ly-thuyet-phuong-phap-dem-co-ban.html'
+                },
+                {
                     title: 'Phương pháp đếm cơ bản',
                     desc: 'Quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và kỹ thuật phân chia tập hợp.',
                     url: '/posts/math/vmo/phuong-phap-dem-co-ban.html'
@@ -115,6 +140,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Nguyên lý bù trừ (PIE)',
             tiles: [
                 {
+                    title: '7.0 · Lý thuyết cơ sở',
+                    desc: 'Công thức bao hàm – loại trừ, derangement và số toàn ánh.',
+                    url: '/posts/math/vmo/ly-thuyet-nguyen-ly-bu-tru.html'
+                },
+                {
                     title: 'Nguyên lý bù trừ',
                     desc: 'Công thức bao hàm - loại trừ tổng quát cho n tập hợp, bài toán mất thứ tự và bài toán số các toàn ánh.',
                     url: '/posts/math/vmo/nguyen-ly-bu-tru.html'
@@ -126,6 +156,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 8, phase: 2,
             title: 'Bài toán chia kẹo Euler & Phân hoạch',
             tiles: [
+                {
+                    title: '8.0 · Lý thuyết cơ sở',
+                    desc: 'Phương pháp vách ngăn (Stars and Bars) với chặn dưới và chặn trên.',
+                    url: '/posts/math/vmo/ly-thuyet-chia-keo-euler.html'
+                },
                 {
                     title: '§ Bài toán chia kẹo Euler & Phương pháp vách ngăn',
                     desc: 'Phương pháp vách ngăn, đơn ánh/toàn ánh/song ánh, nguyên lý bù trừ, bổ đề Burnside, lưới nguyên cùng 14 ví dụ chi tiết và 10 bài tập rèn luyện.',
@@ -149,6 +184,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Hệ thức truy hồi & Đếm bằng truy hồi',
             tiles: [
                 {
+                    title: '9.0 · Lý thuyết cơ sở',
+                    desc: 'Thiết lập hệ thức truy hồi, hệ truy hồi liên kết và phương trình đặc trưng.',
+                    url: '/posts/math/vmo/ly-thuyet-dem-bang-truy-hoi.html'
+                },
+                {
                     title: 'Đếm bằng truy hồi (Phần 1)',
                     desc: 'Mô hình hóa bài toán đếm chuỗi nhị phân không chứa mẫu cấm, dãy Fibonacci và truy hồi tuyến tính cấp 2.',
                     url: '/posts/math/vmo/dem-bang-truy-hoi-phan-1.html'
@@ -165,6 +205,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 10, phase: 2,
             title: 'Phương pháp đếm bằng hai cách',
             tiles: [
+                {
+                    title: '10.0 · Lý thuyết cơ sở',
+                    desc: 'Mô hình bảng 0–1, đếm số cặp và bất đẳng thức Cauchy–Schwarz rời rạc.',
+                    url: '/posts/math/vmo/ly-thuyet-dem-bang-hai-cach.html'
+                },
                 {
                     title: 'Đếm bằng hai cách (Phần 1)',
                     desc: 'Ý tưởng đếm hai chiều, ma trận liên thuộc 0-1 và các hệ thức tổ hợp nhị thức kinh điển.',
@@ -188,6 +233,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Hàm số & Đếm bằng song ánh',
             tiles: [
                 {
+                    title: '11.0 · Lý thuyết cơ sở',
+                    desc: 'Nguyên lý song ánh, số Catalan và đường đi lưới (Lattice paths).',
+                    url: '/posts/math/vmo/ly-thuyet-dem-bang-song-anh.html'
+                },
+                {
                     title: 'Đếm bằng ánh xạ',
                     desc: 'Xây dựng song ánh bảo toàn cấu trúc, số Catalan, đường đi lưới (Lattice paths) và phản xạ André.',
                     url: '/posts/math/vmo/dem-bang-anh-xa.html'
@@ -203,6 +253,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Một số vấn đề về bảng ô vuông',
             tiles: [
                 {
+                    title: '12.0 · Lý thuyết cơ sở',
+                    desc: 'Tô màu bàn cờ, tô màu theo modulo và đa thức màu cho bài toán lát gạch.',
+                    url: '/posts/math/vmo/ly-thuyet-bang-o-vuong.html'
+                },
+                {
                     title: 'Bài toán lát Domino',
                     desc: 'Điều kiện cần và đủ để phủ kín bảng ô vuông bị khuyết, đa thức màu, hệ thức truy hồi và tính chẵn lẻ của số cách lát.',
                     url: '/posts/math/vmo/bai-toan-lat-domino.html'
@@ -214,6 +269,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 13, phase: 3,
             title: 'Các bài toán trò chơi và chiến thuật',
             tiles: [
+                {
+                    title: '13.0 · Lý thuyết cơ sở',
+                    desc: 'Phân loại trạng thái thắng/thua (N/P), chiến thuật đối xứng và ghép cặp.',
+                    url: '/posts/math/vmo/ly-thuyet-tro-choi-va-chien-thuat.html'
+                },
                 {
                     title: 'Trò chơi đối kháng & Chiến thuật đối xứng',
                     desc: 'Xác định chiến lược thắng cho người đi trước/đi sau thông qua tính đối xứng tâm, trục và phép bù trạng thái P/N.',
@@ -230,6 +290,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Lý thuyết đồ thị căn bản',
             tiles: [
                 {
+                    title: '14.0 · Lý thuyết cơ sở',
+                    desc: 'Bổ đề bắt tay, cấu trúc cây và đặc trưng đồ thị hai phía.',
+                    url: '/posts/math/vmo/ly-thuyet-do-thi-can-ban.html'
+                },
+                {
                     title: 'Graph Theory 1 — Kiến thức nền tảng đồ thị',
                     desc: 'Bổ đề bắt tay, chu trình sơ cấp, đồ thị hai phía, cấu trúc cây và định lý Mantel.',
                     url: '/posts/math/vmo/graph-theory-1.html'
@@ -241,6 +306,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 15, phase: 4,
             title: 'Ứng dụng của Turán & Kỹ thuật đánh giá $V, E$',
             tiles: [
+                {
+                    title: '15.0 · Lý thuyết cơ sở',
+                    desc: 'Định lý Mantel, định lý Turán tổng quát và số Ramsey cơ bản.',
+                    url: '/posts/math/vmo/ly-thuyet-turan-va-ramsey.html'
+                },
                 {
                     title: 'Graph Theory 2 — Đường đi & Đánh giá liên thông',
                     desc: 'Khoảng cách giữa các đỉnh, đường kính, bán kính và bài toán đánh giá liên thông mạng lưới.',
@@ -259,6 +329,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Định lý Hall và kĩ thuật ghép cặp',
             tiles: [
                 {
+                    title: '16.0 · Lý thuyết cơ sở',
+                    desc: 'Điều kiện Hall |N(S)| ≥ |S| và hệ quả trên đồ thị hai phía chính quy.',
+                    url: '/posts/math/vmo/ly-thuyet-dinh-ly-hall.html'
+                },
+                {
                     title: 'Định lý Hall & Ghép cặp cực đại',
                     desc: 'Điều kiện Hall |N(S)| >= |S|, chứng minh và ứng dụng ghép cặp hoàn hảo trên đồ thị hai phía.',
                     url: null
@@ -270,6 +345,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 17, phase: 4,
             title: 'Đồ thị phẳng & Công thức Euler',
             tiles: [
+                {
+                    title: '17.0 · Lý thuyết cơ sở',
+                    desc: 'Công thức Euler V − E + F = 2, chặn trên số cạnh và định lý Kuratowski.',
+                    url: '/posts/math/vmo/ly-thuyet-do-thi-phang.html'
+                },
                 {
                     title: 'Planar Graph — Đồ thị phẳng & Công thức Euler',
                     desc: 'Định lý Euler V - E + F = 2, tính chất đồ thị đối ngẫu, định lý Kuratowski (K_5, K_{3,3}) và định lý 5 màu.',
@@ -286,6 +366,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Ứng dụng số phức & Hàm sinh trong tổ hợp',
             tiles: [
                 {
+                    title: '18.0 · Lý thuyết cơ sở',
+                    desc: 'Hàm sinh thường (OGF) và bộ lọc căn đơn vị (Roots of Unity Filter).',
+                    url: '/posts/math/vmo/ly-thuyet-ham-sinh.html'
+                },
+                {
                     title: 'Phương pháp hàm sinh & Đa thức tổ hợp',
                     desc: 'Hàm sinh đại số hình thức (OGF), bộ lọc rễ đơn vị (Roots of unity filter) và giải hệ thức truy hồi.',
                     url: null
@@ -297,6 +382,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 19, phase: 5,
             title: 'Phương pháp xác suất chứng minh tồn tại',
             tiles: [
+                {
+                    title: '19.0 · Lý thuyết cơ sở',
+                    desc: 'Nguyên lý xác suất dương, tính tuyến tính của kỳ vọng và biến chỉ thị.',
+                    url: '/posts/math/vmo/ly-thuyet-phuong-phap-xac-suat.html'
+                },
                 {
                     title: 'Phương pháp xác suất trong tổ hợp',
                     desc: 'Nguyên lý xác suất dương, tính cộng tính của kỳ vọng (Linearity of expectation) và biến chỉ thị.',
@@ -310,6 +400,11 @@ window.SMP_ROADMAP_TOHOP = {
             title: 'Thuật toán: Tham lam, điều chỉnh địa phương & Cực trị',
             tiles: [
                 {
+                    title: '20.0 · Lý thuyết cơ sở',
+                    desc: 'Thuật toán tham lam (greedy) và phương pháp điều chỉnh địa phương.',
+                    url: '/posts/math/vmo/ly-thuyet-tham-lam-va-dieu-chinh-dia-phuong.html'
+                },
+                {
                     title: 'Thuật toán tham lam & Điều chỉnh địa phương',
                     desc: 'Chiến thuật chọn tối ưu cục bộ, biến đổi vi mô cấu hình để cải thiện hàm mục tiêu.',
                     url: null
@@ -321,6 +416,11 @@ window.SMP_ROADMAP_TOHOP = {
             id: 21, phase: 5,
             title: 'Tổ hợp có tính chất số học',
             tiles: [
+                {
+                    title: '21.0 · Lý thuyết cơ sở',
+                    desc: 'Định lý EGZ, đếm theo modulo, Lucas/Kummer và bổ đề Burnside.',
+                    url: '/posts/math/vmo/ly-thuyet-to-hop-so-hoc.html'
+                },
                 {
                     title: 'Tổ hợp có tính chất số học',
                     desc: 'Tương tác giữa số học và tổ hợp, tổng thặng dư modulo p, cấp số cộng lũy thừa và định lý EGZ.',

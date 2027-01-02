@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 7.0 · Lý Thuyết Cơ Sở: Nguyên Lý Bù Trừ (PIE)</title>
+
+    <meta name="post-id" content="LyThuyetNguyenLyBuTru">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 7.0 · Lý Thuyết Cơ Sở: Nguyên Lý Bù Trừ (PIE) trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 7.0 · Lý Thuyết Cơ Sở: Nguyên Lý Bù Trừ (PIE)">
+    <meta property="og:description" content="Tóm tắt 7.0 · Lý Thuyết Cơ Sở: Nguyên Lý Bù Trừ (PIE) trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-nguyen-ly-bu-tru.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 7.0 · Lý Thuyết Cơ Sở: Nguyên Lý Bù Trừ (PIE)</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Công thức cho hợp các tập hợp</h2>
+        <p>Với $n$ tập hợp hữu hạn $A_1, A_2, \dots, A_n$:</p>
+        $$\left|\bigcup_{i=1}^{n} A_i\right| = \sum_{1 \le i \le n} |A_i| - \sum_{1 \le i &lt; j \le n} |A_i \cap A_j| + \sum_{1 \le i &lt; j &lt; k \le n} |A_i \cap A_j \cap A_k| - \dots + (-1)^{n-1} \left|\bigcap_{i=1}^{n} A_i\right|.$$
+        <h2 class="smp-section-title">2. Dạng phần bù</h2>
+        <p>Nếu $A_1, \dots, A_n$ là các tập con của tập vũ trụ $U$, số phần tử của $U$ không thuộc bất kỳ tập $A_i$ nào là:</p>
+        $$\left|\overline{A_1} \cap \overline{A_2} \cap \dots \cap \overline{A_n}\right| = |U| - \sum_{k=1}^{n} (-1)^{k-1} \sum_{1 \le i_1 &lt; \dots &lt; i_k \le n} |A_{i_1} \cap \dots \cap A_{i_k}|.$$
+        <h2 class="smp-section-title">3. Ứng dụng kinh điển: Hoán vị không điểm cố định (Derangement)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Số hoán vị của $\{1, 2, \dots, n\}$ sao cho không có phần tử nào đứng đúng vị trí ban đầu ($a_i \neq i, \forall i$) là:</li>
+        $$D_n = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}.$$
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

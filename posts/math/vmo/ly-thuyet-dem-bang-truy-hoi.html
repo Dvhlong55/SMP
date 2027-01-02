@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 9.0 · Lý Thuyết Cơ Sở: Hệ Thức Truy Hồi &amp; Đếm Bằng Truy Hồi</title>
+
+    <meta name="post-id" content="LyThuyetDemBangTruyHoi">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 9.0 · Lý Thuyết Cơ Sở: Hệ Thức Truy Hồi &amp; Đếm Bằng Truy Hồi trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 9.0 · Lý Thuyết Cơ Sở: Hệ Thức Truy Hồi &amp; Đếm Bằng Truy Hồi">
+    <meta property="og:description" content="Tóm tắt 9.0 · Lý Thuyết Cơ Sở: Hệ Thức Truy Hồi &amp; Đếm Bằng Truy Hồi trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-dem-bang-truy-hoi.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 9.0 · Lý Thuyết Cơ Sở: Hệ Thức Truy Hồi &amp; Đếm Bằng Truy Hồi</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Thiết lập hệ thức truy hồi</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Chia tập các cấu hình cỡ $n$ thành các lớp rời nhau dựa trên phần tử đầu tiên (hoặc cuối cùng) để biểu diễn $a_n$ theo $a_{n-1}, a_{n-2}, \dots$</li>
+        </ul>
+        <h2 class="smp-section-title">2. Giải hệ thức truy hồi tuyến tính hệ số hằng</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Xét $a_n + c_1 a_{n-1} + \dots + c_k a_{n-k} = 0$ ($c_k \neq 0$).</li>
+        <li><b>Phương trình đặc trưng:</b> $\lambda^k + c_1 \lambda^{k-1} + \dots + c_k = 0$.</li>
+        <li>Nếu $\lambda_i$ là nghiệm bội $m_i$ của phương trình đặc trưng thì đóng góp của nó vào nghiệm tổng quát có dạng $(A_0 + A_1 n + \dots + A_{m_i - 1} n^{m_i - 1})\lambda_i^n$.</li>
+        </ul>
+        <h2 class="smp-section-title">3. Số Catalan</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định nghĩa truy hồi:</b> $C_0 = 1$ và</li>
+        $$C_{n+1} = \sum_{i=0}^{n} C_i C_{n-i}.$$
+        <li><b>Công thức tường minh:</b></li>
+        $$C_n = \frac{1}{n + 1}\binom{2n}{n}.$$
+        <li><i>Ví dụ mô hình:</i> Số dãy ngoặc đúng gồm $n$ cặp ngoặc; số đường đi trên lưới từ $(0, 0)$ đến $(n, n)$ chỉ đi lên hoặc sang phải mà không vượt qua đường chéo $y = x$.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

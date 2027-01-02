@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 11.0 · Lý Thuyết Cơ Sở: Hàm Số &amp; Đếm Bằng Song Ánh</title>
+
+    <meta name="post-id" content="LyThuyetDemBangSongAnh">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 11.0 · Lý Thuyết Cơ Sở: Hàm Số &amp; Đếm Bằng Song Ánh trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 11.0 · Lý Thuyết Cơ Sở: Hàm Số &amp; Đếm Bằng Song Ánh">
+    <meta property="og:description" content="Tóm tắt 11.0 · Lý Thuyết Cơ Sở: Hàm Số &amp; Đếm Bằng Song Ánh trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-dem-bang-song-anh.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 11.0 · Lý Thuyết Cơ Sở: Hàm Số &amp; Đếm Bằng Song Ánh</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Ánh xạ: Đơn ánh, Toàn ánh, Song ánh</h2>
+        <p>Cho ánh xạ $f: A \to B$ giữa hai tập hữu hạn:</p>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Đơn ánh:</b> $f(x_1) = f(x_2) \implies x_1 = x_2$. Khi đó $|A| \le |B|$.</li>
+        <li><b>Toàn ánh:</b> $\forall y \in B, \exists x \in A$ sao cho $f(x) = y$. Khi đó $|A| \ge |B|$.</li>
+        <li><b>Song ánh:</b> Vừa đơn ánh, vừa toàn ánh. Khi đó $|A| = |B|$.</li>
+        </ul>
+        <h2 class="smp-section-title">2. Đếm số lượng ánh xạ</h2>
+        <p>Với $|A| = m, |B| = n$:</p>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Tổng số ánh xạ từ $A$ vào $B$: $n^m$.</li>
+        <li>Số đơn ánh từ $A$ vào $B$ ($m \le n$): $A_n^m = \frac{n!}{(n-m)!}$.</li>
+        <li>Số toàn ánh từ $A$ lên $B$ ($m \ge n$): $n! \cdot S(m, n) = \sum_{k=0}^{n} (-1)^k \binom{n}{k} (n - k)^m$.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

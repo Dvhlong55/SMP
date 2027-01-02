@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 8.0 · Lý Thuyết Cơ Sở: Bài Toán Chia Kẹo Euler &amp; Phân Hoạch</title>
+
+    <meta name="post-id" content="LyThuyetChiaKeoEuler">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 8.0 · Lý Thuyết Cơ Sở: Bài Toán Chia Kẹo Euler &amp; Phân Hoạch trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 8.0 · Lý Thuyết Cơ Sở: Bài Toán Chia Kẹo Euler &amp; Phân Hoạch">
+    <meta property="og:description" content="Tóm tắt 8.0 · Lý Thuyết Cơ Sở: Bài Toán Chia Kẹo Euler &amp; Phân Hoạch trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-chia-keo-euler.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 8.0 · Lý Thuyết Cơ Sở: Bài Toán Chia Kẹo Euler &amp; Phân Hoạch</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Bài toán chia kẹo Euler (Stars and Bars)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Nghiệm nguyên dương:</b> Số nghiệm nguyên dương của phương trình $x_1 + x_2 + \dots + x_k = n$ ($n \ge k \ge 1$) là:</li>
+        $$\binom{n - 1}{k - 1}.$$
+        <li><b>Nghiệm nguyên không âm (Tổ hợp lặp):</b> Số nghiệm nguyên không âm của phương trình $x_1 + x_2 + \dots + x_k = n$ là:</li>
+        $$\overline{C}_k^n = \binom{n + k - 1}{k - 1}.$$
+        </ul>
+        <h2 class="smp-section-title">2. Phân hoạch tập hợp và Phân hoạch số nguyên</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Số Stirling loại II</b> $S(n, k)$: Là số cách phân hoạch một tập hợp $n$ phần tử phân biệt thành $k$ tập con khác rỗng không phân biệt thứ tự.</li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Hệ thức truy hồi: $S(n, k) = k \cdot S(n-1, k) + S(n-1, k-1)$ với $S(n, 1) = S(n, n) = 1$.</li>
+        <li>Công thức tường minh:</li>
+        $$S(n, k) = \frac{1}{k!} \sum_{i=0}^{k} (-1)^i \binom{k}{i} (k - i)^n.$$
+        </ul>
+        <li><b>Phân hoạch số nguyên</b> $p(n)$: Là số cách viết số nguyên dương $n$ thành tổng các số nguyên dương không tính thứ tự (ví dụ $p(4) = 5$: $4, 3+1, 2+2, 2+1+1, 1+1+1+1$).</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

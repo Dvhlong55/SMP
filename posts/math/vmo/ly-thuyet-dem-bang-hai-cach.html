@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 10.0 · Lý Thuyết Cơ Sở: Phương Pháp Đếm Bằng Hai Cách</title>
+
+    <meta name="post-id" content="LyThuyetDemBangHaiCach">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 10.0 · Lý Thuyết Cơ Sở: Phương Pháp Đếm Bằng Hai Cách trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 10.0 · Lý Thuyết Cơ Sở: Phương Pháp Đếm Bằng Hai Cách">
+    <meta property="og:description" content="Tóm tắt 10.0 · Lý Thuyết Cơ Sở: Phương Pháp Đếm Bằng Hai Cách trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-dem-bang-hai-cach.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 10.0 · Lý Thuyết Cơ Sở: Phương Pháp Đếm Bằng Hai Cách</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Bản chất (Double Counting)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Xét một bảng $0-1$ (hoặc quan hệ $R \subseteq A \times B$ giữa hai tập hữu hạn $A, B$). Tổng số phần tử của $R$ tính theo hàng bằng tổng tính theo cột:</li>
+        $$\sum_{a \in A} |\{b \in B \mid (a, b) \in R\}| = \sum_{b \in B} |\{a \in A \mid (a, b) \in R\}|.$$
+        <li>Trong đồ thị hai phía $G = (A, B; E)$, công thức trên chính là:</li>
+        $$\sum_{u \in A} \deg(u) = |E| = \sum_{v \in B} \deg(v).$$
+        </ul>
+        <h2 class="smp-section-title">2. Bất đẳng thức phụ trợ thường đi kèm</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Thường kết hợp đếm cặp $(x, \{y, z\})$ với bất đẳng thức Cauchy-Schwarz hoặc bất đẳng thức Jensen để đánh giá cận trên/cận dưới:</li>
+        $$\sum_{i=1}^{n} \binom{d_i}{2} \ge n \binom{\bar{d}}{2} \quad \text{với } \bar{d} = \frac{1}{n}\sum_{i=1}^{n} d_i.$$
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

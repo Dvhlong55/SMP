@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 14.0 · Lý Thuyết Cơ Sở: Lý Thuyết Đồ Thị Căn Bản</title>
+
+    <meta name="post-id" content="LyThuyetDoThiCanBan">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt 14.0 · Lý Thuyết Cơ Sở: Lý Thuyết Đồ Thị Căn Bản trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:title" content="SMP — 14.0 · Lý Thuyết Cơ Sở: Lý Thuyết Đồ Thị Căn Bản">
+    <meta property="og:description" content="Tóm tắt 14.0 · Lý Thuyết Cơ Sở: Lý Thuyết Đồ Thị Căn Bản trong Lộ Trình Tổ Hợp Olympic (VMO).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-do-thi-can-ban.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 14.0 · Lý Thuyết Cơ Sở: Lý Thuyết Đồ Thị Căn Bản</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Các khái niệm cơ bản</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Đồ thị đơn vô hướng</b> $G = (V, E)$ gồm tập đỉnh $V$ và tập cạnh $E$ (không có khuyên, không có cạnh bội).</li>
+        <li><b>Bậc của đỉnh:</b> $\deg(v)$ là số cạnh kề với đỉnh $v$.</li>
+        <li><b>Bổ đề bắt tay:</b></li>
+        $$\sum_{v \in V} \deg(v) = 2|E|.$$
+        <p style="margin:6px 0 4px;"><i>Hệ quả:</i> Số đỉnh bậc lẻ trong mọi đồ thị luôn là số chẵn.</p>
+        </ul>
+        <h2 class="smp-section-title">2. Liên thông, Cây, Chu trình Euler và Hamilton</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Đồ thị liên thông:</b> Giữa hai đỉnh bất kỳ luôn có đường đi.</li>
+        <li><b>Cây:</b> Là đồ thị liên thông không có chu trình. Một đồ thị $n$ đỉnh là cây khi và chỉ khi nó liên thông và có đúng $n - 1$ cạnh. Mọi cây có ít nhất $2$ đỉnh đều có ít nhất $2$ lá (đỉnh bậc $1$).</li>
+        <li><b>Chu trình Euler:</b> Chu trình đi qua mỗi cạnh đúng một lần. Đồ thị liên thông có chu trình Euler khi và chỉ khi mọi đỉnh đều có bậc chẵn.</li>
+        <li><b>Chu trình Hamilton:</b> Chu trình đi qua mỗi đỉnh đúng một lần.</li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li><i>Định lý Dirac:</i> Đồ thị đơn $n \ge 3$ đỉnh có $\deg(v) \ge \frac{n}{2}$ với mọi $v \in V$ thì có chu trình Hamilton.</li>
+        <li><i>Định lý Ore:</i> Đồ thị đơn $n \ge 3$ đỉnh có $\deg(u) + \deg(v) \ge n$ với mọi cặp đỉnh không kề nhau $u, v$ thì có chu trình Hamilton.</li>
+        </ul>
+        </ul>
+        <h2 class="smp-section-title">3. Đồ thị hai phía (Bipartite Graph)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Là đồ thị có thể phân hoạch $V = A \cup B$ ($A \cap B = \emptyset$) sao cho mọi cạnh đều nối một đỉnh thuộc $A$ với một đỉnh thuộc $B$.</li>
+        <li><b>Định lý đặc trưng:</b> Đồ thị là đồ thị hai phía khi và chỉ khi nó không chứa chu trình độ dài lẻ.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap-to-hop/">Lộ Trình Tổ Hợp Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>
