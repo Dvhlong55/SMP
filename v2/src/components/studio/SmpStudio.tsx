@@ -5847,11 +5847,15 @@ export default function SmpStudio() {
           obstacles.filter((o) => s.l < o.x + o.w && s.l + barW > o.x && s.t < o.y + o.h && s.t + barH > o.y).length;
         const bestSpot = spots.reduce((best, s) => (hits(s) < hits(best) ? s : best));
         const curColor = rawObj.color || '#111827';
+        const spaceBelow = viewH - (bestSpot.t + barH);
+        const spaceAbove = bestSpot.t - 56;
+        const flipSubUp = spaceBelow < 310 && spaceAbove > spaceBelow;
+        const subMaxH = Math.max(160, Math.round((flipSubUp ? spaceAbove : spaceBelow) - 16));
 
         return (
           <div
-            className="studio-geo-bar-wrap"
-            style={{ left: bestSpot.l, top: bestSpot.t }}
+            className={`studio-geo-bar-wrap ${flipSubUp ? 'flip-up' : ''}`}
+            style={{ left: bestSpot.l, top: bestSpot.t, '--geo-sub-max-h': `${subMaxH}px` } as React.CSSProperties}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
           >

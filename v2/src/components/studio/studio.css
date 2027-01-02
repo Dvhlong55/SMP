@@ -822,6 +822,18 @@ body.dark-mode .studio-di-flyout {
 .studio-dynamic-island.dock-left.geo-pushed.corner-bl {
   left: 280px !important;
 }
+.studio-geo-bar-wrap .studio-geo-bar-t2 {
+  max-height: var(--geo-sub-max-h, 340px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.studio-geo-bar-wrap.flip-up .studio-geo-bar-t2 {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+}
 .studio-dynamic-island.dock-top .studio-di-divider {
   width: 1px;
   height: 20px;
