@@ -1035,8 +1035,15 @@ export default function SmpStudio() {
     }
   });
   const [geoPanelOpen, setGeoPanelOpen] = useState(false);
-  const [savedSpirals, setSavedSpirals] = useState<{ id: string; centerId: string; fromId: string; toId: string; label: string }[]>([]);
-  const [activeSpiralId, setActiveSpiralId] = useState<string | null>(null);
+  const [savedTransforms, setSavedTransforms] = useState<
+    (
+      | { id: string; kind: 'geo-spiral'; centerId: string; fromId: string; toId: string; label: string; icon: string }
+      | { id: string; kind: 'geo-invert'; circleId: string; label: string; icon: string }
+      | { id: string; kind: 'geo-reflect-point'; centerId: string; label: string; icon: string }
+      | { id: string; kind: 'geo-reflect-line'; aId: string; bId: string; label: string; icon: string }
+    )[]
+  >([]);
+  const [activeTransformId, setActiveTransformId] = useState<string | null>(null);
   const [quickEraserPos, setQuickEraserPos] = useState<{ x: number; y: number } | null>(null);
   const [quickFabTool, setQuickFabTool] = useState<StudioTool>(() => {
     try {
@@ -2412,6 +2419,24 @@ export default function SmpStudio() {
               ctx.arc(cx, cy, 3.5 / camera.zoom, 0, Math.PI * 2);
               ctx.fill();
             }
+          } else if (tool === 'geo-reflect-point' || tool === 'geo-invert') {
+            // No stray dashed trailing line for point reflection or inversion
+          } else if (tool === 'geo-reflect-line') {
+            if (pendingPts.length === 1) {
+              ctx.beginPath();
+              ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+              ctx.lineTo(hover.x, hover.y);
+              ctx.stroke();
+            } else if (pendingPts.length >= 2) {
+              ctx.setLineDash([]);
+              ctx.strokeStyle = 'rgba(0, 158, 179, 0.6)';
+              ctx.lineWidth = 3.2 / camera.zoom;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(pendingPts[0].x, pendingPts[0].y);
+              ctx.lineTo(pendingPts[1].x, pendingPts[1].y);
+              ctx.stroke();
+            }
           } else if (tool === 'geo-spiral') {
             if (pendingPts.length === 1) {
               ctx.beginPath();
@@ -2817,33 +2842,39 @@ export default function SmpStudio() {
 
       // Circle inversion of a point across a circle
       if (geoTool === 'geo-invert') {
-        if (geoPendingIds.length === 0) {
-          if (!hitPtId) {
-            notify('Chạm chọn 1 điểm cần nghịch đảo.', 'info');
-            return;
-          }
-          setGeoPendingIds([hitPtId]);
-        } else {
-          if (!hitCurveId) {
-            notify('Chạm chọn đường tròn nghịch đảo.', 'info');
-            return;
-          }
-          const g = evaluatedGeo.get(hitCurveId);
-          if (!g || g.kind !== 'circle') {
-            notify('Cần chọn 1 đường tròn.', 'info');
-            return;
-          }
-          const srcPt = evaluatedGeo.get(geoPendingIds[0]);
+        const activeTr = savedTransforms.find((t) => t.id === activeTransformId && t.kind === 'geo-invert');
+        if (activeTr && activeTr.kind === 'geo-invert') {
+          const { ptId, newObj } = ensurePoint();
+          if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+          const srcPt = evaluatedGeo.get(ptId);
           const baseLbl = srcPt && srcPt.kind === 'point' ? `${srcPt.label}'` : nextPointLabel(doc.geoObjects);
           commitScene((prev) => ({
             ...prev,
             geoObjects: [
               ...prev.geoObjects,
-              { id: uid('inv'), kind: 'invertPoint', pointId: geoPendingIds[0], circleId: hitCurveId, label: baseLbl },
+              { id: uid('inv'), kind: 'invertPoint', pointId: ptId, circleId: activeTr.circleId, label: baseLbl },
             ],
           }));
-          setGeoPendingIds([]);
+          return;
         }
+        if (!hitCurveId) {
+          notify('Chọn 1 đường tròn để xác định phép nghịch đảo.', 'info');
+          return;
+        }
+        const g = evaluatedGeo.get(hitCurveId);
+        if (!g || g.kind !== 'circle') {
+          notify('Cần chọn 1 đường tròn.', 'info');
+          return;
+        }
+        const trId = uid('trinv');
+        const trLabel = 'Nghịch đảo đường tròn';
+        setSavedTransforms((prev) => [
+          { id: trId, kind: 'geo-invert', circleId: hitCurveId, label: trLabel, icon: 'M10 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M10 12h11M18 9l3 3-3 3' },
+          ...prev,
+        ]);
+        setActiveTransformId(trId);
+        setGeoPendingIds([]);
+        notify('Đã lưu phép nghịch đảo — bấm điểm bất kỳ để lấy ảnh', 'success');
         return;
       }
 
@@ -3082,38 +3113,62 @@ export default function SmpStudio() {
         return;
       }
 
-      // Point reflection (O, P)
+      // Point reflection (O -> saves preset; then 1-click any P -> P')
       if (geoTool === 'geo-reflect-point') {
         const { ptId, newObj } = ensurePoint();
         if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        const activeTr = savedTransforms.find((t) => t.id === activeTransformId && t.kind === 'geo-reflect-point');
+        if (activeTr && activeTr.kind === 'geo-reflect-point') {
+          const srcObj = doc.geoObjects.find((o) => o.id === ptId) as { label?: string } | undefined;
+          const imgLabel = srcObj?.label ? `${srcObj.label}'` : "P'";
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('refP'), kind: 'reflectPoint', centerId: activeTr.centerId, pointId: ptId, label: imgLabel }],
+          }));
+          return;
+        }
+        const getLbl = (id: string) => (doc.geoObjects.find((o) => o.id === id) as { label?: string } | undefined)?.label || 'O';
+        const trId = uid('trrefp');
+        const trLabel = `ĐX Tâm ${getLbl(ptId)}`;
+        setSavedTransforms((prev) => [
+          { id: trId, kind: 'geo-reflect-point', centerId: ptId, label: trLabel, icon: 'M5 19L19 5M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0' },
+          ...prev,
+        ]);
+        setActiveTransformId(trId);
+        setGeoPendingIds([]);
+        notify(`Đã lưu ${trLabel} — bấm điểm bất kỳ để lấy ảnh`, 'success');
+        return;
+      }
+
+      // Line reflection (A, B -> saves preset; then 1-click any P -> P')
+      if (geoTool === 'geo-reflect-line') {
+        const { ptId, newObj } = ensurePoint();
+        if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
+        const activeTr = savedTransforms.find((t) => t.id === activeTransformId && t.kind === 'geo-reflect-line');
+        if (activeTr && activeTr.kind === 'geo-reflect-line' && geoPendingIds.length === 0) {
+          const srcObj = doc.geoObjects.find((o) => o.id === ptId) as { label?: string } | undefined;
+          const imgLabel = srcObj?.label ? `${srcObj.label}'` : "P'";
+          commitScene((prev) => ({
+            ...prev,
+            geoObjects: [...prev.geoObjects, { id: uid('refL'), kind: 'reflectLine', aId: activeTr.aId, bId: activeTr.bId, pointId: ptId, label: imgLabel }],
+          }));
+          return;
+        }
         const nextPending = [...geoPendingIds, ptId];
         if (nextPending.length < 2) {
           setGeoPendingIds(nextPending);
         } else {
-          const [centerId, pointId] = nextPending;
-          commitScene((prev) => ({
+          const [aId, bId] = nextPending;
+          const getLbl = (id: string) => (doc.geoObjects.find((o) => o.id === id) as { label?: string } | undefined)?.label || '?';
+          const trId = uid('trrefl');
+          const trLabel = `ĐX Trục ${getLbl(aId)}${getLbl(bId)}`;
+          setSavedTransforms((prev) => [
+            { id: trId, kind: 'geo-reflect-line', aId, bId, label: trLabel, icon: 'M12 3v18M5 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
             ...prev,
-            geoObjects: [...prev.geoObjects, { id: uid('refP'), kind: 'reflectPoint', centerId, pointId, label: "P'" }],
-          }));
+          ]);
+          setActiveTransformId(trId);
           setGeoPendingIds([]);
-        }
-        return;
-      }
-
-      // Line reflection (A, B on axis, then P)
-      if (geoTool === 'geo-reflect-line') {
-        const { ptId, newObj } = ensurePoint();
-        if (newObj) commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
-        const nextPending = [...geoPendingIds, ptId];
-        if (nextPending.length < 3) {
-          setGeoPendingIds(nextPending);
-        } else {
-          const [aId, bId, pointId] = nextPending;
-          commitScene((prev) => ({
-            ...prev,
-            geoObjects: [...prev.geoObjects, { id: uid('refL'), kind: 'reflectLine', aId, bId, pointId, label: "P'" }],
-          }));
-          setGeoPendingIds([]);
+          notify(`Đã lưu ${trLabel} — bấm điểm bất kỳ để lấy ảnh`, 'success');
         }
         return;
       }
@@ -3124,8 +3179,8 @@ export default function SmpStudio() {
         if (newObj) {
           commitScene((prev) => ({ ...prev, geoObjects: [...prev.geoObjects, newObj] }));
         }
-        const activeSp = savedSpirals.find((s) => s.id === activeSpiralId);
-        if (activeSp && geoPendingIds.length === 0) {
+        const activeSp = savedTransforms.find((s) => s.id === activeTransformId && s.kind === 'geo-spiral');
+        if (activeSp && activeSp.kind === 'geo-spiral' && geoPendingIds.length === 0) {
           const srcObj = doc.geoObjects.find((o) => o.id === ptId) as { label?: string } | undefined;
           const imgLabel = srcObj?.label ? `${srcObj.label}'` : "P'";
           commitScene((prev) => ({
@@ -3145,8 +3200,11 @@ export default function SmpStudio() {
           const getLbl = (id: string) => (doc.geoObjects.find((o) => o.id === id) as { label?: string } | undefined)?.label || '?';
           const spId = uid('spref');
           const spLabel = `Vị tự ${getLbl(cId)}: ${getLbl(fId)} → ${getLbl(tId)}`;
-          setSavedSpirals((prev) => [{ id: spId, centerId: cId, fromId: fId, toId: tId, label: spLabel }, ...prev]);
-          setActiveSpiralId(spId);
+          setSavedTransforms((prev) => [
+            { id: spId, kind: 'geo-spiral', centerId: cId, fromId: fId, toId: tId, label: spLabel, icon: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6' },
+            ...prev,
+          ]);
+          setActiveTransformId(spId);
           setGeoPendingIds([]);
           notify(`Đã lưu ${spLabel} — bấm điểm bất kỳ để lấy ảnh`, 'success');
         }
@@ -3181,7 +3239,7 @@ export default function SmpStudio() {
         }
       }
     },
-    [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene, savedSpirals, activeSpiralId]
+    [tool, evaluatedGeo, camera.zoom, doc.geoObjects, geoPendingIds, commitScene, savedTransforms, activeTransformId]
   );
 
   // ── Pointer Events (120Hz Coalesced + Auto Apple Pencil Palm Rejection + Pinch Zoom) ──
@@ -4890,33 +4948,33 @@ export default function SmpStudio() {
             )}
           </button>
           <span className="studio-divider" />
-          {savedSpirals.length > 0 && (
+          {savedTransforms.length > 0 && (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, transition: 'all 0.2s ease' }}>
-              {savedSpirals.map((sp) => {
-                const isAct = activeSpiralId === sp.id;
+              {savedTransforms.map((tr) => {
+                const isAct = activeTransformId === tr.id;
                 return (
                   <button
-                    key={sp.id}
+                    key={tr.id}
                     type="button"
                     className={`studio-btn studio-icon-btn ${isAct ? 'active' : ''}`}
-                    title={isAct ? `${sp.label} (đang dùng — bấm để gỡ & reset tỉ số)` : `${sp.label} (bấm để chọn dùng lại)`}
+                    title={isAct ? `${tr.label} (đang dùng — bấm để gỡ & reset)` : `${tr.label} (bấm để chọn dùng lại)`}
                     style={{ borderRadius: 999, transition: 'all 0.2s cubic-bezier(0.22, 1, 0.36, 1)' }}
                     onClick={() => {
                       if (isAct) {
-                        setSavedSpirals((prev) => prev.filter((x) => x.id !== sp.id));
-                        setActiveSpiralId(null);
+                        setSavedTransforms((prev) => prev.filter((x) => x.id !== tr.id));
+                        setActiveTransformId(null);
                         setGeoPendingIds([]);
-                        notify(`Đã gỡ ${sp.label}`, 'info');
+                        notify(`Đã gỡ ${tr.label}`, 'info');
                       } else {
-                        setActiveSpiralId(sp.id);
+                        setActiveTransformId(tr.id);
                         setModeTab('geo');
-                        setTool('geo-spiral');
+                        setTool(tr.kind);
                         setGeoPendingIds([]);
-                        notify(`Đang dùng ${sp.label} — bấm điểm bất kỳ để lấy ảnh`, 'info');
+                        notify(`Đang dùng ${tr.label} — bấm điểm bất kỳ để lấy ảnh`, 'info');
                       }
                     }}
                   >
-                    <Icon d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12a4 4 0 0 1 4-4a6 6 0 0 1 6 6" size={15} />
+                    <Icon d={tr.icon} size={15} />
                   </button>
                 );
               })}
