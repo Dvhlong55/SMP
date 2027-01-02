@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 5.0 · Lý Thuyết Cơ Sở: Dãy Số Nguyên</title>
+
+    <meta name="post-id" content="LyThuyetDaySoNguyen">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về dãy truy hồi tuyến tính, tính tuần hoàn modulo m, dãy Fibonacci và Lucas.">
+    <meta property="og:title" content="SMP — 5.0 · Lý Thuyết Cơ Sở: Dãy Số Nguyên">
+    <meta property="og:description" content="Tóm tắt lý thuyết về dãy truy hồi tuyến tính, tính tuần hoàn modulo m, dãy Fibonacci và Lucas.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-day-so-nguyen.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 5.0 · Lý Thuyết Cơ Sở: Dãy Số Nguyên</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Dãy truy hồi tuyến tính bậc 1 và bậc 2</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Bậc 1:</b> Dãy $x_{n+1} = a x_n + b$ ($a \neq 1$) có số hạng tổng quát:</li>
+        $$x_n = a^n \left(x_0 - \frac{b}{1-a}\right) + \frac{b}{1-a}.$$
+        <li><b>Bậc 2 thuần nhất:</b> Dãy $x_{n+2} = p x_{n+1} + q x_n$ ($q \neq 0$) có <i>phương trình đặc trưng</i> $\lambda^2 - p\lambda - q = 0$:</li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Nếu phương trình có 2 nghiệm phân biệt $\lambda_1, \lambda_2$: $x_n = A \lambda_1^n + B \lambda_2^n$.</li>
+        <li>Nếu phương trình có nghiệm kép $\lambda_0$: $x_n = (An + B)\lambda_0^n$.</li>
+        <p style="margin:6px 0 4px;">(Với $A, B$ xác định từ $x_0, x_1$).</p>
+        </ul>
+        </ul>
+        <h2 class="smp-section-title">2. Tính tuần hoàn theo modulo $m$</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Xét dãy truy hồi tuyến tính $x_{n+k} = c_1 x_{n+k-1} + \dots + c_k x_n$ với $c_i \in \mathbb{Z}$.</li>
+        <li>Theo nguyên lý Dirichlet, dãy số dư của $(x_n)$ khi chia cho $m$ luôn <b>tuần hoàn kể từ một chỉ số nào đó</b>.</li>
+        <li>Nếu $\gcd(c_k, m) = 1$, dãy số dư modulo $m$ là <b>tuần hoàn thuần túy</b> (tuần hoàn ngay từ $x_0$).</li>
+        </ul>
+        <h2 class="smp-section-title">3. Dãy Fibonacci và dãy Lucas</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Dãy Fibonacci:</b> $F_0 = 0, F_1 = 1, F_{n+2} = F_{n+1} + F_n$.</li>
+        <li><b>Dãy Lucas:</b> $L_0 = 2, L_1 = 1, L_{n+2} = L_{n+1} + L_n$.</li>
+        <li><b>Các tính chất số học cốt lõi:</b></li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Công thức cộng: $F_{m+n} = F_{m+1}F_n + F_m F_{n-1}$.</li>
+        <li>Đẳng thức Cassini: $F_{n+1}F_{n-1} - F_n^2 = (-1)^n$.</li>
+        <li>Tính chia hết: $\gcd(F_m, F_n) = F_{\gcd(m, n)}$. Do đó $m \mid n \iff F_m \mid F_n$ (với $m \ge 3$).</li>
+        <li>Tính chia hết cho số nguyên tố $p \neq 5$: $p \mid F_{p - \left(\frac{p}{5}\right)}$, tức là $p \mid F_{p-1}$ nếu $p \equiv \pm 1 \pmod 5$, và $p \mid F_{p+1}$ nếu $p \equiv \pm 2 \pmod 5$.</li>
+        </ul>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

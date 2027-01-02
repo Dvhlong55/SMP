@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 2.0 · Lý Thuyết Cơ Sở: Hệ Thặng Dư</title>
+
+    <meta name="post-id" content="LyThuyetHeThangDu">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết cốt lõi về Hệ thặng dư đầy đủ, thu gọn, định lý Euler, Fermat nhỏ, Wilson và Định lý thặng dư Trung Hoa (CRT).">
+    <meta property="og:title" content="SMP — 2.0 · Lý Thuyết Cơ Sở: Hệ Thặng Dư">
+    <meta property="og:description" content="Tóm tắt lý thuyết cốt lõi về Hệ thặng dư đầy đủ, thu gọn, định lý Euler, Fermat nhỏ, Wilson và Định lý thặng dư Trung Hoa (CRT).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-he-thang-du.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 2.0 · Lý Thuyết Cơ Sở: Hệ Thặng Dư</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Hệ thặng dư đầy đủ (HTĐĐ) và Hệ thặng dư thu gọn (HTĐTG)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Hệ thặng dư đầy đủ modulo $m$:</b> Là tập gồm $m$ số nguyên đôi một không đồng dư nhau theo modulo $m$.</li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li><i>Ví dụ:</i> $\{0, 1, 2, \dots, m-1\}$ là một HTĐĐ modulo $m$.</li>
+        </ul>
+        <li><b>Hệ thặng dư thu gọn modulo $m$:</b> Là tập gồm $\varphi(m)$ số nguyên đôi một không đồng dư nhau theo modulo $m$ và đều nguyên tố cùng nhau với $m$ (với $\varphi(m)$ là hàm Euler).</li>
+        <li><b>Tính chất:</b> Nếu $\{r_1, r_2, \dots, r_k\}$ là một HTĐĐ (hoặc HTĐTG) modulo $m$ và $\gcd(a, m) = 1$, thì $\{ar_1 + b, \dots, ar_k + b\}$ là một HTĐĐ (và $\{ar_1, \dots, ar_k\}$ là một HTĐTG) modulo $m$.</li>
+        </ul>
+        <h2 class="smp-section-title">2. Các định lý kinh điển</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định lý Euler:</b> Nếu $\gcd(a, m) = 1$ thì</li>
+        $$a^{\varphi(m)} \equiv 1 \pmod m.$$
+        <li><b>Định lý Fermat nhỏ:</b> Nếu $p$ là số nguyên tố thì với mọi $a \in \mathbb{Z}$, ta có $a^p \equiv a \pmod p$. Nếu $\gcd(a, p) = 1$ thì</li>
+        $$a^{p-1} \equiv 1 \pmod p.$$
+        <li><b>Định lý Wilson:</b> Số nguyên $p &gt; 1$ là số nguyên tố khi và chỉ khi</li>
+        $$(p - 1)! \equiv -1 \pmod p.$$
+        </ul>
+        <h2 class="smp-section-title">3. Định lý Thặng dư Trung Hoa (CRT)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Cho $m_1, m_2, \dots, m_k$ là các số nguyên dương đôi một nguyên tố cùng nhau và $a_1, a_2, \dots, a_k \in \mathbb{Z}$. Hệ đồng dư tuyến tính:</li>
+        $$\begin{cases} x \equiv a_1 \pmod{m_1} \\ x \equiv a_2 \pmod{m_2} \\ \vdots \\ x \equiv a_k \pmod{m_k} \end{cases}$$
+        <p style="margin:6px 0 4px;">luôn có nghiệm duy nhất theo modulo $M = m_1 m_2 \cdots m_k$.</p>
+        <li><b>Dạng tổng quát:</b> Khi $m_i$ không nhất thiết đôi một nguyên tố cùng nhau, hệ có nghiệm khi và chỉ khi $\gcd(m_i, m_j) \mid (a_i - a_j)$ với mọi $i \neq j$. Khi đó nghiệm là duy nhất theo modulo $\operatorname{lcm}(m_1, m_2, \dots, m_k)$.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

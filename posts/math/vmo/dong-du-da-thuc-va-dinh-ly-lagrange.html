@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đồng Dư Đa Thức &amp; Định Lý Lagrange</title>
+
+    <meta name="post-id" content="DongDuDaThucVaDinhLyLagrange">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập về đồng dư đa thức và Định lý Lagrange.">
+    <meta property="og:title" content="SMP — Đồng Dư Đa Thức &amp; Định Lý Lagrange">
+    <meta property="og:description" content="Tuyển tập bài tập về đồng dư đa thức và Định lý Lagrange.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/dong-du-da-thuc-va-dinh-ly-lagrange.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Đồng Dư Đa Thức &amp; Định Lý Lagrange">
+    <meta name="twitter:description" content="Tuyển tập bài tập về đồng dư đa thức và Định lý Lagrange.">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Đồng Dư Đa Thức &amp; Định Lý Lagrange</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+<h3>N1</h3>
+<p>Cho $p$ là một số nguyên tố lẻ.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Giả sử $p &gt; 3$ và xét đa thức $P(x) = p x^{p-1} + (p - 1) x^{p-2} + \dots + 2x + 1$. Chứng minh rằng với mọi số nguyên $m$, phương trình đồng dư $P(x) \equiv m \pmod p$ luôn có nghiệm.</p></li>
+<li><p>Xét đa thức $Q(x) = (p - 1)x^p - x - 1$. Chứng minh rằng với mọi số nguyên $n$, phương trình đồng dư $Q(x) \equiv n \pmod{p^p}$ luôn có nghiệm.</p></li>
+</ol>
+
+                <h3>N2 (TCPi)</h3>
+<p>Ta gọi số nguyên dương $n$ là “số đẹp” nếu trong 22 số: $$
+5, \quad n + 5, \quad 2n + 5, \quad \dots, \quad 21n + 5,
+$$ tồn tại một số có cùng số dư với tích của tất cả 22 số đó trong phép chia cho 23. Hãy tìm tất cả các số đẹp.</p>
+
+                <h3>N3 (SMP)</h3>
+<p>Với mỗi số nguyên dương $n$, ta ký hiệu $T(n) = 2^n - 5$.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Gọi $S$ là tập hợp tất cả các số nguyên tố $p$ sao cho tồn tại $m$ để $p \mid T(m)$. Chứng minh rằng $S$ có vô hạn phần tử.</p></li>
+<li><p>Cho số nguyên tố $p$ bất kỳ. Chứng minh rằng với mọi $n \equiv 1 \pmod{p - 1}$, luôn tồn tại số nguyên dương $v$ sao cho: $$
+    v^n \cdot T(n) \equiv 2025 \pmod p.
+    $$</p></li>
+</ol>
+
+                <h3>N4</h3>
+<p>Chứng minh rằng với mỗi số tự nhiên $n$, tồn tại một cấp số cộng gồm $n$ số hạng sao cho mọi số hạng của nó đều là lũy thừa của một số tự nhiên với số mũ lớn hơn 1.</p>
+
+                <h3>N5 (IMO Shortlist 1999)</h3>
+<p>Tìm tất cả các số nguyên dương $n$ để tồn tại số nguyên $m$ thỏa mãn: $$
+2^n - 1 \mid m^2 + 9.
+$$</p>
+
+                <h3>N6 (VMF)</h3>
+<p>Giả sử phương trình bậc ba $x^{2017} + a x^2 + b x + c = 0$ với các hệ số nguyên $a, b, c$ có 3 nghiệm nguyên phân biệt $x_1, x_2, x_3$. Chứng minh rằng: $$
+(a + b + c + 1)(x_1 - x_2)(x_2 - x_3)(x_3 - x_1) \ \vdots \ 2017.
+$$</p>
+
+                <h3>N7 (Số Carmichael)</h3>
+<p>Chỉ ra sự tồn tại của các hợp số $n$ sao cho với bất kỳ số nguyên $a$, ta luôn có: $$
+a^n \equiv a \pmod n.
+$$ (Các số như vậy được gọi là các số giả nguyên tố tuyệt đối hay số Carmichael).</p>
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

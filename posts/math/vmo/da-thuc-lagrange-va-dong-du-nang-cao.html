@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Đa Thức Lagrange &amp; Đồng Dư Nâng Cao</title>
+
+    <meta name="post-id" content="DaThucLagrangeVaDongDuNangCao">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập về đa thức Lagrange, đồng dư nâng cao và bài tập rèn luyện chương Số học nhị thức.">
+    <meta property="og:title" content="SMP — Đa Thức Lagrange &amp; Đồng Dư Nâng Cao">
+    <meta property="og:description" content="Tuyển tập bài tập về đa thức Lagrange, đồng dư nâng cao và bài tập rèn luyện chương Số học nhị thức.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/da-thuc-lagrange-va-dong-du-nang-cao.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Đa Thức Lagrange &amp; Đồng Dư Nâng Cao">
+    <meta name="twitter:description" content="Tuyển tập bài tập về đa thức Lagrange, đồng dư nâng cao và bài tập rèn luyện chương Số học nhị thức.">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Đa Thức Lagrange &amp; Đồng Dư Nâng Cao</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+<h3>N1</h3>
+<p>Cho $p$ là số nguyên tố lớn hơn 3.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Chứng minh rằng $\binom{2p - 1}{p - 1} \equiv 1 \pmod{p^3}$ bằng cách sử dụng đa thức Lagrange.</p></li>
+<li><p>Cho $m, k$ là các số nguyên dương. Chứng minh rằng: $$
+    \binom{m p^k - 1}{p - 1} \equiv 1 \pmod{p^{k+2}}.
+    $$</p></li>
+</ol>
+
+                <h3>N2 (Kỹ thuật hàm sinh chứng minh Định lý Kazandzidis)</h3>
+<p>Cho $p$ là số nguyên tố lẻ. Chứng minh rằng với mọi số nguyên dương $m \ge n$, ta luôn có: $$
+\binom{m p}{n p} \equiv \binom{m}{n} \pmod{p^2}.
+$$</p>
+
+                <h3>N3</h3>
+<p>Chứng minh rằng với mọi số nguyên dương $n &gt; 1$, ta luôn có: $$
+\binom{2^{n+1}}{2^n} \equiv \binom{2^n}{2^{n-1}} \pmod{2^{2n+2}}.
+$$</p>
+
+                <h3>N4 (Đề chọn Đội tuyển Nghệ An 2012)</h3>
+<p>Cho $p &gt; 3$ là một số nguyên tố và $a_1, a_2, \dots, a_{p-1}$ là các số nguyên thỏa mãn $a_k \equiv k \pmod p$ với mọi $k = 1, 2, \dots, p - 1$. Chứng minh rằng:</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>$ \sum_{1 \le i &lt; j \le p-1} a_i a_j \equiv 0 \pmod p$.</p></li>
+<li><p>$ \sum_{k=1}^{p-1} \prod_{j \ne k} a_j \equiv 0 \pmod{p^2}$.</p></li>
+</ol>
+
+                <h3>N5 (Mathematical Reflections 2006)</h3>
+<p>Cho $p &gt; 5$ là một số nguyên tố và $m$ là số nguyên dương thỏa mãn $1 \le m &lt; p$. Đặt $$
+S(m) = \sum_{i=1}^{\frac{p-1}{2}} \frac{m^{2i}}{2i}.
+$$ Chứng minh rằng tử số của phân số $S(1)$ chia hết cho $p$ khi và chỉ khi tử số của phân số $S(3)$ chia hết cho $p$.</p>
+
+                <h3>N6</h3>
+<p>Cho $n, k$ là hai số nguyên dương và $p$ là một số nguyên tố. Chứng minh rằng hệ số nhị thức $\binom{p^k}{n}$ chia hết cho $p$ khi và chỉ khi $n$ không chia hết cho $p^k$. Hãy xác định chính xác số mũ đúng $v_p\left(\binom{p^k}{n}\right)$ với mọi $1 \le n &lt; p^k$.</p>
+
+                <h3>N7</h3>
+<p>Cho $p &gt; 3$ là một số nguyên tố. Chứng minh rằng:</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>$\displaystyle \sum_{k=1}^{p-1} \frac{2^k}{k} \equiv -2 q_p(2) \pmod p$.</p></li>
+<li><p>$\displaystyle \binom{p - 1}{(p - 1)/2} \equiv (-1)^{(p-1)/2} \big(1 + 2p \cdot q_p(2)\big) \pmod{p^2}$ <i>(Định lý Morley)</i>.</p></li>
+</ol>
+
+                <h3>N8</h3>
+<p>Cho $p &gt; 3$ là một số nguyên tố. Chứng minh rằng: $$
+\sum_{k=1}^{\lfloor p/4 \rfloor} \frac{1}{k} \equiv -3 q_p(2) \pmod p.
+$$</p>
+
+                <h3>N9 (IMO Shortlist 2019 N5)</h3>
+<p>Cho $a$ là một số nguyên dương. Ta nói số nguyên dương $b$ là $a$-tốt nếu $\binom{a n}{b}$ chia hết cho $b$ với mọi số nguyên dương $n$ thỏa mãn $a n \ge b$. Tìm tất cả các số nguyên dương $b$ là $a$-tốt với mọi số nguyên dương $a$.</p>
+
+                <h3>N10 (Định lý Morley)</h3>
+<p>Cho $p$ là số nguyên tố lớn hơn 3. Chứng minh rằng: $$
+\binom{p - 1}{\frac{p - 1}{2}} \equiv (-1)^{\frac{p-1}{2}} 4^{p-1} \pmod{p^3}.
+$$</p>
+
+                <h3>N11 (Đề chọn Đội tuyển TPHCM 2018)</h3>
+<p>Xét tam giác Pascal gồm 2019 hàng (từ hàng $n = 0$ đến hàng $n = 2018$). Hãy tính chính xác số lượng các phần tử trong tam giác Pascal này chia hết cho 3.</p>
+
+                <h3>N12 (THPT Chuyên Hà Nội - Amsterdam TST 2018)</h3>
+<p>Cho $p$ là số nguyên tố lớn hơn 3. Chứng minh rằng: $$
+\binom{2p}{p} \equiv 2 + 2p^3 \sum_{k=1}^{p-1} \frac{1}{k^3} \pmod{p^4}.
+$$</p>
+
+                <h3>N13</h3>
+<p>Cho $n$ là một số nguyên dương lẻ. Chứng minh rằng $\binom{4n}{2n} + 1$ không bao giờ chia hết cho bất kỳ số nào có dạng $3^k$ với $k \ge 1$.</p>
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

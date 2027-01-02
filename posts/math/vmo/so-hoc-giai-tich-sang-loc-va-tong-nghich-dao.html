@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Số Học Giải Tích: Sàng Lọc &amp; Tổng Nghịch Đảo</title>
+
+    <meta name="post-id" content="SoHocGiaiTichSangLocTongNghichDao">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập Số học giải tích: Phương pháp sàng lọc (sieve) và tổng nghịch đảo.">
+    <meta property="og:title" content="SMP — Số Học Giải Tích: Sàng Lọc &amp; Tổng Nghịch Đảo">
+    <meta property="og:description" content="Tuyển tập bài tập Số học giải tích: Phương pháp sàng lọc (sieve) và tổng nghịch đảo.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/so-hoc-giai-tich-sang-loc-va-tong-nghich-dao.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Số Học Giải Tích: Sàng Lọc &amp; Tổng Nghịch Đảo</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+
+        <h3>N1</h3>
+        <p>Liệu có tồn tại vô hạn số nguyên dương $n$ sao cho $\pi(n) \mid n$?</p>
+
+        <h3>N2 (China TST 2015)</h3>
+        <p>Cho $a_1, a_2, \dots$ là các số nguyên dương đôi một khác nhau, và $0 &lt; c &lt; \dfrac{3}{2}$. Chứng minh rằng tồn tại vô hạn số nguyên dương $k$ sao cho $\operatorname{lcm}(a_k, a_{k+1}) &gt; ck$.</p>
+
+        <h3>N3</h3>
+        <p>Cho dãy số nguyên dương $(a_n)$ tăng nghiêm ngặt, và gọi $u_n = \operatorname{lcm}(a_1, a_2, \dots, a_n)$. Chứng minh rằng chuỗi $\sum_{n=1}^{\infty} \dfrac{1}{u_n}$ hội tụ.</p>
+
+        <h3>N4 (Square sieve)</h3>
+        <p>Chứng minh rằng $\pi(x) \ge \dfrac{\log_2 x}{2}$ với mọi $x \ge 2$.</p>
+
+        <h3>N5 (Binomial sieve &amp; Chebyshev)</h3>
+        <p>Đặt $\vartheta(x) = \sum_{p \le x} \ln p$ ($p$ nguyên tố). Chứng minh $\vartheta(x) &lt; (4\ln 2)x$ với mọi $x \ge 1$. Từ đó suy ra tồn tại hằng số $C &gt; 0$ sao cho $\pi(x) &lt; \dfrac{Cx}{\ln x}$ với mọi $x \ge 2$.</p>
+
+        <h3>N6 (Sàng Eratosthenes)</h3>
+        <p>Gọi $\pi(x)$ là số các số nguyên tố không vượt quá $x$. Chứng minh rằng:</p>
+        $$\pi(x) - \pi(\sqrt{x}) + 1 = \sum_{d} \mu(d)\left\lfloor\frac{x}{d}\right\rfloor,$$
+        <p>với tổng chạy qua các số nguyên dương $d$ mà mọi ước nguyên tố của $d$ đều không vượt quá $\sqrt{x}$.</p>
+
+        <h3>N7</h3>
+        <p>Giả sử $f$ là một đa thức hệ số nguyên, và $(a_n)$ là một dãy nguyên dương tăng nghiêm ngặt sao cho $a_n \le f(n)$. Chứng minh rằng có vô hạn số nguyên tố $p$ là ước của một phần tử $a_n$ nào đó.</p>
+
+        <h3>N8</h3>
+        <p>Cho dãy số $(a_n)$ xác định bởi $a_n = 1! + 2! + \dots + n!$. Chứng minh rằng tập các ước nguyên tố của dãy $(a_n)$ là vô hạn.</p>
+
+        <h3>N9</h3>
+        <p>Gọi $p_n$ là số nguyên tố thứ $n$ và $\nu$ là một số thực lớn hơn $1$. Chứng minh rằng dãy $\lfloor p_n^{\nu} \rfloor$ có vô hạn ước nguyên tố.</p>
+
+        <h3>N10 (Định đề Bertrand)</h3>
+        <p>Chứng minh rằng với mọi số nguyên $n \ge 2$, tồn tại một số nguyên tố $p$ sao cho $n &lt; p &lt; 2n$.</p>
+
+        <h3>N11</h3>
+        <p>Chứng minh rằng tồn tại vô hạn số nguyên $n$ sao cho $n^2 + 1$ không có ước chính phương (khác $1$).</p>
+
+        <h3>N12</h3>
+        <p>Giả sử $n, k$ là các số nguyên dương sao cho $1 = \varphi(\varphi(\cdots \varphi(n)\cdots))$ với hàm phi Euler $\varphi$ áp dụng $k$ lần lên $n$. Chứng minh rằng $n \le 3^k$.</p>
+
+        <h3>N13</h3>
+        <p>Gọi $p_1, p_2, \dots, p_k$ là tất cả các số nguyên tố nhỏ hơn $m$. Chứng minh rằng:</p>
+        $$\sum_{i=1}^{k} \left(\frac{1}{p_i} + \frac{1}{p_i^2}\right) &gt; \ln\ln m.$$
+
+        <h3>N14</h3>
+        <p>Chứng minh rằng tổng nghịch đảo các số nguyên tố phân kỳ.</p>
+
+        <h3>N15 (Euclid sieve)</h3>
+        <p>Chứng minh rằng $\pi(x) \ge \log_2 \log_2 x$ với mọi $x \ge 2$.</p>
+
+        <h3>N16</h3>
+        <p>Cho $(a_n)_{n \ge 1}$ là một hoán vị của tập các số nguyên dương. Chứng minh rằng với mọi $\gamma &gt; \dfrac{3}{4}$, tồn tại vô hạn số $i$ sao cho $\gcd(a_i, a_{i+1}) \le \gamma i$.</p>
+
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 3.0 · Lý Thuyết Cơ Sở: LTE &amp; Số Mũ Đúng</title>
+
+    <meta name="post-id" content="LyThuyetLTEVaSoMuDung">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về hàm định giá p-adic v_p, công thức Legendre, định lý Kummer và bổ đề nâng số mũ LTE.">
+    <meta property="og:title" content="SMP — 3.0 · Lý Thuyết Cơ Sở: LTE &amp; Số Mũ Đúng">
+    <meta property="og:description" content="Tóm tắt lý thuyết về hàm định giá p-adic v_p, công thức Legendre, định lý Kummer và bổ đề nâng số mũ LTE.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-lte-va-so-mu-dung.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 3.0 · Lý Thuyết Cơ Sở: LTE &amp; Số Mũ Đúng</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Định nghĩa và tính chất của $v_p(n)$</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Với số nguyên tố $p$ và $n \in \mathbb{Z} \setminus \{0\}$, số mũ đúng $v_p(n)$ là số nguyên không âm lớn nhất $k$ sao cho $p^k \mid n$. Quy ước $v_p(0) = +\infty$.</li>
+        <li><b>Tính chất:</b> Với $a, b \in \mathbb{Z} \setminus \{0\}$:</li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>$v_p(ab) = v_p(a) + v_p(b)$.</li>
+        <li>$v_p(a^k) = k v_p(a)$ với $k \in \mathbb{N}$.</li>
+        <li>$v_p(a + b) \ge \min(v_p(a), v_p(b))$, dấu bằng xảy ra khi $v_p(a) \neq v_p(b)$.</li>
+        <li>Mở rộng cho số hữu tỷ: $v_p\left(\frac{a}{b}\right) = v_p(a) - v_p(b)$.</li>
+        </ul>
+        </ul>
+        <h2 class="smp-section-title">2. Công thức Legendre và Định lý Kummer</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Công thức Legendre:</b> Với $n \in \mathbb{Z}^+$ và số nguyên tố $p$:</li>
+        $$v_p(n!) = \sum_{k=1}^{\infty} \left\lfloor \frac{n}{p^k} \right\rfloor = \frac{n - s_p(n)}{p - 1}$$
+        <p style="margin:6px 0 4px;">trong đó $s_p(n)$ là tổng các chữ số của $n$ trong hệ cơ số $p$.</p>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li><i>Ví dụ:</i> $v_2(10!) = \lfloor 10/2 \rfloor + \lfloor 10/4 \rfloor + \lfloor 10/8 \rfloor = 5 + 2 + 1 = 8$.</li>
+        </ul>
+        <li><b>Định lý Kummer:</b> Với $0 \le k \le n$, số mũ $v_p\binom{n}{k}$ đúng bằng số lần nhớ khi thực hiện phép cộng $k + (n - k)$ trong hệ cơ số $p$.</li>
+        </ul>
+        <h2 class="smp-section-title">3. Bổ đề nâng số mũ (Lifting The Exponent Lemma - LTE)</h2>
+        <p>Cho $x, y \in \mathbb{Z}$, $n \in \mathbb{Z}^+$ và $p$ là số nguyên tố sao cho $p \nmid x$ và $p \nmid y$.</p>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Trường hợp $p$ lẻ:</b></li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Nếu $p \mid (x - y)$ thì:</li>
+        $$v_p(x^n - y^n) = v_p(x - y) + v_p(n).$$
+        <li>Nếu $p \mid (x + y)$ và $n$ lẻ thì:</li>
+        $$v_p(x^n + y^n) = v_p(x + y) + v_p(n).$$
+        </ul>
+        <li><b>Trường hợp $p = 2$:</b></li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Nếu $4 \mid (x - y)$ thì $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$.</li>
+        <li>Nếu $2 \mid (x - y)$ và $n$ chẵn thì:</li>
+        $$v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1.$$
+        </ul>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

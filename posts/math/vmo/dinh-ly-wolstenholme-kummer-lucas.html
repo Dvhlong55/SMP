@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Định Lý Wolstenholme, Kummer &amp; Lucas</title>
+
+    <meta name="post-id" content="DinhLyWolstenholmeKummerLucas">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập áp dụng Định lý Wolstenholme, Kummer và Lucas.">
+    <meta property="og:title" content="SMP — Định Lý Wolstenholme, Kummer &amp; Lucas">
+    <meta property="og:description" content="Tuyển tập bài tập áp dụng Định lý Wolstenholme, Kummer và Lucas.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/dinh-ly-wolstenholme-kummer-lucas.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Định Lý Wolstenholme, Kummer &amp; Lucas">
+    <meta name="twitter:description" content="Tuyển tập bài tập áp dụng Định lý Wolstenholme, Kummer và Lucas.">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Định Lý Wolstenholme, Kummer &amp; Lucas</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+<h3>N1</h3>
+<p><i>Ví dụ minh họa với $m = 5$:</i></p>
+<ul style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Do $4 \cdot 4 = 16 \equiv 1 \pmod 5$ nên $\overline{4} \equiv 4 \pmod 5$, suy ra $$
+		\frac{3}{4} \equiv 3 \cdot \overline{4} \equiv 3 \cdot 4 = 12 \equiv 2 \pmod 5.
+		$$</p></li>
+<li><p>Với $\frac{25}{15}$, đưa về dạng tối giản $\frac{25}{15} = \frac{5}{3}$. Vì $\gcd(3, 5) = 1$ và $5 \mid 5$ nên $$
+		\frac{25}{15} = \frac{5}{3} \equiv 0 \pmod 5.
+		$$</p></li>
+</ul>
+
+                <h3>N2</h3>
+<p><i>Sự gọn gàng và hiệu quả của ký hiệu đồng dư hữu tỷ:</i></p>
+<ul style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Nếu chỉ dùng đồng dư trên tập số nguyên, để tránh phân số ta buộc phải quy đồng khử mẫu và viết dưới dạng cồng kềnh: $$
+	\frac{(p - 1)!}{1} + \frac{(p - 1)!}{2} + \dots + \frac{(p - 1)!}{p - 1} \equiv 0 \pmod p.
+	$$</p></li>
+<li><p>Với đồng dư hữu tỷ, vì $\gcd(k, p) = 1$ với mọi $1 \le k \le p - 1$, mọi phân số $\frac{1}{k}$ đều xác định theo modulo $p$. Nhờ đó, hệ thức trên được viết lại vô cùng gọn gàng: $$
+	\frac{1}{1} + \frac{1}{2} + \dots + \frac{1}{p - 1} \equiv 0 \pmod p.
+	$$</p></li>
+</ul>
+<p>Không chỉ giúp biểu thức gọn nhẹ hơn hẳn, cách ghi này còn cho phép ta cộng trừ, rút gọn hay ghép cặp phân số trực tiếp như trong đại số thông thường (chẳng hạn ghép từng cặp $\frac{1}{k} + \frac{1}{p - k} = \frac{p}{k(p - k)} \equiv 0 \pmod p$), làm cho các biến đổi số học trở nên tự nhiên và nhẹ nhàng hơn rất nhiều.</p>
+
+                <h3>N3</h3>
+<p>Cho $p$ là số nguyên tố lớn hơn 3. Đặt $$
+\sum_{k=1}^p \frac{1}{k} = \frac{a}{b},
+$$ trong đó $a, b$ là các số nguyên dương nguyên tố cùng nhau. Chứng minh rằng $p^4 \mid (a p - b)$.</p>
+
+                <h3>N4</h3>
+<p>Cho số nguyên tố $p &gt; 3$ và tập hợp $S = \{1, 2, \dots, p - 1\}$. Với mỗi $k \in S$, gọi $x_k \in S$ là phần tử nghịch đảo duy nhất thỏa mãn $k x_k \equiv 1 \pmod p$. Chứng minh rằng: $$
+\sum_{k=1}^{p-1} \frac{k(k x_k - 1)}{p} \equiv \frac{p - 1}{2} \pmod p.
+$$</p>
+
+                <h3>N5</h3>
+<p>Cho số nguyên tố $p &gt; 3$. Chứng minh rằng: $$
+\sum_{i=0}^p \binom{p}{i} \binom{p + i}{i} \equiv 2^p + 1 \pmod{p^2}.
+$$</p>
+
+                <h3>N6</h3>
+<p>Cho $p$ là số nguyên tố lẻ. Chứng minh rằng: $$
+1^{p-2} + 2^{p-2} + \dots + \left( \frac{p-1}{2} \right)^{p-2} \equiv \frac{2 - 2^p}{p} \pmod p.
+$$</p>
+
+                <h3>N7</h3>
+<p>Cho $p &gt; 3$ là số nguyên tố và đặt $k = \lfloor \frac{2p}{3} \rfloor$. Chứng minh rằng: $$
+\sum_{i=1}^k \binom{p}{i} \equiv 1 \pmod{p^2}.
+$$</p>
+
+                <h3>N8 (VMO 2017)</h3>
+<p>Cho $p = 2017$ là một số nguyên tố. Chứng minh rằng:</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>$\displaystyle \sum_{k=1}^{1008} k \binom{2017}{k} \equiv 0 \pmod{2017^2}$.</p></li>
+<li><p>$\displaystyle \sum_{k=1}^{504} (-1)^k \binom{2017}{k} \equiv 3(2^{2016} - 1) \pmod{2017^2}$.</p></li>
+</ol>
+
+                <h3>N9 (IMO 1979)</h3>
+<p>Cho $a, b$ là hai số nguyên dương thỏa mãn $$
+	\frac{a}{b} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots - \frac{1}{1318} + \frac{1}{1319}.
+	$$ Chứng minh rằng $a$ chia hết cho $1979$.</p>
+
+                <h3>N10</h3>
+<p>Xét hệ đếm cơ số $b = 5$, tập các chữ số hợp lệ chỉ gồm $\{0, 1, 2, 3, 4\}$.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p><i>Nhận diện và đổi sang cơ số $5$:</i> Ký hiệu $444_{(5)}$ là một biểu diễn hợp lệ trong cơ số $5$ (giá trị thập phân là $4 \cdot 5^2 + 4 \cdot 5 + 4 = 124$), trong khi viết $456_{(5)}$ là <i>sai</i> vì chữ số $5$ và $6$ vượt quá $4$. Để biểu diễn số thập phân $456$ sang cơ số $5$, ta phân tích theo các lũy thừa của $5$: $$
+		456 = 3 \cdot 125 + 3 \cdot 25 + 1 \cdot 5 + 1 = 3 \cdot 5^3 + 3 \cdot 5^2 + 1 \cdot 5^1 + 1 \cdot 5^0 = 3311_{(5)}.
+		$$</p></li>
+<li><p><i>Phép cộng và quy tắc "nhớ" trong cơ số $5$:</i> Tương tự phép cộng thập phân (cứ tổng ở một cột từ $10$ trở lên thì viết phần dư và nhớ $1$ sang cột kế tiếp), trong cơ số $5$, tại cột thứ $i$ nếu tổng $a_i + b_i + c_{i-1} \ge 5$ thì ta viết $a_i + b_i + c_{i-1} - 5$ và <i>nhớ $1$</i> sang cột $i + 1$:</p>
+<ul style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Thực hiện phép cộng $456 + 124 = 580$ trong cơ số $5$, tức là cộng $3311_{(5)} + 444_{(5)}$: $${\begin{aligned}
+				\text{Hàng } 5^0:&\quad 1 + 4 = 5 \ge 5 \implies \text{viết } 0,\ \text{nhớ } 1 \text{ (lần nhớ thứ 1)}; \\
+				\text{Hàng } 5^1:&\quad (1 + 1) + 4 = 6 \ge 5 \implies \text{viết } 1,\ \text{nhớ } 1 \text{ (lần nhớ thứ 2)}; \\
+				\text{Hàng } 5^2:&\quad (1 + 3) + 4 = 8 \ge 5 \implies \text{viết } 3,\ \text{nhớ } 1 \text{ (lần nhớ thứ 3)}; \\
+				\text{Hàng } 5^3:&\quad 1 + 3 + 0 = 4 &lt; 5 \implies \text{viết } 4,\ \text{không nhớ}.
+			\end{aligned}}$$ Vậy $3311_{(5)} + 444_{(5)} = 4310_{(5)}$ (kiểm tra lại: $4 \cdot 125 + 3 \cdot 25 + 1 \cdot 5 + 0 = 580$), và phép cộng này có tổng cộng $3$ lần nhớ.</p></li>
+<li><p>Tương tự, xét phép cộng $25 + 36 = 61$: viết sang cơ số $5$ ta có $25 = 100_{(5)}$ và $36 = 121_{(5)}$. Cộng từng cột từ phải sang trái: $0 + 1 = 1 &lt; 5$, $0 + 2 = 2 &lt; 5$, $1 + 1 = 2 &lt; 5$, nên $100_{(5)} + 121_{(5)} = 221_{(5)}$ và phép cộng này có $0$ lần nhớ.</p></li>
+</ul></li>
+</ol>
+
+                <h3>N11</h3>
+<p>Cho số nguyên tố $p$ và hai số tự nhiên $0 \le m \le n$. Gọi biểu diễn của $n$ và $m$ trong hệ cơ số $p$ (bổ sung các chữ số $0$ ở đầu nếu cần) lần lượt là $$
+	n = n_k p^k + n_{k-1} p^{k-1} + \dots + n_1 p + n_0, \qquad m = m_k p^k + m_{k-1} p^{k-1} + \dots + m_1 p + m_0
+	$$ với $0 \le n_i, m_i \le p - 1$. Chứng minh rằng hệ số nhị thức $\binom{n}{m}$ chia hết cho $p$ khi và chỉ khi tồn tại ít nhất một chỉ số $i \in \{0, 1, \dots, k\}$ sao cho $n_i &lt; m_i$.</p>
+
+                <h3>N12</h3>
+<p>Cho số nguyên tố $p$ và số tự nhiên $n$ có biểu diễn trong hệ cơ số $p$ là $$
+	n = n_k p^k + n_{k-1} p^{k-1} + \dots + n_1 p + n_0 \quad (0 \le n_i \le p - 1).
+	$$ Chứng minh rằng trong $n + 1$ hệ số nhị thức $\binom{n}{0}, \binom{n}{1}, \dots, \binom{n}{n}$ ở hàng thứ $n$ của tam giác Pascal, số lượng các số <i>không</i> chia hết cho $p$ đúng bằng $$
+	\prod_{i=0}^k (n_i + 1).
+	$$</p>
+
+                <h3>N13</h3>
+<p>Chứng minh rằng với mọi số tự nhiên $n$, số lượng các hệ số nhị thức lẻ trong dãy $\binom{n}{0}, \binom{n}{1}, \dots, \binom{n}{n}$ bằng $2^{s_2(n)}$, trong đó $s_2(n)$ là tổng các chữ số của $n$ khi viết trong hệ nhị phân (tức là số lượng các chữ số $1$ của $n$).</p>
+
+                <h3>N14</h3>
+<p>Chứng minh rằng với số tự nhiên $n$, mọi hệ số nhị thức $\binom{n}{m}$ ($0 \le m \le n$) đều là số lẻ khi và chỉ khi $n$ có dạng $n = 2^r - 1$ với $r \in \mathbb{N}$.</p>
+
+                <h3>N15</h3>
+<p>Cho số nguyên dương $n$ và số nguyên tố $p$. Chứng minh rằng: $$
+	\binom{n}{p} \equiv \left\lfloor \frac{n}{p} \right\rfloor \pmod p.
+	$$</p>
+
+                <h3>N16</h3>
+<p>\text{}</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Tính số dư của hệ số nhị thức $\binom{119}{33}$ khi chia cho 5 và khi chia cho 3.</p></li>
+<li><p>Chứng minh rằng với mọi số nguyên dương $n$ và số nguyên tố $p$, ta luôn có: $$
+    \binom{n}{p} \equiv \left\lfloor \frac{n}{p} \right\rfloor \pmod p.
+    $$</p></li>
+</ol>
+
+                <h3>N17 (Tính chẵn lẻ trên tam giác Pascal và Định lý Glaisher)</h3>
+<p>\text{}</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Tìm tất cả các số nguyên dương $n$ sao cho mọi hệ số nhị thức $\binom{n}{m}$ ($m = 0, 1, \dots, n$) đều là số lẻ.</p></li>
+<li><p>Cho số nguyên dương $n$ có đúng $k$ chữ số 1 trong biểu diễn nhị phân. Chứng minh rằng số lượng các hệ số nhị thức lẻ trong hàng thứ $n$ của tam giác Pascal đúng bằng $2^k$.</p></li>
+</ol>
+
+                <h3>N18</h3>
+<p>Xét hai dãy số $(a_n)$ và $(b_n)$ được xác định như sau:</p>
+<ul style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>$a_n$ là số các chỉ số $m \le n$ thỏa mãn $\binom{n}{m} \equiv 1 \pmod 3$.</p></li>
+<li><p>$b_n$ là số các chỉ số $m \le n$ thỏa mãn $\binom{n}{m} \equiv 2 \pmod 3$.</p></li>
+</ul>
+<p>Chứng minh rằng $a_n - b_n$ luôn là một lũy thừa của 2 với mọi số tự nhiên $n$.</p>
+
+                <h3>N19 (số Catalan)</h3>
+<p>\text{}</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Cho $n$ là một số nguyên dương. Chứng minh rằng $n + 1 \mid \binom{2n}{n}$ bằng cách sử dụng định lý Kummer.</p></li>
+<li><p>Tìm điều kiện cần và đủ của $n$ để số Catalan $C_n = \frac{1}{n + 1} \binom{2n}{n}$ là một số lẻ.</p></li>
+</ol>
+
+                <h3>N20 (Vietnam TST 2011)</h3>
+<p>Cho $n$ là một số nguyên dương. Ký hiệu $S_n$ là tổng bình phương các hệ số trong khai triển nhị thức $(1 + x)^n$: $$
+S_n = \sum_{k=0}^n \binom{n}{k}^2.
+$$ Chứng minh rằng $S_{2n} + 1$ không bao giờ chia hết cho 3 với mọi số nguyên dương $n$.</p>
+
+                <h3>N21</h3>
+<p>Tìm tất cả các số nguyên dương $n$ sao cho hệ số nhị thức trung tâm $\binom{2n}{n}$ là số không chứa ước chính phương (square-free), nghĩa là không chia hết cho bình phương của bất kỳ số nguyên tố nào.</p>
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

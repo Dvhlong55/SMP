@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Phương Trình Markov — Bước Nhảy Viète</title>
+
+    <meta name="post-id" content="PhuongTrinhMarkovBuocNhayViete">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập phương trình Markov và kỹ thuật bước nhảy Viète.">
+    <meta property="og:title" content="SMP — Phương Trình Markov — Bước Nhảy Viète">
+    <meta property="og:description" content="Tuyển tập bài tập phương trình Markov và kỹ thuật bước nhảy Viète.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/phuong-trinh-markov-buoc-nhay-viete.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SMP — Phương Trình Markov — Bước Nhảy Viète">
+    <meta name="twitter:description" content="Tuyển tập bài tập phương trình Markov và kỹ thuật bước nhảy Viète.">
+    <meta name="twitter:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Phương Trình Markov — Bước Nhảy Viète</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+<h3>N1 (IMO 1988, Bài 6)</h3>
+<p>Cho $a, b$ là các số nguyên dương sao cho $ab + 1$ chia hết $a^2 + b^2$. Chứng minh rằng $$ k = \frac{a^2 + b^2}{ab + 1} $$ là một số chính phương.</p>
+
+                <h3>N2 (IMO 2003, Bài 6)</h3>
+<p>Tìm tất cả các cặp số nguyên dương $(a, b)$ sao cho $\frac{a^2}{2ab^2 - b^3 + 1}$ là một số nguyên dương.</p>
+
+                <h3>N3</h3>
+<p>Cho phương trình $x^2 + y^2 + z^2 + t^2 - Nxyzt - N = 0$, trong đó $N$ là một số nguyên dương cho trước.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Chứng minh rằng có vô số giá trị nguyên dương $N$ để phương trình có nghiệm nguyên dương.</p></li>
+<li><p>Cho $N = 4^k(8m + 7)$ với $k, m$ là các số nguyên không âm. Chứng minh rằng phương trình không có nghiệm nguyên dương.</p></li>
+</ol>
+
+                <h3>N4 (Kiran Kedlaya)</h3>
+<p>Cho các số nguyên dương $a, b, c$ thỏa mãn $(ab + 1)(bc + 1)(ca + 1)$ là số chính phương. Chứng minh rằng cả ba số $ab + 1, bc + 1, ca + 1$ đều là số chính phương.</p>
+
+                <h3>N5 (Bài toán mở đầu – Chuyên Toán Vĩnh Phúc)</h3>
+<p>Chứng minh rằng phương trình $$
+x^2 + y^2 + z^2 = 3xyz
+$$ có vô số bộ nghiệm nguyên dương $(x, y, z)$, và tồn tại bộ nghiệm thỏa mãn $\min\{x, y, z\} &gt; 2026$.</p>
+
+                <h3>N6 (Nhánh ngoài cùng bên trái và dãy Fibonacci)</h3>
+<p>Tìm công thức tổng quát xác định bộ Markov nằm ngoài cùng bên trái của dòng thứ $n$ ($n \ge 1$) trên cây Markov.</p>
+
+                <h3>N7</h3>
+<p>Giải phương trình nghiệm nguyên dương: $$
+x^2 + y^2 + z^2 = 3xyz.
+$$ Chứng minh rằng phương trình có vô số nghiệm và mọi nghiệm đều sinh ra từ nghiệm $(1, 1, 1)$.</p>
+
+                <h3>N8</h3>
+<p>Tìm tất cả các số nguyên dương $k$ sao cho phương trình: $$
+x^2 + y^2 + z^2 = kxyz
+$$ có nghiệm nguyên dương.</p>
+
+                <h3>N9</h3>
+<p>Tìm tất cả các số nguyên dương $k$ sao cho phương trình: $$
+(x + y + z)^2 = kxyz
+$$ có nghiệm nguyên dương, và chứng minh rằng với mỗi $k$ tìm được, phương trình có vô số nghiệm nguyên dương sinh ra từ nghiệm cơ sở bằng bước nhảy Viète.</p>
+
+                <h3>N10 (VMO 2012)</h3>
+<p>Xét các số tự nhiên lẻ $a, b$ thỏa mãn $a \mid b^2 + 2$ và $b \mid a^2 + 2$. Chứng minh rằng $a, b$ là các số hạng của dãy số tự nhiên $(v_n)$ được xác định bởi: $$
+v_1 = v_2 = 1, \quad v_n = 4v_{n-1} - v_{n-2} \quad (\forall n \ge 3).
+$$</p>
+
+                <h3>N11</h3>
+<p>Tìm tất cả các số nguyên dương $k$ sao cho phương trình: $$
+x^2 + y^2 + x + y = kxy
+$$ có nghiệm nguyên dương, và với mỗi $k$ tìm được, hãy xác định toàn bộ tập nghiệm nguyên dương của phương trình.</p>
+
+                <h3>N12</h3>
+<p>Cho $a, b, c$ là các số nguyên dương thỏa mãn $0 &lt; a^2 + b^2 - abc \le c$. Chứng minh rằng $k = a^2 + b^2 - abc$ là một số chính phương $m^2$ ($m \in \mathbb{Z}^+$), và chỉ ra rằng cặp $(a, b)$ (với $a \ge b$) luôn là hai số hạng liên tiếp $(x_{n+1}, x_n)$ của dãy truy hồi $x_0 = 0, x_1 = m, x_{n+1} = c x_n - x_{n-1}$ ($n \ge 1$).</p>
+
+                <h3>N13 (Vietnam TST 1992)</h3>
+<p>Tìm tất cả các nghiệm nguyên dương $(x, y)$ của phương trình: $$
+x^2 - 5xy + y^2 + 5 = 0.
+$$</p>
+
+                <h3>N14 (IMO 2007)</h3>
+<p>Cho trước hai số nguyên dương $a, b$. Chứng minh rằng nếu $4ab - 1$ là ước số của $(4a^2 - 1)^2$ thì $a = b$.</p>
+
+                <h3>N15 (Vietnam TST 1995)</h3>
+<p>Xét phương trình nghiệm nguyên dương: $$
+x^2 + y^2 + z^2 + t^2 = k(xyzt + 1).
+$$ Gọi $S$ là tập hợp tất cả các số nguyên dương $k$ sao cho phương trình có nghiệm nguyên dương.</p>
+<ol style="list-style-type: none; padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+<li><p>Chứng minh rằng tập hợp $S$ là vô hạn.</p></li>
+<li><p>Chứng minh rằng tập hợp $\mathbb{Z}^+ \setminus S$ cũng là vô hạn.</p></li>
+</ol>
+
+                <h3>N16</h3>
+<p>Tìm tất cả các số nguyên dương $k$ sao cho phương trình: $$
+x^2 + y^2 + 1 = k(2xy + 1)
+$$ có nghiệm nguyên dương $(x, y)$ với $x \ne y$.</p>
+
+                <h3>N17 (IMO Shortlist 2014)</h3>
+<p>Chứng minh rằng không tồn tại các số nguyên dương $a_1, a_2, a_3, a_4, a_5$ thỏa mãn hệ phương trình: $$
+\begin{cases}
+a_2^2 + 1 = (a_1 + 1)(a_3 + 1) \\
+a_3^2 + 1 = (a_2 + 1)(a_4 + 1) \\
+a_4^2 + 1 = (a_3 + 1)(a_5 + 1).
+\end{cases}
+$$</p>
+
+                <h3>N18 (VMO 2002)</h3>
+<p>Tìm tất cả các số nguyên dương $k$ sao cho phương trình: $$
+\frac{x^2 + y^2 + 1}{xy} = k
+$$ có nghiệm nguyên dương, và xác định toàn bộ các cặp nghiệm nguyên dương $(x, y)$ ứng với $k$ tìm được.</p>
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

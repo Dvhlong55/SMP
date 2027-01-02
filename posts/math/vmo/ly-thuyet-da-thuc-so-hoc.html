@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 11.0 · Lý Thuyết Cơ Sở: Đa Thức Số Học</title>
+
+    <meta name="post-id" content="LyThuyetDaThucSoHoc">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về đa thức hệ số nguyên, định lý Lagrange, định lý Schur, bổ đề Gauss, tiêu chuẩn Eisenstein và đa thức chia đường tròn.">
+    <meta property="og:title" content="SMP — 11.0 · Lý Thuyết Cơ Sở: Đa Thức Số Học">
+    <meta property="og:description" content="Tóm tắt lý thuyết về đa thức hệ số nguyên, định lý Lagrange, định lý Schur, bổ đề Gauss, tiêu chuẩn Eisenstein và đa thức chia đường tròn.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-da-thuc-so-hoc.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 11.0 · Lý Thuyết Cơ Sở: Đa Thức Số Học</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Tính chất cơ bản của đa thức hệ số nguyên $P(x) \in \mathbb{Z}[x]$</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Với mọi $a, b \in \mathbb{Z}$ ($a \neq b$), ta luôn có:</li>
+        $$(a - b) \mid (P(a) - P(b)).$$
+        <li><b>Định lý nghiệm hữu tỷ:</b> Nếu phân số tối giản $\frac{r}{s}$ là nghiệm của $P(x) = a_n x^n + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$ ($a_n \neq 0$) thì $r \mid a_0$ và $s \mid a_n$.</li>
+        </ul>
+        <h2 class="smp-section-title">2. Nghiệm modulo $p$ và Định lý Lagrange</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định lý Lagrange:</b> Cho $p$ là số nguyên tố và $P(x) \in \mathbb{Z}[x]$ có bậc $n \ge 1$ với hệ số cao nhất không chia hết cho $p$. Khi đó phương trình đồng dư</li>
+        $$P(x) \equiv 0 \pmod p$$
+        <p style="margin:6px 0 4px;">có <b>không quá $n$ nghiệm</b> phân biệt theo modulo $p$.</p>
+        </ul>
+        <h2 class="smp-section-title">3. Tập ước nguyên tố của đa thức (Định lý Schur)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Với mọi đa thức khác hằng $P(x) \in \mathbb{Z}[x]$, tập hợp các ước nguyên tố của các giá trị $P(n)$ ($n \in \mathbb{Z}^+$) là một tập hợp vô hạn.</li>
+        </ul>
+        <h2 class="smp-section-title">4. Tính bất khả quy và Bổ đề Gauss</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Bổ đề Gauss:</b> Nếu một đa thức $P(x) \in \mathbb{Z}[x]$ phân tích được thành tích hai đa thức có bậc nhỏ hơn trong $\mathbb{Q}[x]$, thì nó cũng phân tích được thành tích hai đa thức cùng bậc tương ứng trong $\mathbb{Z}[x]$.</li>
+        <li><b>Tiêu chuẩn Eisenstein:</b> Cho $P(x) = a_n x^n + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$. Nếu tồn tại số nguyên tố $p$ sao cho:</li>
+        <ol style="padding-left:22px;margin-top:6px;line-height:1.8;">
+        <li>$p \nmid a_n$,</li>
+        <li>$p \mid a_i$ với mọi $0 \le i \le n - 1$,</li>
+        <li>$p^2 \nmid a_0$,</li>
+        <p style="margin:6px 0 4px;">thì $P(x)$ bất khả quy trên $\mathbb{Q}[x]$.</p>
+        </ol>
+        </ul>
+        <h2 class="smp-section-title">5. Đa thức chia đường tròn (Cyclotomic Polynomials)</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định nghĩa:</b> Đa thức chia đường tròn bậc $n$ là:</li>
+        $$\Phi_n(x) = \prod_{\substack{1 \le k \le n \\ \gcd(k, n) = 1}} \left(x - e^{\frac{2i\pi k}{n}}\right).$$
+        <li><b>Tính chất cốt lõi:</b></li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>$\Phi_n(x) \in \mathbb{Z}[x]$, có bậc là $\varphi(n)$ và bất khả quy trên $\mathbb{Q}[x]$.</li>
+        <li>$x^n - 1 = \prod_{d \mid n} \Phi_d(x)$.</li>
+        <li>Nếu $p$ là ước nguyên tố của $\Phi_n(a)$ với $a \in \mathbb{Z}$ thì hoặc $p \mid n$, hoặc $p \equiv 1 \pmod n$.</li>
+        </ul>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 8.0 · Lý Thuyết Cơ Sở: Số Học Nhị Thức</title>
+
+    <meta name="post-id" content="LyThuyetSoHocNhiThuc">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về hệ số nhị thức, định lý Lucas, Babbage, Wolstenholme và nội suy Lagrange.">
+    <meta property="og:title" content="SMP — 8.0 · Lý Thuyết Cơ Sở: Số Học Nhị Thức">
+    <meta property="og:description" content="Tóm tắt lý thuyết về hệ số nhị thức, định lý Lucas, Babbage, Wolstenholme và nội suy Lagrange.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-so-hoc-nhi-thuc.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 8.0 · Lý Thuyết Cơ Sở: Số Học Nhị Thức</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Các đồng nhất thức cơ bản của hệ số nhị thức</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Đối xứng:</b> $\binom{n}{k} = \binom{n}{n-k}$.</li>
+        <li><b>Công thức Pascal:</b> $\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$.</li>
+        <li><b>Công thức biến đổi chỉ số:</b> $k\binom{n}{k} = n\binom{n-1}{k-1}$.</li>
+        <li><b>Đồng nhất thức Vandermonde:</b> Với $m, n, r \in \mathbb{N}$:</li>
+        $$\sum_{k=0}^{r} \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}.$$
+        <li><b>Tổng theo đường chéo:</b> $\sum_{k=r}^{n} \binom{k}{r} = \binom{n+1}{r+1}$.</li>
+        </ul>
+        <h2 class="smp-section-title">2. Đồng dư thức cho hệ số nhị thức</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định lý Lucas:</b> Cho $p$ là số nguyên tố và biểu diễn cơ số $p$ của $m, n$ là $m = \overline{m_k \dots m_1 m_0}_{(p)}$ và $n = \overline{n_k \dots n_1 n_0}_{(p)}$. Khi đó:</li>
+        $$\binom{m}{n} \equiv \prod_{i=0}^{k} \binom{m_i}{n_i} \pmod p.$$
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li><i>Ví dụ:</i> Với $p = 3$, tính $\binom{10}{4} \pmod 3$. Ta có $10 = \overline{101}_{(3)}$ và $4 = \overline{011}_{(3)}$, nên $\binom{10}{4} \equiv \binom{1}{0}\binom{0}{1}\binom{1}{1} = 0 \pmod 3$.</li>
+        </ul>
+        <li><b>Định lý Babbage:</b> Với mọi số nguyên tố $p \ge 3$, ta có $\binom{2p-1}{p-1} \equiv 1 \pmod{p^2}$.</li>
+        <li><b>Định lý Wolstenholme:</b> Với mọi số nguyên tố $p \ge 5$, ta có:</li>
+        $$\binom{2p-1}{p-1} \equiv 1 \pmod{p^3} \quad \text{và} \quad \sum_{k=1}^{p-1} \frac{1}{k} \equiv 0 \pmod{p^2}.$$
+        </ul>
+        <h2 class="smp-section-title">3. Đa thức nội suy Lagrange và Tổng lũy thừa</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Công thức nội suy Lagrange:</b> Với $n+1$ điểm phân biệt $x_0, x_1, \dots, x_n$, đa thức bậc không vượt quá $n$ thỏa mãn $P(x_i) = y_i$ được xác định duy nhất bởi:</li>
+        $$P(x) = \sum_{i=0}^{n} y_i \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}.$$
+        <li><b>Đồng dư tổng lũy thừa (Liên hệ Waring/Fermat):</b> Với số nguyên tố $p$ và $k \in \mathbb{Z}^+$:</li>
+        $$\sum_{x=1}^{p-1} x^k \equiv \begin{cases} -1 \pmod p & \text{nếu } (p-1) \mid k, \\ 0 \pmod p & \text{nếu } (p-1) \nmid k. \end{cases}$$
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

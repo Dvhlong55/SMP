@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — Số Học Giải Tích: Phương Pháp Tiệm Cận</title>
+
+    <meta name="post-id" content="SoHocGiaiTichTiemCan">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tuyển tập bài tập Số học giải tích: Phương pháp tiệm cận (growth rate analysis).">
+    <meta property="og:title" content="SMP — Số Học Giải Tích: Phương Pháp Tiệm Cận">
+    <meta property="og:description" content="Tuyển tập bài tập Số học giải tích: Phương pháp tiệm cận (growth rate analysis).">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/so-hoc-giai-tich-tiem-can.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ Số Học Giải Tích: Phương Pháp Tiệm Cận</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+
+        <h3>N1</h3>
+        <p>Cho các lớp đồng dư $\{a_1 \bmod m_1, a_2 \bmod m_2, \dots, a_k \bmod m_k\}$ (với $m_1, m_2, \dots, m_k \ge 2$). Hệ này được gọi là:</p>
+        <p style="padding-left: 20px;">1. <i>Hệ thặng dư đầy đủ</i> nếu mỗi số nguyên thuộc ít nhất một lớp đồng dư $a_i \bmod m_i$.</p>
+        <p style="padding-left: 20px;">2. <i>Hệ thặng dư chính xác</i> nếu mỗi số nguyên thuộc nhiều nhất một lớp đồng dư $a_i \bmod m_i$.</p>
+        <p>Liệu có tồn tại hay không một hệ thặng dư đầy đủ và chính xác, với modulo của các lớp đồng dư đôi một khác nhau?</p>
+
+        <h3>N2</h3>
+        <p>Cho đa thức đơn khởi, bậc chẵn, hệ số nguyên $P(x)$ sao cho với vô số số nguyên $n$, $P(n)$ là một số chính phương. Chứng minh rằng tồn tại một đa thức hệ số nguyên $Q(x)$ sao cho $P(x) = Q(x)^2$.</p>
+
+        <h3>N3</h3>
+        <p>Cho $P(x)$ là một đa thức hệ số nguyên khác hằng, và $n$ là một số tự nhiên. Gọi $(a_k)_{k \ge 0}$ là dãy số sao cho $a_0 = n$, $a_k = P(a_{k-1})$. Giả sử với mỗi số tự nhiên $b$, có một phần tử trong dãy là lũy thừa với số mũ $b$ và cơ số lớn hơn $1$ (tức là tồn tại $a_i$ sao cho $\sqrt[b]{a_i}$ là một số nguyên dương khác $1$). Chứng minh rằng bậc của $P(x)$ là $1$.</p>
+
+        <h3>N4</h3>
+        <p>Tìm tất cả đa thức hệ số nguyên $P(x)$ sao cho với mọi số thực $s$ và $t$, nếu $P(s)$ và $P(t)$ nguyên thì $P(st)$ cũng nguyên.</p>
+
+        <h3>N5</h3>
+        <p>Tìm tất cả các đa thức $P(x), Q(x)$ hệ số nguyên thỏa mãn điều sau: nếu $(x_n)$ là dãy số được định nghĩa bởi</p>
+        $$x_0 = 2014, \quad x_{2n+1} = P(x_{2n}), \quad x_{2n+2} = Q(x_{2n+1}) \quad (n \ge 0)$$
+        <p>thì mỗi số nguyên dương $m$ là ước của một phần tử $x_n$ khác không trong dãy.</p>
+
+        <h3>N6</h3>
+        <p>Xác định tất cả các đa thức $P(x)$ hệ số nguyên sao cho, với mọi số nguyên dương $n$, phương trình $P(x) = 2^n$ có nghiệm nguyên.</p>
+
+        <h3>N7</h3>
+        <p>Tìm số thực $\alpha$ lớn nhất sao cho tồn tại một dãy số nguyên $(a_n)$ thỏa mãn:</p>
+        <p style="padding-left: 20px;">1. $a_n &gt; 1997^n$ với mọi $n \ge 1$.</p>
+        <p style="padding-left: 20px;">2. Với mỗi $n \ge 2$, $U_n \ge a_n^{\alpha}$, với $U_n = \gcd\{a_i + a_k \mid i + k = n\}$.</p>
+
+        <h3>N8</h3>
+        <p>Cho $p(x)$ là đa thức hệ số nguyên sao cho $p(n) &gt; n$ với mọi số tự nhiên $n$. Xét dãy số $(x_k)$ cho bởi $x_1 = 1$, $x_{i+1} = p(x_i)$, và với mỗi số nguyên $N$ khác không, luôn tồn tại một phần tử $x_i$ chia hết cho $N$. Chứng minh rằng $p(x) = x + 1$.</p>
+
+
+        <p class="exam-end"><b>─── HẾT ───</b></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 12.0 · Lý Thuyết Cơ Sở: Số Học Giải Tích</title>
+
+    <meta name="post-id" content="LyThuyetSoHocGiaiTich">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về phần nguyên, phần lẻ, Hermite, Beatty, xấp xỉ Diophantine và phân bố số nguyên tố.">
+    <meta property="og:title" content="SMP — 12.0 · Lý Thuyết Cơ Sở: Số Học Giải Tích">
+    <meta property="og:description" content="Tóm tắt lý thuyết về phần nguyên, phần lẻ, Hermite, Beatty, xấp xỉ Diophantine và phân bố số nguyên tố.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-so-hoc-giai-tich.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 12.0 · Lý Thuyết Cơ Sở: Số Học Giải Tích</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Phần nguyên, phần lẻ và các định lý cơ bản</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định nghĩa:</b> Với $x \in \mathbb{R}$, phần nguyên $\lfloor x \rfloor$ là số nguyên lớn nhất không vượt quá $x$, và phần lẻ là $\{x\} = x - \lfloor x \rfloor \in [0, 1)$.</li>
+        <li><b>Đẳng thức Hermite:</b> Với mọi $x \in \mathbb{R}$ và $n \in \mathbb{Z}^+$:</li>
+        $$\sum_{k=0}^{n-1} \left\lfloor x + \frac{k}{n} \right\rfloor = \lfloor nx \rfloor.$$
+        <li><b>Định lý Beatty:</b> Nếu $\alpha, \beta$ là hai số vô tỷ dương thỏa mãn $\frac{1}{\alpha} + \frac{1}{\beta} = 1$, thì hai tập hợp</li>
+        $$A = \{\lfloor n\alpha \rfloor \mid n \in \mathbb{Z}^+\} \quad \text{và} \quad B = \{\lfloor n\beta \rfloor \mid n \in \mathbb{Z}^+\}$$
+        <p style="margin:6px 0 4px;">tạo thành một phân hoạch của $\mathbb{Z}^+$ (tức là $A \cap B = \emptyset$ và $A \cup B = \mathbb{Z}^+$).</p>
+        </ul>
+        <h2 class="smp-section-title">2. Xấp xỉ Diophantine</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định lý xấp xỉ Dirichlet:</b> Với mọi số thực $\alpha$ và mọi số nguyên dương $N$, tồn tại các số nguyên $p, q$ với $1 \le q \le N$ sao cho:</li>
+        $$\left|\alpha - \frac{p}{q}\right| &lt; \frac{1}{qN}.$$
+        <p style="margin:6px 0 4px;"><i>Hệ quả:</i> Nếu $\alpha$ là số vô tỷ, tồn tại vô hạn phân số tối giản $\frac{p}{q}$ ($q &gt; 0$) sao cho $\left|\alpha - \frac{p}{q}\right| &lt; \frac{1}{q^2}$.</p>
+        <li><b>Định lý Kronecker:</b> Nếu $\alpha$ là số vô tỷ thì tập hợp các phần lẻ $\{\{n\alpha\} \mid n \in \mathbb{Z}^+\}$ trù mật trong đoạn $[0, 1]$ (tức là mọi khoảng mở $(a, b) \subset [0, 1]$ đều chứa vô hạn phần tử có dạng $\{n\alpha\}$).</li>
+        <li><b>Định lý Liouville:</b> Nếu $\alpha$ là số đại số bậc $d \ge 2$ (nghiệm của đa thức bất khả quy bậc $d$ hệ số nguyên), thì tồn tại hằng số $c &gt; 0$ sao cho với mọi $\frac{p}{q} \in \mathbb{Q}$ ($q &gt; 0$):</li>
+        $$\left|\alpha - \frac{p}{q}\right| &gt; \frac{c}{q^d}.$$
+        </ul>
+        <h2 class="smp-section-title">3. Phân bố số nguyên tố và đánh giá tổng số học</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Hàm đếm số nguyên tố:</b> $\pi(x)$ là số lượng các số nguyên tố không vượt quá $x$.</li>
+        <li><b>Định lý Chebyshev:</b> Tồn tại hai hằng số dương $c_1, c_2$ sao cho với mọi $x \ge 2$:</li>
+        $$c_1 \frac{x}{\ln x} \le \pi(x) \le c_2 \frac{x}{\ln x}.$$
+        <li><b>Định lý Số nguyên tố (PNT):</b> Khi $x \to +\infty$, ta có $\pi(x) \sim \frac{x}{\ln x}$, tức là $\lim_{x \to +\infty} \frac{\pi(x)}{x / \ln x} = 1$.</li>
+        <li><b>Định đề Bertrand:</b> Với mọi số nguyên $n \ge 1$, luôn tồn tại ít nhất một số nguyên tố $p$ thỏa mãn $n &lt; p \le 2n$.</li>
+        <li><b>Chuỗi nghịch đảo số nguyên tố (Euler & Mertens):</b> Chuỗi $\sum_{p} \frac{1}{p}$ phân kỳ; chính xác hơn, tồn tại hằng số $M$ sao cho</li>
+        $$\sum_{p \le x} \frac{1}{p} = \ln(\ln x) + M + O\left(\frac{1}{\ln x}\right).$$
+        <li><b>Công thức tổng từng phần (Abel):</b> Cho dãy số $(a_n)$ với $A(t) = \sum_{n \le t} a_n$ và hàm $f$ khả vi liên tục trên $[1, x]$. Khi đó:</li>
+        $$\sum_{n \le x} a_n f(n) = A(x) f(x) - \int_{1}^{x} A(t) f'(t)\, dt.$$
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

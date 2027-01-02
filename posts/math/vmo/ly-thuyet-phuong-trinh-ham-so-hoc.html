@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 13.0 · Lý Thuyết Cơ Sở: Phương Trình Hàm &amp; Số Học</title>
+
+    <meta name="post-id" content="LyThuyetPhuongTrinhHamSoHoc">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về PTH Cauchy trên Z/Z+, tính đơn điệu, bảo toàn chia hết/đồng dư và lặp hàm rời rạc.">
+    <meta property="og:title" content="SMP — 13.0 · Lý Thuyết Cơ Sở: Phương Trình Hàm &amp; Số Học">
+    <meta property="og:description" content="Tóm tắt lý thuyết về PTH Cauchy trên Z/Z+, tính đơn điệu, bảo toàn chia hết/đồng dư và lặp hàm rời rạc.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-phuong-trinh-ham-so-hoc.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 13.0 · Lý Thuyết Cơ Sở: Phương Trình Hàm &amp; Số Học</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Phương trình hàm Cauchy trên $\mathbb{Z}$ và $\mathbb{Z}^+$</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Hàm cộng tính:</b> Nếu $f: \mathbb{Z}^+ \to \mathbb{Z}^+$ (hoặc $f: \mathbb{Z} \to \mathbb{Z}$) thỏa mãn $f(x + y) = f(x) + f(y)$ với mọi $x, y$, thì:</li>
+        $$f(n) = c \cdot n \quad (\text{với } c = f(1)).$$
+        <li><b>Hàm nhân tính:</b></li>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li>Nếu $f(xy) = f(x)f(y)$ với mọi $x, y \in \mathbb{Z}^+$, giá trị của $f$ tại mọi số nguyên dương $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$ được xác định hoàn toàn bởi giá trị của $f$ trên tập số nguyên tố: $f(n) = \prod_{i=1}^{k} f(p_i)^{\alpha_i}$.</li>
+        <li>Nếu $f(xy) = f(x)f(y)$ chỉ đúng với $\gcd(x, y) = 1$, thì $f$ được xác định hoàn toàn bởi giá trị tại các lũy thừa của số nguyên tố $f(p^\alpha)$.</li>
+        </ul>
+        </ul>
+        <h2 class="smp-section-title">2. Tính đơn điệu và tính sắp thứ tự tốt trên $\mathbb{Z}^+$</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Không tồn tại hàm giảm ngặt:</b> Do tính sắp thứ tự tốt của $\mathbb{Z}^+$, không tồn tại hàm $f: \mathbb{Z}^+ \to \mathbb{Z}^+$ thỏa mãn $f(n+1) &lt; f(n)$ với mọi $n \in \mathbb{Z}^+$.</li>
+        <li><b>Cận dưới cho hàm tăng ngặt:</b> Nếu $f: \mathbb{Z}^+ \to \mathbb{Z}^+$ tăng ngặt ($m &lt; n \implies f(m) &lt; f(n)$) thì:</li>
+        $$f(n) \ge n \quad (\forall n \in \mathbb{Z}^+).$$
+        <li><b>Tính đồng nhất của song ánh tăng:</b> Nếu $f: \mathbb{Z}^+ \to \mathbb{Z}^+$ là song ánh và đồng biến (hoặc tăng ngặt) thì $f(n) = n$ với mọi $n \in \mathbb{Z}^+$.</li>
+        </ul>
+        <h2 class="smp-section-title">3. Tính bảo toàn chia hết và đồng dư</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Định nghĩa:</b> Hàm $f: \mathbb{Z} \to \mathbb{Z}$ được gọi là <i>bảo toàn đồng dư</i> nếu với mọi $a, b \in \mathbb{Z}$ và $m \in \mathbb{Z}^+$:</li>
+        $$a \equiv b \pmod m \implies f(a) \equiv f(b) \pmod m.$$
+        <p style="margin:6px 0 4px;">Điều kiện này tương đương với $(a - b) \mid (f(a) - f(b))$ với mọi $a \neq b$.</p>
+        <ul style="padding-left:20px;margin-top:6px;line-height:1.8;">
+        <li><i>Ví dụ:</i> Mọi đa thức hệ số nguyên $P(x) \in \mathbb{Z}[x]$ đều bảo toàn đồng dư. (Chú ý: chiều ngược lại không đúng; tồn tại những hàm bảo toàn đồng dư không phải là đa thức, chẳng hạn $f(n) = \sum_{k=0}^{n} k!$ trên $\mathbb{N}$).</li>
+        </ul>
+        <li><b>Bảo toàn phép chia hết:</b> Nếu $f: \mathbb{Z}^+ \to \mathbb{Z}^+$ thỏa mãn $a \mid b \implies f(a) \mid f(b)$, thì $f(1) \mid f(n)$ với mọi $n \in \mathbb{Z}^+$, và $f(\gcd(a, b)) \mid \gcd(f(a), f(b))$.</li>
+        </ul>
+        <h2 class="smp-section-title">4. Lặp hàm trên tập rời rạc</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Ký hiệu $f^k(n) = \underbrace{f(f(\dots f}_{k \text{ lần}}(n)\dots))$ với $f^0(n) = n$.</li>
+        <li>Nếu tồn tại $k \in \mathbb{Z}^+$ sao cho $f^k(n) = n$ với mọi $n \in \mathbb{Z}^+$, thì $f$ là một song ánh trên $\mathbb{Z}^+$ và đồ thị hàm số phân hoạch thành các chu trình rời nhau có độ dài là ước của $k$.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SMP">
+    <link rel="apple-touch-icon" href="/core/image/favicon-192.png">
+    <meta charset="UTF-8">
+    <title>SMP — 9.0 · Lý Thuyết Cơ Sở: Thặng Dư Bậc Hai</title>
+
+    <meta name="post-id" content="LyThuyetThangDuBacHai">
+    <meta name="category-name" content="MATH">
+    <meta name="category-url" content="/pages/toanhoc.html">
+    <meta name="subcategory-name" content="VMO">
+    <meta name="subcategory-filter" content="vmo">
+    <meta name="solution-submit" content="false">
+
+    <script src="/core/js/post-layout.js?v=12"></script>
+    <!-- SMP SEO START -->
+    <meta name="description" content="Tóm tắt lý thuyết về Ký hiệu Legendre, Tiêu chuẩn Euler, Bổ đề Gauss, Luật tương hỗ Gauss và Ký hiệu Jacobi.">
+    <meta property="og:title" content="SMP — 9.0 · Lý Thuyết Cơ Sở: Thặng Dư Bậc Hai">
+    <meta property="og:description" content="Tóm tắt lý thuyết về Ký hiệu Legendre, Tiêu chuẩn Euler, Bổ đề Gauss, Luật tương hỗ Gauss và Ký hiệu Jacobi.">
+    <meta property="og:image" content="https://smp-math.com/core/image/image_49b1a4.png">
+    <meta property="og:url" content="https://smp-math.com/posts/math/vmo/ly-thuyet-thang-du-bac-hai.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Secrets of Mathematical Principles">
+    <!-- SMP SEO END -->
+</head>
+<body>
+    <div id="smp-post-content" style="display: none;">
+        <div class="header-box">
+            <h1>$\S$ 9.0 · Lý Thuyết Cơ Sở: Thặng Dư Bậc Hai</h1>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">Secrets of Mathematical Principles</h2>
+            <h2 style="text-align: center; color: var(--exam-text-color); opacity: 0.8; font-style: italic;">January 2, 2027</h2>
+        </div>
+
+        <h2 class="smp-section-title">1. Định nghĩa và Ký hiệu Legendre</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Cho $p$ là số nguyên tố lẻ và $\gcd(a, p) = 1$. Số $a$ gọi là <i>thặng dư bậc hai</i> modulo $p$ nếu tồn tại $x \in \mathbb{Z}$ sao cho $x^2 \equiv a \pmod p$; ngược lại gọi là <i>bất thặng dư bậc hai</i>.</li>
+        <li><b>Ký hiệu Legendre:</b></li>
+        $$\left(\frac{a}{p}\right) = \begin{cases} 1 & \text{nếu } a \text{ là thặng dư bậc hai modulo } p, \\ -1 & \text{nếu } a \text{ là bất thặng dư bậc hai modulo } p, \\ 0 & \text{nếu } p \mid a. \end{cases}$$
+        <li><b>Tính chất nhân tính:</b> $\left(\frac{ab}{p}\right) = \left(\frac{a}{p}\right)\left(\frac{b}{p}\right)$.</li>
+        </ul>
+        <h2 class="smp-section-title">2. Tiêu chuẩn Euler và Bổ đề Gauss</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Tiêu chuẩn Euler:</b> Với số nguyên tố lẻ $p$ và $a \in \mathbb{Z}$:</li>
+        $$\left(\frac{a}{p}\right) \equiv a^{\frac{p-1}{2}} \pmod p.$$
+        <li><b>Bổ đề Gauss:</b> Với $\gcd(a, p) = 1$, xét các số $a, 2a, \dots, \frac{p-1}{2}a$ rút gọn về tập $\left\{-\frac{p-1}{2}, \dots, \frac{p-1}{2}\right\}$. Nếu có đúng $\mu$ số mang dấu âm thì $\left(\frac{a}{p}\right) = (-1)^\mu$.</li>
+        </ul>
+        <h2 class="smp-section-title">3. Luật tương hỗ bậc hai (Gauss)</h2>
+        <p>Cho $p, q$ là hai số nguyên tố lẻ phân biệt:</p>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li><b>Luật tương hỗ:</b></li>
+        $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2} \cdot \frac{q-1}{2}}.$$
+        <li><b>Hai luật bổ sung:</b></li>
+        $$\left(\frac{-1}{p}\right) = (-1)^{\frac{p-1}{2}}, \qquad \left(\frac{2}{p}\right) = (-1)^{\frac{p^2-1}{8}}.$$
+        <li><b>Hệ quả quan trọng (Định lý Fermat về tổng hai bình phương):</b> Một số nguyên tố lẻ $p$ biểu diễn được dưới dạng $p = x^2 + y^2$ ($x, y \in \mathbb{Z}$) khi và chỉ khi $p \equiv 1 \pmod 4$.</li>
+        </ul>
+        <h2 class="smp-section-title">4. Ký hiệu Jacobi</h2>
+        <ul style="padding-left:22px;line-height:1.85;">
+        <li>Với $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$ là số nguyên dương lẻ, ký hiệu Jacobi được định nghĩa là $\left(\frac{a}{n}\right) = \prod_{i=1}^k \left(\frac{a}{p_i}\right)^{\alpha_i}$.</li>
+        <li>Ký hiệu Jacobi thỏa mãn đầy đủ tính chất nhân tính và luật tương hỗ bậc hai như ký hiệu Legendre. <i>Lưu ý:</i> $\left(\frac{a}{n}\right) = 1$ không đảm bảo $a$ là thặng dư bậc hai modulo $n$.</li>
+        </ul>
+
+        <div class="smp-longnote" style="margin-top: 28px;">
+            <b>Ghi chú.</b> Đây là tài liệu tóm tắt <i>Lý thuyết cơ sở</i> dùng kèm bộ bài tập trong <a href="/roadmap/">Lộ Trình Số Học Olympic</a>.
+        </div>
+    </div>
+</body>
+</html>
